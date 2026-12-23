@@ -1,0 +1,885 @@
+<!doctype html>
+<html lang="ru">
+<meta charset="utf-8">
+<title>Nominativ — гайд по немецкому</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<style>
+  :root{
+    --blue:#5B7CEE;
+    --blue-deep:#4A69D9;
+    --blue-btn:#7E99F4;
+    --ink:#141414;
+    --ink-card:#1C1C1E;
+    --paper:#FFFFFF;
+    --paper-dim:#F2F4FB;
+    --gold:#DFAE72;
+    --ok:#63D68A;
+    --bad:#F16D6D;
+    --tx-on-blue:rgba(255,255,255,.92);
+    --radius:26px;
+  }
+  *{margin:0;padding:0;box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{
+    font-family:"Helvetica Neue","Segoe UI",Roboto,Arial,sans-serif;
+    background:var(--paper);
+    color:var(--ink);
+    line-height:1.55;
+    -webkit-font-smoothing:antialiased;
+    overflow-x:hidden;
+  }
+  ::selection{background:var(--blue);color:#fff}
+
+  /* ---------- utilities ---------- */
+  .wrap{width:min(1100px,100% - 40px);margin-inline:auto}
+  .chip{
+    display:inline-flex;align-items:center;gap:8px;
+    font-size:11px;letter-spacing:.16em;text-transform:uppercase;
+    padding:8px 16px;border-radius:999px;border:1px solid currentColor;
+    opacity:.85;font-weight:500;
+  }
+  .dots{display:flex;gap:6px;margin:18px 0}
+  .dots i{width:6px;height:6px;border-radius:50%;background:var(--blue);display:block}
+  .dots i:nth-child(2){opacity:.55}
+  .dots i:nth-child(3){opacity:.3}
+  .h-display{
+    font-weight:200;text-transform:uppercase;
+    letter-spacing:.04em;line-height:1.02;
+    text-wrap:balance;
+  }
+  .h-section{
+    font-weight:300;text-transform:uppercase;
+    font-size:clamp(26px,5.4vw,44px);
+    letter-spacing:.06em;line-height:1.15;text-wrap:balance;
+  }
+  .h-section b{font-weight:700}
+  .kicker{
+    font-size:12px;letter-spacing:.22em;text-transform:uppercase;
+    color:var(--blue);font-weight:600;margin-bottom:14px;
+  }
+  .btn{
+    display:inline-flex;align-items:center;gap:10px;
+    background:var(--blue-btn);color:#fff;border:none;cursor:pointer;
+    font:600 13px/1 "Helvetica Neue","Segoe UI",Roboto,Arial,sans-serif;
+    letter-spacing:.14em;text-transform:uppercase;text-decoration:none;
+    padding:20px 34px;border-radius:999px;
+    box-shadow:0 10px 30px rgba(74,105,217,.35);
+    transition:transform .25s ease,box-shadow .25s ease,background .25s ease;
+  }
+  .btn::before{content:"";width:8px;height:8px;border-radius:50%;background:#fff;opacity:.9}
+  .btn:hover{transform:translateY(-3px);box-shadow:0 16px 36px rgba(74,105,217,.45)}
+  .btn:active{transform:translateY(0) scale(.97)}
+  .btn:focus-visible,button:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+
+  /* reveal on scroll */
+  .rv{opacity:0;transform:translateY(26px);transition:opacity .7s ease,transform .7s ease}
+  .rv.on{opacity:1;transform:none}
+  .rv-stag>*{opacity:0;transform:translateY(22px);transition:opacity .6s ease,transform .6s ease}
+  .rv-stag.on>*{opacity:1;transform:none}
+  .rv-stag.on>*:nth-child(1){transition-delay:.05s}
+  .rv-stag.on>*:nth-child(2){transition-delay:.15s}
+  .rv-stag.on>*:nth-child(3){transition-delay:.25s}
+  .rv-stag.on>*:nth-child(4){transition-delay:.35s}
+  .rv-stag.on>*:nth-child(5){transition-delay:.45s}
+  .rv-stag.on>*:nth-child(6){transition-delay:.55s}
+
+  /* ---------- progress bar ---------- */
+  #bar{position:fixed;top:0;left:0;height:3px;width:0;background:var(--gold);z-index:99;transition:width .1s linear}
+
+  /* ---------- header ---------- */
+  header{
+    position:absolute;top:0;left:0;right:0;z-index:10;
+    display:flex;justify-content:space-between;align-items:center;gap:14px;
+    padding:22px;color:#fff;
+  }
+  header .logo{font-size:12px;letter-spacing:.26em;text-transform:uppercase;font-weight:600;white-space:nowrap}
+  header a{color:#fff;text-decoration:none}
+  @media (max-width:480px){
+    header .logo{font-size:10px;letter-spacing:.16em}
+    header .chip{font-size:10px;letter-spacing:.1em;padding:7px 12px}
+  }
+
+  /* ---------- hero ---------- */
+  .hero{
+    background:var(--blue);color:#fff;
+    position:relative;overflow:hidden;
+    padding:110px 0 0;
+    min-height:92svh;display:flex;flex-direction:column;justify-content:space-between;
+  }
+  .hero .ring{
+    position:absolute;border:1px solid rgba(255,255,255,.25);border-radius:50%;
+    width:130vw;height:130vw;max-width:900px;max-height:900px;
+    top:-30vw;right:-40vw;pointer-events:none;
+    will-change:transform;
+  }
+  .hero .ring2{
+    position:absolute;border:1px solid rgba(255,255,255,.15);border-radius:50%;
+    width:70vw;height:70vw;max-width:520px;max-height:520px;
+    bottom:-20vw;left:-25vw;pointer-events:none;will-change:transform;
+  }
+  .hero-inner{position:relative;z-index:2}
+  .hero .chip{color:#fff}
+  .hero h1{
+    font-size:clamp(46px,12.6vw,168px);
+    margin:26px 0 10px;
+  }
+  .hero h1 .l{display:inline-block;opacity:0;transform:translateY(.35em);transition:opacity .5s ease,transform .5s ease}
+  .hero.loaded h1 .l{opacity:1;transform:none}
+  .hero-sub{
+    max-width:400px;font-size:16px;color:var(--tx-on-blue);
+    margin:8px 0 30px;
+  }
+  .hero-cta{display:flex;align-items:center;gap:18px;flex-wrap:wrap;margin-bottom:46px}
+  .hero-cta .scroll-hint{font-size:11px;letter-spacing:.2em;text-transform:uppercase;opacity:.7}
+
+  .art-circles{display:flex;margin:6px 0 8px}
+  .art-circles span{
+    width:64px;height:64px;border-radius:50%;background:#fff;color:var(--blue);
+    display:flex;align-items:center;justify-content:center;
+    font-weight:700;font-size:15px;letter-spacing:.03em;
+    border:3px solid var(--blue);
+    animation:bob 5s ease-in-out infinite;
+  }
+  .art-circles span+span{margin-left:-14px}
+  .art-circles span:nth-child(2){animation-delay:-1.6s}
+  .art-circles span:nth-child(3){animation-delay:-3.2s}
+  @keyframes bob{0%,100%{transform:translateY(0)}50%{transform:translateY(-8px)}}
+
+  .blob{
+    position:relative;z-index:2;
+    background:#fff;color:var(--ink);
+    width:170px;height:170px;
+    border-radius:50% 50% 46% 54%/58% 52% 48% 42%;
+    display:flex;flex-direction:column;justify-content:center;align-items:center;gap:2px;
+    margin:0 0 30px 8px;
+    box-shadow:0 20px 40px rgba(0,0,0,.14);
+    animation:bob 6s ease-in-out infinite;
+  }
+  .blob b{font-size:34px;font-weight:200}
+  .blob small{font-size:11px;letter-spacing:.14em;text-transform:uppercase;opacity:.6;text-align:center}
+
+  /* ---------- marquee ---------- */
+  .marquee{
+    background:var(--ink);color:#fff;overflow:hidden;white-space:nowrap;
+    padding:16px 0;position:relative;z-index:3;
+  }
+  .marquee .track{display:inline-flex;gap:38px;animation:slide 22s linear infinite;padding-right:38px}
+  .marquee span{font-size:13px;letter-spacing:.3em;text-transform:uppercase;font-weight:300}
+  .marquee span b{color:var(--blue-btn);font-weight:700}
+  @keyframes slide{to{transform:translateX(-50%)}}
+
+  /* ---------- story ---------- */
+  .story{padding:90px 0}
+  .story .line{
+    font-size:clamp(19px,4.6vw,30px);font-weight:300;line-height:1.5;
+    max-width:640px;
+  }
+  .story .line b{font-weight:600}
+  .story .line.punch{color:var(--blue);font-weight:600;margin-top:22px}
+  .story .line+.line{margin-top:14px}
+
+  /* ---------- sections ---------- */
+  section{position:relative}
+  .sec-pad{padding:90px 0}
+  .sec-head{max-width:640px;margin-bottom:44px}
+  .sec-head p{margin-top:14px;color:#555;font-size:16px}
+  .on-blue .sec-head p{color:var(--tx-on-blue)}
+  .on-ink .sec-head p{color:rgba(255,255,255,.7)}
+  .on-blue .kicker{color:#fff;opacity:.8}
+  .on-ink .kicker{color:var(--blue-btn)}
+
+  /* what-is cards */
+  .cards3{display:grid;gap:16px}
+  .card-ink{
+    background:var(--ink-card);color:#fff;border-radius:var(--radius);
+    padding:30px 26px 34px;position:relative;overflow:hidden;
+    transition:transform .3s ease;
+  }
+  .card-ink:hover{transform:translateY(-6px)}
+  .card-ink .ghost{
+    position:absolute;right:-12px;bottom:-30px;
+    font-size:110px;font-weight:200;opacity:.1;text-transform:uppercase;
+    pointer-events:none;line-height:1;
+  }
+  .card-ink h3{font-size:24px;font-weight:200;letter-spacing:.08em;text-transform:uppercase;margin-bottom:6px}
+  .card-ink h3 b{font-weight:700}
+  .card-ink .ru{font-size:12px;letter-spacing:.2em;text-transform:uppercase;color:var(--blue-btn);margin-bottom:16px}
+  .card-ink p{font-size:15px;color:rgba(255,255,255,.82)}
+  .card-ink p b{color:#fff}
+
+  /* ---------- flip cards ---------- */
+  .flips{display:grid;grid-template-columns:repeat(2,1fr);gap:14px}
+  .flip{perspective:1000px;min-height:280px}
+  .flip button{
+    position:relative;width:100%;height:100%;min-height:280px;
+    background:none;border:none;cursor:pointer;
+    transform-style:preserve-3d;transition:transform .6s cubic-bezier(.4,.1,.2,1);
+    font-family:inherit;text-align:left;
+  }
+  .flip.go button{transform:rotateY(180deg)}
+  .face{
+    position:absolute;inset:0;border-radius:var(--radius);
+    backface-visibility:hidden;-webkit-backface-visibility:hidden;
+    padding:22px;display:flex;flex-direction:column;
+  }
+  .face.front{background:var(--paper-dim);justify-content:space-between}
+  .face.front .art{font-size:clamp(40px,9vw,64px);font-weight:200;text-transform:uppercase;letter-spacing:.02em;color:var(--ink)}
+  .face.front .genus{font-size:11px;letter-spacing:.18em;text-transform:uppercase;color:var(--blue);font-weight:600}
+  .face.front .tap{font-size:11px;letter-spacing:.14em;text-transform:uppercase;opacity:.4;color:var(--ink)}
+  .face.back{background:var(--blue);color:#fff;transform:rotateY(180deg);justify-content:center;gap:8px}
+  .face.back .w{font-size:15px;font-weight:600}
+  .face.back .w small{display:block;font-weight:400;opacity:.75;font-size:12px}
+  .face.back .joke{margin-top:10px;font-size:12px;line-height:1.5;opacity:.85;font-style:normal}
+
+  .callout{
+    margin-top:40px;background:var(--paper-dim);border-radius:var(--radius);
+    padding:30px 26px;display:flex;flex-direction:column;gap:10px;
+  }
+  .callout .tag{font-size:11px;letter-spacing:.2em;text-transform:uppercase;color:var(--blue);font-weight:700}
+  .callout p{font-size:16px;max-width:560px}
+  .callout p b{color:var(--blue)}
+
+  /* ein vs der */
+  .vs{display:grid;gap:14px;margin-top:8px}
+  .vs .half{
+    border-radius:var(--radius);padding:28px 26px;
+    border:1px solid #E3E7F4;transition:transform .3s ease,box-shadow .3s ease;
+  }
+  .vs .half:hover{transform:translateY(-4px);box-shadow:0 14px 30px rgba(20,20,20,.08)}
+  .vs .half .de{font-size:26px;font-weight:200;letter-spacing:.02em;margin-bottom:6px}
+  .vs .half .de b{font-weight:700;color:var(--blue)}
+  .vs .half p{font-size:15px;color:#555}
+  .vs .half.dark{background:var(--ink-card);border-color:var(--ink-card);color:#fff}
+  .vs .half.dark p{color:rgba(255,255,255,.75)}
+  .vs .half.dark .de b{color:var(--blue-btn)}
+
+  /* ---------- pronouns ---------- */
+  .pron{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+  .pron button{
+    background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.35);
+    color:#fff;border-radius:18px;padding:16px 6px 13px;cursor:pointer;
+    font-family:inherit;text-align:center;
+    transition:background .25s ease,transform .2s ease,border-color .25s ease;
+  }
+  .pron button:hover{transform:translateY(-3px)}
+  .pron button.act{background:#fff;color:var(--blue);border-color:#fff}
+  .pron .de{font-size:19px;font-weight:600;display:block}
+  .pron .ru{font-size:11px;opacity:.75;letter-spacing:.06em;text-transform:uppercase}
+  .pron button.act .ru{opacity:.6}
+  #pron-out{
+    margin-top:22px;background:rgba(0,0,0,.18);border-radius:18px;
+    padding:22px;min-height:96px;display:flex;flex-direction:column;justify-content:center;gap:4px;
+    transition:opacity .25s ease;
+  }
+  #pron-out .de-line{font-size:19px;font-weight:600}
+  #pron-out .ru-line{font-size:14px;opacity:.8}
+  .sie-note{margin-top:18px;font-size:14px;color:var(--tx-on-blue);max-width:560px}
+  .sie-note b{color:#fff}
+
+  /* ---------- rules / wrong-right ---------- */
+  .rule{max-width:640px;margin-bottom:36px}
+  .rule .num{
+    display:inline-flex;align-items:center;justify-content:center;
+    width:44px;height:44px;border-radius:50%;background:var(--blue);color:#fff;
+    font-weight:600;font-size:15px;margin-bottom:14px;
+  }
+  .rule h3{font-size:22px;font-weight:600;margin-bottom:10px}
+  .rule p{font-size:16px;color:#444}
+  .rule p b{color:var(--blue)}
+  .ex{
+    margin-top:14px;background:var(--paper-dim);border-radius:18px;padding:18px 20px;
+    font-size:16px;
+  }
+  .ex .de{font-weight:600}
+  .ex .de u{color:var(--blue);text-decoration:none;border-bottom:2px solid var(--blue)}
+  .ex .ru{font-size:13px;color:#777;margin-top:2px}
+  .wr{display:grid;gap:12px;margin-top:16px}
+  .wr .row{border-radius:18px;padding:16px 20px;font-size:16px;display:flex;flex-direction:column;gap:2px}
+  .wr .row small{font-size:11px;letter-spacing:.18em;text-transform:uppercase;font-weight:700}
+  .wr .no{background:#FDEEEE;color:#B04A4A}
+  .wr .no small{color:#D96A6A}
+  .wr .no s{opacity:.85}
+  .wr .yes{background:#EAF8EF;color:#2E7D4B}
+  .wr .yes small{color:#4CAF72}
+
+  /* ---------- stats ---------- */
+  .stats{display:grid;grid-template-columns:repeat(2,1fr);gap:34px 20px;margin-bottom:40px}
+  .stat b{font-size:clamp(44px,9vw,72px);font-weight:200;display:block;line-height:1;font-variant-numeric:tabular-nums}
+  .stat b i{font-style:normal;color:var(--blue-btn)}
+  .stat span{font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:rgba(255,255,255,.6);display:block;margin-top:8px;max-width:150px}
+  .stats-note{color:rgba(255,255,255,.75);font-size:16px;max-width:520px}
+  .stats-note b{color:#fff}
+
+  /* ---------- quiz ---------- */
+  .quiz-box{
+    background:var(--ink-card);border-radius:var(--radius);
+    padding:30px 24px 34px;max-width:560px;
+    border:1px solid rgba(255,255,255,.08);
+  }
+  .q-prog{display:flex;gap:8px;margin-bottom:24px}
+  .q-prog i{width:28px;height:4px;border-radius:4px;background:rgba(255,255,255,.15);transition:background .3s ease}
+  .q-prog i.done{background:var(--blue-btn)}
+  .q-sent{font-size:clamp(21px,5vw,28px);font-weight:300;color:#fff;margin-bottom:6px;line-height:1.4}
+  .q-sent .gap{
+    display:inline-block;min-width:74px;border-bottom:2px solid var(--blue-btn);
+    text-align:center;font-weight:700;color:var(--blue-btn);
+  }
+  .q-ru{font-size:13px;color:rgba(255,255,255,.5);margin-bottom:22px}
+  .q-opts{display:flex;gap:10px;flex-wrap:wrap}
+  .q-opts button{
+    flex:1;min-width:90px;
+    background:none;border:1px solid rgba(255,255,255,.4);color:#fff;
+    font:600 15px/1 "Helvetica Neue","Segoe UI",Roboto,Arial,sans-serif;
+    padding:16px 10px;border-radius:999px;cursor:pointer;
+    transition:background .2s ease,border-color .2s ease,transform .2s ease,color .2s ease;
+  }
+  .q-opts button:hover{background:rgba(255,255,255,.1)}
+  .q-opts button.ok{background:var(--ok);border-color:var(--ok);color:#10331C}
+  .q-opts button.bad{background:var(--bad);border-color:var(--bad);color:#3A1010;animation:shake .4s ease}
+  @keyframes shake{0%,100%{transform:translateX(0)}25%{transform:translateX(-6px)}50%{transform:translateX(6px)}75%{transform:translateX(-4px)}}
+  .q-fb{margin-top:18px;font-size:14px;color:rgba(255,255,255,.85);min-height:44px}
+  .q-fb b{color:var(--ok)}
+  .q-result{text-align:left}
+  .q-result .score{font-size:clamp(52px,12vw,84px);font-weight:200;color:#fff;line-height:1}
+  .q-result .score i{font-style:normal;color:var(--blue-btn)}
+  .q-result p{color:rgba(255,255,255,.85);font-size:17px;margin:16px 0 26px;max-width:400px}
+
+  /* ---------- finale ---------- */
+  .finale{background:var(--blue);color:#fff;overflow:hidden;position:relative}
+  .finale .ring3{
+    position:absolute;border:1px solid rgba(255,255,255,.2);border-radius:50%;
+    width:110vw;height:110vw;max-width:760px;max-height:760px;
+    bottom:-55vw;right:-30vw;pointer-events:none;
+  }
+  .finale h2{font-size:clamp(34px,8.4vw,72px)}
+  .finale p{max-width:520px;margin:22px 0 34px;color:var(--tx-on-blue);font-size:17px}
+  .finale p b{color:#fff}
+  .finale .actions{display:flex;gap:14px;flex-wrap:wrap;align-items:center}
+  .btn.ghost{background:transparent;border:1px solid rgba(255,255,255,.6);box-shadow:none}
+  .btn.ghost::before{background:#fff}
+  .btn.ghost:hover{background:rgba(255,255,255,.12)}
+
+  footer{
+    background:var(--ink);color:rgba(255,255,255,.5);
+    padding:30px 0;font-size:12px;letter-spacing:.1em;text-transform:uppercase;
+  }
+  footer .wrap{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap}
+
+  /* ---------- desktop ---------- */
+  @media (min-width:760px){
+    .hero{padding-top:130px}
+    .hero-grid{display:flex;justify-content:space-between;align-items:flex-start;gap:30px}
+    .cards3{grid-template-columns:repeat(3,1fr)}
+    .flips{grid-template-columns:repeat(4,1fr)}
+    .flip,.flip button{min-height:250px}
+    .vs{grid-template-columns:1fr 1fr}
+    .pron{grid-template-columns:repeat(9,1fr)}
+    .pron .de{font-size:17px}
+    .stats{grid-template-columns:repeat(4,1fr)}
+    .blob{width:190px;height:190px;margin-left:0}
+    .story .line{font-size:26px}
+    .rules2{display:grid;grid-template-columns:1fr 1fr;gap:40px}
+    .rules2 .rule{margin-bottom:0}
+  }
+  @media (prefers-reduced-motion:reduce){
+    *,*::before,*::after{animation:none!important;transition:none!important}
+    .rv,.rv-stag>*{opacity:1;transform:none}
+    .hero h1 .l{opacity:1;transform:none}
+    html{scroll-behavior:auto}
+  }
+</style>
+
+<div id="bar"></div>
+
+<header>
+  <div class="logo">Deutsch&nbsp;&middot;&nbsp;Гайд</div>
+  <a class="chip" href="https://www.threads.com/@shyngys_narseyit" target="_blank" rel="noopener">@shyngys_narseyit</a>
+</header>
+
+<!-- HERO -->
+<section class="hero" id="top">
+  <div class="ring" data-par="0.15"></div>
+  <div class="ring2" data-par="-0.1"></div>
+  <div class="wrap hero-inner">
+    <span class="chip">Гайд по немецкому &middot; падеж 1 из 4</span>
+    <div class="hero-grid">
+      <div>
+        <h1 class="h-display" id="title" aria-label="Nominativ">NOMINATIV</h1>
+        <p class="hero-sub">Переехал в Австрию. Учу немецкий. Тут четыре падежа. Начнем с того, где еще ничего не ломается.</p>
+        <div class="hero-cta">
+          <a class="btn" href="#story">Разобраться за 5 минут</a>
+          <span class="scroll-hint">листай вниз ↓</span>
+        </div>
+      </div>
+      <div>
+        <div class="art-circles" aria-hidden="true">
+          <span>der</span><span>die</span><span>das</span>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="wrap">
+    <div class="blob" aria-hidden="true">
+      <b>1</b>
+      <small>падеж<br>0 зубрежки</small>
+    </div>
+  </div>
+</section>
+
+<!-- MARQUEE -->
+<div class="marquee" aria-hidden="true">
+  <div class="track">
+    <span><b>DER</b> · DIE · DAS · WER? · WAS? · NOMINATIV ·</span>
+    <span><b>DER</b> · DIE · DAS · WER? · WAS? · NOMINATIV ·</span>
+    <span><b>DER</b> · DIE · DAS · WER? · WAS? · NOMINATIV ·</span>
+    <span><b>DER</b> · DIE · DAS · WER? · WAS? · NOMINATIV ·</span>
+  </div>
+</div>
+
+<!-- STORY -->
+<section class="story" id="story">
+  <div class="wrap">
+    <div class="kicker rv">Как я встретил падежи</div>
+    <div class="rv-stag">
+      <p class="line">Пришел на курсы немецкого. Препод говорит, в немецком <b>четыре падежа</b>.</p>
+      <p class="line">Я говорю, в русском шесть. Держитесь там.</p>
+      <p class="line">Препод улыбается. Зря я это сказал.</p>
+      <p class="line">Оказалось, немецкие падежи меняют не окончания. Они меняют <b>артикли</b>. Der превращается в den. Den в dem. Мозг в кашу.</p>
+      <p class="line">Но есть хорошая новость. Первый падеж не трогает никого. Он просто есть.</p>
+      <p class="line punch">Знакомьтесь. Nominativ.</p>
+    </div>
+  </div>
+</section>
+
+<!-- WHAT IS -->
+<section class="sec-pad" style="background:var(--paper-dim)">
+  <div class="wrap">
+    <div class="sec-head rv">
+      <div class="kicker">База</div>
+      <h2 class="h-section">Что такое <b>Nominativ</b></h2>
+      <p>Это словарная форма. Открываешь словарь и видишь слово в Nominativ. Его никто не склонял. Никто не трогал. Слово в естественной среде обитания.</p>
+      <div class="dots"><i></i><i></i><i></i></div>
+    </div>
+    <div class="cards3 rv-stag">
+      <div class="card-ink">
+        <div class="ghost">Wer</div>
+        <h3><b>Wer?</b></h3>
+        <div class="ru">Кто?</div>
+        <p>Вопрос про людей. <b>Wer ist das?</b> Кто это? Das ist Anna. Анна в Nominativ. Стоит и никого не трогает.</p>
+      </div>
+      <div class="card-ink">
+        <div class="ghost">Was</div>
+        <h3><b>Was?</b></h3>
+        <div class="ru">Что?</div>
+        <p>Вопрос про все остальное. <b>Was ist das?</b> Что это? Das ist ein Tisch. Это стол. Стол тоже в Nominativ.</p>
+      </div>
+      <div class="card-ink">
+        <div class="ghost">Held</div>
+        <h3>Субъ<b>ект</b></h3>
+        <div class="ru">Главный герой</div>
+        <p>Кто делает действие, тот и в Nominativ. <b>Der Mann trinkt Kaffee.</b> Кто пьет? Мужик. Он герой предложения.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ARTICLES -->
+<section class="sec-pad">
+  <div class="wrap">
+    <div class="sec-head rv">
+      <div class="kicker">Артикли</div>
+      <h2 class="h-section">Четыре артикля. <b>Один падеж</b></h2>
+      <p>В Nominativ артикли ведут себя прилично. Радуйтесь, потому что дальше начинается цирк. Нажми на карточку.</p>
+      <div class="dots"><i></i><i></i><i></i></div>
+    </div>
+    <div class="flips rv-stag">
+      <div class="flip">
+        <button type="button" aria-label="der, мужской род. Нажми, чтобы увидеть примеры">
+          <span class="face front"><span class="genus">Мужской род</span><span class="art">der</span><span class="tap">нажми →</span></span>
+          <span class="face back">
+            <span class="w">der Mann <small>мужчина</small></span>
+            <span class="w">der Tisch <small>стол</small></span>
+            <span class="w">der Kaffee <small>кофе</small></span>
+            <span class="joke">Der это он. Мужик, стол и кофе. Логика уже шатается.</span>
+          </span>
+        </button>
+      </div>
+      <div class="flip">
+        <button type="button" aria-label="die, женский род. Нажми, чтобы увидеть примеры">
+          <span class="face front"><span class="genus">Женский род</span><span class="art">die</span><span class="tap">нажми →</span></span>
+          <span class="face back">
+            <span class="w">die Frau <small>женщина</small></span>
+            <span class="w">die Lampe <small>лампа</small></span>
+            <span class="w">die Zeit <small>время</small></span>
+            <span class="joke">Die это она. Пока все спокойно.</span>
+          </span>
+        </button>
+      </div>
+      <div class="flip">
+        <button type="button" aria-label="das, средний род. Нажми, чтобы увидеть примеры">
+          <span class="face front"><span class="genus">Средний род</span><span class="art">das</span><span class="tap">нажми →</span></span>
+          <span class="face back">
+            <span class="w">das Kind <small>ребенок</small></span>
+            <span class="w">das Buch <small>книга</small></span>
+            <span class="w">das Bier <small>пиво</small></span>
+            <span class="joke">Das это оно. Ребенок, книга, пиво. Компания странная.</span>
+          </span>
+        </button>
+      </div>
+      <div class="flip">
+        <button type="button" aria-label="die, множественное число. Нажми, чтобы увидеть примеры">
+          <span class="face front"><span class="genus">Множественное</span><span class="art">die</span><span class="tap">нажми →</span></span>
+          <span class="face back">
+            <span class="w">die Eltern <small>родители</small></span>
+            <span class="w">die Bücher <small>книги</small></span>
+            <span class="w">die Leute <small>люди</small></span>
+            <span class="joke">Во множественном все die. Хоть где-то отдых.</span>
+          </span>
+        </button>
+      </div>
+    </div>
+    <div class="callout rv">
+      <span class="tag">Важное</span>
+      <p>Род в немецком это лотерея. Девочка <b>das Mädchen</b> среднего рода. Не спрашивайте. Учите слово сразу с артиклем. Не Tisch, а der Tisch. Весь секрет = <b>слово плюс артикль</b>. Знаешь артикль то знаешь полслова.</p>
+    </div>
+  </div>
+</section>
+
+<!-- EIN vs DER -->
+<section class="sec-pad" style="background:var(--paper-dim)">
+  <div class="wrap">
+    <div class="sec-head rv">
+      <div class="kicker">Ein против Der</div>
+      <h2 class="h-section">Какой-то <b>или тот самый</b></h2>
+      <p>Есть еще неопределенные артикли. Ein и eine. Разница простая.</p>
+      <div class="dots"><i></i><i></i><i></i></div>
+    </div>
+    <div class="vs rv-stag">
+      <div class="half" style="background:#fff">
+        <div class="de"><b>ein</b> Mann</div>
+        <p>Какой-то мужик. Первый раз о нем слышим. Ein для мужского и среднего. Eine для женского. Eine Frau, ein Kind.</p>
+      </div>
+      <div class="half dark">
+        <div class="de"><b>der</b> Mann</div>
+        <p>Тот самый мужик. Мы уже знакомы. Определенный артикль это палец, которым ты показываешь на конкретную вещь.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PRONOUNS -->
+<section class="sec-pad on-blue" style="background:var(--blue);color:#fff">
+  <div class="wrap">
+    <div class="sec-head rv">
+      <div class="kicker">Местоимения</div>
+      <h2 class="h-section">Все они живут <b>в Nominativ</b></h2>
+      <p>Ich, du, er и компания это тоже именительный падеж. Нажми на любое, покажу живой пример.</p>
+    </div>
+    <div class="pron rv" role="group" aria-label="Местоимения — нажми, чтобы увидеть пример">
+      <button type="button" data-p="0" class="act"><span class="de">ich</span><span class="ru">я</span></button>
+      <button type="button" data-p="1"><span class="de">du</span><span class="ru">ты</span></button>
+      <button type="button" data-p="2"><span class="de">er</span><span class="ru">он</span></button>
+      <button type="button" data-p="3"><span class="de">sie</span><span class="ru">она</span></button>
+      <button type="button" data-p="4"><span class="de">es</span><span class="ru">оно</span></button>
+      <button type="button" data-p="5"><span class="de">wir</span><span class="ru">мы</span></button>
+      <button type="button" data-p="6"><span class="de">ihr</span><span class="ru">вы</span></button>
+      <button type="button" data-p="7"><span class="de">sie</span><span class="ru">они</span></button>
+      <button type="button" data-p="8"><span class="de">Sie</span><span class="ru">Вы</span></button>
+    </div>
+    <div id="pron-out" aria-live="polite">
+      <span class="de-line">Ich lerne Deutsch.</span>
+      <span class="ru-line">Я учу немецкий. Каждый день. Иногда даже добровольно.</span>
+    </div>
+    <p class="sie-note rv"><b>Sie</b> с большой буквы это вежливое Вы. <b>sie</b> с маленькой это она. Или они. Кто именно? Смотри на глагол. Добро пожаловать в немецкий.</p>
+  </div>
+</section>
+
+<!-- FIND IT -->
+<section class="sec-pad">
+  <div class="wrap">
+    <div class="sec-head rv">
+      <div class="kicker">Практика</div>
+      <h2 class="h-section">Как найти Nominativ <b>в предложении</b></h2>
+      <div class="dots"><i></i><i></i><i></i></div>
+    </div>
+    <div class="rules2">
+      <div class="rule rv">
+        <span class="num">1</span>
+        <h3>Задай вопрос кто</h3>
+        <p>Кто делает, тот и в Nominativ. Ищешь героя, а не жертву.</p>
+        <div class="ex">
+          <div class="de"><u>Der Mann</u> trinkt Kaffee.</div>
+          <div class="ru">Кто пьет? Мужик. Он и есть Nominativ.</div>
+        </div>
+        <div class="ex">
+          <div class="de"><u>Die Katze</u> schläft.</div>
+          <div class="ru">Кто спит? Кошка. Опять Nominativ.</div>
+        </div>
+      </div>
+      <div class="rule rv">
+        <span class="num">2</span>
+        <h3>Глагол sein это зеркало</h3>
+        <p>Слева Nominativ. Справа тоже Nominativ. <b>Sein, werden, bleiben</b> ничего не склоняют. Зеркало не искажает.</p>
+        <div class="ex">
+          <div class="de"><u>Das</u> ist <u>der Chef</u>.</div>
+          <div class="ru">Оба в именительном. Начальника не тронули.</div>
+        </div>
+        <div class="wr">
+          <div class="row no"><small>Кровь из ушей</small><span>Ich bin <s>einen</s> Lehrer.</span></div>
+          <div class="row yes"><small>Как надо</small><span>Ich bin <b>ein</b> Lehrer.</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- STATS -->
+<section class="sec-pad on-ink" style="background:var(--ink);color:#fff">
+  <div class="wrap">
+    <div class="sec-head rv">
+      <div class="kicker">Масштаб бедствия</div>
+      <h2 class="h-section">Немецкий <b>в цифрах</b></h2>
+    </div>
+    <div class="stats rv-stag">
+      <div class="stat"><b><i data-count="4">0</i></b><span>падежа в немецком</span></div>
+      <div class="stat"><b><i data-count="3">0</i></b><span>рода. Логики ноль</span></div>
+      <div class="stat"><b><i data-count="16">0</i></b><span>форм артиклей всего</span></div>
+      <div class="stat"><b><i data-count="1">0</i></b><span>вечер на Nominativ</span></div>
+    </div>
+    <p class="stats-note rv">Шестнадцать форм звучит страшно. Сегодня ты выучил четыре. <b>Четверть немецкого склонения за пять минут.</b> Неплохой курс обмена.</p>
+  </div>
+</section>
+
+<!-- QUIZ -->
+<section class="sec-pad on-ink" style="background:var(--ink);color:#fff;padding-top:0" id="quiz">
+  <div class="wrap">
+    <div class="sec-head rv">
+      <div class="kicker">Проверка</div>
+      <h2 class="h-section">Пройди короткий <b>тест</b></h2>
+      <p>Пять вопросов. Без регистрации и смс. Ошибешься то ничего страшного, я неделю на get потратил.</p>
+    </div>
+    <div class="quiz-box rv" id="quiz-box">
+      <div class="q-prog" id="q-prog" aria-hidden="true"></div>
+      <div id="q-body"></div>
+    </div>
+  </div>
+</section>
+
+<!-- FINALE -->
+<section class="finale sec-pad">
+  <div class="ring3"></div>
+  <div class="wrap" style="position:relative;z-index:2">
+    <div class="kicker rv" style="color:#fff;opacity:.8">Итог</div>
+    <h2 class="h-display rv" style="font-weight:200">Это была <b style="font-weight:700">база</b></h2>
+    <p class="rv">Nominativ это словарная форма. Кто делает, тот и в нем. После sein тоже он. Der, die, das, die. <b>Учи слово сразу с артиклем.</b> Дальше Akkusativ. Там der превращается в den. Но это уже другой гайд.</p>
+    <div class="actions rv">
+      <a class="btn" style="background:#fff;color:var(--blue)" href="https://www.threads.com/@shyngys_narseyit" target="_blank" rel="noopener">Больше гайдов у меня</a>
+      <a class="btn ghost" href="#quiz">Пройти тест еще раз</a>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <span>Гайд по немецкому в стиле Шынгыса</span>
+    <span>Klagenfurt — Almaty</span>
+  </div>
+</footer>
+
+<script>
+(function(){
+  var reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  /* hero letters */
+  var t = document.getElementById('title');
+  var word = t.textContent;
+  t.textContent = '';
+  for (var i = 0; i < word.length; i++) {
+    var s = document.createElement('span');
+    s.className = 'l';
+    s.textContent = word[i];
+    s.style.transitionDelay = (0.08 + i * 0.05) + 's';
+    t.appendChild(s);
+  }
+  requestAnimationFrame(function(){
+    requestAnimationFrame(function(){
+      document.querySelector('.hero').classList.add('loaded');
+    });
+  });
+
+  /* progress bar */
+  var bar = document.getElementById('bar');
+  addEventListener('scroll', function(){
+    var h = document.documentElement;
+    var p = h.scrollTop / (h.scrollHeight - h.clientHeight);
+    bar.style.width = (p * 100) + '%';
+  }, {passive:true});
+
+  /* parallax rings */
+  if (!reduce) {
+    var rings = document.querySelectorAll('[data-par]');
+    addEventListener('scroll', function(){
+      var y = scrollY;
+      rings.forEach(function(r){
+        r.style.transform = 'translateY(' + (y * parseFloat(r.dataset.par)) + 'px)';
+      });
+    }, {passive:true});
+  }
+
+  /* reveal on scroll */
+  var io = new IntersectionObserver(function(entries){
+    entries.forEach(function(e){
+      if (e.isIntersecting) { e.target.classList.add('on'); io.unobserve(e.target); }
+    });
+  }, {threshold:.15});
+  document.querySelectorAll('.rv,.rv-stag').forEach(function(el){ io.observe(el); });
+
+  /* flip cards */
+  document.querySelectorAll('.flip button').forEach(function(b){
+    b.addEventListener('click', function(){
+      b.parentElement.classList.toggle('go');
+    });
+  });
+
+  /* pronouns */
+  var prons = [
+    ['Ich lerne Deutsch.','Я учу немецкий. Каждый день. Иногда даже добровольно.'],
+    ['Du bist dran.','Твоя очередь. Так говорят в настольных играх и в очередях.'],
+    ['Er trinkt Kaffee.','Он пьет кофе. Der Mann, только короче.'],
+    ['Sie wohnt in Wien.','Она живет в Вене. Повезло ей.'],
+    ['Es ist kalt.','Холодно. Es это как it. Погода, время и все безличное.'],
+    ['Wir sind hier.','Мы тут. Коротко и по делу.'],
+    ['Ihr seid laut.','Вы шумные. Ihr это вы для компании друзей.'],
+    ['Sie kommen morgen.','Они придут завтра. Наверное.'],
+    ['Sie sind der Chef.','Вы начальник. Вежливое Sie. Заметь, Chef в Nominativ. Зеркало sein работает.']
+  ];
+  var out = document.getElementById('pron-out');
+  var deLine = out.querySelector('.de-line');
+  var ruLine = out.querySelector('.ru-line');
+  document.querySelectorAll('.pron button').forEach(function(b){
+    b.addEventListener('click', function(){
+      document.querySelectorAll('.pron button').forEach(function(x){ x.classList.remove('act'); });
+      b.classList.add('act');
+      out.style.opacity = 0;
+      setTimeout(function(){
+        var p = prons[+b.dataset.p];
+        deLine.textContent = p[0];
+        ruLine.textContent = p[1];
+        out.style.opacity = 1;
+      }, reduce ? 0 : 180);
+    });
+  });
+
+  /* counters */
+  var cio = new IntersectionObserver(function(entries){
+    entries.forEach(function(e){
+      if (!e.isIntersecting) return;
+      cio.unobserve(e.target);
+      var el = e.target, target = +el.dataset.count, cur = 0;
+      if (reduce) { el.textContent = target; return; }
+      var step = Math.max(1, Math.round(target / 30));
+      var tick = setInterval(function(){
+        cur += step;
+        if (cur >= target) { cur = target; clearInterval(tick); }
+        el.textContent = cur;
+      }, 40);
+    });
+  }, {threshold:.6});
+  document.querySelectorAll('[data-count]').forEach(function(el){ cio.observe(el); });
+
+  /* quiz */
+  var QS = [
+    {s:['','Mann trinkt Kaffee.'], ru:'Мужчина пьет кофе.', o:['Der','Den','Dem'], a:0,
+     fb:'Кто пьет? Мужик. Герой предложения. Der.'},
+    {s:['Das ist','Frau.'], ru:'Это женщина.', o:['die','das','der'], a:0,
+     fb:'Frau женский род. Die. Плюс sein это зеркало.'},
+    {s:['','Kind schläft.'], ru:'Ребенок спит.', o:['Das','Die','Der'], a:0,
+     fb:'Kind средний род. Das Kind. Кто спит, тот в Nominativ.'},
+    {s:['Ich bin','Lehrer.'], ru:'Я учитель.', o:['ein','einen','einem'], a:0,
+     fb:'Sein это зеркало. Никакого einen. Просто ein.'},
+    {s:['','Bücher liegen auf dem Tisch.'], ru:'Книги лежат на столе.', o:['Die','Das','Der'], a:0,
+     fb:'Множественное число. Всегда die. Хоть где-то отдых.'}
+  ];
+  /* shuffle options per question, remember correct */
+  QS.forEach(function(q){
+    var correct = q.o[q.a];
+    for (var i = q.o.length - 1; i > 0; i--) {
+      var j = Math.floor(Math.random() * (i + 1));
+      var tmp = q.o[i]; q.o[i] = q.o[j]; q.o[j] = tmp;
+    }
+    q.a = q.o.indexOf(correct);
+  });
+
+  var qi = 0, score = 0, lock = false;
+  var body = document.getElementById('q-body');
+  var prog = document.getElementById('q-prog');
+  QS.forEach(function(){ prog.appendChild(document.createElement('i')); });
+
+  function esc(x){ return x.replace(/&/g,'&amp;').replace(/</g,'&lt;'); }
+
+  function renderQ(){
+    lock = false;
+    var q = QS[qi];
+    Array.prototype.forEach.call(prog.children, function(el, i){
+      el.className = i < qi ? 'done' : '';
+    });
+    var sent = q.s[0]
+      ? esc(q.s[0]) + ' <span class="gap">?</span> ' + esc(q.s[1])
+      : '<span class="gap">?</span> ' + esc(q.s[1]);
+    body.innerHTML =
+      '<div class="q-sent">' + sent + '</div>' +
+      '<div class="q-ru">' + esc(q.ru) + '</div>' +
+      '<div class="q-opts">' + q.o.map(function(o, i){
+        return '<button type="button" data-i="' + i + '">' + esc(o) + '</button>';
+      }).join('') + '</div>' +
+      '<div class="q-fb" aria-live="polite"></div>';
+    body.querySelectorAll('.q-opts button').forEach(function(b){
+      b.addEventListener('click', function(){ answer(b, q); });
+    });
+  }
+
+  function answer(btn, q){
+    if (lock) return;
+    lock = true;
+    var i = +btn.dataset.i;
+    var fb = body.querySelector('.q-fb');
+    var gap = body.querySelector('.gap');
+    body.querySelectorAll('.q-opts button').forEach(function(b, bi){
+      if (bi === q.a) b.classList.add('ok');
+    });
+    if (i === q.a) {
+      score++;
+      fb.innerHTML = '<b>Верно.</b> ' + esc(q.fb);
+    } else {
+      btn.classList.add('bad');
+      fb.textContent = q.fb;
+    }
+    gap.textContent = q.o[q.a];
+    setTimeout(function(){
+      qi++;
+      if (qi < QS.length) renderQ(); else renderResult();
+    }, 1600);
+  }
+
+  function renderResult(){
+    Array.prototype.forEach.call(prog.children, function(el){ el.className = 'done'; });
+    var msg;
+    if (score === 5) msg = 'Пять из пяти. Ты машина. Иди отдыхай, завтра Akkusativ.';
+    else if (score >= 3) msg = 'Крепко. Перечитай про артикли и будет пять из пяти.';
+    else msg = 'Бывает. Прокрути наверх и перечитай. Я подожду.';
+    body.innerHTML =
+      '<div class="q-result">' +
+        '<div class="score"><i>' + score + '</i> / ' + QS.length + '</div>' +
+        '<p>' + msg + '</p>' +
+        '<button type="button" class="btn" id="q-again">Еще раз</button>' +
+      '</div>';
+    document.getElementById('q-again').addEventListener('click', function(){
+      qi = 0; score = 0; renderQ();
+    });
+  }
+
+  renderQ();
+})();
+</script>
+
+</html>
