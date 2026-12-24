@@ -4,14 +4,12 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#ffffff">
-<meta name="description" content="Separable prefixes in German: which ones break off, where they fly, where ge- and zu go, and when the prefix comes back home.">
+<meta name="description" content="Separable prefixes in German: which ones break off, where they fly to, where ge- and zu go, and when the prefix comes back home.">
 <meta property="og:title" content="Separable prefixes">
-<meta property="og:description" content="A German verb snaps in half, and the second half flies to the end of the sentence. A 12-minute guide.">
+<meta property="og:description" content="A German verb tears in half, and one half flies to the end of the sentence. A 12-minute guide.">
 <style>*{margin:0}</style>
 <title>Separable prefixes</title>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;600;700&family=Caveat:wght@600;700&display=swap">
+<link rel="stylesheet" href="../_fonts/a90899cb68.css">
 
 <style>
 /* ============ TOKENS ============ */
@@ -552,7 +550,7 @@ ul{margin:0;padding:0;list-style:none;}
 }
 </style>
 <style>
-/* ============ TRENNBARE VERBEN – components ============ */
+/* ============ TRENNBARE VERBEN - components ============ */
 
 /* --- hero: the verb that splits itself --- */
 .split-stage{
@@ -709,6 +707,201 @@ ul{margin:0;padding:0;list-style:none;}
 .seg2 button.on{background:var(--card);color:var(--ink);box-shadow:var(--sh-sm);}
 .center-row{display:flex;justify-content:center;margin-bottom:22px;}
 </style>
+<style data-polish>
+/* --ease and --snap were used across the lesson but never defined, so half of the transitions were dead */
+:root{
+  --ease:cubic-bezier(.22,1,.36,1); --snap:cubic-bezier(.34,1.45,.64,1);
+  --muted:#5d626a; --faint:#666b73; --tear:6px;
+  --pre-bg:#d5e4ff; --pre-ink:#0f4bb3; --stem-bg:#cbeedc; --stem-ink:#0a5c3e;
+  /* torn edge: right side of the prefix and left side of the stem share one zigzag, so they interlock */
+  --torn-r:polygon(0 0,calc(100% - var(--tear)) 0,100% 12.5%,calc(100% - var(--tear)) 25%,100% 37.5%,calc(100% - var(--tear)) 50%,100% 62.5%,calc(100% - var(--tear)) 75%,100% 87.5%,calc(100% - var(--tear)) 100%,0 100%);
+  --torn-l:polygon(0 0,100% 0,100% 100%,0 100%,var(--tear) 87.5%,0 75%,var(--tear) 62.5%,0 50%,var(--tear) 37.5%,0 25%,var(--tear) 12.5%);
+  --torn-lr:polygon(0 0,calc(100% - var(--tear)) 0,100% 12.5%,calc(100% - var(--tear)) 25%,100% 37.5%,calc(100% - var(--tear)) 50%,100% 62.5%,calc(100% - var(--tear)) 75%,100% 87.5%,calc(100% - var(--tear)) 100%,0 100%,var(--tear) 87.5%,0 75%,var(--tear) 62.5%,0 50%,var(--tear) 37.5%,0 25%,var(--tear) 12.5%);
+}
+
+/* flat surfaces: no frosted glass, no colored glow, no accent strip */
+.nav{background:#fff;backdrop-filter:none;-webkit-backdrop-filter:none;}
+.btn-blue,.btn-blue:hover,.pchip.on,.icb.pri{box-shadow:var(--sh-sm);}
+.ex{border-left:0 !important;border-radius:10px;}
+.thin{color:#737982;}
+.lede,.b-note,.small{text-wrap:pretty;}
+
+/* readable minimum and touch targets */
+.ss-lab,.sc .st{font-size:12px;letter-spacing:.02em;}
+.sc .st{text-transform:none;font-weight:600;letter-spacing:-.01em;}
+.seg2 button,.btn-sm{min-height:44px;}
+.icb{width:46px;height:46px;}
+.lede .de{font-family:var(--mono);font-size:.92em;font-weight:600;color:var(--ink-2);white-space:nowrap;}
+.ins-note b,.b-note strong{white-space:normal;}
+
+/* the last row of chips is centered instead of leaving a hole */
+@media (max-width:519px){.pchip:nth-child(10){grid-column:2;}.b-tab{padding:15px 8px;}}
+.sorter{display:flex;flex-wrap:wrap;justify-content:center;}
+.sc{flex:0 0 calc((100% - 16px)/3);}
+@media (min-width:620px){.sc{flex-basis:calc((100% - 40px)/6);}}
+.sc .pf{display:inline-block;transform:translateY(9px);transition:transform .35s var(--ease),color .3s;}
+.sc.done .pf{transform:none;}
+
+/* a dead link to a section that no longer exists */
+a[href="#stellas"]{display:none;}
+
+/* ---- the torn verb ---- */
+.pc{display:inline-block;position:relative;padding:.3em .55em;font-family:var(--mono);font-weight:700;line-height:1.3;white-space:nowrap;}
+.pc-l{background:var(--pre-bg);color:var(--pre-ink);border-radius:10px 0 0 10px;clip-path:var(--torn-r);padding-right:calc(.42em + var(--tear));}
+.pc-r{background:var(--stem-bg);color:var(--stem-ink);border-radius:0 10px 10px 0;clip-path:var(--torn-l);padding-left:calc(.42em + var(--tear));}
+.pc-w{background:var(--stem-bg);color:var(--stem-ink);border-radius:10px;}
+.pc-l + .pc-r{margin-left:calc(var(--tear) * -1);}
+.pair{display:inline-flex;white-space:nowrap;}
+.hole{position:relative;display:inline-block;}
+.hole::before{content:"";position:absolute;inset:0;border:2px dashed #a9b4c6;border-radius:10px;opacity:0;transition:opacity .3s;}
+.hole.open::before{opacity:1;}
+.ghost{position:absolute !important;left:0;top:0;margin:0 !important;z-index:5;pointer-events:none;will-change:transform;}
+
+/* hero stage */
+.split-stage{overflow:visible;}
+.ss-line{position:relative;gap:8px 4px;min-height:112px;align-content:center;}
+.ss-line .ss-w{padding:.3em .3em;line-height:1.3;}
+.ss-line .pair{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);}
+.ss-end{display:inline-flex;align-items:center;}
+.ss-re{
+  position:absolute;right:10px;top:10px;width:44px;height:44px;border:0;border-radius:50%;background:transparent;
+  color:var(--muted);display:grid;place-items:center;cursor:pointer;transition:background .2s,color .2s,transform .35s var(--ease);
+}
+.ss-re svg{width:18px;height:18px;}
+.ss-re:hover{background:var(--panel);color:var(--blue);transform:rotate(-50deg);}
+.ss-lab{padding:0 34px;min-height:20px;font-size:13px;text-transform:none;letter-spacing:0;color:var(--muted);}
+.sm.t .sm-word b{color:var(--pre-ink);}.sm.u .sm-word b{color:#5a3fa8;}.sm.u.on .sm-bars i{background:#7a5af8;}
+@media (min-width:760px){.ss-line{min-height:76px;}}
+
+/* walkthrough: dictionary form on its own row, the sentence is built below it */
+.spl-rail{position:relative;align-content:center;min-height:186px;gap:9px 8px;}
+@media (min-width:700px){.spl-rail{min-height:164px;}}
+.spl-rail .tok:first-child{flex:0 0 100%;text-align:center;background:none;border:0;box-shadow:none;padding:0;margin-bottom:8px;opacity:1;transform:none;}
+.spl-rail .tok:first-child .pc{font-size:20px;transition:opacity .35s;}
+.spl-rail .pc.gone{opacity:.28;}
+.sep .tok.stem{border:0;border-radius:0 10px 10px 0;clip-path:var(--torn-l);box-shadow:none;padding:11px 13px 11px 17px;}
+.sep .tok.pre-tok{border:0;border-radius:10px 0 0 10px;clip-path:var(--torn-r);box-shadow:none;padding:11px 17px 11px 13px;}
+.tok.stem{background:var(--stem-bg);color:var(--stem-ink);font-weight:700;}
+.tok.pre-tok{background:var(--pre-bg);color:var(--pre-ink);font-weight:700;}
+.tok.wait{opacity:1;transform:none;clip-path:none !important;background:none;color:transparent;border:2px dashed #8fa9d8 !important;border-radius:10px !important;padding:9px 15px 9px 11px !important;}
+.spl-rail .tok.held{opacity:0;transition:none;}
+.b-note{min-height:101px;}
+@media (min-width:700px){.b-note{min-height:76px;}}
+
+/* ge- and zu- wedge in */
+.ins-row{position:relative;}
+.ins-slot,.ins-slot.on{width:auto;overflow:visible;transition:none;}
+.ins-slot:not(.on){display:none;}
+.ins-slot.on{display:inline-block;background:#ffe2b0;color:#7a4700;clip-path:var(--torn-lr);padding:.3em calc(.3em + var(--tear));margin:0 calc(var(--tear) * -1);line-height:1.3;}
+.ins-part{line-height:1.3;}
+.ins-part.p{background:var(--pre-bg);color:var(--pre-ink);border-radius:12px 0 0 12px;clip-path:var(--torn-r);padding:.3em calc(.35em + var(--tear)) .3em .5em;}
+.ins-part.s{background:var(--stem-bg);color:var(--stem-ink);border-radius:0 12px 12px 0;clip-path:var(--torn-l);padding:.3em .5em .3em calc(.35em + var(--tear));}
+.ins-slot:not(.on) + .ins-part.s{margin-left:calc(var(--tear) * -1);}
+
+/* the prefix comes home */
+.bw.bare,.bw.dot{background:none;border:0;padding:0;}
+.bw.dot{margin-left:3px;}
+.bw.move{animation:none;}
+.bw{line-height:1.3;}
+.tail{display:inline-flex;align-items:center;}
+.wo-ex b{font-weight:700;color:var(--pre-ink);background:var(--pre-bg);border-radius:5px;padding:1px 5px;}
+
+@media (prefers-reduced-motion:reduce){
+  .js .rv{opacity:1;transform:none;}
+  .js .anim .fx{opacity:1;transform:none;}
+}
+@media (prefers-reduced-motion:no-preference){
+  .anim .fx-run{animation:rise .5s var(--ease) forwards;}
+  .js .rv{transition:opacity .45s var(--ease),transform .45s var(--ease);transition-delay:calc(var(--i,0)*60ms);}
+  .wo-in{animation:none;}
+  .wo-in .wo-word .p{display:inline-block;animation:dock .42s var(--ease);}
+  .wo-in .wo-ru,.wo-in .wo-ex{animation:woIn .35s var(--ease) .08s backwards;}
+  @keyframes dock{from{opacity:0;transform:translateX(-26px) rotate(-5deg);}to{opacity:1;transform:none;}}
+  .sc.done.t .pf{animation:hop .5s var(--ease);}
+  @keyframes hop{0%{transform:translateY(9px);}40%{transform:translate(16px,-3px) rotate(6deg);}100%{transform:none;}}
+  .opt.right{animation:yes .4s var(--ease);}
+  .opt.wrong{animation:no .36s ease-in-out;}
+  @keyframes yes{45%{transform:scale(1.025);}}
+  @keyframes no{20%{transform:translateX(-6px);}45%{transform:translateX(5px);}70%{transform:translateX(-3px);}}
+  .js .cheat.rv{opacity:1;transform:none;}
+  .js .cheat.rv li{opacity:0;transform:translateY(14px);transition:opacity .4s var(--ease),transform .4s var(--ease);}
+  .js .cheat.rv.in li{opacity:1;transform:none;}
+  .cheat li:nth-child(2){transition-delay:55ms !important;}.cheat li:nth-child(3){transition-delay:110ms !important;}
+  .cheat li:nth-child(4){transition-delay:165ms !important;}.cheat li:nth-child(5){transition-delay:220ms !important;}
+  .cheat li:nth-child(6){transition-delay:275ms !important;}.cheat li:nth-child(7){transition-delay:330ms !important;}
+}
+/* phone, texture, photo: style */
+/* one sheet of paper, torn in two: the alarm clock shows through the gap */
+:root{--txp:url(media/tx-paper.webp);--desk:#D9E1EC;--soft:linear-gradient(rgba(251,250,245,.5),rgba(251,250,245,.5)),var(--txp);--sheet:#FBFAF5;--tape:#F2DC86;
+  --cut-a:polygon(0 0,100% 0,100.0% calc(100% - 13.1px),97.3% calc(100% - 6.7px),92.8% calc(100% - 3.1px),88.5% calc(100% - 9.4px),84.0% calc(100% - 10.7px),81.4% calc(100% - 14.0px),76.8% calc(100% - 12.6px),72.6% calc(100% - 14.0px),69.6% calc(100% - 14.0px),64.4% calc(100% - 14.0px),61.6% calc(100% - 9.5px),58.0% calc(100% - 7.3px),53.1% calc(100% - 8.7px),49.6% calc(100% - 14.0px),45.3% calc(100% - 14.0px),43.1% calc(100% - 14.0px),39.6% calc(100% - 7.4px),34.8% calc(100% - 5.6px),31.1% calc(100% - 13.2px),26.1% calc(100% - 8.5px),22.9% calc(100% - 14.0px),18.2% calc(100% - 14.0px),14.3% calc(100% - 13.9px),10.5% calc(100% - 14.0px),7.8% calc(100% - 14.0px),4.2% calc(100% - 14.0px),0.0% calc(100% - 10.0px));
+  --cut-b:polygon(0.0% 4.0px,4.2% 0.0px,7.8% 0.0px,10.5% 0.0px,14.3% 0.1px,18.2% 0.0px,22.9% 0.0px,26.1% 5.5px,31.1% 0.8px,34.8% 8.4px,39.6% 6.6px,43.1% 0.0px,45.3% 0.0px,49.6% 0.0px,53.1% 5.3px,58.0% 6.7px,61.6% 4.5px,64.4% 0.0px,69.6% 0.0px,72.6% 0.0px,76.8% 1.4px,81.4% 0.0px,84.0% 3.3px,88.5% 4.6px,92.8% 10.9px,97.3% 7.3px,100.0% 0.9px,100% 100%,0 100%);
+  --rag1:polygon(0 0,100% 0,100.0% calc(100% - 2.5px),96.7% calc(100% - 3.1px),93.3% calc(100% - 1.4px),90.0% calc(100% - 2.8px),86.7% calc(100% - 4.4px),83.3% calc(100% - 0.0px),80.0% calc(100% - 0.0px),76.7% calc(100% - 4.5px),73.3% calc(100% - 1.3px),70.0% calc(100% - 0.0px),66.7% calc(100% - 6.5px),63.3% calc(100% - 6.1px),60.0% calc(100% - 10.6px),56.7% calc(100% - 10.3px),53.3% calc(100% - 12.0px),50.0% calc(100% - 7.4px),46.7% calc(100% - 9.2px),43.3% calc(100% - 12.0px),40.0% calc(100% - 12.0px),36.7% calc(100% - 12.0px),33.3% calc(100% - 12.0px),30.0% calc(100% - 6.2px),26.7% calc(100% - 9.7px),23.3% calc(100% - 10.9px),20.0% calc(100% - 8.2px),16.7% calc(100% - 2.0px),13.3% calc(100% - 6.9px),10.0% calc(100% - 6.5px),6.7% calc(100% - 9.4px),3.3% calc(100% - 12.0px),0.0% calc(100% - 12.0px));--rag2:polygon(0 0,100% 0,100.0% calc(100% - 6.0px),97.1% calc(100% - 4.2px),94.1% calc(100% - 0.0px),91.2% calc(100% - 5.2px),88.2% calc(100% - 0.0px),85.3% calc(100% - 0.0px),82.4% calc(100% - 5.7px),79.4% calc(100% - 0.0px),76.5% calc(100% - 0.8px),73.5% calc(100% - 2.4px),70.6% calc(100% - 0.0px),67.6% calc(100% - 0.0px),64.7% calc(100% - 2.9px),61.8% calc(100% - 2.2px),58.8% calc(100% - 5.4px),55.9% calc(100% - 0.5px),52.9% calc(100% - 0.0px),50.0% calc(100% - 0.0px),47.1% calc(100% - 0.1px),44.1% calc(100% - 6.2px),41.2% calc(100% - 7.4px),38.2% calc(100% - 11.4px),35.3% calc(100% - 9.7px),32.4% calc(100% - 13.0px),29.4% calc(100% - 7.3px),26.5% calc(100% - 4.3px),23.5% calc(100% - 6.8px),20.6% calc(100% - 10.0px),17.6% calc(100% - 8.9px),14.7% calc(100% - 3.0px),11.8% calc(100% - 0.0px),8.8% calc(100% - 0.0px),5.9% calc(100% - 0.0px),2.9% calc(100% - 4.4px),0.0% calc(100% - 0.1px))}
+body{background:linear-gradient(rgba(217,225,236,.55),rgba(217,225,236,.55)),var(--txp) 0 0/256px,var(--desk)}
+.nav,.nav.stuck{background:linear-gradient(rgba(217,225,236,.55),rgba(217,225,236,.55)),var(--txp) 0 0/256px,var(--desk);border-color:transparent}
+.sec{padding:12px 0}
+.panel{background:var(--soft) 0 0/256px,var(--sheet);border-radius:0;clip-path:var(--rag1);padding:48px 16px 60px}
+.sec:nth-of-type(odd) .panel{clip-path:var(--rag2)}
+.eyebrow{border:0;border-radius:0;box-shadow:none;background:var(--txp) 0 0/200px,var(--tape);color:#3A3110;font-size:13px;letter-spacing:.02em;padding:8px 20px;rotate:-1.6deg;
+  clip-path:polygon(0 0,3px 12%,0 25%,3px 37%,0 50%,3px 62%,0 75%,3px 87%,0 100%,100% 100%,calc(100% - 3px) 87%,100% 75%,calc(100% - 3px) 62%,100% 50%,calc(100% - 3px) 37%,100% 25%,calc(100% - 3px) 12%,100% 0)}
+.eyebrow .dot{display:none}
+.lede,.story p{color:#4B5058}.lede{font-size:16px}
+.ss-lab,.sc .st,.wo-ex span{font-size:13px}
+
+/* hero */
+.hero{background:var(--soft) 0 0/256px,var(--sheet);border:0;border-radius:6px 6px 0 0;padding:0 16px 34px;clip-path:var(--rag2)}
+.hero::before,.logo-tile{display:none}
+.hero h1{position:relative;margin:0 -16px 12px;font-size:clamp(34px,10vw,84px);display:grid;gap:clamp(142px,41vw,250px);background:url(media/ph-alarm.webp) 42% 58%/auto 118% no-repeat #cfc6bd;overflow:hidden}
+.hero h1::after{content:"";position:absolute;inset:0;box-shadow:inset 0 0 40px rgba(20,24,40,.35);pointer-events:none}
+.js .anim h1 .fx{opacity:1;transform:none;animation:none}
+.hero h1 .l{position:relative;z-index:2;color:var(--ink);padding:24px 12px 26px;filter:drop-shadow(0 7px 6px rgba(14,20,40,.45))}
+.hero h1 .l+.l{padding:26px 12px 4px;margin-bottom:-2px;filter:drop-shadow(0 -6px 6px rgba(14,20,40,.4))}
+.hero h1 .l::before,.hero h1 .l::after{content:"";position:absolute;inset:-60px 0 0;z-index:-1;background:var(--soft) 0 0/256px,var(--sheet);clip-path:var(--cut-a)}
+.hero h1 .l::after{z-index:-2;inset:-60px 0 -5px;background:#fff}
+.hero h1 .l+.l::before{inset:0 0 -60px;clip-path:var(--cut-b)}
+.hero h1 .l+.l::after{inset:-5px 0 -60px;clip-path:var(--cut-b)}
+.hero .lede{margin-bottom:18px;line-height:1.5}
+.btn{min-height:52px}.btn-lg{padding:15px 26px}
+.hero .btn-row{flex-direction:column;gap:10px}
+.hero .btn-row .btn{width:100%;text-align:center}
+.btn-blue{background:var(--txp) 0 0/220px,var(--blue);box-shadow:0 3px 0 var(--blue-d),0 14px 18px -10px rgba(16,40,96,.6)}
+.btn-blue:active{translate:0 2px}
+.split-stage{margin-top:22px;border-radius:4px;background:repeating-linear-gradient(transparent 0 33px,rgba(29,109,245,.14) 33px 34px),var(--txp) 0 0/256px,#fff;box-shadow:0 2px 0 rgba(16,18,22,.06),0 18px 22px -16px rgba(16,24,48,.55)}
+/* paper pieces */
+.pc-l,.ins-part.p,.sep .tok.pre-tok{background:var(--txp) 0 0/180px,var(--pre-bg)}
+.pc-r,.pc-w,.ins-part.s,.sep .tok.stem{background:var(--txp) 0 0/180px,var(--stem-bg)}
+.pair,.stem,.hole,.ghost{filter:drop-shadow(0 4px 3px rgba(16,24,48,.28))}
+
+.card,.builder,.quiz,.sm,.sc,.pchip,.cheat li,.wheel-out{box-shadow:0 1px 0 rgba(16,18,22,.05),0 12px 14px -11px rgba(16,24,48,.42)}
+.pchip,.sc{border-color:#D5DAE3;min-height:52px}
+.wheel-out,.spl-rail{background:linear-gradient(rgba(238,242,248,.55),rgba(238,242,248,.55)),var(--txp) 0 0/256px,#EEF2F8}
+.tip{background:var(--txp) 0 0/200px,#FFE9A8;border-radius:3px;border:0;color:#4A3500;rotate:-.7deg;box-shadow:0 14px 16px -12px rgba(80,56,0,.5)}
+
+/* the window: nothing happens until the last word lands */
+.win{appearance:none;border:0;padding:0;background:none;display:block;width:min(100%,340px);margin:4px auto 0;cursor:pointer;color:inherit}
+.win-f{position:relative;display:block;width:76%;margin:0 auto;aspect-ratio:1/1;perspective:760px;background:#fff;padding:12px;box-shadow:0 0 0 1px #C8CFDA,0 22px 22px -16px rgba(16,24,48,.6)}
+.win-f::after{content:"";position:absolute;left:-7%;right:-7%;bottom:-16px;height:16px;background:var(--txp) 0 0/200px,#fff;box-shadow:0 0 0 1px #C8CFDA,0 10px 12px -5px rgba(16,24,48,.5)}
+.win-v{position:absolute;inset:12px;overflow:hidden;box-shadow:inset 0 8px 14px rgba(10,20,40,.4)}
+.win-v img{width:100%;height:100%;object-fit:cover}
+.sash{position:absolute;top:12px;bottom:12px;width:calc(50% - 12px);background:linear-gradient(#fff,#fff) 50% 46%/100% 9px no-repeat,linear-gradient(118deg,transparent 30%,rgba(255,255,255,.55) 31% 44%,transparent 45%),rgba(176,196,216,.94);border:9px solid #fff;box-shadow:inset 0 0 0 1px #B9C2CF,0 0 0 1px #B9C2CF;backface-visibility:visible}
+.sash.a{left:12px;transform-origin:0 50%;transform:rotateY(-104deg)}
+.sash.b{right:12px;transform-origin:100% 50%;transform:rotateY(104deg)}
+.sash.a::after{content:"";position:absolute;right:-6px;top:48%;width:5px;height:22px;border-radius:3px;background:#8791A0}
+.win-s{display:flex;justify-content:center;align-items:center;gap:8px;margin-top:34px;font:600 clamp(15px,4.3vw,18px)/1.3 var(--mono);white-space:nowrap}
+.win-s .hole::before{inset:2px}
+
+@media (min-width:760px){
+  .panel{padding:76px 40px 90px}
+  .hero{padding:0 40px 60px}
+  .hero{container-type:inline-size}
+  .hero h1{width:calc(100cqw + 80px);margin-inline:calc(50% - 50cqw - 40px) 0;background-size:cover;background-position:50% 62%}
+  .hero .btn-row{flex-direction:row}.hero .btn-row .btn{width:auto}
+  .hero .lede{font-size:18px}
+}
+@media (max-width:520px){.lede{line-height:1.55}}
+@media (max-width:619px){.sc{flex-basis:calc((100% - 18px)/3)}}
+/* end: style */
+</style>
+<script src="assets/gsap-bundle.min.js" defer></script>
 </head>
 <body>
 <script>document.documentElement.classList.add('js');</script>
@@ -727,7 +920,7 @@ ul{margin:0;padding:0;list-style:none;}
       Stellas
     </a>
     <div class="nav-links">
-      <a href="#wheel">Prefixes</a> <a href="#split">How it snaps</a> <a href="#sort">Which ones snap</a> <a href="#test">Quiz</a>
+      <a href="#wheel">Prefixes</a> <a href="#split">How it tears</a> <a href="#sort">Which ones tear</a> <a href="#test">Test</a>
     </div>
     
   </div>
@@ -749,14 +942,15 @@ ul{margin:0;padding:0;list-style:none;}
           </svg>
         </div>
         <h1>
-          <span class="l fx" data-fx="1">A German verb</span> <span class="l thin fx" data-fx="2">snaps in half</span>
+          <span class="l fx" data-fx="1">A German verb</span> <span class="l thin fx" data-fx="2">tears in half</span>
         </h1>
-        <p class="lede fx" data-fx="3">The prefix breaks off and flies to the end of the sentence. Sometimes twenty words later. Let's see which prefixes do it, which don't, and what happens in the Perfekt.</p>
+        <p class="lede fx" data-fx="3">The prefix breaks off and flies to the end of the sentence. Sometimes twenty words later. Here's which prefixes do it, which don't, and what happens in the Perfekt.</p>
         <div class="btn-row fx" data-fx="4" style="justify-content:center">
-          <a class="btn btn-blue btn-lg" href="#hook">Start the guide</a> <a class="btn btn-ghost btn-lg" href="#test">Straight to the quiz</a>
+          <a class="btn btn-blue btn-lg" href="#hook">Start the guide</a> <a class="btn btn-ghost btn-lg" href="#test">Skip to the test</a>
         </div>
 
         <div class="split-stage fx" data-fx="5" id="stage">
+          <button class="ss-re" id="ssRe" type="button" aria-label="Again"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 4v6h6"/><path d="M4.6 14.5A8 8 0 1 0 6 7.2L4 10"/></svg></button>
           <div class="ss-lab" id="ssLab">Infinitive</div>
           <div class="ss-line" id="ssLine"></div>
           <div class="ss-ru" id="ssRu"></div>
@@ -772,23 +966,23 @@ ul{margin:0;padding:0;list-style:none;}
     <div class="panel">
       <div class="inner stack-lg">
         <div class="stack center rv">
-          <span class="eyebrow"><i class="dot"></i>Where it all begins</span>
-          <h2>Making the window on</h2>
+          <span class="eyebrow"><i class="dot"></i>How it all starts</span>
+          <h2>Make the window on</h2>
         </div>
 
         <div class="story rv" style="--i:1;margin:0 auto">
-          <p>I had a German neighbor. The neighbor talked fast.</p>
-          <p>One day he said: <span class="de">Ich mache das Fenster…</span> and went silent. I wait. He looks at me.</p>
-          <p>I say, what. He says, <span class="de">auf</span>. I say, auf what. He says, <span class="de">ich mache das Fenster auf</span>.</p>
-          <p>I go for the dictionary. The dictionary says: machen, to make. Auf, on.</p>
-          <p class="beat">“Making the window on.” Great.</p>
+          <p>I had a German neighbor. He talked fast.</p>
+          <p>One day he said: <span class="de">Ich mache das Fenster…</span> and went quiet. I wait. He looks at me.</p>
+          <p>What, I say. He says, <span class="de">auf</span>. What auf, I say. He says, <span class="de">ich mache das Fenster auf</span>.</p>
+          <p>I dig through the dictionary. It says: machen, to make. Auf, on.</p>
+          <p class="beat">“Make the window on.” Great.</p>
         </div>
 
-        <p class="lede rv" style="--i:2;margin:0 auto"><b>aufmachen</b> means “to open.” One word, one meaning. Germans just tear it in half and hurl the second half to the end of the sentence.</p>
+        <p class="lede rv" style="--i:2;margin:0 auto"><b>aufmachen</b> means “to open.” One word, one meaning. Germans just rip it in half and toss the other half to the end of the sentence.</p>
 
         <div class="tip rv" style="--i:3;max-width:640px;margin:0 auto">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 8h.01M11 12h1v4h1"/></svg>
-          <div>So the dictionary is useless until you've heard them out. The meaning of the verb lives in the last word of the sentence.</div>
+          <div>So the dictionary is useless until you hear the sentence out. The verb's meaning lives in the last word. You know the feeling: “Turn the light… off.”</div>
         </div>
       </div>
     </div>
@@ -802,8 +996,8 @@ ul{margin:0;padding:0;list-style:none;}
       <div class="inner stack-lg">
         <div class="stack center rv">
           <span class="eyebrow"><i class="dot"></i>The prefix decides</span>
-          <h2>One root.<br><span class="thin">Ten verbs</span></h2>
-          <p class="lede">Take <span class="de">machen</span>, “to make, to do.” The prefix doesn't fine-tune the meaning, it changes it completely. Like up, off and out after an English verb. Tap away.</p>
+          <h2>One stem.<br><span class="thin">Ten verbs</span></h2>
+          <p class="lede">Take <span class="de">machen</span>, “to make, to do.” The prefix doesn't fine-tune the meaning, it replaces it. Tap away.</p>
         </div>
 
         <div class="wheel rv" style="--i:1">
@@ -823,7 +1017,7 @@ ul{margin:0;padding:0;list-style:none;}
         <div class="stack center rv">
           <span class="eyebrow"><i class="dot"></i>Mechanics</span>
           <h2>Where the prefix<br><span class="thin">flies off to</span></h2>
-          <p class="lede">In the dictionary the verb is whole. In a sentence it's torn, like turn the light off. The root gets conjugated, the prefix moves to the very end. Hit “next” and watch.</p>
+          <p class="lede">In the dictionary the verb is whole. In a sentence it's torn. The stem gets conjugated, the prefix moves to the very end. Tap the arrow and watch.</p>
         </div>
 
         <div class="builder rv" style="--i:1" id="builder">
@@ -855,7 +1049,7 @@ ul{margin:0;padding:0;list-style:none;}
         <div class="stack center rv">
           <span class="eyebrow"><i class="dot"></i>The list</span>
           <h2>Which prefixes<br><span class="thin">break off</span></h2>
-          <p class="lede">No need to cram them. You have ears: a separable prefix is always stressed. Tap any of them and I'll show you its group.</p>
+          <p class="lede">No need to cram them. Use your ear: a separable prefix is always stressed. Tap any one to see its group.</p>
         </div>
 
         <div class="rv" style="--i:1">
@@ -867,7 +1061,7 @@ ul{margin:0;padding:0;list-style:none;}
 
         <div class="stack center rv" style="--i:2">
           <h3>The ear test</h3>
-          <p class="lede">If the stress falls on the prefix, it breaks off. If it's on the root, the prefix stays put. The rule always works.</p>
+          <p class="lede">Stress on the prefix: it breaks off. Stress on the stem: it stays put. You can rely on this one.</p>
         </div>
 
         <div class="stress rv" style="--i:3">
@@ -880,8 +1074,8 @@ ul{margin:0;padding:0;list-style:none;}
           <div class="sm u on" id="sm2">
             <div class="sm-word">ver<b>STÉH</b>en</div>
             <div class="sm-bars" data-bars="9,34,8"></div>
-            <div class="tagline">stress on the root</div>
-            <div class="verdict">→ doesn't break off: ich verstehe</div>
+            <div class="tagline">stress on the stem</div>
+            <div class="verdict">→ stays put: ich verstehe</div>
           </div>
         </div>
       </div>
@@ -895,9 +1089,9 @@ ul{margin:0;padding:0;list-style:none;}
     <div class="panel">
       <div class="inner stack-lg">
         <div class="stack center rv">
-          <span class="eyebrow"><i class="dot"></i>Insertion</span>
+          <span class="eyebrow"><i class="dot"></i>The insert</span>
           <h2>ge- and zu- squeeze<br><span class="thin">into the middle</span></h2>
-          <p class="lede">Here's the second surprise. With a normal verb <span class="de">ge-</span> stands in front. With a separable one it squeezes in between the prefix and the root.</p>
+          <p class="lede">Surprise number two. A regular verb takes <span class="de">ge-</span> up front. In a separable verb it squeezes in between the prefix and the stem.</p>
         </div>
 
         <div class="center-row rv" style="--i:1">
@@ -924,7 +1118,7 @@ ul{margin:0;padding:0;list-style:none;}
               <div class="de">an·rufen → ich habe dich an<b>ge</b>rufen</div>
               <div class="ru">I called you.</div>
             </div>
-            <p style="font-size:13.8px;color:var(--muted);margin-top:11px;line-height:1.55">ge- is inside. Not “geanrufen”: there's no such word.</p>
+            <p style="font-size:13.8px;color:var(--muted);margin-top:11px;line-height:1.55">ge- goes inside. There is no such word as “geanrufen.”</p>
           </div>
           <div class="card">
             <h4 style="margin-bottom:10px;color:#5a3fa8">Inseparable</h4>
@@ -932,7 +1126,7 @@ ul{margin:0;padding:0;list-style:none;}
               <div class="de">verstehen → ich habe verstanden</div>
               <div class="ru">I understood.</div>
             </div>
-            <p style="font-size:13.8px;color:var(--muted);margin-top:11px;line-height:1.55">No ge- at all. Not in front, not inside. The prefix has already taken that spot.</p>
+            <p style="font-size:13.8px;color:var(--muted);margin-top:11px;line-height:1.55">No ge- at all. Not in front, not inside. The prefix already took that spot.</p>
           </div>
         </div>
       </div>
@@ -948,12 +1142,12 @@ ul{margin:0;padding:0;list-style:none;}
         <div class="stack center rv">
           <span class="eyebrow"><i class="dot"></i>The return</span>
           <h2>The prefix<br><span class="thin">comes back</span></h2>
-          <p class="lede">In a subordinate clause the verb goes to the end anyway. There's nothing left to tear apart, so the prefix sticks back on. Same thing after a modal verb.</p>
+          <p class="lede">In a subordinate clause the verb goes to the end anyway. Nothing left to tear, so the prefix sticks back on. Same story after a modal verb.</p>
         </div>
 
         <div class="center-row rv" style="--i:1">
           <div class="seg2" id="boomTabs">
-            <button class="on" data-bm="0">Main clause</button>
+            <button class="on" data-bm="0">Plain</button>
             <button data-bm="1">With weil</button>
             <button data-bm="2">With müssen</button>
           </div>
@@ -974,8 +1168,8 @@ ul{margin:0;padding:0;list-style:none;}
     <div class="panel">
       <div class="inner stack-lg">
         <div class="stack center rv">
-          <span class="eyebrow"><i class="dot"></i>Pitfalls</span>
-          <h2>Four mistakes<br><span class="thin">everybody makes</span></h2>
+          <span class="eyebrow"><i class="dot"></i>Traps</span>
+          <h2>Four mistakes<br><span class="thin">everyone makes</span></h2>
         </div>
 
         <div class="grid g2 rv" style="--i:1">
@@ -983,22 +1177,22 @@ ul{margin:0;padding:0;list-style:none;}
             <h4 style="margin-bottom:12px">Leaving the verb whole</h4>
             <div class="ml ml-bad"><span class="s">✗</span><span>Ich aufstehe um sieben.</span></div>
             <div class="ml ml-good"><span class="s">✓</span><span>Ich stehe um sieben auf.</span></div>
-            <p class="small" style="margin-top:11px;color:var(--muted)">In a main clause the verb has to fall apart. It's only whole in the dictionary.</p>
+            <p class="small" style="margin-top:11px;color:var(--muted)">In a main clause the conjugated verb has to split. It stays whole in the dictionary, after weil and after müssen.</p>
           </div>
           <div class="card">
             <h4 style="margin-bottom:12px">Putting ge- in front</h4>
             <div class="ml ml-bad"><span class="s">✗</span><span>Ich habe dich geanrufen.</span></div>
             <div class="ml ml-good"><span class="s">✓</span><span>Ich habe dich angerufen.</span></div>
-            <p class="small" style="margin-top:11px;color:var(--muted)">ge- always squeezes in between the prefix and the root.</p>
+            <p class="small" style="margin-top:11px;color:var(--muted)">In a separable verb, ge- always squeezes in between the prefix and the stem.</p>
           </div>
           <div class="card">
-            <h4 style="margin-bottom:12px">Tearing it apart in a subordinate clause</h4>
+            <h4 style="margin-bottom:12px">Tearing it in a subordinate clause</h4>
             <div class="ml ml-bad"><span class="s">✗</span><span>…, weil ich stehe um sieben auf.</span></div>
             <div class="ml ml-good"><span class="s">✓</span><span>…, weil ich um sieben aufstehe.</span></div>
-            <p class="small" style="margin-top:11px;color:var(--muted)">After weil, dass, wenn the verb puts itself back together and goes to the end in one piece.</p>
+            <p class="small" style="margin-top:11px;color:var(--muted)">After weil, dass, wenn the verb snaps back together and goes to the end in one piece.</p>
           </div>
           <div class="card">
-            <h4 style="margin-bottom:12px">Tearing it apart after a modal</h4>
+            <h4 style="margin-bottom:12px">Tearing it after a modal</h4>
             <div class="ml ml-bad"><span class="s">✗</span><span>Ich muss um sieben stehe auf.</span></div>
             <div class="ml ml-good"><span class="s">✓</span><span>Ich muss um sieben aufstehen.</span></div>
             <p class="small" style="margin-top:11px;color:var(--muted)">The infinitive after a modal verb is always whole.</p>
@@ -1015,9 +1209,9 @@ ul{margin:0;padding:0;list-style:none;}
     <div class="panel">
       <div class="inner stack-lg">
         <div class="stack center rv">
-          <span class="eyebrow"><i class="dot"></i>Check</span>
+          <span class="eyebrow"><i class="dot"></i>Test</span>
           <h2>Six questions</h2>
-          <p class="lede">Get one wrong and we'll tell you why right away.</p>
+          <p class="lede">Get one wrong and you'll see why right away.</p>
         </div>
         <div class="quiz rv" style="--i:1" id="quiz">
           <div class="q-bar"><i id="qBar"></i></div>
@@ -1034,17 +1228,17 @@ ul{margin:0;padding:0;list-style:none;}
     <div class="panel">
       <div class="inner stack-lg">
         <div class="stack center rv">
-          <span class="eyebrow"><i class="dot"></i>Summary</span>
+          <span class="eyebrow"><i class="dot"></i>Wrap-up</span>
           <h2>Cheat sheet</h2>
         </div>
         <ul class="cheat rv" style="--i:1">
-          <li><span class="n">1</span><div>The ear test: stress on the prefix means it <b>breaks off</b>. On the root means it <b>doesn't</b>.</div></li>
-          <li><span class="n">2</span><div>In a normal sentence the prefix moves to the very end: <code>Ich stehe um sieben auf.</code></div></li>
-          <li><span class="n">3</span><div>In the Perfekt <code>ge-</code> goes between the prefix and the root: <code>angerufen</code>, <code>aufgestanden</code>.</div></li>
-          <li><span class="n">4</span><div>Inseparable verbs have no <code>ge-</code> at all: <code>verstanden</code>, <code>bekommen</code>, <code>erzählt</code>.</div></li>
-          <li><span class="n">5</span><div>Same logic with <code>zu</code>: <code>aufzustehen</code> is one word, with zu inside.</div></li>
+          <li><span class="n">1</span><div>The ear test: stress on the prefix, it <b>breaks off</b>. On the stem, it <b>doesn't</b>.</div></li>
+          <li><span class="n">2</span><div>In a plain sentence the prefix goes to the very end: <code>Ich stehe um sieben auf.</code></div></li>
+          <li><span class="n">3</span><div>In the Perfekt <code>ge-</code> sits between the prefix and the stem: <code>angerufen</code>, <code>aufgestanden</code>.</div></li>
+          <li><span class="n">4</span><div>Inseparable verbs get no <code>ge-</code> at all: <code>verstanden</code>, <code>bekommen</code>, <code>erzählt</code>.</div></li>
+          <li><span class="n">5</span><div>Same logic with <code>zu</code>: <code>aufzustehen</code> is one word, zu goes inside.</div></li>
           <li><span class="n">6</span><div>After <b>weil, dass, wenn</b> and after a modal verb the prefix goes back to its place.</div></li>
-          <li><span class="n">7</span><div><code>durch-, über-, um-, unter-, wieder-</code> go both ways, and the meaning changes with it.</div></li>
+          <li><span class="n">7</span><div><code>durch-, über-, um-, unter-, wieder-</code> go both ways, and the meaning changes.</div></li>
         </ul>
       </div>
     </div>
@@ -1053,7 +1247,7 @@ ul{margin:0;padding:0;list-style:none;}
 
 <footer class="foot">
   <div class="wrap">
-    German grammar · a guide without the filler<br>
+    German grammar · no filler<br>
   </div>
 </footer>
 <script>
@@ -1076,7 +1270,7 @@ Array.prototype.forEach.call(hero.querySelectorAll('[data-fx]'), function(el){
 /* ---------- reveal ----------
    Observer plus a rect sweep: IntersectionObserver and rAF are both suspended
    while a document is hidden, and anything at or above the fold must end up
-   revealed – including sections the reader jumped past. */
+   revealed - including sections the reader jumped past. */
 var io = new IntersectionObserver(function(es){
   es.forEach(function(e){ if(e.isIntersecting){ e.target.classList.add('in'); io.unobserve(e.target); } });
 }, {rootMargin:'0px 0px -8% 0px', threshold:.1});
@@ -1101,41 +1295,22 @@ setTimeout(function(){ sweep(); bars(); }, 900);
 /* ---------- hero: the verb tearing itself apart ---------- */
 var HERO = [
   {inf:['auf','stehen'], rest:['Ich','stehe','um','sieben','Uhr'], ru:'I get up at seven in the morning.'},
-  {inf:['an','rufen'],   rest:['Ich','rufe','dich','morgen'],      ru:'I\'ll call you up tomorrow.'},
-  {inf:['ein','kaufen'], rest:['Wir','kaufen','am','Samstag'],     ru:'We go shopping on Saturday.'},
-  {inf:['mit','kommen'], rest:['Kommst','du','heute','Abend'],     ru:'Are you coming along with us tonight?'}
+  {inf:['an','rufen'],   rest:['Ich','rufe','dich','morgen'],      ru:'I\'ll call you tomorrow.'},
+  {inf:['ein','kaufen'], rest:['Wir','kaufen','am','Samstag'],     ru:'We\'re going shopping on Saturday.'},
+  {inf:['mit','kommen'], rest:['Kommst','du','heute','Abend'],     ru:'Are you coming along tonight?'}
 ];
 var hi = 0, ssLine = $('#ssLine'), ssRu = $('#ssRu'), ssLab = $('#ssLab');
-function heroInfinitive(){
-  var H = HERO[hi];
-  ssLab.textContent = 'The infinitive, as in the dictionary';
-  ssLine.innerHTML = '<span class="ss-w"><span class="pre" id="flyPre">' + H.inf[0] + '</span>' +
-                     '<span class="ss-w" style="padding-left:0">' + H.inf[1] + '</span></span>';
-  ssRu.textContent = '';
-}
+var SS_LAB = ['Infinitive, as in the dictionary', 'In a sentence, torn in two'];
 function heroSentence(){
   var H = HERO[hi];
-  ssLab.textContent = 'In a sentence, torn in half';
+  ssLab.textContent = SS_LAB[1];
   ssLine.innerHTML = H.rest.map(function(w){ return '<span class="ss-w">' + w + '</span>'; }).join('') +
                      '<span class="pre">' + H.inf[0] + '</span>' +
                      (H.rest[0] === 'Kommst' ? '<span class="ss-w">?</span>' : '<span class="ss-w">.</span>');
   ssRu.textContent = H.ru;
 }
-function heroCycle(){
-  heroInfinitive();
-  if(RM){ setTimeout(heroSentence, 10); return; }
-  setTimeout(function(){
-    var pre = $('#flyPre');
-    if(pre){
-      var stage = $('#stage');
-      pre.style.setProperty('--dx', Math.min(190, (stage ? stage.offsetWidth : 320) * 0.4) + 'px');
-      pre.classList.add('fly');
-    }
-    setTimeout(heroSentence, 1500);
-  }, 1200);
-}
-heroCycle();
-if(!RM) setInterval(function(){ hi = (hi + 1) % HERO.length; heroCycle(); }, 6200);
+heroSentence();
+var TRENN = window.TRENN = {hero:HERO, lab:SS_LAB}; /* the polish script animates from this data */
 
 /* ---------- prefix wheel ---------- */
 var WHEEL = [
@@ -1144,7 +1319,7 @@ var WHEEL = [
   {p:'an',     w:'anmachen',     ru:'to turn on',       ex:'Mach das Licht an!',          tr:'Turn on the light!'},
   {p:'aus',    w:'ausmachen',    ru:'to turn off',      ex:'Mach den Fernseher aus.',     tr:'Turn off the TV.'},
   {p:'mit',    w:'mitmachen',    ru:'to take part',    ex:'Machst du beim Kurs mit?',    tr:'Are you taking part in the course?'},
-  {p:'weiter', w:'weitermachen', ru:'to go on',     ex:'Wir machen morgen weiter.',   tr:'We\'ll go on tomorrow.'},
+  {p:'weiter', w:'weitermachen', ru:'to continue',     ex:'Wir machen morgen weiter.',   tr:'We\'ll continue tomorrow.'},
   {p:'ab',     w:'abmachen',     ru:'to agree on', ex:'Wir haben das so abgemacht.', tr:'That\'s what we agreed on.'},
   {p:'fertig', w:'fertigmachen', ru:'to finish',     ex:'Ich mache den Bericht fertig.', tr:'I\'m finishing the report.'},
   {p:'sauber', w:'saubermachen', ru:'to clean',        ex:'Sie macht die Küche sauber.', tr:'She\'s cleaning the kitchen.'},
@@ -1171,32 +1346,32 @@ drawWheel(0);
 
 /* ---------- splitter ---------- */
 var SPL = [
-  {tab:'aufstehen', goal:'I get up at seven in the morning', ru:'Ich stehe um sieben Uhr auf.', steps:[
+  {tab:'aufstehen', goal:'I get up at seven', ru:'Ich stehe um sieben Uhr auf.', steps:[
     {t:'aufstehen', c:'', n:'<strong>In the dictionary the verb is whole.</strong> auf + stehen. The prefix is glued to the front.'},
-    {t:'Ich', c:'', n:'<strong>Who.</strong> The subject is in first place, as usual.'},
-    {t:'stehe', c:'stem', n:'<strong>Only the root gets conjugated.</strong> stehen → stehe. The prefix takes no part in it at all.'},
+    {t:'Ich', c:'', n:'<strong>Who.</strong> The subject comes first, as usual.'},
+    {t:'stehe', c:'stem', n:'<strong>Only the stem is conjugated.</strong> stehen → stehe. The prefix takes no part in it.'},
     {t:'um sieben Uhr', c:'', n:'<strong>Everything else.</strong> Time, place, objects go here.'},
-    {t:'auf', c:'pre-tok', n:'<strong>And only now the prefix.</strong> It waited until the very end. Until you hear it, you don\'t know which verb it is.'}
+    {t:'auf', c:'pre-tok', n:'<strong>And only now the prefix.</strong> It waited until the very end. Until you hear it, you don\'t know which verb this is.'}
   ]},
-  {tab:'anrufen', goal:'I\'ll call you up tomorrow', ru:'Ich rufe dich morgen an.', steps:[
-    {t:'anrufen', c:'', n:'<strong>an + rufen.</strong> rufen is “to shout for,” anrufen is “to call on the phone.”'},
+  {tab:'anrufen', goal:'I\'ll call you tomorrow', ru:'Ich rufe dich morgen an.', steps:[
+    {t:'anrufen', c:'', n:'<strong>an + rufen.</strong> rufen is “to call out,” anrufen is “to phone.” English squeezes both into “call.”'},
     {t:'Ich', c:'', n:'<strong>Who.</strong>'},
-    {t:'rufe', c:'stem', n:'<strong>The root gets conjugated and goes second.</strong> Position 2 is the iron rule of German.'},
-    {t:'dich morgen', c:'', n:'<strong>Whom and when.</strong> The object and the time.'},
-    {t:'an', c:'pre-tok', n:'<strong>The prefix closes the sentence.</strong> Without it, this would be “I\'ll shout for you tomorrow.” A different verb.'}
+    {t:'rufe', c:'stem', n:'<strong>The stem is conjugated and goes second.</strong> Position 2 is an iron rule of German.'},
+    {t:'dich morgen', c:'', n:'<strong>Whom and when.</strong> Object and time.'},
+    {t:'an', c:'pre-tok', n:'<strong>The prefix closes the sentence.</strong> Without it you\'d be shouting for someone tomorrow. A different verb.'}
   ]},
-  {tab:'fernsehen', goal:'He watches TV every night', ru:'Er sieht jeden Abend fern.', steps:[
-    {t:'fernsehen', c:'', n:'<strong>fern + sehen.</strong> Literally “to see far.” Which is exactly what tele-vision means.'},
+  {tab:'fernsehen', goal:'He watches TV every evening', ru:'Er sieht jeden Abend fern.', steps:[
+    {t:'fernsehen', c:'', n:'<strong>fern + sehen.</strong> Literally “to see far.” That\'s “to watch TV.” Tele-vision, same idea.'},
     {t:'Er', c:'', n:'<strong>Who.</strong>'},
-    {t:'sieht', c:'stem', n:'<strong>sehen → sieht.</strong> The root even changes its vowel. The prefix doesn\'t care.'},
+    {t:'sieht', c:'stem', n:'<strong>sehen → sieht.</strong> The stem changes its vowel too. The prefix couldn\'t care less.'},
     {t:'jeden Abend', c:'', n:'<strong>When.</strong>'},
-    {t:'fern', c:'pre-tok', n:'<strong>fern goes to the end.</strong> A German gets the meaning of the verb in the last word.'}
+    {t:'fern', c:'pre-tok', n:'<strong>fern goes to the end.</strong> A German gets the verb\'s meaning with the last word.'}
   ]},
-  {tab:'verstehen', goal:'I don\'t understand you, and nothing snaps here', ru:'Ich verstehe dich nicht.', steps:[
-    {t:'verstehen', c:'', n:'<strong>ver + stehen.</strong> It looks just like aufstehen. But ver- is inseparable.'},
+  {tab:'verstehen', goal:'I don\'t understand you, and nothing tears here', ru:'Ich verstehe dich nicht.', steps:[
+    {t:'verstehen', c:'', n:'<strong>ver + stehen.</strong> Looks just like aufstehen. But ver- is inseparable.'},
     {t:'Ich', c:'', n:'<strong>Who.</strong>'},
-    {t:'verstehe', c:'stem', n:'<strong>The verb stayed whole.</strong> The whole word gets conjugated, prefix and all.'},
-    {t:'dich nicht', c:'', n:'<strong>And that\'s it.</strong> There\'s nothing to wait for at the end: you\'ve already heard the full verb.'}
+    {t:'verstehe', c:'stem', n:'<strong>The verb stayed whole.</strong> The entire word is conjugated, prefix included.'},
+    {t:'dich nicht', c:'', n:'<strong>That\'s it.</strong> Nothing to wait for at the end. You\'ve already heard the whole verb.'}
   ]}
 ];
 var sTab = 0, sStep = 0, sAuto = null;
@@ -1226,7 +1401,7 @@ function paintSpl(){
   Array.prototype.forEach.call(splRail.children, function(el, i){
     el.classList.toggle('on', i <= sStep);
     el.classList.toggle('hi', i === sStep);
-    /* step 0 is the dictionary form – fade it once the sentence starts */
+    /* step 0 is the dictionary form - fade it once the sentence starts */
     el.classList.toggle('dim', i === 0 && sStep > 0);
   });
   Array.prototype.forEach.call(splDots.children, function(el, i){ el.classList.toggle('on', i === sStep); });
@@ -1236,12 +1411,14 @@ function paintSpl(){
   splPrev.disabled = sStep === 0;
   splNext.disabled = sStep === S.steps.length - 1;
   splFinal.classList.toggle('on', sStep === S.steps.length - 1);
+  if(TRENN.paint) TRENN.paint(S, sStep);
 }
 function goSpl(n){ sStep = Math.max(0, Math.min(SPL[sTab].steps.length - 1, n)); paintSpl(); }
 function setSTab(n){ clearInterval(sAuto); sAuto = null; sTab = n; sStep = 0; buildSpl(); paintSpl(); }
 splNext.addEventListener('click', function(){ clearInterval(sAuto); sAuto = null; goSpl(sStep + 1); });
 splPrev.addEventListener('click', function(){ clearInterval(sAuto); sAuto = null; goSpl(sStep - 1); });
 setSTab(0);
+TRENN.repaint = paintSpl;
 var bio = new IntersectionObserver(function(es){
   es.forEach(function(e){
     if(e.isIntersecting && !RM){
@@ -1262,7 +1439,7 @@ var PREF = [
   ['be','u'],['emp','u'],['ent','u'],['er','u'],['ge','u'],['miss','u'],['ver','u'],['zer','u'],
   ['durch','b'],['über','b'],['um','b'],['unter','b'],['wieder','b'],['voll','b']
 ];
-var LAB = {t:'separable', u:'inseparable', b:'goes both ways'};
+var LAB = {t:'separable', u:'inseparable', b:'both ways'};
 var sorter = $('#sorter');
 PREF.forEach(function(p){
   var b = document.createElement('button');
@@ -1276,7 +1453,7 @@ PREF.forEach(function(p){
 function bars(){
   document.querySelectorAll('.sm-bars:not([data-done])').forEach(function(el){
     var r = el.getBoundingClientRect(), h = window.innerHeight || 800;
-    if(r.top > h * 0.95) return;
+    if(!RM && r.top > h * 0.95) return;
     el.setAttribute('data-done', '1');
     var vals = el.getAttribute('data-bars').split(',');
     el.innerHTML = vals.map(function(){ return '<i style="height:6px"></i>'; }).join('');
@@ -1290,12 +1467,12 @@ function bars(){
 var INS = [
   {pre:'an', mid:'ge', stem:'rufen→rufen', parts:['an','ge','rufen'],
    before:'an + rufen', after:'angerufen',
-   n0:'<b>The Perfekt of anrufen.</b> Prefix an-, root rufen. Where will ge- go?',
-   n1:'<b>Between them.</b> an<b>ge</b>rufen. Not “geanrufen”: there\'s no such word.'},
+   n0:'<b>The Perfekt of anrufen.</b> Prefix an-, stem rufen. Where does ge- go?',
+   n1:'<b>Right between them.</b> an<b>ge</b>rufen. There is no such word as “geanrufen.”'},
   {pre:'auf', mid:'zu', stem:'stehen', parts:['auf','zu','stehen'],
    before:'auf + stehen', after:'aufzustehen',
-   n0:'<b>A phrase with zu.</b> “Ich habe keine Lust …” Where does zu end up?',
-   n1:'<b>Inside, too.</b> auf<b>zu</b>stehen is one word, no spaces. Not “zu aufstehen.”'}
+   n0:'<b>A phrase with zu.</b> “Ich habe keine Lust …” So where does zu go?',
+   n1:'<b>Inside again.</b> auf<b>zu</b>stehen is one word, no spaces. “zu aufstehen” is wrong.'}
 ];
 var insIdx = 0, insOpen = false;
 var insRow = $('#insRow'), insNote = $('#insNote'), insBtn = $('#insBtn');
@@ -1320,11 +1497,11 @@ drawIns();
 /* ---------- boomerang ---------- */
 var BOOM = [
   {w:[['Ich',''],['stehe','joined'],['um sieben',''],['auf','pre-tok'],['.','']],
-   n:'<b>Main clause.</b> The root is in position 2, the prefix at the very end. The verb is torn apart.'},
+   n:'<b>Main clause.</b> The stem in position 2, the prefix at the very end. The verb is torn.'},
   {w:[['…, weil',''],['ich',''],['um sieben',''],['aufstehe','joined'],['.','']],
-   n:'<b>After weil the verb goes to the end in one piece.</b> There\'s nothing left to tear, so the prefix has stuck back on.'},
+   n:'<b>After weil the verb goes to the end in one piece.</b> Nothing left to tear, so the prefix is stuck back on.'},
   {w:[['Ich',''],['muss','joined'],['um sieben',''],['aufstehen','joined'],['.','']],
-   n:'<b>After a modal verb comes an infinitive.</b> And an infinitive is always whole: aufstehen, not “stehe auf.”'}
+   n:'<b>After a modal verb comes the infinitive.</b> And the infinitive is always whole: aufstehen, never “stehe auf.”'}
 ];
 var boomRow = $('#boomRow'), boomNote = $('#boomNote');
 function drawBoom(n){
@@ -1344,24 +1521,24 @@ drawBoom(0);
 
 /* ---------- quiz ---------- */
 var QS = [
-  {q:'What\'s the right way to say “I get up at seven”?', sub:'aufstehen',
+  {q:'How do you say “I get up at seven”?', sub:'aufstehen',
    o:['Ich aufstehe um sieben.','Ich stehe um sieben auf.','Ich stehe auf um sieben.'], a:1,
-   e:'The root gets conjugated and goes second, the prefix goes to the very end, <b>after</b> all the objects and details of time and place.'},
+   e:'The stem is conjugated and goes second, the prefix goes to the very end, <b>after</b> all the objects and time phrases.'},
   {q:'The Perfekt of anrufen', sub:'Ich habe dich …',
    o:['geanrufen','angerufen','anrufen gehabt'], a:1,
-   e:'With a separable verb <code>ge-</code> squeezes in between the prefix and the root: an<b>ge</b>rufen.'},
+   e:'In a separable verb <code>ge-</code> squeezes in between the prefix and the stem: an<b>ge</b>rufen.'},
   {q:'A subordinate clause with weil', sub:'Ich bin müde, weil ich um fünf …',
    o:['stehe auf','aufstehe','auf stehe'], a:1,
-   e:'After weil the verb goes to the end in one piece and the prefix returns to its place. There\'s nothing to tear apart.'},
+   e:'After weil the verb goes to the end in one piece and the prefix returns to its place. Nothing to tear.'},
   {q:'After a modal verb', sub:'Ich muss früh …',
    o:['aufstehen','stehe auf','auf stehen'], a:0,
-   e:'After müssen comes an infinitive, and an infinitive is always whole and written as one word.'},
-  {q:'Which verb does NOT come apart?', sub:'',
+   e:'After müssen comes the infinitive, and the infinitive is always whole and written as one word.'},
+  {q:'Which verb does NOT separate?', sub:'',
    o:['aufstehen','anrufen','verstehen'], a:2,
    e:'<code>ver-</code> is an inseparable prefix, and it\'s unstressed: ver<b>STEH</b>en. Compare: <b>ÁUF</b>stehen.'},
   {q:'A phrase with zu', sub:'Ich habe keine Lust …',
    o:['zu aufstehen','aufstehen zu','aufzustehen'], a:2,
-   e:'<code>zu</code> behaves like <code>ge-</code>: it climbs inside. You get one word: auf<b>zu</b>stehen.'}
+   e:'<code>zu</code> acts just like <code>ge-</code> and squeezes inside. You get one word: auf<b>zu</b>stehen.'}
 ];
 var qi = 0, qs = 0;
 var qBody = $('#qBody'), qBar = $('#qBar');
@@ -1394,14 +1571,14 @@ function renderQ(){
 }
 function renderDone(){
   qBar.style.width = '100%';
-  var v = qs === 6 ? 'Six out of six. Prefixes don\'t fly away from you anymore.'
-        : qs >= 4 ? 'Not bad. You missed the spots where the verb had to put itself back together.'
-        : 'Still weak. Go back to the section “Where the prefix flies off to” and take the quiz again.';
+  var v = qs === 6 ? 'Six out of six. No prefix is getting away from you now.'
+        : qs >= 4 ? 'Decent. You slipped where the verb should have snapped back together.'
+        : 'Shaky so far. Go back to “Where the prefix flies off to” and retake the test.';
   qBody.innerHTML =
     '<div class="q-done"><div class="q-score">' + qs + '<small>/6</small></div>' +
     '<p class="lede" style="margin:14px auto 0">' + v + '</p>' +
     '<div class="btn-row" style="justify-content:center;margin-top:20px">' +
-      '<button class="btn btn-ghost" id="qAgain">Take it again</button>' +
+      '<button class="btn btn-ghost" id="qAgain">Try again</button>' +
       '<a class="btn btn-blue" href="#stellas">What\'s next</a>' +
     '</div></div>';
   $('#qAgain').addEventListener('click', function(){ qi = 0; qs = 0; renderQ(); });
@@ -1455,5 +1632,222 @@ document.querySelectorAll('a[href^="#"]').forEach(function(a){
 })();
 </script>
 
+<script data-polish>
+(function(){
+"use strict";
+var T = window.TRENN; if(!T) return;
+var STILL = matchMedia('(prefers-reduced-motion: reduce)').matches || !Element.prototype.animate;
+var EASE = 'cubic-bezier(.22,1,.36,1)';
+var $ = function(s, r){ return (r || document).querySelector(s); };
+var all = function(s, r){ return Array.prototype.slice.call((r || document).querySelectorAll(s)); };
+function pc(kind, text){ return '<span class="pc pc-' + kind + '">' + text + '</span>'; }
+
+/* samples an arc: sideways with ease-in-out, up and over, a little spin */
+function arc(dx, dy, lift, spin, s0){
+  var out = [];
+  for(var i = 0; i <= 16; i++){
+    var t = i / 16, e = t < .5 ? 4*t*t*t : 1 - Math.pow(-2*t + 2, 3) / 2, k = 4*e*(1 - e);
+    out.push({transform:'translate(' + dx*e + 'px,' + (dy*e - lift*k) + 'px) rotate(' + spin*Math.sin(t*Math.PI) + 'deg) scale(' + (1 + (s0 - 1)*e) + ')'});
+  }
+  return out;
+}
+/* a copy of `src` leaves its place, crosses `host` and becomes `dst` */
+function fly(host, src, dst, o, done){
+  var h = host.getBoundingClientRect(), a = src.getBoundingClientRect(), b = dst.getBoundingClientRect(), g = src.cloneNode(true);
+  var size = parseFloat(getComputedStyle(src).fontSize);
+  g.classList.add('ghost'); g.setAttribute('aria-hidden', 'true');
+  g.style.cssText = 'left:' + (a.left - h.left - host.clientLeft) + 'px;top:' + (a.top - h.top - host.clientTop) + 'px;font-size:' + size + 'px;opacity:1';
+  host.appendChild(g);
+  var an = g.animate(arc((b.left + b.right - a.left - a.right) / 2, (b.top + b.bottom - a.top - a.bottom) / 2, o.lift, o.spin || 0, parseFloat(getComputedStyle(dst).fontSize) / size), {duration:o.ms, fill:'forwards'});
+  an.onfinish = function(){ if(!g.isConnected) return; g.remove(); done(); };
+}
+function land(el){ el.animate([{transform:'scale(1.12,.86)'},{transform:'scale(.97,1.05)',offset:.5},{transform:'none'}], {duration:320, easing:'ease-out'}); }
+
+/* ---- hero: the verb tears, the prefix crosses the whole sentence ---- */
+var stage = $('#stage'), line = $('#ssLine'), ru = $('#ssRu'), lab = $('#ssLab'), hi = 0, run = 0, timers = [];
+function later(ms, f){ var id = run; timers.push(setTimeout(function(){ if(id === run) f(); }, ms)); }
+function drawHero(){
+  var H = T.hero[hi], key = H.inf[1].slice(0, 3), v = 0;
+  H.rest.forEach(function(w, i){ if(w.toLowerCase().indexOf(key) === 0) v = i; });
+  line.innerHTML = H.rest.map(function(w, i){ return i === v ? '<span class="stem">' + pc('r', w) + '</span>' : '<span class="ss-w">' + w + '</span>'; }).join('') +
+    '<span class="ss-end"><span class="hole">' + pc('l', H.inf[0]) + '</span><span class="ss-w stop">' + (v ? '.' : '?') + '</span></span>';
+  lab.textContent = T.lab[1]; ru.textContent = H.ru;
+}
+function playHero(){
+  run++; timers.forEach(clearTimeout); timers = [];
+  all('.ghost', line).forEach(function(g){ g.remove(); });
+  drawHero(); if(STILL) return;
+  var H = T.hero[hi], stem = $('.stem .pc', line), hole = $('.hole', line), pre = $('.pc', hole), words = all('.ss-w:not(.stop)', line), stop = $('.stop', line);
+  words.concat(stem, pre, stop, ru).forEach(function(e){ e.style.opacity = 0; });
+  lab.textContent = T.lab[0];
+  var pair = document.createElement('span'); pair.className = 'pair'; pair.innerHTML = pc('l', H.inf[0]) + pc('r', H.inf[1]); line.appendChild(pair);
+  var L = pair.children[0], R = pair.children[1];
+  pair.animate([{opacity:0, transform:'translate(-50%,-50%) scale(.94)'},{opacity:1, transform:'translate(-50%,-50%)'}], {duration:300, easing:EASE});
+  /* 1. the seam gives way */
+  later(850, function(){
+    L.animate([{transform:'none'},{transform:'translate(2px,0) rotate(1deg)',offset:.25},{transform:'translate(-9px,-3px) rotate(-6deg)'}], {duration:420, easing:EASE, fill:'forwards'});
+    R.animate([{transform:'none'},{transform:'translate(-2px,0) rotate(-1deg)',offset:.25},{transform:'translate(9px,3px) rotate(4deg)'}], {duration:420, easing:EASE, fill:'forwards'});
+  });
+  /* 2. the stem takes position 2, the prefix goes up and over */
+  later(1500, function(){
+    lab.textContent = T.lab[1]; hole.classList.add('open');
+    fly(line, R, stem, {lift:0, ms:560}, function(){ stem.style.opacity = 1; land(stem); });
+    fly(line, L, pre, {lift:line.offsetHeight > 90 ? 74 : 62, spin:12, ms:1500}, function(){
+      hole.classList.remove('open'); pre.style.opacity = 1; land(pre);
+      stop.style.opacity = 1; stop.animate([{opacity:0},{opacity:1}], 200);
+      ru.style.opacity = 1; ru.animate([{opacity:0, transform:'translateY(6px)'},{opacity:1, transform:'none'}], {duration:350, easing:EASE});
+    });
+    pair.remove();
+    words.forEach(function(w, i){
+      w.animate([{opacity:0, transform:'translateY(10px)'},{opacity:1, transform:'none'}], {duration:360, delay:220 + i*190, easing:EASE, fill:'both'}).onfinish = function(){ w.style.opacity = 1; };
+    });
+  });
+  /* 3. hold the result, then the next verb */
+  later(6800, function(){ if(seen && !document.hidden){ hi = (hi + 1) % T.hero.length; playHero(); } else idle = true; });
+}
+var seen = true, idle = false;
+new IntersectionObserver(function(es){ seen = es[es.length - 1].isIntersecting; if(seen && idle){ idle = false; hi = (hi + 1) % T.hero.length; playHero(); } }, {threshold:.3}).observe(stage);
+document.addEventListener('visibilitychange', function(){ if(!document.hidden && idle && seen){ idle = false; playHero(); } });
+var re = $('#ssRe'); if(re) re.addEventListener('click', function(){ idle = false; playHero(); });
+drawHero(); if(!STILL) setTimeout(playHero, 500);
+
+/* ---- walkthrough: both halves leave the dictionary form in front of you ---- */
+var rail = $('#splRail'), last = -1, lastTab = null;
+T.paint = function(S, step){
+  var tok = Array.prototype.slice.call(rail.children).filter(function(e){ return !e.classList.contains('ghost'); }), n = S.steps.length - 1;
+  var sep = S.steps[n].c === 'pre-tok', at = 0, p = sep ? S.steps[n].t : '';
+  S.steps.forEach(function(s, i){ if(s.c === 'stem') at = i; });
+  all('.ghost', rail).forEach(function(g){ g.remove(); });
+  rail.classList.toggle('sep', sep);
+  if(!$('.pc', tok[0])) tok[0].innerHTML = sep ? '<span class="pair">' + pc('l', p) + pc('r', S.steps[0].t.slice(p.length)) + '</span>' : pc('w', S.steps[0].t);
+  var L = sep && $('.pc-l', tok[0]), R = $('.pc-r', tok[0]) || $('.pc-w', tok[0]), fwd = lastTab === S && step === last + 1 && !STILL;
+  tok.forEach(function(e){ e.classList.remove('held', 'wait'); e.style.cssText = ''; });
+  /* the target keeps its place (dashed for the prefix) until the piece lands on it */
+  function go(src, dst, o, hold){
+    dst.classList.add(hold); dst.style.transition = 'none'; dst.style.transform = 'none';
+    fly(rail, src, dst, o, function(){ dst.classList.remove(hold); void dst.offsetWidth; dst.style.cssText = ''; land(dst); });
+    src.classList.add('gone');
+  }
+  if(sep) tok[n].classList.toggle('wait', step >= at && step < n);
+  R.classList.toggle('gone', step > at || (step === at && !fwd)); if(L) L.classList.toggle('gone', step >= n);
+  if(fwd && step === at){
+    if(sep) go(R, tok[at], {lift:0, ms:620}, 'held');
+    else {
+      /* an inseparable verb is pulled, does not tear, and leaves in one piece */
+      tok[at].classList.add('held');
+      R.animate([0,-7,6,-5,4,0].map(function(x, i){ return {transform:'translateX(' + x + 'px) scaleX(' + (i % 2 ? 1.05 : 1) + ')'}; }), 460).onfinish = function(){
+        tok[at].classList.remove('held'); if(last === step && lastTab === S && R.isConnected) go(R, tok[at], {lift:0, ms:700}, 'held');
+      };
+    }
+  } else if(fwd && sep && step === n) go(L, tok[n], {lift:46, spin:14, ms:1050}, 'wait');
+  last = step; lastTab = S;
+};
+T.repaint();
+
+/* ---- pieces that keep their identity while the row is rebuilt ---- */
+function rects(row){ var m = {}; all('[data-k]', row).forEach(function(e){ m[e.dataset.k] = e.getBoundingClientRect(); }); return m; }
+function shift(row, old, lift){
+  if(STILL) return;
+  all('[data-k]', row).forEach(function(e){
+    var a = old[e.dataset.k], b = e.getBoundingClientRect(), k = e.dataset.k;
+    if(!a){ e.animate([{opacity:0, transform:'translateY(' + (k === 'mid' ? -46 : 10) + 'px)'},{opacity:1, transform:'none'}], {duration:460, delay:k === 'mid' ? 140 : 60, easing:EASE, fill:'backwards'}); return; }
+    var dx = a.left - b.left, dy = a.top - b.top; if(Math.abs(dx) + Math.abs(dy) < 1) return;
+    var up = lift[k] || 0, fr = [];
+    for(var i = 0; i <= 12; i++){ var t = i / 12, q = 1 - Math.pow(1 - t, 3); fr.push({transform:'translate(' + dx*(1 - q) + 'px,' + (dy*(1 - q) - up*4*q*(1 - q)) + 'px)'}); }
+    e.style.position = 'relative'; e.style.zIndex = up ? 3 : 1;
+    e.animate(fr, {duration:up ? 760 : 520});
+  });
+}
+function live(tabs, row, mark, lift){
+  var old = {};
+  tabs.forEach(function(t){
+    if(!t) return;
+    t.addEventListener('click', function(){ old = rects(row); }, true);
+    t.addEventListener('click', function(){ mark(); shift(row, old, lift); });
+  });
+  mark();
+}
+var boom = $('#boomRow'), ins = $('#insRow');
+if(boom) live([$('#boomTabs')], boom, function(){
+  all('.bw', boom).forEach(function(b){
+    var t = b.textContent, m = /^(auf)?(steh\w+)?$/.exec(t);
+    if(t === '.'){
+      var w = document.createElement('span'), before = b.previousSibling;
+      w.className = 'tail'; b.classList.add('dot'); boom.insertBefore(w, before); w.append(before, b);
+    } else if(m && t){
+      b.className = 'bw bare'; b.innerHTML = '<span class="pair">' + (m[1] ? pc('l', m[1]) : '') + (m[2] ? pc('r', m[2]) : '') + '</span>';
+      var l = $('.pc-l', b), r = $('.pc-r', b); if(l) l.dataset.k = 'pre'; if(r) r.dataset.k = 'stem';
+    } else b.dataset.k = t;
+  });
+}, {pre:44, stem:-26});
+if(ins) live([$('#insBtn'), $('#insTabs')], ins, function(){
+  $('.p', ins).dataset.k = 'p'; $('.s', ins).dataset.k = 's';
+  var m = $('.ins-slot.on', ins); if(m) m.dataset.k = 'mid';
+}, {});
+
+/* ---- wheel: mark where the prefix ended up in the example ---- */
+var grid = $('#wheelGrid'), out = $('#wheelOut');
+function markEnd(){
+  var p = $('.wo-word .p', out), n = $('.wo-ex', out); if(!p || !n || !n.firstChild || n.firstChild.nodeType !== 3) return;
+  var t = n.firstChild, m = new RegExp('^(.* )(' + p.textContent + ')([.!?])$').exec(t.data); if(!m) return;
+  var b = document.createElement('b'); b.textContent = m[2];
+  t.data = m[1]; t.after(b, m[3]);
+}
+if(grid && out){ grid.addEventListener('click', markEnd); markEnd(); }
+})();
+/* phone, texture, photo: script */
+(function(){
+  function run(){
+    var d = document, G = window.gsap, story = d.querySelector('#hook .story');
+    var still = matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if(story){
+      var w = d.createElement('button'); w.type = 'button'; w.className = 'win'; w.setAttribute('aria-label', 'Fenster');
+      w.innerHTML = '<span class="win-f" aria-hidden="true"><span class="win-v"><img src="media/ph-alps.webp" alt="" width="460" height="460" loading="lazy" decoding="async"></span><i class="sash a"></i><i class="sash b"></i></span>' +
+        '<span class="win-s" lang="de" aria-hidden="true"><span class="ws">Ich mache das Fenster</span><span class="hole"><span class="pc pc-l">auf</span></span></span>';
+      story.parentNode.insertBefore(w, story);
+    }
+    if(!G || still) return;
+    var ST = window.ScrollTrigger; if(ST) G.registerPlugin(ST);
+    /* first screen: the sheet is whole, then it rips and the halves part */
+    var L = d.querySelectorAll('.hero h1 .l'), h1 = d.querySelector('.hero h1');
+    if(L.length === 2){
+      var gap = L[1].offsetTop - L[0].offsetTop - L[0].offsetHeight + 14;
+      G.timeline()
+        .set(L[0], {y:gap / 2}).set(L[1], {y:-gap / 2})
+        .to(L, {x:function(i){ return i ? 3 : -3; }, duration:.05, repeat:7, yoyo:true, ease:'none'}, .25)
+        .to(L[0], {y:0, rotation:-1.4, transformOrigin:'0 0', duration:.75, ease:'power4.out'}, .6)
+        .to(L[1], {y:0, rotation:.9, transformOrigin:'100% 100%', duration:.75, ease:'power4.out'}, .6)
+        .fromTo(h1, {backgroundPositionY:'20%'}, {backgroundPositionY:'58%', duration:.9, ease:'power3.out'}, .55)
+        .to(L, {rotation:0, x:0, duration:.7, ease:'elastic.out(1,.5)'}, 1.2);
+      if(ST) G.to(L[0], {yPercent:-16, ease:'none', scrollTrigger:{trigger:h1, start:'top 62px', end:'bottom top', scrub:.3}});
+    }
+    if(w){
+      var a = w.querySelector('.a'), b = w.querySelector('.b'), auf = w.querySelector('.hole .pc'), hole = w.querySelector('.hole'), im = w.querySelector('img'), say = w.querySelector('.ws');
+      var tl = G.timeline({paused:true});
+      tl.set([a, b], {rotationY:0}).set(auf, {opacity:0}).set(im, {scale:1.25})
+        .call(function(){ hole.classList.add('open'); })
+        .fromTo(say, {opacity:0, y:10}, {opacity:1, y:0, duration:.4, ease:'power3.out'}, .2)
+        /* it rattles but stays shut: the verb is not finished yet */
+        .to([a, b], {rotationY:function(i){ return i ? 5 : -5; }, duration:.09, repeat:5, yoyo:true, ease:'none'}, 1)
+        .fromTo(auf, {opacity:0, x:70, y:-150, rotation:28, scale:1.6}, {opacity:1, x:0, y:0, rotation:0, scale:1, duration:.55, ease:'power3.in'}, 2.4)
+        .call(function(){ hole.classList.remove('open'); })
+        .fromTo(auf, {scaleY:.7, scaleX:1.2}, {scaleY:1, scaleX:1, duration:.5, ease:'elastic.out(1,.4)'})
+        .to(a, {rotationY:-104, duration:1.1, ease:'back.out(1.3)'}, 2.98)
+        .to(b, {rotationY:104, duration:1.1, ease:'back.out(1.3)'}, 3.04)
+        .to(im, {scale:1, duration:1.5, ease:'power2.out'}, 2.98);
+      G.set([a, b], {rotationY:0}); G.set(auf, {opacity:0}); hole.classList.add('open');
+      w.addEventListener('click', function(){ tl.restart(); });
+      if(ST) ST.create({trigger:w, start:'top 62%', once:true, onEnter:function(){ tl.restart(); }}); else tl.play();
+    }
+    if(!ST) return;
+    /* tape strips get pressed on */
+    d.querySelectorAll('.eyebrow').forEach(function(e){
+      G.from(e, {scaleX:.2, rotation:-9, transformOrigin:'0 50%', duration:.5, ease:'power3.out', scrollTrigger:{trigger:e, start:'top 90%', once:true}});
+    });
+  }
+  if(document.readyState === 'loading') document.addEventListener('DOMContentLoaded', run); else run();
+})();
+/* end: script */
+</script>
 </body>
 </html>

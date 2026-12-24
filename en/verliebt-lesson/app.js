@@ -134,7 +134,7 @@ XXXXXXXXXXXX`
       if (count) count.textContent = `${i + 1}/${n}`;
       if (dots) $$('button', dots).forEach((b, j) => b.classList.toggle('on', j <= i));
       if (prev) prev.disabled = i === 0;
-      if (next) next.textContent = i === n - 1 ? 'Start over ↺' : 'Next ⟶';
+      if (next) next.textContent = i === n - 1 ? 'Again ↺' : 'Next ⟶';
       if (fromUser) { user = true; clearInterval(timer); }
     };
     prev && prev.addEventListener('click', () => go(i - 1, true));
@@ -167,10 +167,10 @@ XXXXXXXXXXXX`
 
   /* ---------- Story card (stages) ---------- */
   const SLIDES = [
-    { w1: 'Blick', w2: 'verknallt', bg: 'var(--coral-2)', top: 'var(--coral)', tx: 'var(--ink)', sub: 'Tag 1', h: 'Liebe auf den ersten Blick', p: 'Love at first sight. One look and it hits you. verknallt comes from Knall, “bang, blast”. And that\'s exactly how it feels.', ex: 'Ich bin in Stella verknallt.', exr: 'I have a crush on Stella.' },
-    { w1: 'verknallt', w2: 'verliebt', bg: 'var(--blue)', top: 'var(--coral)', tx: 'var(--ink)', sub: 'Woche 2', h: 'Schmetterlinge im Bauch', p: 'Butterflies in the stomach. Same as in English. A week went by and it didn\'t pass. So now it\'s verliebt. Also in + Akkusativ.', ex: 'Ich bin in sie verliebt.', exr: 'I\'m in love with her.' },
-    { w1: 'verliebt', w2: 'zusammen', bg: 'var(--arena)', top: 'var(--coral)', tx: 'var(--ink)', sub: 'Monat 1', h: 'Wir sind zusammen', p: 'You\'re dating. Literally “we\'re together”. With whom? mit + Dativ. Not mit sie but mit ihr.', ex: 'Ich bin mit ihr zusammen.', exr: 'I\'m dating her.' },
-    { w1: 'zusammen', w2: 'vergeben', bg: 'var(--coral)', top: 'var(--blue)', tx: 'var(--arena)', sub: 'Für immer?', h: 'Sie ist vergeben', p: 'Taken. Literally “given away”. The most painful word in German. If you\'re lucky, she\'s given to you.', ex: 'Sorry, ich bin vergeben.', exr: 'Sorry, I\'m taken.' }
+    { w1: 'Blick', w2: 'verknallt', bg: 'var(--coral-2)', top: 'var(--coral)', tx: 'var(--ink)', sub: 'Tag 1', h: 'Liebe auf den ersten Blick', p: 'Love at first sight. One look and it hit you. verknallt comes from Knall, “a bang”. That\'s exactly how it feels.', ex: 'Ich bin in Stella verknallt.', exr: 'I have a crush on Stella.' },
+    { w1: 'verknallt', w2: 'verliebt', bg: 'var(--blue)', top: 'var(--coral)', tx: 'var(--ink)', sub: 'Woche 2', h: 'Schmetterlinge im Bauch', p: 'Butterflies in your stomach, same as in English. A week has passed and it hasn\'t let go. So you\'re verliebt by now. Also in + Akkusativ.', ex: 'Ich bin in sie verliebt.', exr: 'I\'m in love with her.' },
+    { w1: 'verliebt', w2: 'zusammen', bg: 'var(--arena)', top: 'var(--coral)', tx: 'var(--ink)', sub: 'Monat 1', h: 'Wir sind zusammen', p: 'You\'re a couple. Word for word, “we are together”. With whom: mit + Dativ. So it\'s mit ihr, never mit sie.', ex: 'Ich bin mit ihr zusammen.', exr: 'I\'m together with her.' },
+    { w1: 'zusammen', w2: 'vergeben', bg: 'var(--coral)', top: 'var(--blue)', tx: 'var(--arena)', sub: 'Für immer?', h: 'Sie ist vergeben', p: 'Taken. Literally “given away”. The most painful word in German. If you\'re lucky, she was given to you.', ex: 'Sorry, ich bin vergeben.', exr: 'Sorry, I\'m taken.' }
   ];
   const sc = $('#storycard');
   if (sc) {
@@ -208,12 +208,12 @@ XXXXXXXXXXXX`
     const stage = $('.stage', lab), note = $('.lab-note', lab), br = $('.bracket', lab);
     const BASE = parseFloat(getComputedStyle(stage).fontSize);
     const STEPS = [
-      { t: [['verb', 'verlieben', 'v']], h: 'verlieben', p: 'The verb “to fall in love”. But there\'s a catch: it never goes anywhere alone.' },
-      { t: [['sich', 'sich', 'sich'], ['verb', 'verlieben', 'v']], h: 'sich verlieben', p: 'It\'s reflexive. In English you fall in love. In German you do it to yourself. Honestly, that\'s more accurate.' },
-      { t: [['ich', 'Ich', 'pron'], ['verb', 'verliebe', 'v'], ['sich', 'mich', 'sich']], h: 'Ich verliebe mich', p: 'Let\'s conjugate. ich → verliebe. And sich turns into mich. Because I\'m the one falling in love, nobody else.',
+      { t: [['verb', 'verlieben', 'v']], h: 'verlieben', p: 'The verb “to fall in love”. One catch: it doesn\'t go out alone.' },
+      { t: [['sich', 'sich', 'sich'], ['verb', 'verlieben', 'v']], h: 'sich verlieben', p: 'It\'s reflexive. In German you always fall in love “yourself”. English has no word for it here, so this is the one you\'ll forget.' },
+      { t: [['ich', 'Ich', 'pron'], ['verb', 'verliebe', 'v'], ['sich', 'mich', 'sich']], h: 'Ich verliebe mich', p: 'We conjugate. ich → verliebe. And sich turns into mich. Because I\'m the one falling, nobody else.',
         x: '<div class="mini"><span>ich<small>mich</small></span><span>du<small>dich</small></span><span>sie<small>sich</small></span></div>' },
-      { t: [['ich', 'Ich', 'pron'], ['verb', 'verliebe', 'v'], ['sich', 'mich', 'sich'], ['in', 'in', 'prep'], ['dich', 'dich', 'akk']], h: 'in + Akkusativ', p: 'With whom? in + Akkusativ. So it\'s in dich. <span class="wrong">in dir</span> is Dativ and a mistake. Germans will understand, but they\'ll wince.' },
-      { t: [['ich', 'Ich', 'pron'], ['habe', 'habe', 'aux'], ['sich', 'mich', 'sich'], ['in', 'in', 'prep'], ['dich', 'dich', 'akk'], ['verb', 'verliebt', 'v']], h: 'Perfekt. The bracket.', p: 'The past tense. habe takes second place. verliebt flies to the very end. Everything else goes in between. Germans wrap a sentence like a present.', bracket: true }
+      { t: [['ich', 'Ich', 'pron'], ['verb', 'verliebe', 'v'], ['sich', 'mich', 'sich'], ['in', 'in', 'prep'], ['dich', 'dich', 'akk']], h: 'in + Akkusativ', p: 'With whom? English falls in love with someone, German falls into someone: in + Akkusativ. So it\'s in dich. <span class="wrong">in dir</span> is Dativ and a mistake. Germans will understand, but they\'ll wince.' },
+      { t: [['ich', 'Ich', 'pron'], ['habe', 'habe', 'aux'], ['sich', 'mich', 'sich'], ['in', 'in', 'prep'], ['dich', 'dich', 'akk'], ['verb', 'verliebt', 'v']], h: 'Perfekt. The frame.', p: 'Past tense. habe takes second place. verliebt flies to the very end. Everything else goes in between. Germans wrap a sentence like a present.', bracket: true }
     ];
     const need = () => {
       const kids = [...stage.children], gap = parseFloat(getComputedStyle(stage).columnGap) || 0;
@@ -235,7 +235,7 @@ XXXXXXXXXXXX`
       const x1 = a.offsetLeft + a.offsetWidth / 2, x2 = b.offsetLeft + b.offsetWidth / 2, y = a.offsetTop + a.offsetHeight + 6, d = 22;
       const len = (x2 - x1) + d * 2 + 10;
       br.innerHTML = `<path d="M${x1} ${y}v${d}H${x2}v${-d}" style="stroke-dasharray:${len};stroke-dashoffset:${RM ? 0 : len};transition:stroke-dashoffset 1s cubic-bezier(.2,.75,.15,1) .6s"/>
-        <text x="${(x1 + x2) / 2}" y="${y + d + 16}" text-anchor="middle" opacity="0" style="transition:opacity .4s 1.3s">Satzklammer · bracket</text>`;
+        <text x="${(x1 + x2) / 2}" y="${y + d + 16}" text-anchor="middle" opacity="0" style="transition:opacity .4s 1.3s">Satzklammer · the frame</text>`;
       requestAnimationFrame(() => requestAnimationFrame(() => {
         const p = $('path', br), tx = $('text', br);
         if (p) p.style.strokeDashoffset = 0; if (tx) tx.setAttribute('opacity', 1);
@@ -275,10 +275,10 @@ XXXXXXXXXXXX`
   if (fl) {
     const svg = $('.fl-lines', fl), grid = $('.flip-grid', fl), note = $('.lab-note', fl);
     const NOTES = [
-      { h: 'In English', p: 'I miss you. The subject is I. I\'m the main character, I\'m suffering.' },
-      { h: 'In German', p: 'Du fehlst mir. The words seem to stand in the same order. But the roles are different.' },
+      { h: 'In English', p: 'I miss you. The subject is I. I\'m in charge, I\'m suffering.' },
+      { h: 'In German', p: 'Du fehlst mir. The words seem to stand in the same spots. But the roles are different.' },
       { h: 'The lines crossed', p: '“I” turned into mir. “You” turned into Du. Literally: “you are missing to me”.' },
-      { h: 'The cases', p: 'Du is Nominativ, she\'s the main one. mir is Dativ, the one who\'s missing her. fehlen always takes Dativ: Du fehlst mir. Er fehlt ihr.' }
+      { h: 'The cases', p: 'Du is Nominativ, she\'s in charge. mir is Dativ, the one who\'s missing her. fehlen always takes Dativ: Du fehlst mir. Er fehlt ihr.' }
     ];
     const lines = () => {
       svg.setAttribute('viewBox', `0 0 ${grid.offsetWidth} ${grid.offsetHeight}`);
@@ -307,9 +307,9 @@ XXXXXXXXXXXX`
   /* ---------- Chat with Stella ---------- */
   const CHAT = [
     { f: 'note', de: 'Montag, 23:41' },
-    { f: 'me', de: 'Hey Stella! Du hast am Freitag mega gut gesungen 🎤', ru: 'Hey Stella! You sang mega well on Friday.' },
+    { f: 'me', de: 'Hey Stella! Du hast am Freitag mega gut gesungen 🎤', ru: 'Hey Stella! You sang so well on Friday.' },
     { f: 'st', de: 'Danke!! 😊 Warst du da?', ru: 'Thanks!! Were you there?' },
-    { f: 'me', de: 'Ja, ganz vorne. Der mit dem roten Hoodie.', ru: 'Yes, right at the front. The one in the red hoodie.' },
+    { f: 'me', de: 'Ja, ganz vorne. Der mit dem roten Hoodie.', ru: 'Yes, right in the front. The one in the red hoodie.' },
     { f: 'st', de: 'Warte… der „Ich liebe dich“-Typ? 😂', ru: 'Wait… the “Ich liebe dich” guy?' },
     { f: 'me', de: 'Schuldig. Ich hab seitdem Deutsch gelernt 😅', ru: 'Guilty. I\'ve been learning German ever since.' },
     { f: 'me', de: 'Hättest du Lust, mit mir einen Kaffee trinken zu gehen?', ru: 'Would you like to go for a coffee with me?' },
@@ -341,7 +341,7 @@ XXXXXXXXXXXX`
         box.appendChild(ty); scroll();
         setTimeout(() => { ty.remove(); add(m); busy = false; }, 1000);
       } else add(m);
-      if (i >= CHAT.length) btn.textContent = 'Start over ↺';
+      if (i >= CHAT.length) btn.textContent = 'Again ↺';
     };
     btn.addEventListener('click', () => { user = true; clearInterval(timer); step(); });
     tog.addEventListener('change', () => box.classList.toggle('hide-tr', !tog.checked));
@@ -369,11 +369,11 @@ XXXXXXXXXXXX`
 
   /* ---------- Quiz + pixel heart ---------- */
   const QUIZ = [
-    { q: 'You\'ve known her for two days. What do you say?', o: ['Ich liebe dich.', 'Ich mag dich.', 'Ich bin vergeben.'], a: 1, ex: 'Ich mag dich is the first step. Ich liebe dich on day two is the nuclear button. Tested by me.' },
-    { q: 'Ich habe mich in ___ verliebt.', o: ['dir', 'dich', 'du'], a: 1, ex: 'in + Akkusativ → dich. dir is Dativ. And du is Nominativ.' },
+    { q: 'You\'ve known her for two days. What do you say?', o: ['Ich liebe dich.', 'Ich mag dich.', 'Ich bin vergeben.'], a: 1, ex: 'Ich mag dich is the first step. Ich liebe dich on day two is the nuclear button. I tested it.' },
+    { q: 'Ich habe mich in ___ verliebt.', o: ['dir', 'dich', 'du'], a: 1, ex: 'in + Akkusativ → dich. dir is Dativ. du is Nominativ.' },
     { q: 'How do you say “I miss you”?', o: ['Ich fehle dir.', 'Du fehlst mir.', 'Du vermisst mich.'], a: 1, ex: 'Du fehlst mir is “you are missing to me”. Ich fehle dir means the opposite: you\'re the one missing me.' },
-    { q: 'The most polite way to ask her out?', o: ['Ich will Kaffee mit dir.', 'Kaffee. Jetzt.', 'Hättest du Lust auf einen Kaffee?'], a: 2, ex: 'Konjunktiv II (hättest) makes the line soft. will sounds like a demand.' },
-    { q: '“Sie hat mir einen Korb gegeben”. What happened?', o: ['She gave me a gift basket', 'She turned me down', 'She invited me to a picnic'], a: 1, ex: 'einen Korb geben = to turn someone down. Thank medieval ladies and flimsy baskets.' }
+    { q: 'The politest way to ask her out?', o: ['Ich will Kaffee mit dir.', 'Kaffee. Jetzt.', 'Hättest du Lust auf einen Kaffee?'], a: 2, ex: 'Konjunktiv II (hättest) makes the sentence soft. will sounds like a demand.' },
+    { q: '“Sie hat mir einen Korb gegeben”. What happened?', o: ['She gave him a basket as a present', 'She turned him down', 'She invited him to a picnic'], a: 1, ex: 'einen Korb geben means to turn someone down. Thank medieval ladies and weak baskets.' }
   ];
   const ql = $('#quizList');
   if (ql) {
@@ -389,7 +389,7 @@ XXXXXXXXXXXX`
       });
       heart.classList.toggle('full', score === 5);
       scoreEl.textContent = score;
-      verdictEl.textContent = score === 0 ? 'heart is empty' : score < 3 ? 'there\'s a spark' : score < 5 ? 'almost verliebt' : 'Stella sagt: Ja ☕';
+      verdictEl.textContent = score === 0 ? 'the heart is empty' : score < 3 ? 'there\'s a spark' : score < 5 ? 'almost verliebt' : 'Stella sagt: Ja ☕';
     };
     const render = () => {
       score = 0; answered = 0;
@@ -409,8 +409,8 @@ XXXXXXXXXXXX`
         if (answered === QUIZ.length) {
           const res = $('.quiz-res', ql);
           res.innerHTML = score === 5
-            ? '<b>Stella sagt “Ja”. Thursday, 4 p.m.</b><p>The heart is full. You\'re ready. Just don\'t open with “Ich liebe dich”.</p>'
-            : `<b>${score}/5. No Korb yet.</b><p>But no “Ja” either. Reread the ladder and try again.</p><button class="btn small" data-again style="margin-top:12px;background:var(--coral);color:#000">Try again ↺</button>`;
+            ? '<b>Stella sagt “Ja”. Thursday, 16:00.</b><p>The heart is full. You\'re ready. Just don\'t open with “Ich liebe dich”.</p>'
+            : `<b>${score}/5. No Korb yet.</b><p>But no “Ja” yet either. Reread the ladder and try again.</p><button class="btn small" data-again style="margin-top:12px;background:var(--coral);color:#000">Again ↺</button>`;
           res.classList.add('show');
           if (score === 5) setTimeout(() => confetti(90), 350);
         }

@@ -1,5 +1,5 @@
 /* ============================================================
-   DAS WETTER – логика: озвучка, словарь, грамматика,
+   DAS WETTER - логика: озвучка, словарь, грамматика,
    термометр, прогноз, тренажёр, достижения.
    ============================================================ */
 (function () {
@@ -37,13 +37,13 @@ const Speech = (function () {
   if (synth) { pick(); synth.addEventListener('voiceschanged', pick); }
   return {
     say(text, onStart, onEnd) {
-      if (!synth) { if (!warned) { warned = true; toast('This browser can\'t do audio. Try Chrome or Safari.'); } onEnd && onEnd(); return; }
+      if (!synth) { if (!warned) { warned = true; toast('This browser can\'t speak. Try Chrome or Safari.'); } onEnd && onEnd(); return; }
       synth.cancel();
       if (!voice) pick();
       const u = new SpeechSynthesisUtterance(text);
       u.lang = 'de-DE'; u.rate = 0.88;
       if (voice) u.voice = voice;
-      else if (!warned) { warned = true; toast('No German voice found on this device. The pronunciation is approximate.'); }
+      else if (!warned) { warned = true; toast('No German voice found on this system, so it sounds approximate.'); }
       u.onstart = () => onStart && onStart();
       u.onend = u.onerror = () => onEnd && onEnd();
       synth.speak(u);
@@ -280,7 +280,7 @@ let heard = 0;
     $('#thermoWord').textContent = numToDe(t) + ' Grad';
     $('#thermoDe').textContent = phrase(t);
     $('#thermoRu').textContent = phraseRu(t);
-    $('#thermoState').textContent = z.de + ' – ' + z.ru;
+    $('#thermoState').textContent = z.de + ' - ' + z.ru;
     $('#thermoTip').innerHTML = '<b style="color:var(--aqua)">' + z.tip + '</b> ' + z.tipru;
     $('#thermoIcon').src = Pix.url(z.ic);
     const fill = $('#tubeFill');
@@ -305,7 +305,7 @@ let heard = 0;
     d.insertAdjacentHTML('beforeend',
       '<p class="city__de">' + c.de + '</p><p class="city__ru">' + c.ru + '</p>' +
       '<p class="city__t">' + c.t + '°</p>');
-    d.addEventListener('click', () => Speech.say('In ' + c.de + ' sind es ' + numToDe(c.t) + ' Grad. Es gibt ' + c.w + '.'));
+    d.addEventListener('click', () => Speech.say('In ' + c.de + ' sind es ' + numToDe(c.t) + ' Grad. ' + ({ Wind: 'Es ist windig', Sonne: 'Es ist sonnig' }[c.w] || 'Es gibt ' + c.w) + '.'));
     cbox.appendChild(d);
   });
 
@@ -398,14 +398,14 @@ let heard = 0;
         const wrong = shuffle(ALL.filter(x => x.ru !== w.ru)).slice(0, 3);
         list.push({
           type:'ru', icon:null,
-          q:'What\'s the meaning of <em>' + (w.art ? w.art + ' ' : '') + w.de + '</em>?',
+          q:'What does this mean: <em>' + (w.art ? w.art + ' ' : '') + w.de + '</em>?',
           right:w.ru,
           opts:shuffle([w].concat(wrong)).map(o => ({ l:o.ru })),
           say:(w.art ? w.art + ' ' : '') + w.de
         });
       } else {
         // по картинке спрашиваем только существительные, и дистракторы
-        // не должны использовать ту же иконку – иначе задание некорректно
+        // не должны использовать ту же иконку - иначе задание некорректно
         const w = NOUNS[(i * 5 + 2) % NOUNS.length];
         const wrong = shuffle(ALL.filter(x => x.de !== w.de && x.ic !== w.ic)).slice(0, 3);
         list.push({
@@ -479,11 +479,11 @@ let heard = 0;
     playBox.hidden = true; endBox.hidden = false;
     $('#quizScore').textContent = score + '/' + TOTAL;
     let v;
-    if (lives <= 0) v = 'You\'re out of hearts. Go through the dictionary once more and come back, this topic is easy.';
-    else if (score === TOTAL) { v = 'Perfect. You could host the weather forecast on ARD.'; unlock('quiz'); }
-    else if (score >= 8) v = 'Great result. All that\'s left is to nail the articles. They\'re the main trap here.';
-    else if (score >= 5) v = 'You\'re halfway there. Go back to the “Dictionary” section and listen to whole nests.';
-    else v = 'Weak so far. Start with the weather station: eight phrases already get you by.';
+    if (lives <= 0) v = 'You\'re out of hearts. Go through the vocabulary again and come back, this topic is easy.';
+    else if (score === TOTAL) { v = 'Perfect. You could present the weather on ARD.'; unlock('quiz'); }
+    else if (score >= 8) v = 'Great result. Just lock in the articles, they are the main trap here.';
+    else if (score >= 5) v = 'Halfway there. Go back to Vocabulary and listen to whole nests.';
+    else v = 'Shaky so far. Start with the weather station: those eight phrases already get you by.';
     $('#quizVerdict').textContent = v;
   }
 
@@ -503,10 +503,10 @@ let heard = 0;
   const items = [
     { href:'#station',    ic:'sonne',  t:'Station' },
     { href:'#wortschatz', ic:'wetter', t:'Words' },
-    { href:'#grammatik',  ic:'grad',   t:'Gram.' },
-    { href:'#thermo',     ic:'kaelte', t:'Thermo' },
+    { href:'#grammatik',  ic:'grad',   t:'Rules' },
+    { href:'#thermo',     ic:'kaelte', t:'Temp' },
     { href:'#bericht',    ic:'tv',     t:'Forecast' },
-    { href:'#test',       ic:'blitz',  t:'Quiz' }
+    { href:'#test',       ic:'blitz',  t:'Test' }
   ];
   const bar = $('#mobilebar');
   items.forEach(x => {

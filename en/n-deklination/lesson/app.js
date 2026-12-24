@@ -134,11 +134,11 @@
 
   /* ---------- stepper ---------- */
   const steps = [
-    { c: 'Nominativ', w: ['der', ''], s: ['der', ''], de: 'Der Student <span class="muted-de">(Der Schüler)</span> wohnt nebenan.', ru: 'The student (pupil) lives next door.', n: 'Nominativ. Both are standing. Both in shape. All calm so far.' },
-    { c: 'Genitiv', w: ['des', 'en'], s: ['des', 's'], de: 'Das ist das Zimmer des Student<em>en</em> (des Schülers).', ru: 'This is the student\'s (pupil\'s) room.', n: 'Genitiv. The strong one takes ‑s. The weak one takes ‑en. You think, okay, they both got something.' },
-    { c: 'Dativ', w: ['dem', 'en'], s: ['dem', ''], de: 'Ich helfe dem Student<em>en</em> (dem Schüler).', ru: 'I\'m helping the student (pupil).', n: 'Dativ. The strong one says, nothing for me, thanks. The weak one says, ‑en for me.' },
-    { c: 'Akkusativ', w: ['den', 'en'], s: ['den', ''], de: 'Ich kenne den Student<em>en</em> (den Schüler).', ru: 'I know the student (pupil).', n: 'Akkusativ. The strong one: nothing again. The weak one: ‑en again. The weak one is consistent. That\'s its only strength.' },
-    { c: 'Plural', w: ['die', 'en'], s: ['die', ''], de: 'Die Student<em>en</em> (Die Schüler) feiern.', ru: 'The students (pupils) are celebrating.', n: 'Plural. The weak one has ‑en again, and so it goes in all four cases. The strong one lives its own life: die Schüler.' }
+    { c: 'Nominativ', w: ['der', ''], s: ['der', ''], de: 'Der Student <span class="muted-de">(Der Schüler)</span> wohnt nebenan.', ru: 'The student (the pupil) lives next door.', n: 'Nominativ. Both standing. Both in shape. All quiet so far.' },
+    { c: 'Genitiv', w: ['des', 'en'], s: ['des', 's'], de: 'Das ist das Zimmer des Student<em>en</em> (des Schülers).', ru: 'This is the student\'s (the pupil\'s) room.', n: 'Genitiv. The strong one takes ‑s. The weak one takes ‑en. You think, fine, they both got something.' },
+    { c: 'Dativ', w: ['dem', 'en'], s: ['dem', ''], de: 'Ich helfe dem Student<em>en</em> (dem Schüler).', ru: 'I\'m helping the student (the pupil).', n: 'Dativ. The strong one says, I don\'t need anything. The weak one says, ‑en for me.' },
+    { c: 'Akkusativ', w: ['den', 'en'], s: ['den', ''], de: 'Ich kenne den Student<em>en</em> (den Schüler).', ru: 'I know this student (this pupil).', n: 'Akkusativ. The strong one, nothing again. The weak one, ‑en again. The weak one is consistent. It\'s his only strong point.' },
+    { c: 'Plural', w: ['die', 'en'], s: ['die', ''], de: 'Die Student<em>en</em> (Die Schüler) feiern.', ru: 'The students (the pupils) are celebrating.', n: 'Plural. The weak one has ‑en again, in all four cases. The strong one lives his own life: die Schüler.' }
   ];
   const stepper = $('#stepper');
   if (stepper) {
@@ -193,17 +193,17 @@
   /* ---------- machine ---------- */
   const words = {
     Junge: { tr: 'the boy', type: 'e' }, Mensch: { tr: 'the person', type: 'c' }, Herr: { tr: 'the gentleman', type: 'list' },
-    Nachbar: { tr: 'the neighbor', type: 'list' }, 'Löwe': { tr: 'the lion', type: 'e' }, Polizist: { tr: 'the police officer', type: 'c' },
+    Nachbar: { tr: 'the neighbor', type: 'list' }, 'Löwe': { tr: 'the lion', type: 'e' }, Polizist: { tr: 'the policeman', type: 'c' },
     'Bär': { tr: 'the bear', type: 'c' }, Kunde: { tr: 'the customer', type: 'e' }
   };
   const caseInfo = {
     nom: { art: 'der', de: w => `Das ist der ${w}.`, ru: 'This is {x}.' },
-    gen: { art: 'des', de: w => `Das Handy des ${w}.`, ru: 'It\'s {g}\'s phone.' },
+    gen: { art: 'des', de: w => `Das Handy des ${w}.`, ru: 'The phone of {g}.' },
     dat: { art: 'dem', de: w => `Ich spreche mit dem ${w}.`, ru: 'I\'m talking to {d}.' },
     akk: { art: 'den', de: w => `Ich kenne den ${w}.`, ru: 'I know {g}.' }
   };
-  const ruNom = { Junge: 'the boy', Mensch: 'the person', Herr: 'the gentleman', Nachbar: 'the neighbor', 'Löwe': 'the lion', Polizist: 'the police officer', 'Bär': 'the bear', Kunde: 'the customer' };
-  const ruDat = { Junge: 'the boy', Mensch: 'the person', Herr: 'the gentleman', Nachbar: 'the neighbor', 'Löwe': 'the lion', Polizist: 'the police officer', 'Bär': 'the bear', Kunde: 'the customer' };
+  const ruNom = { Junge: 'the boy', Mensch: 'the person', Herr: 'the gentleman', Nachbar: 'the neighbor', 'Löwe': 'the lion', Polizist: 'the policeman', 'Bär': 'the bear', Kunde: 'the customer' };
+  const ruDat = { Junge: 'the boy', Mensch: 'the person', Herr: 'the gentleman', Nachbar: 'the neighbor', 'Löwe': 'the lion', Polizist: 'the policeman', 'Bär': 'the bear', Kunde: 'the customer' };
   const mc = $('.mc');
   if (mc) {
     let word = 'Junge', cas = 'akk', running = false;
@@ -262,11 +262,11 @@
       if (cas === 'nom') { await visit(0, true); why = 'Nominativ: the weak noun is in shape, we add nothing.'; hitIdx = 0; }
       else {
         await visit(0, false);
-        if (info.type === 'e') { await visit(1, true, '+n'); end = 'n'; why = 'The word ends in -e: just +n.'; hitIdx = 1; }
+        if (info.type === 'e') { await visit(1, true, '+n'); end = 'n'; why = 'Ends in -e: just +n.'; hitIdx = 1; }
         else {
           await visit(1, false);
-          if (info.type === 'list') { await visit(2, true, '+n'); end = 'n'; why = word === 'Herr' ? 'Herr takes only -n in the singular. In the plural it\'s Herren.' : 'Nachbar is on the short list: only -n.'; hitIdx = 2; }
-          else { await visit(2, false); await visit(3, true, '+en'); end = 'en'; why = 'It ends in a consonant: +en.'; hitIdx = 3; }
+          if (info.type === 'list') { await visit(2, true, '+n'); end = 'n'; why = word === 'Herr' ? 'Herr takes only -n in the singular. Herren in the plural.' : 'Nachbar is on the short list: just -n.'; hitIdx = 2; }
+          else { await visit(2, false); await visit(3, true, '+en'); end = 'en'; why = 'Ends in a consonant: +en.'; hitIdx = 3; }
         }
       }
       const full = word + end;
@@ -331,17 +331,17 @@
 
   /* ---------- trainer ---------- */
   const trWords = [
-    ['der', 'Kunde', 'customer', 'weak', 'Ends in -e and it\'s alive. A classic weak noun: den Kunden.'],
+    ['der', 'Kunde', 'the customer', 'weak', 'Ends in -e and it\'s alive. A weak classic: den Kunden.'],
     ['der', 'Lehrer', 'teacher', 'strong', 'The teacher holds up in every case: den Lehrer. -er at the end, no -en.'],
-    ['der', 'Name', 'name', 'mixed', 'des Namens: both -n and -s. Never made up its mind.'],
-    ['der', 'Löwe', 'lion', 'weak', 'An animal ending in -e. The lion is weak. Don\'t tell him.'],
-    ['der', 'Politiker', 'politician', 'strong', 'A profession, but it ends in -er. It\'s faking: des Politikers.'],
-    ['der', 'Planet', 'planet', 'weak', 'A foreign word for a thing that isn\'t alive. den Planeten.'],
-    ['der', 'Gedanke', 'thought', 'mixed', 'des Gedankens. The thought never made up its mind either.'],
-    ['der', 'Nachbar', 'neighbor', 'weak', 'On the list. dem Nachbarn, only -n.'],
-    ['der', 'Tisch', 'table', 'strong', 'An ordinary table. It doesn\'t care: des Tisches, den Tisch.'],
-    ['der', 'Fotograf', 'photographer', 'weak', 'The suffix -graf. den Fotografen.'],
-    ['das', 'Herz', 'heart', 'mixed', 'Neuter, and still part of this group. des Herzens, dem Herzen.'],
+    ['der', 'Name', 'name', 'mixed', 'des Namens: both -n and -s. Undecided.'],
+    ['der', 'Löwe', 'the lion', 'weak', 'An animal in -e. The lion is weak. Don\'t tell him.'],
+    ['der', 'Politiker', 'politician', 'strong', 'A profession, but in -er. Faking it: des Politikers.'],
+    ['der', 'Planet', 'planet', 'weak', 'A foreign lifeless thing. den Planeten.'],
+    ['der', 'Gedanke', 'thought', 'mixed', 'des Gedankens. The thought is undecided too.'],
+    ['der', 'Nachbar', 'the neighbor', 'weak', 'From the list. dem Nachbarn, just -n.'],
+    ['der', 'Tisch', 'table', 'strong', 'A regular table. It doesn\'t care: des Tisches, den Tisch.'],
+    ['der', 'Fotograf', 'photographer', 'weak', 'Suffix -graf. den Fotografen.'],
+    ['das', 'Herz', 'heart', 'mixed', 'Neuter, and still in this group. des Herzens, dem Herzen.'],
     ['der', 'Autor', 'author', 'strong', 'Strong in the singular: des Autors. In the plural it takes -en: die Autoren.']
   ];
   const typeRu = { weak: 'weak', strong: 'strong', mixed: 'mixed' };
@@ -367,7 +367,7 @@
       $('#trScore').textContent = score;
       btns.forEach(x => { x.disabled = true; if (x.dataset.a === right) x.classList.add('ok'); });
       if (!ok) { b.classList.add('bad'); wordEl.classList.remove('shake'); void wordEl.offsetWidth; wordEl.classList.add('shake'); }
-      fb.innerHTML = `<div class="fb ${ok ? 'ok' : 'bad'}"><b>${ok ? 'Yes.' : 'No. It is ' + typeRu[right] + '.'}</b>${why}</div>`;
+      fb.innerHTML = `<div class="fb ${ok ? 'ok' : 'bad'}"><b>${ok ? 'Yes.' : 'No. It\'s ' + typeRu[right] + '.'}</b>${why}</div>`;
       next.hidden = false;
       next.textContent = ti === trWords.length - 1 ? 'Result' : 'Next';
       $('#trBar').style.width = ((ti + 1) / trWords.length * 100) + '%';
@@ -380,7 +380,7 @@
         $('#trBtns').hidden = false; renderTr(); return;
       }
       if (ti < trWords.length - 1) { ti++; renderTr(); return; }
-      const msg = score >= 11 ? 'The shelves are straight. You know a weak noun when you see one.' : score >= 8 ? 'Good. A couple of words are still faking it. Go again and they\'ll stick.' : 'No big deal. Germans get mixed up too. Some of them professionally. Go again.';
+      const msg = score >= 11 ? 'The shelves are neat. You know a weak noun when you see one.' : score >= 8 ? 'Good. A couple of words are still faking it. One more round and they\'ll stick.' : 'It\'s fine. Germans get confused too. Some of them professionally. Go again.';
       wordEl.innerHTML = `<span class="tr-noun">${score} / ${trWords.length}</span><small class="tr-tr">${msg}</small>`;
       $('#trBtns').hidden = true; fb.innerHTML = '';
       next.textContent = 'Again';
@@ -391,11 +391,11 @@
 
   /* ---------- quiz ---------- */
   const quiz = [
-    { q: 'Ich warte auf den ___.', hint: '(der Kunde - customer)', opts: ['Kunde', 'Kunden', 'Kundes'], a: 1, why: 'auf + Akkusativ. The word ends in -e: just +n.' },
-    { q: 'Das ist die Tasche des ___.', hint: '(der Student - student)', opts: ['Students', 'Student', 'Studenten'], a: 2, why: 'Genitiv. A weak noun doesn\'t take -s. A weak noun takes -en.' },
-    { q: 'Wir danken dem ___.', hint: '(der Herr - gentleman)', opts: ['Herren', 'Herrn', 'Herr'], a: 1, why: 'danken + Dativ. Herr saves money in the singular: only -n. Herren is the plural.' },
-    { q: 'Ich kann mich an seinen ___ nicht erinnern.', hint: '(der Name - name)', opts: ['Namen', 'Namens', 'Name'], a: 0, why: 'an + Akkusativ. In the Akkusativ a mixed noun behaves like a weak one: -n. -ns is only for the Genitiv.' },
-    { q: 'Das ist das neue Buch des ___.', hint: '(der Autor - author)', opts: ['Autoren', 'Autors', 'Autor'], a: 1, why: 'Words ending in -or decline like strong nouns in the singular: des Autors. Autoren is the plural.' },
+    { q: 'Ich warte auf den ___.', hint: '(der Kunde - customer)', opts: ['Kunde', 'Kunden', 'Kundes'], a: 1, why: 'auf + Akkusativ. Ends in -e: just +n.' },
+    { q: 'Das ist die Tasche des ___.', hint: '(der Student - student)', opts: ['Students', 'Student', 'Studenten'], a: 2, why: 'Genitiv. Weak doesn\'t take -s. Weak takes -en.' },
+    { q: 'Wir danken dem ___.', hint: '(der Herr - gentleman)', opts: ['Herren', 'Herrn', 'Herr'], a: 1, why: 'danken + Dativ. Herr saves up in the singular: just -n. Herren is the plural.' },
+    { q: 'Ich kann mich an seinen ___ nicht erinnern.', hint: '(der Name - name)', opts: ['Namen', 'Namens', 'Name'], a: 0, why: 'an + Akkusativ. In Akkusativ a mixed noun acts weak: -n. -ns only in Genitiv.' },
+    { q: 'Das ist das neue Buch des ___.', hint: '(der Autor - author)', opts: ['Autoren', 'Autors', 'Autor'], a: 1, why: 'Nouns in -or decline like strong ones in the singular: des Autors. Autoren is the plural.' },
     { q: 'Er hat es schweren ___ gesagt.', hint: '(das Herz - heart)', opts: ['Herzen', 'Herz', 'Herzens'], a: 2, why: 'schweren Herzens: Genitiv. The heart is mixed: -ens.' }
   ];
   const qzBody = $('#qzBody');
@@ -422,17 +422,17 @@
       const gap = $('.gap', qzBody);
       gap.textContent = it.opts[it.a]; gap.classList.add(ok ? 'ok' : 'bad');
       const fb = $('.tr-fb', qzBody);
-      fb.innerHTML = `<div class="fb ${ok ? 'ok' : 'bad'}"><b>${ok ? 'Correct.' : 'Not that one.'}</b>${it.why}</div>
+      fb.innerHTML = `<div class="fb ${ok ? 'ok' : 'bad'}"><b>${ok ? 'Correct.' : 'Missed.'}</b>${it.why}</div>
         <button class="btn-red tr-next">${qi === quiz.length - 1 ? 'Result' : 'Next'}</button>`;
       $('#qzBar').style.width = ((qi + 1) / quiz.length * 100) + '%';
       $('.tr-next', fb).addEventListener('click', () => { qi < quiz.length - 1 ? (qi++, renderQ()) : final(); });
     };
     const final = () => {
       const msg = qs === quiz.length
-        ? 'That\'s it. Weak nouns aren\'t scary anymore. What\'s scary now is adjective endings. But that\'s another topic.'
+        ? 'Done. Weak nouns aren\'t scary anymore. Adjective endings are. But that\'s another topic.'
         : qs >= 4
-          ? 'Almost. One or two tricksters are still faking it. Usually Herr and Autor. It\'s always them.'
-          : 'No big deal. It was just one page. Go through it again: on the second lap you spot the tricksters right away.';
+          ? 'Almost. One or two tricksters are still faking it. Usually Herr and Autor. Always those two.'
+          : 'It\'s fine. This was one page. Go again: on the second round you spot the tricksters right away.';
       qzBody.innerHTML = `<div class="qz-final tr-word enter">
         <div class="big">${qs} / ${quiz.length}</div>
         <p>${msg}</p>
@@ -476,11 +476,15 @@
 
   /* ---------- chain sentences ---------- */
   const chains = [
-    [['In', 'German', 'there are', { w: 'nouns.', t: 1 }], [{ w: 'Nouns', h: 1 }, 'have', { w: 'cases.', t: 1 }], [{ w: 'In the cases', h: 1 }, 'nouns', { w: 'change.', t: 1 }], [{ w: 'They change,', h: 1 }, 'but not', 'all of them.']],
-    [['Weak ones', 'hold up for', 'one', { w: 'case.', t: 1 }], [{ w: 'That case:', h: 1 }, { w: 'Nominativ.', t: 1 }], [{ w: 'In Nominativ', h: 1 }, 'they are', { w: 'in shape.', t: 1 }], [{ w: 'In shape,', h: 1 }, 'not for long.']],
-    [['After that', 'it\'s always', { w: '-en.', t: 1, red: 1 }], [{ w: '-en', h: 1, red: 1 }, 'sticks', 'to', { w: 'the student.', t: 1 }], [{ w: 'The student', h: 1 }, 'does not', { w: 'resist.', t: 1 }], [{ w: 'Resist?', h: 1 }, 'Only', 'Herr.', 'He', 'makes do with', '-n.']]
+    [['German', 'has', { w: 'nouns.', t: 1 }], [{ w: 'Nouns', h: 1 }, 'have', { w: 'cases.', t: 1 }], [{ w: 'In the cases', h: 1 }, 'the nouns', { w: 'change.', t: 1 }], [{ w: 'Change?', h: 1 }, 'Not', 'all of them.']],
+    [['Weak nouns', 'last', 'one', { w: 'case.', t: 1 }], [{ w: 'That case:', h: 1 }, { w: 'Nominativ.', t: 1 }], [{ w: 'In Nominativ', h: 1 }, 'they are', { w: 'in shape.', t: 1 }], [{ w: 'In shape,', h: 1 }, 'but', 'not for long.']],
+    [['After', 'that,', 'always', { w: '-en.', t: 1, red: 1 }], [{ w: '-en', h: 1, red: 1 }, 'sticks', 'to', { w: 'the student.', t: 1 }], [{ w: 'The student', h: 1 }, "doesn't", { w: 'resist.', t: 1 }], [{ w: 'Resisting?', h: 1 }, 'Only', 'Herr.', 'He', 'settles', 'for', '-n.']]
   ];
   const chainBox = $('#chainBox');
+  if (chainBox && reduced) {
+    $('#chainLines').innerHTML = chains[1].map(l => '<div class="cl">' + l.map(t => `<span class="cw in${t.t || t.h ? ' link' : ''}${t.red ? ' red' : ''}">${t.w || t}</span>`).join('') + '</div>').join('');
+    $$('#chainDots i').forEach((d, k) => d.classList.toggle('on', k === 1));
+  }
   if (chainBox && !reduced) {
     const L = makeLoop(chainBox);
     const linesEl = $('#chainLines'), svg = $('#chainSvg'), body = $('.chain-body', chainBox), cdots = $$('#chainDots i');
@@ -537,19 +541,19 @@
 
   /* ---------- conveyor ---------- */
   const cvWords = [
-    { a: 'der', s: 'Junge', e: 'n', t: 'weak', why: 'ends in -e + alive' },
-    { a: 'der', s: 'Tisch', e: 'es', t: 'strong', why: 'no signs, an ordinary one' },
-    { a: 'der', s: 'Name', e: 'ns', t: 'mixed', why: 'the “-ns” list' },
+    { a: 'der', s: 'Junge', e: 'n', t: 'weak', why: 'in -e + alive' },
+    { a: 'der', s: 'Tisch', e: 'es', t: 'strong', why: 'no signs, regular' },
+    { a: 'der', s: 'Name', e: 'ns', t: 'mixed', why: 'list “-ns”' },
     { a: 'der', s: 'Polizist', e: 'en', t: 'weak', why: 'suffix -ist' },
-    { a: 'der', s: 'Lehrer', e: 's', t: 'strong', why: 'ends in -er, a trap' },
-    { a: 'der', s: 'Bär', e: 'en', t: 'weak', why: 'an animal' },
-    { a: 'das', s: 'Herz', e: 'ens', t: 'mixed', why: 'an oddball' },
+    { a: 'der', s: 'Lehrer', e: 's', t: 'strong', why: 'in -er, trap' },
+    { a: 'der', s: 'Bär', e: 'en', t: 'weak', why: 'animal' },
+    { a: 'das', s: 'Herz', e: 'ens', t: 'mixed', why: 'special case' },
     { a: 'der', s: 'Planet', e: 'en', t: 'weak', why: 'foreign -et' },
-    { a: 'der', s: 'Autor', e: 's', t: 'strong', why: '-or: strong in the sing.' },
-    { a: 'der', s: 'Herr', e: 'n', t: 'weak', why: 'on the list: only -n' },
-    { a: 'der', s: 'Gedanke', e: 'ns', t: 'mixed', why: 'the “-ns” list' },
-    { a: 'der', s: 'Kunde', e: 'n', t: 'weak', why: 'ends in -e + alive' },
-    { a: 'der', s: 'Tag', e: 'es', t: 'strong', why: 'no signs, an ordinary one' }
+    { a: 'der', s: 'Autor', e: 's', t: 'strong', why: '-or: strong in sg.' },
+    { a: 'der', s: 'Herr', e: 'n', t: 'weak', why: 'list: just -n' },
+    { a: 'der', s: 'Gedanke', e: 'ns', t: 'mixed', why: 'list “-ns”' },
+    { a: 'der', s: 'Kunde', e: 'n', t: 'weak', why: 'in -e + alive' },
+    { a: 'der', s: 'Tag', e: 'es', t: 'strong', why: 'no signs, regular' }
   ];
   const cvBox = $('#conveyorBox');
   if (cvBox) {

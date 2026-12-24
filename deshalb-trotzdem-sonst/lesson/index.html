@@ -409,7 +409,122 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px}
   *,*::before,*::after{animation:none!important;transition:none!important}
 }
 </style>
+<style data-polish>
+/* dominoes on a real table: wood, ivory, weight; phone first */
+:root{--gut:18px;--tx-p:url(../media/tx-paper.webp) 0 0/256px;--tx-w:url(../media/tx-wood.webp) 0 0/240px;--table:#8C5630;--mute:#5F534B}
+@media (min-width:760px){:root{--gut:32px}}@media (min-width:1200px){:root{--gut:48px}}
+body{background:linear-gradient(rgba(244,236,221,.5) 0 0),var(--tx-p),var(--paper)}
+main,footer,main *{hyphens:manual!important;-webkit-hyphens:manual!important}
+.topbar{background:var(--tx-p),var(--paper)}
+.sh:not(.punch),.panel,.dc,.rowc:not(.bad),.famc:not(.hot),.card,.cheat{background:linear-gradient(rgba(251,247,239,.62) 0 0),var(--tx-p),var(--card)}
+.sh.punch,.outro{background:var(--tx-p),var(--wine)}.famc.hot,.quiz{background:var(--tx-p),var(--ink)}
+.say{position:relative;width:46px;height:46px}.say svg{width:17px;height:17px}
+.btn{min-height:54px;box-shadow:inset 0 -4px 0 rgba(0,0,0,.25)}.btn.ghost{box-shadow:none}
+.tag{min-height:44px;padding-inline:16px;font-size:15px}
+.btn:active,.push:active,.qo button:active,.seg button:active,.stop:active{scale:.97}
+.meta small,.also,.sh .no,.key,.hand>small,.fno,.fy em,.res,.cs-row b,.qn,.dc .fam{font-size:14px}
+.ru,.ex>div>span,.rowc .tr2,.rx-ru,.sh .quote small{font-size:16px!important}
 
+/* ivory tiles with real thickness */
+.dmt{border-radius:9px;box-shadow:inset 0 2px 0 rgba(255,255,255,.55),0 4px 0 var(--bd),0 5px 0 rgba(0,0,0,.25),0 12px 14px -7px rgba(40,18,4,.6)}
+.dmt:not(.v):not(.z):not(.k){background:var(--tx-p),var(--bg)}
+.dmt.k,.dmt.v{background:var(--tx-p),var(--bg)}
+.dmt.k,.dmt.v{box-shadow:inset 0 2px 0 rgba(255,255,255,.22),0 4px 0 #0c0706,0 12px 14px -7px rgba(40,18,4,.6)}
+.dmt .pp i{width:6px;height:6px;box-shadow:inset 0 1px 1px rgba(0,0,0,.5)}
+.dmt.sm .pp i{width:5px;height:5px}
+
+/* first screen: a table with a row of dominoes, a finger, one push */
+.hero{padding-top:18px}
+.title{font-size:clamp(43px,12vw,112px)}
+.tbl{position:relative;background:var(--tx-w),var(--table);cursor:pointer}
+.chain-box{display:block;position:relative;margin:16px calc(50% - 50vw) 0;padding:0;height:236px;overflow:hidden;background:var(--tx-w),var(--table);box-shadow:inset 0 10px 14px -8px rgba(30,12,0,.7),inset 0 -12px 0 -2px rgba(40,18,4,.55);cursor:pointer}
+.chain-box::before{content:"";position:absolute;left:0;right:0;top:0;height:104px;background:var(--tx-p),#3B2219;box-shadow:0 3px 0 rgba(255,214,160,.28)}
+.chain{position:absolute;left:var(--gut);bottom:88px;height:auto;gap:14px;padding:0;z-index:2}
+.chain::after{display:none}
+.bone{width:33px;height:72px;border-radius:7px;background:var(--tx-p),var(--bone);box-shadow:inset 0 2px 0 rgba(255,255,255,.7),inset -3px 0 0 rgba(60,30,8,.18),5px 7px 7px -3px rgba(30,10,0,.6)}
+.bone .hf i{width:4.5px;height:4.5px}
+.bone.k{background:var(--tx-p),var(--wine);border-color:var(--wine-d)}.bone.v{background:var(--tx-p),var(--ink);border-color:var(--ink)}
+.bone.k,.bone.v{box-shadow:inset 0 2px 0 rgba(255,255,255,.2),5px 7px 7px -3px rgba(30,10,0,.6)}
+.js-dom .chain .bone{animation:none!important;transition:none}
+.chain-box>div:not(.chain){position:absolute;left:var(--gut);right:var(--gut);bottom:18px;display:flex;align-items:center;justify-content:space-between;gap:10px;z-index:3}
+.chain-cap{color:#FFF6E6;margin:0;font-size:15px;line-height:1.3;max-width:23ch;text-shadow:0 1px 2px rgba(0,0,0,.6)}
+.chain-cap b{color:#FFD9A8}
+.push{min-height:48px;background:var(--bone);border:0;box-shadow:0 3px 0 rgba(30,10,0,.6)}
+.finger{position:absolute;left:0;bottom:140px;width:46px;height:46px;z-index:4;color:#FFF6E6;pointer-events:none;filter:drop-shadow(0 3px 2px rgba(0,0,0,.5))}
+.finger svg{width:100%;height:100%;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+@media (max-width:759px){
+  .hero .wrap{display:flex;flex-direction:column}
+  .title{order:1}.subt{order:2;margin-top:8px;font-size:18px;line-height:1.35}.chain-box{order:3}.hero .cta-row{order:4;display:grid;grid-template-columns:1.4fr 1fr;gap:10px;margin-top:14px}.hero .also{order:5;margin-top:22px}.hero .lede{order:6;margin-top:18px}.hero .meta{order:7}
+  .hero .btn{padding:0 8px;white-space:nowrap}
+  .push{padding:0 12px}
+}
+@media (min-width:600px){.chain{gap:20px}}
+@media (min-width:760px){
+  .chain-box{height:330px;margin-top:30px}.chain-box::before{height:140px}
+  .chain{bottom:112px;gap:32px;left:max(48px,calc(50vw - 590px))}.bone{width:54px;height:118px;border-radius:11px}.bone .hf{padding:7px}.bone .hf i{width:7px;height:7px}
+  .chain-box>div:not(.chain){left:max(48px,calc(50vw - 590px));right:max(48px,calc(50vw - 590px));bottom:26px}.chain-cap{font-size:18px;max-width:40ch}.finger{bottom:200px;width:70px;height:70px}
+}
+
+/* the examiner's cat */
+.kater{float:right;width:112px;height:112px;margin:2px 0 8px 14px;padding:7px;background:#FDFAF2;rotate:5deg;box-shadow:0 10px 14px -8px rgba(0,0,0,.7);-webkit-mask:radial-gradient(circle at 50% 50%,transparent 3.4px,#000 3.8px) -5px -5px/10.2px 10.2px,linear-gradient(#000 0 0) 50%/calc(100% - 10px) calc(100% - 10px) no-repeat;mask:radial-gradient(circle at 50% 50%,transparent 3.4px,#000 3.8px) -5px -5px/10.2px 10.2px,linear-gradient(#000 0 0) 50%/calc(100% - 10px) calc(100% - 10px) no-repeat}
+.kater img{width:100%;height:100%;object-fit:cover}
+
+/* the main rule is played on the table */
+.seg button{min-height:50px;font-size:16px}
+@media (max-width:759px){.seg{display:grid;grid-auto-flow:column;grid-auto-columns:1fr;flex:1}.seg button{justify-content:center;padding:0 6px}}
+#domRow{background:var(--tx-w),var(--table);margin-inline:-16px;padding:22px 16px 26px;min-height:156px;align-content:center;box-shadow:inset 0 9px 12px -7px rgba(30,12,0,.75),inset 0 -5px 0 rgba(40,18,4,.4)}
+.hand{min-height:82px;margin-bottom:0;border-bottom:0}
+@media (min-width:760px){#domRow{margin-inline:-30px;padding-inline:30px;min-height:120px}}
+.dcap{min-height:6.6em}@media (min-width:760px){.dcap{min-height:3.3em}}
+.memo{background:var(--tx-p),var(--wine-soft)}
+
+/* chain reaction: the photo behind shows what happens */
+.rx-stage{height:264px;border:0;border-radius:12px;background:#231410}
+.rx-bg{position:absolute;inset:0 0 46px;overflow:hidden}
+.rx-bg img{position:absolute;inset:0;width:100%;height:112%;object-fit:cover;opacity:0;transition:opacity .5s;filter:saturate(.75) brightness(.72)}
+.rx-bg img.on{opacity:1}
+.rx-floor{height:48px;bottom:0;background:var(--tx-w),var(--table);box-shadow:inset 0 3px 0 rgba(255,214,160,.35)}
+.rx-d{width:58px;height:124px;background:var(--tx-p),var(--bone);box-shadow:inset 0 2px 0 rgba(255,255,255,.5),7px 9px 9px -4px rgba(0,0,0,.65)}
+.rx-d.a{left:calc(50% - 118px);background:var(--tx-p),var(--wine)}.rx-d.b{left:calc(50% - 14px);background:var(--tx-p),var(--ink)}
+.rx-d.a,.rx-d.b{box-shadow:inset 0 2px 0 rgba(255,255,255,.25),7px 9px 9px -4px rgba(0,0,0,.65)}
+.rx-d .hf i{width:7px;height:7px}
+.rx-lab{z-index:2;bottom:12px;font-size:16px;padding:2px 0;color:#fff!important;text-shadow:0 1px 2px #000}
+.rx-lab.a{left:calc(50% - 92px)}.rx-lab.b{left:calc(50% + 20px)}
+.rx-hand{bottom:140px;font-size:46px;color:#FFF6E6;filter:drop-shadow(0 3px 2px rgba(0,0,0,.6))}
+.dust{position:absolute;width:10px;height:10px;border-radius:50%;background:rgba(255,232,196,.75);pointer-events:none;z-index:3}
+.rx-cap{min-height:5em}@media (min-width:760px){.rx-cap{min-height:3.2em}.rx-stage{height:320px}}
+
+/* frame: the second black tile travels to the end */
+.rowc .dmrow{position:relative}
+.dmt.roll{z-index:3}
+
+/* navigator */
+.fqq{opacity:.88;font-size:15.5px}.fn.miss .fqq{opacity:.8}.fy{opacity:.8}.fno{opacity:.85}
+.fn{grid-template-columns:minmax(0,1fr) 148px}.fy{justify-content:space-between}.fy .res{flex:1;max-width:none}
+.fchip{min-height:108px;align-content:start}@media (min-width:760px){.fchip{min-height:50px}.fn{grid-template-columns:minmax(0,1fr) 210px}}
+
+/* builder */
+.bau-row{background:var(--tx-w),var(--table);border:0;border-radius:12px;box-shadow:inset 0 9px 12px -7px rgba(30,12,0,.75);min-height:100px}
+.bau-row.ok{background:var(--tx-w),#3F6B49}
+.bau-pool .dmt{min-height:54px}
+@media (max-width:759px){#bauBox .btn{width:100%}#bauBox .btn+.btn{margin-top:0}}
+.quiz .btn.qnext{width:100%}@media (min-width:760px){.quiz .btn.qnext{width:auto}.quiz{max-width:none}}
+.quiz:not(:has(.qnext)) .qq u{color:transparent}
+
+/* the last domino falls at the very end */
+.outro{position:relative;overflow:hidden;padding-bottom:230px;margin-bottom:0}
+.lastrow{position:absolute;left:0;right:0;bottom:0;height:178px;pointer-events:none}
+.lastrow::after{content:"";position:absolute;left:0;right:0;bottom:0;height:58px;background:var(--tx-w),var(--table);box-shadow:inset 0 3px 0 rgba(255,214,160,.35)}
+.lastrow .bone{position:absolute;bottom:52px;width:40px;height:88px;z-index:1}
+@media (max-width:479px){.outro .cta-row{display:grid;grid-template-columns:1.3fr 1fr}.outro .btn{padding:0 8px}}
+@media (prefers-reduced-motion:no-preference){
+  .qo button.ok{animation:soft .42s var(--ease)}.qo button.bad{animation:shk .4s}
+  @keyframes soft{45%{transform:scale(1.05)}}
+  @keyframes shk{20%{transform:translateX(-6px)}50%{transform:translateX(5px)}75%{transform:translateX(-3px)}}
+}
+.cs-row span span{display:inline;font:inherit}
+@media (min-width:760px){.title{max-width:none;font-size:clamp(56px,6.9vw,100px)}.subt{max-width:60ch}.chain-box{height:300px}.hero .lede{margin-top:22px}}
+</style>
 </head>
 <body>
 
@@ -536,6 +651,7 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px}
         <span class="no"><span class="dmt sm k" data-n="4"><span class="pp"></span></span>Костяшка 4 из&nbsp;4</span>
         <p>Надо было поменять местами две костяшки. Глагол сразу после deshalb.</p>
         <div class="quote" lang="de">Deshalb lerne ich Deutsch.<small lang="ru">Поэтому я учу немецкий.</small></div>
+        <span class="kater" aria-hidden="true"><img src="../media/ph-kater.webp" alt="" width="420" height="420" loading="lazy" decoding="async"></span>
         <p>Экзамен я сдал. Минус три балла за&nbsp;одно ich. Кружку с&nbsp;котом потом купил себе. Стоит на&nbsp;столе. Смотрит.</p>
       </article>
     </div>
@@ -792,7 +908,7 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px}
         <div class="cs-row"><svg class="ic"><use href="#i-book"/></svg><b>Контраст = всё равно</b><span lang="de">trotzdem</span></div>
         <div class="cs-row"><svg class="ic"><use href="#i-alert"/></svg><b>Условие = иначе</b><span lang="de">sonst</span></div>
         <div class="cs-row"><svg class="ic"><use href="#i-bracket"/></svg><b>Два глагола</b><span>спрягаемый <i>вторым</i>, инфинитив или Partizip II в&nbsp;конец</span></div>
-        <div class="cs-row"><svg class="ic"><use href="#i-middle"/></svg><b>В&nbsp;середине</b><span lang="de">Ich gehe trotzdem spazieren. <i>gehe</i> всё равно второй</span></div>
+        <div class="cs-row"><svg class="ic"><use href="#i-middle"/></svg><b>В&nbsp;середине</b><span><span lang="de">Ich gehe trotzdem spazieren.</span> <i lang="de">gehe</i> всё равно второй</span></div>
         <div class="cs-row"><svg class="ic"><use href="#i-zero"/></svg><b>und, aber, denn</b><span>место ноль, порядок обычный</span></div>
         <div class="cs-row"><svg class="ic"><use href="#i-end"/></svg><b>weil, obwohl</b><span>глагол в&nbsp;конец. obwohl → <i>trotzdem</i> наоборот</span></div>
         <div class="cs-row"><svg class="ic"><use href="#i-ban"/></svg><b>Ошибка</b><span lang="de"><s>deshalb ich bleibe</s> → <i>deshalb bleibe ich</i></span></div>
@@ -1123,6 +1239,119 @@ function dtsInit(){
 }
 if(document.readyState === 'loading') document.addEventListener('DOMContentLoaded', dtsInit); else dtsInit();
 </script>
+<script data-polish>
+(function(){
+var G, calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
+function $(s, r){ return (r || document).querySelector(s); }
+function $$(s, r){ return [].slice.call((r || document).querySelectorAll(s)); }
+var HAND = '<svg viewBox="0 0 24 24"><use href="#i-hand"/></svg>';
 
+function dust(host, x, y, n){
+  if(!G || calm) return;
+  for(var i = 0; i < n; i++){
+    var d = document.createElement('i'); d.className = 'dust'; d.setAttribute('aria-hidden', 'true'); d.style.left = x + 'px'; d.style.top = y + 'px'; host.appendChild(d);
+    G.fromTo(d, {scale: .3, opacity: .9}, {x: G.utils.random(-50, 50), y: G.utils.random(-22, 4), scale: G.utils.random(.7, 1.9), opacity: 0, duration: G.utils.random(.45, .8), ease: 'power2.out', onComplete: function(e){ e.remove(); }, onCompleteParams: [d]});
+  }
+}
+
+/* a row falls one into the next; every hit is a little later, the last one lies flat */
+function topple(tl, bones, at, last){
+  bones.forEach(function(b, i){
+    var end = i === bones.length - 1;
+    tl.to(b, {rotation: end ? 90 : last || 38, duration: end ? .34 : .26, ease: 'power2.in'}, at + i * .115);
+    if(!end) tl.to(b, {rotation: '+=2', duration: .07, yoyo: true, repeat: 1}, at + i * .115 + .27);
+    else tl.to(b, {rotation: 84, duration: .1, yoyo: true, repeat: 1, ease: 'power1.out'}, at + i * .115 + .34);
+  });
+}
+
+function heroRow(){
+  var box = $('.chain-box'), chain = $('#chain'), push = $('#push'); if(!box || !chain || !push) return;
+  if(!G || calm) return;
+  document.documentElement.classList.add('js-dom');
+  if(innerWidth > 759){ var all = $$('.bone', chain), want = Math.floor((innerWidth - chain.offsetLeft * 2 - 130) / 86); for(var i = all.length; i < want; i++) chain.appendChild(all[2 + (i * 3) % 6].cloneNode(true)); }
+  var b = $$('.bone', chain).filter(function(x){ return getComputedStyle(x).display !== 'none'; }), f = document.createElement('span'), tl;
+  f.className = 'finger'; f.setAttribute('aria-hidden', 'true'); f.innerHTML = HAND; box.appendChild(f);
+  function hit(){ var r = b[b.length - 1].getBoundingClientRect(), h = box.getBoundingClientRect(); dust(box, r.left - h.left + r.width * .6, r.bottom - h.top - 6, 9); G.fromTo(box, {y: 3}, {y: 0, duration: .4, ease: 'elastic.out(1,.4)'}); }
+  function play(first){
+    if(tl) tl.kill();
+    var x0 = chain.offsetLeft - 40;
+    tl = G.timeline();
+    if(first) tl.from(b, {y: -150, opacity: 0, duration: .34, ease: 'power2.in', stagger: .05}, 0).set(b, {rotation: 0}, 0);
+    else tl.to(b.slice().reverse(), {rotation: 0, duration: .3, ease: 'back.out(1.6)', stagger: .04}, 0);
+    var t = first ? .85 : .75;
+    tl.fromTo(f, {x: x0 - 56, y: 0, rotation: 90, opacity: 0}, {x: x0 - 16, opacity: 1, duration: .28, ease: 'power2.out'}, t - .3)
+      .to(f, {x: x0 + 12, duration: .14, ease: 'power2.in'}, t).to(f, {x: x0 - 50, opacity: 0, duration: .35}, t + .3);
+    topple(tl, b, t + .1); tl.add(hit, t + .1 + (b.length - 1) * .115 + .33);
+  }
+  push.onclick = function(e){ e.stopPropagation(); play(false); };
+  box.addEventListener('click', function(){ play(false); });
+  play(true);
+}
+
+/* reaction scene: a photo behind the tiles, dust when one lands */
+function reaction(){
+  var box = $('#rx'), st = $('.rx-stage'), B = $('#rxB'); if(!box || !st || !B) return;
+  var bg = document.createElement('span'); bg.className = 'rx-bg'; bg.setAttribute('aria-hidden', 'true');
+  var P = {deshalb: 'ph-bett', trotzdem: 'ph-regen', sonst: 'ph-zug'};
+  bg.innerHTML = Object.keys(P).map(function(k){ return '<img data-k="' + k + '" src="../media/' + P[k] + '.webp" alt="" width="640" height="512" loading="lazy" decoding="async">'; }).join(''); st.insertBefore(bg, st.firstChild);
+  var last = '';
+  function sync(){
+    var on = $('[data-c][aria-pressed="true"]', box), k = on && on.dataset.c; if(!k) return;
+    $$('img', bg).forEach(function(i){ i.classList.toggle('on', i.dataset.k === k); });
+    if(k !== last && G && !calm) G.fromTo($('img[data-k="' + k + '"]', bg), {scale: 1.12}, {scale: 1, duration: 4.4, ease: 'none', overwrite: true});
+    last = k;
+  }
+  sync(); $$('[data-c]', box).forEach(function(b){ new MutationObserver(sync).observe(b, {attributes: true, attributeFilter: ['aria-pressed']}); });
+  if(!G || calm) return;
+  var was = 0; new MutationObserver(function(){ var r = parseFloat(B.style.rotate) || 0; if(r > 60 && was < 60) G.delayedCall(.32, function(){ dust(st, st.offsetWidth / 2 + 130, st.offsetHeight - 54, 10); G.fromTo(st, {y: 3}, {y: 0, duration: .4, ease: 'elastic.out(1,.4)'}); }); was = r; }).observe(B, {attributes: true, attributeFilter: ['style']});
+}
+
+/* two verbs: the second black tile leaves the first one and tumbles to the end of the row */
+function frame(){
+  $$('#rahmen .rowc').forEach(function(c){
+    var row = $('.dmrow', c), t = row && $$('.dmt', row), v = t && t.filter(function(x){ return x.classList.contains('v'); }); if(!v || v.length < 2) return;
+    var last = v[v.length - 1], tl;
+    function play(){
+      if(tl) tl.kill(); G.set(last, {clearProps: 'transform'});
+      var a = v[0].getBoundingClientRect(), z = last.getBoundingClientRect(), dx = a.right + 8 - z.left, dy = a.top - z.top, mid = t.slice(t.indexOf(v[0]) + 1, t.indexOf(last)), n = Math.max(2, mid.length);
+      last.classList.add('roll'); tl = G.timeline({onComplete: function(){ last.classList.remove('roll'); }});
+      tl.set(last, {x: dx, y: dy - 6}).fromTo(last, {scale: .9}, {scale: 1, duration: .3, ease: 'back.out(2)'}).to({}, {duration: .35});
+      for(var i = 1; i <= n; i++){
+        var k = 1 - i / n;
+        tl.to(last, {x: dx * k, rotation: 180 * i, duration: .3, ease: 'power1.inOut'}).to(last, {y: dy * k - 36, duration: .15, ease: 'power2.out'}, '<').to(last, {y: dy * k, duration: .15, ease: 'power2.in'}, '<.15');
+        if(mid[i - 1]) tl.fromTo(mid[i - 1], {y: 0}, {y: 5, duration: .07, yoyo: true, repeat: 1}, '>-.04');
+      }
+      if(n % 2) tl.to(last, {rotation: 180 * (n + 1), duration: .28, ease: 'power2.inOut'});
+      tl.fromTo(v, {scale: 1}, {scale: 1.08, duration: .16, yoyo: true, repeat: 1, stagger: 0}).set(last, {clearProps: 'transform'});
+    }
+    ScrollTrigger.create({trigger: row, start: 'top 62%', once: true, onEnter: function(){ G.delayedCall(.75, play); }});
+    c.addEventListener('click', function(e){ if(!e.target.closest('.say')) play(); });
+  });
+}
+
+/* the end: the last domino really falls */
+function lastRow(){
+  var o = $('.outro'), src = $$('#chain .bone'); if(!o || !src.length) return;
+  var r = document.createElement('div'); r.className = 'lastrow'; r.setAttribute('aria-hidden', 'true'); o.appendChild(r);
+  var W = o.clientWidth, n = Math.max(5, Math.min(14, Math.floor((W - 130) / 62))), left = (W - (n - 1) * 62 - 130) / 2, b = [];
+  for(var i = 0; i < n; i++){ var c = src[i % src.length].cloneNode(true); c.style.cssText = 'display:grid;animation:none;left:' + (left + i * 62) + 'px'; c.className = 'bone' + (i === 0 ? ' k' : i === 1 ? ' v' : ''); r.appendChild(c); b.push(c); }
+  if(!G || calm){ b.forEach(function(x, i){ x.style.transform = 'rotate(' + (i === n - 1 ? 90 : 38) + 'deg)'; }); return; }
+  var tl = G.timeline({paused: true}); topple(tl, b, 0); tl.add(function(){ dust(r, left + n * 62 + 20, 122, 10); }, (n - 1) * .115 + .34);
+  ScrollTrigger.create({trigger: r, start: 'center 96%', once: true, onEnter: function(){ tl.play(); }});
+}
+
+function start(){
+  G = window.gsap; if(!window.ScrollTrigger) G = null;
+  heroRow(); reaction(); lastRow();
+  if(!G || calm) return;
+  frame();
+  /* story tiles are laid on the table one by one */
+  $$('.sh .no .dmt').forEach(function(d){ G.from(d, {y: -40, rotation: -120, opacity: 0, duration: .55, ease: 'bounce.out', scrollTrigger: {trigger: d, start: 'top 86%', once: true}}); });
+  var k = $('.kater'); if(k) G.from(k, {scale: 1.7, rotation: 24, opacity: 0, duration: .4, ease: 'power3.in', scrollTrigger: {trigger: k, start: 'top 80%', once: true}});
+  ScrollTrigger.refresh();
+}
+if(document.readyState === 'loading') document.addEventListener('DOMContentLoaded', start); else start();
+})();
+</script>
 </body>
 </html>

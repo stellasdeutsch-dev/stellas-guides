@@ -3,9 +3,9 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="description" content="The German dative without cramming: animations, diagrams, audio and a quiz.">
+<meta name="description" content="The German dative case without cramming: animations, diagrams, audio and a test.">
 <meta property="og:title" content="Dativ without cramming">
-<meta property="og:description" content="The German dative without cramming: animations, diagrams, audio and a quiz.">
+<meta property="og:description" content="The German dative case without cramming: animations, diagrams, audio and a test.">
 <meta name="theme-color" content="#E4E4E1">
 <link rel="icon" href="../media/logo.webp">
 <style>:root{padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}body{margin:0}</style>
@@ -676,6 +676,283 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
 }
 </style>
 
+<style data-polish>
+/* ---- fixes ---- */
+:root{--mute:#5A5A54;--ease:cubic-bezier(.22,1,.36,1)}
+/* .fa is also the flow answer class: it was hiding the old letter in every article flip */
+.fl .fa{opacity:1;transform:none;font:inherit;color:inherit}
+.shade{display:none}
+.topbar{background:var(--paper);backdrop-filter:none;-webkit-backdrop-filter:none}
+.poster.p1{background:#0C0C0C}
+.mark .sun{background:var(--noon)}
+.sticker,.stk,.spin,.mach .burst,.ball svg,.room.rest .ball{animation:none}
+.lede,.copy,.tip p,.cap,.pal-cap p,.mnemo p{text-wrap:pretty}
+
+/* smallest text 12px */
+.eyebrow,.meta small,.stop b,.case small,.casepill,.fab h5,.flow h5,.flight h5,.qn,.tbl th,.build .bg{font-size:12px;letter-spacing:.08em}
+.topbar .pill,.merge small,.mrow .tagn,.fy em,.fno,.gift .box span,.room .kf,.gv .tag2,.sw small,.sw .dl,.tok small,.tokw em,.cl span::before{font-size:12px;letter-spacing:.02em}
+.stop span{font-size:13px}
+.tokw em{padding:4px 8px}
+
+/* readable text on the light brand colours */
+.hl.teal,.hl.sun,.tokw.akk span,.tokw.akk em,.wo.akk mark,.rule2 div:last-child,.room.akk .q,.build .be.f,.cold .good,.gift .box,.room .kf,.res.akk{color:var(--ink)}
+.cl.go span.a,.cl.go span.a::before,.gv .thing .av2,.gv .thing .tag2{color:var(--ink)}
+.cold .good .eyebrow{color:var(--ink)!important}
+.sw[style*="--sun"],.sw[style*="--deep"],.vb[style*="--sun"],.vb[style*="--deep"],.ti[style*="--sun"],.ti[style*="--deep"],.ti[style*="--gold"]{color:var(--ink)}
+.sw[style*="--pink"],.vb[style*="--pink"]{background:#D6006F!important}
+.vb small,.sw small,.sw .dl{opacity:1}
+.fqq{opacity:.75}.fy{opacity:.6}.fno{opacity:.7}.fn.else .res{opacity:.65}
+.mrow .tagn{opacity:.75}
+
+.adjcard.dk .al small{color:#BDBDB4}
+
+/* 44px targets */
+.say{position:relative;width:36px;height:36px}
+.say::after{content:"";position:absolute;inset:-5px;border-radius:50%}
+.say svg{width:15px;height:15px}
+.preps button,.toggle button,.vb,button.pill,.topbar .pill{min-height:44px}
+.preps button{min-width:44px}
+button.pill{padding-inline:16px}
+:is(.machine,.quiz,.outro,.merges) :focus-visible,.merge:focus-visible{outline-color:var(--burst)}
+.merge:focus-visible{outline-color:var(--violet)}
+
+/* wide bar must not spin out of its card */
+.fn.else.hit .res{scale:1;rotate:0deg}
+.flow .res{padding:10px 12px}
+
+/* side stripe becomes an icon badge */
+.tip{border-left:0;padding:18px}
+.tip .th{gap:12px;margin-bottom:8px;font-size:17px;line-height:1.25}
+.tip .th .ic{box-sizing:border-box;width:36px;height:36px;padding:8px;border-radius:11px;background:var(--violet);color:#fff}
+.tip.p .th .ic{background:var(--pink)}
+.tip.s .th .ic{background:var(--sun);color:var(--ink)}
+.tip.d .th .ic{background:var(--deep);color:var(--ink)}
+.qx{border-left:0;border-radius:14px;min-height:5.6em;align-items:center}
+
+/* swipe rows run to the screen edge */
+@media (max-width:979px){
+  .panels,.feed{margin-inline:calc(var(--gut)*-1);padding-inline:var(--gut);scroll-padding-inline:var(--gut);scrollbar-width:none}
+  .panels::-webkit-scrollbar{display:none}
+  .panels{grid-auto-columns:min(86%,440px);gap:var(--gut)}
+}
+.rt-scroll{margin-inline:calc(var(--gut)*-1);padding-inline:var(--gut)}
+@media (min-width:1000px){.rt{width:100%;justify-content:space-between}}
+
+/* article cards */
+.panel{display:flex;flex-direction:column;align-items:stretch}
+.panel .casepill{align-self:flex-start}
+.panel .ghost{top:36%;right:3%}
+@media (max-width:979px){.panel .ghost{display:none}}
+@media (max-width:640px){.panel .spec div{grid-template-columns:104px 1fr}}
+.panel .spec{flex:1;display:grid;align-content:stretch;position:relative}
+.panel .spec div{align-content:center;border-bottom-width:1px}
+.panel .spec dd{font-size:14.5px;opacity:1}
+.panel .note{position:relative;border-radius:12px}
+.panel.pl{background:#D6006F}
+.panel.f,.panel.n{color:var(--ink)}
+.panel:is(.f,.n) .who,.panel:is(.f,.n) .pill:not(.solid){color:var(--ink)}
+.panel:is(.f,.n) .ghost{color:rgba(11,11,11,.1)}
+.panel:is(.f,.n) .casepill,.panel:is(.f,.n) .note{background:rgba(11,11,11,.12)}
+.panel:is(.f,.n) .spec,.panel:is(.f,.n) .spec div{border-color:rgba(11,11,11,.4)}
+.fl i{backface-visibility:visible}
+.morph{margin-top:12px;gap:.06em}
+.morph .fl{justify-items:center}
+.morph .fl .fb{background:var(--ink);padding:.05em .07em;border-radius:.12em}
+.mnemo .L{padding-bottom:.2em;transition:box-shadow .25s var(--ease),scale .25s var(--ease);cursor:pointer}
+.mnemo .L[aria-current="true"]{box-shadow:0 0 0 4px var(--paper),0 0 0 7px var(--ink)}
+.fout .fc.p b:last-child{margin-left:-6px;color:var(--burst)}
+
+/* giving scene: the book stops next to the person, not on top */
+.stage{--r:clamp(42px,12.5vw,62px)}
+.arrow{left:calc(14% + var(--r) + 8px);right:calc(14% + var(--r) + 12px)}
+.gift{left:calc(14% + var(--r) + 34px)}
+.gift.moved{left:calc(86% - var(--r) - 38px)}
+.gift .box span{bottom:auto;top:-20px}
+.stamp{z-index:5}
+
+@media (max-width:640px){.cap{min-height:7.6em}}
+
+/* pronoun tiles */
+.sw{padding:12px 10px 14px;min-height:clamp(150px,38vw,190px)}
+.sw>*:not(.gh){position:relative;z-index:1}
+@media (max-width:759px){.sw .gh{display:none}}
+
+/* the whole table fits the phone */
+@media (max-width:640px){
+  .tbl{padding:4px 10px}
+  .tbl table{min-width:0;table-layout:fixed}
+  .tbl th:first-child{width:31%}
+  .tbl th,.tbl td{white-space:normal;padding:10px 3px}
+}
+
+/* zu + dem = zum */
+.merge{height:auto;min-height:164px;padding:16px 8px 14px;grid-template-columns:auto auto;justify-content:center;align-content:space-between;justify-items:center;align-items:baseline;column-gap:6px;row-gap:6px;border-radius:0;transition:translate .25s var(--ease)}
+.merge .p1,.merge .p2,.merge .res2{position:static;translate:none;animation:none}
+.merge .p1,.merge .p2{font:700 17px/1.2 var(--f-body);color:#fff}
+.merge .p1{justify-self:end}
+.merge .p2{justify-self:start}
+.merge .p2::before{content:"+ ";color:#9a9a92}
+.merge s{text-decoration-color:var(--pink);text-decoration-thickness:3px;color:#9a9a92}
+.merge .res2{grid-column:1/-1;opacity:1;color:#fff;font-size:clamp(38px,10.4vw,52px);line-height:1;padding-bottom:.4em;position:relative;display:inline-block;white-space:nowrap}
+.merge .res2>span{display:inline-block;transform-origin:50% 80%}
+.merge .res2 .end2{color:var(--burst)}
+.merge .res2 .off{position:absolute;top:0;opacity:0;pointer-events:none}
+.merge .res2 .off.b{color:var(--burst)}
+.merge small{position:static;letter-spacing:0;margin-inline:-4px;grid-column:1/-1;color:#BDBDB4;line-height:1.3;text-align:center}
+.merge[role=button]{cursor:pointer}
+
+/* rest is rest, motion is motion */
+.rule2 .ic{animation:none!important}
+.rule2 div{transition:box-shadow .3s}
+.wo:not(.akk) .rule2 div:first-child,.wo.akk .rule2 div:last-child{box-shadow:inset 0 0 0 4px var(--ink)}
+@media (max-width:640px){.out{min-height:166px;padding:16px}.out .de3{min-height:2.5em}}
+.toggle.light{display:flex}
+.toggle.light button{flex:1;justify-content:center}
+/* the tween engine baked translate:-50% wrongly, so the ball sank into the table */
+.ball{translate:none;margin:-4.5% 0 0 -4.5%}
+.ball svg{display:block}
+.mrow .art .fl{justify-items:center}
+.mrow .wd2{column-gap:0}
+.fl i:empty::before{content:"\200b"}
+/* same baking issue: finished tiles stayed on top of the machine */
+.fout .fc,.fout .fc.on{translate:none;scale:1;transform-origin:0 50%}
+.fn:not(.hit) .res,.fn.else .res{transform:none!important}
+
+/* verbs: two even columns on a phone */
+@media (max-width:640px){
+  .verbs{display:grid;grid-template-columns:1fr 1fr}
+  .vb{display:grid;grid-template-columns:auto 1fr;justify-items:start;text-align:left;gap:3px 9px;padding:10px 12px;min-height:58px;border-radius:18px;min-width:0}
+  .vb .ic{grid-row:1/3;font-size:20px}
+  .vb small{grid-column:2;line-height:1.15}
+}
+
+.btn.ghost:hover{box-shadow:inset 0 0 0 2px currentColor,0 10px 0 -2px var(--burst)}
+.vb,.preps button,.toggle button,.chip,.nav,button.pill{-webkit-tap-highlight-color:transparent}
+.preps button,.ctrl .nav,button.pill{transition:background .2s,color .2s,scale .2s var(--ease)}
+@media (hover:hover){
+  .preps button:hover:not([aria-pressed="true"]),.ctrl .nav:hover,button.pill:hover{background:var(--burst);color:var(--ink)}
+  .toggle.light button:hover:not([aria-pressed="true"]){color:var(--violet)}
+  .toggle:not(.light) button:hover:not([aria-pressed="true"]){color:#fff}
+  .chip:hover:not(.lit){transform:translateY(-4px)}
+  .merge:hover{translate:0 -4px}
+  .mnemo .L:hover{scale:1.06}
+}
+@media (min-width:900px){.split>div:first-child{position:sticky;top:96px}}
+
+@media (prefers-reduced-motion:no-preference){
+  .btn:active,.chip:active,.vb:active,.preps button:active,.nav:active,.pill:active,.say:active,.merge:active,.sw:active{scale:.96}
+  /* the article changes its letter only after the book has arrived */
+  #scene .flip.to .fl i{transition-delay:.95s}
+  #scene .stamp.on{transition-delay:1.25s}
+  .wo.akk .rule2 div:last-child .ic{animation:nudge .6s var(--ease) 2!important}
+  .qq:has(+.qo .ok) u{animation:pl-land .45s var(--ease)}
+  .qo button.bad{animation:shake .32s ease-in-out}
+  .panel.hit{animation:pl-hit .5s var(--ease)}
+}
+@keyframes pl-land{from{transform:translateY(22px) scale(1.25)}}
+@keyframes pl-hit{40%{transform:scale(1.025)}}
+/* phone, texture, photo: style */
+/* paper-cut gift shop: paper wall, kraft parcel, sticker tulips */
+:root{--txp:url(../media/tx-paper.webp);--txk:url(../media/tx-kraft.webp);--dots:url(../media/tx-halftone.webp);--kraft:#CF9F62;--twine:#7A4E1E;
+  --cut:0 1px 0 rgba(255,255,255,.5) inset,0 2px 0 rgba(11,11,11,.12),0 16px 20px -14px rgba(11,11,11,.45)}
+body{background:var(--txp) 0 0/256px,#E6E3DA}
+.topbar{background:var(--txp) 0 0/256px,#E6E3DA}
+section{padding-block:44px}
+.scene,.tip,.tbl,.adjcard:not(.dk),.flow:not(.dk),.out,.cold .bad,.cases .case:not(.on),.lane:not(.de2),.cl-card{background:var(--txp) 0 0/256px,#F6F3EA}
+.scene,.flow,.tbl,.tip,.adjcard,.machine,.fab,.quiz,.out,.cold>div{box-shadow:var(--cut)}
+.machine,.fab,.quiz,.flow.dk,.adjcard.dk,.merge,.outro{background:var(--txp) 0 0/256px,var(--ink)}
+.meta small,.eyebrow{font-size:13px;letter-spacing:.06em}
+.btn{min-height:52px}
+
+/* first screen: bouquet sticker on a paper sun, the word stands in front of the vase */
+.hero{padding-top:14px;padding-bottom:28px}
+.hero-grid{gap:14px}
+.mark{padding-block:176px 40px;margin-top:0}
+.mark .sun{width:min(80%,330px);right:-7%;top:2px;background:var(--dots) 0 0/150px,var(--noon);box-shadow:0 0 0 7px #FFFDF6,0 18px 26px -12px rgba(11,11,11,.42)}
+.mark .sun::after{display:none}
+.mark .bouquet{position:absolute;z-index:1;right:-2%;top:6px;width:min(72%,300px);height:auto;transform-origin:22% 96%;filter:drop-shadow(0 10px 7px rgba(11,11,11,.28))}
+.mark .word{z-index:2;color:var(--ink);text-shadow:0 0 0 var(--ink),0 3px 0 #FFFDF6,0 -3px 0 #FFFDF6,3px 0 0 #FFFDF6,-3px 0 0 #FFFDF6,2px 2px 0 #FFFDF6,-2px 2px 0 #FFFDF6,2px -2px 0 #FFFDF6,-2px -2px 0 #FFFDF6,0 12px 12px rgba(11,11,11,.3)}
+.mark .b1{right:auto;left:2%;top:112px;width:50px;filter:drop-shadow(0 4px 2px rgba(11,11,11,.25))}
+.sticker.a{bottom:2px}.sticker.b{bottom:0}
+.sticker .pill{box-shadow:0 5px 8px -3px rgba(11,11,11,.45)}
+.sticker.c{left:1%;top:6px;rotate:0deg;transform-origin:50% -26px}
+.sticker.c::before{content:"";position:absolute;left:50%;top:-9px;width:2px;height:26px;margin-left:-1px;background:var(--twine)}
+.sticker.c .pill.pink{display:block;border:0;border-radius:0;color:var(--ink);font:900 27px/1 var(--f-display);letter-spacing:-.01em;padding:33px 18px 15px;
+  background:radial-gradient(circle at 50% 17px,#E6E3DA 0 6px,var(--twine) 6.5px 9px,transparent 9.5px),var(--txk) 0 0/240px,var(--kraft);
+  clip-path:polygon(20px 0,calc(100% - 20px) 0,100% 20px,100% 100%,0 100%,0 20px)}
+.hero-grid>div:last-child{display:flex;flex-direction:column}
+.hero-grid .cta-row{order:1;margin-top:16px;flex-wrap:nowrap}
+.hero-grid .cta-row .btn{flex:1 1 auto;justify-content:center;padding-inline:14px;white-space:nowrap}
+.hero-grid .meta{order:2;margin-top:22px}
+.hero .lede{margin-top:4px;font-size:18px;line-height:1.4;font-weight:400;max-width:36ch}
+
+/* story posts: a printed picture behind the words */
+.ig{box-shadow:0 20px 26px -18px rgba(11,11,11,.6)}
+.poster.p1,.poster.p2,.poster.p3{background-size:cover;background-position:50%}
+.poster.p1{background:#0C0C0C}
+.poster.p1::before,.poster.p2::before{content:"";position:absolute;inset:-6%;background:url(../media/ph-stairs.webp) 50%/cover;filter:grayscale(1) contrast(1.25);mix-blend-mode:screen;opacity:.42}
+.poster.p2::before{mix-blend-mode:multiply;opacity:.55;scale:-1 1}
+.poster::after{content:"";position:absolute;inset:0;background:var(--dots) 0 0/120px;opacity:.5;pointer-events:none}
+.poster>*{z-index:1}
+.poster.p1 .burst{width:36%;left:32%;top:9%;filter:drop-shadow(0 8px 6px rgba(0,0,0,.5))}
+.poster.p2 .big-ic{color:rgba(0,0,0,.4)}
+
+/* giving: kraft parcel, ribbon comes off when it reaches the person */
+.stage{height:214px;margin:12px 0 0;background:var(--txk) 0 0/240px,#E3C08D;box-shadow:inset 0 10px 14px -12px rgba(60,34,6,.6),inset 0 -10px 14px -12px rgba(60,34,6,.4)}
+.tok{box-shadow:0 12px 14px -8px rgba(60,34,6,.65),inset 0 0 0 3px rgba(255,255,255,.14)}
+.gift .box{border-radius:6px;background:var(--txp) 0 0/200px,var(--sun);box-shadow:0 10px 10px -6px rgba(60,34,6,.6)}
+.gift .box::before,.gift .box::after{content:"";position:absolute;background:var(--violet);transition:transform .45s cubic-bezier(.5,0,.75,0)}
+.gift .box::before{left:0;right:0;top:calc(50% - 5px);height:10px}
+.gift .box::after{top:0;bottom:0;left:calc(50% - 5px);width:10px}
+.gift .bow{position:absolute;left:50%;top:-15px;width:36px;height:22px;margin-left:-18px;fill:var(--violet);z-index:2;transition:transform .5s cubic-bezier(.4,0,.8,.3),opacity .3s .2s}
+.gift .box .ic{transition:transform .5s cubic-bezier(.3,1.7,.5,1)}
+.gift .box span{top:-36px;font-size:13px;background:#FFFDF6;padding:4px 7px;border-radius:4px;box-shadow:0 2px 3px rgba(60,34,6,.4)}
+.stamp{border:3px solid var(--ink);border-radius:5px;box-shadow:inset 0 0 0 2px var(--burst),0 6px 8px -4px rgba(60,34,6,.6)}
+.arrow b{font-size:14px;box-shadow:0 4px 6px -3px rgba(60,34,6,.6)}
+
+/* article cards are gift tags on twine */
+.panels{padding-top:26px;margin-top:8px}
+.panels .panel{padding-top:58px;overflow:visible;background-image:radial-gradient(circle at 50% 30px,#E6E3DA 0 9px,rgba(11,11,11,.55) 9.5px 13px,transparent 13.5px),var(--txp);background-size:auto,256px;
+  clip-path:polygon(38px 0,calc(100% - 38px) 0,100% 38px,100% 100%,0 100%,0 38px)}
+.panel .who{top:52px}
+.panel .spec dt,.panel .spec dd{font-size:15px}
+
+/* cold: a frosty lamp behind the phrase */
+.cold .good{padding-bottom:166px;background:var(--deep)}
+.cold .good::before{content:"";position:absolute;inset:auto 0 0;height:156px;background:url(../media/ph-snow.webp) 50% 30%/cover;filter:grayscale(1) contrast(1.05);mix-blend-mode:multiply;clip-path:polygon(0.0% 3.4px,3.6% 0.0px,6.5% 0.0px,12.7% 0.0px,16.1% 5.3px,19.3% 0.4px,22.2% 0.0px,26.2% 0.0px,31.7% 7.5px,35.4% 12.9px,37.9% 7.5px,42.9% 9.8px,47.2% 16.0px,50.3% 8.7px,53.9% 11.7px,57.6% 6.1px,62.7% 0.0px,65.5% 6.4px,70.3% 2.9px,74.1% 4.2px,76.9% 10.3px,81.0% 8.8px,83.7% 7.6px,89.3% 4.2px,91.1% 0.0px,95.6% 2.2px,100.0% 2.8px,100% 100%,0 100%)}
+.cold .good>*{z-index:1}
+.vb,.sw,.chip,.lane.de2,.flight,.rule2 div{background-image:var(--txp)!important;background-size:256px!important}
+.cl{gap:30px 16px}
+.scene-top .eyebrow{letter-spacing:.02em}
+.vb{box-shadow:0 8px 10px -7px rgba(11,11,11,.6)}
+.vb small{font-size:13.5px}
+.band{background-image:var(--txp);background-size:256px;clip-path:polygon(0.0% 2.3px,1.7% 1.6px,3.8% 3.6px,7.5% 3.6px,9.2% 1.3px,10.6% 2.0px,14.0% 1.3px,16.3% 1.0px,17.8% 0.0px,20.5% 0.0px,22.9% 2.3px,24.8% 3.8px,26.6% 5.0px,29.8% 3.9px,31.7% 5.0px,33.7% 2.7px,36.0% 1.1px,38.2% 2.8px,41.5% 5.0px,43.0% 2.5px,44.7% 2.5px,48.4% 2.1px,50.2% 0.0px,52.4% 0.0px,54.1% 2.2px,56.2% 0.0px,58.3% 0.2px,61.4% 0.0px,63.5% 2.3px,66.1% 1.8px,68.3% 0.0px,70.6% 0.0px,72.0% 2.5px,75.2% 2.8px,76.9% 0.9px,80.3% 3.6px,82.1% 1.5px,83.7% 4.0px,85.6% 4.6px,88.9% 3.9px,91.3% 4.4px,92.9% 2.1px,95.6% 4.1px,97.6% 3.8px,100.0% 5.0px,100.0% calc(100% - 2.8px),98.0% calc(100% - 2.6px),96.1% calc(100% - 5.0px),93.2% calc(100% - 5.0px),91.5% calc(100% - 5.0px),87.9% calc(100% - 4.9px),86.4% calc(100% - 2.5px),84.1% calc(100% - 0.0px),81.6% calc(100% - 0.3px),79.5% calc(100% - 0.0px),76.5% calc(100% - 0.0px),75.4% calc(100% - 0.0px),72.9% calc(100% - 0.0px),70.5% calc(100% - 0.0px),67.5% calc(100% - 1.5px),66.5% calc(100% - 1.5px),64.0% calc(100% - 0.0px),62.0% calc(100% - 0.5px),59.5% calc(100% - 1.1px),56.7% calc(100% - 0.0px),54.9% calc(100% - 0.9px),51.6% calc(100% - 0.6px),50.1% calc(100% - 2.6px),47.5% calc(100% - 4.5px),45.6% calc(100% - 2.0px),42.7% calc(100% - 2.6px),40.1% calc(100% - 5.0px),39.4% calc(100% - 5.0px),35.8% calc(100% - 2.6px),33.4% calc(100% - 0.0px),32.4% calc(100% - 1.3px),29.8% calc(100% - 3.1px),27.8% calc(100% - 3.9px),24.8% calc(100% - 4.6px),22.3% calc(100% - 2.0px),20.8% calc(100% - 2.4px),18.5% calc(100% - 3.8px),16.4% calc(100% - 3.8px),12.9% calc(100% - 2.3px),10.7% calc(100% - 0.7px),8.4% calc(100% - 0.0px),6.7% calc(100% - 0.0px),4.4% calc(100% - 0.0px),2.7% calc(100% - 0.3px),0.0% calc(100% - 2.9px));padding-block:18px}
+.outro~*,footer{background:var(--txp) 0 0/256px,var(--ink)}
+.outro{padding-top:84px;clip-path:polygon(0.0% 8.5px,3.3% 11.6px,4.9% 4.5px,8.4% 2.1px,12.2% 8.2px,14.8% 10.2px,16.9% 13.4px,19.9% 12.2px,22.6% 18.0px,25.6% 18.0px,29.1% 18.0px,33.1% 16.1px,34.4% 6.6px,38.3% 14.8px,42.2% 6.7px,43.3% 15.5px,46.3% 14.0px,50.3% 10.3px,53.3% 3.6px,55.2% 0.0px,58.6% 6.3px,62.0% 4.6px,64.5% 4.2px,68.1% 0.0px,71.6% 9.3px,73.2% 12.5px,76.9% 9.8px,78.6% 13.2px,82.1% 8.0px,85.9% 8.2px,87.3% 8.2px,91.0% 14.6px,93.5% 15.0px,96.8% 13.5px,100.0% 18.0px,100% 100%,0 100%);margin-top:20px}
+.steps .step{background-image:var(--txp)}
+
+@media (min-width:760px){
+  section{padding-block:80px}
+  .mark{padding-top:250px}
+  .mark .sun{width:min(62%,430px);right:2%}
+  .mark .bouquet{width:min(58%,420px);right:4%}
+  .mark .b1{width:80px;top:180px}
+  .sticker.c .pill.pink{font-size:36px;padding:42px 26px 20px}
+  .hero .lede{font-size:22px}
+  .hero-grid .cta-row .btn{flex:0 1 auto;padding-inline:26px}
+  .stage{height:264px}
+}
+@media (max-width:374px){.hero-grid .cta-row .btn{padding-inline:10px;font-size:13px}}
+@media (prefers-reduced-motion:no-preference){
+  .gift.moved .box::before{transform:scaleX(0);transition-delay:1.05s}
+  .gift.moved .box::after{transform:scaleY(0);transition-delay:1.05s}
+  .gift.moved .bow{transform:translateY(-34px) rotate(38deg) scale(.7);opacity:0;transition-delay:1.05s,1.25s}
+  .gift.moved .box .ic{transform:scale(1.28);transition-delay:1.3s}
+  .mark .word span,.mark .sun,.sticker .pill{animation:none}
+}
+@media (prefers-reduced-motion:reduce){.gift .box::before,.gift .box::after,.gift .bow{display:none}}
+/* end: style */
+</style>
 </head>
 <body>
 
@@ -763,7 +1040,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
   <div class="wrap">
     <a class="brand" href="#top"><img src="../media/logo.webp" alt="" width="30" height="30"><b>stellas</b></a>
     
-    <a class="pill noicon" href="#quiz"><svg class="ic"><use href="#i-trophy"/></svg> Quiz</a>
+    <a class="pill noicon" href="#quiz"><svg class="ic"><use href="#i-trophy"/></svg> Test</a>
   </div>
   <div class="prog" id="prog"></div>
 </header>
@@ -784,12 +1061,12 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
         <div class="sticker b" aria-hidden="true"><span class="pill lime">dem · der · den</span></div>
       </div>
       <div>
-        <p class="lede">The dative without cramming. Less text, more animations. Explained so that even a five-year-old gets it.</p>
+        <p class="lede">The dative case without cramming. Less text, more animation. I explain it so that even a five-year-old would get it.</p>
         <div class="meta">
-          <div><small><svg class="ic"><use href="#i-layers"/></svg>Section</small><b>Cases</b></div>
+          <div><small><svg class="ic"><use href="#i-layers"/></svg>Topic</small><b>Cases</b></div>
           <div><small><svg class="ic"><use href="#i-graduation-cap"/></svg>Level</small><b>A1–B1</b></div>
           <div><small><svg class="ic"><use href="#i-timer"/></svg>Time</small><b>7 minutes</b></div>
-          <div><small><svg class="ic"><use href="#i-trophy"/></svg>Quiz</small><b>6 questions</b></div>
+          <div><small><svg class="ic"><use href="#i-trophy"/></svg>Test</small><b>6 questions</b></div>
         </div>
         <div class="cta-row">
           <a class="btn" href="#what">Start the guide <svg class="ic"><use href="#i-arrow-down"/></svg></a>
@@ -802,21 +1079,21 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
     <div class="feed" aria-label="Story">
       <article class="ig">
         <div class="ig-h"><span class="av"><svg class="burst"><use href="#b"/></svg></span>stellas.de</div>
-        <div class="poster p1"><svg class="burst spin" aria-hidden="true"><use href="#b"/></svg><h3>I said<br>“ich helfe dich.”</h3></div>
+        <div class="poster p1"><svg class="burst spin" aria-hidden="true"><use href="#b"/></svg><h3>I said<br>“ich helfe dich”.</h3></div>
         <div class="ig-a" aria-hidden="true"><svg class="ic liked"><use href="#i-heart"/></svg><svg class="ic"><use href="#i-message-circle"/></svg><svg class="ic"><use href="#i-navigation"/></svg><span class="sp"></span><svg class="ic"><use href="#i-flag"/></svg></div>
-        <p><b>stellas.de</b> First week in Austria. My neighbor is dragging a wardrobe up the stairs. I heroically rush to help: Ich helfe dich! <span class="tag">#Dativ</span></p>
+        <p><b>stellas.de</b> First week in Austria. A neighbor is hauling a wardrobe up the stairs. I heroically rush to help: Ich helfe dich! <span class="tag">#Dativ</span></p>
       </article>
       <article class="ig">
         <div class="ig-h"><span class="av"><svg class="burst"><use href="#b"/></svg></span>stellas.de</div>
-        <div class="poster p2"><svg class="ic big-ic" aria-hidden="true"><use href="#i-frown"/></svg><h3>The neighbor went quiet.<br>So did the wardrobe.</h3><div class="pills"><span class="pill lime">one sound off</span></div></div>
+        <div class="poster p2"><svg class="ic big-ic" aria-hidden="true"><use href="#i-frown"/></svg><h3>The neighbor went quiet.<br>So did the wardrobe.</h3><div class="pills"><span class="pill lime">one tiny ending</span></div></div>
         <div class="ig-a" aria-hidden="true"><svg class="ic liked"><use href="#i-heart"/></svg><svg class="ic"><use href="#i-message-circle"/></svg><svg class="ic"><use href="#i-navigation"/></svg><span class="sp"></span><svg class="ic"><use href="#i-flag"/></svg></div>
-        <p><b>stellas.de</b> He looked at me like I was a foreigner. Which I am. We carried the wardrobe up in silence. <span class="tag">#StillEmbarrassed</span></p>
+        <p><b>stellas.de</b> He looked at me like I was a foreigner. Well, I am a foreigner. We carried the wardrobe the rest of the way in silence. <span class="tag">#StillEmbarrassed</span></p>
       </article>
       <article class="ig">
         <div class="ig-h"><span class="av"><svg class="burst"><use href="#b"/></svg></span>stellas.de</div>
-        <div class="poster p3"><svg class="ic big-ic" aria-hidden="true"><use href="#i-hand-helping"/></svg><span class="bub">Ich<br>helfe<br>dir.</span><div class="pills"><span class="pill lime">this is how you say it</span></div></div>
+        <div class="poster p3"><svg class="ic big-ic" aria-hidden="true"><use href="#i-hand-helping"/></svg><span class="bub">Ich<br>helfe<br>dir.</span><div class="pills"><span class="pill lime">here's the right way</span></div></div>
         <div class="ig-a" aria-hidden="true"><svg class="ic liked"><use href="#i-heart"/></svg><svg class="ic"><use href="#i-message-circle"/></svg><svg class="ic"><use href="#i-navigation"/></svg><span class="sp"></span><svg class="ic"><use href="#i-flag"/></svg></div>
-        <p><b>stellas.de</b> Later I found out. helfen demands Dativ. Not dich, but dir. One sound. But it's the difference between a neighbor and a friend.</p>
+        <p><b>stellas.de</b> Later I found out. helfen takes Dativ, so dich turns into dir. One tiny ending. And the difference is like a neighbor versus a friend.</p>
       </article>
     </div>
   </div>
@@ -835,7 +1112,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
       <nav class="rt" aria-label="Sections">
         <span class="rt-line" aria-hidden="true"><span class="rt-fill" id="rtFill"></span></span>
         <a class="stop" href="#what"><span class="dot" style="background:var(--violet)"><svg class="ic"><use href="#i-search"/></svg></span><b>01</b><span>Wem?</span></a>
-        <a class="stop" href="#scene"><span class="dot" style="background:var(--sun)"><svg class="ic"><use href="#i-gift"/></svg></span><b>02</b><span>Who to whom</span></a> <a class="stop" href="#articles"><span class="dot" style="background:var(--deep)"><svg class="ic"><use href="#i-layers"/></svg></span><b>03</b><span>Articles</span></a> <a class="stop" href="#plural"><span class="dot" style="background:var(--pink)"><svg class="ic"><use href="#i-plus"/></svg></span><b>04</b><span>Bonus -n</span></a> <a class="stop" href="#pronouns"><span class="dot" style="background:var(--ink)"><svg class="ic"><use href="#i-users"/></svg></span><b>05</b><span>Pronouns</span></a> <a class="stop" href="#adj"><span class="dot" style="background:var(--gold)"><svg class="ic"><use href="#i-sparkles"/></svg></span><b>06</b><span>Adjectives</span></a> <a class="stop" href="#preps"><span class="dot" style="background:var(--violet)"><svg class="ic"><use href="#i-link"/></svg></span><b>07</b><span>Prepositions</span></a> <a class="stop" href="#wo"><span class="dot" style="background:var(--sun)"><svg class="ic"><use href="#i-map-pin"/></svg></span><b>08</b><span>Where (to)</span></a> <a class="stop" href="#verbs"><span class="dot" style="background:var(--deep)"><svg class="ic"><use href="#i-zap"/></svg></span><b>09</b><span>Verbs</span></a> <a class="stop" href="#detector"><span class="dot" style="background:var(--pink)"><svg class="ic"><use href="#i-signpost"/></svg></span><b>10</b><span>Detector</span></a> <a class="stop" href="#quiz"><span class="dot" style="background:var(--ink)"><svg class="ic"><use href="#i-trophy"/></svg></span><b>11</b><span>Quiz</span></a>
+        <a class="stop" href="#scene"><span class="dot" style="background:var(--sun)"><svg class="ic"><use href="#i-gift"/></svg></span><b>02</b><span>Who to whom</span></a> <a class="stop" href="#articles"><span class="dot" style="background:var(--deep)"><svg class="ic"><use href="#i-layers"/></svg></span><b>03</b><span>Articles</span></a> <a class="stop" href="#plural"><span class="dot" style="background:var(--pink)"><svg class="ic"><use href="#i-plus"/></svg></span><b>04</b><span>Bonus -n</span></a> <a class="stop" href="#pronouns"><span class="dot" style="background:var(--ink)"><svg class="ic"><use href="#i-users"/></svg></span><b>05</b><span>Pronouns</span></a> <a class="stop" href="#adj"><span class="dot" style="background:var(--gold)"><svg class="ic"><use href="#i-sparkles"/></svg></span><b>06</b><span>Adjectives</span></a> <a class="stop" href="#preps"><span class="dot" style="background:var(--violet)"><svg class="ic"><use href="#i-link"/></svg></span><b>07</b><span>Prepositions</span></a> <a class="stop" href="#wo"><span class="dot" style="background:var(--sun)"><svg class="ic"><use href="#i-map-pin"/></svg></span><b>08</b><span>Where / where to</span></a> <a class="stop" href="#verbs"><span class="dot" style="background:var(--deep)"><svg class="ic"><use href="#i-zap"/></svg></span><b>09</b><span>Verbs</span></a> <a class="stop" href="#detector"><span class="dot" style="background:var(--pink)"><svg class="ic"><use href="#i-signpost"/></svg></span><b>10</b><span>Detector</span></a> <a class="stop" href="#quiz"><span class="dot" style="background:var(--ink)"><svg class="ic"><use href="#i-trophy"/></svg></span><b>11</b><span>Test</span></a>
       </nav>
     </div>
   </div>
@@ -846,7 +1123,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
   <div class="wrap">
     <p class="eyebrow r">Basics · One question</p>
     <h2 class="mega">Dativ answers one question. <span class="hl pink">Wem?</span></h2>
-    <p class="lede w rv">Wem means to whom. Who you gave it to, who you helped, who you called.</p>
+    <p class="lede w rv">Wem means to whom. Who you gave it to, who you helped, who you called. Whom, him, them: English kept the same m.</p>
     <div class="cases stg">
       <div class="case"><svg class="ic"><use href="#i-crown"/></svg><small>Nominativ</small><b>Wer? Was?</b><i>who? what?</i></div>
       <div class="case"><svg class="ic"><use href="#i-target"/></svg><small>Akkusativ</small><b>Wen? Was?</b><i>whom? what?</i></div>
@@ -857,8 +1134,8 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
     <h3 class="mega xs">What changes? <span class="hl teal">Watch.</span></h3>
     <div class="lanes">
       <div class="lane rv">
-        <div class="lh"><span class="lflag">EN</span><small><svg class="ic"><use href="#i-eye"/></svg>only the pronoun changes</small></div>
-        <div class="big"><span class="flip lflip" data-from="he" data-to="him"></span></div>
+        <div class="lh"><span class="lflag">EN</span><small><svg class="ic"><use href="#i-eye"/></svg>only pronouns change</small></div>
+        <div class="big"><span class="flip lflip" data-from="they" data-to="them"></span></div>
       </div>
       <div class="lane de2 rv">
         <div class="lh"><span class="lflag">DE</span><small><svg class="ic"><use href="#i-eye"/></svg>the article changes</small></div>
@@ -867,7 +1144,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
     </div>
 
     <div class="scene rv" id="scene">
-      <div class="scene-top"><span class="eyebrow"><svg class="ic"><use href="#i-gift"/></svg>Who, to whom, what · 5 steps</span><span class="pill">Step by step</span></div>
+      <div class="scene-top"><span class="eyebrow"><svg class="ic"><use href="#i-gift"/></svg>Who gives what to whom · 5 steps</span><span class="pill">Step by step</span></div>
       <div class="stage" data-step="5">
         <div class="tok ich on" data-at="1"><svg class="ic"><use href="#i-user-round"/></svg>Ich<small>NOM</small></div>
         <div class="arrow on" data-at="2"><b><svg class="ic"><use href="#i-hand-helping"/></svg>schenke</b></div>
@@ -879,7 +1156,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
         <span class="tokw on" data-at="1"><span>Ich</span><em>NOM</em></span> <span class="tokw on" data-at="2"><span>schenke</span><em>VERB</em></span> <span class="tokw dat on" data-at="4"><span>dem Vater</span><em>DAT</em></span> <span class="tokw akk on" data-at="3"><span>ein Buch.</span><em>AKK</em></span>
         <button class="say" data-say="Ich schenke dem Vater ein Buch." aria-label="Listen"><svg><use href="#spk"/></svg></button>
       </div>
-      <p class="cap" id="cap"><b>An easy way to remember.</b> The thing goes in Akkusativ. The person who gets it goes in Dativ. <br>I'm giving my father a book.</p>
+      <p class="cap" id="cap"><b>An easy memory hook.</b> The thing is in Akkusativ. The person who gets it is in Dativ. <br>I'm giving my father a book.</p>
       <div class="ctrl">
         <button class="nav" id="prev" aria-label="Back"><svg class="ic" style="transform:scaleX(-1)"><use href="#i-arrow-right"/></svg></button>
         <div class="dots" id="dots"><i></i><i></i><i></i><i></i><i></i></div>
@@ -895,16 +1172,16 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
   <div class="wrap split">
     <div>
       <p class="eyebrow"><svg class="ic"><use href="#i-smile"/></svg>Personality · Six traits</p>
-      <h2 class="mega s">If Dativ were a person, he'd be <span class="hl lime">handing out presents.</span></h2>
-      <p class="lede rv">Six situations where you'll run into him. Press the speaker and listen.</p>
+      <h2 class="mega s">If Dativ were a person, it would <span class="hl lime">give out gifts.</span></h2>
+      <p class="lede rv">Six situations where you'll run into it. Tap the speaker and listen.</p>
     </div>
     <div class="traits">
-      <div class="trait rv"><span class="ti" style="background:var(--violet)"><svg class="ic"><use href="#i-gift"/></svg></span><h4>The generous one</h4><span class="n">01</span><p>Somebody gets something. Whoever it's given to is in Dativ.</p><div class="ex"><button class="say" data-say="Die Verkäuferin gibt dem Kunden das Wechselgeld." aria-label="Listen"><svg><use href="#spk"/></svg></button><div><b class="de">Die Verkäuferin gibt dem Kunden das Wechselgeld.</b><br><span>The saleswoman gives the customer his change.</span></div></div></div>
-      <div class="trait rv"><span class="ti" style="background:var(--sun)"><svg class="ic"><use href="#i-key"/></svg></span><h4>The owner</h4><span class="n">02</span><p>Has something. The bag belongs to whom.</p><div class="ex"><button class="say" data-say="Diese Tasche gehört der Nachbarin." aria-label="Listen"><svg><use href="#spk"/></svg></button><div><b class="de">Diese Tasche gehört der Nachbarin.</b><br><span>This bag belongs to the neighbor.</span></div></div></div>
-      <div class="trait rv"><span class="ti" style="background:var(--pink)"><svg class="ic"><use href="#i-heart"/></svg></span><h4>The sensitive one</h4><span class="n">03</span><p>Likes it, doesn't like it. Same logic as “it appeals to me.”</p><div class="ex"><button class="say" data-say="Das neue Fahrrad gefällt ihm nicht." aria-label="Listen"><svg><use href="#spk"/></svg></button><div><b class="de">Das neue Fahrrad gefällt ihm nicht.</b><br><span>He doesn't like the new bike.</span></div></div></div>
-      <div class="trait rv"><span class="ti" style="background:var(--deep)"><svg class="ic"><use href="#i-snowflake"/></svg></span><h4>The shiverer</h4><span class="n">04</span><p>No subject. For when it's about how something feels.</p><div class="ex"><button class="say" data-say="Mir ist kalt." aria-label="Listen"><svg><use href="#spk"/></svg></button><div><b class="de">Mir ist kalt.</b><br><span>I'm cold.</span></div></div></div>
-      <div class="trait rv"><span class="ti" style="background:var(--gold)"><svg class="ic"><use href="#i-map-pin"/></svg></span><h4>The homebody</h4><span class="n">05</span><p>Answers wo, where. Lies there and doesn't go anywhere.</p><div class="ex"><button class="say" data-say="Die Zeitung liegt auf dem Tisch." aria-label="Listen"><svg><use href="#spk"/></svg></button><div><b class="de">Die Zeitung liegt auf dem Tisch.</b><br><span>The newspaper is on the table.</span></div></div></div>
-      <div class="trait rv"><span class="ti" style="background:var(--ink)"><svg class="ic"><use href="#i-handshake"/></svg></span><h4>The social one</h4><span class="n">06</span><p>Is friends with prepositions. mit, bei, zu and a few other guys.</p><div class="ex"><button class="say" data-say="Mein Sohn übernachtet bei seinem besten Freund." aria-label="Listen"><svg><use href="#spk"/></svg></button><div><b class="de">Mein Sohn übernachtet bei seinem besten Freund.</b><br><span>My son is spending the night at his best friend's.</span></div></div></div>
+      <div class="trait rv"><span class="ti" style="background:var(--violet)"><svg class="ic"><use href="#i-gift"/></svg></span><h4>The generous one</h4><span class="n">01</span><p>Someone receives something. Whoever gets it is in Dativ.</p><div class="ex"><button class="say" data-say="Die Verkäuferin gibt dem Kunden das Wechselgeld." aria-label="Listen"><svg><use href="#spk"/></svg></button><div><b class="de">Die Verkäuferin gibt dem Kunden das Wechselgeld.</b><br><span>The saleswoman gives the customer his change.</span></div></div></div>
+      <div class="trait rv"><span class="ti" style="background:var(--sun)"><svg class="ic"><use href="#i-key"/></svg></span><h4>The owner</h4><span class="n">02</span><p>Something belongs to someone. The bag belongs to whom?</p><div class="ex"><button class="say" data-say="Diese Tasche gehört der Nachbarin." aria-label="Listen"><svg><use href="#spk"/></svg></button><div><b class="de">Diese Tasche gehört der Nachbarin.</b><br><span>This bag belongs to the neighbor.</span></div></div></div>
+      <div class="trait rv"><span class="ti" style="background:var(--pink)"><svg class="ic"><use href="#i-heart"/></svg></span><h4>The sensitive one</h4><span class="n">03</span><p>Likes and dislikes. German flips it: the thing is pleasing to you.</p><div class="ex"><button class="say" data-say="Das neue Fahrrad gefällt ihm nicht." aria-label="Listen"><svg><use href="#spk"/></svg></button><div><b class="de">Das neue Fahrrad gefällt ihm nicht.</b><br><span>He doesn't like the new bike.</span></div></div></div>
+      <div class="trait rv"><span class="ti" style="background:var(--deep)"><svg class="ic"><use href="#i-snowflake"/></svg></span><h4>The shivery one</h4><span class="n">04</span><p>No subject. When it's about what you feel.</p><div class="ex"><button class="say" data-say="Mir ist kalt." aria-label="Listen"><svg><use href="#spk"/></svg></button><div><b class="de">Mir ist kalt.</b><br><span>I'm cold.</span></div></div></div>
+      <div class="trait rv"><span class="ti" style="background:var(--gold)"><svg class="ic"><use href="#i-map-pin"/></svg></span><h4>The homebody</h4><span class="n">05</span><p>Answers wo, where. Lies there and doesn't move.</p><div class="ex"><button class="say" data-say="Die Zeitung liegt auf dem Tisch." aria-label="Listen"><svg><use href="#spk"/></svg></button><div><b class="de">Die Zeitung liegt auf dem Tisch.</b><br><span>The newspaper is lying on the table.</span></div></div></div>
+      <div class="trait rv"><span class="ti" style="background:var(--ink)"><svg class="ic"><use href="#i-handshake"/></svg></span><h4>The social one</h4><span class="n">06</span><p>Friends with prepositions. mit, bei, zu and a few other guys.</p><div class="ex"><button class="say" data-say="Mein Sohn übernachtet bei seinem besten Freund." aria-label="Listen"><svg><use href="#spk"/></svg></button><div><b class="de">Mein Sohn übernachtet bei seinem besten Freund.</b><br><span>My son is sleeping over at his best friend's place.</span></div></div></div>
     </div>
   </div>
 </section>
@@ -913,8 +1190,8 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
 <section id="articles">
   <div class="wrap">
     <p class="eyebrow r">Articles · Four forms</p>
-    <h2 class="mega">The article changes clothes. <span class="hl">The word takes a break.</span></h2>
-    <p class="lede w rv">The main table of the guide. The letters change by themselves. Swipe sideways.</p>
+    <h2 class="mega">The article changes clothes. <span class="hl">The noun relaxes.</span></h2>
+    <p class="lede w rv">The main table of this guide. The letters change on their own. Swipe sideways.</p>
 
     <div class="panels">
       <article class="panel m">
@@ -927,7 +1204,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
           <div><dt>Dativ</dt><dd>dem Mann · einem Mann · keinem Mann</dd></div>
           <div><dt>This</dt><dd>diesem Mann</dd></div>
           <div><dt>Pronoun</dt><dd>ihm · him</dd></div>
-          <div><dt>Example</dt><dd>Ich helfe dem Mann. · I help the man.</dd></div>
+          <div><dt>Example</dt><dd>Ich helfe dem Mann. · I'm helping the man.</dd></div>
         </dl>
       </article>
       <article class="panel f">
@@ -942,7 +1219,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
           <div><dt>Pronoun</dt><dd>ihr · her</dd></div>
           <div><dt>Example</dt><dd>Ich schenke der Mutter ein Bild. · I'm giving Mom a picture.</dd></div>
         </dl>
-        <p class="note"><svg class="ic"><use href="#i-eye"/></svg><span>Catch. der looks masculine. It's a disguise. In Dativ, a woman wears der.</span></p>
+        <p class="note"><svg class="ic"><use href="#i-eye"/></svg><span>A trap. der looks masculine. It's a disguise. In Dativ a woman wears der.</span></p>
       </article>
       <article class="panel n">
         <span class="ghost" aria-hidden="true">n</span><svg class="ic who" aria-hidden="true"><use href="#i-baby"/></svg>
@@ -968,19 +1245,19 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
           <div><dt>Dativ</dt><dd>den Kindern · keinen Kindern</dd></div>
           <div><dt>These</dt><dd>diesen Kindern</dd></div>
           <div><dt>Pronoun</dt><dd>ihnen · them</dd></div>
-          <div><dt>Example</dt><dd>Ich helfe den Kindern. · I help the children.</dd></div>
+          <div><dt>Example</dt><dd>Ich helfe den Kindern. · I'm helping the children.</dd></div>
         </dl>
-        <p class="note"><svg class="ic"><use href="#i-users"/></svg><span>There's no indefinite article. A crowd is never “a” anything.</span></p>
+        <p class="note"><svg class="ic"><use href="#i-users"/></svg><span>There's no indefinite article here. Same as in English: you can't have “a crowds”.</span></p>
       </article>
     </div>
 
     <div class="mnemo" id="mnemo">
       <span class="L">m</span><span class="L">r</span><span class="L">m</span><span class="L">n</span>
-      <p><b>Memory hook: M · R · M · N.</b> A guy and a child get M. A woman gets R. A crowd gets N. English still remembers two of them: hiM and heR.</p>
+      <p><b>Memory hook: M · R · M · N.</b> The man and the child get M. The woman gets R. The crowd gets N.</p>
     </div>
 
     <div class="fab" id="fab">
-      <h5><svg class="ic"><use href="#i-zap"/></svg>The Dativ factory · watch the conveyor belt</h5>
+      <h5><svg class="ic"><use href="#i-zap"/></svg>Dativ factory · watch the conveyor belt</h5>
       <div class="fcol fin">
         <span class="fc m"><svg class="ic"><use href="#i-user"/></svg><b>der</b> Tisch</span>
         <span class="fc f"><svg class="ic"><use href="#i-user-round"/></svg><b>die</b> Lampe</span>
@@ -1002,28 +1279,28 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
 <section id="plural">
   <div class="wrap">
     <p class="eyebrow"><svg class="ic"><use href="#i-plus"/></svg>Plural · Bonus</p>
-    <h2 class="mega">A crowd gets <span class="hl lime">a bonus -n.</span></h2>
-    <p class="lede w rv">Changing the article isn't enough. The word gets an -n too. I like to think of it as a tip.</p>
+    <h2 class="mega">The crowd gets <span class="hl lime">a bonus -n.</span></h2>
+    <p class="lede w rv">Changing the article isn't enough. The noun gets an -n too. I like to think of it as a tip.</p>
     <div class="machine rv" id="machine">
       <div class="mbar">
-        <span class="eyebrow" style="color:#9a9a92">-N machine · press</span>
+        <span class="eyebrow" style="color:#9a9a92">The -N machine · tap</span>
         <div class="toggle" role="group" aria-label="Case">
           <button type="button" data-m="nom" aria-pressed="true">Nominativ</button>
           <button type="button" data-m="dat" aria-pressed="false">Dativ</button>
         </div>
       </div>
       <div class="mrows">
-        <div class="mrow" style="--i:0"><span class="art flip" data-from="die" data-to="den"></span><span class="wd2">Kinder<span class="nn">n</span><span class="ru">to the children</span></span><span class="tagn plus">+ n</span></div>
-        <div class="mrow" style="--i:1"><span class="art flip" data-from="die" data-to="den"></span><span class="wd2">Hunde<span class="nn">n</span><span class="ru">to the dogs</span></span><span class="tagn plus">+ n</span></div>
-        <div class="mrow" style="--i:2"><span class="art flip" data-from="die" data-to="den"></span><span class="wd2">Brüder<span class="nn">n</span><span class="ru">to the brothers</span></span><span class="tagn plus">+ n</span></div>
-        <div class="mrow" style="--i:3"><span class="art flip" data-from="die" data-to="den"></span><span class="wd2">Mäuse<span class="nn">n</span><span class="ru">to the mice</span></span><span class="tagn plus">+ n</span></div>
-        <div class="mrow" style="--i:4"><span class="art flip" data-from="die" data-to="den"></span><span class="wd2">Frauen<span class="ru">to the women</span></span><span class="tagn">already ends in -n</span></div>
-        <div class="mrow" style="--i:5"><span class="art flip" data-from="die" data-to="den"></span><span class="wd2">Autos<span class="ru">to the cars</span></span><span class="tagn">ends in -s. no luck</span></div>
+        <div class="mrow" style="--i:0"><span class="art flip" data-from="die" data-to="den"></span><span class="wd2">Kinder<span class="nn">n</span><span class="ru">children</span></span><span class="tagn plus">+ n</span></div>
+        <div class="mrow" style="--i:1"><span class="art flip" data-from="die" data-to="den"></span><span class="wd2">Hunde<span class="nn">n</span><span class="ru">dogs</span></span><span class="tagn plus">+ n</span></div>
+        <div class="mrow" style="--i:2"><span class="art flip" data-from="die" data-to="den"></span><span class="wd2">Brüder<span class="nn">n</span><span class="ru">brothers</span></span><span class="tagn plus">+ n</span></div>
+        <div class="mrow" style="--i:3"><span class="art flip" data-from="die" data-to="den"></span><span class="wd2">Mäuse<span class="nn">n</span><span class="ru">mice</span></span><span class="tagn plus">+ n</span></div>
+        <div class="mrow" style="--i:4"><span class="art flip" data-from="die" data-to="den"></span><span class="wd2">Frauen<span class="ru">women</span></span><span class="tagn">already has -n</span></div>
+        <div class="mrow" style="--i:5"><span class="art flip" data-from="die" data-to="den"></span><span class="wd2">Autos<span class="ru">cars</span></span><span class="tagn">ends in -s. skip</span></div>
       </div>
     </div>
 
     <div class="flow" id="flowN" data-flow='[{"t":"die Kinder","hit":2,"a":"den Kindern"},{"t":"die Frauen","hit":0,"a":"den Frauen"},{"t":"die Autos","hit":1,"a":"den Autos"},{"t":"die Hunde","hit":2,"a":"den Hunden"}]'>
-      <h5><svg class="ic"><use href="#i-signpost"/></svg>Does it need an -n? · diagram</h5>
+      <h5><svg class="ic"><use href="#i-signpost"/></svg>Do you need -n? · diagram</h5>
       <div class="fchip"><span class="fq">die Kinder</span><span class="fa"></span></div>
       <div class="fn"><div class="fqq"><svg class="ic"><use href="#i-search"/></svg>Already ends in -n?</div><div class="fy"><em>yes <svg class="ic"><use href="#i-arrow-right"/></svg></em><span class="res gray">nothing</span></div></div>
       <div class="fno">no</div>
@@ -1033,8 +1310,8 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
     </div>
 
     <div class="tips">
-      <div class="tip s rv"><p class="th"><svg class="ic"><use href="#i-hourglass"/></svg>Old school</p><p>dem Kinde, dem Tage. An old Dativ form. It only survives in <b class="de">zu Hause</b> and <b class="de">nach Hause</b>. Don't write like that yourself, unless you're a 19th-century poet.</p></div>
-      <div class="tip d rv"><p class="th"><svg class="ic"><use href="#i-search"/></svg>Life hack</p><p>Don't know the plural? Don't guess, look it up. Dativ is built from it: die Familien → den Familien.</p></div>
+      <div class="tip s rv"><p class="th"><svg class="ic"><use href="#i-hourglass"/></svg>Old school</p><p>dem Kinde, dem Tage. An old Dativ form. It survives only in <b class="de">zu Hause</b> and <b class="de">nach Hause</b>. Don't write like that yourself unless you're a 19th-century poet.</p></div>
+      <div class="tip d rv"><p class="th"><svg class="ic"><use href="#i-search"/></svg>Life hack</p><p>Don't know the plural? Don't guess, check a dictionary. Dativ is built from the plural form: die Familien → den Familien.</p></div>
     </div>
   </div>
 </section>
@@ -1043,8 +1320,8 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
 <section id="pronouns">
   <div class="wrap">
     <p class="eyebrow r">Pronouns · Nine colors</p>
-    <h2 class="mega">Pronouns change <span class="hl noon">color too.</span></h2>
-    <p class="lede w rv">Press a square. It says itself out loud, along with an example.</p>
+    <h2 class="mega">Pronouns <span class="hl noon">change color</span> too.</h2>
+    <p class="lede w rv">Tap a square. It says itself out loud, with an example.</p>
     <div class="palette" id="palette">
       <button class="sw" style="background:var(--violet)" data-say="mir. Gib mir bitte das Geld."><span class="top2"><svg class="bst"><use href="#b"/></svg><svg class="ic ppl"><use href="#i-user-round"/></svg></span><small>Pronomen · 01</small><b>mir</b><span class="dl">NOM ich<br>AKK mich<br>DAT mir</span><span class="gh">mir</span></button>
       <button class="sw" style="background:var(--pink)" data-say="dir. Ich gebe dir nichts."><span class="top2"><svg class="bst"><use href="#b"/></svg><svg class="ic ppl"><use href="#i-user-round"/></svg></span><small>Pronomen · 02</small><b>dir</b><span class="dl">NOM du<br>AKK dich<br>DAT dir</span><span class="gh">dir</span></button>
@@ -1056,10 +1333,10 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
       <button class="sw dk" style="background:var(--glass)" data-say="ihnen. Ich schreibe ihnen eine Nachricht."><span class="top2"><svg class="bst"><use href="#b"/></svg><svg class="ic ppl"><use href="#i-users"/></svg></span><small>Pronomen · 08</small><b>ihnen</b><span class="dl">NOM sie<br>AKK sie<br>DAT ihnen</span><span class="gh">ihn</span></button>
       <button class="sw dk" style="background:var(--lime)" data-say="Ihnen. Wie geht es Ihnen?"><span class="top2"><svg class="bst"><use href="#b"/></svg><svg class="ic ppl"><use href="#i-handshake"/></svg></span><small>Pronomen · 09</small><b>Ihnen</b><span class="dl">NOM Sie<br>AKK Sie<br>DAT Ihnen</span><span class="gh">Ihn</span></button>
     </div>
-    <div class="pal-cap"><p>The palette follows people around. From mir to Ihnen.</p><span class="eyebrow"><svg class="ic"><use href="#i-volume-2"/></svg>9 forms · with sound</span></div>
+    <div class="pal-cap"><p>The palette follows the people. From mir to Ihnen.</p><span class="eyebrow"><svg class="ic"><use href="#i-volume-2"/></svg>9 forms · with sound</span></div>
 
     <div class="tips">
-      <div class="tip rv"><p class="th"><svg class="ic"><use href="#i-handshake"/></svg>Wie geht es Ihnen?</p><p>That's Dativ. Literally: how goes it to you. That's how Germans ask how you're doing.</p><div class="line"><button class="say" data-say="Wie geht es Ihnen?" aria-label="Listen"><svg><use href="#spk"/></svg></button><span class="de">Wie geht es Ihnen? · How are you?</span></div></div>
+      <div class="tip rv"><p class="th"><svg class="ic"><use href="#i-handshake"/></svg>Wie geht es Ihnen?</p><p>This is Dativ. Literally: how goes it to you. Germans ask how things are going for you.</p><div class="line"><button class="say" data-say="Wie geht es Ihnen?" aria-label="Listen"><svg><use href="#spk"/></svg></button><span class="de">Wie geht es Ihnen? · How are you?</span></div></div>
       <div class="tip p rv"><p class="th"><svg class="ic"><use href="#i-heart"/></svg>uns and euch</p><p>The same in Akkusativ and Dativ. A rare case of German taking pity on us.</p><div class="line"><button class="say" data-say="Helft uns!" aria-label="Listen"><svg><use href="#spk"/></svg></button><span class="de">Helft uns! · Help us!</span></div></div>
     </div>
 
@@ -1077,8 +1354,8 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
           <tr><td>er, es · his, its</td><td>sein<b>em</b></td><td>sein<b>er</b></td><td>sein<b>en</b></td></tr>
           <tr><td>sie · her</td><td>ihr<b>em</b></td><td>ihr<b>er</b></td><td>ihr<b>en</b></td></tr>
           <tr><td>wir · our</td><td>unser<b>em</b></td><td>unser<b>er</b></td><td>unser<b>en</b></td></tr>
-          <tr><td>ihr · your (you all)</td><td>eur<b>em</b></td><td>eur<b>er</b></td><td>eur<b>en</b></td></tr>
-          <tr><td>sie, Sie · their, your (formal)</td><td>ihr<b>em</b> · Ihr<b>em</b></td><td>ihr<b>er</b> · Ihr<b>er</b></td><td>ihr<b>en</b> · Ihr<b>en</b></td></tr>
+          <tr><td>ihr · your (pl.)</td><td>eur<b>em</b></td><td>eur<b>er</b></td><td>eur<b>en</b></td></tr>
+          <tr><td>sie, Sie · their, your</td><td>ihr<b>em</b> · Ihr<b>em</b></td><td>ihr<b>er</b> · Ihr<b>er</b></td><td>ihr<b>en</b> · Ihr<b>en</b></td></tr>
         </tbody>
       </table>
     </div>
@@ -1093,7 +1370,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
 <section id="adj">
   <div class="wrap">
     <p class="eyebrow"><svg class="ic"><use href="#i-sparkles"/></svg>Adjectives · Good news</p>
-    <h2 class="mega">Adjectives in Dativ <span class="hl sun">are lazy.</span></h2>
+    <h2 class="mega">Adjectives in Dativ are <span class="hl sun">lazy.</span></h2>
     <p class="lede w rv">If there's an article, it's -en. Always. In every gender.</p>
     <div class="adj">
       <div class="adjcard stg" id="adjA">
@@ -1104,7 +1381,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
         <div class="al"><span>den lieb<span class="end">en</span> Freunden</span><small>to the dear friends</small></div>
       </div>
       <div class="adjcard dk stg" id="adjB">
-        <h4><svg class="ic"><use href="#i-shuffle"/></svg>No article → the article's ending</h4>
+        <h4><svg class="ic"><use href="#i-shuffle"/></svg>No article → its ending</h4>
         <div class="al"><span>mit rot<span class="end">em</span> Wein</span><small>dem → -em</small></div>
         <div class="al"><span>mit gut<span class="end">er</span> Laune</span><small>der → -er</small></div>
         <div class="al"><span>mit lecker<span class="end">em</span> Essen</span><small>dem → -em</small></div>
@@ -1112,7 +1389,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
       </div>
     </div>
     <div class="flight done" id="flight">
-      <h5><svg class="ic"><use href="#i-sparkles"/></svg>Where did the article go? · watch the letter</h5>
+      <h5><svg class="ic"><use href="#i-sparkles"/></svg>Where did the article go · watch the letter</h5>
       <div class="frow one"><span class="fart">de<span class="src">m</span></span><span>rot<span class="fe">en</span></span><span>Wein</span></div>
       <div class="frow two"><span>rot<span class="fe">e<span class="dst">m</span></span></span><span>Wein</span></div>
       <span class="flyer" id="flyer">m</span>
@@ -1131,7 +1408,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
   <div class="wrap">
     <p class="eyebrow r">Prepositions · The gang of seven</p>
     <h2 class="mega">Seven prepositions. <span class="hl ink">Dativ only.</span></h2>
-    <p class="lede w rv">See one of them, and there's no other option. German schoolkids sing them to the tune of the “Blue Danube” waltz. Press them.</p>
+    <p class="lede w rv">Once you see one of them, there's no other option. German schoolkids sing them to the tune of the “Blue Danube” waltz. Tap.</p>
     <div class="gang" id="gang">
       <span class="kball" id="kball" aria-hidden="true"><svg class="burst"><use href="#b"/></svg></span>
       <button class="chip" data-say="aus"><svg class="ic"><use href="#i-log-out"/></svg><b>aus</b><span>out of, from</span></button>
@@ -1141,7 +1418,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
       <button class="chip" data-say="seit"><svg class="ic"><use href="#i-hourglass"/></svg><b>seit</b><span>since, for</span></button>
       <button class="chip" data-say="von"><svg class="ic"><use href="#i-mail"/></svg><b>von</b><span>from, of</span></button>
       <button class="chip" data-say="zu"><svg class="ic"><use href="#i-target"/></svg><b>zu</b><span>to</span></button>
-      <button class="chip x" data-say="gegenüber"><svg class="ic"><use href="#i-eye"/></svg><b>gegenüber</b><span>across from · bonus</span></button>
+      <button class="chip x" data-say="gegenüber"><svg class="ic"><use href="#i-eye"/></svg><b>gegenüber</b><span>opposite · bonus</span></button>
     </div>
     <div class="cta-row"><button class="btn lime" id="sing"><svg class="ic"><use href="#i-audio-lines"/></svg> Sing the gang</button></div>
 
@@ -1153,12 +1430,12 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
       <div class="merge"><span class="p1">von</span><span class="p2">dem</span><span class="res2">vom</span><small>vom Chef · from the boss</small></div>
     </div>
     <div class="exl">
-      <div class="row"><button class="say" data-say="Sie kommt aus dem Haus." aria-label="Listen"><svg><use href="#spk"/></svg></button><div><b>Sie kommt aus dem Haus.</b><span>She comes out of the house.</span></div></div>
+      <div class="row"><button class="say" data-say="Sie kommt aus dem Haus." aria-label="Listen"><svg><use href="#spk"/></svg></button><div><b>Sie kommt aus dem Haus.</b><span>She's coming out of the house.</span></div></div>
       <div class="row"><button class="say" data-say="Nach dem Unterricht gehen wir ins Kino." aria-label="Listen"><svg><use href="#spk"/></svg></button><div><b>Nach dem Unterricht gehen wir ins Kino.</b><span>After class we're going to the movies.</span></div></div>
       <div class="row"><button class="say" data-say="Mein Vater fährt immer mit dem Auto." aria-label="Listen"><svg><use href="#spk"/></svg></button><div><b>Mein Vater fährt immer mit dem Auto.</b><span>My father always goes by car.</span></div></div>
       <div class="row"><button class="say" data-say="Ich lerne seit einem Jahr Deutsch." aria-label="Listen"><svg><use href="#spk"/></svg></button><div><b>Ich lerne seit einem Jahr Deutsch.</b><span>I've been learning German for a year.</span></div></div>
     </div>
-    <div class="tip s rv" style="margin-top:18px"><p class="th"><svg class="ic"><use href="#i-graduation-cap"/></svg>A bonus for B1</p><p>wegen, trotz, dank take Genitiv by the book. In conversation Germans slap on Dativ: wegen dem Wetter. On the exam write wegen des Wetters. The examiner is German too, just strict.</p></div>
+    <div class="tip s rv" style="margin-top:18px"><p class="th"><svg class="ic"><use href="#i-graduation-cap"/></svg>Bonus for B1</p><p>By the book, wegen, trotz and dank take Genitiv. In conversation Germans slap Dativ on them: wegen dem Wetter. On the exam write wegen des Wetters. The examiner is German too, just a strict one.</p></div>
   </div>
 </section>
 
@@ -1167,7 +1444,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
   <div class="wrap">
     <p class="eyebrow"><svg class="ic"><use href="#i-map-pin"/></svg>Prepositions · Double agents</p>
     <h2 class="mega">Where? That's Dativ. <span class="hl sun">Where to?</span> That's Akkusativ.</h2>
-    <p class="lede w rv">You know the difference between in and into. Same story. Nine spies work for two cases. Pick a preposition and a mode.</p>
+    <p class="lede w rv">Think of in and into, on and onto. Same story. Nine spies work for two cases. Pick a preposition and a mode.</p>
     <div class="wo" id="woBox">
       <div class="room rest" id="room" aria-label="Scene: a ball, a table, a wall and a box">
         <div class="wall"></div>
@@ -1196,9 +1473,9 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
         </div>
         <div class="out">
           <div class="de3"><span id="woDe">Der Ball liegt <mark>auf dem</mark> Tisch.</span><button class="say" id="woSay" data-say="Der Ball liegt auf dem Tisch." aria-label="Listen"><svg><use href="#spk"/></svg></button></div>
-          <p id="woRu">The ball is on the table. It's not moving. So it's Dativ.</p>
+          <p id="woRu">The ball is lying on the table. It isn't going anywhere. So it's Dativ.</p>
         </div>
-        <div class="rule2"><div><svg class="ic"><use href="#i-pause"/></svg><b>Wo?</b><span>lies, stands, hangs → Dativ</span></div><div><svg class="ic"><use href="#i-move-right"/></svg><b>Wohin?</b><span>lay, put, hang it → Akkusativ</span></div></div>
+        <div class="rule2"><div><svg class="ic"><use href="#i-pause"/></svg><b>Wo?</b><span>it lies, stands, hangs → Dativ</span></div><div><svg class="ic"><use href="#i-move-right"/></svg><b>Wohin?</b><span>I lay it, put it, hang it → Akkusativ</span></div></div>
       </div>
     </div>
   </div>
@@ -1209,7 +1486,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
   <div class="wrap">
     <p class="eyebrow r">Verbs · Boss words</p>
     <h2 class="mega">These verbs <span class="hl pink">can't stand</span> Akkusativ.</h2>
-    <p class="lede w rv">To an English brain, “help him” and “see him” are the same him. In German they aren't: helfen wants ihm, sehen wants ihn. Press a boss and he'll introduce himself.</p>
+    <p class="lede w rv">In English, “I help him” and “I see him” look the same. In German the bosses below demand Dativ: ich helfe ihm. Tap a boss and it will introduce itself.</p>
     <div class="verbs" id="verbs"></div>
 
     <div class="give rv" id="give">
@@ -1227,15 +1504,15 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
       <p class="copy" style="margin-top:14px"><b>The person in Dativ. The thing in Akkusativ.</b> geben, schenken, zeigen, erklären, bringen, sagen.</p>
     </div>
 
-    <h3 class="mega xs">You're cold. <span class="hl teal">Don't say it word for word.</span></h3>
+    <h3 class="mega xs">I'm cold. <span class="hl teal">“To me is cold.”</span></h3>
     <div class="cold">
-      <div class="bad rv"><svg class="ic bigi" style="color:var(--pink)"><use href="#i-frown"/></svg><span class="eyebrow">What a beginner says</span><b>Ich bin kalt.</b><p>Sounds like you're an iceberg. Or an ex who doesn't answer texts.</p></div>
-      <div class="good rv" id="snowbox"><svg class="ic bigi"><use href="#i-thermometer"/></svg><span class="eyebrow" style="color:#fff">What a German says</span><b>Mir ist kalt.</b><p>Literally: to me it's cold. There's no subject. Just you and your feelings, in Dativ.</p></div>
+      <div class="bad rv"><svg class="ic bigi" style="color:var(--pink)"><use href="#i-frown"/></svg><span class="eyebrow">What a beginner says</span><b>Ich bin kalt.</b><p>Word for word it's “I am cold”, but it sounds like you're an iceberg. Or an ex who doesn't answer texts.</p></div>
+      <div class="good rv" id="snowbox"><svg class="ic bigi"><use href="#i-thermometer"/></svg><span class="eyebrow" style="color:#fff">What a German says</span><b>Mir ist kalt.</b><p>I'm cold. There's no subject. Just you and what you feel, in Dativ.</p></div>
     </div>
     <div class="exl">
-      <div class="row"><button class="say" data-say="Das ist mir peinlich." aria-label="Listen"><svg><use href="#spk"/></svg></button><div><b>Das ist mir peinlich.</b><span>I'm embarrassed about it.</span></div></div>
+      <div class="row"><button class="say" data-say="Das ist mir peinlich." aria-label="Listen"><svg><use href="#spk"/></svg></button><div><b>Das ist mir peinlich.</b><span>I'm embarrassed about this.</span></div></div>
       <div class="row"><button class="say" data-say="Das war mir nicht bekannt." aria-label="Listen"><svg><use href="#spk"/></svg></button><div><b>Das war mir nicht bekannt.</b><span>I wasn't aware of that.</span></div></div>
-      <div class="row"><button class="say" data-say="Was bin ich Ihnen schuldig?" aria-label="Listen"><svg><use href="#spk"/></svg></button><div><b>Was bin ich Ihnen schuldig?</b><span>How much do I owe you? For the register and the restaurant.</span></div></div>
+      <div class="row"><button class="say" data-say="Was bin ich Ihnen schuldig?" aria-label="Listen"><svg><use href="#spk"/></svg></button><div><b>Was bin ich Ihnen schuldig?</b><span>How much do I owe you? For shops and restaurants.</span></div></div>
     </div>
   </div>
 </section>
@@ -1245,9 +1522,9 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
   <div class="wrap">
     <p class="eyebrow"><svg class="ic"><use href="#i-signpost"/></svg>Diagram · Dativ detector</p>
     <h2 class="mega">How do you know it's <span class="hl">Dativ?</span></h2>
-    <p class="lede w rv">Four questions in order. Watch the sentence travel through the diagram.</p>
+    <p class="lede w rv">Four questions in order. Watch the sentence go through the diagram.</p>
     <div class="flow dk" id="flowD" data-flow='[{"t":"Ich fahre mit ___ Bus.","hit":0,"a":"mit dem Bus"},{"t":"Das Buch liegt auf ___ Tisch.","hit":1,"a":"auf dem Tisch","out":"where? → DATIV"},{"t":"Ich lege das Buch auf ___ Tisch.","hit":1,"a":"auf den Tisch","out":"where to? → AKK","akk":1},{"t":"Ich helfe ___ Mann.","hit":2,"a":"dem Mann"},{"t":"Ich gebe ___ Kind ein Eis.","hit":3,"a":"dem Kind"},{"t":"Ich sehe ___ Mann.","hit":4,"a":"den Mann","akk":1}]'>
-      <h5><svg class="ic"><use href="#i-search"/></svg>Phrase under review</h5>
+      <h5><svg class="ic"><use href="#i-search"/></svg>Sentence under inspection</h5>
       <div class="fchip"><span class="fq">Ich fahre mit ___ Bus.</span><span class="fa"></span></div>
       <div class="fn"><div class="fqq"><svg class="ic"><use href="#i-link"/></svg>aus, bei, mit, nach, seit, von, zu?</div><div class="fy"><em>yes <svg class="ic"><use href="#i-arrow-right"/></svg></em><span class="res">DATIV</span></div></div>
       <div class="fno">no</div>
@@ -1257,7 +1534,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
       <div class="fno">no</div>
       <div class="fn"><div class="fqq"><svg class="ic"><use href="#i-gift"/></svg>Does it answer “to whom?”</div><div class="fy"><em>yes <svg class="ic"><use href="#i-arrow-right"/></svg></em><span class="res">DATIV</span></div></div>
       <div class="fno">no</div>
-      <div class="fn else"><span class="res akk">More likely Akkusativ or Nominativ</span></div>
+      <div class="fn else"><span class="res akk">Most likely Akkusativ or Nominativ</span></div>
     </div>
   </div>
 </section>
@@ -1265,7 +1542,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
 <!-- QUIZ -->
 <section id="quiz">
   <div class="wrap">
-    <p class="eyebrow"><svg class="ic"><use href="#i-trophy"/></svg>Quiz · 6 questions</p>
+    <p class="eyebrow"><svg class="ic"><use href="#i-trophy"/></svg>Test · 6 questions</p>
     <h2 class="mega">Test yourself. <span class="hl lime">Honestly.</span></h2>
     <div class="quiz rv" id="qz" aria-live="polite"></div>
   </div>
@@ -1286,7 +1563,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
       <div class="ch"><svg class="ic"><use href="#i-link"/></svg><b>Always Dativ</b><span>aus · bei · mit · nach · seit · von · zu</span></div>
       <div class="ch"><svg class="ic"><use href="#i-map-pin"/></svg><b>Double agents</b><span>Where? → <i>Dativ</i>. Where to? → Akkusativ</span></div>
       <div class="ch"><svg class="ic"><use href="#i-zap"/></svg><b>Boss verbs</b><span>helfen · danken · gefallen · gehören · antworten</span></div>
-      <div class="ch"><svg class="ic"><use href="#i-thermometer"/></svg><b>How it feels</b><span>Mir ist kalt. Mir ist langweilig.</span></div>
+      <div class="ch"><svg class="ic"><use href="#i-thermometer"/></svg><b>Sensations</b><span>Mir ist kalt. Mir ist langweilig.</span></div>
     </div>
   </div>
 </section>
@@ -1294,9 +1571,9 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
 
 <section class="outro">
   <div class="wrap">
-    <h2 class="mega" style="color:#fff">You've got Dativ now. <span class="hl lime">It's just a language.</span></h2>
-    <p class="lede">Keep it on your lips, not in your head. Come back in three days and take the quiz again. Review beats new topics.</p>
-    <div class="cta-row"><a class="btn lime big" href="#quiz"><svg class="ic"><use href="#i-repeat"/></svg> Go to the quiz</a><a class="btn ghost" style="color:#fff;box-shadow:inset 0 0 0 2px #fff" href="#route">Route</a></div>
+    <h2 class="mega" style="color:#fff">You've got Dativ now. <span class="hl lime">It's just words.</span></h2>
+    <p class="lede">Say it out loud more than you think about it. Come back in three days and take the test again. Repetition beats new topics.</p>
+    <div class="cta-row"><a class="btn lime big" href="#quiz"><svg class="ic"><use href="#i-repeat"/></svg> To the test</a><a class="btn ghost" style="color:#fff;box-shadow:inset 0 0 0 2px #fff" href="#route">Route</a></div>
   </div>
 </section>
 
@@ -1304,7 +1581,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
 
 </main>
 
-<footer><div class="wrap"><span>Stellas · German without the fluff</span><span>Guide: Dativ · 2026</span></div></footer>
+<footer><div class="wrap"><span>Stellas · German, no filler</span><span>Guide: Dativ · 2026</span></div></footer>
 
 
 
@@ -1469,11 +1746,11 @@ function dativInit(){
   /* ---------- stepper ---------- */
   var cap = $('#cap'), dots = $$('#dots i');
   var caps = [
-    '<b>Ich.</b> Who\'s giving? I am. That\'s Nominativ. The main character.',
+    '<b>Ich.</b> Who is giving? Me. That\'s Nominativ. The main character.',
     '<b>schenke.</b> The action. The verb sits in second place.',
     '<b>ein Buch.</b> What am I giving? A book. That\'s Akkusativ. The thing.',
-    '<b>dem Vater.</b> To whom am I giving it? To my father. There it is, Dativ. der Vater became dem Vater.',
-    '<b>An easy way to remember.</b> The thing goes in Akkusativ. The person who gets it goes in Dativ. <br>I\'m giving my father a book.'
+    '<b>dem Vater.</b> Who am I giving it to? My father. Here it is, Dativ. der Vater became dem Vater.',
+    '<b>An easy memory hook.</b> The thing is in Akkusativ. The person who gets it is in Dativ. <br>I\'m giving my father a book.'
   ];
   var step = 5, auto = null;
   function setStep(n){
@@ -1571,9 +1848,9 @@ function dativInit(){
   (function(){
     var P = [
       {art:'de', L:'m', adj:'rot', noun:'Wein', cap:'dem left. Its m moved into the adjective: rotem.'},
-      {art:'de', L:'r', adj:'gut', noun:'Laune', cap:'der left. Its r moved over: guter Laune.'},
-      {art:'de', L:'n', adj:'schön', noun:'Rosen', cap:'den left. The n moved over: schönen Rosen.'},
-      {art:'de', L:'m', adj:'lecker', noun:'Essen', cap:'dem left. The m moved over: leckerem Essen.'}
+      {art:'de', L:'r', adj:'gut', noun:'Laune', cap:'der left. Its r moved: guter Laune.'},
+      {art:'de', L:'n', adj:'schön', noun:'Rosen', cap:'den left. The n moved: schönen Rosen.'},
+      {art:'de', L:'m', adj:'lecker', noun:'Essen', cap:'dem left. The m moved: leckerem Essen.'}
     ];
     var box = $('#flight'), fly = $('#flyer'), capEl = $('#fcap'), k = 0, t = null;
     function render(p){
@@ -1631,23 +1908,23 @@ function dativInit(){
   };
 
   /* ---------- verbs ---------- */
-  var V = [['helfen','help','Ich helfe dir.','hand-helping'],['danken','thank','Ich danke dir.','thumbs-up'],['gefallen','please (to like)','Das gefällt mir.','heart'],['gehören','belong to','Das gehört mir.','key'],['antworten','answer','Antworte mir!','message-circle'],['gratulieren','congratulate','Ich gratuliere dir zum Geburtstag.','gift'],['vertrauen','trust','Ich vertraue dir.','handshake'],['glauben','believe someone','Ich glaube dir.','circle-check'],['folgen','follow','Folgen Sie mir.','route'],['fehlen','be missing','Du fehlst mir.','frown'],['passieren','happen to','Was ist dir passiert?','zap'],['schmecken','taste good to','Das schmeckt mir.','coffee'],['begegnen','run into','Ich bin ihm begegnet.','users'],['verzeihen','forgive','Verzeih mir.','smile']];
+  var V = [['helfen','to help','Ich helfe dir.','hand-helping'],['danken','to thank','Ich danke dir.','thumbs-up'],['gefallen','to please, to be liked','Das gefällt mir.','heart'],['gehören','to belong to','Das gehört mir.','key'],['antworten','to answer','Antworte mir!','message-circle'],['gratulieren','to congratulate','Ich gratuliere dir zum Geburtstag.','gift'],['vertrauen','to trust','Ich vertraue dir.','handshake'],['glauben','to believe someone','Ich glaube dir.','circle-check'],['folgen','to follow','Folgen Sie mir.','route'],['fehlen','to be missing','Du fehlst mir.','frown'],['passieren','to happen to','Was ist dir passiert?','zap'],['schmecken','to taste good','Das schmeckt mir.','coffee'],['begegnen','to run into','Ich bin ihm begegnet.','users'],['verzeihen','to forgive','Verzeih mir.','smile']];
   var cols = ['var(--violet)','var(--pink)','var(--sun)','var(--ink)','var(--deep)','var(--gold)','var(--lime)'], dk = {5:1,6:1};
-  $('#verbs').innerHTML = V.map(function(v,i){ var k=i%cols.length; return '<button class="vb'+(dk[k]?' dk':'')+'" style="background:'+cols[k]+'" data-say="'+v[0]+'. '+v[2]+'"><svg class="ic"><use href="#i-'+v[3]+'"/></svg>'+v[0]+' <small>'+v[1]+'</small></button>'; }).join('');
+  $('.verbs').innerHTML = V.map(function(v,i){ var k=i%cols.length; return '<button class="vb'+(dk[k]?' dk':'')+'" style="background:'+cols[k]+'" data-say="'+v[0]+'. '+v[2]+'"><svg class="ic"><use href="#i-'+v[3]+'"/></svg>'+v[0]+' <small>'+v[1]+'</small></button>'; }).join('');
   var clEl = $('#cl');
   whenVisible(clEl, function(){ clEl.classList.add('go'); });
 
   /* ---------- wo / wohin ---------- */
   var P = {
-    'auf':     {x:50, y:45.5, s:1,   z:3, d:['Der Ball liegt ','auf dem',' Tisch.'], a:['Ich lege den Ball ','auf den',' Tisch.'], rd:'The ball is on the table.', ra:'I put the ball on the table.'},
-    'unter':   {x:50, y:83,   s:.9,  z:1, d:['Der Ball liegt ','unter dem',' Tisch.'], a:['Ich lege den Ball ','unter den',' Tisch.'], rd:'The ball is under the table.', ra:'I put the ball under the table.'},
-    'neben':   {x:18, y:83.5, s:1,   z:3, d:['Der Ball liegt ','neben dem',' Tisch.'], a:['Ich lege den Ball ','neben den',' Tisch.'], rd:'The ball is next to the table.', ra:'I put the ball next to the table.'},
-    'hinter':  {x:58, y:50,   s:.7,  z:2, d:['Der Ball liegt ','hinter dem',' Tisch.'], a:['Ich lege den Ball ','hinter den',' Tisch.'], rd:'The ball is behind the table.', ra:'I put the ball behind the table.'},
-    'vor':     {x:40, y:88,   s:1.35,z:6, d:['Der Ball liegt ','vor dem',' Tisch.'], a:['Ich lege den Ball ','vor den',' Tisch.'], rd:'The ball is in front of the table.', ra:'I put the ball in front of the table.'},
-    'über':    {x:50, y:20,   s:1,   z:3, d:['Der Ball hängt ','über dem',' Tisch.'], a:['Ich hänge den Ball ','über den',' Tisch.'], rd:'The ball is hanging above the table.', ra:'I hang the ball above the table.'},
-    'an':      {x:9.5,y:36,   s:1,   z:3, d:['Der Ball hängt ','an der',' Wand.'], a:['Ich hänge den Ball ','an die',' Wand.'], rd:'The ball is hanging on the wall.', ra:'I hang the ball on the wall.'},
-    'in':      {x:89, y:73,   s:.9,  z:2, d:['Der Ball liegt ','in der',' Kiste.'], a:['Ich lege den Ball ','in die',' Kiste.'], rd:'The ball is in the box.', ra:'I put the ball into the box.'},
-    'zwischen':{x:76, y:83.5, s:.9,  z:3, d:['Der Ball liegt ','zwischen dem',' Tisch und der Kiste.'], a:['Ich lege den Ball ','zwischen den',' Tisch und die Kiste.'], rd:'The ball is between the table and the box.', ra:'I put the ball between the table and the box.'}
+    'auf':     {x:50, y:45.5, s:1,   z:3, d:['Der Ball liegt ','auf dem',' Tisch.'], a:['Ich lege den Ball ','auf den',' Tisch.'], rd:'The ball is lying on the table.', ra:'I\'m putting the ball on the table.'},
+    'unter':   {x:50, y:83,   s:.9,  z:1, d:['Der Ball liegt ','unter dem',' Tisch.'], a:['Ich lege den Ball ','unter den',' Tisch.'], rd:'The ball is lying under the table.', ra:'I\'m putting the ball under the table.'},
+    'neben':   {x:18, y:83.5, s:1,   z:3, d:['Der Ball liegt ','neben dem',' Tisch.'], a:['Ich lege den Ball ','neben den',' Tisch.'], rd:'The ball is lying next to the table.', ra:'I\'m putting the ball next to the table.'},
+    'hinter':  {x:58, y:50,   s:.7,  z:2, d:['Der Ball liegt ','hinter dem',' Tisch.'], a:['Ich lege den Ball ','hinter den',' Tisch.'], rd:'The ball is lying behind the table.', ra:'I\'m putting the ball behind the table.'},
+    'vor':     {x:40, y:88,   s:1.35,z:6, d:['Der Ball liegt ','vor dem',' Tisch.'], a:['Ich lege den Ball ','vor den',' Tisch.'], rd:'The ball is lying in front of the table.', ra:'I\'m putting the ball in front of the table.'},
+    'über':    {x:50, y:20,   s:1,   z:3, d:['Der Ball hängt ','über dem',' Tisch.'], a:['Ich hänge den Ball ','über den',' Tisch.'], rd:'The ball is hanging above the table.', ra:'I\'m hanging the ball above the table.'},
+    'an':      {x:9.5,y:36,   s:1,   z:3, d:['Der Ball hängt ','an der',' Wand.'], a:['Ich hänge den Ball ','an die',' Wand.'], rd:'The ball is hanging on the wall.', ra:'I\'m hanging the ball on the wall.'},
+    'in':      {x:89, y:73,   s:.9,  z:2, d:['Der Ball liegt ','in der',' Kiste.'], a:['Ich lege den Ball ','in die',' Kiste.'], rd:'The ball is lying in the box.', ra:'I\'m putting the ball into the box.'},
+    'zwischen':{x:76, y:83.5, s:.9,  z:3, d:['Der Ball liegt ','zwischen dem',' Tisch und der Kiste.'], a:['Ich lege den Ball ','zwischen den',' Tisch und die Kiste.'], rd:'The ball is lying between the table and the box.', ra:'I\'m putting the ball between the table and the box.'}
   };
   var room = $('#room'), ball = $('#ball'), str = $('#string'), rq = $('#roomq span'), woBox = $('#woBox'),
       woDe = $('#woDe'), woRu = $('#woRu'), woSay = $('#woSay'), mode = 'dat', prep = 'auf', throwT = null;
@@ -1656,7 +1933,7 @@ function dativInit(){
     var p = P[prep], s = mode==='dat' ? p.d : p.a;
     woDe.innerHTML = s[0] + '<mark>' + s[1] + '</mark>' + s[2];
     woSay.dataset.say = s.join('');
-    woRu.textContent = mode==='dat' ? p.rd + ' It\'s not moving. So it\'s Dativ.' : p.ra + ' There\'s movement. So it\'s Akkusativ.';
+    woRu.textContent = mode==='dat' ? p.rd + ' It isn\'t going anywhere. So it\'s Dativ.' : p.ra + ' There\'s movement. So it\'s Akkusativ.';
     rq.textContent = mode==='dat' ? 'WO? → DATIV' : 'WOHIN? → AKKUSATIV';
     $('#roomq use').setAttribute('href', mode==='dat' ? '#i-anchor' : '#i-move-right');
     room.classList.toggle('akk', mode==='akk'); woBox.classList.toggle('akk', mode==='akk');
@@ -1696,11 +1973,11 @@ function dativInit(){
   /* ---------- quiz ---------- */
   var Q = [
     {q:'Ich helfe ___ Mutter.', o:['der','die','den'], c:0, x:'helfen always takes Dativ. die Mutter → der Mutter. Remember the disguise?'},
-    {q:'Wir fahren mit ___ Bus.', o:['den','dem','der'], c:1, x:'mit is in the gang of seven. Dativ only. der Bus → dem Bus.'},
-    {q:'Ich schenke ___ Kindern Bücher.', o:['die','dem','den'], c:2, x:'Plural: den and a bonus -n. Kinder → Kindern.'},
-    {q:'Wie geht es ___?', o:['Sie','Ihnen','Ihr'], c:1, x:'The polite Sie in Dativ is Ihnen.'},
-    {q:'Das Buch liegt auf ___ Tisch.', o:['dem','den','der'], c:0, x:'liegt means it\'s lying there. At rest. Where? So it\'s Dativ.'},
-    {q:'Ich lege das Buch auf ___ Tisch.', o:['dem','der','den'], c:2, x:'A trap. lege means I\'m putting it. Movement. Where to? So it\'s Akkusativ.'}
+    {q:'Wir fahren mit ___ Bus.', o:['den','dem','der'], c:1, x:'mit is from the gang of seven. Dativ only. der Bus → dem Bus.'},
+    {q:'Ich schenke ___ Kindern Bücher.', o:['die','dem','den'], c:2, x:'Plural: den and the bonus -n. Kinder → Kindern.'},
+    {q:'Wie geht es ___?', o:['Sie','Ihnen','Ihr'], c:1, x:'Formal Sie in Dativ is Ihnen.'},
+    {q:'Das Buch liegt auf ___ Tisch.', o:['dem','den','der'], c:0, x:'liegt means lies. At rest. Where? So it\'s Dativ.'},
+    {q:'Ich lege das Buch auf ___ Tisch.', o:['dem','der','den'], c:2, x:'A trap. lege means I lay, I put. Movement. Where to? So it\'s Akkusativ.'}
   ];
   var qz = $('#qz'), qi = 0, res = [];
   function bar(){ return '<div class="qbar">' + Q.map(function(_,i){ return '<i class="' + (res[i]===true?'ok':res[i]===false?'bad':i===qi?'cur':'') + '"></i>'; }).join('') + '</div>'; }
@@ -1709,7 +1986,7 @@ function dativInit(){
     qz.innerHTML = bar() + '<p class="qn">Question ' + (qi+1) + ' of ' + Q.length + '</p>' +
       '<p class="qq">' + it.q.replace('___','<u id="blank">___</u>') + '</p>' +
       '<div class="qo">' + it.o.map(function(o,i){ return '<button type="button" data-i="'+i+'">'+o+'</button>'; }).join('') + '</div>' +
-      '<div class="qx" id="qx"><svg class="ic"><use href="#i-brain"/></svg><span>Pick an answer. No peeking at the cheat sheet.</span></div>';
+      '<div class="qx" id="qx"><svg class="ic"><use href="#i-brain"/></svg><span>Pick an option. No peeking at the cheat sheet.</span></div>';
     $$('.qo button', qz).forEach(function(b){ b.onclick = function(){ answer(+b.dataset.i); }; });
     if(G && !reduce) G.from($$('.qo button', qz), {y:20, scale:.9, duration:.5, ease:'back.out(2)', stagger:.06});
   }
@@ -1739,10 +2016,10 @@ function dativInit(){
   }
   function done(){
     var s = res.filter(Boolean).length;
-    var msg = s===6 ? 'Six out of six. You\'re ready for B1. Seriously.' : s>=4 ? 'Almost. Reread the part about where and where to. That\'s where everyone falls.' : 'Not bad. Everyone\'s first time looks like this. Skim the cheat sheet and try again.';
+    var msg = s===6 ? 'Six out of six. You\'re ready for B1. Seriously.' : s>=4 ? 'Almost. Reread the part about where and where to. That\'s where everyone trips.' : 'Fine. Everyone\'s first time goes like this. Skim the cheat sheet and try again.';
     var link = AD ? '<a class="btn ghost" style="color:#fff;box-shadow:inset 0 0 0 2px #fff" href="#platform">339 more topics →</a>' : '<a class="btn ghost" style="color:#fff;box-shadow:inset 0 0 0 2px #fff" href="#cheat">Cheat sheet →</a>';
     qz.innerHTML = bar() + '<div class="qres"><div class="score">'+s+'/6 <svg class="ic"><use href="#i-trophy"/></svg></div><p class="qq" style="margin-top:6px">'+msg+'</p>' +
-      '<div class="cta-row"><button type="button" class="btn lime" id="again"><svg class="ic"><use href="#i-repeat"/></svg> Try again</button>' + link + '</div></div>';
+      '<div class="cta-row"><button type="button" class="btn lime" id="again"><svg class="ic"><use href="#i-repeat"/></svg> Again</button>' + link + '</div></div>';
     $('#again').onclick = function(){ qi = 0; res = []; drawQ(); };
     if(G && !reduce){ G.from('.qres .score', {scale:.3, rotation:-20, duration:1, ease:'elastic.out(1,.4)'}); burstConfetti(s*8); }
   }
@@ -1777,5 +2054,143 @@ function dativInit(){
 if(document.readyState === 'loading') document.addEventListener('DOMContentLoaded', dativInit); else dativInit();
 </script>
 
+<script data-polish>
+(function(){
+  function run(){
+    var G = window.gsap, still = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
+    function all(s, r){ return Array.prototype.slice.call((r||document).querySelectorAll(s)); }
+    function press(el, fn){
+      el.setAttribute('role', 'button'); el.tabIndex = 0;
+      el.addEventListener('click', fn);
+      el.addEventListener('keydown', function(e){ if(e.key === 'Enter' || e.key === ' '){ e.preventDefault(); el.click(); } });
+    }
+    function seen(el, on, off, th){
+      if(!el || !('IntersectionObserver' in window)) return;
+      new IntersectionObserver(function(es){ es.forEach(function(e){ e.isIntersecting ? on() : off && off(); }); }, {threshold:th||0}).observe(el);
+    }
+
+    /* zu + dem = zum: spare letters fall out, the last one slides over and sticks */
+    var cards = all('.merge').map(function(card){
+      var a = card.querySelector('.p1'), b = card.querySelector('.p2'), r = card.querySelector('.res2'), ex = card.querySelector('small');
+      if(!a || !b || !r) return null;
+      var A = a.textContent, B = b.textContent, R = r.textContent, keep = R.slice(0, -1), end = R.slice(-1);
+      var offA = A.slice(keep.length), offB = B.slice(0, -1);
+      a.innerHTML = keep + (offA ? '<s>' + offA + '</s>' : '');
+      b.innerHTML = '<s>' + offB + '</s>' + end;
+      function off(t, c){ return t.split('').map(function(x){ return '<span class="off ' + c + '" aria-hidden="true">' + x + '</span>'; }).join(''); }
+      r.innerHTML = '<span class="keep">' + keep + '</span><span class="end2">' + end + '</span>' + off(offA, 'a') + off(offB, 'b');
+      var K = r.querySelector('.keep'), E = r.querySelector('.end2'), OA = all('.off.a', r), OB = all('.off.b', r), tl = null;
+      function play(){
+        if(!G || still) return;
+        if(tl) tl.kill();
+        G.set([K, E].concat(OA, OB), {clearProps:'transform,opacity'});
+        var gap = 12, wide = function(l){ return l.reduce(function(s, x){ return s + x.offsetWidth; }, 0); };
+        var extra = wide(OA) + gap + wide(OB), x = K.offsetWidth - extra/2;
+        OA.forEach(function(o){ o.style.left = x + 'px'; x += o.offsetWidth; }); x += gap;
+        OB.forEach(function(o){ o.style.left = x + 'px'; x += o.offsetWidth; });
+        var gone = OA.concat(OB);
+        tl = G.timeline();
+        tl.to(K, {x:-extra/2, duration:.35, ease:'power3.out'}, 0)
+          .to(E, {x:extra/2, duration:.35, ease:'power3.out'}, 0)
+          .fromTo(gone, {opacity:0, y:-14}, {opacity:1, y:0, duration:.3, ease:'power3.out', stagger:.04}, .08)
+          .to(gone, {y:46, rotation:function(i){ return i % 2 ? 34 : -34; }, opacity:0, duration:.45, ease:'power2.in', stagger:.09}, 1)
+          .to([K, E], {x:0, duration:.42, ease:'power3.in'}, 1.38)
+          .fromTo(r, {scaleX:1, scaleY:1}, {scaleX:.86, scaleY:1.12, duration:.09, ease:'none'}, 1.8)
+          .to(r, {scaleX:1, scaleY:1, duration:.45, ease:'back.out(2.4)'});
+      }
+      if(ex) card.setAttribute('data-say', ex.textContent.split(' · ')[0]);
+      press(card, play);
+      return play;
+    }).filter(Boolean);
+    var first = true;
+    seen(document.querySelector('.merges'), function(){
+      if(!first) return; first = false;
+      cards.forEach(function(p, i){ setTimeout(p, 250 + i*500); });
+    }, null, .5);
+
+    /* m r m n: the letters lead to their cards */
+    var row = document.querySelector('.panels'), panels = all('.panel', row), L = all('#mnemo .L');
+    if(row && panels.length === L.length){
+      var swipes = function(){ return row.scrollWidth > row.clientWidth + 4; };
+      L.forEach(function(l, i){ press(l, function(){
+        if(swipes()) row.scrollTo({left:panels[i].offsetLeft - panels[0].offsetLeft, behavior:still ? 'auto' : 'smooth'});
+        panels[i].classList.remove('hit'); void panels[i].offsetWidth; panels[i].classList.add('hit');
+      }); });
+      var mark = function(){
+        var best = -1, d = 1e9;
+        if(swipes()) panels.forEach(function(p, i){ var k = Math.abs(p.offsetLeft - panels[0].offsetLeft - row.scrollLeft); if(k < d){ d = k; best = i; } });
+        L.forEach(function(l, i){ i === best ? l.setAttribute('aria-current', 'true') : l.removeAttribute('aria-current'); });
+      };
+      row.addEventListener('scroll', mark, {passive:true}); window.addEventListener('resize', mark); mark();
+    }
+
+    if(!G || still) return;
+    /* blocks wait closer to their place, so they never cover the neighbour */
+    G.set('.rv', {y:18, rotation:0});
+    /* highlighted words: a marker stroke instead of a plate flying off its text */
+    all('.mega .hl').forEach(function(h){
+      G.getTweensOf([h].concat(all('.wd', h))).forEach(function(t){ if(t.targets().indexOf(h) >= 0){ if(t.scrollTrigger) t.scrollTrigger.kill(); t.kill(); } else t.kill(all('.wd', h)); });
+      G.set([h].concat(all('.wd', h)), {clearProps:'transform,translate,rotate,scale'});
+      var drawn = false;
+      seen(h, function(){
+        if(drawn) return; drawn = true;
+        G.fromTo(h, {clipPath:'inset(-12% 100% -12% -2%)'}, {clipPath:'inset(-12% -2% -12% -2%)', duration:.6, delay:.12, ease:'power3.inOut', clearProps:'clipPath'});
+      });
+    });
+    /* verbs land in reading order */
+    var verbs = all('.vb'), landed = false;
+    seen(document.querySelector('.verbs'), function(){
+      if(landed) return; landed = true;
+      G.from(verbs, {y:24, scale:.86, duration:.45, ease:'power3.out', stagger:.045, clearProps:'transform'});
+    }, null, .2);
+    /* ticker bands rest while off screen */
+    all('.track').forEach(function(t){
+      seen(t.closest('.band-wrap'), function(){ G.getTweensOf(t).forEach(function(w){ w.play(); }); }, function(){ G.getTweensOf(t).forEach(function(w){ w.pause(); }); });
+    });
+  }
+  if(document.readyState === 'loading') document.addEventListener('DOMContentLoaded', run); else run();
+})();
+/* phone, texture, photo: script */
+(function(){
+  function run(){
+    var d = document, G = window.gsap, mark = d.getElementById('mark'), box = d.querySelector('#scene .gift .box');
+    if(box) box.insertAdjacentHTML('beforeend', '<svg class="bow" viewBox="0 0 36 22" aria-hidden="true"><path d="M18 12C12 1 1 0 1 7s10 9 17 5C25 16 35 14 35 7S24 1 18 12zM15 12l-7 10 7-3 3-6 3 6 7 3-7-10z"/></svg>');
+    if(!mark) return;
+    var im = d.createElement('img'); im.src = '../media/ph-tulips.webp'; im.alt = ''; im.width = 620; im.height = 686; im.className = 'bouquet'; im.setAttribute('aria-hidden', 'true'); im.decoding = 'async';
+    mark.insertBefore(im, mark.querySelector('.word'));
+    if(!G) return;
+    var mm = G.matchMedia();
+    mm.add('(prefers-reduced-motion: no-preference)', function(){
+      var tag = mark.querySelector('.sticker.c'), wd = mark.querySelectorAll('.word span');
+      /* sun lands, tulips spring up, letters drop, the tag swings in on its string */
+      G.timeline({defaults:{ease:'power3.out'}})
+        .from('.mark .sun', {scale:.3, duration:.6, ease:'back.out(1.5)'}, 0)
+        .from(im, {scale:.5, rotation:-34, y:120, duration:.8, ease:'back.out(1.4)'}, .1)
+        .from(wd, {y:-90, rotation:function(i){ return i % 2 ? 16 : -16; }, duration:.6, ease:'back.out(1.8)', stagger:.055}, .2)
+        .from(tag, {y:-150, duration:.5}, .45)
+        .fromTo(tag, {rotation:26}, {rotation:-6, duration:1.5, ease:'elastic.out(1.1,.28)'}, .6)
+        .from('.mark .sticker.a, .mark .sticker.b', {scale:0, rotation:30, duration:.45, ease:'back.out(2)', stagger:.08}, .75)
+        .from('.mark .b1', {scale:0, rotation:-120, duration:.5, ease:'back.out(2)'}, .8);
+      if(!window.ScrollTrigger) return;
+      /* layers slide at their own speed; the flowers bow when the page is pulled */
+      G.to(im, {yPercent:-9, ease:'none', scrollTrigger:{trigger:mark, start:'top 60px', end:'bottom top', scrub:.4}});
+      var sway = G.quickTo(tag, 'rotation', {duration:.9, ease:'elastic.out(1,.35)'}), back;
+      ScrollTrigger.create({trigger:mark, start:'top bottom', end:'bottom top', onUpdate:function(s){
+        if(s.scroll() < 30) return;
+        sway(G.utils.clamp(-24, 24, s.getVelocity() / -60) - 6); clearTimeout(back); back = setTimeout(function(){ sway(-6); }, 130);
+      }});
+      /* gift tags hang and swing when they come into view */
+      var tags = d.querySelectorAll('.panel');
+      ScrollTrigger.create({trigger:'.panels', start:'top 82%', once:true, onEnter:function(){
+        G.fromTo(tags, {rotation:function(i){ return i % 2 ? -7 : 8; }, transformOrigin:'50% 30px'}, {rotation:0, duration:1.5, ease:'elastic.out(1,.32)', stagger:.12, clearProps:'transform'});
+      }});
+      var lamp = d.getElementById('snowbox');
+      if(lamp) G.from(lamp, {y:34, duration:.6, ease:'power3.out', scrollTrigger:{trigger:lamp, start:'top 90%', once:true}});
+    });
+  }
+  if(document.readyState === 'loading') document.addEventListener('DOMContentLoaded', run); else run();
+})();
+/* end: script */
+</script>
 </body>
 </html>

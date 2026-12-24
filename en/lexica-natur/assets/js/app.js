@@ -1,5 +1,5 @@
 /* ============================================================
-   IN DER NATUR – сборка выпуска
+   IN DER NATUR - сборка выпуска
    ============================================================ */
 (function () {
 'use strict';
@@ -38,13 +38,13 @@ const Speech = (function () {
   if (synth) { pick(); synth.addEventListener('voiceschanged', pick); }
   return {
     say(text, onStart, onEnd) {
-      if (!synth) { if (!warned) { warned = true; toast('This browser doesn\'t support speech synthesis. Try Chrome or Safari.'); } onEnd && onEnd(); return; }
+      if (!synth) { if (!warned) { warned = true; toast('This browser has no speech synthesis. Try Chrome or Safari.'); } onEnd && onEnd(); return; }
       synth.cancel();
       if (!voice) pick();
       const u = new SpeechSynthesisUtterance(String(text).replace(/<[^>]+>/g, ''));
       u.lang = 'de-DE'; u.rate = 0.9;
       if (voice) u.voice = voice;
-      else if (!warned) { warned = true; toast('No German voice found on this device. The pronunciation is approximate.'); }
+      else if (!warned) { warned = true; toast('No German voice found on your system, so the pronunciation is approximate.'); }
       u.onstart = () => onStart && onStart();
       u.onend = u.onerror = () => onEnd && onEnd();
       synth.speak(u);
@@ -95,7 +95,7 @@ $$('#drawer a').forEach(a => a.addEventListener('click', () => {
 Scenes.mount($('#coverCanvas'), 'hero', 4211);
 
 /* ============================================================
-   01 – СРЕДЫ
+   01 - СРЕДЫ
    ============================================================ */
 (function habitats() {
   const host = $('#habitats');
@@ -119,8 +119,8 @@ Scenes.mount($('#coverCanvas'), 'hero', 4211);
     body.appendChild(el('p', 'hab__cap', h.cap));
 
     const model = el('div', 'hab__model',
-      '<button type="button" data-say="' + h.wohin + '"><i>Wohin? Akkusativ</i><b>' + h.wohin + '</b></button>' +
-      '<button type="button" data-say="' + h.wo + '"><i>Wo? Dativ</i><b>' + h.wo + '</b></button>');
+      '<button type="button" data-say="' + h.wohin + '"><i>Wohin? - Akkusativ</i><b>' + h.wohin + '</b></button>' +
+      '<button type="button" data-say="' + h.wo + '"><i>Wo? - Dativ</i><b>' + h.wo + '</b></button>');
     body.appendChild(model);
 
     const words = el('div', 'hab__words');
@@ -143,7 +143,7 @@ Scenes.mount($('#coverCanvas'), 'hero', 4211);
 })();
 
 /* ============================================================
-   02 – ОПРЕДЕЛИТЕЛЬ
+   02 - ОПРЕДЕЛИТЕЛЬ
    ============================================================ */
 (function guide() {
   const tabs = $('#tabs'), host = $('#guide'), note = $('#tabnote');
@@ -172,7 +172,7 @@ Scenes.mount($('#coverCanvas'), 'hero', 4211);
         (it.art ? '<span class="card__art">' + it.art + '</span>' : '<span class="card__art">Verb</span>') +
         '<p class="card__de">' + it.de + '</p>' +
         '<p class="card__ru">' + it.ru + '</p>' +
-        (it.pl && it.pl !== '–' ? '<p class="card__pl">' + it.pl + '</p>' : '') +
+        (it.pl && it.pl !== '-' ? '<p class="card__pl">' + it.pl + '</p>' : '') +
         '<p class="card__ex"><b>' + it.ex + '</b>' + it.exru + '</p>');
       c.addEventListener('click', () => {
         $$('.card.open', host).forEach(o => { if (o !== c) o.classList.remove('open'); });
@@ -187,7 +187,7 @@ Scenes.mount($('#coverCanvas'), 'hero', 4211);
 })();
 
 /* ============================================================
-   03 – ГРАММАТИКА
+   03 - ГРАММАТИКА
    ============================================================ */
 (function grammatik() {
   const host = $('#gram');
@@ -203,7 +203,7 @@ Scenes.mount($('#coverCanvas'), 'hero', 4211);
       const tb = el('tbody');
       g.table.rows.forEach(r => {
         const tr = el('tr', null,
-          '<td>' + r[0] + '</td><td>' + r[1] + '<span class="gtr"> – ' + r[3] + '</span></td>');
+          '<td>' + r[0] + '</td><td>' + r[1] + '<span class="gtr"> - ' + r[3] + '</span></td>');
         tr.addEventListener('click', () => Speech.say(r[0] + ' ' + r[1]));
         tb.appendChild(tr);
       });
@@ -240,7 +240,7 @@ Scenes.mount($('#coverCanvas'), 'hero', 4211);
 })();
 
 /* ============================================================
-   04 – ЦИФРЫ
+   04 - ЦИФРЫ
    ============================================================ */
 (function zahlen() {
   $('#zahlenLead').textContent = ZAHLEN.lead;
@@ -263,7 +263,7 @@ Scenes.mount($('#coverCanvas'), 'hero', 4211);
 })();
 
 /* ============================================================
-   05 – ЗАМЕТКА И ДИАЛОГ
+   05 - ЗАМЕТКА И ДИАЛОГ
    ============================================================ */
 function player(host, lines, render, getDe) {
   const nodes = [];
@@ -301,7 +301,7 @@ function player(host, lines, render, getDe) {
 })();
 
 /* ============================================================
-   06 – ПРОВЕРКА
+   06 - ПРОВЕРКА
    ============================================================ */
 (function quiz() {
   const TOTAL = 10;
@@ -310,23 +310,23 @@ function player(host, lines, render, getDe) {
     ALL.push(it);
     if (it.art) {
       NOUNS.push(it);
-      if (it.pl && it.pl !== '–') PLURALS.push(it);
+      if (it.pl && it.pl !== '-') PLURALS.push(it);
     }
   }));
 
   const CASES = [
-    { q:'Wir gehen ___ Wald.',    right:'in den',  opts:['in den','im','in der','an den'],   why:'There\'s movement into something → Akkusativ.' },
-    { q:'Wir sind ___ Wald.',     right:'im',      opts:['im','in den','in die','an den'],   why:'After sein there\'s no movement → Dativ (in + dem = im).' },
-    { q:'Wir fahren ___ See.',    right:'an den',  opts:['an den','am','an dem','auf den'],  why:'We\'re heading to the lake → Akkusativ.' },
+    { q:'Wir gehen ___ Wald.',    right:'in den',  opts:['in den','im','in der','an den'],   why:'Movement into a place → Akkusativ.' },
+    { q:'Wir sind ___ Wald.',     right:'im',      opts:['im','in den','in die','an den'],   why:'No movement after sein → Dativ (in + dem = im).' },
+    { q:'Wir fahren ___ See.',    right:'an den',  opts:['an den','am','an dem','auf den'],  why:'We\'re driving to the lake → Akkusativ.' },
     { q:'Wir sitzen ___ See.',    right:'am',      opts:['am','an den','auf den','in den'],  why:'We\'re sitting in one place → Dativ (an + dem = am).' },
     { q:'Sie läuft ___ Wiese.',   right:'auf die', opts:['auf die','auf der','in der','am'], why:'She\'s running onto the meadow → Akkusativ.' },
     { q:'Sie liegt ___ Wiese.',   right:'auf der', opts:['auf der','auf die','in die','an die'], why:'She\'s lying in the meadow → Dativ.' },
     { q:'Wir klettern ___ Berg.', right:'auf den', opts:['auf den','auf dem','im','am'],     why:'We\'re climbing up → Akkusativ.' },
-    { q:'Wir stehen ___ Berg.',   right:'auf dem', opts:['auf dem','auf den','in den','an den'], why:'We\'re standing on top → Dativ.' }
+    { q:'Wir stehen ___ Berg.',   right:'auf dem', opts:['auf dem','auf den','in den','an den'], why:'We\'re standing at the top → Dativ.' }
   ];
 
   const shuffle = a => a.map(v => [Math.random(), v]).sort((x, y) => x[0] - y[0]).map(v => v[1]);
-  const LABEL = { icon:'From the picture', ru:'Translation', art:'Article', pl:'Plural', kasus:'Case' };
+  const LABEL = { icon:'By picture', ru:'Translation', art:'Article', pl:'Plural', kasus:'Case' };
 
   function build() {
     const nouns = shuffle(NOUNS.slice());
@@ -345,7 +345,7 @@ function player(host, lines, render, getDe) {
       } else if (k === 1) {
         const w = any[i % any.length];
         const wrong = shuffle(ALL.filter(x => x.ru !== w.ru)).slice(0, 3);
-        out.push({ type:'ru', ico:null, q:'What\'s the meaning of <em>' + (w.art ? w.art + ' ' : '') + w.de + '</em>?',
+        out.push({ type:'ru', ico:null, q:'What does this mean: <em>' + (w.art ? w.art + ' ' : '') + w.de + '</em>?',
           right:w.ru, opts:shuffle([w].concat(wrong)).map(x => ({ l:x.ru })),
           say:(w.art ? w.art + ' ' : '') + w.de, why:'' });
       } else if (k === 2) {
@@ -396,10 +396,10 @@ function player(host, lines, render, getDe) {
     if (ok) { score++; $('#quizFb').textContent = q.why || 'Richtig.'; }
     else {
       opts.forEach(b => { if ($('span', b).textContent === q.right) b.classList.add('ok'); });
-      $('#quizFb').innerHTML = 'Correct answer: <b>' + q.right + '</b>' + (q.why ? ' – ' + q.why : '');
+      $('#quizFb').innerHTML = 'Correct answer: <b>' + q.right + '</b>' + (q.why ? ' - ' + q.why : '');
     }
     Speech.say(q.say);
-    setTimeout(() => { i++; if (i >= TOTAL) finish(); else render(); }, ok ? 1000 : 2100);
+    setTimeout(() => { i++; if (i >= TOTAL) finish(); else render(); }, ok ? (q.why ? 2200 : 1300) : 3200);
   }
 
   function finish() {

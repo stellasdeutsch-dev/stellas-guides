@@ -174,8 +174,8 @@
         ? 'REMOVE WEIL <span class="ar">➤</span>'
         : 'ADD WEIL <span class="ar">➤</span>';
       labCap.innerHTML = isSub
-        ? 'A conjunction showed up, and the verb <b>bin</b> moved to the very end. All three work this way: weil, da, obwohl.'
-        : 'The verb <b>bin</b> sits in second place. A normal sentence.';
+        ? 'A conjunction shows up, and the verb <b>bin</b> rides to the very end. All three work like this: weil, da, obwohl.'
+        : 'The verb <b>bin</b> sits in second place. An ordinary sentence.';
     });
   }
 
@@ -184,19 +184,19 @@
      ============================================================ */
   const TASKS = [
     {
-      task: 'Build: “I\'m staying home <b>because</b> I have no time.”',
+      task: 'Build: “I\'m staying home <b>because</b> I have no time”.',
       answer: ['weil', 'ich', 'keine', 'Zeit', 'habe'],
-      hint: 'habe moves to the end. Always.'
+      hint: 'habe goes to the end. Always.'
     },
     {
-      task: 'Build: “<b>Although</b> it\'s raining, I\'m going for a walk.”',
+      task: 'Build: “<b>Although</b> it\'s raining, I\'m going for a walk”.',
       answer: ['Obwohl', 'es', 'regnet,', 'gehe', 'ich', 'spazieren'],
-      hint: 'The subordinate clause comes first, so right after the comma comes the verb gehe.'
+      hint: 'The clause goes first, so right after the comma comes the verb gehe.'
     },
     {
-      task: 'Build: “<b>Since</b> it\'s already late, I\'m going home.”',
+      task: 'Build: “<b>Since</b> it\'s already late, I\'m going home”.',
       answer: ['Da', 'es', 'spät', 'ist,', 'gehe', 'ich', 'nach', 'Hause'],
-      hint: 'ist at the end of the subordinate clause, gehe right after the comma.'
+      hint: 'ist at the end of the clause, gehe right after the comma.'
     }
   ];
 
@@ -220,7 +220,7 @@
     placed = [];
     bTask.innerHTML = t.task;
     bSlot.className = 'build-slot';
-    bSlot.innerHTML = '<span class="slot-ph">click the words below</span>';
+    bSlot.innerHTML = '<span class="slot-ph">tap the words below</span>';
     bFb.textContent = '';
     bFb.className = 'tr-feedback';
     bBank.innerHTML = '';
@@ -253,7 +253,7 @@
       back.textContent = word;
       back.addEventListener('click', () => moveToSlot(back, word));
       bBank.appendChild(back);
-      if (!placed.length) bSlot.innerHTML = '<span class="slot-ph">click the words below</span>';
+      if (!placed.length) bSlot.innerHTML = '<span class="slot-ph">tap the words below</span>';
       bSlot.className = 'build-slot';
     });
     bSlot.appendChild(chip);
@@ -266,7 +266,7 @@
     if (placed.length !== t.answer.length) {
       bSlot.className = 'build-slot err';
       bFb.className = 'tr-feedback err';
-      bFb.textContent = 'You haven\'t used all the words. German doesn\'t do spares.';
+      bFb.textContent = 'You haven\'t used all the words. German has no spare ones.';
       return;
     }
     if (placed.join(' ') === t.answer.join(' ')) {
@@ -289,24 +289,24 @@
   /* ============================================================
      10. КВИЗ + ЖИВОЙ ГРАФИК
      ============================================================ */
-  const CATS = ['Choosing the conjunction', 'Reason or concession', 'Word order', 'Subordinate first'];
+  const CATS = ['Choosing the word', 'Reason or concession', 'Word order', 'Clause goes first'];
   const QUIZ = [
     { c: 0, q: 'Ich bleibe zu Hause, ___ ich krank <code>bin</code>.', opts: ['weil', 'denn', 'aber'], ok: 0,
       exp: 'The verb bin is at the end, so you need a conjunction that sends it there. Denn can\'t do that.' },
     { c: 0, q: 'Ich bleibe zu Hause, ___ ich <code>bin</code> krank.', opts: ['weil', 'denn'], ok: 1,
-      exp: 'The order here is like a normal sentence: bin is in second place. Only denn allows that.' },
+      exp: 'The order here is like in an ordinary sentence: bin is second. Only denn can do that.' },
     { c: 1, q: 'Ich gehe spazieren, ___ ich müde bin.', opts: ['weil', 'obwohl', 'da'], ok: 1,
-      exp: 'Going for a walk despite being tired. That\'s a concession. Weil would make you someone who takes walks because they\'re tired.' },
+      exp: 'Walking in spite of being tired. That\'s a concession. Weil would turn you into someone who walks because of being tired.' },
     { c: 1, q: 'Er kommt nicht, ___ er keine Zeit hat.', opts: ['weil', 'obwohl'], ok: 0,
       exp: 'No time, so he\'s not coming. A direct reason, plain weil.' },
-    { c: 2, q: 'Which one is right?', opts: ['…, weil ich habe keine Zeit.', '…, weil ich keine Zeit habe.'], ok: 1,
-      exp: 'After weil the verb moves to the very end. Habe goes last.' },
+    { c: 2, q: 'Which one is correct?', opts: ['…, weil ich habe keine Zeit.', '…, weil ich keine Zeit habe.'], ok: 1,
+      exp: 'After weil the verb goes to the very end. Habe comes last.' },
     { c: 2, q: 'And here?', opts: ['…, obwohl regnet es.', '…, obwohl es regnet.'], ok: 1,
-      exp: 'One pattern for all: conjunction + subject + the rest + verb. Es regnet turns into es regnet, only now the verb is there because it\'s last.' },
+      exp: 'One pattern for all: conjunction + subject + the rest + verb. Es regnet turns into es regnet, only now it\'s at the end.' },
     { c: 3, q: 'Da ich krank bin, ___ zu Hause.', opts: ['ich bleibe', 'bleibe ich'], ok: 1,
-      exp: 'A subordinate clause up front fills the whole first place. So the verb is second. Bleibe, then ich.' },
+      exp: 'The clause up front takes all of first position. So the verb is in second position. Bleibe, then ich.' },
     { c: 3, q: 'Obwohl ich müde bin, ___ spazieren.', opts: ['ich gehe', 'gehe ich'], ok: 1,
-      exp: 'Same rule again. After the comma, straight to the verb, then the subject.' }
+      exp: 'Same rule. The verb right after the comma, the subject behind it.' }
   ];
 
   const qQ = $('#quizQ'), qO = $('#quizOpts'), qF = $('#quizFeedback'),
@@ -339,16 +339,16 @@
         .sort((a, b) => a.r - b.r)[0];
       resNote.innerHTML = pct === 100
         ? 'Eight out of eight. A soft landing.'
-        : `Weak spot: <b>${CATS[weak.i]}</b>. Go back to that section and take it again.`;
+        : `Weak spot: <b>${CATS[weak.i]}</b>. Go back to that part and do it again.`;
     }
   }
 
   function renderQuiz() {
     if (qi >= QUIZ.length) {
       qQ.innerHTML = score === QUIZ.length
-        ? 'Eight out of eight. The verb went to the end, and you went with it.'
+        ? 'Eight out of eight. The verb rode to the end, and you rode along with it.'
         : (score >= 5
-          ? 'Not bad. You\'ve got the basics. Check the chart: it shows what to finish off.'
+          ? 'Not bad. You\'ve got the basics. Look at the chart: it shows what to finish off.'
           : 'Still shaky. Go back to “Mistakes” and take the quiz again.');
       qO.innerHTML = '';
       qF.className = 'tr-feedback';
@@ -405,7 +405,7 @@
   function next() {
     if (!answered && qi < QUIZ.length) {
       qF.className = 'tr-feedback err';
-      qF.textContent = 'Pick an answer first. German doesn\'t like skipped steps.';
+      qF.textContent = 'Pick an answer first. German doesn\'t like it when you skip steps.';
       return;
     }
     qi++;
@@ -471,8 +471,8 @@
       { id: 'pravilo', name: 'RULE' },
       { id: 'troe', name: 'THREE CONJUNCTIONS' },
       { id: 'formula', name: 'PATTERN' },
-      { id: 'podvoh', name: 'THE CATCH' },
-      { id: 'sravnenie', name: 'TABLE' },
+      { id: 'podvoh', name: 'THE TRAP' },
+      { id: 'sravnenie', name: 'CHART' },
       { id: 'oshibki', name: 'MISTAKES' },
       { id: 'trener', name: 'TRAINER' }
     ].map(s => ({ ...s, el: document.getElementById(s.id) })).filter(s => s.el);

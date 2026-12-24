@@ -4,10 +4,11 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Money in German: das Geld | Stellas Deutsch</title>
-<meta name="description" content="Money in German: numbers said back to front, prices out loud, the register, the bank, your pay. A number converter and a trainer. Stellas Deutsch.">
+<meta name="description" content="Money in German: numbers said backwards, prices out loud, the checkout, the bank, your salary. A number converter and a trainer. Stellas Deutsch.">
 <meta name="theme-color" content="#0A1B2E">
 <link rel="icon" href="assets/favicon.png">
 <script>document.documentElement.className='js';</script>
+<script defer src="assets/gsap-bundle.min.js"></script>
 <style>
 *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
 html{-webkit-text-size-adjust:100%;scroll-behavior:smooth}
@@ -245,7 +246,7 @@ tr:last-child td{border-bottom:0}
 .prow .old{font-family:var(--s);font-size:clamp(20px,6vw,30px);color:var(--mut);text-decoration:line-through}
 .plist{margin-top:18px;display:grid;gap:9px;text-align:left;max-width:400px;margin-inline:auto}
 .plist li{list-style:none;display:flex;gap:10px;font-size:14px;color:var(--mut);line-height:1.5}
-.plist li::before{content:'–';color:var(--gold);flex:none}
+.plist li::before{content:'-';color:var(--gold);flex:none}
 .pbtns{display:grid;gap:9px;margin-top:22px;max-width:400px;margin-inline:auto}
 .b2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}
 .gbtn{display:flex;align-items:center;justify-content:center;border:1px solid var(--line2);color:var(--cream);
@@ -289,10 +290,208 @@ footer a{color:var(--gold2)}
   background:var(--navy);color:var(--gold2);display:grid;place-content:center;opacity:0;pointer-events:none;transition:.3s;transform:translateY(10px)}
 .toTop.on{opacity:1;pointer-events:auto;transform:none}
 </style>
+<style data-polish>
+/* flat surfaces, no side stripes, 12px minimum */
+.kick,.navbtn,.legend,.numin span,.hint,.qmeta,.qagain,.card .cn,.pl2,.gbtn,.fine{font-size:12.5px;letter-spacing:.1em}
+.bw,.hstats span,.msg .who,.trap .l,.rev .rt,th{font-size:12px;letter-spacing:.08em}
+.hglow{display:none}
+nav.stuck{background:var(--navy);backdrop-filter:none}
+.navbtn{min-height:44px;display:inline-flex;align-items:center}
+.cta,.qnext{background:var(--gold2)}.cta::after{content:none}
+.cta{min-height:52px;font-size:14px;letter-spacing:.06em;transition:background .2s,transform .2s}.qnext{font-size:14px;letter-spacing:.06em;min-height:52px}
+.mach{background:var(--navy)}.pricebox{background:var(--navy2)}
+.machout{background:var(--navy2);min-height:252px}
+.swap{border:1px solid var(--line2)}
+.mach .swap{background:none;padding:18px 0 0;border:0;border-top:1px solid var(--line2)}
+.swapnote{font-size:15px}.swaprow{font-size:15px}
+.presets button{min-height:44px;min-width:44px;font-size:14px}
+.numin{padding:6px 14px}.numin input{outline:0}.numin:focus-within{border-color:var(--gold2)}
+.price .s em{font-size:14px}.price .s{font-size:18px}
+.card li{font-size:16px}.card::before{content:none}
+.card li b{white-space:normal}
+.msg{padding:15px 18px}
+.msg.a,.msg.b{border:1px solid var(--line2)}.msg.b{border-color:rgba(111,211,176,.4)}
+.msg.a .who{color:var(--gold2)}.msg.b .who{color:#6FD3B0}
+.msg .d{font-size:18px}.msg .r{font-size:14.5px}
+td{font-size:16px}
+.tscroll+.hint{display:none}
+.trap .l{color:#F28C88}.trap .bad .l{color:#F28C88}.trap .bad .d{opacity:.8}
+.trap .w,.qfb,.qh{font-size:15px}
+.qfb{border:1px solid}
+.qopt{min-height:54px}
+.qw{text-wrap:balance}
+.toTop{width:48px;height:48px}
+footer{font-size:14px}
+.hnum{right:0;color:rgba(201,162,39,.1)}
+
+@media (hover:hover){
+  .cta:hover,.qnext:hover{background:#F0D788}
+  .navbtn:hover,.qagain:hover,.gbtn:hover{border-color:var(--gold2);background:rgba(201,162,39,.14)}
+  .qopt:not([disabled]):hover{border-color:var(--gold);background:var(--navy3)}
+  .price,.card{transition:border-color .2s}.js .price.rv,.js .card.rv{transition:opacity .7s cubic-bezier(.19,1,.22,1),transform .7s cubic-bezier(.19,1,.22,1),border-color .2s}
+  .price:hover,.card:hover{border-color:var(--gold)}
+  .toTop:hover{background:var(--navy3)}
+}
+
+/* the verb table becomes cards on a phone: no sideways scroll */
+@media (max-width:759px){
+  .tscroll{border:0;overflow:visible}
+  .tscroll table{min-width:0;display:block}.tscroll thead{display:none}.tscroll tbody{display:grid;gap:8px}
+  .tscroll tr{display:grid;grid-template-columns:auto 1fr;gap:2px 14px;align-items:baseline;border:1px solid var(--line2);padding:13px 16px}
+  .tscroll td{border:0;padding:0}.tscroll td:nth-child(2){text-align:right}.tscroll td:nth-child(3){grid-column:1/-1;font-size:15px}
+}
+@media (min-width:760px){.qopts{grid-template-columns:repeat(3,minmax(0,1fr))}.qopt{text-align:center}}
+@media (min-width:1000px){
+  .hnum{top:50%;bottom:auto;transform:translateY(-50%);right:4%;font-size:34vw;color:rgba(201,162,39,.2)}
+  section:not([id])>.wrap>.story{max-width:none;display:grid;grid-template-columns:5fr 7fr;column-gap:70px;font-size:18px}
+  section:not([id])>.wrap>.story>*{grid-column:2}
+  section:not([id])>.wrap>.story .lead{grid-column:1;grid-row:1/span 6;font-size:38px;line-height:1.16}
+  section:not([id])>.wrap>.story .lead+p{margin-top:0}
+  .wrap:has(>#dlg),.wrap:has(>.quiz){display:grid;grid-template-columns:5fr 8fr;column-gap:70px;align-items:start;grid-template-rows:auto auto 1fr}
+  .wrap:has(>#dlg)>*,.wrap:has(>.quiz)>*{grid-column:1}
+  .wrap>#dlg,.wrap>.quiz{grid-column:2;grid-row:1/span 3;margin-top:0!important}
+  .qopts{grid-template-columns:1fr}.qopt{text-align:left}
+  .quiz{padding:30px}
+  #traps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}.trap{margin:0}
+  .mach{padding:34px}.word{font-size:46px}.machout{min-height:272px;padding:28px}
+}
+
+/* coins: the digits of the number, in the order German says them */
+.word span{display:inline-block;max-width:100%}
+.coins{display:flex;align-items:center;gap:8px;min-height:84px;margin-bottom:14px;cursor:pointer;width:100%;container-type:inline-size;text-align:left;flex-wrap:nowrap}
+.coin{--c:#6FD3B0;--w:min(56px,calc((100cqw - var(--u,0)*42px - var(--n,2)*9px)/var(--n,2)));width:var(--w);height:var(--w);border-radius:50%;display:grid;place-items:center;background:var(--c);color:var(--navy);font-family:var(--s);font-size:calc(var(--w)*.54);line-height:1;box-shadow:inset 0 0 0 3px var(--c),inset 0 0 0 4.5px rgba(10,27,46,.45);flex:none;position:relative}
+.coin.u{--c:var(--gold2);z-index:2}.coin.h{--c:#8FB8FF}.coin.z{--c:#3B5672;color:#C7D5E4}
+.coins .und{font-family:var(--s);font-size:clamp(16px,2vw,24px);color:var(--mut);flex:none}
+.coins .gap{width:6px;flex:none}
+
+@media (prefers-reduced-motion:no-preference){
+  .qopt.ok{animation:g-ok .45s cubic-bezier(.22,1,.36,1)}
+  .hline i{transform-origin:left;animation:g-line .9s cubic-bezier(.22,1,.36,1) .35s backwards}
+  .hstats>div{animation:g-up .5s cubic-bezier(.22,1,.36,1) backwards .5s}.hstats>div:nth-child(2){animation-delay:.57s}.hstats>div:nth-child(3){animation-delay:.64s}
+  .tape.off .tapein{animation-play-state:paused}
+}
+@keyframes g-ok{40%{transform:scale(1.025)}}
+@keyframes g-line{from{transform:scaleX(0)}}
+@keyframes g-up{from{opacity:0;transform:translateY(16px)}}
+/* == phone first == */
+:root{--pp:url(media/tx-paper.webp);--dt:url(media/tx-dots.webp);--em:#0F4A3D;--slip:#F1EADB;--slk:#20242B;--out:cubic-bezier(.22,1,.36,1)}
+body{background:linear-gradient(rgba(10,27,46,0.5),rgba(10,27,46,0.5)),var(--pp) 0 0/320px,var(--navy)}
+section[style]{background:linear-gradient(rgba(15,39,64,0.55),rgba(15,39,64,0.55)),var(--pp) 0 0/320px,var(--navy2)!important}
+.kick,.navbtn,.legend,.numin span,.qmeta,.qagain,.card .cn,.hstats span,.msg .who,.trap .l{font-size:13px;letter-spacing:.07em}
+.pad{padding-block:64px}
+h2{font-size:clamp(34px,9.4vw,56px)}
+.wrap>.rv.mut{font-size:17px!important}
+.navbtn{min-height:48px}
+
+/* first screen: a coin tray, German pays out the small coin first */
+.hero{min-height:0;padding-block:70px 40px;justify-content:flex-start}
+.hnum{display:none}
+.guil{position:absolute;right:-150px;top:-60px;width:560px;height:560px;opacity:.2;pointer-events:none}
+.guil path{fill:none;stroke:var(--gold2);stroke-width:.7}
+.tray{position:relative;margin:0 0 22px;height:254px;border-radius:22px;background:var(--dt) 0 0/9px,var(--pp) 0 0/320px,var(--em);box-shadow:inset 0 0 0 7px #0B382F,inset 0 0 0 8px rgba(255,255,255,.12),inset 0 16px 20px -8px rgba(0,0,0,.45),0 22px 30px -18px rgba(0,0,0,.9)}
+.tc{position:absolute;left:0;right:0;top:26px;display:flex;align-items:center;justify-content:center;gap:10px}
+.tc span{width:124px;height:124px;flex:none;position:relative;border-radius:50%;box-shadow:0 12px 10px -3px rgba(0,0,0,.6),0 3px 2px rgba(0,0,0,.5)}
+.tc span img{width:100%;height:100%}
+.tc .c1{z-index:2}
+.tc i{font-family:var(--s);font-size:23px;color:#D9E6DF;width:44px;text-align:center}
+.tw{position:absolute;left:0;right:0;bottom:24px;text-align:center;font-family:var(--s);font-size:clamp(34px,10.4vw,42px);line-height:1;letter-spacing:-.01em}
+.tw span{display:inline-block}.tw .u{color:var(--gold2)}.tw .k{color:#D9E6DF}.tw .t{color:#8BE8C6}
+h1{font-size:clamp(42px,12.6vw,88px)}
+.hsub{margin-top:14px;font-size:17px;line-height:1.5}
+.hero .inner{display:flex;flex-direction:column}
+.cta{order:1;justify-content:center;width:100%;min-height:60px;font-size:16px;margin-top:20px;border-radius:12px;background:var(--pp) 0 0/320px,var(--gold2);box-shadow:0 4px 0 #A8842A,0 18px 20px -14px rgba(0,0,0,.8)}
+.cta:active{transform:translateY(3px);box-shadow:0 1px 0 #A8842A}
+.hline{order:2;margin-top:28px}.hstats{order:3;max-width:none}
+.hstats b{font-size:34px;line-height:1.1}
+.tape{padding:13px 0}.tapein{font-size:14px}
+
+/* story: the jar fills with small change while you read */
+.story{font-size:18px}.story .lead{font-size:clamp(26px,7vw,38px);margin-bottom:22px}
+.jar{display:block;width:210px;margin:26px auto 30px;overflow:visible}
+.jar .gl{fill:rgba(190,215,235,.08);stroke:#B9CDE0;stroke-width:2.6}
+.jar .hi{fill:none;stroke:#fff;stroke-width:4;stroke-linecap:round;opacity:.5}
+.jar .sh{fill:#040C16;opacity:.55}
+.story .fin{font-size:24px}
+
+/* number machine: the same tray and struck coins */
+.mach{border-radius:18px;background:linear-gradient(rgba(10,27,46,0.5),rgba(10,27,46,0.5)),var(--pp) 0 0/320px,var(--navy);padding:20px 16px;box-shadow:0 24px 34px -22px #000}
+.numin{width:100%;justify-content:space-between;border-radius:12px;min-height:66px;box-shadow:inset 0 5px 8px -3px rgba(0,0,0,.6)}.numin input{font-size:38px;width:170px}
+.presets{gap:8px}.presets button{min-height:48px;min-width:48px;font-size:16px;border-radius:10px;border-color:rgba(243,238,227,.22);color:#C7D5E4;flex:1 0 auto;max-width:92px}
+.presets button:active{transform:scale(.95)}.presets button.on{background:var(--gold2);color:#2A2005;border-color:var(--gold2)}
+.machout{border:0;border-radius:16px;padding:24px 16px 20px;background:var(--dt) 0 0/9px,var(--pp) 0 0/320px,var(--em);box-shadow:inset 0 0 0 6px #0B382F,inset 0 0 0 7px rgba(255,255,255,.12),inset 0 14px 18px -8px rgba(0,0,0,.45)}
+.word{font-size:clamp(29px,8.4vw,54px)}.word .t{color:#8BE8C6}.word .h{color:#A9C8FF}.word .k{color:#D9E6DF}
+.legend,.coins .und{color:#D9E6DF}.legend .lt::before{background:#8BE8C6}.legend .lh::before{background:#A9C8FF}.legend i::before{border-radius:50%}
+.coin{--c:#7FDDBB;--w:min(72px,calc((100cqw - var(--u,0)*42px - var(--n,2)*9px)/var(--n,2)));font-weight:700;text-shadow:0 1px 0 rgba(255,255,255,.55);
+  box-shadow:inset 0 0 0 calc(var(--w)*.07) var(--c),inset 0 0 0 calc(var(--w)*.09) rgba(10,27,46,.34),inset calc(var(--w)*.1) calc(var(--w)*.12) 0 rgba(255,255,255,.3),inset calc(var(--w)*-.08) calc(var(--w)*-.11) 0 rgba(0,0,0,.14),0 3px 0 color-mix(in srgb,var(--c) 62%,#000),0 12px 10px -5px rgba(0,0,0,.65)}
+.coin.h{--c:#A9C8FF}
+.swaprow{font-size:15px;gap:9px}.swaprow .box{border-radius:8px;padding:9px 10px;letter-spacing:-.02em}.swapnote{font-size:16px}
+.pad>.wrap>.swap{border-radius:14px;padding:18px}
+
+/* prices: one long till receipt */
+.prices{position:relative;display:block;max-width:560px;margin:34px auto 0;padding:26px 18px 30px;background:linear-gradient(rgba(241,234,219,0.45),rgba(241,234,219,0.45)),var(--pp) 0 0/320px,var(--slip);color:var(--slk);filter:drop-shadow(0 20px 14px rgba(0,0,0,.55));
+  -webkit-mask:conic-gradient(from 135deg at top,#0000,#000 1deg 89deg,#0000 90deg) 50% 0/14px 51% repeat-x,conic-gradient(from -45deg at bottom,#0000,#000 1deg 89deg,#0000 90deg) 50% 100%/14px 51% repeat-x;mask:conic-gradient(from 135deg at top,#0000,#000 1deg 89deg,#0000 90deg) 50% 0/14px 51% repeat-x,conic-gradient(from -45deg at bottom,#0000,#000 1deg 89deg,#0000 90deg) 50% 100%/14px 51% repeat-x}
+.slot{position:relative;z-index:1;display:block;max-width:600px;height:18px;margin:30px auto -44px;border-radius:9px;background:#050E18;box-shadow:inset 0 3px 4px #000,0 1px 0 rgba(255,255,255,.16)}
+.price,.js .price.rv{opacity:1;transform:none;background:none;border:0;border-bottom:1.5px dashed rgba(32,36,43,.32);padding:15px 2px;gap:12px;flex-wrap:wrap}
+.prices .price.rv:last-child{border-bottom:0}.price:hover{border-color:rgba(32,36,43,.32)}
+.price .n{color:var(--slk);font-size:22px;font-weight:700}.price .s{color:var(--slk);font-size:19px;flex:1 1 170px}.price .s em{color:#5B5A55;font-size:14.5px;line-height:1.4}
+
+/* vocabulary: four stitched pockets with notes sticking out */
+.wal{display:block;margin:0 calc(var(--pad)*-1) 28px;aspect-ratio:760/327;overflow:hidden;position:relative;clip-path:polygon(0 0,100% 0,100% 82%,0 100%)}
+.wal img{width:100%;height:114%;object-fit:cover}
+.pad:has(.wal){padding-top:0}
+.cols{gap:40px;margin-top:46px}
+.card,.js .card.rv{border:0;padding:26px 24px 28px;border-radius:6px 6px 26px 26px;background:linear-gradient(rgba(90,59,38,0.5),rgba(90,59,38,0.5)),var(--pp) 0 0/320px,#5A3B26;box-shadow:inset 0 3px 0 rgba(255,255,255,.14),0 18px 22px -14px #000;outline:2px dashed rgba(240,205,150,.62);outline-offset:-10px}
+.card::before{content:'';width:auto;left:26px;right:26px;top:auto;bottom:100%;height:22px;border-radius:3px 3px 0 0;transform-origin:50% 100%;rotate:-1deg;background:var(--pp) 0 0/320px,#D9A45E;box-shadow:inset 0 0 0 4px rgba(255,255,255,.28)}
+.card:nth-child(2)::before{background-color:#7FB48E;rotate:.8deg}.card:nth-child(3)::before{background-color:#7FA6C9;rotate:-.6deg}.card:nth-child(4)::before{background-color:#C98A92;rotate:1.1deg}
+.card .cn{color:#F0CD96}.card h3{font-size:26px}
+.card li{font-size:17px;color:#EAD9C4}.card li b{color:#fff}.card li i{color:#F0CD96}.card ul{gap:10px}
+
+/* till dialogue with a stamped photo */
+.pst{display:block;width:min(100%,330px);margin:30px auto 30px;rotate:-2.2deg;filter:drop-shadow(0 18px 12px rgba(0,0,0,.6))}
+.pst span{display:block;padding:13px;background:linear-gradient(rgba(241,234,219,0.45),rgba(241,234,219,0.45)),var(--pp) 0 0/320px,var(--slip);-webkit-mask:linear-gradient(#000 0 0) 50%/calc(100% - 9px) calc(100% - 9px) no-repeat,radial-gradient(closest-side,#000 96%,transparent) 0 0/9px 9px round;mask:linear-gradient(#000 0 0) 50%/calc(100% - 9px) calc(100% - 9px) no-repeat,radial-gradient(closest-side,#000 96%,transparent) 0 0/9px 9px round}
+.pst img{width:100%;height:auto}
+.msg{border-radius:16px 16px 16px 3px;background:linear-gradient(rgba(15,39,64,0.55),rgba(15,39,64,0.55)),var(--pp) 0 0/320px,var(--navy2)}.msg.b{border-radius:16px 16px 3px 16px;background:linear-gradient(rgba(20,80,63,0.5),rgba(20,80,63,0.5)),var(--pp) 0 0/320px,#14503F;border-color:rgba(139,232,198,.35)}
+.msg .d{font-size:20px;line-height:1.3}.msg .r{font-size:15.5px;color:#B4C4D4}.msg.b .r{color:#CFE4DA}.msg.b .who{color:#8BE8C6}
+
+.tscroll tr{border-radius:12px;background:linear-gradient(rgba(10,27,46,0.5),rgba(10,27,46,0.5)),var(--pp) 0 0/320px,var(--navy)}
+.tscroll td:first-child{font-size:21px}.tscroll td:nth-child(3){font-size:17px}
+.trap{border-radius:14px;overflow:hidden;margin-bottom:16px;background:linear-gradient(rgba(10,27,46,0.5),rgba(10,27,46,0.5)),var(--pp) 0 0/320px,var(--navy)}
+.trap .d{font-size:21px}.trap .w{font-size:16px}
+.trap .bad .d{position:relative;width:max-content;max-width:100%;text-decoration:none;opacity:1;color:#E9C9C8}
+.trap .bad .d::after{content:'';position:absolute;left:-4px;right:-4px;top:50%;height:3px;border-radius:2px;background:#EE7F7A;rotate:-1.4deg;transform-origin:0 50%}
+.quiz{border-radius:18px;padding:22px 16px;background:linear-gradient(rgba(15,39,64,0.55),rgba(15,39,64,0.55)),var(--pp) 0 0/320px,var(--navy2)}.qbar{height:8px;border-radius:4px;overflow:hidden}
+.qopt{min-height:60px;font-size:19px;border-radius:12px;border-color:rgba(243,238,227,.22);box-shadow:0 3px 0 rgba(0,0,0,.45)}.qopt:active{transform:translateY(2px)}
+.qfb{border-radius:12px;font-size:16px}.qnext{min-height:58px;font-size:16px;border-radius:12px;box-shadow:0 4px 0 #A8842A}
+.plus p,.fine,.shot .cap{font-size:14.5px}
+
+@media (min-width:760px){
+  .hero{padding-block:110px 60px;min-height:min(100svh,860px);justify-content:center}
+  .hero .inner{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);column-gap:60px;align-content:center}
+  .hero .inner>*{grid-column:1}.tray{grid-column:2!important;grid-row:1/span 7;height:440px;margin:0;align-self:center}
+  .tc{top:62px;gap:14px}.tc span{width:min(13.4vw,190px);height:min(13.4vw,190px)}.tc i{font-size:34px;width:60px}.tw{bottom:48px;font-size:min(5.4vw,66px)}
+  .cta{width:max-content;padding:0 34px;order:0;grid-row:8}.hstats{margin-top:20px}
+  .guil{width:900px;height:900px;right:-220px;top:-120px}
+  .pad{padding-block:100px}.numin{width:auto}.presets button{flex:0 0 auto}
+  .prices{max-width:640px;padding:34px 34px 38px}.slot{max-width:690px}
+  .wal{margin:0;position:absolute;right:0;top:0;width:50vw;height:330px;aspect-ratio:auto;clip-path:polygon(16% 0,100% 0,100% 100%,0 100%)}
+  .pad:has(.wal){padding-top:100px;overflow:hidden}.pad:has(.wal) .wrap{position:static}.cols{margin-top:150px;gap:56px 30px}
+  .pst{margin:26px 0 0;width:100%}
+}
+@media (min-width:1000px){
+  .pad>.wrap>.story .jar{grid-column:1;grid-row:3/span 5;width:250px;margin:10px 0 0}
+  .pad>.wrap>.story .lead{grid-row:1/span 2!important}
+  .word{font-size:54px}
+}
+@media (max-width:359px){.tc span{width:112px;height:112px}}
+.card::before{transform:scaleY(var(--n,1))}
+.trap .bad .d::after{transform:scaleX(var(--s,1))}
+@media (min-width:1000px){.wrap:has(>#dlg){grid-template-rows:auto auto auto 1fr}.wrap>#dlg{grid-row:1/span 4}}
+/* == end phone first == */
+</style>
 </head>
 <body>
 
-<button class="toTop" id="toTop" aria-label="Back to top">↑</button>
+<button class="toTop" id="toTop" aria-label="To top">↑</button>
 
 <nav id="nav">
   <div class="wrap navin">
@@ -307,17 +506,19 @@ footer a{color:var(--gold2)}
 
 <header class="hero">
   <div class="hglow"></div>
+  <svg class="guil" viewBox="0 0 560 560" aria-hidden="true"><path d="M557 280L555 297L549 313L538 328L525 341L508 352L490 361L471 367L451 371L432 373L414 374L398 374L384 374L373 375L364 376L357 380L351 386L347 394L344 405L340 418L336 434L331 451L324 469L315 487L304 504L290 519L276 532L259 542L242 548L225 550L208 548L193 541L179 531L167 517L158 501L151 482L148 462L147 442L148 422L151 403L155 385L159 370L162 356L165 345L165 336L164 328L159 322L152 315L143 309L131 302L117 294L102 285L86 273L71 260L58 245L46 228L38 210L32 192L31 174L33 157L40 141L50 128L64 117L80 109L99 105L118 103L138 105L158 109L177 116L195 123L211 132L225 139L237 146L247 152L256 155L264 155L271 153L279 147L287 140L297 130L308 119L322 107L337 95L353 84L372 74L391 68L410 64L429 63L447 67L463 74L476 84L486 97L493 113L497 131L496 150L492 169L486 188L476 207L465 223L453 238L441 252L430 263L420 273L413 281L407 289L405 296L405 304L408 313L414 323L421 335L428 349L437 365L444 383L451 402L455 422L457 442L455 461L451 480L443 496L432 510L419 520L403 527L386 529L368 528L350 522L332 514L315 502L300 489L287 474L275 458L266 443L258 429L251 417L245 408L238 401L232 396L224 395L215 395L204 398L190 401L175 405L157 409L138 412L118 413L98 412L78 409L59 402L43 393L29 381L19 367L12 352L10 335L12 318L18 301L28 284L41 270L56 256L73 245L91 236L109 229L126 224L142 220L155 216L166 213L174 209L180 203L184 196L185 187L186 176L186 162L186 146L187 128L189 109L193 89L199 70L208 52L219 35L232 22L247 11L263 5L280 3L297 5L313 11L328 22L341 35L352 52L361 70L367 89L371 109L373 128L374 146L374 162L374 176L375 187L376 196L380 203L386 209L394 213L405 216L418 220L434 224L451 229L469 236L487 245L504 256L519 270L532 284L542 301L548 318L550 335L548 352L541 367L531 381L517 393L501 402L482 409L462 412L442 413L422 412L403 409L385 405L370 401L356 398L345 395L336 395L328 396L322 401L315 408L309 417L302 429L294 443L285 458L273 474L260 489L245 502L228 514L210 522L192 528L174 529L157 527L141 520L128 510L117 496L109 480L105 461L103 442L105 422L109 402L116 383L123 365L132 349L139 335L146 323L152 313L155 304L155 296L153 289L147 281L140 273L130 263L119 252L107 238L95 223L84 207L74 188L68 169L64 150L63 131L67 113L74 97L84 84L97 74L113 67L131 63L150 64L169 68L188 74L207 84L223 95L238 107L252 119L263 130L273 140L281 147L289 153L296 155L304 155L313 152L323 146L335 139L349 132L365 123L383 116L402 109L422 105L442 103L461 105L480 109L496 117L510 128L520 141L527 157L529 174L528 192L522 210L514 228L502 245L489 260L474 273L458 285L443 294L429 302L417 309L408 315L401 322L396 328L395 336L395 345L398 356L401 370L405 385L409 403L412 422L413 442L412 462L409 482L402 501L393 517L381 531L367 541L352 548L335 550L318 548L301 542L284 532L270 519L256 504L245 487L236 469L229 451L224 434L220 418L216 405L213 394L209 386L203 380L196 376L187 375L176 374L162 374L146 374L128 373L109 371L89 367L70 361L52 352L35 341L22 328L11 313L5 297L3 280L5 263L11 247L22 232L35 219L52 208L70 199L89 193L109 189L128 187L146 186L162 186L176 186L187 185L196 184L203 180L209 174L213 166L216 155L220 142L224 126L229 109L236 91L245 73L256 56L270 41L284 28L301 18L318 12L335 10L352 12L367 19L381 29L393 43L402 59L409 78L412 98L413 118L412 138L409 157L405 175L401 190L398 204L395 215L395 224L396 232L401 238L408 245L417 251L429 258L443 266L458 275L474 287L489 300L502 315L514 332L522 350L528 368L529 386L527 403L520 419L510 432L496 443L480 451L461 455L442 457L422 455L402 451L383 444L365 437L349 428L335 421L323 414L313 408L304 405L296 405L289 407L281 413L273 420L263 430L252 441L238 453L223 465L207 476L188 486L169 492L150 496L131 497L113 493L97 486L84 476L74 463L67 447L63 429L64 410L68 391L74 372L84 353L95 337L107 322L119 308L130 297L140 287L147 279L153 271L155 264L155 256L152 247L146 237L139 225L132 211L123 195L116 177L109 158L105 138L103 118L105 99L109 80L117 64L128 50L141 40L157 33L174 31L192 32L210 38L228 46L245 58L260 71L273 86L285 102L294 117L302 131L309 143L315 152L322 159L328 164L336 165L345 165L356 162L370 159L385 155L403 151L422 148L442 147L462 148L482 151L501 158L517 167L531 179L541 193L548 208L550 225L548 242L542 259L532 276L519 290L504 304L487 315L469 324L451 331L434 336L418 340L405 344L394 347L386 351L380 357L376 364L375 373L374 384L374 398L374 414L373 432L371 451L367 471L361 490L352 508L341 525L328 538L313 549L297 555L280 557L263 555L247 549L232 538L219 525L208 508L199 490L193 471L189 451L187 432L186 414L186 398L186 384L185 373L184 364L180 357L174 351L166 347L155 344L142 340L126 336L109 331L91 324L73 315L56 304L41 290L28 276L18 259L12 242L10 225L12 208L19 193L29 179L43 167L59 158L78 151L98 148L118 147L138 148L157 151L175 155L190 159L204 162L215 165L224 165L232 164L238 159L245 152L251 143L258 131L266 117L275 102L287 86L300 71L315 58L332 46L350 38L368 32L386 31L403 33L419 40L432 50L443 64L451 80L455 99L457 118L455 138L451 158L444 177L437 195L428 211L421 225L414 237L408 247L405 256L405 264L407 271L413 279L420 287L430 297L441 308L453 322L465 337L476 353L486 372L492 391L496 410L497 429L493 447L486 463L476 476L463 486L447 493L429 497L410 496L391 492L372 486L353 476L337 465L322 453L308 441L297 430L287 420L279 413L271 407L264 405L256 405L247 408L237 414L225 421L211 428L195 437L177 444L158 451L138 455L118 457L99 455L80 451L64 443L50 432L40 419L33 403L31 386L32 368L38 350L46 332L58 315L71 300L86 287L102 275L117 266L131 258L143 251L152 245L159 238L164 232L165 224L165 215L162 204L159 190L155 175L151 157L148 138L147 118L148 98L151 78L158 59L167 43L179 29L193 19L208 12L225 10L242 12L259 18L276 28L290 41L304 56L315 73L324 91L331 109L336 126L340 142L344 155L347 166L351 174L357 180L364 184L373 185L384 186L398 186L414 186L432 187L451 189L471 193L490 199L508 208L525 219L538 232L549 247L555 263L557 280Z"/></svg>
   <div class="hnum">21</div>
   <div class="wrap inner">
-    <p class="kick">A1 – B1 · Zahlen &amp; Geld</p>
+    <div class="tray" aria-hidden="true"><div class="tc"><span class="c1"><img src="media/coin1.webp" alt="" width="360" height="360" decoding="async"></span><i>und</i><span class="c2"><img src="media/coin2.webp" alt="" width="360" height="360" decoding="async"></span></div><div class="tw"><span class="u">ein</span><span class="k">und</span><span class="t">zwanzig</span></div></div>
+    <p class="kick">A1–B1 · Zahlen &amp; Geld</p>
     <h1 style="margin-top:16px">
       <span class="ln"><span>Money</span></span> <span class="ln"><span class="g">in German</span></span>
     </h1>
-    <p class="hsub">A topic where a mistake literally costs you. We take apart numbers that are read back to front, prices out loud and everything people say at the register.</p>
+    <p class="hsub">A topic where a mistake literally costs you. We cover numbers that are read backwards, prices out loud and everything they say at the checkout.</p>
     <div class="hline"><i></i></div>
     <div class="hstats">
-      <div><b>21</b><span>is read as<br>“one-and-twenty”</span></div>
-      <div><b>1</b><span>whole<br>word</span></div>
+      <div><b>21</b><span>reads as<br>“one-and-twenty”</span></div>
+      <div><b>1</b><span>single<br>word</span></div>
       <div><b>0</b><span>spaces<br>in a number</span></div>
     </div>
     <a href="#machine" class="cta">Build a number →</a>
@@ -329,12 +530,13 @@ footer a{color:var(--gold2)}
 <section class="pad">
   <div class="wrap inner">
     <div class="story rv">
-      <p class="lead">I had money. There wasn't much of it. But the bills were big.</p>
-      <p>For a year in Germany I paid only with fifty-euro bills. Not because I was rich. Because I had no idea how much they wanted from me.</p>
-      <p>The cashier would say <b>siebenundzwanzig achtzig</b>. I'd hear “seven.” Then came something long. I'd hand over a fifty and wait.</p>
-      <p>At home I had a jar. The jar was full of coins. By spring it weighed more than my laptop.</p>
-      <p>Then someone explained one thing to me, and the jar was history. Germans read numbers <b>from the end</b>. First the ones, then the tens. Twenty-one is “one and twenty.”</p>
-      <p class="fin">It took one minute. I had wasted a year.</p>
+      <p class="lead">I had money. Not a lot of money. But the bills were big.</p>
+      <p>For a year in Germany I paid only with fifty-euro bills. I wasn't rich. I just had no idea how much they wanted from me.</p>
+      <p>The cashier would say <b>siebenundzwanzig achtzig</b>. I heard “seven”. Then came something long. I handed over a fifty and waited.</p>
+      <p>At home I had a jar. In the jar was the change. By spring the jar weighed more than my laptop.</p>
+      <svg class="jar" viewBox="0 0 200 200" aria-hidden="true"><ellipse class="sh" cx="104" cy="188" rx="84" ry="8"/><g class="jc"><g transform="translate(52 172) rotate(12)"><ellipse cy="3" rx="17" ry="8" fill="#5B3A1C"/><ellipse rx="17" ry="8" fill="#C98A4B"/><ellipse rx="11.5" ry="5" fill="none" stroke="rgba(40,22,5,.45)" stroke-width="1.4"/></g></g><g class="jc"><g transform="translate(74 174) rotate(-5)"><ellipse cy="3" rx="17" ry="8" fill="#5B3A1C"/><ellipse rx="17" ry="8" fill="#C98A4B"/><ellipse rx="11.5" ry="5" fill="none" stroke="rgba(40,22,5,.45)" stroke-width="1.4"/></g></g><g class="jc"><g transform="translate(102 172) rotate(-14)"><ellipse cy="3" rx="17" ry="8" fill="#5B3A1C"/><ellipse rx="17" ry="8" fill="#C98A4B"/><ellipse rx="11.5" ry="5" fill="none" stroke="rgba(40,22,5,.45)" stroke-width="1.4"/></g></g><g class="jc"><g transform="translate(121 171) rotate(17)"><ellipse cy="3" rx="17" ry="8" fill="#5B3A1C"/><ellipse rx="17" ry="8" fill="#D9B25A"/><ellipse rx="11.5" ry="5" fill="none" stroke="rgba(40,22,5,.45)" stroke-width="1.4"/></g></g><g class="jc"><g transform="translate(150 173) rotate(17)"><ellipse cy="3" rx="17" ry="8" fill="#5B3A1C"/><ellipse rx="17" ry="8" fill="#C98A4B"/><ellipse rx="11.5" ry="5" fill="none" stroke="rgba(40,22,5,.45)" stroke-width="1.4"/></g></g><g class="jc"><g transform="translate(56 157) rotate(-17)"><ellipse cy="3" rx="17" ry="8" fill="#5B3A1C"/><ellipse rx="17" ry="8" fill="#D9B25A"/><ellipse rx="11.5" ry="5" fill="none" stroke="rgba(40,22,5,.45)" stroke-width="1.4"/></g></g><g class="jc"><g transform="translate(80 158) rotate(-21)"><ellipse cy="3" rx="17" ry="8" fill="#5B3A1C"/><ellipse rx="17" ry="8" fill="#B8743C"/><ellipse rx="11.5" ry="5" fill="none" stroke="rgba(40,22,5,.45)" stroke-width="1.4"/></g></g><g class="jc"><g transform="translate(101 157) rotate(-13)"><ellipse cy="3" rx="17" ry="8" fill="#5B3A1C"/><ellipse rx="17" ry="8" fill="#C3C6C4"/><ellipse rx="11.5" ry="5" fill="none" stroke="rgba(40,22,5,.45)" stroke-width="1.4"/></g></g><g class="jc"><g transform="translate(121 156) rotate(18)"><ellipse cy="3" rx="17" ry="8" fill="#5B3A1C"/><ellipse rx="17" ry="8" fill="#C3C6C4"/><ellipse rx="11.5" ry="5" fill="none" stroke="rgba(40,22,5,.45)" stroke-width="1.4"/></g></g><g class="jc"><g transform="translate(144 159) rotate(20)"><ellipse cy="3" rx="17" ry="8" fill="#5B3A1C"/><ellipse rx="17" ry="8" fill="#CF9A52"/><ellipse rx="11.5" ry="5" fill="none" stroke="rgba(40,22,5,.45)" stroke-width="1.4"/></g></g><g class="jc"><g transform="translate(54 144) rotate(-4)"><ellipse cy="3" rx="17" ry="8" fill="#5B3A1C"/><ellipse rx="17" ry="8" fill="#D8C27A"/><ellipse rx="11.5" ry="5" fill="none" stroke="rgba(40,22,5,.45)" stroke-width="1.4"/></g></g><g class="jc"><g transform="translate(77 146) rotate(-10)"><ellipse cy="3" rx="17" ry="8" fill="#5B3A1C"/><ellipse rx="17" ry="8" fill="#D9B25A"/><ellipse rx="11.5" ry="5" fill="none" stroke="rgba(40,22,5,.45)" stroke-width="1.4"/></g></g><g class="jc"><g transform="translate(96 147) rotate(-2)"><ellipse cy="3" rx="17" ry="8" fill="#5B3A1C"/><ellipse rx="17" ry="8" fill="#C98A4B"/><ellipse rx="11.5" ry="5" fill="none" stroke="rgba(40,22,5,.45)" stroke-width="1.4"/></g></g><g class="jc"><g transform="translate(123 144) rotate(-1)"><ellipse cy="3" rx="17" ry="8" fill="#5B3A1C"/><ellipse rx="17" ry="8" fill="#CF9A52"/><ellipse rx="11.5" ry="5" fill="none" stroke="rgba(40,22,5,.45)" stroke-width="1.4"/></g></g><g class="jc"><g transform="translate(150 147) rotate(-23)"><ellipse cy="3" rx="17" ry="8" fill="#5B3A1C"/><ellipse rx="17" ry="8" fill="#D9B25A"/><ellipse rx="11.5" ry="5" fill="none" stroke="rgba(40,22,5,.45)" stroke-width="1.4"/></g></g><g class="jc"><g transform="translate(55 130) rotate(-12)"><ellipse cy="3" rx="17" ry="8" fill="#5B3A1C"/><ellipse rx="17" ry="8" fill="#D8C27A"/><ellipse rx="11.5" ry="5" fill="none" stroke="rgba(40,22,5,.45)" stroke-width="1.4"/></g></g><g class="jc"><g transform="translate(79 130) rotate(7)"><ellipse cy="3" rx="17" ry="8" fill="#5B3A1C"/><ellipse rx="17" ry="8" fill="#B8743C"/><ellipse rx="11.5" ry="5" fill="none" stroke="rgba(40,22,5,.45)" stroke-width="1.4"/></g></g><g class="jc"><g transform="translate(99 130) rotate(11)"><ellipse cy="3" rx="17" ry="8" fill="#5B3A1C"/><ellipse rx="17" ry="8" fill="#C98A4B"/><ellipse rx="11.5" ry="5" fill="none" stroke="rgba(40,22,5,.45)" stroke-width="1.4"/></g></g><g class="jc"><g transform="translate(124 133) rotate(-20)"><ellipse cy="3" rx="17" ry="8" fill="#5B3A1C"/><ellipse rx="17" ry="8" fill="#D9B25A"/><ellipse rx="11.5" ry="5" fill="none" stroke="rgba(40,22,5,.45)" stroke-width="1.4"/></g></g><g class="jc"><g transform="translate(144 132) rotate(-24)"><ellipse cy="3" rx="17" ry="8" fill="#5B3A1C"/><ellipse rx="17" ry="8" fill="#C98A4B"/><ellipse rx="11.5" ry="5" fill="none" stroke="rgba(40,22,5,.45)" stroke-width="1.4"/></g></g><g class="jc"><g transform="translate(69 119) rotate(12)"><ellipse cy="3" rx="17" ry="8" fill="#5B3A1C"/><ellipse rx="17" ry="8" fill="#B8743C"/><ellipse rx="11.5" ry="5" fill="none" stroke="rgba(40,22,5,.45)" stroke-width="1.4"/></g></g><g class="jc"><g transform="translate(85 116) rotate(-9)"><ellipse cy="3" rx="17" ry="8" fill="#5B3A1C"/><ellipse rx="17" ry="8" fill="#B8743C"/><ellipse rx="11.5" ry="5" fill="none" stroke="rgba(40,22,5,.45)" stroke-width="1.4"/></g></g><g class="jc"><g transform="translate(113 115) rotate(9)"><ellipse cy="3" rx="17" ry="8" fill="#5B3A1C"/><ellipse rx="17" ry="8" fill="#C3C6C4"/><ellipse rx="11.5" ry="5" fill="none" stroke="rgba(40,22,5,.45)" stroke-width="1.4"/></g></g><g class="jc"><g transform="translate(135 116) rotate(-11)"><ellipse cy="3" rx="17" ry="8" fill="#5B3A1C"/><ellipse rx="17" ry="8" fill="#D8C27A"/><ellipse rx="11.5" ry="5" fill="none" stroke="rgba(40,22,5,.45)" stroke-width="1.4"/></g></g><g class="jc"><g transform="translate(78 102) rotate(-9)"><ellipse cy="3" rx="17" ry="8" fill="#5B3A1C"/><ellipse rx="17" ry="8" fill="#D9B25A"/><ellipse rx="11.5" ry="5" fill="none" stroke="rgba(40,22,5,.45)" stroke-width="1.4"/></g></g><g class="jc"><g transform="translate(96 105) rotate(-7)"><ellipse cy="3" rx="17" ry="8" fill="#5B3A1C"/><ellipse rx="17" ry="8" fill="#D9B25A"/><ellipse rx="11.5" ry="5" fill="none" stroke="rgba(40,22,5,.45)" stroke-width="1.4"/></g></g><g class="jc"><g transform="translate(127 106) rotate(-21)"><ellipse cy="3" rx="17" ry="8" fill="#5B3A1C"/><ellipse rx="17" ry="8" fill="#C3C6C4"/><ellipse rx="11.5" ry="5" fill="none" stroke="rgba(40,22,5,.45)" stroke-width="1.4"/></g></g><path class="gl" d="M58 14H142V30Q168 40 168 66V164Q168 188 144 188H56Q32 188 32 164V66Q32 40 58 30Z"/><path class="gl" d="M52 8H148V22H52Z"/><path class="hi" d="M46 74V140M46 152V160"/></svg>
+      <p>Then someone explained one thing to me, and the jar was over. Germans read numbers <b>from the end</b>. Ones first, then tens. Twenty-one is “one and twenty”.</p>
+      <p class="fin">It took one minute. The year was a waste.</p>
     </div>
   </div>
 </section>
@@ -343,8 +545,8 @@ footer a{color:var(--gold2)}
 <section class="pad" id="machine" style="background:var(--navy2)">
   <div class="wrap inner">
     <p class="kick rv">Diagram 01</p>
-    <h2 class="rv" style="margin-top:12px">Numbers<br>back to <em class="it">front</em></h2>
-    <p class="rv mut" style="margin-top:14px;font-size:15.5px;max-width:560px">Type any number up to a million or tap a ready-made one. I'll show you how a German builds it and in what order it's said.</p>
+    <h2 class="rv" style="margin-top:12px">Numbers<br>said <em class="it">backwards</em></h2>
+    <p class="rv mut" style="margin-top:14px;font-size:15.5px;max-width:560px">Type any number up to a million or tap a ready one. I'll show you how a German builds it and in what order they say it.</p>
 
     <div class="mach rv">
       <div class="machtop">
@@ -368,10 +570,11 @@ footer a{color:var(--gold2)}
   <div class="wrap inner">
     <p class="kick rv">Diagram 02</p>
     <h2 class="rv" style="margin-top:12px">Prices<br><em class="it">out loud</em></h2>
-    <p class="rv mut" style="margin-top:14px;font-size:15.5px;max-width:560px">In Germany the decimal separator is a comma, not a point. And in real speech the word “Cent” almost always gets swallowed.</p>
+    <p class="rv mut" style="margin-top:14px;font-size:15.5px;max-width:560px">In Germany the decimal mark is a comma, never a point. And the word “Cent” almost always gets swallowed when people talk.</p>
+    <i class="slot" aria-hidden="true"></i>
     <div class="prices" id="prices"></div>
     <div class="swap rv" style="margin-top:18px">
-      <div class="swapnote"><b>The register rule.</b> A price is said as two numbers in a row: first euros, then cents. <b>3,50 €</b> → <em class="it">drei Euro fünfzig</em>. You only say the word Cent when the price is under a euro: <b>0,80 €</b> → <em class="it">achtzig Cent</em>.</div>
+      <div class="swapnote"><b>The checkout rule.</b> An amount is said as two numbers in a row: first the euros, then the cents. <b>3,50 €</b> → <em class="it">drei Euro fünfzig</em>. You only say the word Cent when the amount is under a euro: <b>0,80 €</b> → <em class="it">achtzig Cent</em>.</div>
     </div>
   </div>
 </section>
@@ -381,6 +584,7 @@ footer a{color:var(--gold2)}
 <!-- VOCAB -->
 <section class="pad" style="background:var(--navy2)">
   <div class="wrap inner">
+    <div class="wal" aria-hidden="true"><img src="media/wallet.webp" alt="" width="760" height="327" loading="lazy" decoding="async"></div>
     <p class="kick rv">Vocabulary</p>
     <h2 class="rv" style="margin-top:12px">Four<br><em class="it">wallets</em></h2>
     <div class="cols" id="vocab"></div>
@@ -391,8 +595,9 @@ footer a{color:var(--gold2)}
 <section class="pad">
   <div class="wrap inner">
     <p class="kick rv">Dialogue</p>
-    <h2 class="rv" style="margin-top:12px">At the register<br>and in a <em class="it">café</em></h2>
-    <p class="rv mut" style="margin-top:14px;font-size:15.5px">Eight lines you'll hear in Germany every single day. Learn them and you'll stop handing over fifties.</p>
+    <h2 class="rv" style="margin-top:12px">At the checkout<br>and in a <em class="it">café</em></h2>
+    <p class="rv mut" style="margin-top:14px;font-size:15.5px">Eight lines you'll hear in Germany every day. Learn them and you'll stop handing over fifties.</p>
+    <div class="pst" aria-hidden="true"><span><img src="media/cashbox.webp" alt="" width="640" height="403" loading="lazy" decoding="async"></span></div>
     <div class="dlg" id="dlg"></div>
   </div>
 </section>
@@ -401,9 +606,9 @@ footer a{color:var(--gold2)}
 <section class="pad" style="background:var(--navy2)">
   <div class="wrap inner">
     <p class="kick rv">Verbs</p>
-    <h2 class="rv" style="margin-top:12px">What you do<br>with <em class="it">money</em></h2>
+    <h2 class="rv" style="margin-top:12px">What people do<br>with <em class="it">money</em></h2>
     <div class="tscroll rv">
-      <table><thead><tr><th>Verb</th><th>Translation</th><th>Example</th></tr></thead><tbody id="verbs"></tbody></table>
+      <table><thead><tr><th>Verb</th><th>Meaning</th><th>Example</th></tr></thead><tbody id="verbs"></tbody></table>
     </div>
     <p class="hint">← swipe the table sideways →</p>
   </div>
@@ -413,8 +618,8 @@ footer a{color:var(--gold2)}
 <section class="pad" id="trainer">
   <div class="wrap inner">
     <p class="kick rv">Trainer</p>
-    <h2 class="rv" style="margin-top:12px">You hear it,<br><em class="it">you get it</em></h2>
-    <p class="rv mut" style="margin-top:14px;font-size:15.5px">12 questions: numbers, prices and the register.</p>
+    <h2 class="rv" style="margin-top:12px">Heard it.<br><em class="it">Got it.</em></h2>
+    <p class="rv mut" style="margin-top:14px;font-size:15.5px">12 questions: numbers, prices and the checkout.</p>
     <div class="quiz rv">
       <div id="qarea">
         <div class="qbar"><i id="qbar"></i></div>
@@ -429,7 +634,7 @@ footer a{color:var(--gold2)}
         <div class="big" id="qbig">0/12</div>
         <div class="lab" id="qlab"></div>
         <p id="qtxt"></p>
-        <button class="qagain" id="qagain">Take it again</button>
+        <button class="qagain" id="qagain">Try again</button>
       </div>
     </div>
   </div>
@@ -439,7 +644,7 @@ footer a{color:var(--gold2)}
 <section class="pad" style="background:var(--navy2)">
   <div class="wrap inner">
     <p class="kick rv">Danger zone</p>
-    <h2 class="rv" style="margin-top:12px">Six spots<br>where people <em class="it">lose money</em></h2>
+    <h2 class="rv" style="margin-top:12px">Six places<br>where people <em class="it">lose money</em></h2>
     <div style="margin-top:24px" id="traps"></div>
   </div>
 </section>
@@ -453,7 +658,7 @@ footer a{color:var(--gold2)}
   <div class="wrap">
     <img src="assets/logo.png" alt="Stellas Deutsch">
     <div class="fn">Stellas Deutsch <b>2026</b></div>
-    <p>Das Geld · numbers, prices, register, bank · A1–B1</p>
+    <p>Das Geld · numbers, prices, checkout, bank · A1–B1</p>
     
   </div>
 </footer>
@@ -489,7 +694,7 @@ function toGerman(n,parts){
   var th=Math.floor(n/1000),r=n%1000;
   var tp=[];u1000(th,tp);
   var ts=tp.map(function(p){return p.t;}).join('');
-  /* перед tausend “одна тысяча” – ein, а не eins: eintausend, einhunderteintausend */
+  /* перед tausend “одна тысяча” - ein, а не eins: eintausend, einhunderteintausend */
   ts=ts.replace(/eins$/,'ein');
   parts.push({t:ts+'tausend',c:'h'});
   if(r)u1000(r,parts);
@@ -512,16 +717,16 @@ function render(){
     $('swaprow').innerHTML='<span class="box">'+t+'</span><span class="ar">+</span><span class="box">'+o+'</span>'+
       '<span class="ar">→</span><span class="box" style="border-color:var(--gold);color:var(--gold2)">'+
       (o===1?'ein':ONES[o])+' und '+TENS[Math.floor(tens/10)]+'</span>';
-    $('swapnote').innerHTML='English says “twenty-one”: tens first. German does the opposite: <b>'+
-      (o===1?'ein':ONES[o])+'und'+TENS[Math.floor(tens/10)]+'</b>. First the ones, then “and,” then the tens. And all of it <b>as one word</b>, no spaces.';
+    $('swapnote').innerHTML='English says the tens first: twenty-one. German does the opposite: <b>'+
+      (o===1?'ein':ONES[o])+'und'+TENS[Math.floor(tens/10)]+'</b>. Ones first, then “and”, then tens, like the four and twenty blackbirds in the old rhyme. And it\'s all <b>one word</b>, no spaces.';
   }else if(tens>=10&&tens<20){
     $('swaprow').innerHTML='<span class="box">'+tens+'</span><span class="ar">→</span>'+
       '<span class="box" style="border-color:var(--gold);color:var(--gold2)">'+TEENS[tens-10]+'</span>';
-    $('swapnote').innerHTML='From 13 to 19 it\'s easy: digit + <b>zehn</b>, just like “-teen.” But watch out for two of them: <b>16 = sechzehn</b> (no -s) and <b>17 = siebzehn</b> (no -en). They\'re shorter than you\'d expect.';
+    $('swapnote').innerHTML=tens<13?'Just memorize <b>zehn, elf, zwölf</b>. The “ones + zehn” pattern starts at 13.':'From 13 to 19 it works like in English: six-teen, a digit + <b>zehn</b>. Just watch out for two of them: <b>16 = sechzehn</b> (no ‑s) and <b>17 = siebzehn</b> (no ‑en). They\'re shorter than you\'d expect.';
   }else{
     $('swaprow').innerHTML='<span class="box" style="border-color:var(--gold);color:var(--gold2)">'+
       $('word').textContent+'</span>';
-    $('swapnote').innerHTML='Nothing to swap here: there\'s no tens-and-ones pair. But the rule about <b>one word with no spaces</b> always holds, even if the number is twenty letters long.';
+    $('swapnote').innerHTML='Nothing to swap here: you need both ones and tens for that. But the rule about <b>one word with no spaces</b> always works, even if the number is twenty letters long.';
   }
 }
 $('numin').addEventListener('input',render);
@@ -531,37 +736,37 @@ render();
 
 /* ---------- prices ---------- */
 var PRICES=[
- ['3,50 €','drei Euro fünfzig','euros and cents, simply one after the other'],
- ['19,99 €','neunzehn Euro neunundneunzig','cents are read back to front too'],
- ['0,80 €','achtzig Cent','under a euro, so you do say Cent'],
- ['12,00 €','zwölf Euro','a round price, so no cents mentioned'],
+ ['3,50 €','drei Euro fünfzig','euros and cents, one after the other'],
+ ['19,99 €','neunzehn Euro neunundneunzig','the cents are read backwards too'],
+ ['0,80 €','achtzig Cent','under a euro you do say Cent'],
+ ['12,00 €','zwölf Euro','a round amount, no cents mentioned'],
  ['1,20 €','ein Euro zwanzig','before Euro you say ein, not eins'],
- ['250,00 €','zweihundertfünfzig Euro','hundreds come in the normal order']
+ ['250,00 €','zweihundertfünfzig Euro','hundreds go in the usual order']
 ];
 $('prices').innerHTML=PRICES.map(function(p){
   return '<div class="price rv"><span class="n">'+p[0]+'</span><span class="s">'+p[1]+'<em>'+p[2]+'</em></span></div>';}).join('');
 
 /* ---------- vocab ---------- */
 var VOCAB=[
- {n:'01',h:'Cash and card',l:[['das Bargeld','cash'],['der Schein','bill (paper money)'],['die Münze','coin'],['das Kleingeld','small change'],['die Karte','card'],['die EC-Karte','debit card']]},
- {n:'02',h:'Paying and receipts',l:[['die Rechnung','bill to pay'],['der Kassenbon','receipt'],['der Beleg','proof of payment'],['das Trinkgeld','tip'],['der Rabatt','discount'],['die Mehrwertsteuer','sales tax (VAT)']]},
- {n:'03',h:'Bank',l:[['das Konto','bank account'],['die Überweisung','transfer'],['die Gebühr','fee'],['der Geldautomat','ATM'],['die PIN','PIN'],['der Kontostand','balance']]},
+ {n:'01',h:'Cash and card',l:[['das Bargeld','cash'],['der Schein','bill, banknote'],['die Münze','coin'],['das Kleingeld','change, small coins'],['die Karte','card'],['die EC-Karte','debit card']]},
+ {n:'02',h:'Paying and receipts',l:[['die Rechnung','bill, invoice'],['der Kassenbon','store receipt'],['der Beleg','proof of payment'],['das Trinkgeld','tip'],['der Rabatt','discount'],['die Mehrwertsteuer','VAT, sales tax']]},
+ {n:'03',h:'Bank',l:[['das Konto','bank account'],['die Überweisung','bank transfer'],['die Gebühr','fee'],['der Geldautomat','ATM'],['die PIN','PIN'],['der Kontostand','balance']]},
  {n:'04',h:'Work and life',l:[['das Gehalt','salary (monthly)'],['der Lohn','wages (hourly)'],['die Miete','rent'],['die Steuer','tax'],['die Versicherung','insurance'],['die Nebenkosten','utilities']]}
 ];
 $('vocab').innerHTML=VOCAB.map(function(v){
   return '<div class="card rv"><div class="cn">'+v.n+'</div><h3>'+v.h+'</h3><ul>'+
-    v.l.map(function(x){return '<li><i>›</i><span><b>'+x[0]+'</b> – '+x[1]+'</span></li>';}).join('')+'</ul></div>';}).join('');
+    v.l.map(function(x){return '<li><i>›</i><span><b>'+x[0]+'</b> · '+x[1]+'</span></li>';}).join('')+'</ul></div>';}).join('');
 
 /* ---------- dialog ---------- */
 var DLG=[
- {w:'a',n:'Cashier',d:'Zusammen oder getrennt?',r:'Together or separate? (splitting the check)'},
+ {w:'a',n:'Cashier',d:'Zusammen oder getrennt?',r:'Together or separate? (about splitting the bill)'},
  {w:'b',n:'You',d:'Getrennt, bitte.',r:'Separate, please.'},
- {w:'a',n:'Cashier',d:'Das macht siebenundzwanzig achtzig.',r:'That\'s €27.80. Heard “sieben”? Hold on, the tens are still coming.'},
- {w:'b',n:'You',d:'Kann ich mit Karte zahlen?',r:'Can I pay by card? In Germany the answer still isn\'t always “yes.”'},
+ {w:'a',n:'Cashier',d:'Das macht siebenundzwanzig achtzig.',r:'That\'s 27.80. You heard “sieben”? Don\'t rush, the tens are coming.'},
+ {w:'b',n:'You',d:'Kann ich mit Karte zahlen?',r:'Can I pay by card? In Germany the answer still isn\'t always yes.'},
  {w:'a',n:'Cashier',d:'Nur ab zehn Euro.',r:'Only from ten euros up.'},
  {w:'b',n:'You',d:'Dann bar. Stimmt so.',r:'Cash, then. Keep the change.'},
- {w:'a',n:'Cashier',d:'Möchten Sie den Kassenbon?',r:'Would you like the receipt?'},
- {w:'b',n:'You',d:'Nein danke. Auf Wiedersehen!',r:'No, thank you. Goodbye!'}
+ {w:'a',n:'Cashier',d:'Möchten Sie den Kassenbon?',r:'Do you want the receipt?'},
+ {w:'b',n:'You',d:'Nein danke. Auf Wiedersehen!',r:'No, thanks. Goodbye!'}
 ];
 $('dlg').innerHTML=DLG.map(function(m){
   return '<div class="msg '+m.w+' rv"><div class="who">'+m.n+'</div><div class="d">'+m.d+'</div><div class="r">'+m.r+'</div></div>';}).join('');
@@ -572,7 +777,7 @@ var VERBS=[
  ['bezahlen','to pay for','Ich bezahle die Rechnung.'],
  ['zahlen','to pay','Zahlen bitte!'],
  ['ausgeben','to spend','Ich gebe zu viel Geld aus.'],
- ['sparen','to save, to save up','Ich spare für ein Auto.'],
+ ['sparen','to save','Ich spare für ein Auto.'],
  ['verdienen','to earn','Sie verdient gut.'],
  ['überweisen','to transfer','Ich überweise die Miete.'],
  ['abheben','to withdraw','Ich hebe Geld ab.'],
@@ -586,31 +791,31 @@ $('verbs').innerHTML=VERBS.map(function(v){
 
 /* ---------- traps ---------- */
 var TRAPS=[
- {b:'zwanzig-eins',g:'einundzwanzig',w:'A German number is <b>one word with no spaces or hyphens</b>, and the ones come first. 21 = ein + und + zwanzig.'},
- {b:'sechszehn / siebenzehn',g:'sechzehn / siebzehn',w:'Two numbers lose letters: <b>sechzehn</b> (no -s) and <b>siebzehn</b> (no -en). Same with the tens: <b>sechzig</b>, <b>siebzig</b>.'},
- {b:'dreissig',g:'dreißig',w:'The only ten with an <b>ß</b>. All the others end in -zig, but thirty ends in -ßig.'},
- {b:'Das kostet eins Euro.',g:'Das kostet einen Euro.',w:'Before a noun, “one” is <b>ein/einen</b>, not <b>eins</b>. The form <b>eins</b> lives only in counting out loud and in numbers like phone or room numbers.'},
- {b:'3.50 €',g:'3,50 €',w:'In German the comma is the decimal separator, and the point separates thousands. <b>1.250,80 €</b> is one thousand two hundred fifty euros and eighty cents.'},
- {b:'Ich bezahle mit bar.',g:'Ich bezahle bar.',w:'Here <b>bar</b> is an adverb, so no preposition. With a card there is one: <b>mit Karte</b>.'}
+ {b:'zwanzig-eins',g:'einundzwanzig',w:'A German number is <b>one word with no spaces or hyphens</b>, and the ones go first. 21 = ein + und + zwanzig.'},
+ {b:'sechszehn / siebenzehn',g:'sechzehn / siebzehn',w:'Two numbers lose letters: <b>sechzehn</b> (no ‑s) and <b>siebzehn</b> (no ‑en). Same with the tens: <b>sechzig</b>, <b>siebzig</b>.'},
+ {b:'dreissig',g:'dreißig',w:'The only one of the tens with a <b>ß</b>. All the others end in -zig, but thirty ends in -ßig.'},
+ {b:'Das kostet eins Euro.',g:'Das kostet einen Euro.',w:'Before a noun “one” is <b>ein/einen</b>, never <b>eins</b>. The form <b>eins</b> only lives in counting out loud and in numbers like Zimmer eins.'},
+ {b:'3.50 €',g:'3,50 €',w:'German swaps the comma and the point: the comma marks cents, the point marks thousands. <b>1.250,80 €</b> is one thousand two hundred fifty euros and eighty cents.'},
+ {b:'Ich bezahle mit bar.',g:'Ich bezahle bar.',w:'Here <b>bar</b> is an adverb, so no preposition. A card does take one: <b>mit Karte</b>.'}
 ];
 $('traps').innerHTML=TRAPS.map(function(t){
-  return '<div class="trap rv"><div class="bad"><div class="l">✕ what people write and say</div><div class="d">'+t.b+'</div></div>'+
+  return '<div class="trap rv"><div class="bad"><div class="l">✕ what people say</div><div class="d">'+t.b+'</div></div>'+
     '<div class="good"><div class="l">✓ correct</div><div class="d">'+t.g+'</div></div><div class="w">'+t.w+'</div></div>';}).join('');
 
 /* ---------- quiz ---------- */
 var QUIZ=[
- {q:'How do you say 21 in German?',h:'the most common number on tests',o:['zwanzigeins','einundzwanzig','einzwanzig'],a:1,e:'<b>einundzwanzig</b>: first the ones, then “und,” then the tens. All one word.'},
- {q:'How do you say 16 in German?',h:'a letter goes missing here',o:['sechszehn','sechzehn','sechsenzehn'],a:1,e:'<b>sechzehn</b>, no -s. Same logic in sech<b>zig</b> (60).'},
- {q:'How do you say 30 in German?',h:'the only exception among the tens',o:['dreizig','dreissig','dreißig'],a:2,e:'<b>dreißig</b> is the only ten in -ßig. The rest end in -zig.'},
- {q:'siebenundvierzig: what number is that?',h:'take it apart back to front',o:['74','47','407'],a:1,e:'sieben (7) + und + vierzig (40) = <b>47</b>. The ones always come first.'},
- {q:'How do you say €3.50 at the register?',h:'an ordinary price',o:['drei Komma fünfzig','drei Euro fünfzig','drei und fünfzig Euro'],a:1,e:'<b>drei Euro fünfzig</b>. You don\'t say the word Komma, and you drop Cent too.'},
- {q:'How do you say 100 in German?',h:'a round hundred',o:['einhundert','hunderteins','hundertein'],a:0,e:'<b>(ein)hundert</b>. People often just say hundert, both are correct.'},
- {q:'“Together or separate?” at the register',h:'a question about the check',o:['Zusammen oder getrennt?','Bar oder Karte?','Mit oder ohne?'],a:0,e:'<b>Zusammen oder getrennt?</b> They\'re asking if you\'re paying on one check or each for yourself.'},
- {q:'“Keep the change”',h:'in a café, when you pay',o:['Kein Geld.','Stimmt so.','Nichts zurück.'],a:1,e:'<b>Stimmt so.</b> Literally “it\'s right like that.” The standard line when you leave a tip.'},
- {q:'What does die Miete mean?',h:'a monthly payment',o:['salary','rent','tax'],a:1,e:'<b>die Miete</b> is the rent. <b>Die Nebenkosten</b>, the utilities, are counted separately.'},
+ {q:'What is 21 in German?',h:'the most common number in the test',o:['zwanzigeins','einundzwanzig','einzwanzig'],a:1,e:'<b>einundzwanzig</b>. Ones first, then “und”, then tens. One word.'},
+ {q:'What is 16 in German?',h:'a letter gets lost here',o:['sechszehn','sechzehn','sechsenzehn'],a:1,e:'<b>sechzehn</b>, no -s. Same logic in sech<b>zig</b> (60).'},
+ {q:'What is 30 in German?',h:'the only exception among the tens',o:['dreizig','dreissig','dreißig'],a:2,e:'<b>dreißig</b> is the only one of the tens with -ßig. The rest end in -zig.'},
+ {q:'siebenundvierzig: how much is it?',h:'take it apart backwards',o:['74','47','407'],a:1,e:'sieben (7) + und + vierzig (40) = <b>47</b>. The ones always come first.'},
+ {q:'How do you say 3,50 € at the checkout?',h:'an ordinary amount',o:['drei Komma fünfzig','drei Euro fünfzig','drei und fünfzig Euro'],a:1,e:'<b>drei Euro fünfzig</b>. You don\'t say Komma, and Cent is dropped too.'},
+ {q:'What is 100 in German?',h:'a round hundred',o:['einhundert','hunderteins','hundertein'],a:0,e:'<b>(ein)hundert</b>. People often just say hundert, both are correct.'},
+ {q:'“Together or separate?” at the checkout',h:'a question about the bill',o:['Zusammen oder getrennt?','Bar oder Karte?','Mit oder ohne?'],a:0,e:'<b>Zusammen oder getrennt?</b> They\'re asking if you\'re paying one bill or each for yourselves.'},
+ {q:'“Keep the change”',h:'in a café, when paying',o:['Kein Geld.','Stimmt so.','Nichts zurück.'],a:1,e:'<b>Stimmt so.</b> Literally “it\'s right like that”. The standard phrase when you leave a tip.'},
+ {q:'What does die Miete mean?',h:'a monthly payment',o:['salary','rent','tax'],a:1,e:'<b>die Miete</b> is the rent. <b>die Nebenkosten</b>, the utilities, are counted separately.'},
  {q:'What does abheben mean?',h:'something you do at an ATM',o:['to deposit','to transfer','to withdraw'],a:2,e:'<b>abheben</b> is to withdraw cash. To deposit is <b>einzahlen</b>, to transfer is <b>überweisen</b>.'},
- {q:'1.250,80 €: how much is that?',h:'the point and the comma',o:['1 euro 25080','1250 euros 80 cents','125080 euros'],a:1,e:'The point separates thousands, the comma separates cents. In English you\'d write it <b>€1,250.80</b>. Exactly the other way around.'},
- {q:'Das kostet ___ Euro.',h:'one euro',o:['eins','einen','ein'],a:1,e:'<b>einen Euro</b> is Akkusativ masculine. The form <b>eins</b> is only for counting: eins, zwei, drei.'}
+ {q:'1.250,80 €: how much is it?',h:'a point and a comma',o:['1 euro 25080','1250 euros 80 cents','125080 euros'],a:1,e:'The point marks thousands, the comma marks cents. In English you\'d write <b>1,250.80 euros</b>. The exact opposite.'},
+ {q:'Das kostet ___ Euro.',h:'one euro',o:['eins','einen','ein'],a:1,e:'<b>einen Euro</b> is Akkusativ, masculine. The form <b>eins</b> is only for counting: eins, zwei, drei.'}
 ];
 var qi=0,qsc=0,ql=false;
 function qr(){
@@ -636,10 +841,10 @@ function qf(){
   $('qbar').style.width='100%';$('qarea').style.display='none';$('qres').classList.add('on');
   $('qbig').textContent=qsc+'/'+QUIZ.length;
   var l,t;
-  if(qsc>=11){l='You won\'t need the jar';t='You\'ve got numbers and the register under control. You can pay without a stash of fifties.';}
-  else if(qsc>=8){l='Almost';t='The basics are there. Nail the exceptions: sechzehn, siebzehn, dreißig. They trip people up the most.';}
-  else if(qsc>=5){l='Halfway';t='You\'ve caught the logic, but the numbers aren\'t automatic yet. Go back to the machine up top and run ten numbers in a row.';}
-  else{l='Too early';t='Remember one thing for starters: the ones come first, and it\'s all written as one word. The rest will build up around that.';}
+  if(qsc>=11){l='No jar needed';t='You\'ve got numbers and the checkout down. You can pay without a stash of bills.';}
+  else if(qsc>=8){l='Almost';t='The basics are there. Nail the exceptions: sechzehn, siebzehn, dreißig. Those trip people up the most.';}
+  else if(qsc>=5){l='Halfway';t='You\'ve got the logic, but the numbers aren\'t automatic yet. Go back to the machine above and run a dozen numbers in a row.';}
+  else{l='Too early';t='Start by remembering one thing: the ones go first, and it\'s all one word. The rest will gather around that.';}
   $('qlab').textContent=l;$('qtxt').textContent=t;}
 $('qagain').addEventListener('click',function(){qi=0;qsc=0;$('qarea').style.display='';$('qres').classList.remove('on');qr();});
 qr();
@@ -649,6 +854,48 @@ function tk(el,a){var s='<span>'+a.join('</span><span>')+'</span>';el.innerHTML=
 tk($('tape1'),['21 <b>einundzwanzig</b>','47 <b>siebenundvierzig</b>','99 <b>neunundneunzig</b>','3,50 € <b>drei Euro fünfzig</b>','30 <b>dreißig</b>']);
 tk($('tape2'),['Zusammen oder getrennt?','Stimmt so.','Kann ich mit Karte zahlen?','Das macht 27,80.','Zahlen bitte!']);
 
+var SHOTS=[
+ {s:'assets/platform/p4-words.jpg',t:'Vocabulary with audio',d:'You can listen to numbers and amounts. Your ears catch them differently than your eyes.'},
+ {s:'assets/platform/p8-situations.jpg',t:'Words by situation',d:'Store, bank, rent: the words are sorted by scenario.'},
+ {s:'assets/platform/p7-work.jpg',t:'Working in Germany',d:'Salary, contract, taxes, sick leave in a separate section.'},
+ {s:'assets/platform/p3-guide.jpg',t:'Topic guide',d:'An explanation, a video and exercises with answers in one guide.'},
+ {s:'assets/platform/p2-guides.jpg',t:'All topics at once',d:'You can see the route: what\'s done and what\'s next.'},
+ {s:'assets/platform/p6-tracker.jpg',t:'Tracker',d:'Reading, listening, speaking and writing with streaks.'}
+];
+if($('shots'))$('shots').innerHTML=SHOTS.map(function(s,i){
+  return '<figure class="shot" data-g="shots" data-i="'+i+'"><img src="'+s.s+'" alt="Stellas platform: '+s.t+'" loading="lazy" decoding="async">'+
+    '<figcaption class="cap"><b>'+s.t+'</b>'+s.d+'</figcaption></figure>';}).join('');
+var REVS=[
+ {s:'assets/reviews/r1.jpg',w:'About structure and price'},
+ {s:'assets/reviews/r6.jpg',w:'Got lost in sources'},
+ {s:'assets/reviews/r5.jpg',w:'About the author and method'},
+ {s:'assets/reviews/r7-cert.jpg',w:'Passed DTZ · B1'},
+ {s:'assets/reviews/r3.jpg',w:'Bought it a year ago'},
+ {s:'assets/reviews/r2.jpg',w:'About spoken German'}
+];
+if($('revs'))$('revs').innerHTML=REVS.map(function(r,i){
+  return '<figure class="rev" data-g="revs" data-i="'+i+'"><img src="'+r.s+'" alt="Student review: '+r.w+'" loading="lazy" decoding="async">'+
+    '<figcaption class="rt"><i>★★★★★</i><span>'+r.w+'</span></figcaption></figure>';}).join('');
+
+(function(){
+  var lb=document.createElement('div');lb.className='lb';
+  lb.innerHTML='<img alt=""><div class="x">✕</div><div class="nv prev">‹</div><div class="nv next">›</div><div class="cnt"></div>';
+  document.body.appendChild(lb);
+  var im=lb.querySelector('img'),cnt=lb.querySelector('.cnt'),g=[],ix=0;
+  function sh(){im.src=g[ix].src;im.alt=g[ix].alt;cnt.textContent=(ix+1)+' / '+g.length;}
+  function cl(){lb.classList.remove('on');document.body.style.overflow='';im.src='';}
+  function st(d){ix=(ix+d+g.length)%g.length;sh();}
+  document.addEventListener('click',function(e){
+    var f=e.target.closest('[data-g]');if(!f)return;
+    g=[].map.call(document.querySelectorAll('[data-g="'+f.dataset.g+'"] img'),function(x){return{src:x.src,alt:x.alt};});
+    ix=+f.dataset.i;sh();lb.classList.add('on');document.body.style.overflow='hidden';});
+  lb.addEventListener('click',function(e){
+    if(e.target.classList.contains('next')){e.stopPropagation();st(1);}
+    else if(e.target.classList.contains('prev')){e.stopPropagation();st(-1);}else cl();});
+  document.addEventListener('keydown',function(e){
+    if(!lb.classList.contains('on'))return;
+    if(e.key==='Escape')cl();else if(e.key==='ArrowRight')st(1);else if(e.key==='ArrowLeft')st(-1);});
+})();
 
 if('IntersectionObserver' in window){
   var io=new IntersectionObserver(function(es){es.forEach(function(en){
@@ -667,6 +914,99 @@ window.addEventListener('scroll',function(){if(!tick){tick=true;requestAnimation
 os();
 tt.addEventListener('click',function(){window.scrollTo({top:0,behavior:'smooth'});});
 })();
+</script>
+<script data-polish>
+(function(){
+  var word = document.getElementById('word'), inp = document.getElementById('numin'), canPlay = !matchMedia('(prefers-reduced-motion: reduce)').matches && !!Element.prototype.animate;
+  if('IntersectionObserver' in window) document.querySelectorAll('.tape').forEach(function(t){ new IntersectionObserver(function(es){ t.classList.toggle('off', !es[0].isIntersecting); }).observe(t); });
+  if(!word || !inp || !window.MutationObserver) return;
+
+  /* a row of coins above the word: the ones coin jumps over the tens coin, "und" drops between them, then the word is paid out */
+  var row = document.createElement('button'), live = [], seen = false, OUT = 'cubic-bezier(.22,1,.36,1)';
+  row.type = 'button'; row.className = 'coins'; row.setAttribute('aria-label', 'Noch einmal');
+  word.parentNode.insertBefore(row, word);
+  function el(cls, txt){ var s = document.createElement('span'); s.className = cls; s.textContent = txt; row.appendChild(s); return s; }
+  function group(n, big, swaps){
+    var d = String(n).split(''), two = n % 100, o = two % 10, sw = two > 12 && o > 0;
+    if(d.length > 2) el('coin h', d[0]);
+    if(two < 10 && d.length > 1){ if(d.length > 2) el('coin z', '0'); el('coin ' + (o ? (big ? 'h' : 'u') : 'z'), String(o)); return; }
+    if(d.length === 1){ el('coin ' + (big ? 'h' : 'u'), d[0]); return; }
+    var t = Math.floor(two/10);
+    if(!sw){ el('coin ' + (big ? 'h' : 't'), String(t)); el('coin ' + (big ? 'h' : 't'), String(o)); return; }
+    var ones = el('coin u' + (big ? ' h' : ''), String(o)), und = two > 20 ? el('und', 'und') : null, tens = el('coin ' + (big ? 'h' : 't'), String(t));
+    swaps.push([ones, und, tens]);
+  }
+  function build(){
+    live.forEach(function(a){ a.cancel(); }); live = []; row.textContent = '';
+    var n = Math.min(999999, Math.max(0, parseInt(inp.value, 10) || 0)), swaps = [];
+    if(n > 999){ group(Math.floor(n/1000), true, swaps); el('gap', ''); }
+    var r = n % 1000, s = String(r);
+    if(n > 999) while(s.length < 3){ el('coin z', '0'); s = '0' + s; }
+    if(r || n < 1000) group(r, false, swaps);
+    row.style.setProperty('--n', row.querySelectorAll('.coin').length); row.style.setProperty('--u', row.querySelectorAll('.und').length);
+    return swaps;
+  }
+  function run(e, kf, d, at, ease){ live.push(e.animate(kf, {duration:d, delay:at, easing:ease || OUT, fill:'backwards'})); }
+  function play(swaps){
+    if(!canPlay) return;
+    [].forEach.call(row.children, function(c, i){ run(c, [{scale:.4, opacity:0}, {scale:1, opacity:1}], 340, i*45); });
+    var t = 620;
+    swaps.forEach(function(g){
+      var D = g[2].getBoundingClientRect().left - g[0].getBoundingClientRect().left, H = g[0].offsetHeight;
+      run(g[0], [{transform:'translateX(' + D + 'px)', easing:'cubic-bezier(.4,0,.6,1)'}, {transform:'translate(' + D*.5 + 'px,' + (-H*.62) + 'px) rotate(-180deg)', easing:'cubic-bezier(.4,0,.6,1)'}, {transform:'rotate(-360deg)'}], 760, t);
+      run(g[2], [{transform:'translateX(' + (-D) + 'px)'}, {transform:'none'}], 620, t + 80, 'cubic-bezier(.6,0,.3,1)');
+      if(g[1]) run(g[1], [{opacity:0, transform:'translateY(-14px)'}, {opacity:1, transform:'none'}], 320, t + 760);
+      t += 900;
+    });
+    [].forEach.call(word.children, function(p, i){ run(p, [{opacity:0, transform:'translateY(12px)'}, {opacity:1, transform:'none'}], 380, t + i*170); });
+  }
+  var sw = build();
+  new MutationObserver(function(){ sw = build(); if(seen) play(sw); }).observe(word, {childList:true});
+  row.addEventListener('click', function(){ sw = build(); play(sw); });
+  if(!canPlay || !('IntersectionObserver' in window)) return;
+  new IntersectionObserver(function(es, o){ if(es[0].isIntersecting){ o.disconnect(); seen = true; play(sw); } }, {threshold:.8}).observe(row);
+})();
+/* == phone first == */
+(function(){
+  var d = document, $ = function(s){ return d.querySelector(s); };
+  function start(){
+    var G = window.gsap; if(!G || !window.ScrollTrigger) return;
+    G.registerPlugin(ScrollTrigger);
+    G.matchMedia().add('(prefers-reduced-motion: no-preference)', function(){
+      /* 21 is on the tray, the 1 jumps over the 2, "und" drops in, the word is paid out */
+      var a = $('.tc .c1'), b = $('.tc .c2'), u = $('.tc i'), w = d.querySelectorAll('.tw span'), tray = $('.tray'), t;
+      if(a && b && u && tray){
+        var D = b.offsetLeft - a.offsetLeft, g = u.offsetWidth / 2;
+        t = G.timeline({repeat:2, repeatDelay:3.4});
+        t.set(u, {autoAlpha:0, y:-20}).set(w, {autoAlpha:0, y:16})
+         .fromTo(b, {x:-D + g, y:-230, rotation:-200}, {y:0, rotation:0, duration:.55, ease:'bounce.out'}, .1)
+         .fromTo(a, {x:D - g, y:-230, rotation:160}, {y:0, rotation:0, duration:.55, ease:'bounce.out'}, .24)
+         .to(b, {x:0, duration:.62, ease:'power3.inOut'}, 1.35)
+         .to(a, {x:D / 2, y:-66, rotation:-180, scale:1.12, duration:.36, ease:'power2.out'}, 1.3)
+         .to(a, {x:0, y:0, rotation:-360, scale:1, duration:.4, ease:'power2.in'}, 1.66)
+         .to(u, {autoAlpha:1, y:0, duration:.3, ease:'back.out(3)'}, 2.02)
+         .to(w, {autoAlpha:1, y:0, duration:.34, stagger:.17, ease:'power3.out'}, 2.1);
+        tray.addEventListener('click', function(){ t.restart(); });
+        ScrollTrigger.create({trigger:tray, start:'top bottom', end:'bottom top', onToggle:function(s){ s.isActive ? t.resume() : t.pause(); }});
+      }
+      if($('.guil')) G.to('.guil', {rotation:50, ease:'none', scrollTrigger:{trigger:'.hero', start:'top top', end:'bottom top', scrub:true}});
+      /* jar */
+      var cs = G.utils.toArray('.jar .jc');
+      if(cs.length) G.from(cs, {y:function(i){ return -150 - i*3; }, autoAlpha:0, rotation:function(i){ return i % 2 ? 80 : -80; }, transformOrigin:'50% 50%', stagger:.09, duration:.5, ease:'bounce.out', scrollTrigger:{trigger:'.jar', start:'top 82%', end:'bottom 45%', scrub:.6}});
+      /* the till prints the receipt line by line */
+      var rc = $('#prices');
+      if(rc){ G.fromTo(rc, {clipPath:'inset(0% -10% 100% -10%)', y:-14}, {clipPath:'inset(0% -10% -4% -10%)', y:0, duration:2, ease:'steps(12)', clearProps:'clipPath', scrollTrigger:{trigger:rc, start:'top 72%', once:true}}); }
+      /* notes slide out of their pockets, photos drift */
+      G.utils.toArray('#vocab .card').forEach(function(c){ c.style.setProperty('--n', 0); G.to(c, {'--n':1, duration:.7, delay:.35, ease:'back.out(1.6)', scrollTrigger:{trigger:c, start:'top 78%', once:true}}); });
+      if($('.wal img')) G.fromTo('.wal img', {yPercent:-10}, {yPercent:0, ease:'none', scrollTrigger:{trigger:'.wal', start:'top bottom', end:'bottom top', scrub:true}});
+      if($('.pst')) G.from('.pst', {rotation:9, y:36, autoAlpha:0, duration:.6, ease:'back.out(1.7)', scrollTrigger:{trigger:'.pst', start:'top 86%', once:true}});
+      /* wrong forms get struck out when you reach them */
+      G.utils.toArray('.trap .bad .d').forEach(function(e){ e.style.setProperty('--s', 0); G.to(e, {'--s':1, duration:.45, delay:.4, ease:'power2.inOut', scrollTrigger:{trigger:e, start:'top 82%', once:true}}); });
+    });
+  }
+  d.readyState === 'loading' ? d.addEventListener('DOMContentLoaded', start) : start();
+})();
+/* == end phone first == */
 </script>
 </body>
 </html>

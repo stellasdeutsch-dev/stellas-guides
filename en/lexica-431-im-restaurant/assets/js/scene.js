@@ -1,8 +1,8 @@
 /* ============================================================
-   LEXICA 431 – 3D-стол (three.js)
+   LEXICA 431 - 3D-стол (three.js)
    Предметы кликабельны, точки-хотспоты проецируются из 3D в DOM.
    ============================================================ */
-import * as THREE from 'three';
+import * as THREE from './vendor/three.module.min.js';
 
 const canvas = document.getElementById('scene');
 const hotsEl = document.getElementById('hotspots');
@@ -30,14 +30,22 @@ if (renderer) {
 
   const scene = new THREE.Scene();
   scene.fog = new THREE.FogExp2(0x061a12, 0.032);
+  /* a small lit room to mirror: without it steel and gold stay black */
+  {
+    const room = new THREE.Scene(), box = new THREE.BoxGeometry(1, 1, 1);
+    const lamp = (c, i, x, y, z, w, h, d) => { const m = new THREE.Mesh(box, new THREE.MeshBasicMaterial({ color: new THREE.Color(c).multiplyScalar(i) })); m.position.set(x, y, z); m.scale.set(w, h, d); room.add(m); };
+    room.add(new THREE.Mesh(new THREE.BoxGeometry(20, 12, 20), new THREE.MeshBasicMaterial({ color: 0x14251c, side: THREE.BackSide })));
+    lamp(0xffe3b0, 9, 0, 5.6, 0, 6, .2, 3); lamp(0xffc987, 6, -8, 1.5, -2, .2, 5, 3); lamp(0xdff5ea, 4, 8, 2, 3, .2, 4, 4); lamp(0xffb45e, 5, 1, 1, -9, 3, 3, .2);
+    const pm = new THREE.PMREMGenerator(renderer); scene.environment = pm.fromScene(room, 0.03).texture; pm.dispose();
+  }
 
   const camera = new THREE.PerspectiveCamera(38, 1, 0.1, 100);
   camera.position.set(0, 4.6, 6.4);
   camera.lookAt(0, 0.2, 0);
 
   /* ---------------- свет ---------------- */
-  scene.add(new THREE.AmbientLight(0x4d7a66, 2.0));
-  scene.add(new THREE.HemisphereLight(0xbfe6dc, 0x0a2418, 1.2));
+  scene.add(new THREE.AmbientLight(0x4d7a66, 1.1));
+  scene.add(new THREE.HemisphereLight(0xbfe6dc, 0x0a2418, .8));
 
   const key = new THREE.DirectionalLight(0xfff0d4, 3.1);
   key.position.set(-4, 7, 4);
@@ -57,23 +65,35 @@ if (renderer) {
   scene.add(fill);
 
   const candleLight = new THREE.PointLight(0xffb45e, 26, 10, 2);
-  candleLight.position.set(0, 0.75, -1.5);
+  candleLight.position.set(0, 1.5, -1.8);
   scene.add(candleLight);
 
   /* ---------------- материалы ---------------- */
   const M = {
-    cloth:   new THREE.MeshStandardMaterial({ color: 0x123c2c, roughness: 0.94, metalness: 0.0 }),
-    wood:    new THREE.MeshStandardMaterial({ color: 0x120e0a, roughness: 0.7, metalness: 0.2 }),
+    cloth:   new THREE.MeshStandardMaterial({ color: 0x1b5a41, roughness: 0.96, metalness: 0.0, envMapIntensity: .35 }),
+    wood:    new THREE.MeshStandardMaterial({ color: 0x5a3219, roughness: 0.6, metalness: 0.05 }),
     china:   new THREE.MeshStandardMaterial({ color: 0xf2ece0, roughness: 0.35, metalness: 0.05 }),
     gold:    new THREE.MeshStandardMaterial({ color: 0xe8c583, roughness: 0.22, metalness: 1.0 }),
-    steel:   new THREE.MeshStandardMaterial({ color: 0xd7dbd6, roughness: 0.18, metalness: 1.0 }),
+    steel:   new THREE.MeshStandardMaterial({ color: 0xd7dbd6, roughness: 0.24, metalness: 1.0 }),
     glass:   new THREE.MeshStandardMaterial({ color: 0xbfe6dc, roughness: 0.05, metalness: 0.0, transparent: true, opacity: 0.45 }),
-    bottle:  new THREE.MeshStandardMaterial({ color: 0x14432f, roughness: 0.12, metalness: 0.25, transparent: true, opacity: 0.82 }),
+    bottle:  new THREE.MeshStandardMaterial({ color: 0x1d6b48, roughness: 0.12, metalness: 0.25, transparent: true, opacity: 0.82 }),
     paper:   new THREE.MeshStandardMaterial({ color: 0x0b1d15, roughness: 0.85 }),
-    napkin:  new THREE.MeshStandardMaterial({ color: 0x123c2b, roughness: 1.0 }),
+    napkin:  new THREE.MeshStandardMaterial({ color: 0xf0e2c4, roughness: 1.0, envMapIntensity: .5 }),
     wax:     new THREE.MeshStandardMaterial({ color: 0xf6e3b8, roughness: 0.6 }),
     flame:   new THREE.MeshBasicMaterial({ color: 0xffd08a })
   };
+
+  /* linen weave: the tile is drawn over the cloth colour, so the green stays */
+  {
+    const im = new Image();
+    im.onload = () => {
+      const tex = (c) => { const cv = document.createElement('canvas'); cv.width = cv.height = 320; const g = cv.getContext('2d'); g.fillStyle = c; g.fillRect(0, 0, 320, 320); g.drawImage(im, 0, 0); g.drawImage(im, 0, 0); g.drawImage(im, 0, 0);
+        const t = new THREE.CanvasTexture(cv); t.wrapS = t.wrapT = THREE.RepeatWrapping; t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 4; return t; };
+      const a = tex('#d9d9d9'); a.repeat.set(5, 5); M.cloth.map = a; M.cloth.needsUpdate = true;
+      const b = tex('#eeeeee'); M.napkin.map = b; M.napkin.needsUpdate = true;
+    };
+    im.src = new URL('../../media/tx-linen.webp', import.meta.url).href;
+  }
 
   /* ---------------- сцена ---------------- */
   const root = new THREE.Group();
@@ -100,12 +120,15 @@ if (renderer) {
 
   const pick = [];               // меши для рейкаста
   const anchors = [];            // { id, v3 }
+  const items = {}, order = [];  // laid one by one, the chosen one hops
 
   function register(group, id, anchorY) {
     group.traverse(o => { if (o.isMesh) { o.userData.id = id; o.castShadow = true; pick.push(o); } });
-    const v = new THREE.Vector3(group.position.x, (anchorY || 0.35), group.position.z);
+    group.scale.multiplyScalar(1.36); group.position.x *= 1.36; group.position.z *= 1.2;
+    const v = new THREE.Vector3(group.position.x, (anchorY || 0.35) * 1.36, group.position.z);
     anchors.push({ id, local: v });
     root.add(group);
+    items[id] = { g: group, y: group.position.y, hop: 9 }; order.push(id);
     return group;
   }
 
@@ -313,6 +336,7 @@ if (renderer) {
     selected = id;
     window.LEX && window.LEX.showObject(id);
     const a = anchors.find(x => x.id === id);
+    if (items[id]) items[id].hop = 0;
     if (a) {
       const want = -Math.atan2(a.local.x, a.local.z);
       // выбираем ближайший эквивалент угла, чтобы стол не проворачивался лишний круг
@@ -331,8 +355,8 @@ if (renderer) {
     renderer.setSize(r.width, r.height, false);
     camera.aspect = r.width / r.height;
     // на узких экранах отодвигаем камеру, чтобы стол влезал целиком
-    const z = r.width < 520 ? 7.5 : (r.width < 900 ? 6.9 : 6.4);
-    camera.position.set(0, z * 0.72, z);
+    const z = r.width < 520 ? 7.15 : (r.width < 900 ? 6.9 : 6.4);
+    camera.position.set(0, z * (r.width < 520 ? 0.84 : 0.72), z);
     camera.lookAt(0, 0.15, 0);
     camera.updateProjectionMatrix();
   }
@@ -345,9 +369,24 @@ if (renderer) {
   new IntersectionObserver(es => { visible = es[0].isIntersecting; }, { threshold: 0.02 })
     .observe(canvas.parentElement);
 
+  /* the table is laid: every thing drops from above with a small bounce */
+  let laid = REDUCED ? 99 : 0;
+  const drop = p => { if (p <= 0) return 1; if (p >= 1) return 0; if (p < .55) { const q = p / .55; return 1 - q * q; } const q = (p - .55) / .45; return .07 * Math.sin(Math.PI * q); };
+  function place(dt) {
+    if (laid < 6) laid += dt;
+    order.forEach((id, i) => {
+      const o = items[id], p = (laid - .25 - i * .13) / .62;
+      o.hop += dt; const h = o.hop < .7 && !REDUCED ? Math.abs(Math.sin(o.hop / .7 * Math.PI * 2)) * .42 * (1 - o.hop / .7) : 0;
+      o.g.position.y = o.y + drop(p) * 4.2 + h; o.g.visible = p > 0 || REDUCED;
+    });
+  }
+
+  let seen = false;
   function frame() {
     requestAnimationFrame(frame);
     if (!visible) return;
+    if (!seen) { const b = canvas.getBoundingClientRect(); seen = REDUCED || b.top < innerHeight * .72; }
+    if (seen) place(0.016); else place(0);
     t += 0.016;
 
     if (!dragging) {
@@ -372,7 +411,7 @@ if (renderer) {
       v.copy(a.local).applyMatrix4(root.matrixWorld).project(camera);
       const el = hsMap[a.id];
       if (!el) return;
-      const behind = v.z > 1;
+      const behind = v.z > 1 || (laid < 3 && !items[a.id].g.visible);
       el.style.opacity = behind ? 0 : 1;
       el.style.pointerEvents = behind ? 'none' : 'auto';
       el.style.left = ((v.x * 0.5 + 0.5) * r.width) + 'px';

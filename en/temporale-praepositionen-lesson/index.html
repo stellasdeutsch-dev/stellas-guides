@@ -4,11 +4,9 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Am, um, im</title>
-<meta name="description" content="Prepositions of time in German: am, um, im, vor, seit, für and company. In pictures, with a quiz.">
+<meta name="description" content="German time prepositions: am, um, im, vor, seit, für and friends. In pictures, with a test.">
 <link rel="icon" href="favicon.png">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600&family=Onest:wght@500;600;700&display=swap">
+<link rel="stylesheet" href="../_fonts/acd43c1083.css">
 <style>
 :root{
   --bg:#2B392D; --bg-2:#223024; --card-d:#35463A; --leaf:#364738;
@@ -456,6 +454,178 @@ button{font:inherit;color:inherit}
   *,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}
 }
 </style>
+<script src="assets/gsap-bundle.min.js" defer></script>
+<style data-polish>
+/* === phone first: paper sheets on a green board, time is a dial of nested discs === */
+:root{--tx-p:linear-gradient(rgba(249,249,246,.5) 0 0),url(media/tx-paper.webp) 0 0/256px;--tx-r:url(media/tx-paper.webp) 0 0/256px;--tx-c:url(media/tx-chalk.webp) 0 0/220px;--tx-w:url(media/tx-wood.webp) 0 0/256px;--snap:cubic-bezier(.22,1,.36,1);--t-3xl:clamp(60px,18.6vw,92px)}
+body{background:var(--tx-c),var(--bg)}
+body *{hyphens:manual!important;-webkit-hyphens:manual!important}
+.lead{line-height:1.5}
+.panel{background:var(--tx-p),var(--paper);box-shadow:0 1px 0 #fff inset,0 14px 26px -12px rgba(8,16,10,.6)}
+.stack{gap:22px}
+.leaf{animation:none}
+.progress{background:var(--am)}
+.top .wrap{height:58px}
+.btn{min-height:52px}.btn--sm{min-height:44px;padding-inline:18px}
+.btn,.chip,.circ,.dpart,.opt,.hear,.crumb,.acc summary{-webkit-tap-highlight-color:transparent}
+.btn:active,.circ:active,.opt:active,.hear:active{transform:scale(.97)}
+.chip:active,.dpart:active{transform:scale(.95)}
+.chip{min-height:44px;transition:background .2s,color .2s,border-color .2s,transform .15s var(--snap)}
+.hear{min-height:44px;padding-inline:16px;font-size:var(--t-sm);opacity:1}
+.circ{width:50px;height:50px}
+.dots button{position:relative}.dots button::before{content:"";position:absolute;inset:-20px -3px}
+.replay{min-height:44px}
+
+html,body{overflow-x:clip}
+/* first screen */
+@media (max-width:919px){
+  #tema{display:flex;flex-direction:column;padding-top:16px}
+  .hero-grid{gap:0}
+  .hero-word{justify-content:space-between;flex-wrap:nowrap;column-gap:0}
+  .dial{margin:10px auto 16px}
+  .hero-side{gap:12px;justify-items:stretch}
+  .hero-side .btn{order:3;width:100%}
+  .hero-side .lead{line-height:1.42}
+  .hero-visual{margin-block:22px 14px}
+}
+.dial{position:relative;width:min(100%,calc(100svh - 470px));min-width:250px;max-width:560px;aspect-ratio:1;border-radius:50%;container-type:inline-size;touch-action:pan-y;user-select:none;-webkit-user-select:none}
+.dial::before{content:"";position:absolute;inset:0;border-radius:50%;box-shadow:0 5cqw 7cqw -3cqw rgba(20,30,20,.55),0 .6cqw 1cqw rgba(20,30,20,.35)}
+.disc{position:absolute;border-radius:50%;cursor:pointer;padding:0;border:0;font:600 4.6cqw/1 var(--f-head);color:#22331F}
+.disc.m{inset:0;background:var(--tx-r),#A9C597;box-shadow:inset 0 0 0 .5cqw rgba(255,255,255,.35),inset 0 0 0 1.4cqw rgba(43,57,45,.14)}
+.disc.d{inset:17%;background:var(--tx-r),#E4CF95;color:#4B3A0C;box-shadow:0 1.6cqw 2.6cqw rgba(20,30,20,.4),inset 0 0 0 .4cqw rgba(255,255,255,.5)}
+.disc.c{inset:34%;background:var(--tx-p),#F9F9F5;box-shadow:0 1.6cqw 2.6cqw rgba(20,30,20,.4),inset 0 0 0 1cqw var(--bg)}
+.disc span{position:absolute;inset:0;pointer-events:none;text-align:center;transition:color .3s,opacity .3s;opacity:.74}
+.disc.m span{transform:rotate(calc(var(--n)*30deg));padding-top:6.2%}
+.disc.d span{transform:rotate(calc(var(--n)*51.4286deg));padding-top:8.2%;font-size:5cqw}
+.disc.m span::after,.disc.d span::after{content:"";position:absolute;left:50%;top:1.6%;height:4%;width:.35cqw;background:currentColor;opacity:.4;transform-origin:50% 50cqw}
+.disc span.on{opacity:1}
+.disc.c i{position:absolute;left:50%;top:50%;width:.5cqw;height:2.2cqw;margin:-1.1cqw 0 0 -.25cqw;background:#2B392D;transform:rotate(calc(var(--n)*30deg)) translateY(-13.4cqw)}
+.disc.c i.q{width:1cqw;height:3cqw;margin:-1.5cqw 0 0 -.5cqw}
+.hd{position:absolute;left:50%;bottom:50%;border-radius:2cqw;transform-origin:50% 100%;pointer-events:none;background:#141614}
+.hd.h{width:1.9cqw;height:8cqw;margin-left:-.95cqw;transform:rotate(240deg)}
+.hd.n{width:1.1cqw;height:12cqw;margin-left:-.55cqw;background:#6B756A}
+.disc.c::after{content:"";position:absolute;left:50%;top:50%;width:3.4cqw;height:3.4cqw;margin:-1.7cqw;border-radius:50%;background:#C9765A;box-shadow:0 .4cqw .6cqw rgba(0,0,0,.35)}
+/* reading window: a brass frame over both rings */
+.win{position:absolute;left:50%;top:1.2%;width:21cqw;height:31.4cqw;margin-left:-10.5cqw;border-radius:3.4cqw 3.4cqw 2.4cqw 2.4cqw;border:1.3cqw solid #2B392D;pointer-events:none;box-shadow:0 1.2cqw 1.8cqw rgba(20,30,20,.45),inset 0 .8cqw 1cqw rgba(20,30,20,.35)}
+.win::before,.win::after{content:"";position:absolute;left:50%;width:1.7cqw;height:1.7cqw;margin-left:-.85cqw;border-radius:50%;background:#C8CFC5;box-shadow:inset 0 -.4cqw 0 rgba(0,0,0,.35)}
+.win::before{top:-1.5cqw}.win::after{bottom:-1.5cqw}
+.hero-visual{background:var(--tx-c),var(--bg);padding-block:14px 20px}
+.legend li:first-child{border-top:0}
+.legend .what,.hero-sent{font-size:var(--t-base)}
+.legend .ru{font-size:var(--t-sm)}
+.swp{display:inline-block}
+.dial-on .legend li,.dial-on .hero-sent,.dial-on .hero-word span{animation:none}
+@media (min-width:920px){
+  :root{--t-3xl:min(8.6vw,112px)}
+  #tema{display:grid;grid-template-columns:minmax(0,1fr) clamp(400px,42vw,540px);column-gap:56px;align-items:center;padding:44px 48px}
+  .hero-grid{display:contents}
+  .hero-word{grid-column:1;grid-row:1;align-self:end;flex-wrap:nowrap}
+  .dial{grid-column:2;grid-row:1/span 3;width:100%;max-width:none;align-self:center}
+  .hero-side{grid-column:1;grid-row:2;grid-template-columns:1fr;gap:18px;margin-top:22px}
+  .hero-side .lead{font-size:19px;max-width:44ch}.hero-side .btn{order:3}
+  .hero-visual{grid-column:1;grid-row:3;grid-template-columns:1fr;padding:8px 26px 22px;margin:28px 0 0}
+  .rows{grid-column:1/-1;display:grid;grid-template-columns:repeat(3,auto);justify-content:space-between;margin-top:36px}
+  .row{border-bottom:0;gap:14px}
+}
+
+/* the ticker is moved by the page, not by a clock */
+.tk-row{animation:none!important}
+
+/* story */
+.story p{font-size:var(--t-base)}
+.story .de{-webkit-box-decoration-break:clone;box-decoration-break:clone;line-height:1.7}
+.chat{background:var(--tx-c),var(--bg)}
+.bub{font-size:16px;box-shadow:0 4px 8px -3px rgba(0,0,0,.45)}
+@media (min-width:920px){.chat{align-self:center;padding:28px}}
+
+/* nested sheets: red pencil finds the next level */
+.stage{background:var(--tx-p),#FDFDFA;box-shadow:0 1px 0 #fff inset,6px 8px 0 -1px #E3E6DD,6px 8px 0 0 var(--line),0 18px 24px -12px rgba(20,30,20,.35);overflow:hidden}
+.m,.cal .d,.part{background-image:url(media/tx-paper.webp);background-size:200px}
+.m{background-color:#fff;box-shadow:0 2px 0 rgba(43,57,45,.08)}
+.m.is-t{background-color:var(--im-soft)}
+.scene.is-active [data-target],.scene.is-active .cal .is-t,.scene.is-active .part.is-t{animation:none}
+[data-target]{position:relative;cursor:pointer}
+.ring-p{position:absolute;inset:-9px -7px;width:calc(100% + 14px);height:calc(100% + 18px);overflow:visible;pointer-events:none;z-index:3}
+.ring-p path{fill:none;stroke:#C2492B;stroke-width:3.2;stroke-linecap:round;vector-effect:non-scaling-stroke;stroke-dasharray:1;stroke-dashoffset:0}
+.ctrl{margin-top:22px}
+.crumbs{margin-top:20px}.crumb{padding:8px 13px;font-size:14px}.crumb:not(.on){color:var(--ink-3)}
+.final.dim{opacity:.62}
+.note{background:var(--tx-p),#E7EAE2}
+
+.mat{grid-template-columns:minmax(0,1fr)}
+@media (min-width:1000px){.mat{grid-template-columns:minmax(0,1.2fr) minmax(0,1fr)}}
+/* room, sheet, dial */
+.tiles{gap:14px}
+.tile{box-shadow:0 14px 20px -12px rgba(20,30,20,.6)}
+.tile::after{display:none}
+@media (max-width:559px){.tile{aspect-ratio:1/1.08}}
+.pic{position:absolute;inset:0;z-index:-1;overflow:hidden}
+.pic img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.tile .lab{left:0;right:0;bottom:0;padding:14px 18px 16px;background:var(--tx-c),var(--lb)}
+.t-im{--lb:#33502F;background:#33502F}.t-am{--lb:#5C5228;background:var(--tx-c),#8B7E48}.t-um{--lb:#2B392D;background:#2B392D}
+.lab span{font-size:14px;color:#F0F2EB}
+.tw{position:absolute;font:700 clamp(40px,12vw,54px)/1 var(--f-head);color:var(--paper);letter-spacing:-.02em}
+.t-im .tw{left:18px;top:16px;text-shadow:0 2px 6px rgba(0,0,0,.5)}
+.t-im img{object-position:50% 40%;transform-origin:52% 58%}
+.walk{position:absolute;left:52%;top:54%;font:700 clamp(70px,24vw,104px)/1 var(--f-head);font-style:normal;color:#F7F7F4;translate:-50% -50%;transform:scale(.34);text-shadow:0 .05em .12em rgba(10,30,10,.65)}
+.t-am .tw{left:18px;top:16px;color:#F6E8BF}
+.pad{position:absolute;left:62%;top:13%;width:min(50%,190px);aspect-ratio:1/1.12;translate:-50% 0;perspective:900px}
+.pad::before,.pad::after{content:"";position:absolute;inset:0;border-radius:6px;background:var(--tx-r),#EDEBDF;transform:translate(5px,7px);box-shadow:0 12px 16px -4px rgba(30,24,4,.55)}
+.pad::after{transform:translate(2px,3px);box-shadow:0 1px 0 #cfc9b2}
+.sheet{position:absolute;inset:0;z-index:1;display:grid;place-content:center;justify-items:center;border-radius:6px;background:var(--tx-p),#FFFEFA;color:var(--ink);transform-origin:50% 0;box-shadow:0 1px 0 rgba(0,0,0,.14)}
+.sheet:nth-child(-n+2),.sheet:nth-child(4){visibility:hidden}
+.sheet b{font:700 clamp(74px,22vw,104px)/.95 var(--f-head);letter-spacing:-.05em}
+.sheet small{font:600 14px/1 var(--f-head);letter-spacing:.08em;color:#8A2F17;margin-top:14px}
+.bind{position:absolute;z-index:3;left:-4px;right:-4px;top:-9px;height:20px;border-radius:4px;background:#2B392D;box-shadow:0 3px 5px rgba(30,24,4,.5),inset 0 2px 0 rgba(255,255,255,.18)}
+.bind::before,.bind::after{content:"";position:absolute;top:7px;width:6px;height:6px;border-radius:50%;background:#C8CFC5}
+.bind::before{left:22%}.bind::after{right:22%}
+.t-um img{object-position:50% 22%;filter:sepia(.35) hue-rotate(50deg) saturate(.7)}
+.orb{position:absolute;left:49.6%;top:var(--cy,40%);width:0;height:0;font-style:normal}
+.orb .tw{left:-1.1em;top:-.5em;width:2.2em;text-align:center;font-size:30px;line-height:1;padding:.18em 0 .22em;margin-top:-.2em;border-radius:99px;background:var(--am);color:#33270A;box-shadow:0 5px 8px -2px rgba(0,0,0,.6);transform:translate(var(--ox,0),var(--oy,-120px))}
+@media (min-width:560px){.tw{font-size:44px}.sheet b{font-size:clamp(70px,7.6vw,104px)}.walk{font-size:88px}.orb .tw{font-size:26px}.tile{aspect-ratio:4/4.7}}
+.coda p{font-size:var(--t-base)}
+
+/* sky seen through a wooden window */
+.sky{border-radius:10px;box-shadow:0 14px 20px -12px rgba(20,30,20,.6)}
+.sky::before{content:"";position:absolute;inset:0;z-index:2;pointer-events:none;border:11px solid #6B4F35;border-radius:10px;box-shadow:inset 0 5px 7px rgba(0,0,0,.45),inset 0 0 0 1px rgba(0,0,0,.3)}
+.sky::after{content:"";position:absolute;z-index:2;pointer-events:none;left:66%;top:8px;bottom:8px;width:10px;background:var(--tx-w),#6B4F35;box-shadow:3px 3px 5px rgba(0,0,0,.35),inset 1px 0 0 rgba(255,255,255,.2)}
+.sky-lab{left:24px;bottom:24px;z-index:3;background:var(--tx-p),#F7F7F4;color:var(--ink);border-radius:4px;font-size:clamp(25px,6.6vw,44px);box-shadow:0 6px 10px -3px rgba(0,0,0,.55);transform:rotate(-1.5deg);transform-origin:0 100%}
+.sky-lab small{opacity:1;color:var(--ink-3)}
+.day-read{background:var(--tx-c),var(--bg)}
+.dpart{min-height:44px;padding-inline:15px;font-size:var(--t-sm)}
+.dcom{font-size:16px!important}
+@media (max-width:699px){#dHear{width:100%;justify-content:center}}
+
+/* time line drawn in chalk */
+.tl-card{background:var(--tx-c),#26332A;border:9px solid #6B4F35;border-radius:8px;box-shadow:inset 0 4px 8px rgba(0,0,0,.5),0 14px 20px -12px rgba(20,30,20,.6)}
+@media (max-width:699px){.tl-card{margin-inline:-8px;padding:14px 12px}.tl-svg{width:calc(100% + 24px);margin-inline:-12px}}
+.tl-svg #tlLab{paint-order:stroke;stroke:#26332A;stroke-width:6px}
+.tl-out{background:var(--tx-p),var(--paper);border-radius:6px;box-shadow:0 8px 12px -5px rgba(0,0,0,.6)}
+.tl-com{font-size:16px}
+
+/* traps: red pencil */
+.counter{background:var(--tx-c),var(--bg)}
+.counter b{font-size:clamp(84px,24vw,128px)}.counter span{font-size:16px}
+.acc summary{min-height:60px}
+.bad span{position:relative;text-decoration:none;background:linear-gradient(#C2492B 0 0) 0 56%/var(--sw,100%) 2px no-repeat}
+.acc-b .why{font-size:16px}
+.stage-c{background:var(--tx-c),var(--bg);gap:22px;min-height:0;box-shadow:0 14px 20px -12px rgba(20,30,20,.6)}
+.pill{font-size:14px;padding:8px 13px}.pill b{font-size:16px}
+
+/* the test is a tear-off calendar */
+.phone{position:relative;max-width:440px;background:none!important;padding:16px 0 0!important;box-shadow:none!important;border-radius:0!important;perspective:1200px}
+.phone::before{content:"";position:absolute;z-index:4;left:-6px;right:-6px;top:4px;height:28px;border-radius:5px;background:var(--tx-c),var(--bg);box-shadow:0 4px 7px rgba(20,30,20,.45),inset 0 2px 0 rgba(255,255,255,.16)}
+.phone::after{content:"";position:absolute;inset:16px 0 0;z-index:0;border-radius:8px;background:var(--tx-p),#E9E8DD;transform:translate(6px,9px);box-shadow:0 18px 24px -10px rgba(20,30,20,.5)}
+.phone-in{z-index:1;border-radius:8px!important;background:var(--tx-p),#FFFEFA;padding:42px 20px 22px!important;border:1px solid var(--line)!important;min-height:0!important;transform-origin:50% 0}
+.phone-in::before{display:none}
+.opt{min-height:54px;background:#fff;font-size:18px}
+.q-ru,.fb{font-size:16px}
+.torn{position:absolute!important;left:0;right:0;top:16px;z-index:3;pointer-events:none}
+.opt.ok{animation:okpop .4s var(--snap)}
+.pills{margin-top:0}
+@media (max-width:699px){.info{min-height:446px;align-content:start}.tl-out{min-height:357px;align-content:start}}
+@media (max-width:699px){.ctrl{gap:7px}}
+</style>
 </head>
 <body>
 
@@ -470,9 +640,9 @@ button{font:inherit;color:inherit}
   <div class="wrap">
     <a class="brand" href="#tema"><img src="media/logo-light.png" alt="" width="30" height="30">STELLAS</a>
     <nav class="nav" aria-label="Sections">
-      <a href="#matreshka">Nesting doll</a> <a href="#sutki">The day</a> <a href="#linia">Timeline</a> <a href="#lovushki">Traps</a> <a href="#test">Quiz</a>
+      <a href="#matreshka">Nesting doll</a> <a href="#sutki">The day</a> <a href="#linia">Timeline</a> <a href="#lovushki">Traps</a> <a href="#test">Test</a>
     </nav>
-    <a class="btn btn--sm btn--paper" href="#test">Quiz <span class="arr">→</span></a>
+    <a class="btn btn--sm btn--paper" href="#test">Test <span class="arr">→</span></a>
   </div>
 </header>
 
@@ -482,20 +652,20 @@ button{font:inherit;color:inherit}
   <section class="panel" id="tema">
     <div class="hero-grid">
       <h1 class="hero-word" aria-label="Am, um, im"><span class="am">Am</span> <span>um</span> <span class="im">im</span></h1>
+      <div class="dial" id="dial" role="img" aria-label="Three rings: months, weekdays and hours. May, Monday and eight o'clock are selected."></div>
       <div class="hero-side">
-        <p class="eyebrow">German · prepositions of time · A1–B1</p>
-        <a class="btn" href="#klub">Start the topic <span class="arr">→</span></a>
-        <p class="lead">Why it's am Montag but im Mai. Why it's um 8 but in der Nacht. And how seit differs from vor. I explain it in pictures. Seven minutes.</p>
+        <p class="eyebrow">German · time prepositions · A1–B1</p>
+        <a class="btn" href="#klub">Start the guide <span class="arr">→</span></a>
+        <p class="lead">Why am Montag but im Mai. Why um 8 but in der Nacht. And how seit differs from vor. Explained in pictures. Seven minutes.</p>
       </div>
     </div>
 
     <div class="hero-visual">
-      <svg class="rings" id="rings" viewBox="0 0 400 400" role="img" aria-label="Three rings: months, days of the week and hours. May, Monday and eight o'clock are highlighted."></svg>
       <div>
         <ul class="legend">
           <li><span class="pp" style="color:var(--im)">im</span><span class="what"><i class="dot" style="background:var(--im)"></i>Mai</span><span class="ru">month</span></li>
           <li><span class="pp" style="color:var(--am)">am</span><span class="what"><i class="dot" style="background:var(--am)"></i>Montag</span><span class="ru">day</span></li>
-          <li><span class="pp" style="color:var(--paper)">um</span><span class="what"><i class="dot" style="background:var(--paper)"></i>8 Uhr</span><span class="ru">time</span></li>
+          <li><span class="pp" style="color:var(--paper)">um</span><span class="what"><i class="dot" style="background:var(--paper)"></i>8 Uhr</span><span class="ru">clock time</span></li>
         </ul>
         <p class="hero-sent">Ich habe <u style="background:var(--am)">am</u> Montag <u style="background:var(--paper)">um</u> 8 Uhr einen Termin.</p>
       </div>
@@ -515,20 +685,20 @@ button{font:inherit;color:inherit}
     <div class="split">
       <div>
         <div class="head">
-          <h2 class="h2">We had a conversation club</h2>
+          <h2 class="h2">We had a speaking club</h2>
           <p class="eyebrow">How it went</p>
         </div>
         <div class="story">
-          <p>We had a conversation club. For people living in Germany. More than a hundred of them over the years.</p>
-          <p>A young woman comes in. Three years in Leipzig. She has a job, takes her son to Kita, says hello to the neighbors.</p>
-          <p>I say, when's your dentist appointment? She says, <span class="de">in Montag um halb neun</span>.</p>
-          <p>I say, am Montag. She says, why am? I say, because it's a day. She says, and in May? I say, im Mai. She says, and in 2026? I say, just 2026. With nothing.</p>
-          <p>She looked at me as if I were a tax inspector.</p>
-          <p><b>She says, it's random. I say, it's not random. Let me draw it.</b></p>
+          <p>We had a speaking club. For people who live in Germany. More than a hundred of them over the years.</p>
+          <p>A woman comes in. Three years in Leipzig. She has a job, takes her son to Kita, says hello to the neighbors.</p>
+          <p>I ask, when's your dentist appointment? She says, <span class="de">in Montag um halb neun</span>.</p>
+          <p>I say, am Montag. She says, why am? I say, because it's a day. She says, and in May? I say, im Mai. She says, and in 2026? I say, just 2026. Nothing in front.</p>
+          <p>She looked at me like I was a tax inspector.</p>
+          <p><b>She says, that's random. I say, it isn't. Let me draw it.</b></p>
         </div>
       </div>
       <div class="chat" id="chat" aria-label="Chat from the club">
-        <div class="chat-top"><span>Conversation club</span><span>Tue 19:00</span></div>
+        <div class="chat-top"><span>Speaking club</span><span>Tue 19:00</span></div>
         <div class="bub me" style="--d:.1s">When's your appointment?</div>
         <div class="bub her" style="--d:.5s"><s>in</s><ins>am</ins> Montag um halb neun</div>
         <div class="bub me" style="--d:1.5s">And in May?</div>
@@ -548,8 +718,8 @@ button{font:inherit;color:inherit}
     <div class="panel">
       <div class="head">
         <h2 class="h2">Time is a nesting doll</h2>
-        <p class="eyebrow">Here's what I drew</p>
-        <p class="lead">A year holds months inside. A month holds days. A day holds morning and evening. A morning holds hours. The smaller the piece of time, the more precise the preposition. Swipe.</p>
+        <p class="eyebrow">So I drew this</p>
+        <p class="lead">The year holds the months. The month holds the days. The day holds morning and evening. The morning holds the hours. The smaller the piece of time, the more precise the preposition. Flip through.</p>
       </div>
       <div class="mat">
         <div>
@@ -571,7 +741,7 @@ button{font:inherit;color:inherit}
                 </div>
                 <div class="part">
                   <svg viewBox="0 0 34 34" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><circle cx="17" cy="17" r="6"/><path d="M17 3v4M17 27v4M3 17h4M27 17h4M7 7l3 3M24 24l3 3M27 7l-3 3M10 24l-3 3"/></svg>
-                  <div><b>am Mittag</b><small>at midday</small></div>
+                  <div><b>am Mittag</b><small>at noon</small></div>
                 </div>
                 <div class="part">
                   <svg viewBox="0 0 34 34" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="M4 22h26M9 22a8 8 0 0 1 16 0M4 27h26M17 12v-3"/></svg>
@@ -618,58 +788,28 @@ button{font:inherit;color:inherit}
   <section class="panel">
     <div class="row-head">
       <div class="head" style="margin-bottom:0">
-        <h2 class="h2">A room, a page, a clock face</h2>
-        <p class="eyebrow">Three pictures instead of a table</p>
+        <h2 class="h2">Room, page, clock face</h2>
+        <p class="eyebrow">Three pictures, no table</p>
       </div>
     </div>
     <div class="tiles" id="tiles">
       <article class="tile t-im">
-        <svg viewBox="0 0 300 340" aria-hidden="true">
-          <path d="M80 250V120a24 24 0 0 1 24-24h52M188 96h8a24 24 0 0 1 24 24v130" fill="none" stroke="rgba(247,247,244,.8)" stroke-width="3" stroke-linecap="round"/>
-          <path d="M70 250h160" stroke="rgba(247,247,244,.8)" stroke-width="3" stroke-linecap="round"/>
-          <text x="104" y="128" fill="rgba(247,247,244,.55)" font-family="Onest,sans-serif" font-size="18" font-weight="500">Mai</text>
-          <circle r="9" fill="var(--im)"><animateMotion dur="6s" repeatCount="indefinite" path="M110 225 C 140 170, 190 230, 195 160 S 130 150, 110 225"/></circle>
-          <text x="150" y="80" text-anchor="middle" fill="var(--im)" font-family="Onest,sans-serif" font-size="30" font-weight="600">IM</text>
-        </svg>
-        <div class="lab"><b>IM - inside</b><span>im Mai · im Sommer · im Jahr 2026</span></div>
+        <div class="pic" aria-hidden="true"><img src="media/garden.webp" alt="" width="520" height="650" loading="lazy" decoding="async"><b class="tw">IM</b><i class="walk">Mai</i></div>
+        <div class="lab"><b>IM = inside</b><span>im Mai · im Sommer · im Jahr 2026</span></div>
       </article>
       <article class="tile t-am">
-        <svg viewBox="0 0 300 340" aria-hidden="true">
-          <rect x="85" y="100" width="130" height="150" rx="14" fill="rgba(247,247,244,.92)"/>
-          <text x="150" y="190" text-anchor="middle" fill="#6B5A2A" font-family="Onest,sans-serif" font-size="64" font-weight="600">5</text>
-          <text x="150" y="222" text-anchor="middle" fill="#8A7B55" font-family="Onest,sans-serif" font-size="18" font-weight="500" letter-spacing="1.5">DIENSTAG</text>
-          <g class="flip">
-            <rect x="85" y="100" width="130" height="150" rx="14" fill="#FFFFFF"/>
-            <rect x="85" y="100" width="130" height="34" rx="14" fill="var(--am)"/>
-            <rect x="85" y="120" width="130" height="14" fill="var(--am)"/>
-            <text x="150" y="190" text-anchor="middle" fill="#141614" font-family="Onest,sans-serif" font-size="64" font-weight="600">4</text>
-            <text x="150" y="222" text-anchor="middle" fill="#7F857D" font-family="Onest,sans-serif" font-size="18" font-weight="500" letter-spacing="1.5">MONTAG</text>
-          </g>
-          <rect x="115" y="92" width="8" height="18" rx="4" fill="#2B392D"/><rect x="177" y="92" width="8" height="18" rx="4" fill="#2B392D"/>
-          <text x="150" y="72" text-anchor="middle" fill="var(--am)" font-family="Onest,sans-serif" font-size="30" font-weight="600">AM</text>
-        </svg>
-        <div class="lab"><b>AM - on the page</b><span>am Montag · am 4. Mai · am Abend</span></div>
+        <div class="pic" aria-hidden="true"><b class="tw">AM</b><div class="pad"><span class="sheet"><small>MITTWOCH</small><b>6</b></span><span class="sheet"><small>DIENSTAG</small><b>5</b></span><span class="sheet"><small>MONTAG</small><b>4</b></span><span class="sheet"><small>SONNTAG</small><b>3</b></span><i class="bind"></i></div></div>
+        <div class="lab"><b>AM = on the page</b><span>am Montag · am 4. Mai · am Abend</span></div>
       </article>
       <article class="tile t-um">
-        <svg viewBox="0 0 300 340" aria-hidden="true">
-          <circle cx="150" cy="160" r="96" fill="none" stroke="rgba(247,247,244,.25)" stroke-width="1.5" stroke-dasharray="3 7"/>
-          <g class="spin-orbit"><circle cx="150" cy="64" r="7" fill="var(--paper)"/></g>
-          <circle cx="150" cy="160" r="70" fill="rgba(247,247,244,.92)"/>
-          <g stroke="#2B392D" stroke-width="3" stroke-linecap="round">
-            <line x1="150" y1="98" x2="150" y2="106"/><line x1="212" y1="160" x2="204" y2="160"/><line x1="150" y1="222" x2="150" y2="214"/><line x1="88" y1="160" x2="96" y2="160"/>
-          </g>
-          <line x1="150" y1="160" x2="150" y2="124" stroke="#141614" stroke-width="6" stroke-linecap="round" transform="rotate(240 150 160)"/>
-          <g class="spin-slow"><line x1="150" y1="160" x2="150" y2="104" stroke="#7F857D" stroke-width="3" stroke-linecap="round"/></g>
-          <circle cx="150" cy="160" r="5" fill="#141614"/>
-          <text x="150" y="44" text-anchor="middle" fill="var(--paper)" font-family="Onest,sans-serif" font-size="30" font-weight="600">UM</text>
-        </svg>
-        <div class="lab"><b>UM - around</b><span>um 8 Uhr · um halb neun · um Mitternacht</span></div>
+        <div class="pic" aria-hidden="true"><img src="media/clock.webp" alt="" width="520" height="650" loading="lazy" decoding="async"><i class="orb"><b class="tw">UM</b></i></div>
+        <div class="lab"><b>UM = around</b><span>um 8 Uhr · um halb neun · um Mitternacht</span></div>
       </article>
     </div>
     <div class="coda">
       <p>She took a photo of the screen.</p>
       <p>A week later she comes in and says: am Montag um halb neun. All by herself.</p>
-      <p>The appointment got moved, by the way</p>
+      <p>The appointment got moved, by the way.</p>
     </div>
   </section>
 
@@ -678,7 +818,7 @@ button{font:inherit;color:inherit}
     <div class="head">
       <h2 class="h2">Move the sun</h2>
       <p class="eyebrow">Parts of the day and hours</p>
-      <p class="lead">Drag the slider. The sky changes, and so does the preposition. Morning, midday, evening: am. Night: in der. Time on the clock: um.</p>
+      <p class="lead">Drag the slider. The sky changes, and so does the preposition. Morning, noon, evening: am. Night: in der. Time on the clock: um.</p>
     </div>
     <div class="day-wrap">
       <div>
@@ -707,10 +847,10 @@ button{font:inherit;color:inherit}
       <div class="day-read" aria-live="polite">
         <div class="clock-d" id="dClock">08:30</div>
         <p class="say" id="dSay">um <b>halb neun</b></p>
-        <p class="off" id="dOff">Officially: um 8:30 Uhr</p>
+        <p class="off" id="dOff">Official: um 8:30 Uhr</p>
         <div class="dparts" id="dParts"></div>
         <p class="dcom" id="dCom"></p>
-        <p class="halb off2" id="dHalb"><b>Halb neun = 8:30.</b> Halfway TO nine, not half past nine. Germans count toward the next hour. Everyone at the club slipped on this one.</p>
+        <p class="halb off2" id="dHalb"><b>Halb neun = 8:30.</b> Halfway TO nine. Germans count toward the next hour. Everyone in the club slipped on this one.</p>
         <div class="spacer"></div>
         <button class="hear" id="dHear" type="button"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><path d="M2 6h3l4-3v10l-4-3H2zM11.5 5.5a3.5 3.5 0 0 1 0 5M13.5 3.5a6.5 6.5 0 0 1 0 9"/></svg>Hören</button>
       </div>
@@ -731,16 +871,16 @@ button{font:inherit;color:inherit}
         <div class="story">
           <p>A week later a man comes in. An engineer. Five years in Germany.</p>
           <p>He says, <span class="de">ich habe in Deutschland seit fünf Jahren gewohnt</span>.</p>
-          <p>I say, and where do you live now? He says, here. I say, then it's wohne. He says, but “I have lived,” five years, that's the past.</p>
-          <p>I say, seit isn't the past. It's from the past right up to now.</p>
-          <p>He thinks about it. He says, so I still live in Germany. I say, by the looks of it, yes.</p>
+          <p>I say, and where do you live now? He says, here. I say, then it's wohne. He says, but I have lived here for five years.</p>
+          <p>I say, that's English. With seit, German stays in the present: it started back then and it's still going.</p>
+          <p>He thought about it. He says, so I still live in Germany. I say, by the look of it, yes.</p>
           <p><b>I drew him a line.</b></p>
         </div>
       </div>
 
       <div class="tl-card">
         <div class="chips" id="chips" role="group" aria-label="Pick a preposition"></div>
-        <svg class="tl-svg" id="tl" viewBox="0 0 600 232" role="img" aria-label="A timeline: the past on the left, now in the middle, the future on the right">
+        <svg class="tl-svg" id="tl" viewBox="0 0 600 232" role="img" aria-label="Timeline: past on the left, now in the middle, future on the right">
           <defs>
             <marker id="ah" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#F7F7F4"/></marker>
             <marker id="ax" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path d="M0 0L10 5L0 10z" fill="rgba(247,247,244,.45)"/></marker>
@@ -780,34 +920,34 @@ button{font:inherit;color:inherit}
         <div class="head" style="margin-bottom:0">
           <h2 class="h2">Traps</h2>
           <p class="eyebrow">Where everyone slips</p>
-          <p class="lead">I heard these mistakes at the club every week. From beginners and from people with B2. Open them one at a time.</p>
+          <p class="lead">I heard these mistakes in the club every week. From beginners and from people with B2. Open them one at a time.</p>
         </div>
         <div class="counter"><b>8</b><span>mistakes that make a German ask “Wie bitte?”</span></div>
       </div>
       <div id="traps">
         <details class="acc"><summary><span class="q">In 2026</span><i class="plus"></i></summary>
-          <div class="acc-b"><p class="bad">✗ <span>In 2026 habe ich geheiratet.</span></p><p class="good">✓ 2026 habe ich geheiratet.</p><p class="good">✓ Im Jahr 2026 habe ich geheiratet.</p><p class="why">A year takes no preposition. “In 2026” came over from English. Only startup ads write it that way.</p></div>
+          <div class="acc-b"><p class="bad">✗ <span>In 2026 habe ich geheiratet.</span></p><p class="good">✓ 2026 habe ich geheiratet.</p><p class="good">✓ Im Jahr 2026 habe ich geheiratet.</p><p class="why">A year takes no preposition. “In 2026” is English in disguise. Germans only write it in startup ads.</p></div>
         </details>
         <details class="acc"><summary><span class="q">Am Nacht</span><i class="plus"></i></summary>
-          <div class="acc-b"><p class="bad">✗ <span>am Nacht</span></p><p class="good">✓ in der Nacht</p><p class="why">Morning, midday, evening: am. Night: in der. You memorize it once. Usually after the third mistake.</p></div>
+          <div class="acc-b"><p class="bad">✗ <span>am Nacht</span></p><p class="good">✓ in der Nacht</p><p class="why">Morning, noon, evening: am. Night: in der. You learn it once. Usually after the third mistake.</p></div>
         </details>
         <details class="acc"><summary><span class="q">Seit + Perfekt</span><i class="plus"></i></summary>
-          <div class="acc-b"><p class="bad">✗ <span>Ich habe seit zwei Jahren Deutsch gelernt.</span></p><p class="good">✓ Ich lerne seit zwei Jahren Deutsch.</p><p class="why">The action is still going, so it's Präsens. English says “I have been learning for two years,” German simply says “I learn.” Don't trust your English here.</p></div>
+          <div class="acc-b"><p class="bad">✗ <span>Ich habe seit zwei Jahren Deutsch gelernt.</span></p><p class="good">✓ Ich lerne seit zwei Jahren Deutsch.</p><p class="why">The action is still going, so it's Präsens. English says “have been learning”, and your hand reaches for the Perfekt. Hold it back.</p></div>
         </details>
         <details class="acc"><summary><span class="q">Zwei Jahre vor</span><i class="plus"></i></summary>
-          <div class="acc-b"><p class="bad">✗ <span>zwei Jahre vor</span></p><p class="good">✓ vor zwei Jahren</p><p class="why">First vor, then the time. Ago goes after, vor goes before. And Dativ: Jahren, Tagen, Wochen, with an ‑n at the end.</p></div>
+          <div class="acc-b"><p class="bad">✗ <span>zwei Jahre vor</span></p><p class="good">✓ vor zwei Jahren</p><p class="why">English puts “ago” at the end. German puts vor first, then the time. Plus Dativ: Jahren, Tagen, Wochen, with an ‑n at the end.</p></div>
         </details>
-        <details class="acc"><summary><span class="q">Durch zwei Tage</span><i class="plus"></i></summary>
-          <div class="acc-b"><p class="bad">✗ <span>durch zwei Tage</span></p><p class="good">✓ in zwei Tagen</p><p class="why">“In ten minutes” is in, same as in English. Durch means through: through a forest. Or through a wall.</p></div>
+        <details class="acc"><summary><span class="q">Im Morgen</span><i class="plus"></i></summary>
+          <div class="acc-b"><p class="bad">✗ <span>im Morgen</span></p><p class="good">✓ am Morgen</p><p class="why">English says “in the morning”. German says am: morning is a page of the calendar. Only the night is a room.</p></div>
         </details>
         <details class="acc"><summary><span class="q">Am drei Mai</span><i class="plus"></i></summary>
-          <div class="acc-b"><p class="bad">✗ <span>am drei Mai</span></p><p class="good">✓ am 3. Mai = am dritten Mai</p><p class="why">A date is an ordinal number. The dot after the digit isn't a typo. It's the German “-th,” and here it reads “‑e.”</p></div>
+          <div class="acc-b"><p class="bad">✗ <span>am drei Mai</span></p><p class="good">✓ am 3. Mai = am dritten Mai</p><p class="why">A date is an ordinal number. The dot after the digit isn't a typo. It's the “rd” in “3rd”.</p></div>
         </details>
         <details class="acc"><summary><span class="q">Um Freitag</span><i class="plus"></i></summary>
-          <div class="acc-b"><p class="bad">✗ <span>um Freitag</span></p><p class="good">✓ am Freitag</p><p class="why">Um is only for clock time. Friday isn't a time on the clock. Friday is a state of mind.</p></div>
+          <div class="acc-b"><p class="bad">✗ <span>um Freitag</span></p><p class="good">✓ am Freitag</p><p class="why">Um is only for clock times. Friday isn't on the clock. Friday is a state of mind.</p></div>
         </details>
         <details class="acc"><summary><span class="q">Am Weihnachten</span><i class="plus"></i></summary>
-          <div class="acc-b"><p class="bad">✗ <span>am Weihnachten</span></p><p class="good">✓ an Weihnachten / zu Weihnachten · zu Ostern</p><p class="why">Holidays are a story of their own. The south says an, the north says zu. There's no article. There are presents.</p></div>
+          <div class="acc-b"><p class="bad">✗ <span>am Weihnachten</span></p><p class="good">✓ an Weihnachten / zu Weihnachten · zu Ostern</p><p class="why">Holidays are their own story. The south says an, the north says zu. No article. Presents, yes.</p></div>
         </details>
       </div>
     </div>
@@ -817,19 +957,19 @@ button{font:inherit;color:inherit}
   <section class="panel" id="shpargalka">
     <div class="head">
       <h2 class="h2">Cheat sheet by case</h2>
-      <p class="eyebrow">Screenshots welcome</p>
+      <p class="eyebrow">Screenshot it</p>
     </div>
     <div class="stages">
       <article class="stage-c">
         <header><h3>+ Dativ</h3><span class="cnt">most of them</span></header>
         <div class="pills">
-          <span class="pill"><b>am</b>day</span><span class="pill"><b>im</b>month</span><span class="pill"><b>in</b>in (10 minutes)</span><span class="pill"><b>vor</b>ago / before</span><span class="pill"><b>nach</b>after</span><span class="pill"><b>seit</b>since, for … until now</span><span class="pill"><b>ab</b>starting from</span><span class="pill"><b>zwischen</b>between</span><span class="pill"><b>von</b>from</span><span class="pill"><b>beim</b>while doing</span>
+          <span class="pill"><b>am</b>day</span><span class="pill"><b>im</b>month</span><span class="pill"><b>in</b>in (10 min)</span><span class="pill"><b>vor</b>ago / before</span><span class="pill"><b>nach</b>after</span><span class="pill"><b>seit</b>since, for</span><span class="pill"><b>ab</b>from … on</span><span class="pill"><b>zwischen</b>between</span><span class="pill"><b>von</b>from</span><span class="pill"><b>beim</b>while doing</span>
         </div>
       </article>
       <article class="stage-c">
         <header><h3>+ Akkusativ</h3><span class="cnt">5 prepositions</span></header>
         <div class="pills">
-          <span class="pill"><b>um</b>at (clock time)</span><span class="pill"><b>für</b>for a set period</span><span class="pill"><b>gegen</b>around</span><span class="pill"><b>bis</b>until</span><span class="pill"><b>über</b>over (the weekend)</span>
+          <span class="pill"><b>um</b>at (clock time)</span><span class="pill"><b>für</b>for (planned)</span><span class="pill"><b>gegen</b>around</span><span class="pill"><b>bis</b>until</span><span class="pill"><b>über</b>over (a weekend)</span>
         </div>
       </article>
       <article class="stage-c">
@@ -847,7 +987,7 @@ button{font:inherit;color:inherit}
       <div class="head" style="margin-bottom:0;align-content:start">
         <h2 class="h2">Eight questions</h2>
         <p class="eyebrow">Test yourself</p>
-        <p class="lead">No sign-up. No text messages. After every answer you get an explanation of why.</p>
+        <p class="lead">No sign-up. No codes by text. After every answer you see why.</p>
       </div>
       <div class="phone"><div class="phone-in" id="quiz"></div></div>
     </div>
@@ -875,46 +1015,6 @@ button{font:inherit;color:inherit}
     const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { io.disconnect(); cb(); } }), { threshold: th });
     io.observe(el);
   };
-
-  /* ---------- hero rings ---------- */
-  (() => {
-    const svg = $('#rings'); const C = 200;
-    const pol = (r, d) => { const a = d * Math.PI / 180; return [C + r * Math.cos(a), C + r * Math.sin(a)]; };
-    const arc = (r, a0, a1) => { const [x0, y0] = pol(r, a0), [x1, y1] = pol(r, a1); return `M${x0.toFixed(2)} ${y0.toFixed(2)}A${r} ${r} 0 ${a1 - a0 > 180 ? 1 : 0} 1 ${x1.toFixed(2)} ${y1.toFixed(2)}`; };
-    const paper = 'rgba(247,247,244,', im = '#9DBB8B', am = '#DCC68A';
-    svgEl('circle', { cx: C, cy: C, r: 176, fill: 'none', stroke: paper + '.28)', 'stroke-width': 1.5, pathLength: 1, class: 'draw', style: 'animation-delay:.1s' }, svg);
-    const g1 = svgEl('g', { class: 'fade', style: 'animation-delay:.6s' }, svg);
-    ['Jan','Feb','Mär','Apr','Mai','Jun','Jul','Aug','Sep','Okt','Nov','Dez'].forEach((m, i) => {
-      const [a, b] = [pol(170, -90 + i * 30), pol(182, -90 + i * 30)];
-      svgEl('line', { x1: a[0], y1: a[1], x2: b[0], y2: b[1], stroke: paper + '.35)', 'stroke-width': 1.5 }, g1);
-      const [tx, ty] = pol(154, -90 + i * 30 + 15);
-      const t = svgEl('text', { x: tx, y: ty }, g1); t.textContent = m;
-      if (i === 4) { t.setAttribute('fill', im); t.setAttribute('font-weight', '600'); }
-    });
-    svgEl('path', { d: arc(176, 32, 58), fill: 'none', stroke: im, 'stroke-width': 8, 'stroke-linecap': 'round', pathLength: 1, class: 'draw', style: 'animation-delay:1s' }, svg);
-    svgEl('circle', { cx: C, cy: C, r: 124, fill: 'none', stroke: paper + '.28)', 'stroke-width': 1.5, pathLength: 1, class: 'draw', style: 'animation-delay:.45s' }, svg);
-    const g2 = svgEl('g', { class: 'fade', style: 'animation-delay:.9s' }, svg);
-    const step = 360 / 7;
-    ['Mo','Di','Mi','Do','Fr','Sa','So'].forEach((d, i) => {
-      const [a, b] = [pol(118, -90 + i * step), pol(130, -90 + i * step)];
-      svgEl('line', { x1: a[0], y1: a[1], x2: b[0], y2: b[1], stroke: paper + '.35)', 'stroke-width': 1.5 }, g2);
-      const [tx, ty] = pol(104, -90 + i * step + step / 2);
-      const t = svgEl('text', { x: tx, y: ty }, g2); t.textContent = d;
-      if (i === 0) { t.setAttribute('fill', am); t.setAttribute('font-weight', '600'); }
-    });
-    svgEl('path', { d: arc(124, -86, -90 + step - 4), fill: 'none', stroke: am, 'stroke-width': 8, 'stroke-linecap': 'round', pathLength: 1, class: 'draw', style: 'animation-delay:1.35s' }, svg);
-    const clock = svgEl('g', { class: 'fade', style: 'animation-delay:1.3s' }, svg);
-    svgEl('circle', { cx: C, cy: C, r: 76, fill: '#223024' }, clock);
-    for (let i = 0; i < 12; i++) {
-      const [a, b] = [pol(64, -90 + i * 30), pol(i % 3 ? 70 : 72, -90 + i * 30)];
-      svgEl('line', { x1: a[0], y1: a[1], x2: b[0], y2: b[1], stroke: paper + (i % 3 ? '.4)' : '.85)'), 'stroke-width': i % 3 ? 1.5 : 2.5, 'stroke-linecap': 'round' }, clock);
-    }
-    svgEl('line', { x1: C, y1: C, x2: C, y2: C - 54, stroke: paper + '.55)', 'stroke-width': 3, 'stroke-linecap': 'round', class: 'hand hand-m' }, svg);
-    svgEl('line', { x1: C, y1: C, x2: C, y2: C - 38, stroke: '#F7F7F4', 'stroke-width': 5, 'stroke-linecap': 'round', class: 'hand hand-h' }, svg);
-    svgEl('circle', { cx: C, cy: C, r: 5, fill: '#F7F7F4' }, svg);
-    const orb = svgEl('g', { class: 'orbit' }, svg);
-    svgEl('circle', { cx: C, cy: C - 176, r: 4, fill: '#F7F7F4' }, orb);
-  })();
 
   /* ---------- chat ---------- */
   onView($('#chat'), () => { if (!reduce) $('#chat').classList.add('play'); }, .45);
@@ -950,10 +1050,10 @@ button{font:inherit;color:inherit}
     $('#gegenArc').setAttribute('d', `M${g0[0]} ${g0[1]}A112 112 0 0 1 ${g1[0]} ${g1[1]}`);
 
     const STEPS = [
-      { k: 'none', alt: 'im Jahr', cls: 'b-no', title: 'Year', rule: 'A year takes no preposition. Just 2026. Want it official? im Jahr 2026.', ex: [['2026 ziehe ich um.', 'I\'m moving in 2026'], ['Im Jahr 2026 ziehe ich um.', 'in the year 2026'], ['in den 90ern', 'in the nineties']], note: '“In 2026” is English. Germans will understand. But they\'ll wince.', crumb: '2026' },
-      { k: 'im', cls: 'b-im', title: 'Month and season', rule: 'A month is a room. You\'re inside it. in + dem = im.', ex: [['im Mai', 'in May'], ['im Sommer', 'in the summer'], ['im Januar', 'in January']], note: 'All months and seasons are masculine. So it\'s always im. A rare case of German meeting you halfway.', crumb: 'im Mai' },
-      { k: 'am', cls: 'b-am', title: 'Day, date, part of the day', rule: 'A day is a calendar page. You\'re on it. an + dem = am.', ex: [['am Montag', 'on Monday'], ['am 4. Mai', 'on May 4'], ['am Abend', 'in the evening'], ['am Wochenende', 'on the weekend']], note: 'Night is the exception: in der Nacht. Night isn\'t a page. Night is a room where it\'s dark.', crumb: 'am Montag' },
-      { k: 'um', cls: 'b-um', title: 'Clock time', rule: 'Exact time takes um. The hand goes around the clock face. Around is um.', ex: [['um 8 Uhr', 'at 8 o\'clock'], ['um halb neun', 'at half past eight'], ['um Mitternacht', 'at midnight']], note: 'Roughly is gegen. Gegen 8 Uhr means around eight. That\'s what the German delivery guy says. And he shows up at eleven.', crumb: 'um 8 Uhr' }
+      { k: 'none', alt: 'im Jahr', cls: 'b-no', title: 'Year', rule: 'A year takes no preposition. Just 2026. If you want it official: im Jahr 2026.', ex: [['2026 ziehe ich um.', 'I\'m moving in 2026'], ['Im Jahr 2026 ziehe ich um.', 'officially'], ['in den 90ern', 'in the nineties']], note: '“In 2026” is English. Germans will understand. And wince.', crumb: '2026' },
+      { k: 'im', cls: 'b-im', title: 'Month and season', rule: 'A month is a room. You\'re inside it. in + dem = im.', ex: [['im Mai', 'in May'], ['im Sommer', 'in summer'], ['im Januar', 'in January']], note: 'All months and seasons are masculine. So it\'s always im. A rare case of German meeting you halfway.', crumb: 'im Mai' },
+      { k: 'am', cls: 'b-am', title: 'Day, date, part of the day', rule: 'A day is a page of the calendar. You\'re on it. an + dem = am.', ex: [['am Montag', 'on Monday'], ['am 4. Mai', 'on May 4'], ['am Abend', 'in the evening'], ['am Wochenende', 'on the weekend']], note: 'Night is the exception: in der Nacht. Night isn\'t a page. Night is a room with the lights off.', crumb: 'am Montag' },
+      { k: 'um', cls: 'b-um', title: 'Time on the clock', rule: 'Exact time takes um. The hand goes around the clock face. Around is um.', ex: [['um 8 Uhr', 'at 8 o\'clock'], ['um halb neun', 'at half past eight'], ['um Mitternacht', 'at midnight']], note: 'Roughly is gegen. Gegen 8 Uhr means around eight. That\'s what the German delivery driver says. And he shows up at eleven.', crumb: 'um 8 Uhr' }
     ];
     const N = STEPS.length, stage = $('#stage'), scenes = $$('.scene', stage), info = $('#info');
     const dots = $('#mDots'), crumbs = $('#crumbs');
@@ -967,7 +1067,7 @@ button{font:inherit;color:inherit}
       info.innerHTML = `<div class="info-top"><span class="badge ${s.cls}">${s.k}</span>${s.alt ? `<span class="badge b-im" style="font-size:var(--t-sm)">${s.alt}</span>` : ''}<span class="info-title">${s.title}</span></div>
         <p class="info-rule">${s.rule}</p>
         <ul class="ex">${s.ex.map(([d, r], n) => `<li style="--i:${n}"><b>${d}</b><span>${r}</span></li>`).join('')}</ul>
-        <p class="note"><em>Nuance</em>${s.note}</p>`;
+        <p class="note"><em>Fine print</em>${s.note}</p>`;
     };
     let cur = 0, busy = false, auto = null;
     const ui = i => {
@@ -1033,16 +1133,16 @@ button{font:inherit;color:inherit}
     for (let x = 60; x <= 540; x += 60) if (x !== 300) svgEl('line', { x1: x, y1: 144, x2: x, y2: 156, stroke: 'rgba(247,247,244,.35)', 'stroke-width': 1.5 }, ticks);
     const CASES = { Dativ: ['c-dat', 'var(--im)'], Akkusativ: ['c-akk', 'var(--am)'], Genitiv: ['c-gen', 'var(--clay)'] };
     const D = {
-      'vor':        { g: { p1x: 120, p1O: 1, arrX: 120, arrO: 1 }, lab: ['vor 3 Jahren', 120], de: 'Ich bin <b>vor</b> drei Jahren nach Deutschland gekommen.', ru: 'I came to Germany three years ago.', c: 'Dativ', com: 'First vor, then the time. Not “drei Jahre vor.” And Dativ: Jahren with ‑n. With an event vor means “before”: vor dem Essen.' },
-      'seit':       { g: { segA: 120, segB: 300, segO: 1, p1x: 120, p1O: 1, pulseO: 1 }, lab: ['seit 3 Jahren', 210], de: 'Ich <b>wohne seit</b> drei Jahren in Leipzig.', ru: 'I\'ve been living in Leipzig for three years. And I still do.', c: 'Dativ', com: 'It started in the past and it\'s still going. That\'s why it\'s Präsens: wohne. Not habe gewohnt. The most common mistake at the club.' },
-      'für':        { g: { segA: 360, segB: 480, segO: 1, p1x: 360, p1O: 1, p2x: 480, p2O: 1 }, lab: ['für 2 Wochen', 420], de: 'Ich fahre <b>für</b> zwei Wochen nach Spanien.', ru: 'I\'m going to Spain for two weeks.', c: 'Akkusativ', com: 'A stretch you\'ve measured out in advance. Like renting a scooter. You took it for twenty minutes, you ride for twenty minutes.' },
-      'in':         { g: { p1x: 420, p1O: 1, arrX: 420, arrO: 1 }, lab: ['in 10 Minuten', 420], de: 'Der Bus kommt <b>in</b> zehn Minuten.', ru: 'The bus is coming in ten minutes.', c: 'Dativ', com: 'In = in. For once it\'s that simple. Not durch. Durch is through a forest. Buses don\'t drive through forests. Usually.' },
-      'ab':         { g: { segA: 360, segB: 548, segO: 1, p1x: 360, p1O: 1, openO: 1, openX: 552 }, lab: ['ab Montag', 440], de: '<b>Ab</b> Montag gehe ich ins Fitnessstudio.', ru: 'Starting Monday I\'m going to the gym.', c: 'Dativ', com: 'From this point onward. No end in sight. Like a gym membership bought in January.' },
-      'bis':        { g: { segA: 300, segB: 450, segO: 1, stopX: 450, stopO: 1 }, lab: ['bis 18 Uhr', 375], de: 'Ich arbeite <b>bis</b> 18 Uhr.', ru: 'I work until six in the evening.', c: 'Akkusativ', com: 'The stop line. After that it\'s not your shift. With an article it turns into bis zum: bis zum Freitag.' },
-      'von … bis':  { g: { segA: 180, segB: 420, segO: 1, p1x: 180, p1O: 1, p2x: 420, p2O: 1 }, lab: ['von 9 bis 17 Uhr', 300], de: 'Die Praxis ist <b>von</b> 9 <b>bis</b> 17 Uhr geöffnet.', ru: 'The doctor\'s office is open from 9 a.m. to 5 p.m.', c: 'Dativ', com: 'A frame on both sides. No point calling at 5:05. Tested.' },
-      'nach':       { g: { evA: 200, evB: 340, evO: 1, p1x: 430, p1O: 1 }, ev: 'das Essen', lab: ['nach dem Essen', 430], de: '<b>Nach</b> dem Essen gehen wir spazieren.', ru: 'After the meal we\'re going for a walk.', c: 'Dativ', com: 'First the event, then you. Nach Berlin is about a trip, not about time.' },
-      'während':    { g: { evA: 170, evB: 430, evO: 1, segA: 170, segB: 430, segO: 1 }, ev: 'der Film', lab: ['während des Films', 300], de: '<b>Während</b> des Films schläft mein Vater.', ru: 'My father sleeps during the movie.', c: 'Genitiv', com: 'At the same time as the event. Genitiv: des Films. In conversation many will say dem Film and survive. In an exam it\'s des.' },
-      'zwischen':   { g: { p1x: 240, p1O: 1, p2x: 360, p2O: 1, segA: 240, segB: 360, segO: .45 }, lab: ['zwischen 12 und 13 Uhr', 300], de: 'Ich rufe Sie <b>zwischen</b> 12 und 13 Uhr an.', ru: 'I\'ll call you between 12 and 1 p.m.', c: 'Dativ', com: 'A window between two points. That\'s what a German Handwerker says too. He comes at 3:40.' }
+      'vor':        { g: { p1x: 120, p1O: 1, arrX: 120, arrO: 1 }, lab: ['vor 3 Jahren', 120], de: 'Ich bin <b>vor</b> drei Jahren nach Deutschland gekommen.', ru: 'I came to Germany three years ago.', c: 'Dativ', com: 'Vor first, then the time. Never “drei Jahre vor”. Plus Dativ: Jahren with an ‑n. With an event, vor means “before”: vor dem Essen.' },
+      'seit':       { g: { segA: 120, segB: 300, segO: 1, p1x: 120, p1O: 1, pulseO: 1 }, lab: ['seit 3 Jahren', 210], de: 'Ich <b>wohne seit</b> drei Jahren in Leipzig.', ru: 'I\'ve been living in Leipzig for three years. Still am.', c: 'Dativ', com: 'Started in the past, still going. That\'s why it\'s Präsens: wohne. No habe gewohnt. The most common mistake in the club.' },
+      'für':        { g: { segA: 360, segB: 480, segO: 1, p1x: 360, p1O: 1, p2x: 480, p2O: 1 }, lab: ['für 2 Wochen', 420], de: 'Ich fahre <b>für</b> zwei Wochen nach Spanien.', ru: 'I\'m going to Spain for two weeks.', c: 'Akkusativ', com: 'A stretch you measured in advance. Like renting a scooter: you pay for twenty minutes, you ride for twenty. “For three years now” is seit.' },
+      'in':         { g: { p1x: 420, p1O: 1, arrX: 420, arrO: 1 }, lab: ['in 10 Minuten', 420], de: 'Der Bus kommt <b>in</b> zehn Minuten.', ru: 'The bus is coming in ten minutes.', c: 'Dativ', com: 'Same in as in English. Enjoy it, that\'s rare. Just remember Dativ: Minuten, Tagen, Jahren.' },
+      'ab':         { g: { segA: 360, segB: 548, segO: 1, p1x: 360, p1O: 1, openO: 1, openX: 552 }, lab: ['ab Montag', 440], de: '<b>Ab</b> Montag gehe ich ins Fitnessstudio.', ru: 'From Monday on I\'m going to the gym.', c: 'Dativ', com: 'From this point on. No end in sight. Like a gym membership bought in January.' },
+      'bis':        { g: { segA: 300, segB: 450, segO: 1, stopX: 450, stopO: 1 }, lab: ['bis 18 Uhr', 375], de: 'Ich arbeite <b>bis</b> 18 Uhr.', ru: 'I work until 6 p.m.', c: 'Akkusativ', com: 'A stop line. After that it\'s not your shift. With an article it becomes bis zum: bis zum Freitag.' },
+      'von … bis':  { g: { segA: 180, segB: 420, segO: 1, p1x: 180, p1O: 1, p2x: 420, p2O: 1 }, lab: ['von 9 bis 17 Uhr', 300], de: 'Die Praxis ist <b>von</b> 9 <b>bis</b> 17 Uhr geöffnet.', ru: 'The doctor\'s office is open from 9 to 5.', c: 'Dativ', com: 'A frame on both sides. Calling at 17:05 is pointless. Tested.' },
+      'nach':       { g: { evA: 200, evB: 340, evO: 1, p1x: 430, p1O: 1 }, ev: 'das Essen', lab: ['nach dem Essen', 430], de: '<b>Nach</b> dem Essen gehen wir spazieren.', ru: 'After the meal we\'re going for a walk.', c: 'Dativ', com: 'First the event, then you. Nach Berlin is about the road, that has nothing to do with time.' },
+      'während':    { g: { evA: 170, evB: 430, evO: 1, segA: 170, segB: 430, segO: 1 }, ev: 'der Film', lab: ['während des Films', 300], de: '<b>Während</b> des Films schläft mein Vater.', ru: 'My father sleeps during the film.', c: 'Genitiv', com: 'At the same time as the event. Genitiv: des Films. In conversation many people say dem Film and survive. On the exam it\'s des.' },
+      'zwischen':   { g: { p1x: 240, p1O: 1, p2x: 360, p2O: 1, segA: 240, segB: 360, segO: .45 }, lab: ['zwischen 12 und 13 Uhr', 300], de: 'Ich rufe Sie <b>zwischen</b> 12 und 13 Uhr an.', ru: 'I\'ll call you between 12 and 1.', c: 'Dativ', com: 'A window between two points. A German Handwerker says it too. He shows up at 15:40.' }
     };
     const BASE = { segA: 300, segB: 300, segO: 0, p1x: 300, p1O: 0, p2x: 300, p2O: 0, arrX: 300, arrO: 0, evA: 300, evB: 300, evO: 0, pulseO: 0, stopX: 300, stopO: 0, openX: 552, openO: 0, labX: 300 };
     const E = { seg: $('#tlSeg'), p1: $('#tlP1'), p2: $('#tlP2'), arr: $('#tlArr'), ev: $('#tlEv'), evT: $('#tlEvT'), pulse: $('#tlPulse'), stop: $('#tlStop'), open: $('#tlOpen'), lab: $('#tlLab') };
@@ -1110,14 +1210,14 @@ button{font:inherit;color:inherit}
   /* ---------- quiz ---------- */
   (() => {
     const Q = [
-      { s: 'Wir treffen uns ___ Freitag.', ru: 'We\'re meeting on Friday.', o: ['am', 'im', 'um'], a: 0, ok: 'A day is a calendar page. Am.', no: 'Friday is a day. A day takes am. Always.' },
-      { s: 'Der Deutschkurs beginnt ___ 18 Uhr.', ru: 'The course starts at 6 p.m.', o: ['am', 'um', 'im'], a: 1, ok: 'Exact time takes um. The hand goes around.', no: '18 Uhr is a point on the clock face. So it\'s um.' },
-      { s: '___ Sommer fahren wir an die Ostsee.', ru: 'In the summer we go to the Baltic Sea.', o: ['Am', 'Um', 'Im'], a: 2, ok: 'A season is a room. Im Sommer.', no: 'A season is a room, and you\'re inside. Im Sommer.' },
-      { s: 'Ich lerne ___ zwei Jahren Deutsch.', ru: 'I\'ve been learning German for two years.', o: ['seit', 'vor', 'für'], a: 0, ok: 'You\'re still learning, so it\'s seit. And the verb is in Präsens.', no: 'Still learning? Then it\'s seit. Vor means “ago,” the event is already over.' },
-      { s: 'Wir sind ___ zwei Jahren nach Köln gezogen.', ru: 'We moved to Cologne two years ago.', o: ['seit', 'in', 'vor'], a: 2, ok: 'You moved and that was that, the event is in the past. Vor.', no: 'The move is over. Two years ago is vor zwei Jahren.' },
-      { s: '___ der Nacht kann ich nicht schlafen.', ru: 'I can\'t sleep at night.', o: ['Am', 'In', 'Um'], a: 1, ok: 'You remembered the exception. Respect.', no: 'Night is the exception. In der Nacht. Make your peace with it.' },
-      { s: 'Der Zug kommt ___ zehn Minuten.', ru: 'The train is coming in ten minutes.', o: ['in', 'nach', 'durch'], a: 0, ok: 'In = in. All correct.', no: 'In ten minutes is simply in. Durch means through.' },
-      { s: '___ nächster Woche ist die Praxis wieder geöffnet.', ru: 'Starting next week the doctor\'s office is open again.', o: ['Seit', 'Ab', 'Vor'], a: 1, ok: 'From this point onward: ab.', no: 'The week hasn\'t started yet. Seit only runs from the past. You need ab.' }
+      { s: 'Wir treffen uns ___ Freitag.', ru: 'We\'re meeting on Friday.', o: ['am', 'im', 'um'], a: 0, ok: 'A day is a page of the calendar. Am.', no: 'Friday is a day. A day takes am. Always.' },
+      { s: 'Der Deutschkurs beginnt ___ 18 Uhr.', ru: 'The German course starts at 6 p.m.', o: ['am', 'um', 'im'], a: 1, ok: 'Exact time takes um. The hand goes around.', no: '18 Uhr is a point on the clock face. So it\'s um.' },
+      { s: '___ Sommer fahren wir an die Ostsee.', ru: 'In summer we go to the Baltic Sea.', o: ['Am', 'Um', 'Im'], a: 2, ok: 'A season is a room. Im Sommer.', no: 'A season is a room and you\'re inside. Im Sommer.' },
+      { s: 'Ich lerne ___ zwei Jahren Deutsch.', ru: 'I\'ve been learning German for two years.', o: ['seit', 'vor', 'für'], a: 0, ok: 'Still learning, so it\'s seit. And the verb is in Präsens.', no: 'Still learning? Then it\'s seit. Vor means “ago”, that event is over.' },
+      { s: 'Wir sind ___ zwei Jahren nach Köln gezogen.', ru: 'We moved to Cologne two years ago.', o: ['seit', 'in', 'vor'], a: 2, ok: 'You moved and that\'s it, the event is in the past. Vor.', no: 'The move is over. Two years ago is vor zwei Jahren.' },
+      { s: '___ der Nacht kann ich nicht schlafen.', ru: 'I can\'t sleep at night.', o: ['Am', 'In', 'Um'], a: 1, ok: 'You remembered the exception. Respect.', no: 'Night is the exception. In der Nacht. Make peace with it.' },
+      { s: 'Der Zug kommt ___ zehn Minuten.', ru: 'The train is coming in ten minutes.', o: ['in', 'nach', 'durch'], a: 0, ok: 'Same in as in English. A free point.', no: 'In ten minutes is in zehn Minuten. Durch means through, like a forest.' },
+      { s: '___ nächster Woche ist die Praxis wieder geöffnet.', ru: 'The doctor\'s office is open again from next week on.', o: ['Seit', 'Ab', 'Vor'], a: 1, ok: 'From this point on: ab.', no: 'The week hasn\'t started yet. Seit only comes from the past. You need ab.' }
     ];
     const box = $('#quiz'); let i = 0, score = 0;
     const draw = () => {
@@ -1143,10 +1243,10 @@ button{font:inherit;color:inherit}
       nx.onclick = () => { i++; draw(); }; box.appendChild(nx); nx.focus({ preventScroll: true });
     };
     const end = () => {
-      const msg = score === 8 ? 'Eight out of eight. You can draw this nesting doll for others now.' : score >= 5 ? 'Not bad. Reread night and seit. The rest is holding.' : 'No big deal. Flip through the nesting doll once more and start over.';
+      const msg = score === 8 ? 'Eight out of eight. You can draw this nesting doll for others now.' : score >= 5 ? 'Not bad. Reread the night and seit. The rest holds.' : 'No big deal. Flip through the nesting doll once more and try again.';
       box.innerHTML = `<div class="q-end"><p class="eyebrow">Result</p><div class="q-score">${score}<small> / ${Q.length}</small></div>
         <p style="margin:0;font-size:var(--t-base)">${msg}</p>
-        <a class="btn btn--wide" href="#matreshka">Flip through the nesting doll again <span class="arr">→</span></a>
+        <a class="btn btn--wide" href="#matreshka">Back to the nesting doll <span class="arr">→</span></a>
         <button class="replay show" id="qAgain" style="justify-self:start">↺ Take it again</button></div>`;
       $('#qAgain').onclick = () => { i = 0; score = 0; draw(); };
       if (score >= 6 && window.__confetti) window.__confetti();
@@ -1188,11 +1288,11 @@ button{font:inherit;color:inherit}
     const range = $('#dRange'), sky = $('#sky');
     const W = ['zwölf', 'eins', 'zwei', 'drei', 'vier', 'fünf', 'sechs', 'sieben', 'acht', 'neun', 'zehn', 'elf'];
     const PARTS = [
-      { k: 'Morgen', a: 5, b: 9, say: 'am Morgen', ru: 'in the morning', go: 34, com: 'am Morgen. Not to be confused with morgen, tomorrow. Tomorrow morning is morgen früh. Otherwise it\'d be morgen am Morgen.' },
-      { k: 'Vormittag', a: 9, b: 12, say: 'am Vormittag', ru: 'before noon', go: 42, com: 'am Vormittag. Before noon. Germans have a separate word for that. They have a separate word for everything.' },
-      { k: 'Mittag', a: 12, b: 14, say: 'am Mittag', ru: 'at midday', go: 50, com: 'am Mittag. Midday. Best not to call the Amt right now.' },
-      { k: 'Nachmittag', a: 14, b: 18, say: 'am Nachmittag', ru: 'in the afternoon', go: 62, com: 'am Nachmittag. Afternoon. In its mind the office is already on Feierabend.' },
-      { k: 'Abend', a: 18, b: 22, say: 'am Abend', ru: 'in the evening', go: 78, com: 'am Abend. Evening. The actual Feierabend.' },
+      { k: 'Morgen', a: 5, b: 9, say: 'am Morgen', ru: 'in the morning', go: 34, com: 'am Morgen. Don\'t mix it up with morgen, tomorrow. Tomorrow morning is morgen früh, never morgen am Morgen.' },
+      { k: 'Vormittag', a: 9, b: 12, say: 'am Vormittag', ru: 'before noon', go: 42, com: 'am Vormittag. Before lunch. Germans have a separate word for that. They have a separate word for everything.' },
+      { k: 'Mittag', a: 12, b: 14, say: 'am Mittag', ru: 'at noon', go: 50, com: 'am Mittag. Lunch. Best not to call the Amt right now.' },
+      { k: 'Nachmittag', a: 14, b: 18, say: 'am Nachmittag', ru: 'in the afternoon', go: 62, com: 'am Nachmittag. After lunch. The office is already in Feierabend mode.' },
+      { k: 'Abend', a: 18, b: 22, say: 'am Abend', ru: 'in the evening', go: 78, com: 'am Abend. Evening. Feierabend, the real thing.' },
       { k: 'Nacht', a: 22, b: 29, say: 'in der Nacht', ru: 'at night', go: 93, com: 'in der Nacht. The exception. Remember the nesting doll? Night isn\'t a page, it\'s a room. A dark one.' }
     ];
     const partAt = t => PARTS.find(p => (t >= p.a && t < p.b) || (t + 24 >= p.a && t + 24 < p.b)) || PARTS[5];
@@ -1221,7 +1321,7 @@ button{font:inherit;color:inherit}
       E.win.setAttribute('opacity', clamp(n * 1.4).toFixed(2));
       const hh = String(h).padStart(2, '0'), mm = String(m).padStart(2, '0');
       E.clock.textContent = `${hh}:${mm}`;
-      E.off.textContent = `Officially: um ${h}:${mm} Uhr`;
+      E.off.textContent = `Official: um ${h}:${mm} Uhr`;
       const w = x => W[x % 12];
       let say;
       if (m === 0) say = h === 0 ? 'um <b>Mitternacht</b>' : `um <b>${w(h)}</b>`;
@@ -1230,7 +1330,7 @@ button{font:inherit;color:inherit}
       else say = `um <b>Viertel vor ${w(h + 1)}</b>`;
       E.say.innerHTML = say; phrase = E.say.textContent;
       E.halb.classList.toggle('off2', m !== 30);
-      if (m === 30) E.halb.innerHTML = `<b>Halb ${w(h + 1)} = ${h % 12 || 12}:30.</b> Halfway TO ${['twelve','one','two','three','four','five','six','seven','eight','nine','ten','eleven'][(h + 1) % 12]}. Germans count toward the next hour. Everyone at the club slipped on this one.`;
+      if (m === 30) E.halb.innerHTML = `<b>Halb ${w(h + 1)} = ${h % 12 || 12}:30.</b> Halfway TO ${['twelve','one','two','three','four','five','six','seven','eight','nine','ten','eleven'][(h + 1) % 12]}. Germans count toward the next hour. Everyone in the club slipped on this one.`;
       const p = partAt(t);
       if (p !== lastPart) {
         lastPart = p;
@@ -1308,6 +1408,131 @@ button{font:inherit;color:inherit}
     requestAnimationFrame(f);
   };
 
+})();
+</script>
+<script data-polish>
+(function(){
+  var still = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  function $(s, r){ return (r || document).querySelector(s); }
+  function $$(s, r){ return Array.prototype.slice.call((r || document).querySelectorAll(s)); }
+  var MON = ['Januar','Februar','M\u00e4rz','April','Mai','Juni','Juli','August','September','Oktober','November','Dezember'];
+  var DAY = ['Montag','Dienstag','Mittwoch','Donnerstag','Freitag','Samstag','Sonntag'];
+  var move = function(){ return !still && window.gsap && window.ScrollTrigger; };
+
+  /* dial: month ring, day ring, clock. The small window reads im, am; the hand reads um */
+  function dial(){
+    var box = $('#dial'); if(!box) return;
+    var span = function(t, i){ return '<span style="--n:' + i + '">' + t + '</span>'; }, tick = '';
+    for(var i = 0; i < 12; i++) tick += '<i style="--n:' + i + '"' + (i % 3 ? '' : ' class="q"') + '></i>';
+    box.innerHTML = '<div class="disc m">' + MON.map(function(m, i){ return span(m.slice(0, 3), i); }).join('') + '</div><div class="disc d">' + DAY.map(function(d, i){ return span(d.slice(0, 2), i); }).join('') + '</div><div class="disc c">' + tick + '<b class="hd n"></b><b class="hd h"></b></div><div class="win"></div>';
+    var m = $('.m', box), d = $('.d', box), c = $('.c', box), hh = $('.hd.h', box), hn = $('.hd.n', box), what = $$('.legend .what'), sent = $('.hero-sent');
+    var A = {m:4, d:0, h:8};
+    /* words that follow the dial */
+    function word(el, val){ var n = el && el.lastChild; if(!n) return null; var s = document.createElement('span'); s.className = 'swp'; s.textContent = val; el.replaceChild(s, n); return s; }
+    var w = [word(what[0], MON[4]), word(what[1], DAY[0]), word(what[2], '8 Uhr')], sd, sh;
+    if(sent) $$('u', sent).forEach(function(u, k){
+      var n = u.nextSibling, t = n ? n.data : '', cut = k ? '8 Uhr' : 'Montag', at = t.indexOf(cut); if(at < 0) return;
+      var s = document.createElement('span'), tail = document.createTextNode(t.slice(at + cut.length)); s.className = 'swp'; s.textContent = cut; n.data = t.slice(0, at);
+      n.parentNode.insertBefore(s, n.nextSibling); s.parentNode.insertBefore(tail, s.nextSibling); if(k) sh = s; else sd = s;
+    });
+    function mark(){ $$('span', m).forEach(function(s, i){ s.classList.toggle('on', i === (A.m % 12)); }); $$('span', d).forEach(function(s, i){ s.classList.toggle('on', i === (A.d % 7)); }); }
+    function put(list, val){ list.forEach(function(e){ if(!e) return; if(!move()){ e.textContent = val; return; } gsap.timeline().to(e, {yPercent:-60, opacity:0, duration:.14, ease:'power2.in'}).add(function(){ e.textContent = val; }).fromTo(e, {yPercent:70, opacity:0}, {yPercent:0, opacity:1, duration:.4, ease:'back.out(2)'}); }); }
+    var M = function(){ return -A.m*30; }, D = function(){ return -A.d*360/7; };
+    mark();
+    if(!move()){ m.style.transform = 'rotate(' + M() + 'deg)'; }
+    else {
+      document.documentElement.classList.add('dial-on');
+      gsap.set(m, {rotation:M()});
+      /* one scene: discs land like a stack of coins, spin and stop at Mai, Mo, 8 */
+      var tl = gsap.timeline({defaults:{ease:'power4.out'}});
+      tl.from('.hero-word span', {yPercent:60, opacity:0, duration:.7, stagger:.09, clearProps:'transform,opacity'}, 0)
+        .from(m, {scale:1.25, opacity:0, duration:.5, clearProps:'opacity'}, .05).from(d, {scale:1.5, opacity:0, duration:.45, clearProps:'opacity'}, .2).from(c, {scale:1.8, opacity:0, duration:.4, clearProps:'opacity'}, .32)
+        .fromTo(m, {rotation:M() - 210}, {rotation:M(), duration:1.25}, .1).fromTo(d, {rotation:230}, {rotation:0, duration:1.25}, .2)
+        .fromTo(hn, {rotation:-720}, {rotation:0, duration:1.4}, .3).fromTo(hh, {rotation:60}, {rotation:240, duration:1.4}, .3)
+        .from('.win', {yPercent:-60, opacity:0, duration:.4, ease:'back.out(1.8)'}, .75);
+    }
+    /* press a disc: it clicks one step on, the preposition stays */
+    function press(el, f){ el.addEventListener('click', function(){ f(); mark(); if(move()) gsap.fromTo('.win', {y:-3}, {y:0, duration:.5, ease:'elastic.out(1,.4)'}); }); }
+    function turn(el, to){ if(move()) gsap.to(el, {rotation:to, duration:.7, ease:'back.out(2.2)', overwrite:'auto'}); else el.style.transform = 'rotate(' + to + 'deg)'; }
+    press(m, function(){ A.m++; turn(m, M()); put([w[0]], MON[A.m % 12]); });
+    press(d, function(){ A.d++; turn(d, D()); put([w[1], sd], DAY[A.d % 7]); });
+    press(c, function(){ A.h++; turn(hh, A.h*30); if(move()) gsap.fromTo(hn, {rotation:0}, {rotation:360, duration:.7, ease:'power2.inOut'}); put([w[2], sh], ((A.h - 1) % 12 + 1) + ' Uhr'); });
+  }
+
+  /* red pencil circles the next level each time a sheet opens */
+  function pencil(){
+    var st = $('#stage'); if(!st) return;
+    $$('[data-target]', st).forEach(function(t){
+      t.insertAdjacentHTML('beforeend', '<svg class="ring-p" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><path pathLength="1" d="M22 12C50 -2 96 6 98 46C100 86 66 101 40 98C8 95 -3 62 4 36C10 14 40 1 74 8"/></svg>');
+      if(!move()) return;
+      var p = $('path', t), sc = t.closest('.scene');
+      var draw = function(){ gsap.fromTo(p, {strokeDashoffset:1}, {strokeDashoffset:0, duration:.75, delay:.95, ease:'power2.inOut', overwrite:true}); };
+      var was = sc.classList.contains('is-active');
+      if(was){ gsap.set(p, {strokeDashoffset:1}); ScrollTrigger.create({trigger:st, start:'top 65%', once:true, onEnter:draw}); }
+      new MutationObserver(function(){ var on = sc.classList.contains('is-active'); if(on && !was){ gsap.set(p, {strokeDashoffset:1}); draw(); } was = on; }).observe(sc, {attributes:true, attributeFilter:['class']});
+    });
+  }
+
+  function orbitSize(){
+    var t = $('.t-um'), o = $('.orb', t); if(!o) return;
+    var r = t.getBoundingClientRect(), W = 520, H = 650, k = Math.max(r.width/W, r.height/H), y = 256*k + (r.height - H*k)*.22;
+    o.style.setProperty('--cy', y + 'px'); o._r = 208*k; o.style.setProperty('--oy', -o._r + 'px');
+  }
+
+  function scroll(){
+    if(!move()) return;
+    gsap.registerPlugin(ScrollTrigger); ScrollTrigger.config({ignoreMobileResize:true});
+    var on = function(t, start){ return {trigger:t, start:start || 'top 78%', once:true}; };
+
+    [['#tk1', 0, -30], ['#tk2', -34, -6]].forEach(function(r){ if($(r[0])) gsap.fromTo(r[0], {xPercent:r[1]}, {xPercent:r[2], ease:'none', scrollTrigger:{trigger:'.ticker', start:'top bottom', end:'bottom top', scrub:.4}}); });
+    $$('main .panel').forEach(function(p, i){ if(!i || p.getBoundingClientRect().top < innerHeight) return; gsap.from(p, {y:44, rotation:i % 2 ? .7 : -.7, transformOrigin:'50% 0', duration:.7, ease:'power3.out', clearProps:'transform', scrollTrigger:on(p, 'top 94%')}); });
+
+    /* im: the word walks into the arcade. am: sheets are torn down to Monday. um: the tag runs round the rim */
+    var walk = $('.walk');
+    if(walk){
+      gsap.fromTo(walk, {scale:1.05, yPercent:26}, {scale:.34, yPercent:0, ease:'none', scrollTrigger:{trigger:'.t-im', start:'top 72%', end:'bottom 82%', scrub:.6}});
+      gsap.fromTo('.t-im img', {scale:1}, {scale:1.22, ease:'none', scrollTrigger:{trigger:'.t-im', start:'top bottom', end:'bottom top', scrub:true}});
+    }
+    var pad = $('.pad'), order = pad ? $$('.sheet', pad).reverse() : [];
+    if(pad && order.length === 4){
+      var top = 0; gsap.set(order, {visibility:'visible'});
+      var tear = function(){
+        var s = order[0]; order.push(order.shift());
+        return gsap.timeline().to(s, {rotationX:-38, y:4, duration:.22, ease:'power2.in'}).to(s, {rotationX:-20, rotation:15, x:46, y:170, opacity:0, duration:.55, ease:'power1.in'})
+          .add(function(){ pad.insertBefore(s, pad.firstChild); gsap.set(s, {clearProps:'transform,opacity'}); gsap.set(s, {visibility:'visible'}); });
+      };
+      ScrollTrigger.create({trigger:'.t-am', start:'top 52%', once:true, onEnter:function(){ tear(); }});
+      $('.t-am').addEventListener('click', function(){ if(pad._t && pad._t.isActive()) return; pad._t = tear(); });
+    }
+    var orb = $('.orb'), tag = $('.orb .tw');
+    if(tag){
+      var o = {a:-90}, run = function(){ gsap.fromTo(o, {a:-90}, {a:270, duration:3.2, ease:'power1.inOut', overwrite:true, onUpdate:function(){ var x = o.a*Math.PI/180; orb.style.setProperty('--ox', Math.cos(x)*orb._r + 'px'); orb.style.setProperty('--oy', Math.sin(x)*orb._r + 'px'); }}); };
+      ScrollTrigger.create({trigger:'.t-um', start:'top 60%', once:true, onEnter:run}); $('.t-um').addEventListener('click', run);
+    }
+
+    /* paper tag on the window swings when the part of the day changes */
+    var lab = $('#skyLab'); if(lab) new MutationObserver(function(){ gsap.fromTo(lab, {rotation:-9}, {rotation:-1.5, duration:.9, ease:'elastic.out(1,.4)', overwrite:true}); }).observe(lab, {childList:true});
+
+    var n = $('.counter b'); if(n){ var v = {n:0}; gsap.to(v, {n:+n.textContent, duration:1, ease:'steps(8)', onUpdate:function(){ n.textContent = Math.round(v.n); }, scrollTrigger:on('.counter')}); }
+    $$('.acc').forEach(function(a, i){
+      gsap.from(a, {x:-18, opacity:0, duration:.45, delay:i % 4*.05, ease:'power3.out', clearProps:'transform,opacity', scrollTrigger:on(a, 'top 92%')});
+      a.addEventListener('toggle', function(){ if(!a.open) return; ScrollTrigger.refresh(); gsap.fromTo($$('.bad span', a), {'--sw':'0%'}, {'--sw':'100%', duration:.5, delay:.15, ease:'power2.inOut'}); gsap.from($$('.good', a), {y:12, opacity:0, duration:.4, delay:.45, stagger:.08, ease:'power3.out'}); });
+    });
+    $$('.stage-c').forEach(function(c){ gsap.from($$('.pill', c), {y:16, opacity:0, duration:.4, stagger:.045, ease:'back.out(1.6)', clearProps:'transform,opacity', scrollTrigger:on(c)}); });
+
+    /* test: the answered question is torn off like a day */
+    var q = $('#quiz');
+    if(q) q.addEventListener('click', function(e){
+      var b = e.target.closest('button.btn--wide, #qAgain'); if(!b) return;
+      var c = q.cloneNode(true); c.removeAttribute('id'); $$('[id]', c).forEach(function(x){ x.removeAttribute('id'); }); c.setAttribute('aria-hidden', 'true'); c.inert = true; c.classList.add('torn'); q.parentNode.appendChild(c);
+      gsap.timeline({onComplete:function(){ c.remove(); }}).to(c, {rotationX:-24, duration:.2, ease:'power2.in'}).to(c, {rotation:11, rotationX:-8, x:60, y:260, opacity:0, duration:.5, ease:'power1.in'});
+      gsap.fromTo(q, {scale:.985}, {scale:1, duration:.4, ease:'power2.out', clearProps:'transform'});
+    }, true);
+
+    window.addEventListener('load', function(){ ScrollTrigger.refresh(); });
+  }
+  function init(){ [dial, pencil, orbitSize, scroll].forEach(function(f){ try{ f(); }catch(e){ if(window.console) console.warn(e); } }); window.addEventListener('resize', orbitSize); }
+  if(document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init); else init();
 })();
 </script>
 </body>

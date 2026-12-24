@@ -3,12 +3,11 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Konjunktiv I in plain English</title>
-<meta name="description" content="Konjunktiv I in German: how to build it, where it lives and how to pass on other people's words. A guide with animations, trainers and a quiz.">
+<title>Konjunktiv I for humans</title>
+<meta name="description" content="Konjunktiv I in German: how to build it, where it lives and how to report other people's words. A guide with animations, drills and a test.">
 <link rel="icon" href="media/favicon.png">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Sofia+Sans+Extra+Condensed:wght@800;900&family=Unbounded:wght@300;400;500;600&family=Mr+Dafoe&display=swap">
+<script defer src="assets/gsap-bundle.min.js"></script>
+<link rel="stylesheet" href="../_fonts/58c72b8564.css">
 <style>
 :root{
   color-scheme:dark;
@@ -576,6 +575,167 @@ button{font:inherit;color:inherit}
   .script{clip-path:none}
 }
 </style>
+<style data-polish>
+/* --- type: nothing below 12px, small red words readable on black --- */
+:root{--rt:#FF5140}
+body{font-size:14px}
+.lead,.hero-sub{font-size:15px}
+.eyebrow,.tag,.small,.pill,.btn.sm,.tab,.leaves li b,.leaves li span,.vs,.steps li::before,.bcard .p,.legend,.cmp-row .n,.chip,.sc-side .t,.hint,.row .t,.badge,.news-top,.news-note,.tl-card .head,.tl-forms small,.foot,.relay-cap,.lcap{font-size:12px}
+.eyebrow,.hint,.badge,.tl-card .head,.tl-forms small{letter-spacing:.08em}
+.tl-card .head,.tl-forms small{line-height:1.3}
+.pill{height:32px}.chip{height:34px}.tab{height:44px;padding:0 16px}
+.cell p,.tf-cap{font-size:13px}.cell .ex{font-size:14px}
+.leaves li span,.result b,.bubble em,.cmp-row .s em,.q .qt .gap,.row.chg .f,.mrow em{color:var(--rt)}
+.punch .dim{color:#8D8E99}
+.row .t{color:var(--mute)}
+[data-fit],[data-fit] *{transition:none!important}
+
+/* --- flat colour: the curtain keeps the drama, the cards stay calm --- */
+.rc,.bcard.k{background:#CF0D01;box-shadow:none}
+.glow::before{display:none}
+.band{background:#8F0C04}
+.top.solid,.score,.sticky,.bubble{backdrop-filter:none;-webkit-backdrop-filter:none}
+.top.solid,.score{background:var(--bg2)}
+.bubble{background:#120a0a}
+.btn{background:#111012}
+.btn:hover{background:#1f1c20}
+.tl-dot{box-shadow:0 0 0 6px rgba(235,14,0,.25)}
+.tl-line::before{background:var(--dim)}
+.tl-node{padding-top:18px;gap:22px;min-width:60px}
+.track{animation-duration:44s}
+
+/* --- phone: every tab in view --- */
+.tabs{flex-wrap:wrap;overflow:visible}
+@media (max-width:480px){.tab{padding:0 13px}.sc-side{padding:16px 14px}.scmp{height:250px}}
+
+/* --- news line: ist is struck out once, sei stays --- */
+.swapw .o{opacity:0;animation:none}
+.swapw .n{opacity:1;animation:none}
+.news-h mark::after{animation:none}
+.news.go .swapw .o{animation:strike 4s 1 both}
+.news.go .swapw .n{animation:newin 4s 1 both}
+.news.go .news-h mark::after{animation:circle 4s ease-in-out 1 both}
+.news{cursor:pointer}
+@keyframes newin{0%,40%{opacity:0;transform:translateY(-12px) rotate(-8deg)}50%,100%{opacity:1;transform:none}}
+@keyframes circle{0%,46%{clip-path:inset(0 100% 0 0)}58%,100%{clip-path:inset(-4px)}}
+
+/* --- relay: the journalist takes off the quotes and rebuilds the verb --- */
+.relay{padding:30px 8px 18px;cursor:pointer}
+.relay .path{animation:none}
+.relay .lbl{font-size:12px}.relay .sub{font-size:12px}
+.relay.own #relayMsg{display:none}
+.relay .rm rect{fill:#fff;transition:fill .3s}
+.relay .rm text{font:700 14px var(--body);text-anchor:middle;dominant-baseline:central;fill:#111}
+.relay .rm.k rect{fill:var(--red)}
+.relay .rm.k text{fill:#fff}
+.relay .rm .qm{fill:var(--rt);font-size:20px}
+.opt.ok{animation:okp .42s var(--ease)}
+@keyframes okp{45%{transform:scale(1.03)}}
+
+/* --- wide screen --- */
+@media (min-width:900px){
+  body{font-size:15px}.lead,.hero-sub{font-size:17px}
+  .narrow{max-width:900px}
+  .hero-sub{max-width:36em}
+  .cmp{grid-template-columns:repeat(3,1fr)}
+  .cmp-row{grid-template-columns:1fr;align-content:start}
+  .relay svg{max-width:640px;margin:0 auto}
+  .plist2,.q{padding:20px}
+}
+@media (max-width:480px){.screen{min-height:270px}.tf-cap{min-height:6.4em}}
+.band .punch{border-color:#fff}.band .punch .dim{color:#F3CFCB}
+.tri{overflow:visible}
+.news-h mark{margin-inline:.14em}
+
+/* ==== phone, texture, photo ==== */
+:root{--txp:url(media/tx-paper.webp);--dot:url(media/tx-half.webp);--cur:url(media/ph-curtain.webp);--paper:#F1EEE4;--torn:polygon(0 0,100% 0,100% calc(100% - 9px),94% calc(100% - 2px),88% calc(100% - 10px),80% calc(100% - 3px),71% calc(100% - 11px),63% calc(100% - 2px),54% calc(100% - 9px),46% calc(100% - 1px),37% calc(100% - 10px),29% calc(100% - 3px),20% calc(100% - 11px),11% calc(100% - 2px),5% calc(100% - 9px),0 calc(100% - 3px))}
+html,body{overflow-x:clip}
+body{font-size:15px}.lead,.hero-sub{font-size:15.500px}.sec{padding-block:72px}
+.eyebrow,.tag,.pill,.tab,.leaves li b,.leaves li span,.vs,.bcard .p,.legend,.cmp-row .n,.chip,.sc-side .t,.hint,.row .t,.badge,.news-top,.news-note,.tl-card .head,.tl-forms small,.foot,.relay-cap,.lcap,.aside,.cell p{font-size:13px}
+.leaves li b,.leaves li span,.sc-side .k,.bcard .p,.row .t,.tl-forms small{letter-spacing:0}
+.tab{height:48px}.btn.sm{min-height:48px}.opt{min-height:52px;font-size:14.500px;border-radius:8px}.expl{font-size:14px}
+
+/* first screen: the curtain opens, the microphone is waiting */
+.hero{background:#0A0A0B;padding-top:84px}
+.micph{position:absolute;left:0;top:0;width:100%;height:112%;object-fit:cover;object-position:58% 0;opacity:.86;z-index:0}
+.drape{position:absolute;top:0;bottom:0;width:20%;z-index:0;background:var(--cur) 0 0/100% 100%;transform-origin:0 0}
+.dl{left:0;box-shadow:12px 0 22px rgba(0,0,0,.75)}.dr{right:0;transform-origin:100% 0;background-position:100% 0;box-shadow:-12px 0 22px rgba(0,0,0,.75)}
+.drape::after{content:"";position:absolute;inset:0;background:#0A0A0B;opacity:.34}
+.pelmet{position:absolute;left:0;right:0;top:0;height:86px;z-index:0;background:var(--cur) 0 0/210px 300%;filter:drop-shadow(0 9px 8px rgba(0,0,0,.7));
+  -webkit-mask:linear-gradient(#000,#000) 0 0/100% 57px no-repeat,radial-gradient(ellipse 50% 100% at 50% 0,#000 98%,transparent) 0 56px/78px 30px repeat-x;mask:linear-gradient(#000,#000) 0 0/100% 57px no-repeat,radial-gradient(ellipse 50% 100% at 50% 0,#000 98%,transparent) 0 56px/78px 30px repeat-x}
+.spot{display:none}
+.hero-in{padding-bottom:28px}
+.tag{margin:12px 0 14px;font-weight:600;opacity:1}
+.hero-h{text-shadow:0 4px 0 rgba(0,0,0,.45)}.l2{-webkit-text-stroke-width:2.500px;text-shadow:none}
+.script{text-shadow:0 3px 0 #7A0801,0 10px 18px rgba(0,0,0,.7)}
+.bubble{margin:12px 0 16px;background:var(--txp) 0 0/256px,var(--paper);color:#141316;border:0;border-radius:16px 16px 16px 2px;padding:15px 18px;min-height:54px;font-size:17px;font-weight:500;box-shadow:0 18px 26px -10px #000}
+.bubble .who{color:#55535A}.bubble em{color:#C40B00}
+.hero-sub{margin-bottom:16px;line-height:1.5;font-weight:400}
+.hero .btn,.btn.red{background:var(--dot) 0 0,var(--red);border:0;border-radius:4px;font-size:14px;font-weight:600;box-shadow:0 5px 0 #7A0801,0 18px 20px -12px #000;transition:transform .16s,box-shadow .16s}
+.hero .btn{background:var(--red)}.hero .btn::before{opacity:.8}
+.hero .btn:active{transform:translateY(4px) scale(.985);box-shadow:0 1px 0 #7A0801}
+.pill{background:#0A0A0B;font-weight:500;padding:0 11px}.meta{gap:6px}
+.ticker{background:var(--paper);border:0;padding-block:10px}.track span{color:#141316;-webkit-text-stroke:0}
+
+/* news: a real stack of papers and a torn page */
+.nstack{position:relative;margin:30px 0 26px}
+.nph{position:absolute;right:-16px;top:-34px;width:82%;height:210px;object-fit:cover;filter:grayscale(1) contrast(1.15);clip-path:polygon(4% 6%,18% 0,40% 5%,63% 1%,82% 6%,100% 2%,100% 100%,0 100%)}
+.news{margin:0;top:0;padding:18px 18px 40px;border-radius:0;background:var(--txp) 0 0/256px,var(--paper);box-shadow:none;clip-path:var(--torn)}
+.nstack{padding-top:92px;filter:drop-shadow(0 18px 14px rgba(0,0,0,.65))}
+.news::after{content:"";display:block;height:44px;margin-top:14px;background:repeating-linear-gradient(#8F8B80 0 2px,transparent 2px 9px);width:58%;opacity:.55}
+.news-h{font-size:41px}.news-note{bottom:26px;border-radius:3px;padding:10px 12px;font-size:14px;rotate:-4deg}
+.news-top{font-size:13px;letter-spacing:.06em}
+
+/* red cards are printed, forms are theatre tickets */
+.rc{background:var(--dot) 0 0,#CF0D01}
+.bro{border-radius:10px}.bro.rc{padding-top:26px}
+.bro.gc{background:var(--txp) 0 0/256px,var(--paper);color:#141316;border:0}.bro.gc h3{color:#141316}
+.duo .bro{box-shadow:0 18px 24px -14px #000}.duo .bro:nth-child(1){rotate:-1deg}.duo .bro:nth-child(2){rotate:1.200deg}
+.sc-b{background:var(--txp) 0 0/256px,var(--paper);color:#141316}.scmp{border:0;border-radius:10px;box-shadow:0 18px 24px -14px #000}
+.panel{background:var(--bg2);border-radius:14px;box-shadow:0 22px 26px -18px #000}
+.leaves li{height:56px}.tree-body,.leaves,.branches{height:200px}
+.blocks{font-size:74px;height:92px}.blk{border-radius:4px;padding:8px 10px 3px}.blk.end{background:var(--txp) 0 0/256px,var(--paper)}.blk.e{background:var(--dot) 0 0,var(--red);box-shadow:0 5px 0 #7A0801}
+.blk.stem{box-shadow:0 5px 0 #000}.blk.end:not(.off){box-shadow:0 5px 0 #9B9686}
+.steps li{font-size:14.500px;border-radius:8px}
+.row .f{font-size:36px}.switch{min-height:48px;font-size:14px}
+.bcard{border-radius:4px;min-height:104px;padding:15px 14px 11px 20px}
+.bcard .f{font-size:46px}
+.bcard.k{background:var(--dot) 0 0,#CF0D01;-webkit-mask:radial-gradient(circle 7px at 0 50%,transparent 95%,#000) 0 0/51% 100% no-repeat,radial-gradient(circle 7px at 100% 50%,transparent 95%,#000) 100% 0/51% 100% no-repeat;mask:radial-gradient(circle 7px at 0 50%,transparent 95%,#000) 0 0/51% 100% no-repeat,radial-gradient(circle 7px at 100% 50%,transparent 95%,#000) 100% 0/51% 100% no-repeat;position:relative}
+.bcard.k::after{content:"";position:absolute;right:20px;top:8px;bottom:8px;border-right:2px dashed rgba(255,255,255,.5)}
+.formula.rc{border-radius:6px}.formula .v{font-size:42px}
+.msent{font-size:17px}
+.cell.rc{border-radius:6px;box-shadow:0 18px 24px -14px #000}.cell.rc:nth-of-type(odd){rotate:-.8deg}
+.cell.gc{background:var(--txp) 0 0/256px,var(--paper);color:#141316;padding:22px 20px 24px;border-radius:0;clip-path:var(--torn);padding-bottom:34px}
+.cell.gc .tr{color:#55535A}.cell.gc .ic svg{stroke:#C40B00}.cell .ex{font-size:15.500px}.cell.gc .de,.cell.gc b{color:#141316}
+.relay{padding-top:36px}.relay .rm rect{fill:var(--paper)}
+.screen{border-radius:22px/26px;border:10px solid #26232A;box-shadow:inset 0 0 0 2px #000,0 14px 18px -8px #000;padding:20px 16px;background:#08090C}
+.tf-sent{font-size:20px}
+.cmp-row{border-radius:8px}.cmp-row .s{font-size:16px}.badge{border-radius:3px}
+.aside{border-radius:4px;border:0;background:var(--txp) 0 0/256px,var(--paper);color:#141316;font-size:14px;rotate:.6deg;box-shadow:0 14px 18px -12px #000}
+.aside b,.aside .de{color:#141316}
+.punch{border-left:0;padding-left:0;font-size:clamp(42px,12.500vw,72px)}.punch::before{content:"\201E";display:block;height:.42em;font:900 2.200em/.62 var(--disp);color:var(--red)}
+.cheat .k{font-size:32px}.cheat .v{font-size:15px}
+.q{border-radius:10px}.q .qt{font-size:17px}
+.band{background:#5A0903 var(--cur) 50% 0/auto 100%;clip-path:polygon(0 14px,12% 4px,26% 16px,41% 3px,55% 13px,70% 2px,84% 15px,100% 5px,100% 100%,0 100%);margin-top:-14px}
+.band::before{content:"";position:absolute;inset:0;background:#3B0501;opacity:.5}
+.band .punch::before{color:#fff}
+
+@media (max-width:374px){.tag{font-size:12px}.bubble{font-size:15px}}
+@media (min-width:760px){
+  .hero{padding-top:110px}.micph{height:100%;object-position:50% 30%;opacity:.9}
+  .drape{width:19%}.pelmet{height:110px;background-size:380px 300%;-webkit-mask-size:100% 73px,120px 38px;mask-size:100% 73px,120px 38px;-webkit-mask-position:0 0,0 72px;mask-position:0 0,0 72px}
+  .hero-in .bubble{max-width:560px;font-size:20px}.hero-in .btn{width:auto;display:inline-flex;padding:0 44px}
+  .nph{right:0;height:300px;top:-20px;width:70%}.nstack{padding-top:170px}.news-h{font-size:58px}
+}
+#heroFx{display:none}
+.bro.gc .de,.bro.gc b{color:#141316}
+.punch::before{height:auto;line-height:.3;margin-bottom:.12em;font-size:1.9em;transform:translateY(-.3em)}
+.leaves li{padding-inline:10px}.leaves li b,.leaves li span{font-size:12px;letter-spacing:-.02em;white-space:nowrap}
+.eyebrow{line-height:1.25}
+.hero-sub{background:var(--bg);padding:11px 14px;margin-inline:-2px}
+@media (min-width:760px){.hero .bubble{margin-top:44px}.hero-sub{max-width:36em}}
+/* ==== end ==== */
+</style>
 </head>
 <body>
 
@@ -596,10 +756,10 @@ button{font:inherit;color:inherit}
     <li><a href="#story">Story</a></li>
     <li><a href="#brothers">Two brothers</a></li>
     <li><a href="#build">How to build it</a></li>
-    <li><a href="#bosses">Boss words</a></li>
+    <li><a href="#bosses">The boss words</a></li>
     <li><a href="#where">Where it lives</a></li>
     <li><a href="#rede">Reported speech</a></li>
-    <li><a href="#test">Quiz</a></li>
+    <li><a href="#test">Test</a></li>
   </ol>
 </nav>
 
@@ -607,7 +767,8 @@ button{font:inherit;color:inherit}
 
 <!-- ============ HERO ============ -->
 <section class="hero">
-  <div class="curtain" aria-hidden="true"></div>
+  <img class="micph" src="media/ph-mic.webp" alt="" aria-hidden="true" width="760" height="1014" decoding="async">
+  <div class="drape dl" aria-hidden="true"></div><div class="drape dr" aria-hidden="true"></div><div class="pelmet" aria-hidden="true"></div>
   <div class="spot" id="spot" aria-hidden="true"></div>
   <canvas id="heroFx" aria-hidden="true"></canvas>
   <div class="wrap hero-in">
@@ -618,9 +779,9 @@ button{font:inherit;color:inherit}
     </h1>
     <p class="script" aria-hidden="true">indirekte Rede</p>
     <div class="bubble" aria-live="off"><span class="who">Er sagt,</span> <span id="typed"></span><i class="caret"></i></div>
-    <p class="hero-sub">I'm breaking down the form Germans use to pass on other people's words. <b>As simply as I can.</b> Even a five-year-old will get it. Well, a five-year-old with B1.</p>
+    <p class="hero-sub">A guide to the form Germans use to report other people's words. <b>As simple as it gets.</b> Even a five-year-old will get it. Well, a five-year-old with B1.</p>
     <a class="btn" href="#story">Get it in 7 minutes</a>
-    <div class="meta"><span class="pill">B2–C1</span><span class="pill">7 minutes</span><span class="pill">Quiz at the end</span></div>
+    <div class="meta"><span class="pill">B2–C1</span><span class="pill">7 minutes</span><span class="pill">Test at the end</span></div>
   </div>
   <div class="ticker" aria-hidden="true"><div class="track" id="track"></div></div>
 </section>
@@ -631,18 +792,19 @@ button{font:inherit;color:inherit}
     <p class="eyebrow">Story</p>
     <h2 class="h" data-r>Sei? <span class="r">Where's ist?</span></h2>
     <div class="story" data-r>
-      <p>I'm in Austria. Morning. Coffee. I decide to read the news in German. Like a grown-up.</p>
+      <p>I'm in Austria. Morning. Coffee. I decide to read the news in German. Like an adult.</p>
       <p>The very first line.</p>
     </div>
+    <div class="nstack"><img class="nph" src="media/ph-news.webp" alt="" aria-hidden="true" width="700" height="467" loading="lazy" decoding="async">
     <figure class="news" data-r>
       <div class="news-top"><span>Nachrichten</span><span>07:30</span></div>
       <p class="news-h">Der Minister sagte, die Lage <mark class="swapw"><span class="o">ist</span><span class="n">sei</span></mark> stabil.</p>
       <div class="news-note">where's ist?!</div>
-    </figure>
+    </figure></div>
     <div class="story" data-r>
       <p>Sei? Where's ist? Who broke the verb?</p>
-      <p>I went digging. Turns out nobody broke anything. It's <b>Konjunktiv I</b>. The form Germans use to say: <b>don't look at me, I'm just passing it on.</b></p>
-      <p>I'll take it step by step. So you don't freeze over the news like I did.</p>
+      <p>I looked it up. Turns out no one broke anything. It's <b>Konjunktiv I</b>. The form Germans use to say: <b>I'm not lying, I'm just passing it on.</b></p>
+      <p>Let me take it step by step. So you don't freeze over the news like I did.</p>
     </div>
   </div>
 </section>
@@ -651,26 +813,26 @@ button{font:inherit;color:inherit}
 <section class="sec" id="brothers">
   <div class="bgword" aria-hidden="true" style="--t:60px">Brüder · Brüder</div>
   <div class="wrap narrow">
-    <p class="eyebrow">Who are these guys</p>
+    <p class="eyebrow">Who is this anyway</p>
     <h2 class="h" data-r>Two brothers</h2>
-    <div class="lead" data-r><p>Once upon a time there were two brothers. Konjunktiv I and Konjunktiv II. Same last name. Different personalities.</p></div>
+    <div class="lead" data-r><p>Once upon a time there were two brothers. Konjunktiv I and Konjunktiv II. Same last name. Different characters.</p></div>
     <div class="duo" data-stagger>
       <article class="bro rc" data-r>
-        <p class="role">Older · the reporter</p>
+        <p class="role">The elder · a reporter</p>
         <h3>Konjunktiv I</h3>
-        <p>Passes on what other people said. Dry. Neutral. No emotions. Grows out of <b>Präsens</b>.</p>
+        <p>Passes on what others said. Dry. Neutral. No emotions. Grows out of <b>Präsens</b>.</p>
       </article>
       <article class="bro gc" data-r>
-        <p class="role">Younger · the dreamer</p>
+        <p class="role">The younger · a dreamer</p>
         <h3>Konjunktiv II</h3>
-        <p>Lives in “what if.” <span class="de">Wenn ich reich wäre…</span> Grows out of <b>Präteritum</b>.</p>
+        <p>Lives in “if only”. <span class="de">Wenn ich reich wäre…</span> Grows out of <b>Präteritum</b>.</p>
       </article>
     </div>
 
-    <div class="scmp" id="scmp" role="slider" tabindex="0" aria-label="Konjunktiv I and II compared" aria-valuemin="0" aria-valuemax="100" aria-valuenow="50" data-r>
+    <div class="scmp" id="scmp" role="slider" tabindex="0" aria-label="Comparison of Konjunktiv I and II" aria-valuemin="0" aria-valuemax="100" aria-valuenow="50" data-r>
       <div class="sc-side sc-b">
         <span class="k">Konjunktiv II · the dreamer</span>
-        <div class="body"><span class="s">Wäre ich doch krank!</span><span class="t">If only I were sick. The dream before every exam.</span></div>
+        <div class="body"><span class="s">Wäre ich doch krank!</span><span class="t">If only I were sick. A dream before an exam.</span></div>
       </div>
       <div class="sc-side sc-a rc">
         <span class="k">Konjunktiv I · the reporter</span>
@@ -682,8 +844,8 @@ button{font:inherit;color:inherit}
 
     <div class="tree panel" id="tree" data-r>
       <div class="tabs" role="tablist" aria-label="Family of forms">
-        <button class="tab on" role="tab" aria-selected="true" data-k="1">Konjunktiv I family</button>
-        <button class="tab" role="tab" aria-selected="false" data-k="2">Konjunktiv II family</button>
+        <button class="tab on" role="tab" aria-selected="true" data-k="1">The Konjunktiv I family</button>
+        <button class="tab" role="tab" aria-selected="false" data-k="2">The Konjunktiv II family</button>
       </div>
       <div class="tree-body">
         <div class="root"><small>root</small><span id="treeRoot">Präsens</span></div>
@@ -697,19 +859,19 @@ button{font:inherit;color:inherit}
     </div>
 
     <div class="lead" data-r style="margin-top:26px">
-      <p>And this part is very important. <b>Time decides almost nothing here.</b> Präteritum Konjunktiv can talk about now and even about tomorrow. Like English “if I had time tomorrow.”</p>
-      <p>The point isn't “when.” The point is where you stand on what you're saying.</p>
+      <p>And this is very important. <b>Time decides almost nothing here.</b> Präteritum Konjunktiv can talk about now and even about tomorrow, just like “if I had time tomorrow”.</p>
+      <p>The point isn't “when”. The point is how you feel about what you're saying.</p>
     </div>
-    <p class="punch" data-r>The second one dreams.<br>The first one retells.<br><span class="dim">Today is about the first.</span></p>
+    <p class="punch" data-r>The second one dreams.<br>The first one reports.<br><span class="dim">Today it's the first one's turn.</span></p>
   </div>
 </section>
 
 <!-- ============ BUILD ============ -->
 <section class="sec glow" id="build">
   <div class="wrap narrow">
-    <p class="eyebrow">Formation</p>
-    <h2 class="h" data-r>Build it<br>in 3 steps</h2>
-    <div class="lead" data-r><p>Konjunktiv I goes together like an IKEA cabinet. Only with no leftover screws. Pick a verb and watch.</p></div>
+    <p class="eyebrow">Building it</p>
+    <h2 class="h" data-r>Assembled<br>in 3 steps</h2>
+    <div class="lead" data-r><p>Konjunktiv I goes together like an IKEA wardrobe. Only without the spare screws. Pick a verb and watch.</p></div>
 
     <div class="builder panel" id="builder" data-s="0" data-r>
       <div class="tabs" id="verbChips" role="tablist" aria-label="Verb"></div>
@@ -721,9 +883,9 @@ button{font:inherit;color:inherit}
         <div class="vs">in the indicative: <s id="bInd"></s></div>
       </div>
       <ol class="steps" id="bSteps">
-        <li><span><b>Stem.</b> Cut off -en. Like the tag on a new T-shirt.</span></li>
+        <li><span><b>The stem.</b> Cut off -en. Like the tag on a new T-shirt.</span></li>
         <li><span><b>Plus e.</b> One letter. That's the whole secret.</span></li>
-        <li><span><b>Ending.</b> For du it's -st. For er, nothing. Done.</span></li>
+        <li><span><b>The ending.</b> For du it's -st. For er, nothing. Done.</span></li>
       </ol>
       <button class="btn sm" id="bReplay" type="button">Build it again</button>
     </div>
@@ -733,9 +895,9 @@ button{font:inherit;color:inherit}
 <!-- ============ VOWEL / TABLE ============ -->
 <section class="sec" id="table">
   <div class="wrap narrow">
-    <p class="eyebrow">The big trick</p>
+    <p class="eyebrow">The best part</p>
     <h2 class="h" data-r>The vowel<br><span class="r">stays put</span></h2>
-    <div class="lead" data-r><p>In the indicative, nehmen bounces like it's on a trampoline: du <b>nimmst</b>, er <b>nimmt</b>. In Konjunktiv I all is calm. No i. No umlauts. Flip the switch.</p></div>
+    <div class="lead" data-r><p>In the indicative nehmen bounces like on a trampoline: du <b>nimmst</b>, er <b>nimmt</b>. In Konjunktiv I all is calm. No i. No umlauts. Flip the switch.</p></div>
 
     <button class="switch" id="conjSwitch" role="switch" aria-checked="false" type="button" data-r>
       <span class="lbl on" data-l="0">Indikativ</span><span class="knob" aria-hidden="true"></span><span class="lbl" data-l="1">Konjunktiv I</span>
@@ -744,8 +906,8 @@ button{font:inherit;color:inherit}
 
     <div class="trap rc" data-r>
       <h3>Trap</h3>
-      <p>ich nehme, wir nehmen, sie nehmen look exactly like the regular indicative. A German can't tell whether you're retelling or claiming.</p>
-      <p><b>That's when you call the other brother, Konjunktiv II:</b> sie nähmen, sie hätten, sie würden nehmen.</p>
+      <p>ich nehme, wir nehmen, sie nehmen look the same as the plain indicative. A German can't tell if you're reporting or claiming it yourself.</p>
+      <p><b>That's when we call the younger brother, Konjunktiv II:</b> sie nähmen, sie hätten, sie würden nehmen.</p>
     </div>
   </div>
 </section>
@@ -754,14 +916,14 @@ button{font:inherit;color:inherit}
 <section class="sec glow" id="bosses">
   <div class="wrap narrow">
     <p class="eyebrow">Auxiliaries and modals</p>
-    <h2 class="h" data-r>Boss words</h2>
-    <div class="lead" data-r><p><b>sein</b> is the only one that differs from the indicative in every single person. That's why you see it in the news the most. You should know the other bosses by sight too.</p></div>
+    <h2 class="h" data-r>The boss words</h2>
+    <div class="lead" data-r><p><b>sein</b> is the only one that never matches the indicative, in any person. That's why you see it in the news most often. You should know the other bosses by sight too.</p></div>
     <div data-r>
       <div class="tabs" id="bossTabs" role="tablist" aria-label="Verb"></div>
       <div class="bgrid" id="bossGrid"></div>
       <div class="legend"><span><i style="background:var(--red)"></i>Konjunktiv I works</span><span><i style="background:var(--bg3);border:1px solid var(--line)"></i>same as the indicative → use K II</span></div>
     </div>
-    <p class="aside" data-r><b>seiest or seist?</b> Both are alive. seist sounds more modern. It's the one in the quiz below.</p>
+    <p class="aside" data-r><b>seiest or seist?</b> Both are alive. seist sounds more modern. It's the one in the test below.</p>
   </div>
 </section>
 
@@ -770,15 +932,15 @@ button{font:inherit;color:inherit}
   <div class="wrap narrow">
     <p class="eyebrow">Perfekt and Futur</p>
     <h2 class="h" data-r>Past<br>and future</h2>
-    <div class="lead" data-r><p>Good news. There are no new words. You take the bosses you already know, <b>habe, sei, werde</b>, and glue as usual.</p></div>
+    <div class="lead" data-r><p>Good news. No new words. You take the bosses you already know, <b>habe, sei, werde</b>, and attach them as usual.</p></div>
     <div class="formulas" data-stagger>
       <div class="formula rc" data-r><div class="k">Perfekt Konjunktiv</div><div class="v">habe / sei<br>+ Partizip II</div></div>
       <div class="formula rc" data-r><div class="k">Futur I Konjunktiv</div><div class="v">werde<br>+ Infinitiv</div></div>
     </div>
     <div class="morphs panel" id="morphs" data-r>
-      <div class="mrow"><div class="msent">Er <span class="slot" data-a="hat" data-b="habe"></span> das Buch gelesen.</div><span class="mtag" data-a="Indikativ" data-b="Konjunktiv I · he says he read it">Indikativ</span></div>
+      <div class="mrow"><div class="msent">Er <span class="slot" data-a="hat" data-b="habe"></span> das Buch gelesen.</div><span class="mtag" data-a="Indikativ" data-b="Konjunktiv I · he read it, he says">Indikativ</span></div>
       <div class="mrow"><div class="msent">Sie <span class="slot" data-a="ist" data-b="sei"></span> nach Hause gegangen.</div><span class="mtag" data-a="Indikativ" data-b="Konjunktiv I · they say she left">Indikativ</span></div>
-      <div class="mrow"><div class="msent">Er <span class="slot" data-a="wird" data-b="werde"></span> morgen kommen.</div><span class="mtag" data-a="Indikativ" data-b="Konjunktiv I · he said he'd come">Indikativ</span></div>
+      <div class="mrow"><div class="msent">Er <span class="slot" data-a="wird" data-b="werde"></span> morgen kommen.</div><span class="mtag" data-a="Indikativ" data-b="Konjunktiv I · he promised to come">Indikativ</span></div>
     </div>
     <p class="aside" data-r><b>Futur II:</b> <span class="de">du werdest gelesen haben.</span> If you ever need it, write to me. I honestly want to know where.</p>
   </div>
@@ -789,22 +951,22 @@ button{font:inherit;color:inherit}
   <div class="bgword" aria-hidden="true" style="--t:30px">überall · überall</div>
   <div class="wrap">
     <p class="eyebrow">Usage · part 1</p>
-    <h2 class="h" data-r>Home of<br>Konjunktiv I</h2>
-    <div class="lead" data-r><p>Its main address is the news. But there are six more. It's rarely in, but its name is on the door.</p></div>
+    <h2 class="h" data-r>Where<br>Konjunktiv I lives</h2>
+    <div class="lead" data-r><p>Its main apartment is in the news. But it has six more addresses. It's rarely there, but it's registered.</p></div>
     <div class="grid6" data-stagger>
       <article class="cell rc" data-r>
         <div class="ic"><svg viewBox="0 0 24 24"><path d="M3 10v4h3l8 5V5L6 10H3z"/><path class="w" d="M17 9a4 4 0 0 1 0 6"/><path class="w w2" d="M19.5 6.5a8 8 0 0 1 0 11"/></svg></div>
         <h3>Slogans and toasts</h3>
         <p class="ex">Es lebe die Freiheit!</p>
         <p class="tr">Long live freedom!</p>
-        <p>English still has this one: long live, God save. Sounds like a wedding toast, only in German.</p>
+        <p>English has it too: long live, God save the King. No -s on the verb. Sounds like a wedding toast, only in German.</p>
       </article>
       <article class="cell gc" data-r>
         <div class="ic"><svg viewBox="0 0 24 24"><path d="M3 11h18a9 9 0 0 1-18 0z"/><path class="st" d="M8 7c0-2 2-2 2-4"/><path class="st st2" d="M13 7c0-2 2-2 2-4"/></svg></div>
         <h3>Recipes and instructions</h3>
         <p class="ex">Man nehme 1 Kilogramm Mehl.</p>
         <p class="tr">Take one kilogram of flour.</p>
-        <p>The style of Grandma's cookbook. Usually with man. People write more simply now, but you should recognize it.</p>
+        <p>Grandma's cookbook style. Usually with man. These days people write it more simply, but you should recognize it.</p>
       </article>
       <article class="cell rc" data-r>
         <svg class="tri" viewBox="0 0 200 120" aria-hidden="true">
@@ -815,18 +977,18 @@ button{font:inherit;color:inherit}
         <h3>Math</h3>
         <p class="ex">ABC sei ein gleichschenkliges Dreieck.</p>
         <p class="tr">Let ABC be an isosceles triangle.</p>
-        <p>The setup of a math problem. “Let it be” in German is sei.</p>
+        <p>The setup of a math problem. “Let … be” in German is sei.</p>
       </article>
       <article class="cell gc" data-r>
         <div class="ic"><svg viewBox="0 0 24 24"><path d="M12 3v18M6 21h12"/><g class="sw"><path d="M5 7h14"/><path d="M5 7l-3 6a3 3 0 0 0 6 0zM19 7l-3 6a3 3 0 0 0 6 0z"/></g></svg></div>
         <h3>Concession</h3>
         <p class="ex">…und sei er noch so groß</p>
-        <p class="tr">…be he ever so great</p>
-        <p>That's how Heine wrote. You won't write like that. But you have to recognize it in a text.</p>
+        <p class="tr">…however great he may be</p>
+        <p>The language of old books. You won't write like this. But you should recognize it in a text.</p>
       </article>
       <article class="cell rc" data-r>
         <div class="ic"><svg viewBox="0 0 24 24"><circle class="rg" cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1.5"/></svg></div>
-        <h3>Intention</h3>
+        <h3>Purpose</h3>
         <p class="ex">Er sprach lauter, damit man ihn besser höre.</p>
         <p class="tr">He spoke louder so that people could hear him better.</p>
         <p>The indicative works too: hörte. Konjunktiv sounds bookish.</p>
@@ -836,7 +998,7 @@ button{font:inherit;color:inherit}
         <h3>Classics</h3>
         <p class="ex">Edel sei der Mensch, hilfreich und gut.</p>
         <p class="tr">Let man be noble, helpful and good.</p>
-        <p>That's Goethe. A wish that's doable in theory. In practice, we'll see.</p>
+        <p>That's Goethe. A wish that is doable in theory. In practice, we'll see.</p>
       </article>
     </div>
   </div>
@@ -846,12 +1008,12 @@ button{font:inherit;color:inherit}
 <section class="sec" id="rede">
   <div class="bgword" aria-hidden="true" style="--t:40px">sagte · sagte</div>
   <div class="wrap narrow">
-    <p class="eyebrow">Usage · part 2 · the big one</p>
-    <h2 class="h" data-r>A game of<br><span class="r">telephone</span></h2>
-    <div class="lead" data-r><p>And this is why Konjunktiv I exists in the first place. You pass on someone else's words and basically say: <b>I didn't say it. Take it up with the author.</b></p></div>
+    <p class="eyebrow">Usage · part 2 · the main one</p>
+    <h2 class="h" data-r>The telephone<br><span class="r">game</span></h2>
+    <div class="lead" data-r><p>And here's why Konjunktiv I exists at all. You pass on someone else's words and sort of say: <b>I'm not the one who said it. Take it up with the author.</b></p></div>
 
     <div class="relay panel" id="relay" data-r>
-      <svg viewBox="0 0 340 150" aria-label="The minister says ist, the journalist reports sei, you read">
+      <svg viewBox="0 0 340 150" aria-label="The minister says ist, the journalist passes on sei, you read it">
         <path class="path" id="relayPath" d="M45 66 C 95 4, 125 4, 170 66 S 250 128, 295 66"/>
         <g class="node" id="rn1" transform="translate(45 66)"><circle r="26"/><g class="ic2" transform="translate(-12 -12)"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M6 11a6 6 0 0 0 12 0M12 17v4M9 21h6"/></g></g>
         <g class="node mid" id="rn2" transform="translate(170 66)"><circle r="26"/><g class="ic2" transform="translate(-12 -12)"><path d="M4 5h13v14H6a2 2 0 0 1-2-2z"/><path d="M17 8h3v9a2 2 0 0 1-2 2M7 9h7M7 12h7M7 15h4"/></g></g>
@@ -882,10 +1044,10 @@ button{font:inherit;color:inherit}
     <h3 class="qpart" data-r>Compare three sentences</h3>
     <div class="cmp" data-stagger>
       <div class="cmp-row" data-r><div class="s">Sie sagt: „Ich komme morgen.“</div><span class="badge g">Tape recorder</span><div class="n">Direct speech. A word-for-word quote.</div></div>
-      <div class="cmp-row" data-r><div class="s">Sie sagt, sie kommt morgen.</div><span class="badge g">Friend</span><div class="n">Reported, but in the indicative. That's how people retell things in the kitchen.</div></div>
-      <div class="cmp-row" data-r><div class="s">Sie sagt, sie <em>komme</em> morgen.</div><span class="badge">News</span><div class="n">Konjunktiv I. You're just passing it on. Neutral. You're Switzerland.</div></div>
+      <div class="cmp-row" data-r><div class="s">Sie sagt, sie kommt morgen.</div><span class="badge g">A friend</span><div class="n">Reported, but in the indicative. That's how people retell things in the kitchen.</div></div>
+      <div class="cmp-row" data-r><div class="s">Sie sagt, sie <em>komme</em> morgen.</div><span class="badge">News</span><div class="n">Konjunktiv I. You just pass it on. Neutrally. You are Switzerland.</div></div>
     </div>
-    <div class="lead" data-r style="margin-top:22px"><p>English has no special form for this. “Supposedly” already smells of doubt. Konjunktiv I doesn't doubt. <b>It just keeps its distance.</b></p></div>
+    <div class="lead" data-r style="margin-top:22px"><p>English shifts the tense instead: she says she's coming, she said she was coming. “Allegedly” already doubts. Konjunktiv I doesn't doubt. <b>It just keeps its distance.</b></p></div>
   </div>
 </section>
 
@@ -894,11 +1056,11 @@ button{font:inherit;color:inherit}
   <div class="bgword" aria-hidden="true" style="--t:50px">Zeit · Zeit</div>
   <div class="wrap narrow">
     <p class="eyebrow">Tenses in reported speech</p>
-    <h2 class="h" data-r>When was<br>that?</h2>
-    <div class="lead" data-r><p>In a retelling only one thing matters: the event was <b>before</b> the words, at the <b>same time</b> or comes <b>later</b>. Konjunktiv I and II work as a team here. Press the dots.</p></div>
+    <h2 class="h" data-r>When<br>was it?</h2>
+    <div class="lead" data-r><p>Only one thing matters when you report: did it happen <b>before</b> the words, <b>at the same time</b>, or will it happen <b>later</b>. Here Konjunktiv I and II work as a team. Tap the points.</p></div>
     <div class="tl panel" id="tl" data-r>
       <p class="tl-sent">Das Mädchen sagte, sie <span data-seg="now">heiße</span> Anita, <span data-seg="before">habe</span> vor Kurzem ihr Abitur <span data-seg="before">gemacht</span> und <span data-seg="after">werde</span> in einem Museum <span data-seg="after">arbeiten</span>.</p>
-      <p class="small" style="margin:-10px 0 18px">The girl said her name was Anita, she had recently finished her Abitur, the final school exams, and she would be working at a museum.</p>
+      <p class="small" style="margin:-10px 0 18px">The girl said her name was Anita, she had recently finished school and would work in a museum.</p>
       <div class="tl-line" id="tlLine">
         <div class="tl-dot" id="tlDot"></div>
         <button class="tl-node" style="left:6%" data-n="before" type="button"><span>Before</span></button>
@@ -915,15 +1077,15 @@ button{font:inherit;color:inherit}
 <!-- ============ CHEAT ============ -->
 <section class="sec" id="cheat">
   <div class="wrap narrow">
-    <p class="eyebrow">Save this</p>
-    <h2 class="h" data-r>Short<br>cheat sheet</h2>
+    <p class="eyebrow">Save it</p>
+    <h2 class="h" data-r>A short<br>cheat sheet</h2>
     <ul class="cheat" data-stagger>
       <li data-r><span class="k">Stem + e + ending</span><span class="v">nehme, nehmest, nehme, nehmet</span></li>
       <li data-r><span class="k">sein</span><span class="v">sei, seist, sei, seien, seiet, seien</span></li>
       <li data-r><span class="k">Past</span><span class="v">habe / sei + Partizip II</span></li>
       <li data-r><span class="k">Future</span><span class="v">werde + Infinitiv</span></li>
       <li data-r><span class="k">Same as the indicative</span><span class="v">use Konjunktiv II: hätten, wären, würden</span></li>
-      <li data-r><span class="k">Where you'll meet it</span><span class="v">news, reports, instructions, slogans, math problems</span></li>
+      <li data-r><span class="k">Where you'll see it</span><span class="v">news, reports, instructions, slogans, math problems</span></li>
     </ul>
     <p class="punch" data-r>I didn't say it.<br>I just passed it on.</p>
   </div>
@@ -935,20 +1097,20 @@ button{font:inherit;color:inherit}
 <section class="sec glow" id="test">
   <div class="bgword" aria-hidden="true" style="--t:40px">Prüfung · Prüfung</div>
   <div class="wrap narrow">
-    <p class="eyebrow">Quiz</p>
+    <p class="eyebrow">Test</p>
     <h2 class="h" data-r>Test<br>yourself</h2>
-    <div class="lead" data-r><p>10 questions. No sign-up, no credit card. Get one wrong and I'll explain why.</p></div>
+    <div class="lead" data-r><p>10 questions. No sign-up, no spam. If you slip, I'll explain why.</p></div>
     <div class="score" id="score"><div class="bar"><i id="scoreBar"></i></div><b id="scoreTxt">0 / 10</b></div>
     <div id="quiz"></div>
-    <div class="qres rc" id="qres"><h3 id="qresH"></h3><p id="qresP"></p><button class="btn sm" id="qAgain" type="button" style="margin-top:10px">Take it again</button></div>
+    <div class="qres rc" id="qres"><h3 id="qresH"></h3><p id="qresP"></p><button class="btn sm" id="qAgain" type="button" style="margin-top:10px">Start over</button></div>
   </div>
 </section>
 
 <!-- ============ BRIDGE ============ -->
 <section class="sec band" id="next">
   <div class="wrap narrow">
-    <h2 class="h" data-r>You just<br>cracked<br>B2–C1</h2>
-    <div class="lead" data-r><p>Seriously. Konjunktiv I isn't A2. If you've read this far, you're no beginner.</p><p><b>Homework for today.</b> Open any news site in German and find three sei. I bet it takes you less than a minute.</p></div>
+    <h2 class="h" data-r>You just<br>cracked a<br>B2–C1 topic</h2>
+    <div class="lead" data-r><p>Seriously. Konjunktiv I is no A2. If you've read this far, you're not a beginner anymore.</p><p><b>Homework for today.</b> Open any news in German and find three sei. I bet you'll do it in a minute.</p></div>
     <p class="punch" data-r>German isn't being difficult.<br><span class="dim">It just wants to know who said it.</span></p>
   </div>
 </section>
@@ -957,7 +1119,7 @@ button{font:inherit;color:inherit}
 
 <footer class="foot">
   <div class="wrap">
-    <span style="display:flex;align-items:center;gap:10px"><img class="logo" src="media/logo.png" alt="">Konjunktiv I · in plain English</span> <a href="#top">Back to top ↑</a>
+    <span style="display:flex;align-items:center;gap:10px"><img class="logo" src="media/logo.png" alt="">Konjunktiv I · a guide for humans</span> <a href="#top">Back to top ↑</a>
   </div>
 </footer>
 
@@ -1170,20 +1332,20 @@ onVisible($("#morphs"),function(v){
 /* ---------- transformer ---------- */
 var TF=[
   {name:"Minister",frames:[
-    ['Der Minister sagt: <q>„Die Lage <em class="old">ist</em> stabil.“</q>','<b>Direct speech.</b> A word-for-word quote. Tape recorder.'],
-    ['Der Minister sagt<em class="hl">,</em> die Lage ist stabil.','<b>Step 1.</b> Drop the quotation marks and the colon, put in a comma. That\'s how people retell things in the kitchen.'],
-    ['Der Minister sagt, die Lage <em class="hl">sei</em> stabil.','<b>Step 2.</b> ist → sei. That\'s it. Now it\'s the news. You don\'t argue and you don\'t agree. You\'re Switzerland.']
+    ['Der Minister sagt: <q>„Die Lage <em class="old">ist</em> stabil.“</q>','<b>Direct speech.</b> A word-for-word quote. A tape recorder.'],
+    ['Der Minister sagt<em class="hl">,</em> die Lage ist stabil.','<b>Step 1.</b> Drop the quotes and the colon, add a comma. That\'s how people retell it in the kitchen.'],
+    ['Der Minister sagt, die Lage <em class="hl">sei</em> stabil.','<b>Step 2.</b> ist → sei. That\'s it. Now it\'s news. You don\'t argue and you don\'t agree. You are Switzerland.']
   ]},
   {name:"Frau Schröder",frames:[
     ['Frau Schröder sagt: <q>„<em class="old">Ich komme</em> morgen.“</q>','<b>Direct speech.</b> Frau Schröder promises to come tomorrow.'],
-    ['Frau Schröder sagt, <em class="hl">sie kommt</em> morgen.','<b>Step 1.</b> ich turns into sie. The verb adjusts: kommt. It\'s still the indicative.'],
-    ['Frau Schröder sagt, sie <em class="hl">komme</em> morgen.','<b>Step 2.</b> kommt → komme. Stem + e. There it is, Konjunktiv I. “She says she\'s coming. I\'m just passing it on.”']
+    ['Frau Schröder sagt, <em class="hl">sie kommt</em> morgen.','<b>Step 1.</b> ich turns into sie. The verb adjusts: kommt. Still the indicative.'],
+    ['Frau Schröder sagt, sie <em class="hl">komme</em> morgen.','<b>Step 2.</b> kommt → komme. Stem + e. There it is, Konjunktiv I. “She says she\'ll come. I\'m just passing it on.”']
   ]},
   {name:"Mom · trap",frames:[
-    ['Mama sagt: <q>„<em class="old">Du hast</em> keine Ahnung.“</q>','<b>Direct speech.</b> Mom. It hurts, but it\'s honest.'],
-    ['Mama sagt, <em class="hl">ich habe</em> keine Ahnung.','<b>Step 1.</b> du → ich, hast → habe. Looks like Konjunktiv I. But hold on.'],
-    ['Mama sagt, ich <em class="warn">habe</em> keine Ahnung.','<b>Problem.</b> ich habe sounds exactly like the regular indicative. A German can\'t tell whether you\'re retelling or confessing.'],
-    ['Mama sagt, ich <em class="hl">hätte</em> keine Ahnung.','<b>Step 2.</b> Call in Konjunktiv II: hätte. Now it\'s clear these are Mom\'s words, not yours. You\'re off the hook.']
+    ['Mama sagt: <q>„<em class="old">Du hast</em> keine Ahnung.“</q>','<b>Direct speech.</b> Mom. Painful but honest.'],
+    ['Mama sagt, <em class="hl">ich habe</em> keine Ahnung.','<b>Step 1.</b> du → ich, hast → habe. Looks like Konjunktiv I. But wait.'],
+    ['Mama sagt, ich <em class="warn">habe</em> keine Ahnung.','<b>The problem.</b> ich habe sounds exactly like the plain indicative. A German can\'t tell if you\'re reporting or confessing.'],
+    ['Mama sagt, ich <em class="hl">hätte</em> keine Ahnung.','<b>Step 2.</b> We call Konjunktiv II: hätte. Now it\'s clear these are Mom\'s words, not yours. You\'re off the hook.']
   ]}
 ];
 var tfEx=0, tfI=0, scr=$("#tfScreen"), tt=$("#tfTabs");
@@ -1209,14 +1371,14 @@ tt.addEventListener("click",function(){clearInterval(tfAuto);});
 var TL={
   before:{pos:"6%",head:"Before · it happened before the words",k1:"habe gemacht",k2:"hätte gemacht",note:"Perfekt K I / Plusquamperfekt K II"},
   now:{pos:"50%",head:"Now · at the same time as the words",k1:"heiße",k2:"hieße",note:"Präsens K I / Präteritum K II"},
-  after:{pos:"94%",head:"Later · it comes after the words",k1:"werde arbeiten",k2:"würde arbeiten",note:"Futur K I / Konditionalis"}
+  after:{pos:"94%",head:"Later · it will happen after the words",k1:"werde arbeiten",k2:"würde arbeiten",note:"Futur K I / Konditionalis"}
 };
 var tlCard=$("#tlCard"), tlAuto=null, tlOrder=["before","now","after"], tlCur=1;
 function tlSet(n){
   var d=TL[n]; $("#tlDot").style.left=d.pos;
   $$(".tl-node").forEach(function(b){b.classList.toggle("on",b.getAttribute("data-n")===n);});
   $$(".tl-sent span").forEach(function(s){s.classList.toggle("on",s.getAttribute("data-seg")===n);});
-  tlCard.innerHTML='<div class="head">'+d.head+'</div><div class="tl-forms"><div><small>Konjunktiv I</small><b>'+d.k1+'</b></div><div><small>or Konjunktiv II</small><b>'+d.k2+'</b></div></div><div class="small">'+d.note+'. If the K I form looks like the indicative, use K II.</div>';
+  tlCard.innerHTML='<div class="head">'+d.head+'</div><div class="tl-forms"><div><small>Konjunktiv I</small><b>'+d.k1+'</b></div><div><small>or Konjunktiv II</small><b>'+d.k2+'</b></div></div><div class="small">'+d.note+'. If the K I form matches the indicative, use K II.</div>';
   tlCard.classList.remove("anim"); void tlCard.offsetWidth; tlCard.classList.add("anim");
 }
 $$(".tl-node").forEach(function(b){b.addEventListener("click",function(){clearInterval(tlAuto);tlSet(b.getAttribute("data-n"));});});
@@ -1225,16 +1387,16 @@ onVisible($("#tl"),function(v){ clearInterval(tlAuto); if(v && !RM){ tlAuto=setI
 
 /* ---------- quiz ---------- */
 var Q=[
-  {part:"Part 1 · fill in sein",q:"Sie dachte, ihr ___ ein Paar.",o:["sei","seist","seien","seiet"],a:3,e:"ihr → seiet. A rare bird, but quizzes love it."},
-  {q:"Sie träumte, sie ___ durch die Führerscheinprüfung gefallen.",o:["sei","seist","seien","seiet"],a:0,e:"sie (she) → sei. This is Perfekt: sei + gefallen. Not a great dream."},
-  {q:"Alle glauben, wir ___ Zwillinge.",o:["sei","seist","seien","seiet"],a:2,e:"wir → seien. It differs from sind, so Konjunktiv I works just fine."},
-  {q:"Sie behauptet, du ___ in München.",o:["sei","seist","seien","seiet"],a:1,e:"du → seist (seiest is OK too). Both are alive."},
+  {part:"Part 1 · fill in sein",q:"Sie dachte, ihr ___ ein Paar.",o:["sei","seist","seien","seiet"],a:3,e:"ihr → seiet. A rare bird, but tests love it."},
+  {q:"Sie träumte, sie ___ durch die Führerscheinprüfung gefallen.",o:["sei","seist","seien","seiet"],a:0,e:"sie (she) → sei. It's Perfekt: sei + gefallen. Not a great dream."},
+  {q:"Alle glauben, wir ___ Zwillinge.",o:["sei","seist","seien","seiet"],a:2,e:"wir → seien. It differs from sind, so Konjunktiv I works fine."},
+  {q:"Sie behauptet, du ___ in München.",o:["sei","seist","seien","seiet"],a:1,e:"du → seist (seiest is fine too). Both are alive."},
   {q:"Meine Lehrerin sagt, ich ___ sehr höflich.",o:["sei","seist","seien","seiet"],a:0,e:"ich → sei. The teacher is praising you. Remember this moment."},
-  {part:"Part 2 · retell it",q:"Er beteuert: „Ich erledige das sofort.“",o:["Er beteuert, er erledigt das sofort.","Er beteuert, er erledige das sofort.","Er beteuert, er erledigte das sofort."],a:1,e:"erledigt is the indicative, erledigte is the past. You need the stem + e: erledige."},
-  {q:"Meine Freundin versichert mir: „Ich bin gut versichert.“",o:["…, ich sei gut versichert.","…, sie ist gut versichert.","…, sie sei gut versichert."],a:2,e:"Your friend says “ich” about herself. In the retelling it's sie. And ist turns into sei."},
-  {q:"Alle sagen: „Paul redet zu viel.“",o:["Alle sagen, Paul rede zu viel.","Alle sagen, Paul redet zu viel.","Alle sagen, Paul redete zu viel."],a:0,e:"red + e = rede. Paul still talks too much, but now it's officially hearsay."},
-  {q:"Sie sagen: „Wir haben keine Zeit.“",o:["Sie sagen, sie haben keine Zeit.","Sie sagen, sie habet keine Zeit.","Sie sagen, sie hätten keine Zeit."],a:2,e:"sie haben looks like the indicative. Call in Konjunktiv II: hätten. It's the trap from the Mom example."},
-  {q:"Anna sagt: „Ich werde Ärztin.“",o:["Anna sagt, sie werde Ärztin.","Anna sagt, sie wird Ärztin.","Anna sagt, sie werdet Ärztin."],a:0,e:"werde differs from wird, so Konjunktiv I works. No need to call the other brother."}
+  {part:"Part 2 · report it",q:"Er beteuert: „Ich erledige das sofort.“",o:["Er beteuert, er erledigt das sofort.","Er beteuert, er erledige das sofort.","Er beteuert, er erledigte das sofort."],a:1,e:"erledigt is the indicative, erledigte is the past. You need stem + e: erledige."},
+  {q:"Meine Freundin versichert mir: „Ich bin gut versichert.“",o:["…, ich sei gut versichert.","…, sie ist gut versichert.","…, sie sei gut versichert."],a:2,e:"Your friend says “ich” about herself. When you report it, that's sie. And ist turns into sei."},
+  {q:"Alle sagen: „Paul redet zu viel.“",o:["Alle sagen, Paul rede zu viel.","Alle sagen, Paul redet zu viel.","Alle sagen, Paul redete zu viel."],a:0,e:"red + e = rede. Paul still talks too much, but now it's officially reported speech."},
+  {q:"Sie sagen: „Wir haben keine Zeit.“",o:["Sie sagen, sie haben keine Zeit.","Sie sagen, sie habet keine Zeit.","Sie sagen, sie hätten keine Zeit."],a:2,e:"sie haben matches the indicative. We call Konjunktiv II: hätten. The trap from the part about Mom."},
+  {q:"Anna sagt: „Ich werde Ärztin.“",o:["Anna sagt, sie werde Ärztin.","Anna sagt, sie wird Ärztin.","Anna sagt, sie werdet Ärztin."],a:0,e:"werde differs from wird, so Konjunktiv I works. No need to call the younger brother."}
 ];
 var qz=$("#quiz"), score=0, answered=0;
 function buildQuiz(){
@@ -1255,8 +1417,8 @@ qz.addEventListener("click",function(e){
   if(answered===Q.length){
     var r=$("#qres"), h, p;
     if(score===Q.length){h="10 out of 10";p="You can read the news without a translator. Well, almost. Konjunktiv I doesn't scare you anymore.";}
-    else if(score>=7){h=score+" out of 10";p="Good. A couple of mistakes, but the basics are there. Skim the cheat sheet once more and lock it in.";}
-    else {h=score+" out of 10";p="No big deal. Konjunktiv I has broken tougher people. Go back to the game of telephone and try again.";}
+    else if(score>=7){h=score+" out of 10";p="Good. A few slips, but the basics are there. Flip through the cheat sheet once more to lock it in.";}
+    else {h=score+" out of 10";p="No big deal. Konjunktiv I has broken tougher people. Go back to the telephone game and try again.";}
     $("#qresH").textContent=h; $("#qresP").textContent=p; r.classList.add("show");
     if(score>=7) setTimeout(function(){burst(innerWidth/2,innerHeight*.35,score===Q.length?140:60,score===Q.length?11:7);},700);
     setTimeout(function(){r.scrollIntoView({behavior:RM?"auto":"smooth",block:"center"});},400);
@@ -1268,7 +1430,7 @@ buildQuiz();
 /* ---------- counters ---------- */
 $$("[data-count]").forEach(function(el){
   var n=+el.getAttribute("data-count"), plus=el.getAttribute("data-plus")!=="0";
-  function fmt(x){return x.toLocaleString("en-US")+(plus?"+":"");}
+  function fmt(x){return x.toLocaleString("ru-RU")+(plus?"+":"");}
   if(RM){el.textContent=fmt(n);return;}
   onVisible(el,function(){ var t0=performance.now(), D=1400;
     (function f(t){var k=Math.min(1,(t-t0)/D); k=1-Math.pow(1-k,3); el.textContent=fmt(Math.round(n*k)); if(k<1) requestAnimationFrame(f);})(t0);
@@ -1399,6 +1561,105 @@ scrollFx();
 
 /* ---------- faq: one open at a time ---------- */
 $$(".faq-list details").forEach(function(d){d.addEventListener("toggle",function(){ if(d.open) $$(".faq-list details").forEach(function(o){if(o!==d)o.open=false;}); });});
+})();
+</script>
+<script data-polish>
+(function(){
+  var $ = function(s, r){ return (r || document).querySelector(s); };
+  if(matchMedia('(prefers-reduced-motion: reduce)').matches || !('IntersectionObserver' in window)) return;
+
+  /* news line: runs when it is on screen, tap to run again */
+  var news = $('.news');
+  if(news){
+    var go = function(){ news.classList.remove('go'); void news.offsetWidth; news.classList.add('go'); };
+    new IntersectionObserver(function(es, o){ if(es[0].isIntersecting){ o.disconnect(); go(); } }, {threshold:.7}).observe(news);
+    news.addEventListener('click', go);
+  }
+
+  /* relay: quoted indicative leaves the speaker, the journalist drops the quotes and turns the letters */
+  var box = $('#relay'), path = $('#relayPath'), svg = box && $('svg', box);
+  if(!path || !svg || !path.getPointAtLength) return;
+  var W = [['ist','sei'], ['hat','habe'], ['wird','werde'], ['kann','k\u00f6nne']], NS = 'http://www.w3.org/2000/svg';
+  var L = path.getTotalLength(), n = 0, t0 = 0, vis = false, left = W.length, raf = 0, hits = {}, pos = [], STEP = 10;
+  function mk(tag, a, p){ var e = document.createElementNS(NS, tag); for(var k in a) e.setAttribute(k, a[k]); p.appendChild(e); return e; }
+  var g = mk('g', {'class':'rm'}, svg), rect = mk('rect', {y:-14, height:28, rx:14}, g), q1 = mk('text', {'class':'qm'}, g), q2 = mk('text', {'class':'qm'}, g), chars = [];
+  q1.textContent = '\u201e'; q2.textContent = '\u201c';
+  for(var i = 0; i < 6; i++) chars.push(mk('text', {}, g));
+  box.classList.add('own');
+  function cl(x){ return x < 0 ? 0 : x > 1 ? 1 : x; }
+  function io(x){ x = cl(x); return x < .5 ? 4*x*x*x : 1 - Math.pow(-2*x + 2, 3)/2; }
+  function hit(id){ if(hits[id]) return; hits[id] = 1; var e = $('#' + id); if(!e) return; e.classList.remove('hit'); void e.getBoundingClientRect(); e.classList.add('hit'); }
+  function draw(t){
+    var a = W[n][0], b = W[n][1], k = .5*io((t - 350)/950) + .5*io((t - 3050)/950), p = path.getPointAtLength(L*k);
+    g.setAttribute('transform', 'translate(' + p.x.toFixed(1) + ' ' + (p.y - 38 + 10*Math.sin(Math.PI*cl((t - 350)/950))).toFixed(1) + ')');
+    g.setAttribute('opacity', cl(t/250)*cl((5400 - t)/200));
+    /* quotes fall */
+    var qf = cl((t - 1550)/420), len = Math.max(a.length, b.length), grow = io((t - 1900)/500), w = (a.length + (b.length - a.length)*grow)*STEP;
+    rect.setAttribute('width', w + 24); rect.setAttribute('x', -(w + 24)/2);
+    [[q1, -1, 6], [q2, 1, -5]].forEach(function(x){ x[0].setAttribute('transform', 'translate(' + (x[1]*(a.length*STEP/2 + 20 + qf*8)).toFixed(1) + ' ' + (x[2] + 54*qf*qf).toFixed(1) + ') rotate(' + (x[1]*70*qf).toFixed(0) + ')'); x[0].setAttribute('opacity', 1 - qf); });
+    var sum = 0, wd = [];
+    for(var i = 0; i < 6; i++){
+      var c = chars[i], f = cl((t - 1950 - i*110)/320), ch = i >= len ? '' : f < .5 ? a.charAt(i) : b.charAt(i);
+      if(c.textContent !== ch) c.textContent = ch;
+      wd[i] = ch ? c.getComputedTextLength() + 1 : 0; sum += wd[i];
+    }
+    /* letters slide to their places instead of jumping */
+    for(var j = 0, x0 = -sum/2; j < 6; j++){
+      var to = x0 + wd[j]/2, s = Math.abs(1 - 2*cl((t - 1950 - j*110)/320)); x0 += wd[j];
+      pos[j] = t < 1900 || pos[j] === undefined ? to : pos[j] + (to - pos[j])*.25;
+      chars[j].setAttribute('transform', 'translate(' + pos[j].toFixed(1) + ' 0) scale(1 ' + Math.max(s, .05).toFixed(2) + ')');
+    }
+    g.classList.toggle('k', t > 1950 + (len*110)/2);
+    if(t > 60) hit('rn1'); if(t > 1300) hit('rn2'); if(t > 4000) hit('rn3');
+  }
+  function loop(now){
+    var t = now - t0;
+    if(t > 5600){
+      left--;
+      if(left > 0 && vis){ n = (n + 1) % W.length; t0 = now; hits = {}; t = 0; }
+      else { rest(); return; }
+    }
+    draw(t); raf = requestAnimationFrame(loop);
+  }
+  /* the last frame stays: the new form is with the reader */
+  function rest(){ raf = 0; pos = []; hits = {rn1:1, rn2:1, rn3:1}; draw(4800); }
+  function start(){ cancelAnimationFrame(raf); hits = {}; t0 = performance.now(); raf = requestAnimationFrame(loop); }
+  draw(0);
+  new IntersectionObserver(function(es){ var v = es[0].isIntersecting; if(v && !vis && !raf && left > 0) start(); vis = v; }, {threshold:.5}).observe(box);
+  box.addEventListener('click', function(){ left = 1; n = (n + 1) % W.length; start(); });
+})();
+</script>
+<script data-polish>
+(function(){
+  if(!window.matchMedia || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  function $(s, r){ return (r || document).querySelector(s); }
+  function init(){
+    var G = window.gsap; if(!G || !window.ScrollTrigger) return; G.registerPlugin(ScrollTrigger);
+    var l = $('.dl'), r = $('.dr'), ph = $('.micph');
+    if(l && r && ph){
+      /* closed at first, gathers its folds to the sides */
+      G.timeline().fromTo([l, r], {scaleX:2.62}, {scaleX:1, duration:1.15, ease:'power3.inOut'}, .1)
+        .fromTo(l, {skewX:0}, {skewX:3, duration:.5, yoyo:true, repeat:1, ease:'sine.inOut'}, .15).fromTo(r, {skewX:0}, {skewX:-3, duration:.5, yoyo:true, repeat:1, ease:'sine.inOut'}, .15)
+        .fromTo(ph, {opacity:.08, scale:1.12}, {opacity:.86, scale:1, duration:1.1, ease:'power2.out'}, .35)
+        .from('.bubble', {scale:.7, y:26, opacity:0, transformOrigin:'0 100%', duration:.5, ease:'back.out(1.8)'}, 1);
+      /* and closes again behind the reader */
+      G.matchMedia().add({p:'(max-width:759px)', d:'(min-width:760px)'}, function(c){
+        G.timeline({scrollTrigger:{trigger:'.hero', start:'top top', end:'bottom top', scrub:.4}}).fromTo(ph, {yPercent:0}, {yPercent:c.conditions.p ? 8 : 10, ease:'none', immediateRender:false}, 0)
+          .fromTo([l, r], {scaleX:1}, {scaleX:c.conditions.p ? 2.2 : 1.7, ease:'none', immediateRender:false}, 0);
+      });
+    }
+    if($('.nph')){
+      G.fromTo('.nph', {yPercent:-7}, {yPercent:7, ease:'none', scrollTrigger:{trigger:'.nstack', start:'top bottom', end:'bottom top', scrub:true}});
+      var note = $('.news-note'), stamp = function(){ G.fromTo(note, {scale:2.4, opacity:0, rotation:-14}, {scale:1, opacity:1, rotation:3, duration:.32, delay:2.3, ease:'power4.in', overwrite:true}); };
+      ScrollTrigger.create({trigger:'.news', start:'top 60%', once:true, onEnter:stamp}); $('.news').addEventListener('click', stamp);
+    }
+    /* tickets are torn off the roll when another verb is chosen */
+    var grid = $('.bgrid');
+    if(grid) new MutationObserver(function(){ G.from(grid.children, {rotation:function(i){ return i % 2 ? 7 : -7; }, y:-22, duration:.5, stagger:.05, ease:'back.out(1.7)', clearProps:'transform'}); }).observe(grid, {childList:true});
+    var e = $('.blk.e'); if(e) new MutationObserver(function(){ if(!e.classList.contains('drop') && !e.classList.contains('off')) G.fromTo(e, {rotation:-10}, {rotation:0, duration:.9, delay:.25, ease:'elastic.out(1.2,.35)', overwrite:true, clearProps:'rotate'}); }).observe(e, {attributes:true, attributeFilter:['class']});
+    G.utils.toArray('.punch').forEach(function(p){ G.from(p, {clipPath:'inset(0 0 100% 0)', y:30, duration:.8, ease:'power3.out', scrollTrigger:{trigger:p, start:'top 86%'}, clearProps:'clipPath'}); });
+  }
+  if(document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init); else init();
 })();
 </script>
 </body>

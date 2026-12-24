@@ -481,6 +481,10 @@
     [['Дальше', 'везде', { w: '-en.', t: 1, red: 1 }], [{ w: '-en', h: 1, red: 1 }, 'прилипает', 'к', { w: 'студенту.', t: 1 }], [{ w: 'Студент', h: 1 }, 'не', { w: 'сопротивляется.', t: 1 }], [{ w: 'Сопротивляется', h: 1 }, 'только', 'Herr.', 'Ему', 'хватает', '-n.']]
   ];
   const chainBox = $('#chainBox');
+  if (chainBox && reduced) {
+    $('#chainLines').innerHTML = chains[1].map(l => '<div class="cl">' + l.map(t => `<span class="cw in${t.t || t.h ? ' link' : ''}${t.red ? ' red' : ''}">${t.w || t}</span>`).join('') + '</div>').join('');
+    $$('#chainDots i').forEach((d, k) => d.classList.toggle('on', k === 1));
+  }
   if (chainBox && !reduced) {
     const L = makeLoop(chainBox);
     const linesEl = $('#chainLines'), svg = $('#chainSvg'), body = $('.chain-body', chainBox), cdots = $$('#chainDots i');

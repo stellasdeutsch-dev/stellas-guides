@@ -3,17 +3,229 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>IM RESTAURANT: German at a restaurant</title>
-<meta name="description" content="German vocabulary for the restaurant. A 3D table, audio for every word, dialogues and a trainer.">
+<title>IM RESTAURANT: German at the restaurant</title>
+<meta name="description" content="German vocabulary for the restaurant. A 3D table, spoken words, a dialogue and practice.">
 <meta name="theme-color" content="#04100B">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Kelly+Slab&family=Manrope:wght@300;400;600;800&display=swap" rel="stylesheet">
+<script defer src="assets/js/gsap-bundle.min.js"></script>
+<link href="../_fonts/234ae0b69b.css" rel="stylesheet">
 <link rel="stylesheet" href="assets/css/style.css">
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' fill='%2304100B'/><text y='72' x='50' text-anchor='middle' font-size='64' fill='%23E8C583'>🍽</text></svg>">
-<script type="importmap">
-{ "imports": { "three": "https://unpkg.com/three@0.160.0/build/three.module.js" } }
-</script>
+<style data-polish>
+/* --- flat luxury: no glow, no glass, readable small print --- */
+:root{--muted:#93A79B}
+body{background-image:none}
+.vignette{z-index:2;opacity:.45}
+.nav,.nav.is-stuck{background:var(--bg);backdrop-filter:none;-webkit-backdrop-filter:none}
+.nav{border-bottom-color:transparent}.nav.is-stuck{border-bottom-color:var(--line-soft)}
+@media (min-width:900px){.nav__burger{display:none}}
+.hero__glow{display:none}
+.scrollbar b,.tab.is-on,.btn{background:var(--gold)}
+.btn{box-shadow:none;font-size:13px;letter-spacing:.12em;min-height:48px}.btn:hover{box-shadow:none;background:var(--gold-hi)}
+.btn::after{animation:none}
+.btn--ghost{background:transparent}.btn--ghost:hover{background:rgba(232,197,131,.1)}.btn--ghost,.btn--ghost:hover{box-shadow:inset 0 0 0 1px var(--gold)}
+.meta,.stage__card,.card,.quiz{background:var(--panel)}.card:hover{background:var(--panel-2)}
+.hero__title{text-shadow:none}
+.hs b{box-shadow:none}.line.is-playing{box-shadow:none}
+.stage__frame{background:#0A2118}
+.ghost{font-size:clamp(52px,16.5vw,210px);top:30px;-webkit-text-stroke-color:rgba(232,197,131,.13)}
+
+.eyebrow,.nav__logo i,.hero__stats span,.hero__scroll,.btn--sm,.meta__row span,.stage__hint,.stage__card-empty,.say,.tab,.card__art,.speed,.line__who,.pillars span,.quiz__kicker,.quiz__meta,.foot,.toast,.drawer a,.hs i,.opt span{font-size:12px!important}
+.eyebrow,.hero__stats span,.stage__hint,.stage__card-empty,.speed,.pillars span,.quiz__kicker,.drawer a{letter-spacing:.12em}
+.nav__logo i{letter-spacing:.08em}.nav__links{font-size:14px}
+.card .say{font-size:0!important}
+.lead,.story p{font-size:16px}.story .story__lead{font-size:clamp(20px,5vw,26px)}
+.card__ru,.chips li,.pcard__ru,.line__ru{font-size:15px;color:#B2C2B8}.pcard__use{font-size:14px;color:#A6B8AD}
+.card__ru,.line__ru,.pcard__ru,.pcard__use,.chips li,.story p,.lead,.meta__note{font-weight:400}
+.foot__note{opacity:1;font-size:13px}
+.lead,.story p,.meta__note p,.line__ru,.quiz__verdict{text-wrap:pretty}.h2,.pcard__de,.line__de,.quiz__q,.outro p{text-wrap:balance}
+.hero__sub{max-width:44ch}@media (max-width:520px){.hero__sub br{display:none}}
+.sec__head:has(.h2--center) .eyebrow{text-align:center}
+.foot__note{margin-inline:auto!important}
+
+/* --- fingers --- */
+.nav__burger{width:44px;height:44px}.tab{min-height:46px}.chips li{padding:11px 14px;min-height:46px;display:flex;align-items:center;gap:6px}
+.chips li b{white-space:nowrap}
+.card .say{min-width:46px;min-height:44px;justify-content:center}.hs{width:44px;height:44px}
+.speed{min-height:44px}.speed input{height:24px;background:linear-gradient(var(--gold),var(--gold)) center/100% 1px no-repeat}
+.speed input::-webkit-slider-thumb{width:22px;height:22px}.speed input::-moz-range-thumb{width:22px;height:22px}
+:is(a,button,.chips li,.line,.pcard,.t2 g,input):focus-visible{outline:2px solid var(--gold-hi);outline-offset:3px}
+
+/* --- gender colour marks the noun, not only the tiny label --- */
+.card__art{font-weight:600}
+.card::before{width:100%;transform:scaleX(.18);transform-origin:0 50%;transition:transform .45s var(--ease)}
+.card:hover::before{width:100%;transform:none}
+.chips li[data-a="der"] b{color:var(--der)}.chips li[data-a="die"] b{color:var(--die)}.chips li[data-a="das"] b{color:var(--das)}
+.g-der{color:var(--der)!important}.g-die{color:var(--die)!important}.g-das{color:var(--das)!important}
+.end{display:inline-block}
+.quiz__q .qa{margin-right:.28em;display:inline-block}
+
+/* --- dialogue: the waiter on the left, the guest on the right --- */
+.line{grid-template-columns:1fr;gap:8px;width:min(100%,720px)}
+.line__who{justify-self:start}
+.line--g{align-self:flex-end;background:rgba(232,197,131,.07);border-color:var(--line)}
+@media (max-width:699px){.line{width:92%}}
+
+/* --- flat table, used when 3D is not available --- */
+.t2{position:absolute;inset:0;width:100%;height:100%;z-index:3}
+.t2 g[data-id]{cursor:pointer;outline-offset:6px}
+.t2 .hit{fill:transparent}
+.t2 .halo{fill:none;stroke-width:2.5;stroke-dasharray:4 6;opacity:0}
+.t2 .on .halo{opacity:1}
+.t2 text{font-family:var(--ff-d);font-size:19px;fill:var(--cream);text-anchor:middle;opacity:0}
+.t2 .on text{opacity:1}
+.is-flat .hotspots,.is-flat .stage__fallback,.is-flat .stage__hint{display:none!important}
+
+@media (min-width:900px){
+  .hero{padding-inline:max(var(--pad),calc((100vw - 1100px)/2))}
+  .hero__art{right:max(4%,calc((100vw - 1100px)/2));width:min(36vw,470px)}
+  .hero__scroll{left:max(var(--pad),calc((100vw - 1100px)/2))}
+  .hero__sub{font-size:18px}
+  .sec{padding:104px 0}
+  .stage__card{display:flex;flex-direction:column;justify-content:center;padding:36px}
+  .dialog{gap:12px}.line{padding:18px 20px}
+  .cards{gap:14px}
+}
+.off,.off *,.off *::before{animation-play-state:paused!important}
+
+@media (prefers-reduced-motion:no-preference){
+  .btn::after{transition:left .7s var(--ease)}.btn:hover::after{left:170%}
+  .tab:active,.chips li:active,.say:active,.opt:active:not(:disabled),.pcard.in:active,.nav__burger:active{transform:scale(.97)}
+  .tab:hover:not(.is-on),.chips li:hover{border-color:var(--gold);color:var(--cream)}
+  .card.in:hover{transform:translateY(-3px);transition-delay:0s!important}
+  .art__frame,.art__tools,.art__dish{animation:none}
+  /* first screen: the frame is drawn, the cloche opens, steam gets out, the cloche closes */
+  @keyframes frameIn{from{clip-path:inset(50% 0)}to{clip-path:inset(-5% -5%)}}
+  @keyframes lid{0%,18%{transform:none}48%,66%{transform:translate(34px,-58px) rotate(16deg)}100%{transform:none}}
+  @keyframes puff{0%,25%{opacity:0;transform:translateY(40px)}60%{opacity:1}100%{opacity:1;transform:none}}
+  @keyframes tools{from{opacity:0;transform:translateY(26px)}}
+  .art__frame{animation:frameIn .8s var(--ease) both}
+  .art__tools{animation:tools .6s var(--ease) .35s both}
+  .art__dish path,.art__dish line,.art__dish circle{transform-box:view-box;transform-origin:224px 268px;animation:lid 2.4s cubic-bezier(.45,0,.25,1) .3s both}
+  .art__steam{animation:puff 2s var(--ease) .3s both}
+  .spark{animation-iteration-count:4}.hero__scroll i{animation-iteration-count:5}
+  /* the article lands first, the noun docks to it */
+  @keyframes artIn{0%{opacity:0;transform:translateX(-22px)}100%{opacity:1;transform:none}}
+  @keyframes deIn{0%{opacity:0;transform:translateX(26px)}70%{opacity:1;transform:translateX(-3px)}100%{transform:none}}
+  @keyframes softIn{from{opacity:0;transform:translateY(8px)}}
+  .ocard.play .ocard__art{animation:artIn .32s var(--ease) both}.ocard.play .ocard__de{animation:deIn .42s var(--ease) .1s both}
+  .ocard.play .ocard__ru,.ocard.play .ocard__pl,.ocard.play .ocard__ex,.ocard.play .say{animation:softIn .35s var(--ease) .28s both}
+  /* flat table is laid piece by piece */
+  @keyframes lay{0%{opacity:0;transform:translate(var(--fx,0),var(--fy,60px)) rotate(var(--fr,0deg))}100%{opacity:1;transform:none}}
+  .t2 .it{animation:lay .55s var(--ease) both;animation-delay:calc(var(--i)*75ms)}
+  .t2:not(.go) .it{animation-play-state:paused}
+  .t2 .halo,.t2 text{transition:opacity .25s}
+  @keyframes tap{40%{transform:scale(1.08)}}
+  .t2 .on .shape{transform-box:fill-box;transform-origin:center;animation:tap .4s var(--ease)}
+  @keyframes soft{45%{transform:scale(1.025)}}
+  @keyframes miss{25%,75%{transform:translateX(-6px)}50%{transform:translateX(6px)}}
+  .opt.ok{animation:soft .42s ease}.opt.no{animation:miss .38s ease-in-out}
+}
+
+/* ==== phone, texture, photo ==== */
+:root{--txp:url(media/tx-paper.webp);--txl:url(media/tx-linen.webp);--paper:#F3E9D2;--print:#2A2013;--out:cubic-bezier(.22,1,.36,1);--zig:linear-gradient(#000,#000) 0 0/100% calc(100% - 8px) no-repeat,conic-gradient(from -45deg at 50% 100%,#000 0 90deg,transparent 0) 50% 100%/16px 9px repeat-x;
+  --deco:polygon(26px 0,calc(100% - 26px) 0,100% 26px,100% calc(100% - 26px),calc(100% - 26px) 100%,26px 100%,0 calc(100% - 26px),0 26px)}
+html,body{overflow-x:clip}
+body{background:var(--txl) 0 0/320px,var(--bg)}
+.grain,.gridlines{display:none}.vignette{display:none}
+.sec{padding:72px 0}
+.eyebrow,.nav__logo i,.hero__stats span,.btn--sm,.meta__row span,.stage__hint,.stage__card-empty,.say,.tab,.card__art,.speed,.line__who,.pillars span,.quiz__kicker,.quiz__meta,.foot,.toast,.drawer a,.hs i,.opt span{font-size:13px!important}
+.eyebrow,.hero__stats span,.stage__card-empty,.speed{letter-spacing:.04em}
+.lead,.story p{font-size:16.500px}.nav{background:#04100B;padding-block:9px}
+.btn{min-height:58px;font-size:16px;letter-spacing:.08em;background:var(--txp) 0 0/256px,var(--gold);box-shadow:inset 0 0 0 4px var(--gold),inset 0 0 0 5px #7D5F27,0 5px 0 #8A6A2E;transition:transform .16s var(--out),box-shadow .16s}
+.btn:hover{box-shadow:inset 0 0 0 4px var(--gold-hi),inset 0 0 0 5px #7D5F27,0 5px 0 #8A6A2E}
+.btn:active,.btn:hover:active{transform:translateY(4px) scale(.985);box-shadow:inset 0 0 0 4px var(--gold),inset 0 0 0 5px #7D5F27,0 1px 0 #8A6A2E}
+.btn::after{display:none}.btn--ghost,.btn--ghost:hover{background:var(--bg-2);box-shadow:inset 0 0 0 1px var(--gold)}.btn--sm{min-height:52px}
+
+/* first screen: the table is laid, the lamp swings above it */
+.hero{min-height:0;display:block;padding:62px 0 34px;overflow:hidden}
+.hero__ph{position:relative;height:362px;margin:14px 14px 0;clip-path:var(--deco);background:var(--gold)}
+.hero__ph img{position:absolute;inset:3px;width:calc(100% - 6px);height:calc(100% - 6px);object-fit:cover;object-position:52% 52%;clip-path:var(--deco);filter:brightness(.92) contrast(1.05)}
+.hero__ph i{position:absolute;inset:-30%;z-index:2;background:radial-gradient(circle at 50% 50%,transparent 0 24%,rgba(4,16,11,.62) 25%);transform:translate(0,-2%)}
+.hero__ph::after{content:"";position:absolute;inset:13px;z-index:3;border:1.500px solid var(--gold);clip-path:var(--deco)}
+.hero__art{left:50%;right:auto;top:158px;width:186px;margin-left:-93px;opacity:1;z-index:4;max-width:none}
+.hero__art .art{overflow:visible;margin-top:-52px}.art__frame,.art__tools{display:none}
+.art__dish path:first-child{fill:#C9CFC9;stroke:#5E6A60;stroke-width:2}.art__dish path:nth-child(2){stroke:#fff;opacity:.5;stroke-width:4;stroke-dasharray:26 400;stroke-dashoffset:-26}
+.art__dish circle{fill:var(--gold);stroke:#7D5F27}.art__dish line{stroke:#7D5F27;stroke-width:4}
+.art__dish ellipse{fill:#E3E6E0;stroke:#5E6A60;stroke-width:2}.art__dish ellipse:last-child{display:none}
+.art__steam path{stroke:#fff;stroke-width:3;opacity:.75}
+.hero__inner{padding:20px 20px 0;max-width:none}
+.hero .eyebrow{margin-bottom:8px;color:var(--gold)}
+.hero__title{font-size:clamp(39px,12.200vw,104px);margin-bottom:10px}
+.hero__sub{font-size:16.500px;margin-bottom:16px;line-height:1.45;max-width:none}
+.hero__cta{margin-bottom:24px;gap:10px 16px}.hero__cta .btn{width:100%}.btn__note{font-size:14px}.btn__note br{display:none}
+.hero__stats{gap:0;display:grid;grid-template-columns:repeat(3,auto);justify-content:space-between}.hero__stats b{font-size:36px}.hero__scroll{display:none}
+.hero__stats span{text-transform:none}
+
+/* the bill */
+.story__dlg{border:0;background:var(--panel-2);padding:18px 18px;position:relative;line-height:1.75}
+.meta{background:var(--txp) 0 0/256px,var(--paper);color:var(--print);border:0;padding:26px 20px 34px;-webkit-mask:var(--zig);mask:var(--zig)}
+.meta__row{border-bottom:2px dotted rgba(42,32,19,.4)}.meta__row span{color:#5B4C35;letter-spacing:.02em;font-size:15px!important}.meta__row b,.meta__note b,.legend b{color:var(--print)}.meta__row b{font-size:17px}.meta__row .ff{color:#7A4E0C}
+.meta__note{color:#4A3D28;font-size:15.500px}.legend{font-size:16px}.legend b{font-size:18px}.legend li i{width:18px;height:18px}
+.legend li:nth-child(1) i{background:#B67A15!important}.legend li:nth-child(2) i{background:#B5303B!important}.legend li:nth-child(3) i{background:#1D7560!important}
+.marquee{background:var(--txp) 0 0/256px,var(--gold);border:0;padding:12px 0;rotate:-1.200deg;width:104%;margin-left:-2%;box-shadow:0 12px 14px -8px #000;position:relative;z-index:4}.marquee__track span{color:#1C1508}
+
+/* the table */
+.stage{margin:0}.stage__frame{border-width:2px 0;border-color:var(--gold);background:#0A2118;aspect-ratio:1/1.080}
+.stage__frame::before,.stage__frame::after{width:22px;height:22px}
+.hs b{width:13px;height:13px}.hs i{font-size:14px!important;text-transform:none;letter-spacing:.02em;font-family:var(--ff-d);background:var(--gold);color:#1C1508;padding:5px 9px;border:0;left:30px}
+.stage__hint{background:#04100B;padding:8px 12px;left:12px;bottom:12px;letter-spacing:0;color:#D5E0D8;text-transform:none}
+.stage__card{background:var(--txp) 0 0/256px,var(--paper);color:var(--print);border:0;padding:24px 20px 34px;-webkit-mask:var(--zig);mask:var(--zig)}
+.stage__card-empty{color:#5B4C35;font-size:16px!important;text-transform:none}
+.ocard__art{font-size:18px;letter-spacing:.04em;text-transform:none;filter:brightness(.52) saturate(1.7)}.ocard__de{color:var(--print);font-size:44px}.ocard__ru,.ocard__pl b{color:var(--print)}.ocard__ru{font-size:18px}.ocard__pl,.ocard__ex{color:#4A3D28;font-size:16px;border-color:rgba(42,32,19,.25)}.ocard__ex{border-left:0;padding-left:0}
+.stage__card .say{color:#fff;background:#1D5A42;border:0;min-height:54px;font-size:16px!important}
+.chips li{min-height:48px;background:var(--panel);font-size:16px}
+
+/* the menu: one printed sheet instead of twenty boxes */
+.tabs{margin-inline:-20px;padding-inline:20px}.tab{min-height:50px;font-size:15px!important;letter-spacing:.02em;text-transform:none;background:var(--panel)}.tab.is-on{background:var(--gold)}
+.menu{position:relative;perspective:1400px}
+.menu__cover{position:absolute;inset:0;z-index:4;visibility:hidden;background:var(--txl) 0 0/300px,#123C2C;box-shadow:inset 0 0 0 10px #123C2C,inset 0 0 0 12px var(--gold);display:grid;place-items:center;align-content:center;gap:18px;transform-origin:0 50%;backface-visibility:hidden}
+.menu__cover b{font:400 40px/1 var(--ff-d);color:var(--gold)}.menu__cover i{width:18px;height:18px;background:var(--gold);transform:rotate(45deg)}
+.cards{display:block;background:var(--txp) 0 0/256px,var(--paper);padding:26px 18px 22px;box-shadow:inset 0 0 0 8px var(--paper),inset 0 0 0 10px #B3904E,0 24px 26px -16px #000;color:var(--print);min-height:420px}
+.card{display:grid;grid-template-columns:auto 1fr auto 52px;column-gap:8px;align-items:center;min-height:0;padding:11px 0;border:0;border-bottom:2px dotted rgba(42,32,19,.3);background:none;gap:0 8px}
+.card:last-child{border-bottom:0}.card:hover{background:none;transform:none}.card::before{display:none}
+.card__art{grid-column:1;grid-row:1;margin:0;text-transform:none;letter-spacing:0;font:400 20px/1.15 var(--ff-d)!important;color:#7A4E0C}
+.card[style*="--die"] .card__art{color:#A82833}.card[style*="--das"] .card__art{color:#17614F}
+.card__de{grid-column:2;grid-row:1;color:var(--print);font-size:20px}.card__ru{grid-column:1/3;grid-row:2;color:#5B4C35;font-size:15px}
+.card__foot{display:contents}.card__price{grid-column:3;grid-row:1/3;color:var(--print);font-size:20px;white-space:nowrap}
+.card .say{grid-column:4;grid-row:1/3;width:48px;height:48px;min-width:0;justify-self:end;background:#1D5A42;color:#fff;border:0}.card .say svg{width:21px;height:21px}.card .say.is-playing{background:#B67A15}
+
+/* dialogue: the guest speaks on the waiter's pad */
+.beer{position:relative;height:216px;margin:-6px -20px 26px;clip-path:polygon(0 0,100% 0,100% calc(100% - 26px),calc(100% - 26px) 100%,26px 100%,0 calc(100% - 26px));background:var(--gold)}
+.beer img{width:100%;height:calc(100% - 3px);object-fit:cover;object-position:80% 40%;clip-path:inherit}
+.dlg-ctrl .btn:first-child{flex:1 1 100%}.speed{flex:1}.speed input{flex:1;height:40px}
+.line{padding:16px;width:94%;border:0;background:var(--panel-2)}
+.line--g{background:var(--txp) 0 0/256px,var(--paper)}.line--g:hover{background:var(--txp) 0 0/256px,#FBF3E0}.line--g .line__de{color:var(--print)}.line--g .line__ru{color:#5B4C35}.line--g .line__who{color:#7A4E0C;border-color:#B3904E}
+.line__who{letter-spacing:.02em;text-transform:none}.line__de{font-size:20px}.line__ru{font-size:16px}.line.is-playing{outline:3px solid var(--gold);background:#1B4632}.line--g.is-playing{background:#fff}
+.pcard{background:var(--panel-2);border:0;padding:20px 18px;box-shadow:0 16px 18px -14px #000}.pcard__de{font-size:23px}.pcard__ru{font-size:16.500px}.pcard__use{font-size:15.500px}.pcard__n{color:var(--gold);opacity:.4}
+.pcard:nth-child(3n+2){background:var(--txl) 0 0/300px,#1D5A42}.pcard:nth-child(3n+2) :is(.pcard__ru,.pcard__use){color:#D9E6DD}
+.pillars{background:var(--gold);color:#1C1508}.pillars b,.pillars span{color:#1C1508!important}.pillars span{letter-spacing:0;text-transform:none;font-size:15px!important}
+.quiz{background:var(--txp) 0 0/256px,var(--paper);color:var(--print);border:0;-webkit-mask:var(--zig);mask:var(--zig);padding-bottom:40px}
+.quiz__kicker,.quiz__meta,.quiz__verdict{color:#4A3D28!important}.quiz__q,.quiz__score{color:var(--print)!important}.quiz__q em{color:#A82833}
+.opt{min-height:60px;background:#FFFaf0;color:var(--print);border:1.500px solid #B3904E}.opt b{color:var(--print);font-size:20px}.opt span{color:#5B4C35!important;letter-spacing:0!important}
+.opt.ok{background:#CBE8D8;border-color:#17614F}.opt.no{background:#F3CFCB;border-color:#A82833}
+.quiz .btn--ghost{color:#fff;background:#1D5A42}
+.cup{height:300px;margin:0 auto 30px;max-width:300px;clip-path:var(--deco);background:var(--gold)}.cup img{width:100%;height:100%;object-fit:cover;object-position:50% 92%;clip-path:inset(3px)}
+@media (max-width:374px){.hero__ph{height:310px}.card__de,.card__art{font-size:18px!important}}
+@media (min-width:760px){
+  .hero{display:grid;grid-template-columns:1fr 1fr;gap:48px;align-items:center;min-height:min(100svh,860px);padding:90px max(var(--pad),calc((100vw - 1100px)/2)) 40px}
+  .hero__ph{grid-column:2;grid-row:1;height:560px;margin:0}.hero__inner{grid-column:1;grid-row:1;padding:0}.hero__cta .btn{width:auto}
+  .hero__art{left:auto;right:calc(max(var(--pad),(100vw - 1100px)/2) + min(24vw,250px) - 150px);top:50%;width:300px;margin:0;transform:translateY(-50%)!important}.hero__title{font-size:clamp(48px,6vw,84px)}
+  .cards{columns:2;column-gap:56px;padding:44px 48px}.card{break-inside:avoid}.menu__cover b{font-size:72px}
+  .beer{height:300px;margin:0 0 30px}.stage{margin:0 auto}.stage__frame{aspect-ratio:16/11;border-width:2px}.line{width:min(80%,720px)}
+}
+@media (min-width:1000px){.stage__frame{aspect-ratio:auto;min-height:600px}.stage__card{-webkit-mask:none;mask:none}}
+body{background:linear-gradient(rgba(4,16,11,.6),rgba(4,16,11,.6)),var(--txl) 0 0/320px,var(--bg)}
+.btn__note b{margin-left:.35em}.sw{box-shadow:inset 0 0 0 1px rgba(42,32,19,.5)}
+.hero__art{width:430px;margin-left:-215px;top:56px}.hero__art .art{margin-top:0}
+.hero__ph i{transform:translate(0,-9%)}
+.spark{width:14px;height:14px}
+@media (min-width:760px){.hero__art{width:560px;right:calc(max(var(--pad),(100vw - 1100px)/2) + min(24vw,263px) - 280px);margin:0;top:50%;transform:translateY(-34%)!important}}
+.pillars div{background:var(--txp) 0 0/256px,var(--gold)}.pcard__de{line-height:1.22}
+.art__steam path{stroke-width:1.800;opacity:.6}
+.dialog{overflow:visible}
+@media (max-width:374px){.hero__art{top:4px}}
+/* ==== end ==== */
+</style>
 </head>
 <body>
 
@@ -32,13 +244,13 @@
     <span><b>IM RESTAURANT</b><i>Deutsch · A1–A2</i></span>
   </a>
   <nav class="nav__links">
-    <a href="#tisch">Table</a> <a href="#karte">Menu</a> <a href="#dialog">Dialogue</a> <a href="#phrasen">Phrases</a> <a href="#quiz">Trainer</a>
+    <a href="#tisch">Table</a> <a href="#karte">Menu</a> <a href="#dialog">Dialogue</a> <a href="#phrasen">Phrases</a> <a href="#quiz">Practice</a>
   </nav>
-  <button class="nav__burger" id="burger" aria-label="Menu" aria-expanded="false"><i></i><i></i></button>
+  <button class="nav__burger" id="burger" aria-label="Navigation" aria-expanded="false"><i></i><i></i></button>
 </header>
 
 <div class="drawer" id="drawer" aria-hidden="true">
-  <a href="#tisch">01 <span>Table</span></a> <a href="#karte">02 <span>Menu</span></a> <a href="#dialog">03 <span>Dialogue</span></a> <a href="#phrasen">04 <span>Phrases</span></a> <a href="#quiz">05 <span>Trainer</span></a>
+  <a href="#tisch">01 <span>Table</span></a> <a href="#karte">02 <span>Menu</span></a> <a href="#dialog">03 <span>Dialogue</span></a> <a href="#phrasen">04 <span>Phrases</span></a> <a href="#quiz">05 <span>Practice</span></a>
 </div>
 
 <main>
@@ -47,6 +259,7 @@
 <section class="hero" id="hero">
   <div class="hero__glow" aria-hidden="true"></div>
 
+  <div class="hero__ph" aria-hidden="true"><img src="media/ph-table.webp" alt="" width="733" height="733" decoding="async"><i></i></div>
   <div class="hero__art" aria-hidden="true">
     <svg viewBox="0 0 320 420" class="art">
       <g class="art__frame">
@@ -77,9 +290,9 @@
   </div>
 
   <div class="hero__inner">
-    <p class="eyebrow reveal">(topic 431) Lexik · Im Restaurant</p>
+    <p class="eyebrow reveal">(topic 431) · Lexik · Im Restaurant</p>
     <h1 class="hero__title" id="heroTitle" data-split>READY TO ORDER?</h1>
-    <p class="hero__sub reveal" data-d="1">German at a restaurant. No dictionary under the table<br>and no “uhhh” when the waiter shows up.</p>
+    <p class="hero__sub reveal" data-d="1">German at the restaurant. No dictionary under the table<br>and no “uhhh” when it's time to pay.</p>
     <div class="hero__cta reveal" data-d="2">
       <a class="btn" href="#about"><span>ORDER</span></a>
       <p class="btn__note">Get better together<br><b>with Lexica 431</b></p>
@@ -96,33 +309,33 @@
 
 <!-- ============ ABOUT ============ -->
 <section class="sec sec--about" id="about">
-  <h2 class="ghost">ABOUT&nbsp;THIS</h2>
+  <h2 class="ghost">ABOUT</h2>
   <div class="wrap">
     <div class="about__grid">
       <article class="story reveal">
-        <p class="story__lead">I had a restaurant. The restaurant had a phone. People called the phone. They called to book a table.</p>
-        <p>All of it was in my own language. I thought a restaurant was about food. Turns out a restaurant is about words.</p>
-        <p>Then I ended up in Vienna. Went out to eat. Sat down. Opened the menu. And realized I didn't understand a single line.</p>
+        <p class="story__lead">I had a restaurant. The restaurant had a phone. The phone rang. People called to book a table.</p>
+        <p>It was all in my own language. I thought a restaurant was about food. Turned out a restaurant is about words.</p>
+        <p>Then I ended up in Vienna. Went in to eat. Sat down. Opened the menu. And realized I didn't understand a single line.</p>
         <p class="story__dlg">
-          The waiter says, <em>was darf es sein?</em><br> I say, uhhh.<br> He says, <em>möchten Sie schon bestellen?</em><br> I say, well.<br> He says, <em>ich komme gleich wieder.</em><br> And he never came back.
+          The waiter says, <em>was darf es sein?</em><br> I say, uhhh.<br> He says, <em>möchten Sie schon bestellen?</em><br> I say, well.<br> He says, <em>ich komme gleich wieder.</em><br> And never came back.
         </p>
-        <p>For forty minutes I sat with that menu like it was a court sentence. In the end I ordered water. By pointing.</p>
-        <p class="story__punch">That evening I learned my first German word. <b>Die Rechnung.</b> The check. Because I really wanted to leave.</p>
+        <p>For forty minutes I sat with that menu like it was a verdict. In the end I ordered water. By pointing.</p>
+        <p class="story__punch">That night I learned my first German word. <b>Die Rechnung.</b> The check. Because I really wanted to leave.</p>
       </article>
 
       <aside class="meta reveal" data-d="1">
-        <div class="meta__row"><span>(level)</span><b>A1–A2</b></div>
+        <div class="meta__row"><span>(level)</span><b>A1 – A2</b></div>
         <div class="meta__row"><span>(words)</span><b>51</b></div>
         <div class="meta__row"><span>(font)</span><b class="ff">KELLY SLAB</b></div>
         <div class="meta__row"><span>(colors)</span> <i class="sw" style="--c:#04100B"></i><i class="sw" style="--c:#0C2419"></i><i class="sw" style="--c:#E8C583"></i><i class="sw" style="--c:#F3E7CE"></i>
         </div>
         <div class="meta__note">
-          <p><b>How to use this.</b> Tap any German word and it's spoken out loud. Tap the 3D table and the objects introduce themselves.</p>
-          <p>The article isn't decoration. The article is half the word. The color tells you the gender.</p>
+          <p><b>How to use this.</b> Tap any German word and it's spoken out loud. Tap the 3D table and the objects say their own names.</p>
+          <p>The article is no decoration. The article is half the word. The color tells you the gender.</p>
           <ul class="legend">
-            <li><i style="--c:var(--der)"></i><b>der</b>: masculine</li>
-            <li><i style="--c:var(--die)"></i><b>die</b>: feminine</li>
-            <li><i style="--c:var(--das)"></i><b>das</b>: neuter</li>
+            <li><i style="--c:var(--der)"></i><b>der</b> masculine</li>
+            <li><i style="--c:var(--die)"></i><b>die</b> feminine</li>
+            <li><i style="--c:var(--das)"></i><b>das</b> neuter</li>
           </ul>
         </div>
       </aside>
@@ -143,9 +356,9 @@
   <h2 class="ghost">DER&nbsp;TISCH</h2>
   <div class="wrap">
     <header class="sec__head reveal">
-      <p class="eyebrow">(01) – 3D</p>
+      <p class="eyebrow">(01) - 3D</p>
       <h3 class="h2">A table that<br>introduces itself</h3>
-      <p class="lead">Spin it with your finger. Tap the gold dots. Every object says its name in German and shows its article.</p>
+      <p class="lead">Spin it with your finger. Tap the golden dots. Every object says its name in German and shows its article.</p>
     </header>
   </div>
 
@@ -155,7 +368,7 @@
       <div id="hotspots" class="hotspots"></div>
       <div class="stage__hint" id="stageHint"><i></i>drag to turn the table</div>
       <div class="stage__fallback" id="stageFallback" hidden>
-        <p>3D didn't start on this device.<br>Below is the same vocabulary as a list.</p>
+        <p>3D didn't start on this device.<br>The same words are listed below.</p>
       </div>
     </div>
 
@@ -163,10 +376,10 @@
       <div class="stage__card-empty">Pick an object on the table</div>
       <div class="stage__card-body">
         <p class="ocard__art" id="ocArt">das</p>
-        <h4 class="ocard__de" id="ocDe">–</h4>
-        <p class="ocard__ru" id="ocRu">–</p>
+        <h4 class="ocard__de" id="ocDe">-</h4>
+        <p class="ocard__ru" id="ocRu">-</p>
         <p class="ocard__pl"><span>Plural:</span> <b id="ocPl">–</b></p>
-        <p class="ocard__ex" id="ocEx">–</p>
+        <p class="ocard__ex" id="ocEx">-</p>
         <button class="say say--big" id="ocSay" data-say=""><svg viewBox="0 0 24 24"><path d="M4 9h4l5-4v14l-5-4H4z"/><path d="M16 8a5 5 0 0 1 0 8" fill="none" stroke="currentColor" stroke-width="1.8"/></svg>Say it</button>
       </div>
     </div>
@@ -182,13 +395,13 @@
   <h2 class="ghost">KARTE</h2>
   <div class="wrap">
     <header class="sec__head reveal">
-      <p class="eyebrow">(02) – Lexik</p>
-      <h3 class="h2 h2--center">Price list</h3>
-      <p class="lead lead--center">In other words, die Speisekarte. The menu. Every card is a word, an article, a translation and a price that doesn't exist.</p>
+      <p class="eyebrow">(02) - Lexik</p>
+      <h3 class="h2 h2--center">The price list</h3>
+      <p class="lead lead--center">In other words, die Speisekarte. The menu. Every card has a word, an article, a translation and a price that doesn't exist.</p>
     </header>
 
     <div class="tabs" id="tabs"></div>
-    <div class="cards" id="cards"></div>
+    <div class="menu"><div class="menu__cover" aria-hidden="true"><b lang="de">Speisekarte</b><i></i></div><div class="cards" id="cards"></div></div>
   </div>
 </section>
 
@@ -197,11 +410,12 @@
   <h2 class="ghost">DIALOG</h2>
   <div class="wrap">
     <header class="sec__head reveal">
-      <p class="eyebrow">(03) – Praxis</p>
+      <p class="eyebrow">(03) - Praxis</p>
       <h3 class="h2">A dialogue where<br>nobody suffers</h3>
       <p class="lead">Tap any line to hear it. The button below plays the whole dialogue in a row, like an audiobook for hungry people.</p>
     </header>
 
+    <div class="beer" aria-hidden="true"><img src="media/ph-beer.webp" alt="" width="760" height="506" loading="lazy" decoding="async"></div>
     <div class="dlg-ctrl reveal" data-d="1">
       <button class="btn btn--sm" id="playAll"><span>PLAY THE WHOLE DIALOGUE</span></button>
       <button class="btn btn--ghost btn--sm" id="stopAll"><span>STOP</span></button>
@@ -217,9 +431,9 @@
   <h2 class="ghost">PHRASEN</h2>
   <div class="wrap">
     <header class="sec__head reveal">
-      <p class="eyebrow">(04) – Konstruktionen</p>
-      <h3 class="h2">Twelve phrases<br>and you're fed</h3>
-      <p class="lead">You don't need to know the language. You need to know twelve patterns. Everything else snaps in like a spare part.</p>
+      <p class="eyebrow">(04) - Konstruktionen</p>
+      <h3 class="h2">Twelve phrases<br>and you're full</h3>
+      <p class="lead">You don't need to know the language. You need twelve patterns. The rest slots in like a line item on an estimate.</p>
     </header>
     <div class="phr" id="phr"></div>
 
@@ -236,8 +450,8 @@
   <h2 class="ghost">TEST</h2>
   <div class="wrap">
     <header class="sec__head reveal">
-      <p class="eyebrow">(05) – Trainer</p>
-      <h3 class="h2 h2--center">Ready to switch roles?</h3>
+      <p class="eyebrow">(05) - Trainer</p>
+      <h3 class="h2 h2--center">Are you ready to change?</h3>
       <p class="lead lead--center">Ten questions. Words and articles. An honest verdict at the end.</p>
     </header>
 
@@ -250,13 +464,13 @@
       <div class="quiz__play" id="quizPlay" hidden>
         <div class="quiz__bar"><b id="quizBar"></b></div>
         <div class="quiz__meta"><span id="quizNum">1 / 10</span><span id="quizScore">0 ✦</span></div>
-        <p class="quiz__q" id="quizQ">–</p>
+        <p class="quiz__q" id="quizQ">-</p>
         <div class="quiz__opts" id="quizOpts"></div>
       </div>
 
       <div class="quiz__end" id="quizEnd" hidden>
         <p class="quiz__score" id="endScore">0/10</p>
-        <p class="quiz__verdict" id="endVerdict">–</p>
+        <p class="quiz__verdict" id="endVerdict">-</p>
         <button class="btn btn--ghost" id="quizAgain"><span>AGAIN</span></button>
       </div>
     </div>
@@ -266,8 +480,9 @@
 <!-- ============ OUTRO ============ -->
 <section class="sec sec--outro" id="outro">
   <div class="wrap">
+    <div class="cup" aria-hidden="true"><img src="media/ph-coffee.webp" alt="" width="480" height="600" loading="lazy" decoding="async"></div>
     <div class="outro reveal">
-      <p>I sold the restaurant, by the way.</p>
+      <p>By the way, I sold the restaurant.</p>
       <p>Not the next day, of course. But I sold it.</p>
       <p class="outro__last">The German stayed. And now, when a waiter says <em>was darf es sein</em>, I say <b>ich hätte gern die Rechnung</b>. Even if I haven't ordered anything yet.</p>
       <a class="btn" href="#tisch"><span>REPEAT</span></a>
@@ -279,7 +494,7 @@
 
 <footer class="foot">
   <div class="wrap">
-    <p>LEXICA · 431 – Im Restaurant</p>
+    <p>LEXICA · 431 - Im Restaurant</p>
     <p class="foot__note">Audio: Web Speech API (de-DE). 3D: three.js. Design: dark, sharp, no rounded corners.</p>
   </div>
 </footer>
@@ -289,5 +504,124 @@
 <script src="assets/js/data.js"></script>
 <script src="assets/js/app.js"></script>
 <script type="module" src="assets/js/scene.js"></script>
+<script data-polish>
+(function(){
+  var still = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var EASE = 'cubic-bezier(.16,.84,.36,1)', IO = 'IntersectionObserver' in window, canPlay = !still && IO && !!Element.prototype.animate;
+  function $(s, r){ return (r || document).querySelector(s); }
+  function $$(s, r){ return Array.prototype.slice.call((r || document).querySelectorAll(s)); }
+
+  function chips(){ var br = $('.hero__sub br'); if(br) br.insertAdjacentText('beforebegin', ' '); $$('#tableChips li').forEach(function(li){ li.dataset.a = li.textContent.trim().slice(0, 3); li.tabIndex = 0; li.setAttribute('role', 'button'); }); }
+
+  /* object card: article first, noun docks to it */
+  function card(){
+    var box = $('#objCard'), de = $('#ocDe'), body = $('.stage__card-body'); if(!box || !de || !body || !window.MutationObserver) return;
+    body.classList.add('ocard');
+    new MutationObserver(function(){ body.classList.remove('play'); void body.offsetWidth; body.classList.add('play'); $$('.t2 g[data-id]').forEach(function(g){ g.classList.toggle('on', g.dataset.de === de.textContent); }); }).observe(de, {childList:true});
+  }
+
+  /* no 3D on this device: lay the same table flat, with the same nine objects */
+  function flat(){
+    var frame = $('.stage__frame'), mod = $('script[type="module"]'), fb = $('#stageFallback'), done = false; if(!frame || !window.LEX) return;
+    var S = 'stroke="#E8C583" stroke-width="2"', G = '#D7DBD6';
+    /* x, y, hit half width, hit half height, direction it comes from, drawing */
+    var T = {
+      teller:[300,330,96,96,'0,120px','<circle r="92" fill="#F2ECE0"/><circle r="66" fill="none" ' + S + '/><circle r="62" fill="#E9E0D0"/>'],
+      gabel:[166,330,24,92,'-120px,0','<path d="M-13-84v44q0 12 8 15v98q0 6 5 6t5-6v-98q8-3 8-15v-44M-4-84v38M4-84v38" fill="none" stroke="' + G + '" stroke-width="5" stroke-linecap="round"/>'],
+      messer:[430,330,20,92,'120px,0','<path d="M-7 0V-70q0-16 12-18V0z" fill="' + G + '"/><path d="M-8 4H7v68q0 8-7.500 8T-8 72z" fill="#7A4E2B"/>'],
+      loeffel:[474,330,22,92,'140px,0','<ellipse cy="-58" rx="17" ry="27" fill="' + G + '"/><path d="M0-32V78" stroke="' + G + '" stroke-width="7" stroke-linecap="round"/>'],
+      glas:[438,176,42,42,'90px,-60px','<circle r="38" fill="#BFE6DC" opacity=".28"/><circle r="38" fill="none" ' + S + '/><circle r="28" fill="#8FC9BD" opacity=".55"/><path d="M-16-10q8-12 20-10" fill="none" stroke="#F3E7CE" stroke-width="3" stroke-linecap="round"/>'],
+      flasche:[164,176,58,34,'-120px,-40px','<g transform="rotate(-24)"><path d="M-62-20H14q14 0 20 12h30V8H34Q28 20 14 20h-76z" fill="#1F6A4B"/><path d="M52-9h16V9H52z" fill="#E8C583"/><path d="M-46-20h36v40h-36z" fill="#F3E7CE"/></g>'],
+      karte:[250,494,64,44,'0,120px','<g transform="rotate(-6)"><path d="M-62-38H62v78H-62z" fill="#0B1D15" ' + S + '/><path d="M0-38v78" ' + S + '/><path d="M-48-20h32M-48-6h32M-48 8h24M16-20h32M16-6h32M16 8h24" stroke="#E8C583" stroke-width="2.500" opacity=".7"/></g>'],
+      kerze:[300,120,40,44,'0,-110px','<circle r="34" fill="none" ' + S + '/><circle r="24" fill="#F6E3B8"/><path d="M0-15Q10 0 0 9Q-10 0 0-15z" fill="#E98A2B"/>'],
+      serviette:[84,318,40,58,'-120px,30px','<path d="M-34-54H34V54H-34z" fill="#2C7A5B"/><path d="M-34-54 34 54" stroke="#1D5A42" stroke-width="3"/><path d="M-40-9h80V9h-80z" fill="#E8C583"/>']
+    };
+    function show(){
+      if(done || $('.hs', frame)) return; done = true;
+      var s = document.createElementNS('http://www.w3.org/2000/svg', 'svg'), i = 0, h = '<circle cx="300" cy="312" r="272" fill="#123C2C" ' + S + '/><circle cx="300" cy="312" r="256" fill="none" stroke="#E8C583" stroke-width="1" opacity=".35"/>';
+      window.LEX.TABLE.forEach(function(o){
+        var t = T[o.id]; if(!t) return; var f = t[4].split(','), low = t[1] + t[3] + 24 > 590;
+        h += '<g data-id="' + o.id + '" data-de="' + o.de + '" tabindex="0" role="button" aria-label="' + o.art + ' ' + o.de + '" transform="translate(' + t[0] + ' ' + t[1] + ')"><g class="it" style="--i:' + (i++) + ';--fx:' + f[0] + ';--fy:' + f[1] + '"><rect class="hit" x="' + -Math.max(t[2], 34) + '" y="' + -t[3] + '" width="' + 2*Math.max(t[2], 34) + '" height="' + 2*t[3] + '"/><g class="shape">' + t[5] + '</g></g><rect class="halo" stroke="var(--' + o.art + ')" x="' + -(t[2] + 7) + '" y="' + -(t[3] + 7) + '" width="' + 2*(t[2] + 7) + '" height="' + 2*(t[3] + 7) + '"/><text y="' + (low ? -t[3] - 16 : t[3] + 28) + '">' + o.art + ' ' + o.de + '</text></g>';
+      });
+      s.setAttribute('viewBox', '0 0 600 600'); s.setAttribute('class', 't2'); s.innerHTML = h; frame.classList.add('is-flat'); frame.appendChild(s);
+      $$('g[data-id]', s).forEach(function(g){ g.addEventListener('click', function(){ window.LEX.showObject(g.dataset.id); g.parentNode.appendChild(g); }); if(!g.click) g.click = function(){ g.dispatchEvent(new MouseEvent('click', {bubbles:true})); }; });
+      if(canPlay) new IntersectionObserver(function(es, o){ if(es[0].isIntersecting){ o.disconnect(); s.classList.add('go'); } }, {threshold:.35}).observe(frame); else s.classList.add('go');
+    }
+    if(mod) mod.addEventListener('error', show);
+    if(fb && window.MutationObserver) new MutationObserver(function(){ if(!fb.hidden) show(); }).observe(fb, {attributes:true, attributeFilter:['hidden']});
+    window.addEventListener('load', function(){ setTimeout(show, 5000); });
+  }
+
+  /* Akkusativ in phrase 1: ein grows an ending, the ending takes the colour of the gender */
+  function endings(){
+    var bs = $$('#phr .pcard:first-child .pcard__use b').filter(function(b){ return /^ein(en|e)?$/.test(b.textContent); }), G = {einen:'der', eine:'die', ein:'das'}, as = [];
+    bs.forEach(function(b, i){
+      var t = b.textContent, e = document.createElement('span'); b.classList.add('g-' + G[t]);
+      if(t === 'ein'){ e.textContent = t; b.textContent = ''; } else { b.textContent = 'ein'; e.textContent = t.slice(3); }
+      e.className = 'end'; b.appendChild(e);
+      if(canPlay){ var a = e.animate(t === 'ein' ? [{transform:'none'}, {transform:'scale(1.18)'}, {transform:'none'}] : [{opacity:0, transform:'translateY(-22px) scale(1.5)'}, {opacity:1, transform:'translateY(2px)', offset:.7}, {opacity:1, transform:'none'}], {duration:480, delay:700 + i*420, easing:EASE, fill:'backwards'}); a.pause(); as.push(a); }
+    });
+    if(!as.length) return;
+    var card = bs[0].closest('.pcard'); function play(){ as.forEach(function(a){ a.currentTime = 0; a.play(); }); }
+    new IntersectionObserver(function(es, o){ if(es[0].isIntersecting){ o.disconnect(); play(); } }, {threshold:.8}).observe(card);
+    card.addEventListener('click', play);
+  }
+
+  /* quiz: the right article flies out of its button and stands in front of the noun */
+  function fly(){
+    var opts = $('#quizOpts'), q = $('#quizQ'); if(!opts || !q) return;
+    opts.addEventListener('click', function(ev){
+      var b = ev.target.closest('.opt'); if(!b) return;
+      var ok = $('.opt.ok', opts) || (b.classList.contains('ok') ? b : null), em = $('em', q); if(!ok || !em || $('.qa', em)) return;
+      var w = $('b', ok).textContent.trim(); if(!/^(der|die|das)$/.test(w)) return;
+      var a = document.createElement('span'); a.className = 'qa g-' + w; a.textContent = w; em.insertBefore(a, em.firstChild); em.classList.add('g-' + w);
+      if(!canPlay) return;
+      var f = $('b', ok).getBoundingClientRect(), t = a.getBoundingClientRect();
+      a.animate([{transform:'translate(' + (f.left - t.left) + 'px,' + (f.top - t.top) + 'px) scale(.7)'}, {transform:'translate(' + (f.left - t.left)*.4 + 'px,' + ((f.top - t.top)*.4 - 26) + 'px) scale(1.15)', offset:.6}, {transform:'none'}], {duration:560, easing:'cubic-bezier(.45,0,.25,1)'});
+    });
+  }
+
+  function rest(){
+    if(still || !IO) return;
+    var io = new IntersectionObserver(function(es){ es.forEach(function(e){ e.target.classList.toggle('off', !e.isIntersecting); }); });
+    $$('.hero,.marquee,.hotspots').forEach(function(el){ io.observe(el); });
+  }
+  function keys(){ $$('.line,.pcard').forEach(function(e){ e.tabIndex = 0; e.setAttribute('role', 'button'); }); }
+  document.addEventListener('keydown', function(e){
+    if((e.key === 'Enter' || e.key === ' ') && e.target.matches && e.target.matches('.line,.pcard,#tableChips li,.t2 g')){ e.preventDefault(); e.target.dispatchEvent(new MouseEvent('click', {bubbles:true})); }
+  });
+  [chips, card, flat, endings, fly, rest, keys].forEach(function(f){ try{ f(); }catch(e){ if(window.console) console.warn(e); } });
+})();
+</script>
+<script data-polish>
+(function(){
+  if(!window.matchMedia || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  function $(s, r){ return (r || document).querySelector(s); }
+  function init(){
+    var G = window.gsap; if(!G || !window.ScrollTrigger) return; G.registerPlugin(ScrollTrigger);
+    var ph = $('.hero__ph'), spot = $('.hero__ph i'), img = $('.hero__ph img');
+    if(ph && spot){
+      /* a lamp is switched on, its circle of light swings and settles over the table */
+      G.timeline().fromTo(ph, {opacity:0}, {opacity:1, duration:.08, repeat:3, yoyo:true, ease:'none'}).set(ph, {opacity:1})
+        .fromTo(img, {scale:1.25}, {scale:1, duration:1.5, ease:'power3.out'}, 0)
+        .fromTo(spot, {xPercent:-26, yPercent:-9}, {xPercent:0, yPercent:-9, duration:2.6, ease:'elastic.out(1,.22)'}, .25);
+      G.to(img, {yPercent:7, ease:'none', scrollTrigger:{trigger:ph, start:'top top+=70', end:'bottom top', scrub:true}});
+      ph.addEventListener('pointermove', function(e){ var b = ph.getBoundingClientRect(); G.to(spot, {xPercent:((e.clientX - b.left)/b.width - .5)*34, yPercent:((e.clientY - b.top)/b.height - .5)*22, duration:.5, overwrite:true}); });
+      ph.addEventListener('pointerleave', function(){ G.to(spot, {xPercent:0, yPercent:-9, duration:1.8, ease:'elastic.out(1,.3)', overwrite:true}); });
+    }
+    /* the menu is opened like a book, a new page turns with every tab */
+    var cover = $('.menu__cover'), cards = $('#cards');
+    if(cover && cards){
+      G.set(cover, {visibility:'visible'});
+      G.to(cover, {rotationY:-168, duration:1.3, ease:'power2.inOut', scrollTrigger:{trigger:'.menu', start:'top 66%', once:true}, onComplete:function(){ cover.style.display = 'none'; }});
+      new MutationObserver(function(m){ if(!m.some(function(x){ return x.removedNodes.length; })) return; G.fromTo(cards, {rotationY:-38, transformOrigin:'0 50%'}, {rotationY:0, duration:.7, ease:'power3.out', overwrite:true, clearProps:'transform'}); }).observe(cards, {childList:true});
+    }
+    [['.beer img', 7], ['.cup img', 6]].forEach(function(p){ var e = $(p[0]); if(e) G.fromTo(e, {scale:1.16, yPercent:-p[1]}, {yPercent:p[1], ease:'none', scrollTrigger:{trigger:e.parentNode, start:'top bottom', end:'bottom top', scrub:true}}); });
+    /* the bill comes out of the printer line by line */
+    G.from('.meta__row', {y:-20, opacity:0, duration:.18, stagger:.16, ease:'steps(3)', scrollTrigger:{trigger:'.meta', start:'top 78%'}});
+  }
+  if(document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init); else init();
+})();
+</script>
 </body>
 </html>

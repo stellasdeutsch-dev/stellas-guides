@@ -87,19 +87,19 @@ function stepper(root, caps, render, delay = 2600){
 /* /01 морфинг */
 const morph = $('#morph');
 stepper(morph, [
-  'Take an adjective. <span class="de">groß</span>: big.',
+  'We take an adjective. <span class="de">groß</span> = big.',
   'A short word with an <b>o</b> inside. It gets an umlaut. A bonus nobody asked for.',
-  'Stick on <b>-er</b>. <span class="de">größer</span>: bigger.',
-  'Add <b>als</b> and compare. Done.'
+  'We stick on <b>-er</b>. <span class="de">größer</span> = bigger.',
+  'We add <b>als</b> and compare. Done.'
 ], i => { for (let k = 1; k < 4; k++) morph.classList.toggle('st' + k, k <= i); }, 2300);
 
 /* /03 глагол в конец */
 const fr = $('#flipRow'), fk = k => fr.querySelector(`[data-k="${k}"]`);
 stepper($('#flipd'), [
-  'The main clause. The verb <b>sind</b> is in second place. Everything as usual.',
-  'A comma and <b>als</b>. Now the subordinate clause starts. It has its own rules.',
-  '<span class="de">wir haben erwartet</span>: that\'s how you want to say it. That\'s not how it works.',
-  'The conjugated verb moves to the end. Like a passenger who always gets into the last car.'
+  'A main clause. The verb <b>sind</b> is in second place. All as usual.',
+  'A comma and <b>als</b>. From here on it\'s a subordinate clause. It has its own rules.',
+  '<span class="de">wir haben erwartet</span> is what you want to say, just like “we have expected”. You can\'t.',
+  'The conjugated verb drives off to the end. Like a passenger who always sits in the last car.'
 ], i => {
   flip(fr, () => {
     fk('als').classList.toggle('hide', i < 1);
@@ -116,9 +116,9 @@ stepper($('#flipd'), [
 /* /05 als ob */
 const ar = $('#asobRow'), ak = k => ar.querySelector(`[data-k="${k}"]`), atr = $('#asobTr');
 stepper($('#asob'), [
-  '<b>als ob</b> + subordinate clause. Verb at the end. Konjunktiv II: <span class="de">würde + sehen</span>.',
-  '<b>ob</b> can be thrown out.',
-  'But then the verb jumps right behind <b>als</b>. By itself. Uninvited.'
+  '<b>als ob</b> + a subordinate clause. Verb at the end. Konjunktiv II: <span class="de">würde + sehen</span>.',
+  'You can throw out <b>ob</b>.',
+  'But then the verb jumps in right after <b>als</b>. On its own. Uninvited.'
 ], i => {
   flip(ar, () => {
     ak('ob').classList.toggle('gone', i === 1);
@@ -128,7 +128,7 @@ stepper($('#asob'), [
     if (i >= 2) ar.insertBefore(ak('wurde'), ak('er2'));
     else ar.appendChild(ak('wurde'));
   }, [ak('wurde')]);
-  atr.textContent = i >= 2 ? 'Er tut so, als würde er mich nicht sehen.' : 'He acts as if he doesn\'t see me.';
+  atr.textContent = i >= 2 ? 'Er tut so, als würde er mich nicht sehen.' : 'He pretends he doesn\'t see me.';
 }, 2800);
 
 /* ---------- /02 весы ---------- */
@@ -142,7 +142,7 @@ function pan(label, flip){
 }
 pL.innerHTML = pan('mein Deutsch', false); pR.innerHTML = pan('dein Deutsch', true);
 const M = {
-  eq: { t: 0, l: 1, r: 1, s: 'Mein Deutsch ist <b>so gut wie</b> dein Deutsch.', c: 'Equal → <b>so … wie</b>. The adjective doesn\'t change: gut stays gut.', say: 'Mein Deutsch ist so gut wie dein Deutsch.' },
+  eq: { t: 0, l: 1, r: 1, s: 'Mein Deutsch ist <b>so gut wie</b> dein Deutsch.', c: 'Even → <b>so … wie</b>. The adjective doesn\'t change: gut stays gut.', say: 'Mein Deutsch ist so gut wie dein Deutsch.' },
   gt: { t: 11, l: 1.35, r: .75, s: 'Mein Deutsch ist <b>besser als</b> dein Deutsch.', c: 'Outweighed → <b>Komparativ + als</b>. gut turns into besser.', say: 'Mein Deutsch ist besser als dein Deutsch.' },
   lt: { t: -11, l: .75, r: 1.35, s: 'Mein Deutsch ist <b>nicht so gut wie</b> dein Deutsch.', c: 'Fell short → <b>nicht so … wie</b>. Sounds softer than schlechter als.', say: 'Mein Deutsch ist nicht so gut wie dein Deutsch.' }
 };
@@ -169,7 +169,7 @@ function setMode(m){
   $('.stone', pR).style.transform = `scale(${d.r})`;
   sSent.style.opacity = 0; sCap.classList.add('swap');
   setTimeout(() => {
-    sSent.innerHTML = d.s + (canSpeak ? `<button class="say" aria-label="Play audio">${spk}</button>` : '');
+    sSent.innerHTML = d.s + (canSpeak ? `<button class="say" aria-label="Listen">${spk}</button>` : '');
     const b = $('.say', sSent); if (b) b.onclick = () => say(d.say, b);
     sSent.style.opacity = 1; sCap.innerHTML = d.c; sCap.classList.remove('swap');
   }, 220);
@@ -201,7 +201,7 @@ const JE = [
   { t: [['Je','j'],['öfter','k'],['ich','r'],['zuhöre','v'],[',','p'],['desto','j'],['mehr','k'],['verstehe','v'],['ich','r'],['.','p']], ru: 'The more often I listen, the more I understand.' },
   { t: [['Je','j'],['länger','k'],['ich','r'],['hier','r'],['lebe','v'],[',','p'],['desto','j'],['leichter','k'],['wird','v'],['es','r'],['.','p']], ru: 'The longer I live here, the easier it gets.' },
   { t: [['Je','j'],['mehr','k'],['Wörter','k'],['ich','r'],['kenne','v'],[',','p'],['desto','j'],['weniger','k'],['Angst','k'],['habe','v'],['ich','r'],['.','p']], ru: 'The more words I know, the less afraid I am.' },
-  { t: [['Je','j'],['früher','k'],['du','r'],['anfängst','v'],[',','p'],['desto','j'],['schneller','k'],['sprichst','v'],['du','r'],['.','p']], ru: 'The sooner you start, the faster you\'ll speak.' }
+  { t: [['Je','j'],['früher','k'],['du','r'],['anfängst','v'],[',','p'],['desto','j'],['schneller','k'],['sprichst','v'],['du','r'],['.','p']], ru: 'The earlier you start, the sooner you\'ll speak.' }
 ];
 const lvl = $('#lvl'), jeRow = $('#jeRow'), jeTr = $('#jeTr'), climber = $('#climber');
 let jeCur = -1;
@@ -216,7 +216,7 @@ function setLvl(v){
   const toks = [];
   s.t.forEach(([w, c]) => { if (c === 'p') toks[toks.length - 1][1] += w === ',' ? ' cm' : ' fin'; else toks.push([w, c]); });
   jeRow.innerHTML = toks.map(([w, c], k) => `<span class="tok ${c} pop" style="animation-delay:${k * .05}s">${w}</span>`).join('') +
-    (canSpeak ? `<button class="say pop" style="animation-delay:.5s" aria-label="Play audio">${spk}</button>` : '');
+    (canSpeak ? `<button class="say pop" style="animation-delay:.5s" aria-label="Listen">${spk}</button>` : '');
   const b = $('.say', jeRow); if (b) b.onclick = () => say(s.t.map(x => x[0]).join(' ').replace(/ ([,.])/g, '$1'), b);
   jeTr.textContent = s.ru;
 }
@@ -252,12 +252,12 @@ $$('.flip').forEach(f => {
 
 /* ---------- квиз ---------- */
 const Q = [
-  { q: 'Mein Bruder ist drei Jahre <u></u> als ich.', h: 'alt: old', o: ['älter', 'mehr alt', 'alter'], a: 0, e: 'alt is a short word with an a. It gets an umlaut: <b>älter</b>. “Mehr alt” is “more old.” Germans don\'t say that.' },
-  { q: 'Heute ist es genauso kalt <u></u> gestern.', h: 'today is as cold as yesterday', o: ['als', 'wie', 'dann'], a: 1, e: 'Equal means <b>wie</b>. genauso … wie.' },
-  { q: 'Ich trinke <u></u> Tee als Kaffee.', h: 'gern: gladly', o: ['gerner', 'mehr gern', 'lieber'], a: 2, e: 'gern is a hooligan. gern → <b>lieber</b> → am liebsten. No point working it out, just memorize it.' },
-  { q: 'Je mehr ich lese, <u></u>', h: 'the better I understand', o: ['desto ich verstehe besser.', 'desto besser verstehe ich.', 'desto besser ich verstehe.'], a: 1, e: 'desto → Komparativ → <b>straight to the verb</b>. Then everything else.' },
-  { q: 'Die Wohnung war teurer, als ich <u></u>', h: 'more expensive than I thought', o: ['gedacht habe.', 'habe gedacht.', 'denke gedacht.'], a: 0, e: 'After als a subordinate clause starts. The conjugated verb <b>habe</b> goes to the end.' },
-  { q: 'Er tut so, als <u></u> er krank.', h: 'as if he were sick', o: ['ist', 'wäre', 'war'], a: 1, e: 'als without ob: the verb goes right behind als. And in Konjunktiv II: <b>wäre</b>.' }
+  { q: 'Mein Bruder ist drei Jahre <u></u> als ich.', h: 'alt = old', o: ['älter', 'mehr alt', 'alter'], a: 0, e: 'alt is a short word with an a. It gets an umlaut: <b>älter</b>. “Mehr alt” is “more old”. Germans don\'t say that.' },
+  { q: 'Heute ist es genauso kalt <u></u> gestern.', h: 'today is as cold as yesterday', o: ['als', 'wie', 'dann'], a: 1, e: 'Even means <b>wie</b>. genauso … wie.' },
+  { q: 'Ich trinke <u></u> Tee als Kaffee.', h: 'gern = gladly', o: ['gerner', 'mehr gern', 'lieber'], a: 2, e: 'gern is a hooligan. gern → <b>lieber</b> → am liebsten. No use working it out, just memorize it.' },
+  { q: 'Je mehr ich lese, <u></u>', h: 'the better I understand', o: ['desto ich verstehe besser.', 'desto besser verstehe ich.', 'desto besser ich verstehe.'], a: 1, e: 'desto → Komparativ → <b>the verb right away</b>. Everything else comes after.' },
+  { q: 'Die Wohnung war teurer, als ich <u></u>', h: 'more expensive than I thought', o: ['gedacht habe.', 'habe gedacht.', 'denke gedacht.'], a: 0, e: 'After als a subordinate clause begins. The conjugated verb <b>habe</b> goes to the end.' },
+  { q: 'Er tut so, als <u></u> er krank.', h: 'as if he were sick', o: ['ist', 'wäre', 'war'], a: 1, e: 'als without ob: the verb comes right after als. And in Konjunktiv II: <b>wäre</b>.' }
 ];
 const quiz = $('#quiz');
 let qi = 0, res = [];
@@ -284,12 +284,12 @@ function qRender(){
 }
 function qDone(){
   const s = res.filter(Boolean).length;
-  const t = s === 6 ? 'Clean. Go take the exam right now.' : s >= 4 ? 'Good. A couple of traps went off. That\'s normal, that\'s what traps are for.' : 'No big deal. Olya started with mehr gut.';
+  const t = s === 6 ? 'Clean. You could take the exam right now.' : s >= 4 ? 'Good. A couple of traps worked. That\'s fine, it\'s what traps are for.' : 'No big deal. Olya started with mehr gut.';
   quiz.innerHTML = `<div class="qres"><div class="qhead"><span>Result</span><span>${s} of ${Q.length}</span></div>
     <div class="qbars">${res.map(r => `<i class="${r ? 'ok' : 'no'}"></i>`).join('')}</div>
     <div class="score">${s}/${Q.length}</div>
     <p style="font-size:19px;color:#fff;margin:16px 0 6px">${t}</p>
-    ${HAS_AD ? '<p style="color:#9a9a9a;margin:0 0 22px">On the platform each of the 340+ guides comes with exercises. Every answer explained, just like here.</p>' : '<p style="color:#9a9a9a;margin:0 0 22px">Got something wrong? Go back to the cheat sheet. It is shorter than it looks.</p>'}
+    ${HAS_AD ? '<p style="color:#9a9a9a;margin:0 0 22px">Every one of the 340+ guides on the platform comes with exercises. Each answer explained, just like here.</p>' : '<p style="color:#9a9a9a;margin:0 0 22px">Got something wrong? Go back to the cheat sheet. It is shorter than it looks.</p>'}
     <div class="cta-row" style="margin-top:0">${HAS_AD ? '<a class="btn" href="#platform">See the platform</a>' : '<a class="btn" href="#cheat">Cheat sheet</a>'}<button class="btn ghost" id="qAgain">Again</button></div></div>`;
   $('#qAgain').onclick = () => { qi = 0; res = []; qRender(); };
 }
@@ -323,16 +323,16 @@ $('#bCheck').onclick = () => {
   if (ok){ bStat.innerHTML = '<b style="color:var(--ok)">Richtig!</b> Listen to how it sounds.'; say(TARGET.join(' ')); }
   else {
     const di = got.findIndex((w, k) => w !== TARGET[k]);
-    bStat.innerHTML = di >= 4 ? 'Almost. Check what comes right after <b>desto</b>.' : 'Almost. Remember: in the first half the verb goes at the end.';
+    bStat.innerHTML = di >= 4 ? 'Almost. Check what comes right after <b>desto</b>.' : 'Almost. Remember: in the first half the verb goes to the end.';
   }
 };
 bBuild();
 
 /* ---------- видео ---------- */
 const V = {
-  'v-gemini': ['stellas · guides in Gemini', 'An interactive app for every topic. A dictionary with audio, dialogues, a quiz and an AI chat.'],
-  'v-grammar': ['stellas · grammar', 'Grammar with life hacks and audio examples. Like on the channel, only handier.'],
-  'v-articles': ['stellas · articles', 'Herr Der, Frau Die and Baby Das. Articles that memorize themselves.'],
+  'v-gemini': ['stellas · guides in Gemini', 'An interactive app for every topic. A dictionary with audio, dialogues, a test and an AI chat.'],
+  'v-grammar': ['stellas · grammar', 'Grammar with shortcuts and spoken examples. Like on the channel, only handier.'],
+  'v-articles': ['stellas · articles', 'Herr Der, Frau Die and Baby Das. Articles that stick by themselves.'],
   'v-lexicon': ['stellas · vocabulary', 'Vocabulary by situation: store, checkout, salon, bank. With pictures and dialogues.']
 };
 const vid = $('#vid'), vcap = $('#vcap'), vurl = $('#vurl');

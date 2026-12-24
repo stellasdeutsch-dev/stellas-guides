@@ -257,7 +257,7 @@
     /* перевод ставим над словом и держим внутри экрана: у края он сдвигается, а не обрезается */
     const tip = (w) => {
       const t = el('span', 'lx-tip', w.dataset.ru);
-      t.lang = 'ru';
+      t.lang = 'en';
       w.append(t);
       const first = w.getClientRects()[0];
       if (!first) return;
@@ -429,7 +429,7 @@
       txt.textContent = `${pct}%`;
       svg.append(txt);
       const info = el('div', 'lx-res__info');
-      info.append(el('b', '', pass ? 'Quiz passed' : 'Not 80% yet'), el('p', '', `${c} of ${t} correct. ${pass ? 'The lesson counts once you have read all the sections.' : 'Look at your mistakes and take the quiz again.'}`));
+      info.append(el('b', '', pass ? 'Test passed' : 'Still under 80%'), el('p', '', `${c} of ${t} correct. ${pass ? 'The lesson counts once you have read all sections.' : 'Look at the mistakes and take the test again.'}`));
       const legend = el('p', 'lx-res__legend');
       legend.append(el('span', 'is-good', `correct: ${c}`), el('span', 'is-bad', `mistakes: ${t - c}`));
       info.append(legend);
@@ -548,7 +548,7 @@
       if (data.final) { await typing(); bubble('bot', data.final.de, data.final.ru); }
       tracker('complete', { exerciseId: id, correct, total: steps.length });
       const r = el('div', 'lx-sim__done');
-      r.append(el('b', '', `${correct} of ${steps.length} on the first try`), el('span', '', correct === steps.length ? 'Like a local!' : 'Do it once more: it gets easier.'));
+      r.append(el('b', '', `${correct} of ${steps.length} on the first try`), el('span', '', correct === steps.length ? 'Like a local!' : 'Go through it once more: it will get easier.'));
       feed.append(r);
       feed.scrollTop = feed.scrollHeight;
       if (anim()) gsap.from(r, { scale: 0.8, opacity: 0, duration: 0.5, ease: 'back.out(2)' });

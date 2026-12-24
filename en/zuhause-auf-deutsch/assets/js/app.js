@@ -11,10 +11,10 @@ const TTS = (() => {
   }
   if (synth) { pick(); synth.onvoiceschanged = pick; }
   function speak(text, btn, onend) {
-    if (!synth) { toast('This browser doesn\'t support audio'); onend && onend(); return; }
+    if (!synth) { toast('Your browser doesn\'t support audio'); onend && onend(); return; }
     synth.cancel();
     if (!voice) pick();
-    if (!voice && !warned) { warned = true; toast('No German voice found on this system'); }
+    if (!voice && !warned) { warned = true; toast('No German voice found on this device'); }
     const u = new SpeechSynthesisUtterance(text);
     u.lang = 'de-DE'; u.rate = 0.88;
     if (voice) u.voice = voice;
@@ -53,10 +53,10 @@ document.getElementById('lamp').onclick = () => {
 /* ═══════════ МАРШРУТ ═══════════ */
 const ROUTE = [
   ['The room', 'Seven spots, two questions. Wo? is Dativ, Wohin? is Akkusativ. The cat shows the difference better than any table.'],
-  ['Nine prepositions', 'in, an, auf, unter, über, vor, hinter, neben, zwischen: only these switch the case. Plus the contractions im, ins, am, ans.'],
+  ['Nine prepositions', 'in, an, auf, unter, über, vor, hinter, neben, zwischen: only these switch the case. Plus the merged forms im, ins, am, ans.'],
   ['Verb pairs', 'stehen / stellen, liegen / legen, hängen / hängen, sitzen / setzen. The left one is always Dativ, the right one always Akkusativ.'],
-  ['Four traps', 'zu Hause and nach Hause, how Germans count floors, the phrase es gibt and lüften, a verb that can end up in your lease.'],
-  ['Words and speech', '114 words and phrases in eight groups, an apartment viewing dialogue in ten lines and a trainer with ten questions.']
+  ['Four traps', 'zu Hause and nach Hause, how Germans count floors, the phrase es gibt, and the verb lüften that ends up in rental contracts.'],
+  ['Words and speech', '114 words and phrases in eight groups, a ten-line apartment viewing dialogue and a ten-question quiz.']
 ];
 document.getElementById('route').innerHTML = ROUTE.map(([t, d], i) => `
   <div class="rstep rv" style="--i:${i}"><div class="rstep__n">${i + 1}</div><div><b>${t}</b><p>${d}</p></div></div>`).join('');
@@ -197,7 +197,7 @@ document.getElementById('search').oninput = e => {
 };
 const plural = n => {
   const a = n % 10, b = n % 100;
-  if (n === 1) return 'word';
+  if (a === 1 && b !== 11) return 'word';
   if (a >= 2 && a <= 4 && (b < 10 || b >= 20)) return 'words';
   return 'words';
 };
@@ -258,14 +258,14 @@ chat.onclick = e => {
 document.getElementById('playAll').onclick = function () {
   const btn = this;
   if (btn.dataset.on) {
-    TTS.stop(); btn.dataset.on = ''; btn.textContent = '▶ Play the whole thing';
+    TTS.stop(); btn.dataset.on = ''; btn.textContent = '▶ Play it all';
     chat.querySelectorAll('.live').forEach(x => x.classList.remove('live')); return;
   }
   btn.dataset.on = '1'; btn.textContent = '■ Stop';
   let i = 0;
   const next = () => {
     chat.querySelectorAll('.live').forEach(x => x.classList.remove('live'));
-    if (!btn.dataset.on || i >= DIALOG.length) { btn.dataset.on = ''; btn.textContent = '▶ Play the whole thing'; return; }
+    if (!btn.dataset.on || i >= DIALOG.length) { btn.dataset.on = ''; btn.textContent = '▶ Play it all'; return; }
     const m = chat.children[i];
     m.classList.add('live');
     m.scrollIntoView({ behavior: 'smooth', block: 'center' });
@@ -302,10 +302,10 @@ function finish() {
   Q.f.style.width = '100%'; Q.box.hidden = true; Q.res.hidden = false;
   document.getElementById('qScore').textContent = score;
   document.getElementById('qText').textContent =
-    score === QUIZ.length ? 'Flawless. You\'ll never mix up Wo and Wohin again.' :
-    score >= 8 ? 'Good result. You get the logic of the cases, now it just needs to become automatic.' :
-    score >= 5 ? 'The basics are there. Go back to the room and run through all seven spots in both modes.' :
-    'Too early. Start over from the “Room” section: there you see the difference with your eyes instead of a rule.';
+    score === QUIZ.length ? 'Flawless. You won\'t mix up Wo and Wohin again.' :
+    score >= 8 ? 'A good result. You\'ve got the logic of the cases, now it just has to become automatic.' :
+    score >= 5 ? 'The base is there. Go back to the room and run all seven spots in both modes.' :
+    'Too early. Start again with the room: there you can see the difference with your own eyes.';
 }
 document.getElementById('qAgain').onclick = () => { qi = 0; score = 0; Q.res.hidden = true; Q.box.hidden = false; drawQ(); };
 drawQ();

@@ -37,7 +37,7 @@ const flat = (s) => norm(s).replace(/ä/g, 'ae').replace(/ö/g, 'oe').replace(/�
 function sameAnswer(given, wanted) {
   const hit = wanted.find((a) => norm(a) === norm(given)) ?? wanted.find((a) => flat(a) === flat(given));
   if (hit == null) return { ok: false, note: '' };
-  return { ok: true, note: clean(hit) === clean(given) ? '' : ui('It\'s spelled: {0}', clean(hit)) };
+  return { ok: true, note: clean(hit) === clean(given) ? '' : ui('Spelled like this: {0}', clean(hit)) };
 }
 
 const ICON = {
@@ -73,7 +73,7 @@ const findExercise = async (id) => {
 /* Голоса как у Azure: Катя (de-DE-KatjaNeural) и Конрад (de-DE-ConradNeural).
    Пока нет mp3, говорит голос устройства: ищем немецкий голос нужного пола. */
 const VOICES = [{ id: 'katja', name: 'Katja', note: ui('female') }, { id: 'conrad', name: 'Conrad', note: ui('male') }];
-const RATES = [{ id: 1, name: ui('Normal'), note: ui('real-life speed') }, { id: 0.7, name: ui('Slow'), note: ui('by syllable') }];
+const RATES = [{ id: 1, name: ui('Normal'), note: ui('real-life speed') }, { id: 0.7, name: ui('Slow'), note: ui('syllable by syllable') }];
 const SAMPLE = 'Hallo! Wir lernen Deutsch.';
 const embedded = window.parent !== window;
 const parentOrigin = document.querySelector('script[src*="kit/v1/tracker.js"]')?.dataset.parentOrigin || location.origin;
@@ -149,7 +149,7 @@ function syncPicker() {
   });
   const v = VOICES.find((x) => x.id === settings.voice);
   const r = RATES.find((x) => x.id === settings.rate);
-  picker._fab.setAttribute('aria-label', ui('Audio: {0}, {1}', v.name, r.name.toLowerCase()));
+  picker._fab.setAttribute('aria-label', ui('Voice settings: {0}, {1}', v.name, r.name.toLowerCase()));
   picker._fab.dataset.slow = String(settings.rate < 1);
 }
 
@@ -245,7 +245,7 @@ const TYPES = {
   },
 
   true_false(item, ctx) {
-    const list = choiceList([ui('Correct'), ui('Wrong')], ctx.changed);
+    const list = choiceList([ui('Correct'), ui('Incorrect')], ctx.changed);
     const idx = item.answer ? 0 : 1;
     return {
       el: h('div', {}, item.say ? sayLine(item.say) : null, h('p', { class: 'ak-prompt', text: item.statement }), list.el),
@@ -254,7 +254,7 @@ const TYPES = {
         const ok = list.get() === idx;
         list.btns[idx].classList.add('is-right');
         if (!ok) list.btns[list.get()]?.classList.add('is-wrong');
-        return { correct: ok, answer: list.get() === 0, right: item.answer ? ui('Correct') : ui('Wrong') };
+        return { correct: ok, answer: list.get() === 0, right: item.answer ? ui('Correct') : ui('Incorrect') };
       },
       solve: () => list.set(idx),
     };
@@ -402,7 +402,7 @@ const TYPES = {
         fix = null;
         if (item.options) {
           const list = choiceList(item.options, (k) => { fix = item.options[k]; ctx.changed(); });
-          fixBox.replaceChildren(h('p', { class: 'ak-hint', text: ui('What\'s the right way?') }), list.el);
+          fixBox.replaceChildren(h('p', { class: 'ak-hint', text: ui('Which one is correct?') }), list.el);
           fixBox._list = list;
         }
         ctx.changed();
@@ -450,7 +450,7 @@ class AExercise extends HTMLElement {
       const offline = e instanceof TypeError || !navigator.onLine;
       if (offline) {
         this.replaceChildren(h('p', { class: 'ak-hint', text: ui('No connection, the exercise didn\'t load.') }),
-          h('button', { type: 'button', class: 'ak-btn ak-btn--ghost', onclick: () => { this._load = this.load(); } }, ui('Try again')));
+          h('button', { type: 'button', class: 'ak-btn ak-btn--ghost', onclick: () => { this._load = this.load(); } }, ui('Retry')));
       } else {
         this.replaceChildren(h('p', { class: 'ak-error', text: String(e.message || e) }));
         console.error(e);
@@ -458,7 +458,7 @@ class AExercise extends HTMLElement {
       return;
     }
     if (this.data.type === 'custom') return; // логика нестандартного упражнения: в самом гайде
-    if (!this.data.items?.length) { console.error(`${id}: no items`); return; }
+    if (!this.data.items?.length) { console.error(`${id}: no tasks`); return; }
     this.classList.add('ak-ex');
     this.attempt = 1;
     this.restart();
@@ -539,7 +539,7 @@ class AExercise extends HTMLElement {
     track('complete', { exerciseId: this.data.id, correct: this.correct, total, kind: this.kind, passPercent: pass, timeMs: Math.round(performance.now() - this.started) });
     const passed = pct >= pass;
     const msg = this.kind === 'check'
-      ? (passed ? ui('Quiz passed') : ui('You need {0}%, try again', pass))
+      ? (passed ? ui('Test passed') : ui('You need {0}%, try again', pass))
       : (pct === 100 ? ui('No mistakes') : ui('Done'));
     this.result = { correct: this.correct, total, pct, passed };
     const again = h('button', { type: 'button', class: 'ak-btn ak-btn--ghost', onclick: () => { this.attempt++; this.restart(); } }, ui('Again'));
@@ -557,7 +557,7 @@ class AExercise extends HTMLElement {
     if (this.result) { this.attempt++; this.restart(); }
     for (let i = 0; i < this.data.items.length; i++) {
       this.view.solve();
-      if (this.primary.disabled) throw new Error(`${this.data.id}, item ${i + 1}: the button is inactive after a correct answer`);
+      if (this.primary.disabled) throw new Error(`${this.data.id}, task ${i + 1}: the button is inactive after a correct answer`);
       this.primary.click();
       this.primary.click();
     }
@@ -636,8 +636,8 @@ function showAchievement(detail = {}) {
   const lesson = detail.lesson ?? st.lesson ?? 1;
   const nums = [
     [detail.readPct ?? st.readPct ?? 100, '%', ui('read')],
-    [detail.checkPct ?? quiz?.scorePct ?? null, '%', ui('check')],
-    [Math.max(1, Math.round((detail.activeSeconds ?? st.activeSeconds ?? 60) / 60)), ui(' min'), ui('in this lesson')],
+    [detail.checkPct ?? quiz?.scorePct ?? null, '%', ui('test')],
+    [Math.max(1, Math.round((detail.activeSeconds ?? st.activeSeconds ?? 60) / 60)), ui(' min'), ui('in the lesson')],
   ].filter(([n]) => n != null);
 
   const badge = h('div', { class: 'ak-achv__badge' });

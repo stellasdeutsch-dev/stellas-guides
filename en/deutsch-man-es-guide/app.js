@@ -94,7 +94,7 @@ const WO = [
       { t: 'Viele Autos', k: '' },
       { t: 'fahren', k: 'v' }
     ],
-    verdict: '<b>Works, but sounds dry.</b> The subject is first, the verb is second. All correct, just flat, like a line from a textbook.'
+    verdict: '<b>It works, but it sounds dry.</b> Subject first, verb second. All correct, just flat, like a line from a textbook.'
   },
   {
     slots: [
@@ -102,7 +102,7 @@ const WO = [
       { t: 'fahren', k: 'v' },
       { t: 'viele Autos', k: '' }
     ],
-    verdict: '<b>Inversion allowed.</b> First place went to <i>hier</i>, an adverbial. The verb honestly stayed second, the subject moved back. This is how living people talk.'
+    verdict: '<b>Inversion allowed.</b> <i>hier</i>, a place, took first position. The verb stayed second, the subject moved to the back. That\'s how real people talk.'
   },
   {
     slots: [
@@ -110,7 +110,7 @@ const WO = [
       { t: 'fahren', k: 'v' },
       { t: 'viele Autos', k: '' }
     ],
-    verdict: '<b>And now the trick.</b> There\'s no adverbial, and first place can\'t stay empty. We put in <i>es</i>. It has no meaning of its own. It just holds the spot so the verb stays second.'
+    verdict: '<b>Now for the trick.</b> There\'s no time or place, but first position can\'t stay empty. We put in <i>es</i>. It isn\'t translated and means nothing. It just holds the seat so the verb stays second.'
   }
 ];
 
@@ -130,6 +130,7 @@ function renderWO(i){
   });
   woVerdict.innerHTML = d.verdict;
   woBtns.forEach((b, bi) => b.classList.toggle('is-on', bi === i));
+  if (window.woStage) window.woStage(i);
 }
 woBtns.forEach((b, i) => b.addEventListener('click', () => renderWO(i)));
 renderWO(0);
@@ -141,7 +142,7 @@ const ioWo = new IntersectionObserver((entries) => {
     if (!e.isIntersecting || !woAuto || reduce) return;
     woAuto = false;
     setTimeout(() => renderWO(1), 1400);
-    setTimeout(() => renderWO(2), 3200);
+    setTimeout(() => renderWO(2), 4200);
   });
 }, { threshold: 0.5 });
 if (HAS_IO) ioWo.observe(document.getElementById('wo'));
@@ -154,49 +155,49 @@ const QUESTIONS = [
     q: '___ sagt, dass das Wetter morgen schön wird.',
     o: ['Man', 'Es', 'Einem'],
     a: 0,
-    f: 'There\'s an action, “say,” so it needs a doer, even an invisible one. That\'s <b>man</b>. Es won\'t do here: weather is weather, but somebody is still doing the talking.'
+    f: 'There\'s an action, “saying”, so you need a doer, even an invisible one. That\'s <b>man</b>. Es doesn\'t fit: weather or no weather, someone is still doing the saying.'
   },
   {
     q: '___ regnet den ganzen Tag.',
     o: ['Man', 'Es', 'Einen'],
     a: 1,
-    f: 'Nobody makes the rain. There\'s no doer and there can\'t be, so it\'s the impersonal <b>es</b>. Same as in English: “it rains.”'
+    f: 'Nobody makes the rain. There\'s no doer and there can\'t be one, so it\'s the impersonal <b>es</b>. Same as “it\'s raining”.'
   },
   {
     q: 'Wie spät ist ___?',
     o: ['man', 'einem', 'es'],
     a: 2,
-    f: 'Time: a classic impersonal sentence. <b>Es ist 7 Uhr.</b> Word for word: “it is seven clock.”'
+    f: 'Time: a classic impersonal sentence. <b>Es ist 7 Uhr.</b> Literally “it is seven o\'clock”.'
   },
   {
     q: 'Man kann nicht nur das tun, was ___ Spaß macht.',
     o: ['man', 'einem', 'einen'],
     a: 1,
-    f: 'The question is “fun to whom?” That\'s the Dativ. So it\'s <b>einem</b>. Man doesn\'t survive outside the nominative.'
+    f: 'The question is “fun for whom?” That\'s Dativ. So <b>einem</b>. Man doesn\'t survive outside Nominativ.'
   },
   {
     q: 'Wenn man ihn mal braucht, lässt er ___ im Stich.',
     o: ['einen', 'einem', 'man'],
     a: 0,
-    f: '“Leaves whom?” That\'s the Akkusativ. So it\'s <b>einen</b>. The chain is simple: man → einen → einem.'
+    f: '“He leaves whom hanging?” That\'s Akkusativ. So <b>einen</b>. The chain is simple: man → einen → einem.'
   },
   {
     q: '___ hier in der Nähe eine Bushaltestelle?',
     o: ['Hat es', 'Gibt es', 'Ist man'],
     a: 1,
-    f: 'The phrase <b>es gibt</b>: “there is.” In a question it flips: Gibt es…? And it always takes the Akkusativ.'
+    f: 'The phrase <b>es gibt</b>: “there is”. In a question it flips: Gibt es…? And it\'s always followed by Akkusativ.'
   },
   {
-    q: 'What\'s the right way to say “There are a lot of cars driving,” with no adverbial?',
+    q: 'How do you say “A lot of cars are going by” with no time or place?',
     o: ['Fahren viele Autos.', 'Es fahren viele Autos.', 'Man fährt viele Autos.'],
     a: 1,
-    f: 'In a statement the verb can\'t come first. We slip in <b>es</b> as a prop, and the verb is second again.'
+    f: 'The verb can\'t come first in a statement. We slip in <b>es</b> as a prop, and the verb is second again.'
   },
   {
     q: 'Wie geht ___ Ihnen?',
     o: ['man', 'es', 'einen'],
     a: 1,
-    f: 'Word for word: “how goes <b>it</b> to you?” German describes how you feel with the impersonal es. The answer uses it too: Es geht.'
+    f: 'Literally: “how goes <b>it</b> to you?” German describes how you feel with the impersonal es. The answer has it too: Es geht.'
   }
 ];
 
@@ -247,11 +248,16 @@ function answer(i, btn){
   qFill.style.width = ((qi + 1) / QUESTIONS.length * 100) + '%';
   qFb.innerHTML = (i === d.a ? '' : '<b>Not quite. </b>') + d.f;
 
-  setTimeout(() => {
+  const next = document.createElement('button');
+  next.className = 'btn qnext';
+  next.setAttribute('aria-label', 'Weiter');
+  next.innerHTML = '<span>Weiter</span><span class="btn__ico" aria-hidden="true">→</span>';
+  next.addEventListener('click', () => {
     qi++;
     if (qi < QUESTIONS.length) paintQuiz();
     else finish();
-  }, i === d.a ? 1500 : 3000);
+  });
+  qFb.appendChild(next);
 }
 
 function finish(){
@@ -260,12 +266,12 @@ function finish(){
   qFinal.textContent = `${score}/${QUESTIONS.length}`;
   qCount.textContent = 'Done';
   const v = score === QUESTIONS.length
-    ? 'Perfect. Topic closed: man and es won\'t trip you up again.'
+    ? 'Perfect. Topic closed: man and es won\'t confuse you again.'
     : score >= 6
-      ? 'Good. Now you just need to make it automatic, and that\'s about repetition, not understanding.'
+      ? 'Good. Now make it automatic. You understand it already, it just takes repetition.'
       : score >= 4
-        ? 'A normal result for a first try. Scroll the lesson up and go again: the second round is almost always 7–8.'
-        : 'Don\'t get upset. This is exactly what a topic looks like when the course explained it once and moved on. Reread the lesson, it\'s not going anywhere.';
+        ? 'A normal result for a first try. Scroll up and take it again: the second round almost always gives 7–8.'
+        : 'Don\'t be upset. This is what a topic looks like when a course explains it once and moves on. Reread the lesson, it isn\'t going anywhere.';
   qVerdict.textContent = v;
 }
 

@@ -3,28 +3,193 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Akkusativ and Dativ: a Stellas guide</title>
-<meta name="description" content="Akkusativ and Dativ without tables: two questions instead of 24 endings. An interactive guide with animations, a cheat sheet and a quiz.">
+<title>Akkusativ and Dativ · Stellas guide</title>
+<meta name="description" content="Akkusativ and Dativ without tables: two questions instead of 24 endings. An interactive guide with animations, a cheat sheet and a test.">
 <meta name="theme-color" content="#ffffff">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Jost:wght@400;500;600&display=swap">
-<link rel="stylesheet" href="css/style.css">
+<link rel="stylesheet" href="../_fonts/dd17497449.css">
+<link rel="stylesheet" href="css/style.css"><style data-polish>
+/* --- fixes --- */
+:root{--muted:#666;--dat:#6048f0;--akk-t:#c42c07}
+[hidden]{display:none!important}
+.c-akk,.mini--akk .mini__case,.pill--akk,.tile.is-akk .tile__case,.tile.is-akk .art,.cell.is-akk .cell__art{color:var(--akk-t)}
+.btn--accent,.builder__bubble.is-akk,.f--akk{background:#d9320b}
+.btn--accent{box-shadow:none}.btn--accent:hover{background:var(--akk-t)}
+.w-circle--akk{background:#d9320b}
+.tile__case{color:#767676}
+.w-rule__label,.mini__q,.mini__case,.tile__case{font-size:12px}
+.w-rule__main s,.qbox__sentence .gap{color:#767676}
+.grad-text{background:none;color:var(--ink)}
+.btn--sm{height:44px}
+.footer p a{display:inline-block;padding:11px 0}
+.pcard__title{text-wrap:balance}.pcard__txt,.stat__txt{text-wrap:pretty}
+.pron__row span{overflow-wrap:normal}
+.pcard__ex{text-wrap:balance;border-radius:20px}
+@media (max-width:480px){.screen__hello{font-size:clamp(20px,6.4vw,27px)}.pron__row span{padding-inline:12px}}
+.faq__q:hover{background:rgba(8,8,8,.03)}
+@media (min-width:1100px){
+  .w-prep{top:352px;left:0}
+  .w-bars{top:545px;left:7%}
+  .steps__pin{gap:48px}
+  .builder{padding-inline:20px}
+  .builder__row{flex-wrap:nowrap}
+  .tile{padding:16px 14px 12px}.tile__word{font-size:clamp(27px,2.5vw,36px)}
+  .pcard--orbit,.pcard--tiles{min-height:560px}
+  .pcard--scene,.pcard--merge{min-height:0}
+  .tiles,.merge{margin-block:auto}
+  .tiles .t{width:116px;height:116px;font-size:24px}
+  .merge span{height:88px;margin-top:-44px;font-size:42px;padding:0 26px;border-radius:20px}.merge{max-width:420px}
+}
+/* the letter that changes */
+.art{white-space:nowrap}.art i{font-style:normal;display:inline-block}
+.fly-m{position:absolute;left:0;top:0;z-index:4;font-weight:600;font-size:17px;line-height:1;color:var(--dat);pointer-events:none;transform-origin:0 0}
+.lit{border-bottom:2px solid currentColor}
+/* orbit words must be readable without motion too */
+@media (prefers-reduced-motion:reduce){.orbit__track span{animation:none!important;transform:rotate(var(--a)) translateY(calc(var(--r)*-1)) rotate(calc(var(--a)*-1))}.tiles__row{animation:none!important}}
+@media (prefers-reduced-motion:no-preference){
+  @keyframes optOk{40%{transform:scale(1.05)}}
+  .opt.is-ok{animation:optOk .42s cubic-bezier(.22,1,.36,1)}
+  .round,.seg__btn{transition:transform .15s,background-color .3s,color .3s,box-shadow .3s}
+  .round:active,.seg__btn:active{transform:scale(.94)}
+}
+.nav__pill{background:#fff;-webkit-backdrop-filter:none;backdrop-filter:none}
+.mini.mini--akk .mini__big,.pron__row--head .c-akk,.pron__row:not(.pron__row--head) span:nth-child(2){color:var(--akk-t)}
+.section-head--big .lead{margin-top:.5em}
+/* phone, texture, photo: style */
+/* a football pitch: the ball is Akkusativ, the friend who gets it is Dativ */
+:root{--txp:url(media/tx-paper.webp);--txl:url(media/tx-linen.webp);--wall:#EEF0E8;--sheet:#FFFEFA;--grass:#22451C;
+  --soft-w:linear-gradient(rgba(255,254,250,.58),rgba(255,254,250,.58));
+  --soft-p:linear-gradient(rgba(238,240,232,.5),rgba(238,240,232,.5)),var(--txp);
+  --lift:0 1px 0 rgba(8,8,8,.06),0 16px 18px -14px rgba(12,28,8,.5)}
+body{background:var(--soft-p) 0 0/256px,var(--wall)}
+section{padding-block:64px}
+.nav__pill{background:var(--soft-w),var(--txp) 0 0/256px,#fff;box-shadow:0 10px 16px -10px rgba(8,20,6,.6)}
+.cheat,.quiz,.footer{background:none}
+.lead,.pcard__txt{color:#50554B}.lead--sm{font-size:16px}
+
+.hero{padding:0 0 36px}
+.hero__stage{max-width:none;padding:92px 16px 0;min-height:688px;color:#fff;background:linear-gradient(rgba(10,30,8,.74),rgba(10,30,8,.42) 62%,rgba(10,30,8,.2)),url(media/ph-grass.webp) 50% 100%/cover,var(--grass);overflow:hidden}
+.pitch{position:absolute;left:0;right:0;bottom:0;width:100%;height:320px}
+.pitch .ln{fill:none;stroke:#fff;stroke-width:5;opacity:.62;vector-effect:non-scaling-stroke}
+.pitch .arc{fill:none;stroke:#fff;stroke-width:3;stroke-linecap:round;stroke-dasharray:.012 .035;opacity:.95}
+.hero__content{gap:14px}
+.hero__title{color:#fff;font-size:clamp(46px,13.4vw,112px);text-shadow:0 3px 14px rgba(4,16,2,.55)}
+.hero__sub{color:#F2F6EC;font-size:18px;text-shadow:0 1px 6px rgba(4,16,2,.7)}
+.hero__cta{flex-wrap:nowrap;width:100%;max-width:420px}
+.hero__cta .btn{flex:1 1 auto;height:56px;font-size:17px;padding:0 14px}
+.hero__cta .btn--dark{background:var(--txp) 0 0/220px,#D9320B;font-weight:600;box-shadow:0 3px 0 #8E1F04,0 14px 16px -9px rgba(4,16,2,.8)}
+.hero__cta .btn--light{background:var(--soft-w),var(--txp) 0 0/220px,#fff}
+.hero .tag{background:var(--sheet);border-color:transparent;color:var(--ink)}
+.widget{will-change:auto}
+.w-circle,.w-circle--akk,.w-circle--dat{box-shadow:0 14px 12px -7px rgba(4,16,2,.75),inset 0 0 0 4px rgba(255,255,255,.95)}
+.w-circle--dat{background:var(--txl) 0 0/160px,#6048F0;right:7%;bottom:76px;width:96px;height:96px;font-size:22px;font-weight:600;z-index:2}
+.w-circle--akk{background:var(--txl) 0 0/160px,#D9320B;top:auto;bottom:34px;left:5%;width:66px;height:66px;font-size:17px;font-weight:600;z-index:4}
+.ball{position:absolute;z-index:3;left:19%;bottom:58px;width:92px;height:92px;filter:drop-shadow(0 12px 7px rgba(4,16,2,.6))}
+.w-sentence{left:50%;bottom:12px;translate:-34% 0;transform:none;color:var(--ink);font-size:17px;font-weight:500;white-space:nowrap;border-radius:8px;background:var(--txp) 0 0/200px,var(--sheet);box-shadow:0 10px 10px -6px rgba(4,16,2,.7);z-index:4}
+.w-rule{top:auto;bottom:206px;right:5%;color:var(--ink);background:var(--txp) 0 0/200px,var(--sheet);border-radius:8px;box-shadow:0 10px 10px -6px rgba(4,16,2,.7)}
+.w-prep{display:none}
+@media (max-width:699px){.w-rule{display:none}}
+
+/* scoreboard */
+.screen-wrap{margin:-14px 12px 0;position:relative;z-index:3}
+.screen{background:var(--txp) 0 0/256px,#141712;color:#fff;box-shadow:0 26px 30px -20px rgba(8,20,6,.8),inset 0 0 0 3px #2C3228;border-radius:16px}
+.screen .c-dat{color:#A99BFF}.screen .c-akk{color:#FF8A66}
+.screen__tabs{color:#B9C0B2;font-size:13px}.screen__tabs b{background:#fff}
+.mini{background:var(--txp) 0 0/200px,var(--sheet);color:var(--ink);border-radius:9px}
+.mini__q,.mini__case,.tile__case{font-size:13px;color:#5C6156}
+
+/* story: a snapshot from Austria */
+.reveal-block{padding:44px 16px 70px;text-align:center}
+.snap{display:block;width:min(58vw,260px);margin:0 auto 26px;padding:10px 10px 40px;background:var(--soft-w),var(--txp) 0 0/220px,#fff;box-shadow:0 1px 2px rgba(8,8,8,.25),0 22px 22px -14px rgba(12,28,8,.6);rotate:-4deg;position:relative}
+.snap::before{content:"";position:absolute;left:50%;top:-12px;width:92px;height:26px;margin-left:-46px;rotate:3deg;background:var(--txp) 0 0/160px,rgba(247,226,160,.93);clip-path:polygon(0 0,4px 20%,0 40%,4px 60%,0 80%,4px 100%,100% 100%,calc(100% - 4px) 80%,100% 60%,calc(100% - 4px) 40%,100% 20%,calc(100% - 4px) 0)}
+.snap img{width:100%;height:auto;filter:saturate(.85) contrast(1.05)}
+.reveal .rw{color:#B4BAAC}
+
+/* numbers live on shirts */
+.stats{padding-inline:16px}
+.stats__grid{gap:22px;grid-template-columns:1fr}
+.stat{min-height:318px;padding:66px 24px 26px;border-radius:12px;color:#fff;align-items:center;text-align:center;box-shadow:var(--lift);
+  clip-path:polygon(0 17%,17% 0,34% 0,40% 4.5%,50% 6.5%,60% 4.5%,66% 0,83% 0,100% 17%,91% 34%,86% 30%,86% 100%,14% 100%,14% 30%,9% 34%)}
+.stat--a{background:var(--txl) 0 0/190px,#D9320B}.stat--b{background:var(--txl) 0 0/190px,#6048F0}.stat--c{background:var(--txl) 0 0/190px,#5140D8}.stat--d{background:var(--txl) 0 0/190px,#171A15}
+.stat::before{content:"";position:absolute;left:34%;right:34%;top:-16px;height:44px;border-radius:0 0 50% 50%;border:7px solid rgba(255,255,255,.9);border-top:0}
+.stat::after{content:"";position:absolute;inset:0 14%;border-inline:2px dashed rgba(255,255,255,.35);pointer-events:none}
+.stat .tag{align-self:center;order:-1;color:var(--ink);background:var(--sheet);border-color:transparent}
+.stat__num{margin:0;font-weight:600;font-size:clamp(108px,31vw,150px);text-shadow:0 4px 0 rgba(0,0,0,.22)}
+.stat__num small{color:#fff}
+.stat__txt{color:#fff;font-size:16px;line-height:1.4;width:66%;max-width:26ch}
+.stat .chips{justify-content:center;width:66%}.stat .chips span{font-size:14px;box-shadow:none}
+.stat .orb-mini{position:static;width:auto;height:auto;border-radius:0;background:none;display:flex;gap:8px;align-content:initial}
+.orb-mini::before{display:none}
+.stat .orb-mini span{transform:none;font-size:15px;padding:6px 12px;border-radius:99px;background:#6048F0;color:#fff}.stat .orb-mini span:last-child{background:#D9320B;color:#fff}
+
+/* tactics board */
+.builder{background:var(--txp) 0 0/256px,#2C5A27;border-radius:14px;box-shadow:0 22px 24px -18px rgba(8,20,6,.8),inset 0 0 0 5px #F7F6EE,inset 0 0 0 7px rgba(8,30,6,.4)}
+.builder::before{content:"";position:absolute;inset:14px;border:2px solid rgba(255,255,255,.4);border-radius:4px;pointer-events:none}
+.builder::after{content:"";position:absolute;left:50%;top:50%;width:150px;height:150px;margin:-75px;border:2px solid rgba(255,255,255,.32);border-radius:50%;pointer-events:none}
+.builder__row,.builder__formula,.builder__progress{position:relative;z-index:1}
+.builder__bubble{z-index:5}
+.builder__progress i{background:rgba(255,255,255,.4)}.builder__progress i.is-on{background:#fff}
+.tile{background:var(--txp) 0 0/200px,var(--sheet);border-radius:9px;box-shadow:0 9px 9px -5px rgba(4,20,2,.7)}
+.tile.is-nom{box-shadow:0 9px 9px -5px rgba(4,20,2,.7),inset 0 0 0 3px var(--ink)}
+.tile.is-akk{background:var(--txp) 0 0/200px,#FFE9E1;box-shadow:0 9px 9px -5px rgba(4,20,2,.7),inset 0 0 0 3px #D9320B}
+.tile.is-dat{background:var(--txp) 0 0/200px,#EDE9FF;box-shadow:0 9px 9px -5px rgba(4,20,2,.7),inset 0 0 0 3px #6048F0}
+.f{font-size:16px;box-shadow:0 7px 7px -4px rgba(4,20,2,.6)}
+.bball{position:absolute;left:0;top:0;width:44px;height:44px;z-index:4;filter:drop-shadow(0 6px 3px rgba(4,20,2,.6));display:none}
+.bball.on{display:block}
+.step__num{font-size:14px;letter-spacing:.02em;color:#50554B}
+
+.cell,.trap,.pron__row span,.faq__item,.qbox{background:var(--soft-w),var(--txp) 0 0/256px,var(--sheet);box-shadow:var(--lift)}
+.cell{border-radius:12px}.cell.is-akk{background:var(--txp) 0 0/220px,#FFE9E1}.cell.is-dat{background:var(--txp) 0 0/220px,#EDE9FF}
+.cell.is-akk .cell__art,.cell.is-akk .cell__noun{color:#B92A08}
+.pcard{background:var(--txp) 0 0/256px,var(--sheet);box-shadow:var(--lift);border-radius:16px}
+.pcard__ex{background:#F1F2EA;font-size:16px;box-shadow:none}
+.orbit__ring{background:conic-gradient(#6048F0 0 100%)}
+.trap{border-radius:12px}
+.pron__row span:first-child{color:var(--ink)}
+.pron__row--head span,.pron__row--head span:first-child{background:none;box-shadow:none;font-size:14px}
+.round{background:var(--sheet);width:48px;height:48px;box-shadow:var(--lift)}
+.qbox{border-radius:14px;padding:22px 18px}
+.opt{height:62px;background:var(--txp) 0 0/200px,#ECEEE4;box-shadow:0 3px 0 #C9CDBD}
+.opt:active:not(:disabled){translate:0 2px}
+
+@media (min-width:700px){
+  .hero{padding-bottom:60px}
+  .hero__stage{padding:116px 28px 0;min-height:880px;background-position:50% 88%}
+  .hero__title{max-width:12ch}.hero__sub{font-size:22px}
+  .hero__cta .btn{flex:0 1 auto;padding:0 30px}
+  .pitch{width:520px;left:calc(50% - 260px);height:400px;overflow:visible}.pitch .ln{stroke-width:6}
+  .hero__sub,.hero__cta{position:relative;z-index:3}
+  .ball{width:116px;height:116px;left:calc(50% - 236px);bottom:84px}
+  .w-circle--akk{left:calc(50% - 300px);bottom:52px;top:auto;width:88px;height:88px;font-size:21px}
+  .w-circle--dat{right:calc(50% - 280px);bottom:100px;top:auto;width:128px;height:128px;font-size:29px}
+  .w-sentence{bottom:34px;font-size:22px;padding:12px 20px;left:50%;right:auto;translate:-50% 0}
+  .w-rule{top:170px;bottom:auto;right:7%}
+  .w-bars{display:none}
+  .screen-wrap{margin:-40px auto 0;width:calc(100% - 56px)}
+  .snap{width:280px}
+  .stats__grid{grid-template-columns:1fr 1fr;gap:40px 28px;max-width:900px}
+  .stat{min-height:430px;padding-top:92px}.stat--b,.stat--d{margin-top:0}
+  .stat::before{height:58px}
+  .bball{width:64px;height:64px}
+  .builder{padding:100px 30px 34px}
+}
+@media (max-width:374px){.hero__cta .btn{font-size:15.5px;padding:0 10px}.hero__title{font-size:44px}}
+/* end: style */
+</style>
 </head>
 <body>
 
 <!-- ============ NAV ============ -->
 <header class="nav" id="nav">
   <div class="nav__pill">
-    <a class="nav__logo" href="#top" aria-label="Stellas: back to top">
+    <a class="nav__logo" href="#top" aria-label="Stellas, back to top">
       <img src="assets/img/logo.webp" alt="" width="32" height="32">
       <span>Stellas</span>
     </a>
     <nav class="nav__links" aria-label="Sections">
-      <a href="#steps">Guide</a> <a href="#cheat">Cheat sheet</a> <a href="#traps">Traps</a> <a href="#quiz">Quiz</a>
+      <a href="#steps">Guide</a> <a href="#cheat">Cheat sheet</a> <a href="#traps">Traps</a> <a href="#quiz">Test</a>
     </nav>
     <div class="nav__actions">
-      <a class="btn btn--ghost btn--sm" href="#cheat">Cheat sheet</a> <a class="btn btn--accent btn--sm" href="#quiz">Quiz</a>
+      <a class="btn btn--ghost btn--sm" href="#cheat">Cheat sheet</a> <a class="btn btn--accent btn--sm" href="#quiz">Test</a>
     </div>
   </div>
 </header>
@@ -34,6 +199,8 @@
 <!-- ============ HERO ============ -->
 <section class="hero">
   <div class="hero__stage">
+    <svg class="pitch" viewBox="0 0 390 300" preserveAspectRatio="xMidYMax slice" aria-hidden="true"><path class="ln" d="M-1200 262H1600M195 262V60"/><ellipse class="ln" cx="195" cy="262" rx="132" ry="70"/><path class="arc" pathLength="1" d="M66 214C120 96 250 84 296 150"/></svg>
+    <img class="ball" src="media/ph-ball.webp" alt="" width="260" height="260" aria-hidden="true">
     <div class="widget w-rule" data-float="1">
       <span class="w-rule__label">Akkusativ</span>
       <span class="w-rule__main"><s>der</s> → <b class="c-akk">den</b></span>
@@ -54,7 +221,7 @@
     <div class="hero__content">
       <span class="tag"><span class="tag__icon" aria-hidden="true">⚡</span><span class="tag__text">Stellas guide · A1–B1</span></span>
       <h1 class="hero__title" data-split>Forget the case table</h1>
-      <p class="hero__sub">Akkusativ and Dativ in 10 minutes. Through two questions, not 24 endings.</p>
+      <p class="hero__sub">Akkusativ and Dativ in 10 minutes. With two questions instead of 24&nbsp;endings.</p>
       <div class="hero__cta">
         <a class="btn btn--dark" href="#steps">Start the guide</a> <a class="btn btn--light" href="#quiz">Test yourself</a>
       </div>
@@ -84,7 +251,8 @@
 
 <!-- ============ STORY REVEAL ============ -->
 <section class="reveal-block">
-  <p class="reveal" data-reveal>My first year in Austria I said “mit den Freund” and couldn't figure out why Austrians winced. I learned the table. Twice. Zero use. Because native speakers don't recall endings. They ask a question.</p>
+  <span class="snap" aria-hidden="true"><img src="media/ph-tram.webp" alt="" width="520" height="650" loading="lazy" decoding="async"></span>
+  <p class="reveal" data-reveal>My first year in Austria I said “mit den Freund” and couldn't understand why Austrians winced. I memorized the table. Twice. Zero use. Native speakers don't look up endings in their heads. They ask a question.</p>
 </section>
 
 <!-- ============ STATS ============ -->
@@ -103,12 +271,12 @@
     <article class="stat stat--c">
       <div class="chips" aria-hidden="true"><span>aus</span><span>bei</span><span>mit</span><span>nach</span><span>seit</span><span>von</span><span>zu</span></div>
       <p class="stat__num"><span data-count="7">7</span></p>
-      <p class="stat__txt">prepositions always drag Dativ along. No options, no exceptions.</p>
+      <p class="stat__txt">prepositions always pull Dativ. No options, no exceptions.</p>
     </article>
     <article class="stat stat--d">
       <div class="orb-mini" aria-hidden="true"><span>Wo?</span><span>Wohin?</span></div>
       <p class="stat__num"><span data-count="9">9</span></p>
-      <p class="stat__txt">turncoat prepositions. It's not the preposition that picks their case, it's movement.</p>
+      <p class="stat__txt">two-way prepositions. Here movement picks the case, and the preposition has no say.</p>
     </article>
   </div>
 </section>
@@ -118,11 +286,12 @@
   <div class="section-head">
     <span class="tag"><span class="tag__icon" aria-hidden="true">?</span><span class="tag__text">How it works</span></span>
     <h2 class="h2 grad-text">One question instead of a table</h2>
-    <p class="lead">Let's take one sentence apart in four steps. Scroll, and the words will fall into place on their own.</p>
+    <p class="lead">Let's take one sentence apart in four steps. Scroll, and the words fall into place.</p>
   </div>
 
   <div class="steps__pin" id="stepsPin">
     <div class="builder" aria-hidden="true">
+      <img class="bball" id="bball" src="media/ph-ball.webp" alt="" width="260" height="260" loading="lazy" decoding="async">
       <div class="builder__bubble" id="bubble">Wer?</div>
       <div class="builder__row">
         <span class="tile" data-role="nom"><span class="tile__word">Ich</span><span class="tile__case">Nominativ</span></span> <span class="tile tile--verb"><span class="tile__word">gebe</span><span class="tile__case">verb</span></span> <span class="tile" data-role="dat"><span class="tile__word"><span class="art" id="artDat">der</span> Freund</span><span class="tile__case">Dativ</span></span> <span class="tile" data-role="akk"><span class="tile__word"><span class="art" id="artAkk">der</span> Ball</span><span class="tile__case">Akkusativ</span></span>
@@ -137,21 +306,21 @@
       <article class="step is-active" data-step="0">
         <span class="step__num">Step 1 of 4</span>
         <h3>Who does it?</h3>
-        <p>First we find whoever is acting. Ich. That's Nominativ, we leave it alone. It's in charge here and doesn't owe anybody anything.</p>
+        <p>First find the one who acts. Ich. That's Nominativ, leave it alone. It's the boss here and owes nobody anything.</p>
       </article>
       <article class="step" data-step="1">
         <span class="step__num">Step 2 of 4</span>
         <h3>What? Whom?</h3>
-        <p>Wen? Was? What the action is aimed at. I give what? The ball. That's Akkusativ. The article in der Ball becomes <b class="c-akk">den</b>. Nothing changes for die, das and the plural. Seriously, that's it.</p>
+        <p>Wen? Was? What the action is aimed at. I give what? A ball. That's Akkusativ. With der Ball the article becomes <b class="c-akk">den</b>. With die, das and the plural nothing changes. Seriously, that's all.</p>
       </article>
       <article class="step" data-step="2">
         <span class="step__num">Step 3 of 4</span>
         <h3>To whom?</h3>
-        <p>Wem? Who gets it. I give it to whom? To my friend. That's Dativ, and here everyone changes: der → <b class="c-dat">dem</b>, die → der, das → dem, plural → den.</p>
+        <p>Wem? Who receives it. I give it to whom? To a friend. That's Dativ, with the same m as in whom. Here they all change: der → <b class="c-dat">dem</b>, die → der, das → dem, plural → den.</p>
       </article>
       <article class="step" data-step="3">
         <span class="step__num">Step 4 of 4</span>
-        <h3>Putting it together</h3>
+        <h3>Put it together</h3>
         <p>Ich gebe dem Freund den Ball. Not a single table. Just two questions.</p>
         <p class="step__maxim">To whom: Dativ. What: Akkusativ.</p>
       </article>
@@ -164,7 +333,7 @@
   <div class="section-head">
     <span class="tag"><span class="tag__icon" aria-hidden="true">✦</span><span class="tag__text">Cheat sheet</span></span>
     <h2 class="h2">Articles you don't have to cram</h2>
-    <p class="lead">Press a case and the articles move by themselves. Whatever changed is highlighted in color.</p>
+    <p class="lead">Tap a case and the articles switch by themselves. Color marks what changed.</p>
   </div>
 
   <div class="morph" id="morph">
@@ -174,7 +343,7 @@
         <button class="seg__btn" role="tab" aria-selected="false" data-case="akk">Akkusativ</button>
         <button class="seg__btn" role="tab" aria-selected="false" data-case="dat">Dativ</button>
       </div>
-      <div class="seg seg--small" role="tablist" aria-label="Type of article">
+      <div class="seg seg--small" role="tablist" aria-label="Article type">
         <button class="seg__btn is-on" role="tab" aria-selected="true" data-type="def">der</button>
         <button class="seg__btn" role="tab" aria-selected="false" data-type="indef">ein</button>
       </div>
@@ -186,7 +355,7 @@
       <div class="cell" data-g="n"><span class="cell__g">Neutrum</span><span class="cell__art">das</span><span class="cell__noun">Kind</span></div>
       <div class="cell" data-g="p"><span class="cell__g">Plural</span><span class="cell__art">die</span><span class="cell__noun">Kinder</span></div>
     </div>
-    <p class="morph__note" id="morphNote" aria-live="polite">The starting form. We count the changes from here.</p>
+    <p class="morph__note" id="morphNote" aria-live="polite">The base form. We count the changes from here.</p>
   </div>
 </section>
 
@@ -194,13 +363,13 @@
 <section class="preps" id="preps">
   <div class="section-head section-head--big">
     <h2 class="display">Prepositions</h2>
-    <p class="lead">Good news: prepositions do half the work for you. The case is already built into them.</p>
+    <p class="lead">Good news: they do half the work for you. The case is already built into the preposition.</p>
   </div>
 
   <div class="preps__grid">
     <article class="pcard pcard--orbit">
       <h3 class="pcard__title">Always Dativ</h3>
-      <p class="pcard__txt">Seven main prepositions that drag Dativ along, no options. No matter what happens.</p>
+      <p class="pcard__txt">Seven main prepositions that pull Dativ every time. No matter what happens.</p>
       <div class="orbit" aria-hidden="true">
         <div class="orbit__ring"></div>
         <div class="orbit__center">Dativ</div>
@@ -222,8 +391,8 @@
     </article>
 
     <article class="pcard pcard--scene">
-      <h3 class="pcard__title">Turncoats: Wo? or Wohin?</h3>
-      <p class="pcard__txt">an, auf, hinter, in, neben, über, unter, vor, zwischen. Movement: Akkusativ. Standing still: Dativ.</p>
+      <h3 class="pcard__title">Two-way: Wo? or Wohin?</h3>
+      <p class="pcard__txt">an, auf, hinter, in, neben, über, unter, vor, zwischen. Moving somewhere: Akkusativ. Already there: Dativ.</p>
       <div class="scene" id="scene" aria-hidden="true">
         <div class="scene__label" id="sceneLabel"><span class="q">Wohin?</span> Ich lege das Handy auf <b class="c-akk">den</b> Tisch.</div>
         <svg class="scene__svg" viewBox="0 0 320 170">
@@ -238,8 +407,8 @@
     </article>
 
     <article class="pcard pcard--merge">
-      <h3 class="pcard__title">Mergers</h3>
-      <p class="pcard__txt">Native speakers are lazy, just like us. A preposition and an article often melt into one word.</p>
+      <h3 class="pcard__title">Contractions</h3>
+      <p class="pcard__txt">Native speakers are lazy, just like us. The preposition and the article often merge into one word.</p>
       <div class="merge" id="merge" aria-hidden="true">
         <span class="merge__a" id="mergeA">in</span>
         <span class="merge__b" id="mergeB">dem</span>
@@ -253,9 +422,9 @@
 <!-- ============ TRAPS ============ -->
 <section class="traps" id="traps">
   <div class="section-head">
-    <span class="tag"><span class="tag__icon" aria-hidden="true">!</span><span class="tag__text">Verbs that betray you</span></span>
-    <h2 class="h2">This is where English logic sets you up</h2>
-    <p class="lead">Check the German question, not the English one. Flip through the cards.</p>
+    <span class="tag"><span class="tag__icon" aria-hidden="true">!</span><span class="tag__text">Traitor verbs</span></span>
+    <h2 class="h2">English logic lets you down here</h2>
+    <p class="lead">Ask the German question. English hides the case. Swipe the cards.</p>
   </div>
 
   <div class="slider" id="slider">
@@ -264,7 +433,7 @@
         <div class="trap__top"><span class="trap__verb">anrufen</span><span class="pill pill--akk">Akkusativ</span></div>
         <p class="trap__ru">In English: I give <u>you</u> a call (to whom?)</p>
         <p class="trap__de">Ich rufe <b class="c-akk">dich</b> an.</p>
-        <p class="trap__note">The call flies straight at a person. Wen rufe ich an?</p>
+        <p class="trap__note">The call flies straight at the person. Wen rufe ich an?</p>
       </article>
       <article class="trap">
         <div class="trap__top"><span class="trap__verb">danken</span><span class="pill pill--dat">Dativ</span></div>
@@ -276,25 +445,25 @@
         <div class="trap__top"><span class="trap__verb">gratulieren</span><span class="pill pill--dat">Dativ</span></div>
         <p class="trap__ru">In English: I congratulate <u>you</u> (whom?)</p>
         <p class="trap__de">Ich gratuliere <b class="c-dat">dir</b>.</p>
-        <p class="trap__note">Congratulations are almost a present. And someone receives a present. Dativ.</p>
+        <p class="trap__note">Congratulations are almost a gift. And a gift goes to someone. Dativ.</p>
       </article>
       <article class="trap">
         <div class="trap__top"><span class="trap__verb">folgen</span><span class="pill pill--dat">Dativ</span></div>
         <p class="trap__ru">In English: follow <u>me</u> (whom?)</p>
         <p class="trap__de">Folge <b class="c-dat">mir</b>.</p>
-        <p class="trap__note">Think of it as “be a follower to me.” To whom? Dativ.</p>
+        <p class="trap__note">German thinks “be a follower to me”. To whom? Dativ.</p>
       </article>
       <article class="trap">
         <div class="trap__top"><span class="trap__verb">gefallen</span><span class="pill pill--dat">Dativ</span></div>
-        <p class="trap__ru">In English: I like it (I do the liking)</p>
+        <p class="trap__ru">In English: I like it</p>
         <p class="trap__de">Das gefällt <b class="c-dat">mir</b>.</p>
-        <p class="trap__note">German flips it: it is pleasing to me. To whom? Dativ.</p>
+        <p class="trap__note">German flips it: “it is pleasing to me”. To whom? Dativ.</p>
       </article>
       <article class="trap">
         <div class="trap__top"><span class="trap__verb">fragen</span><span class="pill pill--akk">Akkusativ</span></div>
         <p class="trap__ru">In English: I ask <u>you</u> (whom?)</p>
         <p class="trap__de">Ich frage <b class="c-akk">dich</b>.</p>
-        <p class="trap__note">This one matches English. You can breathe out. But Austrians still check whether you're listening :)</p>
+        <p class="trap__note">This one matches. You can relax. Austrians will still check whether you're listening :)</p>
       </article>
     </div>
     <div class="slider__ui">
@@ -308,7 +477,7 @@
 
   <div class="pron">
     <h3 class="h3">Pronouns: mich or mir?</h3>
-    <p class="lead lead--sm">Same logic. What or whom is Akkusativ, to whom is Dativ.</p>
+    <p class="lead lead--sm">Same logic. What or whom: Akkusativ. To whom: Dativ.</p>
     <div class="pron__table" role="table" aria-label="Personal pronouns">
       <div class="pron__row pron__row--head" role="row"><span role="columnheader">Who</span><span role="columnheader" class="c-akk">Whom</span><span role="columnheader" class="c-dat">To whom</span></div>
       <div class="pron__row" role="row"><span role="cell">ich</span><span role="cell">mich</span><span role="cell">mir</span></div>
@@ -326,9 +495,9 @@
 <!-- ============ QUIZ ============ -->
 <section class="quiz" id="quiz">
   <div class="section-head">
-    <span class="tag"><span class="tag__icon" aria-hidden="true">✓</span><span class="tag__text">One-minute quiz</span></span>
+    <span class="tag"><span class="tag__icon" aria-hidden="true">✓</span><span class="tag__text">One-minute test</span></span>
     <h2 class="h2">Test yourself</h2>
-    <p class="lead">Seven sentences. Press an answer and the explanation shows up right away.</p>
+    <p class="lead">Seven sentences. Tap an option and the explanation shows up right away.</p>
   </div>
   <div class="qbox" id="qbox">
     <div class="qbox__head"><span id="qCount">1 / 7</span><div class="qbox__bar"><i id="qBar"></i></div></div>
@@ -351,35 +520,149 @@
     </div>
     <div class="faq__item">
       <button class="faq__q" aria-expanded="false">Where does the extra -n in the Dativ plural come from?<span class="faq__plus" aria-hidden="true"></span></button>
-      <div class="faq__a"><div><p>den Kinder<b class="c-dat">n</b>, mit den Freunde<b class="c-dat">n</b>. If the plural already ends in -n or -s, we add nothing: mit den Frauen, mit den Autos.</p></div></div>
+      <div class="faq__a"><div><p>den Kinder<b class="c-dat">n</b>, mit den Freunde<b class="c-dat">n</b>. If the plural already ends in -n or -s, add nothing: mit den Frauen, mit den Autos.</p></div></div>
     </div>
     <div class="faq__item">
-      <button class="faq__q" aria-expanded="false">How do I keep Wo? and Wohin? apart?<span class="faq__plus" aria-hidden="true"></span></button>
-      <div class="faq__a"><div><p>Look at the verb, not the preposition. legen, stellen, setzen: you're moving something, so it's Akkusativ. liegen, stehen, sitzen: everything's already in place, so it's Dativ.</p></div></div>
+      <button class="faq__q" aria-expanded="false">How do I tell Wo? from Wohin?<span class="faq__plus" aria-hidden="true"></span></button>
+      <div class="faq__a"><div><p>Look at the verb and forget the preposition for a second. legen, stellen, setzen: you're moving something, so Akkusativ. liegen, stehen, sitzen: it's already there, so Dativ.</p></div></div>
     </div>
     <div class="faq__item">
-      <button class="faq__q" aria-expanded="false">What about Genitiv?<span class="faq__plus" aria-hidden="true"></span></button>
-      <div class="faq__a"><div><p>It's alive, but in conversation people often replace it with von + Dativ: das Auto von meinem Bruder. That's a separate topic, and it isn't scary either.</p></div></div>
+      <button class="faq__q" aria-expanded="false">And Genitiv?<span class="faq__plus" aria-hidden="true"></span></button>
+      <div class="faq__a"><div><p>Alive, but in conversation it's often replaced with von + Dativ: das Auto von meinem Bruder. That's a separate topic, and it isn't scary either.</p></div></div>
     </div>
   </div>
 </section>
 
 <!-- ============ MAXIM ============ -->
 <section class="maxim">
-  <p class="maxim__text" data-reveal>Don't learn endings. Ask. Wer? Wen? Wem? German will put the articles in place on its own.</p>
+  <p class="maxim__text" data-reveal>Don't memorize endings. Ask. Wer? Wen? Wem? German will sort out the articles for you.</p>
 </section>
 
 </main>
 
 <footer class="footer">
-  <a class="nav__logo" href="#top"><img src="assets/img/logo.webp" alt="" width="32" height="32"><span>Stellas: German</span></a>
-  <p>We break grammar and learn the living language. </p>
+  <a class="nav__logo" href="#top"><img src="assets/img/logo.webp" alt="" width="32" height="32"><span>Stellas · German</span></a>
+  <p>We take grammar apart and learn the living language. </p>
 </footer>
 
 
-<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
-<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
-<script src="https://cdn.jsdelivr.net/npm/lenis@1.1.13/dist/lenis.min.js"></script>
-<script src="js/app.js"></script>
+<script src="assets/gsap-bundle.min.js"></script>
+<script src="js/lenis.min.js"></script>
+<script src="js/app.js"></script><script data-polish>
+(function(){
+  var g = window.gsap, still = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  function $(s){ return document.querySelector(s); }
+
+  /* Wem gives its m to dem: the last letter of the article is swapped, not the whole word */
+  function letters(){
+    var box = $('.builder'), bub = $('#bubble'), dat = $('#artDat'), akk = $('#artAkk');
+    if(!g || still || !box || !bub || !dat || !akk || !window.MutationObserver) return;
+    function wrap(el){
+      var t = el.textContent; if(el.firstElementChild || t.length < 3) return null;
+      g.killTweensOf(el); g.set(el, {rotateX:0});
+      el.innerHTML = t.slice(0, -1) + '<i>' + t.slice(-1) + '</i>'; return el.lastChild;
+    }
+    var fly = null;
+    function clear(){ if(fly){ g.killTweensOf(fly); fly.remove(); fly = null; } bub.querySelectorAll('.lit').forEach(function(x){ x.classList.remove('lit'); }); }
+    function drop(i){ g.fromTo(i, {yPercent:-90, opacity:0}, {yPercent:0, opacity:1, duration:.55, ease:'back.out(2)', delay:.1}); }
+    function carry(i){
+      var n = bub.firstChild, k = n && n.nodeType === 3 ? n.data.indexOf('Wem') : -1;
+      if(k < 0){ drop(i); return; }
+      g.set(i, {opacity:0});
+      g.delayedCall(.62, function(){
+        if(!i.isConnected || bub.firstChild !== n){ g.set(i, {opacity:1}); return; }
+        var m = document.createElement('b'); m.className = 'lit'; m.textContent = 'm';
+        var rest = n.splitText(k + 2); rest.data = rest.data.slice(1); bub.insertBefore(m, rest);
+        var b = box.getBoundingClientRect(), a = m.getBoundingClientRect(), z = i.getBoundingClientRect(), s = z.width / Math.max(1, a.width);
+        fly = document.createElement('span'); fly.className = 'fly-m'; fly.textContent = 'm'; fly.setAttribute('aria-hidden', 'true'); box.appendChild(fly);
+        var f = fly.getBoundingClientRect(), x0 = a.left - b.left, y0 = a.top - b.top + (a.height - f.height)/2, x1 = z.left - b.left, y1 = z.bottom - b.top - f.height*s*1.08;
+        g.timeline()
+          .fromTo(fly, {x:x0, y:y0, scale:1, color:'#fff'}, {y:y0 - 7, scale:1.35, duration:.3, ease:'power2.out'})
+          .to(fly, {x:x1, y:y1, scale:s, duration:.5, ease:'power2.in'})
+          .to(fly, {color:'#6048f0', duration:.12}, '<.2')
+          .add(function(){ g.set(i, {opacity:1}); if(fly){ fly.remove(); fly = null; } })
+          .fromTo(i, {scale:1.5}, {scale:1, duration:.5, ease:'back.out(3)'});
+      });
+    }
+    function on(el, letter, act){
+      var last = el.textContent;
+      new MutationObserver(function(){
+        var t = el.textContent; if(t === last) return; last = t; clear();
+        var i = wrap(el); if(!i) return; if(t.slice(-1) === letter) act(i); else drop(i);
+      }).observe(el, {childList:true, characterData:true, subtree:true});
+    }
+    on(akk, 'n', drop); on(dat, 'm', carry);
+  }
+
+  /* only the two questions keep floating, and only while the hero is visible */
+  function floats(){
+    var hero = $('.hero'); if(!g || still || !hero || !('IntersectionObserver' in window)) return;
+    var t = [];
+    document.querySelectorAll('.widget').forEach(function(w){ g.getTweensOf(w).forEach(function(x){ if(x.repeat() === -1){ if(w.classList.contains('w-circle')) t.push(x); else { x.kill(); } } }); });
+    new IntersectionObserver(function(e){ t.forEach(function(x){ e[0].isIntersecting ? x.resume() : x.pause(); }); }).observe(hero);
+  }
+  [letters, floats].forEach(function(f){ try{ f(); }catch(e){ if(window.console) console.warn(e); } });
+})();
+/* phone, texture, photo: script */
+(function(){
+  function run(){
+    var d = document, G = window.gsap, ST = window.ScrollTrigger;
+    if(!G || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    var hero = d.querySelector('.hero__stage'), ball = d.querySelector('.ball'), dat = d.querySelector('.w-circle--dat'), arc = d.querySelector('.pitch .arc');
+    if(ST) ST.getAll().forEach(function(t){ var x = t.animation && t.animation.targets ? t.animation.targets()[0] : null; if(t.vars.scrub && x && x.classList && x.classList.contains('widget')){ t.kill(); G.set(x, {yPercent:0}); } });
+    d.querySelectorAll('.widget').forEach(function(w){ G.getTweensOf(w).forEach(function(t){ if(t.repeat() === -1){ t.kill(); G.set(w, {y:0}); } }); });
+    if(hero && ball && dat){
+      var busy = false, len = arc ? 1 : 0;
+      /* the pass: ball flies along the chalk arc and lands at Wem */
+      var pass = function(first){
+        if(busy) return; busy = true;
+        G.set(ball, {clearProps:'transform'});
+        var W = ball.offsetWidth, a = {right:ball.offsetLeft + W}, dx = dat.offsetLeft - ball.offsetLeft - W * .93, dy = dat.offsetTop + dat.offsetHeight - ball.offsetTop - W + 8, up = Math.min(W * 1.25, 150);
+        var tl = G.timeline({onComplete:function(){ busy = false; }});
+        if(first) tl.from(ball, {x:-a.right - 40, rotation:-540, duration:.95, ease:'power2.out'});
+        tl.to(ball, {scaleX:1.12, scaleY:.88, transformOrigin:'50% 100%', duration:.12, ease:'power1.in'}, '+=.35')
+          .to(ball, {scaleX:1, scaleY:1, duration:.12})
+          .to(ball, {x:dx, duration:.95, ease:'none'}, '<')
+          .to(ball, {rotation:'+=420', transformOrigin:'50% 50%', duration:.95, ease:'none'}, '<')
+          .to(ball, {keyframes:[{y:dy/2 - up, duration:.475, ease:'power2.out'}, {y:dy, duration:.475, ease:'power2.in'}]}, '<')
+          .to(dat, {keyframes:[{scaleX:1.14, scaleY:.9, x:9, duration:.1}, {scaleX:1, scaleY:1, x:0, duration:.7, ease:'elastic.out(1.1,.35)'}]}, '>-.04')
+          .to(ball, {keyframes:[{y:dy - 26, duration:.17, ease:'power2.out'}, {y:dy, duration:.17, ease:'power2.in'}, {y:dy - 8, duration:.09, ease:'power2.out'}, {y:dy, duration:.09, ease:'power2.in'}]}, '<');
+        if(len) tl.fromTo(arc, {opacity:.25}, {opacity:.95, duration:.5}, .5);
+        return tl;
+      };
+      G.set(ball, {x:-600});
+      G.delayedCall(1.15, function(){ pass(true); });
+      hero.addEventListener('click', function(e){ if(!e.target.closest('a')) pass(false); });
+    }
+    if(!ST) return;
+    G.fromTo('.hero__stage', {backgroundPositionY:'100%, 100%'}, {backgroundPositionY:'100%, 70%', ease:'none', scrollTrigger:{trigger:'.hero', start:'top top', end:'bottom top', scrub:.3}});
+    G.from('.snap', {y:-70, rotation:16, scale:1.12, duration:.7, ease:'back.out(1.5)', scrollTrigger:{trigger:'.snap', start:'top 82%', once:true}});
+
+    /* tactics board: the same ball marks who has it at every step */
+    var box = d.querySelector('.builder'), bb = d.getElementById('bball'), steps = d.querySelectorAll('.step');
+    if(box && bb && steps.length > 3){
+      bb.classList.add('on'); var at = -1;
+      var spot = function(n){
+        var el = box.querySelectorAll('.tile')[n === 0 ? 0 : n === 1 ? 3 : 2], b = box.getBoundingClientRect(), r = el.getBoundingClientRect(), k = b.width / box.offsetWidth || 1, s = bb.offsetWidth;
+        return {x:(r.right - b.left) / k - s * .7, y:(r.bottom - b.top) / k - s * .22};
+      };
+      var go = function(){
+        var n = -1; steps.forEach(function(s, i){ if(s.classList.contains('is-active')) n = i; });
+        if(n < 0 || n === at) return; var p = spot(Math.min(n, 2)), was = at; at = n;
+        if(was < 0){ G.set(bb, p); return; }
+        if(n === 3){ G.fromTo(bb, {rotation:0}, {rotation:360, duration:.7, ease:'power2.out'}); return; }
+        var y0 = +G.getProperty(bb, 'y');
+        G.timeline({overwrite:true}).to(bb, {x:p.x, rotation:'+=360', duration:.7, ease:'power1.inOut', overwrite:'auto'})
+          .to(bb, {keyframes:[{y:Math.min(y0, p.y) - 58, duration:.33, ease:'power2.out'}, {y:p.y, duration:.37, ease:'power2.in'}, {y:p.y - 14, duration:.12}, {y:p.y, duration:.12}]}, 0);
+      };
+      steps.forEach(function(s){ new MutationObserver(go).observe(s, {attributes:true, attributeFilter:['class']}); });
+      addEventListener('resize', function(){ if(at >= 0) G.set(bb, spot(Math.min(at, 2))); });
+      setTimeout(go, 400);
+    }
+  }
+  if(document.readyState === 'loading') document.addEventListener('DOMContentLoaded', run); else setTimeout(run, 0);
+})();
+/* end: script */
+</script>
 </body>
 </html>

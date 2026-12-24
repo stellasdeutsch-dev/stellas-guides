@@ -4,14 +4,13 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#ffffff">
-<meta name="description" content="The German verb lassen: six meanings, conjugation, word order, Ersatzinfinitiv and a quiz.">
+<meta name="description" content="The German verb lassen: six meanings, conjugation, word order, Ersatzinfinitiv and a test.">
 <meta property="og:title" content="The verb lassen">
-<meta property="og:description" content="Germans don't cut their own hair. They have it cut. The verb lassen in 12 minutes.">
+<meta property="og:description" content="Germans don't cut their own hair. They have it done. The verb lassen explained in 12 minutes.">
 <style>*{margin:0}</style>
 <title>The verb lassen</title>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;700;800&family=JetBrains+Mono:wght@400;600;700&family=Caveat:wght@600;700&display=swap">
+<script defer src="assets/gsap-bundle.min.js"></script>
+<link rel="stylesheet" href="../_fonts/21c1e7f64e.css">
 
 <style>
 /* ============ TOKENS ============ */
@@ -475,6 +474,141 @@ ul{margin:0;padding:0;list-style:none;}
 }
 </style>
 
+<style data-polish>
+/* --- readable greys and signal colours, words never break --- */
+:root{--muted:#5f646d;--faint:#6c737d;--green:#0c7a51;--red:#c4343a}
+.thin{color:#848b95}
+p,li,.tip>div,.b-note,.verdict,.chip-ru,.ex .ru{hyphens:manual;-webkit-hyphens:manual}
+.lede b{white-space:nowrap}.cheat code{overflow-wrap:anywhere}
+.icb,.tab{min-height:44px}.icb{width:44px;height:44px}
+.scene-tab,.b-tab{min-height:48px}
+.tabs{background:#e9e9ec}
+.hero .btn-row{gap:12px}
+.mean:has(.mean-head:focus-visible){outline:2px solid var(--blue);outline-offset:3px}.mean-head:focus-visible{outline:none}
+@media (max-width:480px){h1{font-size:38px}.lede{font-size:18px}.morph-row{font-size:15px}.panel{padding:40px 14px}}
+@media (min-width:1040px){.f-note{left:26px}.f-perf{right:26px}.f-forms{left:34px}.f-akk{right:38px}.hero h1{font-size:76px}
+  .cheat{display:grid;grid-template-columns:1fr 1fr;gap:12px}.cheat li:last-child{grid-column:1/-1}
+  .chip{font-size:22px;padding:12px 18px;border-radius:12px}.chips{gap:12px;margin-bottom:14px}.chip-ru{font-size:17px}.node{min-width:230px;padding:14px 18px;font-size:17px}.link{height:36px}
+  .word{font-size:20px;padding:12px 18px}.b-rail{gap:14px;padding:26px 14px}.morph-row{font-size:20px}}
+
+/* --- builder: every place in the sentence is visible before the word arrives --- */
+.slot,.slot.on{opacity:1;transform:none}
+.slot:not(.on) .word{color:transparent;background:transparent;border-style:dashed;box-shadow:none}
+.slot:not(.on) .tag{visibility:hidden}
+
+/* --- scene: the scissors change hands --- */
+.flow{position:relative}.has-snip .scene-body{display:flex;flex-direction:column;justify-content:center}
+.snip{position:absolute;top:0;left:calc(50% + 70px);width:38px;height:38px;border-radius:50%;background:var(--yellow);border:2px solid var(--card);display:grid;place-items:center;z-index:3;box-shadow:var(--sh-md)}
+.snip svg{width:20px;height:20px;overflow:visible}
+.snip .bl{transform-box:view-box;transform-origin:12px 12px}
+.has-snip .node.mid .ic{display:none}
+.has-snip .chip{animation:none;opacity:1;transform:none}
+@media (min-width:1040px){.snip{left:calc(50% + 94px)}}
+.morph{cursor:pointer}
+.ge{display:inline-block}
+.off,.off *,.off *::before,.off *::after{animation-play-state:paused!important}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{transition-delay:0s!important;animation-delay:0s!important}}
+
+@media (prefers-reduced-motion:no-preference){
+  .link::after{animation-iteration-count:4}
+  @media (hover:hover) and (pointer:fine){
+    .btn:hover,.icb:hover:not([disabled]){transform:translateY(-2px)}
+    .opt{transition:border-color .2s,background .2s,transform .2s}.opt:hover:not([disabled]){transform:translateX(4px);background:var(--panel-2)}
+    .cheat li,.float,.g3 .card{transition:transform .25s cubic-bezier(.16,.84,.3,1),box-shadow .25s}.cheat li:hover,.g3 .card:hover{transform:translateY(-3px);box-shadow:var(--sh-md)}
+  }
+  .scene-tab:active,.b-tab:active,.tab:active,.icb:active{transform:scale(.96)}
+  @keyframes set{0%{transform:translateY(-22px) scale(1.06)}60%{transform:translateY(3px)}100%{transform:none}}
+  .slot.act .word{animation:set .46s cubic-bezier(.2,.8,.3,1)}
+  /* ge- falls off, what stays is lassen */
+  @keyframes geOff{0%{transform:none;opacity:1}12%{transform:translateY(-5px) rotate(-6deg)}40%,62%{transform:translateY(22px) rotate(-26deg);opacity:0}63%{transform:none;opacity:0}100%{transform:none;opacity:1}}
+  .morph.in .ge{animation:geOff 2s ease-in-out .8s backwards;transform-origin:0 100%}
+  .morph .good{transform:translateX(-56px) scale(.9)}
+  .morph.in .good{transition-delay:1.2s}.morph.in .arrow{transition-delay:1.05s}
+  .morph.again *,.morph.again *::after{transition:none!important;animation:none!important}
+  @keyframes soft{45%{transform:scale(1.02)}}
+  @keyframes miss{25%,75%{transform:translateX(-6px)}50%{transform:translateX(6px)}}
+  .opt.right{animation:soft .42s ease}.opt.wrong{animation:miss .38s ease-in-out}
+  /* examples in an opened meaning come one by one */
+  @keyframes exIn{from{opacity:0;transform:translateY(10px)}}
+  .mean.open .mean-inner>*{animation:exIn .36s cubic-bezier(.22,1,.36,1) backwards}
+  .mean.open .mean-inner>:nth-child(2){animation-delay:.06s}.mean.open .mean-inner>:nth-child(3){animation-delay:.12s}.mean.open .mean-inner>:nth-child(4){animation-delay:.18s}.mean.open .mean-inner>:nth-child(5){animation-delay:.24s}
+}
+
+/* ==== phone, texture, photo ==== */
+:root{--txk:url(media/tx-kraft.webp);--txp:url(media/tx-paper.webp);--kraft:#DDBB8A;--kraft-d:#5A3D17;--out:cubic-bezier(.22,1,.36,1);
+  --zig:conic-gradient(from -45deg at bottom,transparent,#000 1deg 89deg,transparent 90deg) 50%/14px 100%}
+html,body{overflow-x:clip}
+.sec{padding:10px 0}.panel{background:linear-gradient(rgba(242,242,244,.4),rgba(242,242,244,.4)),var(--txp) 0 0/256px,var(--panel);padding:56px 14px}
+.lede{font-size:18px}.ex .ru,.verdict,.chip-ru{font-size:16px}
+
+/* first screen: somebody else's hands and a repair ticket that changes its job */
+.hero{padding:0 16px 26px;border:0;background:radial-gradient(circle,#D3D5DA 0 2.500px,transparent 3px) 0 0/26px 26px,var(--panel-2);overflow:visible}
+.hero::before{display:none}
+.job{position:relative;height:300px;margin:0 -16px 58px}
+.job img{width:100%;height:100%;object-fit:cover;object-position:46% 55%;border-radius:20px 20px 0 0;clip-path:polygon(0 0,100% 0,100% 95%,92% 99%,81% 95%,70% 100%,58% 96%,46% 99%,33% 95%,21% 100%,10% 96%,0 99%)}
+.ticket{position:absolute;left:14px;right:14px;bottom:-40px;padding:19px 18px 19px 52px;border-radius:5px;background:var(--txk) 0 0/240px,var(--kraft);color:#2B1C08;font:700 25px/1.36 var(--mono);letter-spacing:-.05em;box-shadow:0 16px 16px -8px rgba(40,25,5,.55),inset 0 0 0 1px rgba(90,61,23,.25);clip-path:polygon(20px 0,100% 0,100% 100%,20px 100%,0 calc(100% - 20px),0 20px);transform-origin:26px 50%}
+.job::after{content:"";position:absolute;left:36px;bottom:14px;width:3px;height:170px;background:#F3EBDD;transform-origin:50% 100%;rotate:9deg;border-radius:2px;box-shadow:1px 1px 1px rgba(0,0,0,.45)}
+.hole{position:absolute;left:18px;top:50%;width:19px;height:19px;margin-top:-10px;border-radius:50%;background:#fff;box-shadow:0 0 0 5px #B8863F,inset 0 3px 3px rgba(0,0,0,.45)}
+.tk1{background:var(--blue);color:#fff;padding:0 9px 2px;border-radius:5px}
+.fl{display:inline-block;white-space:nowrap;perspective:500px}.fl>span{display:inline-block}
+.fv{color:#0B4AA8;font-weight:700}
+.logo-tile{display:none}
+.hero h1{margin-bottom:12px;font-size:clamp(35px,9.600vw,84px)}.hero .lede{margin-bottom:18px;line-height:1.38}
+.btn{min-height:56px;border-radius:14px}.btn-blue{box-shadow:0 5px 0 #0D3E9E;transition:transform .16s var(--out),box-shadow .16s}
+.btn-blue:hover{box-shadow:0 5px 0 #0D3E9E}.btn:active,.btn:hover:active{transform:translateY(4px) scale(.985)}.btn-blue:active,.btn-blue:hover:active{box-shadow:0 1px 0 #0D3E9E}
+@media (max-width:759px){.hero .btn-row{flex-direction:column}.hero .btn-row .btn{width:100%}.sec:has(>.wrap>.hero)>.wrap{padding:0}.hero{border-radius:0}.job img{border-radius:0}}
+.floats{margin-top:30px}.float{border-radius:4px;background:var(--txp) 0 0/256px,#fff}.note{font-size:23px;background:var(--txp) 0 0/256px,var(--yellow)}
+.fl-lab{letter-spacing:.02em}
+
+/* the bike went to the workshop, not me */
+.bikebox{position:relative;width:min(100%,460px);margin:0 auto 14px;rotate:-1.500deg;background:var(--txp) 0 0/256px,#fff;padding:11px 11px 46px;box-shadow:0 20px 22px -14px rgba(16,18,22,.55)}
+.bikebox img{width:100%;height:230px;object-fit:cover;object-position:50% 70%}
+.bikebox::before{content:"";position:absolute;left:50%;top:-14px;width:104px;height:28px;margin-left:-52px;background:rgba(205,176,126,.82);rotate:3deg;clip-path:polygon(3% 0,97% 5%,100% 30%,96% 55%,100% 80%,97% 100%,3% 95%,0 70%,4% 45%,0 20%)}
+.btag{position:absolute;right:-6px;bottom:18px;padding:13px 18px 14px 48px;background:var(--txk) 0 0/240px,var(--kraft);color:#2B1C08;font:700 18px/1 var(--mono);letter-spacing:-.04em;clip-path:polygon(16px 0,100% 0,100% 100%,16px 100%,0 calc(100% - 16px),0 16px);transform-origin:28px 50%}
+.btag b{color:#0B4AA8}.btag .hole{left:16px;width:14px;height:14px;margin-top:-7px;box-shadow:0 0 0 4px #B8863F}
+
+/* cards: order forms with a torn edge */
+.story .de{background:var(--txk) 0 0/240px,var(--kraft);color:#2B1C08;border-radius:3px;padding:2px 7px}
+.scene,.builder,.quiz,.morph{border:0;border-radius:12px 12px 0 0;background:var(--txp) 0 0/256px,#fff;box-shadow:none;padding-bottom:14px;-webkit-mask:linear-gradient(#000,#000) 0 0/100% calc(100% - 9px) no-repeat,conic-gradient(from 135deg at 50% 0,transparent 0,#000 0 90deg,transparent 0) 50% 100%/18px 9px repeat-x;mask:linear-gradient(#000,#000) 0 0/100% calc(100% - 9px) no-repeat,conic-gradient(from 135deg at 50% 0,transparent 0,#000 0 90deg,transparent 0) 50% 100%/18px 9px repeat-x}
+.stack-lg{filter:none}.inner>.scene,.inner>.builder,.inner>.quiz{overflow:hidden}
+.scene-tab,.b-tab{font-size:16px;min-height:60px}.scene-tab.on,.b-tab.on{background:var(--blue);color:#fff}.scene-tab.on:hover,.b-tab.on:hover{background:var(--blue-d);color:#fff}.scene-tab.on::after,.b-tab.on::after{display:none}
+.chip{font-size:20px;padding:10px 14px;border-radius:4px}
+.chip.hi{background:var(--blue);color:#fff;border-color:var(--blue)}
+.node{min-width:236px;padding:15px 20px;font-size:19px;border-radius:5px;border:0;box-shadow:0 12px 12px -9px rgba(16,18,22,.6)}
+.node.mid{background:var(--txk) 0 0/240px,var(--kraft);color:#2B1C08}.node.res{background:#CDEBDD}
+.link{height:36px;width:3px;background:#C9CDD4}.link .lab{font-size:15px}
+.snip{left:calc(50% + 92px);width:52px;height:52px;margin-top:-7px;border-width:3px}.snip svg{width:28px;height:28px}
+.mean{border-radius:10px;background:var(--txp) 0 0/256px,#fff;box-shadow:0 12px 14px -12px rgba(16,18,22,.55)}
+.mean-head{min-height:64px;padding:20px 16px}.mean-num{width:40px;height:40px;border-radius:50%;font-size:17px;background:var(--txk) 0 0/240px,var(--kraft);color:#2B1C08}
+.mean-t .de{font-size:16px}
+.ex{background:var(--panel);border-radius:6px}
+.tip,.card{border-radius:8px}.tip{background:var(--txk) 0 0/240px,#F1D8AE;color:#4A3008;font-size:16px;rotate:-.5deg;box-shadow:0 14px 14px -13px rgba(60,40,10,.8)}
+.card{box-shadow:0 12px 14px -12px rgba(16,18,22,.5)}
+.tab{min-height:50px;font-size:16px}td.form{font-size:20px}td.form em{padding:1px 5px}
+.word{font-size:20px;padding:11px 14px;border-radius:4px}.b-rail{border-radius:6px;gap:12px;background:radial-gradient(circle,#D3D5DA 0 2.500px,transparent 3px) 0 0/22px 22px,var(--panel-2)}
+.slot.on .word{box-shadow:0 5px 0 -1px rgba(16,18,22,.18)}.word.v{background:var(--txk) 0 0/240px,var(--kraft);border-color:#B8863F;color:#2B1C08}.word.k{background:var(--blue);border-color:var(--blue);color:#fff}
+.icb{width:56px;height:56px}.icb svg{width:24px;height:24px}.icb.pri{box-shadow:0 4px 0 #0D3E9E}
+.morph{padding-top:30px}.morph-row{font-size:21px}.good{padding:6px 14px;border-radius:4px;background:var(--blue);color:#fff}
+.opt{min-height:60px;font-size:18px;border-radius:8px}.opt .k{width:30px;height:30px;font-size:15px}
+.cheat li{border-radius:6px;background:var(--txp) 0 0/256px,#fff}.cheat .n{border-radius:50%;width:32px;height:32px;background:var(--txk) 0 0/240px,var(--kraft);color:#2B1C08;font-size:16px}
+@media (max-width:374px){.ticket{font-size:22px;padding-left:46px}.node{min-width:210px}.snip{left:calc(50% + 80px)}}
+@media (min-width:760px){.job{height:360px;margin-inline:-40px}.ticket{left:50%;right:auto;translate:-50% 0;font-size:32px;white-space:nowrap;padding-right:34px}.job::after{left:calc(50% - 300px)}.bikebox img{height:300px}}
+@media (min-width:1040px){
+  .hero{display:grid;grid-template-columns:1fr 1fr;column-gap:48px;padding:56px 48px 60px;align-items:center;overflow:visible}
+  .job{grid-column:2;grid-row:1;height:460px;margin:0}.job img{border-radius:18px 18px 0 0}.ticket{left:-60px;translate:0;bottom:-22px;white-space:normal;width:480px;font-size:32px}.job::after{left:-34px;bottom:52px;height:230px;rotate:14deg}
+  .hero-in{grid-column:1;grid-row:1;text-align:left;margin:0}.hero .btn-row{justify-content:flex-start!important}.hero h1{font-size:60px}.hero .lede{margin-inline:0}
+  .floats{grid-column:1/-1;position:static;display:grid;grid-template-columns:repeat(4,1fr);gap:18px;margin-top:64px}.floats>*{position:relative;inset:auto!important;width:auto!important}
+}
+.fo,.fv{display:block}.ticket{font-size:26px;line-height:1.32;padding-block:16px}
+.hero-in{background:var(--panel-2);margin:0 -16px;padding:2px 16px 20px}
+.story .de{-webkit-box-decoration-break:clone;box-decoration-break:clone}
+.scene,.builder,.quiz,.morph,.mean,.cheat li,.float{background:linear-gradient(rgba(255,255,255,.55),rgba(255,255,255,.55)),var(--txp) 0 0/256px,#fff}
+@media (min-width:760px){.fo,.fv{display:inline-block}.ticket{font-size:32px}}
+@media (min-width:1040px){.fv{display:block}.hero-in{margin:0;padding:0;background:none}.hero{background:var(--panel-2)}}
+.scene,.builder,.quiz,.morph{--z:linear-gradient(#000,#000) 0 0/100% calc(100% - 8px) no-repeat,conic-gradient(from -45deg at 50% 100%,#000 0 90deg,transparent 0) 50% 100%/18px 9px repeat-x;-webkit-mask:var(--z);mask:var(--z)}
+.morph-row{text-align:center}.b-note{background:rgba(233,233,236,.75)}
+/* ==== end ==== */
+</style>
 </head>
 <body>
 <script>document.documentElement.classList.add('js');</script>
@@ -493,7 +627,7 @@ ul{margin:0;padding:0;list-style:none;}
       Stellas
     </a>
     <div class="nav-links">
-      <a href="#znach">Meanings</a> <a href="#spr">Conjugation</a> <a href="#order">Word order</a> <a href="#test">Quiz</a>
+      <a href="#znach">Meanings</a> <a href="#spr">Conjugation</a> <a href="#order">Word order</a> <a href="#test">Test</a>
     </div>
     
   </div>
@@ -504,6 +638,10 @@ ul{margin:0;padding:0;list-style:none;}
 <section class="sec">
   <div class="wrap">
     <div class="hero anim" id="hero">
+      <div class="job" aria-hidden="true">
+        <img src="media/ph-hands.webp" alt="" width="800" height="640" decoding="async">
+        <div class="ticket" lang="de"><i class="hole"></i><span class="tk0">Ich</span> <b class="tk1">lasse</b> <span class="fl fo"><span>mein Fahrrad</span></span> <span class="fl fv"><span>reparieren</span></span></div>
+      </div>
       <div class="hero-in">
         <div class="logo-tile fx" data-fx="0">
           <svg viewBox="0 0 32 32" aria-hidden="true">
@@ -514,16 +652,16 @@ ul{margin:0;padding:0;list-style:none;}
           </svg>
         </div>
         <h1>
-          <span class="l fx" data-fx="1">Lassen lets</span> <span class="l thin fx" data-fx="2">others do the work</span>
+          <span class="l fx" data-fx="1">Lassen gets others</span> <span class="l thin fx" data-fx="2">to do the work</span>
         </h1>
-        <p class="lede fx" data-fx="3">Germans don't cut their own hair. They have it cut. Six meanings, three forms, one case and one trap in the Perfekt. In twelve minutes.</p>
+        <p class="lede fx" data-fx="3">Germans don't cut their own hair. They have it done. Six meanings, three forms, one case and one trap in Perfekt. Twelve minutes.</p>
         <div class="btn-row fx" data-fx="4" style="justify-content:center">
-          <a class="btn btn-blue btn-lg" href="#hook">Start the guide</a> <a class="btn btn-ghost btn-lg" href="#test">Straight to the quiz</a>
+          <a class="btn btn-blue btn-lg" href="#hook">Start the guide</a> <a class="btn btn-ghost btn-lg" href="#test">Straight to the test</a>
         </div>
       </div>
 
       <div class="floats grid-2">
-        <div class="note f-note fxd bob" data-fx="5">ich lasse meine Haare schneiden = I do NOT cut it myself</div>
+        <div class="note f-note fxd bob" data-fx="5">ich lasse meine Haare schneiden = I do NOT cut my own hair</div>
         <div class="float f-forms fxd bob2" data-fx="6">
           <div class="fl-lab">Three forms</div>
           <div class="fl-mono">lassen<br>ließ<br>gelassen</div>
@@ -551,15 +689,15 @@ ul{margin:0;padding:0;list-style:none;}
         </div>
 
         <div class="story rv" style="--i:1;margin:0 auto">
-          <p>I have a friend. The friend has been learning German for two years. The friend walked out of the barbershop and wrote in the chat: <span class="de">Ich habe meine Haare geschnitten.</span></p>
+          <p>I have a friend. The friend has been learning German for two years. The friend walked out of the hair salon and wrote in a chat: <span class="de">Ich habe meine Haare geschnitten.</span></p>
           <p>A German in the chat replies, oh, you cut your own hair?</p>
-          <p>The friend says, no, somebody cut it for me. The German says, then you said the wrong thing.</p>
-          <p>The friend says, so what's the right thing. The German says, lassen.</p>
+          <p>The friend says, no, someone cut it for me. The German says, then you said the wrong thing.</p>
+          <p>The friend says, so what's the right way. The German says, lassen.</p>
           <p>The friend googles lassen. Google says: to leave.</p>
           <p class="beat">The friend closes Google.</p>
         </div>
 
-        <p class="lede rv" style="--i:2;margin:0 auto">“To leave” is one meaning out of six. And not even the most common one. Here's what's really going on.</p>
+        <p class="lede rv" style="--i:2;margin:0 auto">“To leave” is one meaning out of six. And it's not even the most common one. Here's what's really going on.</p>
 
         <div class="scene rv" style="--i:3" id="scene">
           <div class="scene-tabs">
@@ -575,7 +713,7 @@ ul{margin:0;padding:0;list-style:none;}
                 <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="8" r="3.4"/><path d="M5 20c0-3.6 3.1-5.6 7-5.6s7 2 7 5.6"/></svg>
                 ich
               </div>
-              <div class="link"><span class="lab" id="lab1">I take the scissors</span></div>
+              <div class="link"><span class="lab" id="lab1">grab the scissors</span></div>
               <div class="mid-wrap" id="midWrap">
                 <div>
                   <div class="node mid">
@@ -597,7 +735,7 @@ ul{margin:0;padding:0;list-style:none;}
 
         <div class="tip rv" style="--i:4;max-width:640px;margin:0 auto">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 8h.01M11 12h1v4h1"/></svg>
-          <div>In English you can say “I cut my hair,” “we redid the kitchen,” “I fixed my car,” and nobody assumes you did it with your own hands. A German does. That's why they need lassen: it's their “have it done.”</div>
+          <div>English has the same trick: “I had my car washed”, “I got my bike fixed”. But people also say “I cut my hair” after a trip to the salon, and nobody minds. Germans mind. They picture you with scissors. That's why they need lassen.</div>
         </div>
       </div>
     </div>
@@ -610,9 +748,10 @@ ul{margin:0;padding:0;list-style:none;}
     <div class="panel">
       <div class="inner stack-lg">
         <div class="stack center rv">
-          <h2>Six meanings.<br> <span class="thin">One core</span></h2>
-          <p class="lede">There's one core meaning: to leave. Two workhorses: to have something done and to let. The other three grow out of them. Press any of them.</p>
+          <h2>Six meanings.<br> <span class="thin">One main</span></h2>
+          <p class="lede">There's one main meaning: to leave. Two workhorses: to have something done and to let. The other three grow out of them. Tap any of them.</p>
         </div>
+        <div class="bikebox rv" aria-hidden="true"><img src="media/ph-bike.webp" alt="" width="640" height="480" loading="lazy" decoding="async"><span class="btag" lang="de"><i class="hole"></i>reparieren <b>lassen</b></span></div>
         <div class="grid rv" style="--i:1" id="means"></div>
       </div>
     </div>
@@ -626,7 +765,7 @@ ul{margin:0;padding:0;list-style:none;}
       <div class="inner stack-lg">
         <div class="stack center rv">
           <h2>lassen · ließ · gelassen</h2>
-          <p class="lede">In the Präsens an umlaut pops up in <code style="font-family:var(--mono)">du</code> and <code style="font-family:var(--mono)">er/sie/es</code>: <b>lässt</b>. One form for both, so you only have to memorize it once.</p>
+          <p class="lede">In Präsens, <code style="font-family:var(--mono)">du</code> and <code style="font-family:var(--mono)">er/sie/es</code> grow an umlaut: <b>lässt</b>. One form for both, so you only memorize it once.</p>
         </div>
         <div class="rv" style="--i:1">
           <div class="tabs" id="cjTabs">
@@ -653,7 +792,7 @@ ul{margin:0;padding:0;list-style:none;}
       <div class="inner stack-lg">
         <div class="stack center rv">
           <h2>Build the sentence<br> <span class="thin">step by step</span></h2>
-          <p class="lede">This is where everyone breaks. Not because it's hard, but because the verbs drift off to opposite ends. Press “Next” and watch what goes where.</p>
+          <p class="lede">This is where everyone gets lost. It isn't hard, the verbs just run off to opposite ends. Tap “next” and see what goes where.</p>
         </div>
 
         <div class="builder rv" style="--i:1" id="builder">
@@ -693,7 +832,7 @@ ul{margin:0;padding:0;list-style:none;}
       <div class="inner stack-lg">
         <div class="stack center rv">
           <h2>Perfekt without <span class="thin">ge-</span></h2>
-          <p class="lede">When a sentence has three verbs or more, the last two stay in the infinitive. So <b>gelassen</b> disappears and <b>lassen</b> stands in its place.</p>
+          <p class="lede">When a sentence has three or more verbs, the last two stay in the infinitive. So <b>gelassen</b> disappears and <b>lassen</b> takes its place.</p>
         </div>
 
         <div class="morph rv" style="--i:1" id="morph1">
@@ -713,13 +852,13 @@ ul{margin:0;padding:0;list-style:none;}
               <div class="de">Ich habe meine Tasche im Auto <b>gelassen</b>.</div>
               <div class="ru">I left my bag in the car.</div>
             </div>
-            <p style="font-size:var(--fs-2);color:var(--muted);margin-top:11px;line-height:1.55">One verb: lassen works for itself. The meaning is “to leave.” A normal Partizip II.</p>
+            <p style="font-size:var(--fs-2);color:var(--muted);margin-top:11px;line-height:1.55">One verb: lassen works on its own. The meaning is “to leave”. A regular Partizip II.</p>
           </div>
           <div class="card">
             <h4 style="margin-bottom:10px;color:var(--red)">And here you don't</h4>
             <div class="ex">
               <div class="de">Ich habe mein Auto waschen <b>lassen</b>.</div>
-              <div class="ru">I had my car washed (not by me).</div>
+              <div class="ru">I had my car washed.</div>
             </div>
             <p style="font-size:var(--fs-2);color:var(--muted);margin-top:11px;line-height:1.55">Three verbs: habe + waschen + lassen. The last two are infinitives. No gewaschen and no gelassen.</p>
           </div>
@@ -727,7 +866,7 @@ ul{margin:0;padding:0;list-style:none;}
 
         <div class="tip rv" style="--i:3">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 3v3M12 18v3M3 12h3M18 12h3M5.6 5.6l2.1 2.1M16.3 16.3l2.1 2.1M18.4 5.6l-2.1 2.1M7.7 16.3l-2.1 2.1"/></svg>
-          <div><b>How to check yourself.</b> Count the verbs, leaving out haben. One: use gelassen. Two or more: use lassen. That's it.</div>
+          <div><b>How to check yourself.</b> Count the main verbs. Just lassen: use gelassen. Lassen plus another one: use lassen. Done.</div>
         </div>
       </div>
     </div>
@@ -740,8 +879,8 @@ ul{margin:0;padding:0;list-style:none;}
     <div class="panel">
       <div class="inner stack-lg">
         <div class="stack center rv">
-          <h2>Not Dativ.<br> <span class="thin">Always Akkusativ</span></h2>
-          <p class="lede">In English it's <b>him</b> every time: I let him, I help him. German has two of them, ihm and ihn, and lassen takes <b>ihn</b>. The accusative. This breaks your brain exactly once.</p>
+          <h2>Never Dativ.<br> <span class="thin">Always Akkusativ</span></h2>
+          <p class="lede">English hides the case: “let him” and “help him” look the same. German shows it. lassen wants <b>Akkusativ</b>: ihn, mein Kind. The dative <b>ihm, meinem Kind</b> is out. This breaks your brain exactly once.</p>
         </div>
 
         <div class="grid g2 rv" style="--i:1">
@@ -749,14 +888,14 @@ ul{margin:0;padding:0;list-style:none;}
             <h4 style="margin-bottom:10px;color:var(--red)">What you want to say</h4>
             <div class="ex">
               <div class="de" style="color:var(--red)">Ich lasse <b>meinem</b> Kind fernsehen.</div>
-              <div class="ru">By analogy with “ich erlaube meinem Kind.”</div>
+              <div class="ru">By analogy with helfen and erlauben, which do take Dativ.</div>
             </div>
           </div>
           <div class="card">
             <h4 style="margin-bottom:10px;color:var(--green)">What's right</h4>
             <div class="ex">
               <div class="de" style="color:var(--green)">Ich lasse <b>mein</b> Kind fernsehen.</div>
-              <div class="ru">I let my kid watch TV.</div>
+              <div class="ru">I let my child watch TV.</div>
             </div>
           </div>
         </div>
@@ -787,7 +926,7 @@ ul{margin:0;padding:0;list-style:none;}
       <div class="inner stack-lg">
         <div class="stack center rv">
           <h2>Six questions</h2>
-          <p class="lede">No “please try again.” Got it wrong? We explain why right away.</p>
+          <p class="lede">No “please try again”. Got it wrong? We explain why on the spot.</p>
         </div>
 
         <div class="quiz rv" style="--i:1" id="quiz">
@@ -808,13 +947,13 @@ ul{margin:0;padding:0;list-style:none;}
           <h2>Cheat sheet</h2>
         </div>
         <ul class="cheat rv" style="--i:1">
-          <li><span class="n">1</span><div>One core meaning: <b>to leave</b>. <code>Ich lasse die Tasche im Auto.</code></div></li>
-          <li><span class="n">2</span><div>Two workhorses: <b>to have done</b> and <b>to let</b>. <code>Ich lasse mein Auto waschen.</code></div></li>
-          <li><span class="n">3</span><div>Imperativ: <b>Lass uns…</b> - let's. <b>Lassen Sie mich…</b> - let me.</div></li>
-          <li><span class="n">4</span><div><b>sich lassen</b> = “can be done.” Replaces <code>können + Passiv</code>.</div></li>
-          <li><span class="n">5</span><div>After lassen always <b>Akkusativ</b>. Not ihm, but ihn.</div></li>
-          <li><span class="n">6</span><div>In the Perfekt only “to leave” gets <b>ge-</b>. In all other meanings <code>lassen</code> is an infinitive.</div></li>
-          <li><span class="n">7</span><div>Two verbs: the conjugated one in 2nd place, the infinitive at the end. Three verbs: <code>lassen</code> moves to the very end.</div></li>
+          <li><span class="n">1</span><div>One main meaning: <b>to leave</b>. <code>Ich lasse die Tasche im Auto.</code></div></li>
+          <li><span class="n">2</span><div>Two workhorses: <b>to have something done</b> and <b>to let</b>. <code>Ich lasse mein Auto waschen.</code></div></li>
+          <li><span class="n">3</span><div>Imperativ: <b>Lass uns…</b> = let's. <b>Lassen Sie mich…</b> = allow me to.</div></li>
+          <li><span class="n">4</span><div><b>sich lassen</b> = “can be done”. Replaces <code>können + Passiv</code>.</div></li>
+          <li><span class="n">5</span><div>After lassen it's always <b>Akkusativ</b>: ihn, never ihm.</div></li>
+          <li><span class="n">6</span><div>In Perfekt, <b>ge-</b> only shows up with “to leave”. All the other meanings keep <code>lassen</code> in the infinitive.</div></li>
+          <li><span class="n">7</span><div>Two verbs: the conjugated one in position 2, the infinitive at the end. Three verbs: <code>lassen</code> moves to the very end.</div></li>
         </ul>
       </div>
     </div>
@@ -823,7 +962,7 @@ ul{margin:0;padding:0;list-style:none;}
 
 <footer class="foot">
   <div class="wrap">
-    German grammar · a guide without the fluff<br>
+    German grammar, no filler<br>
   </div>
 </footer>
 
@@ -906,17 +1045,17 @@ setTimeout(function(){ sweep(); sweepPending(); }, 1200);
 var SCENES = [
   {
     chips:[['Ich',0],['schneide',1],['meine Haare',0]],
-    ru:'I cut my hair. Myself. With scissors.',
-    lab:'I take the scissors',
+    ru:'I\'m cutting my hair. Myself. With scissors.',
+    lab:'grab the scissors',
     mid:false,
-    verdict:'One action, one doer. <b>You.</b> That\'s exactly what a German will hear.'
+    verdict:'One action, one person doing it. <b>You.</b> That\'s exactly what a German hears.'
   },
   {
     chips:[['Ich',0],['lasse',1],['meine Haare',0],['schneiden',1]],
     ru:'I\'m having my hair cut. In other words, I\'m getting a haircut.',
-    lab:'I have it done',
+    lab:'hand it over',
     mid:true,
-    verdict:'Between you and the result there\'s now <b>somebody else</b>. That\'s exactly what lassen adds.'
+    verdict:'Now <b>someone else</b> stands between you and the result. That\'s exactly what lassen adds.'
   }
 ];
 var scChips = document.getElementById('scChips'),
@@ -951,39 +1090,39 @@ renderScene(0);
 
 /* ---------- meanings ---------- */
 var MEANS = [
-  {t:'To leave', de:'Vollverb · core meaning',
-   ex:[['Ich lasse meine Tasche im Auto.','I\'m leaving my bag in the car.'],
+  {t:'To leave', de:'Vollverb · main meaning',
+   ex:[['Ich lasse meine Tasche im Auto.','I leave my bag in the car.'],
        ['Ich habe meine Tasche im Auto gelassen.','I left my bag in the car.'],
        ['Ich lasse das Rauchen.','I\'m quitting smoking.']],
-   tip:'The only meaning where the Perfekt has <b>gelassen</b> with the prefix ge-. Remember it as the exception and the rest gets easier.'},
-  {t:'To have something done', de:'etw. machen lassen · by other people\'s hands',
-   ex:[['Ich lasse mein Auto waschen.','I\'m having my car washed. Someone else holds the sponge.'],
-       ['Ich lasse die Unterlagen beglaubigen.','I\'m having the documents notarized.'],
+   tip:'The only meaning where Perfekt uses <b>gelassen</b> with ge-. Remember it as the exception and the rest gets easier.'},
+  {t:'To have something done', de:'etw. machen lassen · someone else does it',
+   ex:[['Ich lasse mein Auto waschen.','I\'m having my car washed.'],
+       ['Ich lasse die Unterlagen beglaubigen.','I\'m having the documents certified.'],
        ['Ich lasse mein Fahrrad reparieren.','I\'m having my bike repaired.'],
        ['Ich muss meine Uhr reparieren lassen.','I need to have my watch repaired.']],
-   tip:'The most common meaning in real life. Everything you “have done” or “get done” by somebody else goes through lassen.'},
+   tip:'The most common meaning in real life. Whatever you “do” with somebody else\'s hands goes through lassen.'},
   {t:'To let, to allow', de:'jemanden etwas tun lassen',
-   ex:[['Ich lasse mein Kind fernsehen.','I let my kid watch TV.'],
+   ex:[['Ich lasse mein Kind fernsehen.','I let my child watch TV.'],
        ['Der Chef lässt uns an der Konferenz teilnehmen.','The boss lets us take part in the conference.'],
-       ['Sie hat mich nicht gehen lassen.','She didn\'t let me leave.'],
+       ['Sie hat mich nicht gehen lassen.','She wouldn\'t let me leave.'],
        ['Er lässt Sie grüßen.','He sends you his regards.']],
-   tip:'Case trap: English “him” doesn\'t show the case, German does, and here it\'s Akkusativ. <b>mein</b> Kind, not meinem Kind.'},
+   tip:'Case trap: English “him” doesn\'t show the case, German does. <b>mein</b> Kind, not meinem Kind.'},
   {t:'Let\'s', de:'Lass uns … · Imperativ',
-   ex:[['Lass uns gehen!','Let\'s go! / Come on, let\'s go!'],
+   ex:[['Lass uns gehen!','Let\'s go!'],
        ['Lass uns Musik hören.','Let\'s listen to some music.'],
-       ['Lasst uns reisen.','Let\'s travel, everyone.']],
-   tip:'Works just like English. “Lass uns gehen” is word for word “let us go.” Simply “Let\'s go.”'},
-  {t:'Let me', de:'Lassen Sie mich … · polite form',
+       ['Lasst uns reisen.','Let\'s travel. (to several people)']],
+   tip:'Exactly like English: let us, let\'s. “Lass uns gehen” is simply “Let\'s go”.'},
+  {t:'Allow me', de:'Lassen Sie mich … · polite form',
    ex:[['Lassen Sie mich Ihnen helfen.','Let me help you.'],
        ['Lass mich heute Abend die Rechnung bezahlen!','Let me pay the bill tonight!'],
        ['Lassen Sie ihn schlafen!','Let him sleep!']],
-   tip:'The same Imperativ as “let\'s,” only aimed at yourself: not “let\'s do it” but “let me do it.”'},
+   tip:'The same Imperativ as “let\'s”, only aimed at you: “let us do it” turns into “let me do it”.'},
   {t:'Can be done', de:'sich lassen · instead of können + Passiv',
    ex:[['Die Tür lässt sich öffnen.','The door can be opened.'],
        ['Viele Krankheiten lassen sich heilen.','Many diseases can be cured.'],
        ['Diese Aufgabe lässt sich lösen.','This problem can be solved.'],
-       ['Das lässt sich hören.','That can be listened to. / Sounds pretty good.']],
-   tip:'Literally: the door <b>lets itself</b> be opened. Germans love this construction: it\'s shorter than “kann geöffnet werden.”'}
+       ['Das lässt sich hören.','That sounds pretty good.']],
+   tip:'Literally: the door <b>lets itself</b> be opened. Germans love this pattern: it sounds lighter than “kann geöffnet werden”.'}
 ];
 var meansBox = document.getElementById('means');
 MEANS.forEach(function(m, i){
@@ -1036,13 +1175,13 @@ renderCj(0);
 /* ---------- sentence builder ---------- */
 var BUILDS = [
   {
-    goal:'I\'m having my car washed, <b>not by me</b>',
+    goal:'Somebody washes my car, <b>not me</b>',
     ru:'I\'m having my car washed.',
     steps:[
-      {w:'Ich', tag:'position 1', cls:'', note:'<strong>Who.</strong> The subject in first place. Nothing unusual so far.'},
-      {w:'lasse', tag:'position 2 · conjugated', cls:'v', note:'<strong>lassen comes second and is conjugated.</strong> It\'s the only verb in the sentence that changes its form by person.'},
-      {w:'mein Auto', tag:'Akkusativ', cls:'k', note:'<strong>What gets done.</strong> After lassen comes the accusative. Always. No options.'},
-      {w:'waschen', tag:'infinitive · to the end', cls:'g', note:'<strong>The main verb moves to the end</strong> and stays in the infinitive. Not “wasche,” not “gewaschen,” but <b>waschen</b>.'}
+      {w:'Ich', tag:'position 1', cls:'', note:'<strong>Who.</strong> The subject comes first. Nothing unusual so far.'},
+      {w:'lasse', tag:'position 2 · conjugated', cls:'v', note:'<strong>lassen goes second and gets conjugated.</strong> It\'s the only verb in the sentence that changes with the person.'},
+      {w:'mein Auto', tag:'Akkusativ', cls:'k', note:'<strong>What we hand over.</strong> After lassen comes Akkusativ. Always. No options.'},
+      {w:'waschen', tag:'infinitive · at the end', cls:'g', note:'<strong>The main verb moves to the end</strong> and stays in the infinitive. Not “wasche”, not “gewaschen”, just <b>waschen</b>.'}
     ]
   },
   {
@@ -1050,31 +1189,31 @@ var BUILDS = [
     ru:'I want to get my hair cut.',
     steps:[
       {w:'Ich', tag:'position 1', cls:'', note:'<strong>Who.</strong> No changes here.'},
-      {w:'will', tag:'position 2 · modal verb', cls:'v', note:'<strong>A modal verb showed up.</strong> Now it\'s the one being conjugated, and lassen leaves position 2.'},
+      {w:'will', tag:'position 2 · modal verb', cls:'v', note:'<strong>A modal verb shows up.</strong> Now it gets conjugated, and lassen leaves position 2.'},
       {w:'meine Haare', tag:'Akkusativ', cls:'k', note:'<strong>What.</strong> Same case: Akkusativ.'},
       {w:'schneiden', tag:'infinitive · second to last', cls:'g', note:'<strong>The main verb goes second to last.</strong> In the infinitive.'},
-      {w:'lassen', tag:'infinitive · to the very end', cls:'v', note:'<strong>lassen moves to the very end</strong> and is also an infinitive. The order: main verb, then lassen. Not the other way around.'}
+      {w:'lassen', tag:'infinitive · at the very end', cls:'v', note:'<strong>lassen moves to the very end</strong> and is an infinitive too. The order: main verb, then lassen. Never the other way around.'}
     ]
   },
   {
-    goal:'I <b>got</b> a haircut, past tense',
-    ru:'I got my hair cut (somebody else cut it).',
+    goal:'I <b>got a haircut</b>, past tense',
+    ru:'I got my hair cut.',
     steps:[
       {w:'Ich', tag:'position 1', cls:'', note:'<strong>Who.</strong> We start as usual.'},
-      {w:'habe', tag:'position 2 · Hilfsverb', cls:'v', note:'<strong>The Perfekt is built with haben.</strong> lassen always takes haben, never sein.'},
+      {w:'habe', tag:'position 2 · Hilfsverb', cls:'v', note:'<strong>Perfekt is built with haben.</strong> lassen always takes haben, never sein.'},
       {w:'meine Haare', tag:'Akkusativ', cls:'k', note:'<strong>What.</strong> Akkusativ again.'},
-      {w:'schneiden', tag:'infinitive', cls:'g', note:'<strong>Here\'s where the trick begins.</strong> You expect geschnitten, and what you get is the infinitive schneiden.'},
-      {w:'lassen', tag:'NOT gelassen', cls:'v', note:'<strong>Ersatzinfinitiv.</strong> There are three verbs, so the last two stay in the infinitive. There\'s no <b>gelassen</b> here, only <b>lassen</b>.'}
+      {w:'schneiden', tag:'infinitive', cls:'g', note:'<strong>Here comes the trick.</strong> You expect geschnitten, and you get the infinitive schneiden.'},
+      {w:'lassen', tag:'NOT gelassen', cls:'v', note:'<strong>Ersatzinfinitiv.</strong> There are three verbs, so the last two stay in the infinitive. <b>gelassen</b> never happens here, only <b>lassen</b>.'}
     ]
   },
   {
     goal:'The door <b>can</b> be opened',
     ru:'The door can be opened.',
     steps:[
-      {w:'Die Tür', tag:'position 1', cls:'', note:'<strong>The thing becomes the subject.</strong> Not “someone opens the door” but “the door lets itself.”'},
-      {w:'lässt', tag:'position 2 · umlaut', cls:'v', note:'<strong>er/sie/es → lässt.</strong> That same umlaut from the conjugation table.'},
-      {w:'sich', tag:'reflexive pronoun', cls:'k', note:'<strong>sich: the key to the whole construction.</strong> Without it you\'d get “the door has something opened.”'},
-      {w:'öffnen', tag:'infinitive · to the end', cls:'g', note:'<strong>Done.</strong> <code>lässt sich öffnen</code> = <code>kann geöffnet werden</code>, only with no passive in it.'}
+      {w:'Die Tür', tag:'position 1', cls:'', note:'<strong>The object becomes the subject.</strong> Nobody opens the door here, the door “lets itself”.'},
+      {w:'lässt', tag:'position 2 · umlaut', cls:'v', note:'<strong>er/sie/es → lässt.</strong> The umlaut from the conjugation table.'},
+      {w:'sich', tag:'reflexive pronoun', cls:'k', note:'<strong>sich is the key to the whole pattern.</strong> Without it you\'d get “the door makes someone open”.'},
+      {w:'öffnen', tag:'infinitive · at the end', cls:'g', note:'<strong>Done.</strong> <code>lässt sich öffnen</code> = <code>kann geöffnet werden</code>, only lighter.'}
     ]
   }
 ];
@@ -1146,30 +1285,30 @@ whenVisible(morph1, .5, function(){ morph1.classList.add('in'); });
 
 /* ---------- quiz ---------- */
 var QS = [
-  {q:'You just walked out of the barbershop. How do you say “I got a haircut”?',
+  {q:'You walk out of the hair salon. How do you say “I got a haircut”?',
    sub:'Ich habe meine Haare …',
    o:['geschnitten','schneiden gelassen','schneiden lassen'], a:2,
-   e:'Three verbs: <code>habe</code> + <code>schneiden</code> + <code>lassen</code>. The last two stay in the infinitive: that\'s the Ersatzinfinitiv. The option <code>geschnitten</code> would mean you took the scissors yourself.'},
-  {q:'I let my kid watch TV',
+   e:'Three verbs: <code>habe</code> + <code>schneiden</code> + <code>lassen</code>. The last two stay in the infinitive: that\'s the Ersatzinfinitiv. With <code>geschnitten</code> you\'d be holding the scissors yourself.'},
+  {q:'I let my child watch TV',
    sub:'Ich lasse … Kind fernsehen.',
    o:['meinem','mein','meines'], a:1,
-   e:'After lassen comes the <b>Akkusativ</b>, not the Dativ. In English “him” is the same either way, in German it isn\'t. That\'s why it\'s <code>mein Kind</code>.'},
+   e:'lassen takes <b>Akkusativ</b>, not Dativ. In English “my child” looks the same either way, in German you have to choose. So it\'s <code>mein Kind</code>.'},
   {q:'“Let\'s go!”',
    sub:'',
    o:['Lass uns gehen!','Lassen wir gehen!','Lass uns zu gehen!'], a:0,
-   e:'<code>Lass uns + Infinitiv</code>: the standard call to action. Built just like “let us go,” and there\'s no zu.'},
+   e:'<code>Lass uns + Infinitiv</code> is the standard call to action. Just like “let us” in English. No zu, no wir.'},
   {q:'“The door can be opened”',
    sub:'Die Tür …',
    o:['kann öffnen','lässt sich öffnen','lässt öffnen'], a:1,
-   e:'The construction <code>sich lassen + Infinitiv</code> replaces <code>können + Passiv</code>. Without <code>sich</code> the door would be having something else opened.'},
+   e:'The pattern <code>sich lassen + Infinitiv</code> replaces <code>können + Passiv</code>. Without <code>sich</code> the door would be making somebody else open something.'},
   {q:'I want to get a haircut',
    sub:'Ich will meine Haare … …',
    o:['lassen schneiden','schneiden lassen','geschnitten lassen'], a:1,
-   e:'The order at the end is strict: first the main verb, then lassen. The modal verb <code>will</code> is conjugated in second place, the other two are infinitives.'},
-  {q:'The Perfekt of “Ich lasse meine Tasche im Auto”',
+   e:'The order at the end is strict: main verb first, then lassen. The modal <code>will</code> is conjugated in position 2, the other two stay in the infinitive.'},
+  {q:'Perfekt of “Ich lasse meine Tasche im Auto”',
    sub:'Ich habe meine Tasche im Auto …',
    o:['lassen','gelassen','liegen lassen'], a:1,
-   e:'Here lassen is the only main verb, with the meaning “to leave.” One verb, so it\'s a normal Partizip II: <code>gelassen</code>. This is that one exception.'}
+   e:'Here lassen is the only main verb and means “to leave”. One main verb, so a regular Partizip II: <code>gelassen</code>. This is that one exception.'}
 ];
 var qi = 0, qScore = 0;
 var qBody = document.getElementById('qBody'), qBar = document.getElementById('qBar');
@@ -1204,15 +1343,15 @@ function renderQ(){
 }
 function renderDone(){
   qBar.style.width = '100%';
-  var verdict = qScore === 6 ? 'Six out of six. Go text the Germans in the chat.'
-              : qScore >= 4 ? 'Okay. The mistakes are where the verbs drift off to opposite ends.'
-              : 'Not there yet. Go back to “Word order” and take the quiz again.';
+  var verdict = qScore === 6 ? 'Six out of six. Go write to some Germans.'
+              : qScore >= 4 ? 'Not bad. The mistakes are where the verbs run off to opposite ends.'
+              : 'Not there yet. Go back to “Word order” and take the test again.';
   qBody.innerHTML =
     '<div class="q-done">'+
       '<div class="q-score">'+qScore+'<small>/'+QS.length+'</small></div>'+
       '<p class="lede" style="margin:14px auto 0">'+verdict+'</p>'+
       '<div class="btn-row" style="justify-content:center;margin-top:20px">'+
-        '<button class="btn btn-ghost" id="qAgain">Take it again</button>'+
+        '<button class="btn btn-ghost" id="qAgain">Start over</button>'+
       '</div>'+
     '</div>';
   document.getElementById('qAgain').addEventListener('click', function(){ qi = 0; qScore = 0; renderQ(); });
@@ -1271,5 +1410,110 @@ Array.prototype.forEach.call(document.querySelectorAll('a[href^="#"]'), function
 })();
 </script>
 
+<script data-polish>
+(function(){
+  var still = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var EASE = 'cubic-bezier(.22,1,.36,1)', IO = 'IntersectionObserver' in window, canPlay = !still && IO && !!Element.prototype.animate;
+  function $(s, r){ return (r || document).querySelector(s); }
+  function $$(s, r){ return Array.prototype.slice.call((r || document).querySelectorAll(s)); }
+
+  /* the rule: lasse takes place 2, schneiden jumps to the end, and the scissors go to somebody else */
+  function hand(){
+    var scene = $('#scene'), chips = $('#scChips'), flow = scene && $('.flow', scene), you = flow && $('.node.you', flow), mid = $('#midWrap'), midNode = mid && $('.node.mid', mid), res = flow && $('.node.res', flow);
+    if(!scene || !chips || !you || !midNode || !res || !window.MutationObserver) return;
+    var s = document.createElement('span'); s.className = 'snip'; s.setAttribute('aria-hidden', 'true');
+    s.innerHTML = '<svg viewBox="0 0 24 24" fill="none" stroke="#3d3410" stroke-width="2.2" stroke-linecap="round"><g class="bl"><circle cx="6" cy="6" r="2.700"/><path d="M8.200 7.600 20 18"/></g><g class="bl"><circle cx="6" cy="18" r="2.700"/><path d="M8.200 16.400 20 6"/></g></svg>';
+    flow.appendChild(s); scene.classList.add('has-snip');
+    var bl = $$('.bl', s), old = {}, state = 0, live = [], touched = false;
+    function run(el, kf, o){ if(canPlay) live.push(el.animate(kf, o)); }
+    function mode(){ return +$('.scene-tab.on', scene).dataset.sc; }
+    function yOf(m){ return m ? mid.offsetTop + (midNode.offsetHeight - 38)/2 : you.offsetTop + (you.offsetHeight - 38)/2; }
+    function put(m){ s.style.transform = 'translateY(' + yOf(m) + 'px)'; }
+    function cut(at){
+      [[bl[0], 16], [bl[1], -16]].forEach(function(b){ run(b[0], [{transform:'rotate(0)'}, {transform:'rotate(' + b[1] + 'deg)'}, {transform:'rotate(0)'}, {transform:'rotate(' + b[1] + 'deg)'}, {transform:'rotate(0)'}], {duration:620, delay:at, easing:'ease-in-out'}); });
+      run(res, [{scale:'1'}, {scale:'1.07'}, {scale:'1'}], {duration:420, delay:at + 420, easing:'ease-in-out'});
+    }
+    function key(t){ return /^schneide/.test(t) ? 'v' : t; }
+    function remember(){ old = {}; $$('.chip', chips).forEach(function(c){ old[key(c.textContent)] = [c.offsetLeft, c.offsetTop]; }); }
+    function change(){
+      var m = mode(), from = state, before = old; state = m;
+      live.forEach(function(a){ a.cancel(); }); live = [];
+      if(from !== m) $$('.chip', chips).forEach(function(c){
+        var k = key(c.textContent), o = before[k], x, y;
+        if(!o){ run(c, [{opacity:0, transform:'translateY(-34px)'}, {opacity:1, transform:'translateY(3px)', offset:.7}, {opacity:1, transform:'none'}], {duration:480, delay:380, easing:EASE, fill:'backwards'}); return; }
+        x = o[0] - c.offsetLeft; y = o[1] - c.offsetTop;
+        if(k === 'v') run(c, [{transform:'translate(' + x + 'px,' + y + 'px)'}, {transform:'translate(' + x*.5 + 'px,' + (y*.5 - 42) + 'px) scale(1.06)', offset:.5}, {transform:'none'}], {duration:720, easing:'cubic-bezier(.45,0,.25,1)', fill:'backwards'});
+        else run(c, [{transform:'translate(' + x + 'px,' + y + 'px)'}, {transform:'none'}], {duration:560, delay:120, easing:EASE, fill:'backwards'});
+      });
+      remember(); put(m);
+      if(from !== m){
+        var a = yOf(from), b = yOf(m);
+        run(s, [{transform:'translateY(' + a + 'px)'}, {transform:'translate(34px,' + (a + b)/2 + 'px) rotate(' + (m ? 90 : -90) + 'deg) scale(1.15)', offset:.5}, {transform:'translateY(' + b + 'px)'}], {duration:760, delay:200, easing:'cubic-bezier(.45,0,.25,1)', fill:'backwards'});
+        cut(1000);
+      } else cut(200);
+    }
+    if(document.fonts && document.fonts.ready) document.fonts.ready.then(function(){ remember(); put(mode()); });
+    remember(); put(0);
+    /* keep the card height steady when the hairdresser joins in */
+    var body = $('.scene-body', scene); if(canPlay && mid.firstElementChild) body.style.minHeight = body.offsetHeight + mid.firstElementChild.scrollHeight + (innerWidth < 700 ? 24 : 0) + 'px';
+    window.addEventListener('resize', function(){ remember(); put(mode()); });
+    new MutationObserver(change).observe(chips, {childList:true});
+    $$('.scene-tab', scene).forEach(function(t){ t.addEventListener('pointerdown', function(){ touched = true; }); });
+    if(canPlay) new IntersectionObserver(function(es, o){ if(es[0].isIntersecting){ o.disconnect(); cut(300); setTimeout(function(){ if(!touched && !mode()) $$('.scene-tab', scene)[1].click(); }, 1900); } }, {threshold:.7}).observe(flow);
+  }
+
+  /* Perfekt: ge- drops off gelassen; tap to see it again */
+  function ge(){
+    var box = $('#morph1'), w = box && $('.strike', box); if(!w || w.textContent.slice(0, 2) !== 'ge') return;
+    var t = w.textContent, g = document.createElement('span'); g.className = 'ge'; g.textContent = 'ge';
+    w.textContent = ''; w.appendChild(g); w.appendChild(document.createTextNode(t.slice(2)));
+    if(still) return;
+    box.addEventListener('click', function(){ box.classList.add('again'); box.classList.remove('in'); void box.offsetWidth; box.classList.remove('again'); requestAnimationFrame(function(){ box.classList.add('in'); }); });
+  }
+
+  function rest(){
+    if(still || !IO) return;
+    var io = new IntersectionObserver(function(es){ es.forEach(function(e){ e.target.classList.toggle('off', !e.isIntersecting); }); });
+    $$('.floats').forEach(function(el){ if(innerWidth >= 1040) io.observe(el); });
+  }
+  [hand, ge, rest].forEach(function(f){ try{ f(); }catch(e){ if(window.console) console.warn(e); } });
+})();
+</script>
+<script data-polish>
+(function(){
+  var ticket = document.querySelector('.ticket');
+  var JOBS = [['mein Fahrrad','reparieren'], ['meine Haare','schneiden'], ['mein Auto','waschen'], ['meine Uhr','reparieren']];
+  if(!ticket || !window.matchMedia || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  function $(s, r){ return (r || document).querySelector(s); }
+  function init(){
+    var G = window.gsap; if(!G || !window.ScrollTrigger) return; G.registerPlugin(ScrollTrigger);
+    var job = $('.job'), img = $('.job img'), o = $('.fo span', ticket), v = $('.fv span', ticket), n = 0, tl;
+    /* the ticket drops on its string */
+    G.timeline().from(img, {scale:1.2, duration:1.2, ease:'power3.out'}, 0).from(ticket, {y:-190, opacity:0, duration:.55, ease:'power2.in'}, .15)
+      .fromTo(ticket, {rotation:-13}, {rotation:-1.5, duration:1.8, ease:'elastic.out(1.1,.3)'}, .68).from('.tk1', {scale:1.9, opacity:0, duration:.3, ease:'power4.in'}, .95);
+    /* a new job: the hammer strikes, the object and the last word flip, lasse stays where it is */
+    function next(){
+      n = (n + 1) % JOBS.length; if(tl) tl.kill();
+      tl = G.timeline().to(img, {y:-5, duration:.1, ease:'power2.out'}).to(img, {y:4, duration:.07, ease:'power4.in'}).to(img, {y:0, duration:.35, ease:'elastic.out(1,.4)'})
+        .fromTo(ticket, {rotation:-1.5}, {rotation:1.6, duration:.08, ease:'none'}, .16).to(ticket, {rotation:-1.5, duration:1.3, ease:'elastic.out(1,.3)'}, .24)
+        .to([o, v], {rotationX:90, opacity:0, transformOrigin:'50% 100%', duration:.16, stagger:.16, ease:'power2.in'}, .2)
+        .call(function(){ o.textContent = JOBS[n][0]; }, null, .37).call(function(){ v.textContent = JOBS[n][1]; }, null, .53)
+        .fromTo(o, {rotationX:-90, opacity:0, transformOrigin:'50% 0'}, {rotationX:0, opacity:1, duration:.42, ease:'back.out(2.4)', immediateRender:false}, .4)
+        .fromTo(v, {rotationX:-90, opacity:0, transformOrigin:'50% 0'}, {rotationX:0, opacity:1, duration:.42, ease:'back.out(2.4)', immediateRender:false}, .56);
+    }
+    var beat = G.delayedCall(3.4, function again(){ next(); beat = G.delayedCall(3.2, again); if(!on) beat.pause(); }), on = true;
+    ScrollTrigger.create({trigger:job, start:'top bottom', end:'bottom top+=80', onToggle:function(s){ on = s.isActive; on ? beat.play() : beat.pause(); }});
+    job.style.cursor = 'pointer'; job.addEventListener('click', function(){ next(); beat.restart(true); });
+    G.to(img, {yPercent:6, ease:'none', scrollTrigger:{trigger:job, start:'top top', end:'bottom top', scrub:true}});
+
+    if($('.bikebox')){
+      G.fromTo('.btag', {rotation:26}, {rotation:-4, duration:2, ease:'elastic.out(1.1,.26)', scrollTrigger:{trigger:'.bikebox', start:'top 60%'}});
+      G.fromTo('.bikebox img', {objectPosition:'30% 70%'}, {objectPosition:'70% 70%', ease:'none', scrollTrigger:{trigger:'.bikebox', start:'top bottom', end:'bottom top', scrub:true}});
+    }
+    G.utils.toArray('.scene,.builder,.quiz').forEach(function(p){ G.fromTo(p, {clipPath:'inset(0 0 100% 0)'}, {clipPath:'inset(0 0 0% 0)', duration:.9, ease:'steps(12)', clearProps:'clipPath', scrollTrigger:{trigger:p, start:'top 86%'}}); });
+  }
+  if(document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init); else init();
+})();
+</script>
 </body>
 </html>

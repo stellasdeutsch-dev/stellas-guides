@@ -4,9 +4,10 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>The body in German: der Körper | Stellas Deutsch</title>
-<meta name="description" content="Body parts in German: articles, plurals, how to say what hurts, talking to a doctor. An interactive body map and a trainer. Stellas Deutsch.">
+<meta name="description" content="Body parts in German: articles, plurals, how to say what hurts, a talk at the doctor's. An interactive body map and a trainer. Stellas Deutsch.">
 <meta name="theme-color" content="#0E0F12">
 <link rel="icon" href="assets/favicon.png">
+<script defer src="assets/gsap-bundle.min.js"></script>
 <script>document.documentElement.className='js';</script>
 <style>
 *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
@@ -73,7 +74,7 @@ nav.stuck{background:rgba(14,15,18,.9);backdrop-filter:blur(12px);border-bottom:
 .navbtn:active{transform:scale(.96)}
 .sb{height:2px;background:var(--acid);width:0}
 
-/* HERO – billboard */
+/* HERO - billboard */
 .hero{min-height:100svh;display:flex;flex-direction:column;justify-content:center;padding-block:96px 40px;position:relative;overflow:hidden}
 .board{border:2px solid var(--acid);position:relative;padding:26px 20px 22px}
 .board::before,.board::after{content:'';position:absolute;width:12px;height:12px;background:var(--acid)}
@@ -298,6 +299,208 @@ footer a{color:var(--acid)}
   color:#0E0F12;display:grid;place-content:center;opacity:0;pointer-events:none;transition:.3s;transform:translateY(10px);font-weight:900}
 .toTop.on{opacity:1;pointer-events:auto;transform:none}
 </style>
+<style data-polish>
+/* --- small text, flat surfaces --- */
+.lbl,.bw,.navbtn,.boardtag,.hmeta,.chip .a,.chip .p,.pway .n,.msg .who,.trap .l,th,.hint,.qmeta,.qagain,.pl2,.gbtn,.fine,.rev .rt,footer{font-size:12px}
+.chip .p{opacity:1}
+nav.stuck{background:var(--bg);backdrop-filter:none}
+.navbtn{min-height:44px;display:grid;place-items:center}
+.painsel button{min-height:44px}
+.cta::after{display:none}
+.trap .bad .l{color:#FF7A60}
+.trap .bad .d{opacity:1;color:#B9A5A2}
+.mut b{color:var(--ink)}
+a,button{transition:background .2s,transform .2s,border-color .2s}
+@media (hover:hover){.cta:hover,.navbtn:hover,.qnext:hover{background:#DBFF7A}.qopt:not(:disabled):hover,.painsel button:not(.on):hover,.qagain:hover{border-color:var(--acid);color:var(--ink)}}
+
+/* the corner square of the hero frame marks the cards, no side stripes */
+.pway,.msg.doc,.msg.you,.detail .ex,.qfb{border-left:0;position:relative}
+.msg.doc,.msg.you{border:1px solid var(--line)}
+.detail .ex{padding-left:20px}
+.pway::before,.msg::before,.detail .ex::before{content:"";position:absolute;left:0;top:0;width:9px;height:9px;background:var(--acid)}
+.detail .ex::before{top:6px}
+.msg.doc::before{background:#5FA8FF}
+
+/* --- body map: points sit on the body, the chosen part lights up --- */
+.bodywrap svg{fill:#3A414C}
+.bodywrap .part{transition:fill .35s}
+.bodywrap .part.lit{fill:#7E9E2B}
+.hot{width:28px;height:28px}
+.hot::before{content:"";position:absolute;inset:-9px;border-radius:50%}
+.hot[data-i="0"]{top:13%!important}.hot[data-i="1"]{top:21%!important}.hot[data-i="2"]{left:36%!important;top:25%!important}
+.hot[data-i="3"]{top:31%!important}.hot[data-i="6"]{top:51.5%!important}.hot[data-i="7"]{left:61%!important;top:36%!important}
+.hot[data-i="8"]{left:42.6%!important;top:57%!important}.hot[data-i="9"]{left:42.6%!important;top:67%!important}.hot[data-i="10"]{left:41.5%!important;top:86.5%!important}
+.scan{position:absolute;left:0;right:0;top:0;height:2px;background:var(--acid);opacity:0;pointer-events:none;z-index:2}
+
+/* --- the owner leaves the noun --- */
+.own{margin-top:24px;background:var(--bg3);border:1px solid var(--line);padding:34px 14px 26px;text-align:center;cursor:pointer;position:relative;overflow:hidden}
+.own-row{position:relative;display:inline-flex;gap:.34em;align-items:flex-start;font-family:var(--h);font-weight:800;font-size:clamp(18px,5.2vw,46px);line-height:1.1;white-space:nowrap}
+.own-row span{display:block;position:relative}
+.own-row em{display:block;font:600 12px/1 var(--m);letter-spacing:.04em;margin-top:10px;color:var(--mut)}
+.own-row .dat{color:var(--acid)}.own-row .dat em{color:var(--acid)}
+.own-row .old{position:absolute;color:#FF8A73;text-align:center}
+.own-row .old s{position:absolute;left:0;right:0;top:.52em;height:3px;background:var(--red);transform-origin:0 50%}
+.own-dots{display:flex;justify-content:center;gap:6px;margin-top:20px}
+.own-dots i{width:22px;height:4px;background:var(--line)}
+.own-dots i.on{background:var(--acid)}
+
+/* --- plural: the umlaut is what you must notice --- */
+.um{color:var(--acid);font-weight:700}
+.qopt.ok{animation:okp .4s cubic-bezier(.22,1,.36,1)}
+@keyframes okp{45%{transform:scale(1.05)}}
+
+/* --- the whole table fits the phone --- */
+@media (max-width:759px){
+  table{min-width:0;table-layout:fixed;font-size:13.5px}
+  th,td{padding:12px 6px;overflow-wrap:normal}
+  th{letter-spacing:.02em;white-space:normal}
+  th:first-child,td:first-child{width:26%;padding-left:12px;font-size:15px}
+  th:first-child{font-size:12px}
+  th:nth-child(2){width:18%}
+  .tscroll+.hint{display:none}
+}
+
+/* --- wide screen --- */
+@media (min-width:1000px){
+  .story:has(.lead){max-width:none;display:grid;grid-template-columns:1fr 1fr;grid-auto-flow:column;grid-template-rows:auto auto auto 1fr;column-gap:64px}
+  .story:has(.lead)>p{grid-column:2;margin-top:0;margin-bottom:14px}
+  .story:has(.lead)>.lead{grid-column:1;grid-row:1/span 3;font-size:40px}
+  .story:has(.lead)>.kick{grid-column:1;grid-row:4;align-self:end}
+  .maprow{grid-template-columns:420px 1fr;align-items:stretch}
+  .detail{padding:44px;display:flex;flex-direction:column;justify-content:center;align-items:flex-start}
+  .detail .de{font-size:76px}.detail .ru{font-size:22px}.detail .pl{font-size:16px}
+  .detail .ex .d{font-size:22px}.detail .ex .r,.detail .hintline{font-size:16px}
+  .painout{grid-template-columns:repeat(3,1fr);gap:16px}
+  .pway{padding:22px}
+  .dlg{max-width:860px;margin-inline:auto}
+  #traps{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+  .trap{margin:0}
+  .own{padding:52px 24px 34px}
+}
+.chip .p{font-family:var(--b);font-size:13px}
+.tickin{animation-duration:44s}
+
+/* ==== phone, texture, photo ==== */
+:root{--tx:url(media/tx-concrete.webp);--txp:url(media/tx-paper.webp);--out:cubic-bezier(.22,1,.36,1);--film:#0B1518;--bone:#E4F7BC;--mut:#A3AAA7}
+body{background:var(--tx) 0 0/320px,var(--bg)}
+section.pad[style]{background:var(--tx) 0 0/320px,var(--bg2)!important}
+.pad{padding-block:68px}.grid-bg{display:none}
+.lbl{font-size:13px}.chip .r,.pway .r,.msg .r,.qh,.painnote,.trap .w{font-size:14.5px}.card p{font-size:15.5px}
+.chip .p,.chip .a,.pway .n,.msg .who,.trap .l,.qmeta,.boardtag{font-size:13px;letter-spacing:.1em}
+.rv.mut{font-size:16px!important}
+
+/* first screen: an x-ray film on a rail, the corridor behind it */
+.hero{display:block;min-height:0;padding:0 0 40px}
+.xr{position:relative;height:352px;overflow:hidden}
+.xph{position:absolute;inset:-6% 0 auto;width:100%;height:112%;object-fit:cover;filter:grayscale(1) contrast(1.15) brightness(.62)}
+.xr::before{content:"";position:absolute;inset:0;background:var(--acid);mix-blend-mode:multiply;opacity:.55;z-index:1}
+.rail{position:absolute;z-index:2;left:0;right:0;top:70px;height:12px;background:#C9CFCB;border-bottom:4px solid #7E8682;box-shadow:0 10px 12px rgba(0,0,0,.5)}
+.film{position:absolute;z-index:3;left:50%;top:74px;width:248px;margin-left:-124px;height:262px;border-radius:10px;color:var(--bone);background:var(--tx) 0 0/260px,var(--film);
+  box-shadow:0 0 0 2px #22343A,0 0 0 7px rgba(210,232,226,.2),0 26px 30px -8px rgba(0,0,0,.8);transform-origin:50% -4px;rotate:-2.200deg}
+.film::after{content:"";position:absolute;inset:0;border-radius:10px;background:#fff;opacity:.07;clip-path:polygon(0 0,46% 0,20% 100%,0 100%)}
+.clip{position:absolute;top:-14px;left:34px;width:24px;height:30px;border-radius:4px;background:#E9EDEA;border-bottom:7px solid #9AA19D;box-shadow:0 4px 5px rgba(0,0,0,.5);z-index:2}.clip+.clip{left:auto;right:34px}
+.xhand{position:absolute;left:22px;top:12px;width:203px;height:258px;clip-path:inset(0 0 8px)}
+.xhand .flesh{color:#5F8F86;opacity:.34}.xhand .bn{fill:currentColor;stroke:#0B1518;stroke-width:1.200}
+.side{position:absolute;right:14px;bottom:10px;font:800 24px/1 var(--m);color:var(--bone)}
+.xl{position:absolute;z-index:4;font:700 13px/1 var(--m);color:#0E0F12;background:var(--acid);padding:7px 9px;white-space:nowrap}
+.xl::after{content:"";position:absolute;width:44px;height:2px;top:50%;background:var(--acid)}
+.xl1{right:-58px;top:40px}.xl1::after{right:100%}.xl2{left:-60px;top:98px}.xl2::after{left:100%;width:20px}.xl3{right:-52px;top:176px}.xl3::after{right:100%;width:40px}
+.hero .inner{margin-top:-14px;z-index:5}
+.board{background:var(--tx) 0 0/320px,var(--bg);padding:26px 18px 18px}
+.boardtag{background:var(--acid);color:#0E0F12;padding:5px 10px;top:-15px;font-weight:700}
+.hsub{margin-top:12px;font-size:16px;line-height:1.42}
+.hmeta{display:grid;grid-template-columns:repeat(3,1fr);gap:0;margin-top:14px;font-size:13px;letter-spacing:0;text-transform:none;line-height:1.25;font-family:var(--b)}
+.hmeta span+span{border-left:1px solid var(--line);padding-left:10px}.hmeta span{padding-right:6px}
+.hmeta b{display:block;font:900 26px/1 var(--h);margin-bottom:5px}
+.cta{display:flex;justify-content:center;min-height:54px;margin-top:16px;padding:14px;font-weight:800;font-size:16px;box-shadow:0 5px 0 #7FA511;transition:transform .16s var(--out),box-shadow .16s}
+.cta:active,.qnext:active{transform:translateY(4px) scale(.985);box-shadow:0 1px 0 #7FA511}
+.navbtn{font-size:13px}
+
+/* story: the dentist taps every tooth */
+.mouthbox{position:relative;width:min(100%,340px);margin:0 auto 34px;padding:14px 20px;background:var(--tx) 0 0/300px,var(--film);border-radius:12px;box-shadow:0 0 0 2px #22343A,0 0 0 7px rgba(210,232,226,.12),0 24px 30px -14px #000}
+.mouth{width:100%;height:auto;overflow:visible}
+.gum{fill:none;stroke:#8C3F4A;stroke-width:38;stroke-linecap:round;opacity:.62}
+.th rect{fill:#EEF3E4;stroke:#0B1518;stroke-width:1.500}.th .gr{fill:none;stroke:#A9B39A;stroke-width:1.800;stroke-linecap:round}
+.th.done rect{fill:#CFE59A}.t26.hurt rect{fill:var(--red)}.t26.hurt .gr{stroke:#FFD5CC}
+.cnt b{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);font:900 64px/1 var(--h);color:var(--acid)}
+.cnt.hurt b{color:#FF7A60}
+.mirror{position:absolute;left:0;top:0;width:52px;height:130px;overflow:visible;visibility:hidden}
+.mirror circle{fill:#BFD6DA;stroke:#F4F7F6;stroke-width:5}.mirror path{stroke:#D5DBDA;stroke-width:7;stroke-linecap:round}
+
+/* body map: the film shows the bones */
+.bodywrap{background:var(--tx) 0 0/300px,var(--film);border:0;border-radius:12px;box-shadow:0 0 0 2px #22343A,0 0 0 7px rgba(210,232,226,.12),0 24px 30px -14px #000;padding:12px}
+.bodywrap svg{fill:#23444A}.bodywrap .part.lit{fill:#5E7F1E}
+.bodywrap .bones{position:absolute;inset:12px;width:calc(100% - 24px);height:calc(100% - 24px);pointer-events:none}
+.bones .skel{stroke:#0B1518;stroke-width:.5}.bones [fill=none]{stroke:currentColor;stroke-width:2.100}
+.bodywrap .scan{height:4px;box-shadow:0 -26px 0 -1px rgba(200,255,46,.12),0 -13px 0 -1px rgba(200,255,46,.2)}
+.hot{border-width:3px;background:rgba(11,21,24,.55)}
+.detail{border-radius:12px;background:var(--txp) 0 0/256px,#F2F1E8;border:0;box-shadow:0 20px 26px -16px #000;color:#17191D;position:relative}
+.detail .de{color:#17191D;font-size:38px}.detail .ru{color:#17191D;font-size:18px}.detail .pl{background:#17191D;color:var(--acid);font-size:14px}
+.detail .ex .d{color:#17191D;font-size:18px}.detail .ex .r,.detail .hintline{color:#4A4F50;font-size:15.500px}.detail .hintline b{color:#17191D}
+.detail .ex::before{background:#5E8300}
+.detail .um{color:inherit}
+
+/* cards */
+.chip{border-radius:10px;background:var(--tx) 0 0/300px,#1B1E23;box-shadow:0 14px 18px -14px #000;padding:16px 14px}
+.chip .w{font-size:22px}.chip:active{transform:scale(.97)}
+.chip .um{display:inline-block}
+.tick{rotate:-1.200deg;width:104%;margin-left:-2%;background:var(--tx) 0 0/300px,var(--acid);position:relative;z-index:6;padding:12px 0;font-weight:800;box-shadow:0 10px 16px -8px #000}
+.pain,.quiz{border-radius:12px;box-shadow:0 24px 30px -18px #000;padding:18px}
+.painsel button{min-height:48px;font-size:15px;flex:1 1 auto;border-radius:8px}
+.painsel button:active,.qopt:active{transform:scale(.96)}
+.pway{border-radius:8px;padding:18px 16px 16px}.pway .d{font-size:20px}
+.steth{margin:26px calc(var(--pad)*-1) -34px;height:190px;overflow:hidden;clip-path:polygon(0 7%,6% 3%,14% 8%,23% 2%,33% 7%,44% 3%,55% 8%,66% 2%,78% 7%,88% 3%,100% 6%,100% 92%,91% 97%,80% 92%,69% 98%,57% 93%,45% 97%,34% 92%,22% 98%,11% 93%,0 97%);background:var(--acid)}
+.steth img{width:100%;height:116%;object-fit:cover;object-position:60% 60%;filter:grayscale(1) contrast(1.25);mix-blend-mode:multiply}
+.dlg{position:relative;z-index:2}
+.msg{border-radius:14px 14px 14px 3px;box-shadow:0 14px 18px -14px #000;padding:15px 16px}
+.msg.you{border-radius:14px 14px 3px;background:#27311A}
+.msg.doc{background:var(--txp) 0 0/256px,#F2F1E8;color:#17191D}.msg.doc .d{color:#17191D}.msg.doc .who,.msg.doc .r{color:#4A4F50}
+.msg::before{display:none}.msg .d{font-size:17px}
+
+/* the rule on a phone: two big lines */
+.own{border-radius:12px;background:var(--tx) 0 0/300px,var(--film);border:0;box-shadow:0 0 0 2px #22343A,0 0 0 7px rgba(210,232,226,.12),0 24px 30px -14px #000;padding:34px 8px 22px}
+.own-row em{font-size:13px}
+@media (max-width:759px){
+  .own-row{display:flex;flex-wrap:wrap;justify-content:center;font-size:clamp(29px,9vw,38px);row-gap:12px}
+  .own-row::before{content:"";order:1;flex:0 0 100%;height:0}
+  .own-row span{order:2}.own-row>span:nth-of-type(-n+2){order:0}
+  .own-row .old{top:calc(1.1em + 24px)!important}
+}
+.card{border-radius:12px;background:var(--tx) 0 0/300px,#1B1E23;box-shadow:0 16px 20px -16px #000}
+.card .num{display:inline-block;background:var(--acid);color:#0E0F12;padding:5px 9px;font-size:15px}
+.qopt{min-height:60px;font-size:20px;border-radius:10px;font-weight:800}.qw{font-size:36px;font-weight:800}
+.qnext{min-height:54px;font-weight:800;font-size:16px;border-radius:8px;box-shadow:0 5px 0 #7FA511}.qagain{min-height:48px;font-size:14px}
+.trap{border-radius:12px;overflow:hidden;box-shadow:0 16px 20px -16px #000}
+.trap .bad .d{text-decoration:none;display:inline;background:linear-gradient(var(--red),var(--red)) 0 56%/var(--cut,100%) 3px no-repeat}
+.tscroll{border-radius:12px;background:var(--txp) 0 0/256px,#F2F1E8;border:0;box-shadow:0 24px 30px -18px #000}
+th{background:#17191D;font-size:13px}td{color:#4A4F50;border-color:rgba(23,25,29,.16)}td:first-child{color:#17191D;font-weight:800}td b{color:#17191D!important}
+.tscroll .um{color:#3F6A00;font-weight:800}
+@media (max-width:759px){table{font-size:14.500px}th:first-child{font-size:13px}}
+
+@media (min-width:760px){
+  .hero{display:grid;align-items:center;min-height:min(100svh,860px);padding:0}
+  .xr{position:absolute;inset:0;height:auto}
+  .xph{inset:0;height:100%;filter:grayscale(1) contrast(1.15) brightness(.42)}
+  .film{left:auto;right:max(9vw,calc(50% - 480px));top:100px;margin:0;width:400px;height:470px}
+  .xhand{left:40px;top:22px;width:322px;height:409px}.xl{font-size:17px;padding:9px 13px}.xl1{top:80px;right:-70px}.xl2{top:170px;left:-80px}.xl3{top:290px;right:-60px}.side{font-size:36px}
+  .rail{top:92px}.clip{left:70px;top:-16px;width:30px;height:38px}.clip+.clip{right:70px}
+  .hero .inner{margin-top:70px}.board{width:min(560px,48vw);padding:40px 34px 34px}h1{font-size:clamp(40px,5.4vw,72px)}.hsub{font-size:18px}
+  .mouthbox{width:360px;margin:0}
+  .steth{margin:30px auto -40px;max-width:860px;height:260px}
+}
+@media (min-width:1000px){
+  .mouthbox{float:left;margin-right:64px}
+  .mouthbox+.story:has(.lead){display:block;max-width:none;overflow:hidden}
+  .mouthbox+.story>.lead{font-size:34px}
+}
+.chip .p{letter-spacing:0;white-space:nowrap}
+.hot.on,.hot:hover{background:rgba(200,255,46,.38);transform:translate(-50%,-50%) scale(1.35);box-shadow:0 0 0 3px #0B1518}
+@media (max-width:759px){th:nth-child(2){width:17%;letter-spacing:0}td:nth-child(3){font-size:14px;padding-right:0}}
+html,body{overflow-x:clip}
+@media (min-width:760px){.hero{justify-content:stretch}}
+@media (max-width:374px){.xl1{right:-50px}.xl2{left:-50px}}
+/* ==== end ==== */
+</style>
 </head>
 <body>
 
@@ -316,11 +519,16 @@ footer a{color:var(--acid)}
 
 <header class="hero">
   <div class="grid-bg"></div>
+  <div class="xr" aria-hidden="true">
+    <img class="xph" src="media/ph-corridor.webp" alt="" width="760" height="570" decoding="async">
+    <span class="rail"></span>
+    <div class="film"><i class="clip"></i><i class="clip"></i><svg class="xhand" viewBox="6 0 236 300" width="236" height="300"><g class="flesh" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M112 214L76 176L52 142L38 118" stroke-width="32"/><path d="M128 206L112 140L103 92L98 60L95 36" stroke-width="29"/><path d="M143 204L140 134L139 80L138 44L137 18" stroke-width="30"/><path d="M157 206L168 140L175 92L179 60L181 36" stroke-width="28"/><path d="M168 212L193 154L207 118L215 94L220 74" stroke-width="25"/><path d="M112 214L128 178L160 180L170 214L156 238L128 238Z" stroke-width="42" fill="currentColor"/><path d="M142 232V340" stroke-width="66"/></g><g class="bn"><g class="fg arm"><path d="M142.4 253.1C141.3 267.1 135.2 269.0 134.7 276.1L132.3 307.3C131.7 314.3 137.5 317.1 136.4 331.1C131.5 338.7 123.2 333.7 121.6 335.0C120.3 333.5 111.3 337.1 107.6 328.9C108.7 314.9 114.8 313.0 115.3 305.9L117.7 274.7C118.3 267.7 112.5 264.9 113.6 250.9C120.0 242.7 137.3 244.0 142.4 253.1Z"/><path d="M166.6 255.4C167.3 266.1 163.8 268.2 164.2 273.6L166.8 311.6C167.1 317.0 170.9 318.6 171.6 329.4C169.1 334.8 163.1 332.3 162.2 333.4C161.2 332.5 155.7 335.7 152.4 330.6C151.7 319.9 155.2 317.8 154.8 312.4L152.2 274.4C151.9 269.0 148.1 267.4 147.4 256.6C150.9 250.6 162.4 249.9 166.6 255.4Z"/></g><g class="fg carp"><ellipse cx="118" cy="222" rx="9" ry="8" transform="rotate(-10 118 222)"/><ellipse cx="134" cy="218" rx="9" ry="9" transform="rotate(-6 134 218)"/><ellipse cx="149" cy="219" rx="9" ry="9" transform="rotate(-19 149 219)"/><ellipse cx="163" cy="224" rx="9" ry="8" transform="rotate(21 163 224)"/><ellipse cx="126" cy="236" rx="10" ry="8" transform="rotate(0 126 236)"/><ellipse cx="143" cy="236" rx="9" ry="8" transform="rotate(5 143 236)"/><ellipse cx="159" cy="239" rx="8" ry="8" transform="rotate(-16 159 239)"/></g><g class="fg thumb"><path d="M102.9 217.1C97.2 211.1 98.6 207.9 95.8 204.9L83.1 191.5C80.3 188.5 77.1 189.6 71.5 183.6C70.1 178.4 75.6 176.8 75.6 175.6C76.8 175.6 78.8 170.2 83.8 171.9C89.5 177.9 88.3 181.0 91.1 184.0L103.8 197.3C106.6 200.3 109.9 199.0 115.6 205.0C116.7 211.3 109.0 218.6 102.9 217.1Z"/><path d="M67.4 177.1C63.8 172.0 65.5 169.4 63.7 166.9L55.6 155.4C53.7 152.8 51.0 153.4 47.3 148.2C46.8 143.6 51.7 142.9 51.9 141.8C52.9 142.0 55.3 137.6 59.4 139.7C63.1 144.9 61.6 147.2 63.4 149.8L71.5 161.3C73.3 163.9 76.3 163.1 79.9 168.3C80.1 173.8 72.6 179.1 67.4 177.1Z"/><path d="M44.0 142.0C42.1 138.7 44.2 136.7 43.2 135.1L38.9 127.7C38.0 126.0 37.5 125.6 35.5 122.2C35.4 119.6 38.3 119.4 38.5 118.8C39.0 118.9 40.6 116.5 42.9 117.9C44.8 121.2 45.0 121.9 46.0 123.6L50.3 131.0C51.2 132.6 54.0 131.7 56.0 135.1C55.7 140.0 48.5 144.2 44.0 142.0Z"/></g><g class="fg zeige"><path d="M119.3 204.0C117.2 195.3 119.7 193.1 118.7 188.7L111.2 158.1C110.2 153.7 107.2 152.9 105.0 144.2C106.3 139.5 111.4 140.6 111.9 139.7C112.9 140.3 116.8 136.9 120.1 140.5C122.2 149.3 119.9 151.4 121.0 155.7L128.4 186.4C129.4 190.7 132.7 191.5 134.8 200.2C132.9 205.6 123.5 207.9 119.3 204.0Z"/><path d="M104.4 137.4C103.0 129.8 105.3 128.1 104.6 124.4L101.5 107.7C100.8 103.9 98.2 103.1 96.8 95.6C98.1 91.6 102.5 92.8 103.0 92.0C103.8 92.6 107.4 89.8 110.1 93.1C111.5 100.6 109.4 102.3 110.1 106.1L113.2 122.8C113.9 126.5 116.7 127.3 118.1 134.8C116.1 139.4 107.9 140.9 104.4 137.4Z"/><path d="M96.5 89.0C95.8 84.3 97.9 83.2 97.5 80.9L95.9 70.6C95.6 68.3 93.4 67.9 92.7 63.3C93.9 59.9 97.6 61.0 98.1 60.4C98.7 60.9 101.8 58.6 104.0 61.5C104.8 66.1 102.9 67.2 103.2 69.5L104.8 79.8C105.2 82.1 107.5 82.5 108.2 87.1C106.4 91.0 99.4 92.1 96.5 89.0Z"/><path d="M92.4 56.7C92.0 53.5 94.0 52.7 93.8 51.1L92.9 44.1C92.7 42.5 92.5 42.0 92.1 38.8C92.9 36.9 94.9 37.6 95.2 37.3C95.5 37.5 97.3 36.4 98.5 38.0C98.9 41.2 98.8 41.7 99.0 43.3L99.9 50.4C100.1 51.9 102.3 52.2 102.6 55.4C101.0 58.7 94.8 59.5 92.4 56.7Z"/></g><g class="fg mittel"><path d="M134.4 200.4C134.0 190.9 137.1 189.2 136.9 184.5L135.5 152.4C135.3 147.6 132.4 146.2 132.0 136.7C134.2 132.2 139.2 134.4 140.0 133.6C140.8 134.3 145.6 131.7 148.2 136.0C148.6 145.5 145.8 147.2 146.0 151.9L147.4 184.0C147.6 188.8 150.8 190.2 151.2 199.6C148.1 204.8 138.0 205.3 134.4 200.4Z"/><path d="M132.6 130.1C132.5 121.9 135.2 120.5 135.1 116.4L134.7 96.2C134.7 92.1 132.1 90.8 132.0 82.5C134.0 78.6 138.3 80.6 139.0 79.9C139.7 80.6 143.9 78.4 146.1 82.3C146.3 90.5 143.8 91.9 143.9 96.0L144.2 116.2C144.3 120.3 147.1 121.6 147.2 129.9C144.4 134.3 135.6 134.5 132.6 130.1Z"/><path d="M132.7 76.2C132.5 70.8 134.8 69.9 134.8 67.2L134.4 55.4C134.4 52.7 132.2 51.9 132.0 46.6C133.8 43.2 137.4 44.9 138.0 44.3C138.6 44.9 142.2 43.0 144.1 46.2C144.2 51.6 142.1 52.5 142.2 55.2L142.5 67.0C142.6 69.7 145.0 70.5 145.1 75.8C142.7 79.6 135.3 79.8 132.7 76.2Z"/><path d="M132.4 40.2C132.3 36.7 134.5 36.0 134.4 34.2L134.1 26.4C134.1 24.6 133.9 24.1 133.7 20.5C134.7 18.6 136.7 19.6 137.0 19.2C137.4 19.5 139.4 18.5 140.5 20.3C140.6 23.8 140.5 24.4 140.5 26.2L140.8 34.0C140.9 35.8 143.2 36.3 143.3 39.8C141.2 43.1 134.7 43.4 132.4 40.2Z"/></g><g class="fg ring"><path d="M150.1 200.8C151.5 192.3 154.6 191.3 155.3 187.1L160.5 155.8C161.2 151.5 158.8 149.7 160.3 141.1C163.1 137.5 167.2 140.4 168.0 139.8C168.6 140.7 173.4 139.2 174.9 143.6C173.5 152.1 170.7 153.1 170.0 157.4L164.8 188.6C164.0 192.9 166.7 194.8 165.2 203.3C161.4 207.4 152.4 205.8 150.1 200.8Z"/><path d="M162.0 135.1C163.1 127.6 165.7 126.8 166.3 123.0L168.7 106.2C169.3 102.5 167.2 100.9 168.2 93.4C170.7 90.2 174.2 92.7 175.0 92.1C175.5 92.9 179.7 91.5 181.1 95.3C180.0 102.7 177.5 103.7 177.0 107.4L174.5 124.2C174.0 128.0 176.3 129.6 175.2 137.0C172.0 140.6 164.0 139.4 162.0 135.1Z"/><path d="M169.9 87.3C170.4 82.7 172.6 82.2 172.9 79.9L174.2 69.6C174.5 67.3 172.7 66.3 173.2 61.7C175.3 58.9 178.3 60.9 178.9 60.5C179.4 61.1 182.9 59.9 184.2 63.1C183.6 67.7 181.6 68.2 181.3 70.5L180.0 80.8C179.7 83.1 181.7 84.1 181.1 88.7C178.5 91.8 171.7 91.0 169.9 87.3Z"/><path d="M174.4 55.6C174.6 52.4 176.7 52.1 176.9 50.5L177.4 43.4C177.6 41.8 177.5 41.3 177.7 38.1C178.8 36.5 180.6 37.6 180.9 37.3C181.2 37.7 183.1 36.9 183.9 38.6C183.6 41.8 183.4 42.3 183.3 43.9L182.7 51.0C182.6 52.6 184.6 53.3 184.3 56.4C182.1 59.2 176.1 58.7 174.4 55.6Z"/></g><g class="fg klein"><path d="M163.3 205.6C166.3 198.5 169.2 198.3 170.7 194.8L183.0 166.3C184.5 162.8 182.9 160.7 185.9 153.6C189.2 151.0 192.1 154.4 193.0 154.1C193.3 154.9 197.8 154.7 198.2 158.8C195.1 166.0 192.4 166.2 190.9 169.8L178.6 198.2C177.1 201.7 179.0 203.9 175.9 211.1C171.7 213.8 164.2 210.5 163.3 205.6Z"/><path d="M188.9 148.1C191.0 142.7 193.4 142.6 194.5 139.9L199.1 127.9C200.2 125.2 198.6 123.5 200.7 118.1C203.5 115.8 206.1 118.7 206.9 118.3C207.2 119.1 211.1 118.7 211.5 122.3C209.4 127.7 207.2 127.9 206.1 130.6L201.4 142.6C200.4 145.3 202.1 147.0 200.0 152.4C196.5 154.9 189.8 152.3 188.9 148.1Z"/><path d="M203.4 112.6C204.5 109.4 206.5 109.4 207.0 107.8L209.4 100.6C210.0 99.0 208.5 97.9 209.6 94.7C211.8 92.6 214.2 95.0 214.8 94.6C215.1 95.3 218.4 94.8 218.9 97.8C217.8 101.1 216.0 101.0 215.5 102.7L213.1 109.8C212.5 111.4 214.2 112.6 213.1 115.8C210.2 118.1 204.4 116.1 203.4 112.6Z"/><path d="M211.6 89.0C212.3 86.6 214.1 86.6 214.5 85.3L215.8 79.8C216.1 78.6 216.1 78.1 216.7 75.7C217.9 74.4 219.3 75.6 219.7 75.4C219.9 75.7 221.7 75.3 222.1 77.0C221.5 79.5 221.2 79.9 220.9 81.1L219.5 86.6C219.2 87.9 220.9 88.7 220.3 91.2C217.9 93.4 212.7 92.1 211.6 89.0Z"/></g></g></svg><span class="xl xl1" lang="de">der Finger</span><span class="xl xl2" lang="de">der Daumen</span><span class="xl xl3" lang="de">die Hand</span><b class="side">R</b></div>
+  </div>
   <div class="wrap inner">
     <div class="board">
-      <span class="boardtag">A1 – A2 · Wortschatz</span>
+      <span class="boardtag">A1 - A2 · Wortschatz</span>
       <h1><span class="ln"><span>THE BODY</span></span><span class="ln"><span class="ac">IN GERMAN</span></span></h1>
-      <p class="hsub">The only study buddy that never leaves your side. And the only topic you'll have to explain to a doctor without a dictionary.</p>
+      <p class="hsub">It's always with you. And it's the one topic you'll have to explain to a doctor without a dictionary.</p>
       <div class="hmeta"><span><b>24</b> body parts</span><span><b>3</b> ways to say “it hurts”</span><span><b>1</b> rule about hands</span></div>
       <a href="#map" class="cta">Open the body map →</a>
     </div>
@@ -331,13 +539,15 @@ footer a{color:var(--acid)}
 
 <section class="pad">
   <div class="wrap inner">
+    <div class="mouthbox" aria-hidden="true"><svg class="mouth" viewBox="0 0 300 280" aria-hidden="true"><path class="gum" d="M32 128a118 104 0 0 1 236 0M32 152a118 104 0 0 0 236 0"/><g class="th" transform="translate(32.9 115.0) rotate(-83.6)"><g><rect x="-12.5" y="-12.0" width="25" height="24" rx="7"/><path class="gr" d="M-6-5L0 0L6-5M0 0V6"/></g></g><g class="th" transform="translate(40.3 89.7) rotate(-70.8)"><g><rect x="-12.5" y="-12.0" width="25" height="24" rx="7"/><path class="gr" d="M-6-5L0 0L6-5M0 0V6"/></g></g><g class="th" transform="translate(54.5 66.9) rotate(-57.4)"><g><rect x="-12.5" y="-12.0" width="25" height="24" rx="7"/><path class="gr" d="M-6-5L0 0L6-5M0 0V6"/></g></g><g class="th" transform="translate(71.3 50.5) rotate(-45.5)"><g><rect x="-9.0" y="-10.0" width="18" height="20" rx="8"/><path class="gr" d="M-4 0H4"/></g></g><g class="th" transform="translate(87.6 39.8) rotate(-35.3)"><g><rect x="-9.0" y="-10.0" width="18" height="20" rx="8"/><path class="gr" d="M-4 0H4"/></g></g><g class="th" transform="translate(104.8 31.9) rotate(-25.2)"><g><rect x="-8.0" y="-9.5" width="16" height="19" rx="8"/></g></g><g class="th" transform="translate(122.5 26.9) rotate(-15.2)"><g><rect x="-8.5" y="-8.0" width="17" height="16" rx="5"/></g></g><g class="th" transform="translate(140.7 24.3) rotate(-5.1)"><g><rect x="-8.5" y="-8.0" width="17" height="16" rx="5"/></g></g><g class="th" transform="translate(160.2 24.4) rotate(5.6)"><g><rect x="-8.5" y="-8.0" width="17" height="16" rx="5"/></g></g><g class="th" transform="translate(178.4 27.1) rotate(15.7)"><g><rect x="-8.5" y="-8.0" width="17" height="16" rx="5"/></g></g><g class="th" transform="translate(196.0 32.2) rotate(25.7)"><g><rect x="-8.0" y="-9.5" width="16" height="19" rx="8"/></g></g><g class="th" transform="translate(213.2 40.2) rotate(35.8)"><g><rect x="-9.0" y="-10.0" width="18" height="20" rx="8"/><path class="gr" d="M-4 0H4"/></g></g><g class="th" transform="translate(229.4 51.1) rotate(45.9)"><g><rect x="-9.0" y="-10.0" width="18" height="20" rx="8"/><path class="gr" d="M-4 0H4"/></g></g><g class="th" transform="translate(246.0 67.5) rotate(57.8)"><g><rect x="-12.5" y="-12.0" width="25" height="24" rx="7"/><path class="gr" d="M-6-5L0 0L6-5M0 0V6"/></g></g><g class="th" transform="translate(260.1 90.5) rotate(71.2)"><g><rect x="-12.5" y="-12.0" width="25" height="24" rx="7"/><path class="gr" d="M-6-5L0 0L6-5M0 0V6"/></g></g><g class="th" transform="translate(267.2 115.8) rotate(84.0)"><g><rect x="-12.5" y="-12.0" width="25" height="24" rx="7"/><path class="gr" d="M-6-5L0 0L6-5M0 0V6"/></g></g><g class="th" transform="translate(267.1 165.0) rotate(96.4)"><g><rect x="-12.5" y="-12.0" width="25" height="24" rx="7"/><path class="gr" d="M-6-5L0 0L6-5M0 0V6"/></g></g><g class="th" transform="translate(259.7 190.3) rotate(109.2)"><g><rect x="-12.5" y="-12.0" width="25" height="24" rx="7"/><path class="gr" d="M-6-5L0 0L6-5M0 0V6"/></g></g><g class="th" transform="translate(245.5 213.1) rotate(122.6)"><g><rect x="-12.5" y="-12.0" width="25" height="24" rx="7"/><path class="gr" d="M-6-5L0 0L6-5M0 0V6"/></g></g><g class="th" transform="translate(228.7 229.5) rotate(134.5)"><g><rect x="-9.0" y="-10.0" width="18" height="20" rx="8"/><path class="gr" d="M-4 0H4"/></g></g><g class="th" transform="translate(212.4 240.2) rotate(144.7)"><g><rect x="-9.0" y="-10.0" width="18" height="20" rx="8"/><path class="gr" d="M-4 0H4"/></g></g><g class="th" transform="translate(195.2 248.1) rotate(154.8)"><g><rect x="-8.0" y="-9.5" width="16" height="19" rx="8"/></g></g><g class="th" transform="translate(177.5 253.1) rotate(164.8)"><g><rect x="-8.5" y="-8.0" width="17" height="16" rx="5"/></g></g><g class="th" transform="translate(159.3 255.7) rotate(174.9)"><g><rect x="-8.5" y="-8.0" width="17" height="16" rx="5"/></g></g><g class="th" transform="translate(139.8 255.6) rotate(185.6)"><g><rect x="-8.5" y="-8.0" width="17" height="16" rx="5"/></g></g><g class="th t26" transform="translate(121.6 252.9) rotate(195.7)"><g><rect x="-8.5" y="-8.0" width="17" height="16" rx="5"/></g></g><g class="th" transform="translate(104.0 247.8) rotate(205.7)"><g><rect x="-8.0" y="-9.5" width="16" height="19" rx="8"/></g></g><g class="th" transform="translate(86.8 239.8) rotate(215.8)"><g><rect x="-9.0" y="-10.0" width="18" height="20" rx="8"/><path class="gr" d="M-4 0H4"/></g></g><g class="th" transform="translate(70.6 228.9) rotate(225.9)"><g><rect x="-9.0" y="-10.0" width="18" height="20" rx="8"/><path class="gr" d="M-4 0H4"/></g></g><g class="th" transform="translate(54.0 212.5) rotate(237.8)"><g><rect x="-12.5" y="-12.0" width="25" height="24" rx="7"/><path class="gr" d="M-6-5L0 0L6-5M0 0V6"/></g></g><g class="th" transform="translate(39.9 189.5) rotate(251.2)"><g><rect x="-12.5" y="-12.0" width="25" height="24" rx="7"/><path class="gr" d="M-6-5L0 0L6-5M0 0V6"/></g></g><g class="th" transform="translate(32.8 164.2) rotate(264.0)"><g><rect x="-12.5" y="-12.0" width="25" height="24" rx="7"/><path class="gr" d="M-6-5L0 0L6-5M0 0V6"/></g></g></svg><span class="cnt"><b>32</b></span>
+      <svg class="mirror" viewBox="0 0 60 150"><circle cx="26" cy="26" r="21"/><path d="M31 47L40 146"/></svg></div>
     <div class="story rv">
       <p class="lead">I had a tooth. The tooth hurt. It hurt in Germany.</p>
       <p>In Germany there was a dentist. The dentist asked, <b>was fehlt Ihnen</b>. I knew the word Zahn. I said Zahn.</p>
       <p>The dentist said, welcher. I said, Zahn. He waited. I waited too.</p>
-      <p>Then he took his little mirror and started tapping on all thirty-two, one by one. I kept shaking my head. On the twenty-sixth I jumped.</p>
-      <p>He said, <b>ach, dieser hier</b>. And fixed it. It took forty minutes, and for thirty-five of them we were looking for the tooth.</p>
-      <p class="kick">Three words would have been enough. Now I'll show you which ones.</p>
+      <p>Then he took a little mirror and began tapping all thirty-two, one by one. I kept shaking my head. On the twenty-sixth I jumped.</p>
+      <p>He said, <b>ach, dieser hier</b>. And fixed it. It took forty minutes, thirty-five of which we spent looking for the tooth.</p>
+      <p class="kick">Three words would have been enough. Let me show you which.</p>
     </div>
   </div>
 </section>
@@ -345,9 +555,9 @@ footer a{color:var(--acid)}
 <!-- BODY MAP -->
 <section class="pad" id="map" style="background:var(--bg2)">
   <div class="wrap inner">
-    <p class="lbl rv">Diagram 01</p>
-    <h2 class="rv" style="margin-top:10px">Map of<br><span class="ac">the body</span></h2>
-    <p class="rv mut" style="margin-top:12px;font-size:15px;max-width:520px">Tap a dot and you get the word with its article, the plural and a real example. The dashed dot on the right is for what's around the back.</p>
+    <p class="lbl rv">Chart 01</p>
+    <h2 class="rv" style="margin-top:10px">Body<br><span class="ac">map</span></h2>
+    <p class="rv mut" style="margin-top:12px;font-size:15px;max-width:520px">Tap a point to get the word with its article, the plural and a real example. The dashed point on the right is what's behind you.</p>
 
     <div class="maprow">
       <div class="bodywrap rv" id="bodywrap">
@@ -362,6 +572,7 @@ footer a{color:var(--acid)}
           <ellipse cx="85" cy="270" rx="13" ry="8"/>
           <ellipse cx="115" cy="270" rx="13" ry="8"/>
         </svg>
+        <svg class="bones" viewBox="0 0 200 300" aria-hidden="true"><g class="skel" color="#E4F7BC" fill="currentColor"><g class="sk0"><path fill-rule="evenodd" d="M100 12c-11 0-17 8-16 18 .4 5 3 7 4 10 .6 3 .4 6 3 8 3 2 15 2 18 0 2.600-2 2.400-5 3-8 1-3 3.600-5 4-10 1-10-5-18-16-18ZM93 27a4.500 4 0 1 1-.1 0ZM107 27a4.500 4 0 1 1-.1 0ZM100 34l2.500 5h-5ZM93 43h14v1.500H93Z"/></g><g class="sp"><rect x="96.8" y="52.0" width="6.4" height="3.900" rx="1.300"/><rect x="96.8" y="57.6" width="6.4" height="3.900" rx="1.300"/><rect x="96.8" y="63.2" width="6.4" height="3.900" rx="1.300"/><rect x="96.8" y="68.8" width="6.4" height="3.900" rx="1.300"/><rect x="96.8" y="74.4" width="6.4" height="3.900" rx="1.300"/><rect x="96.8" y="80.0" width="6.4" height="3.900" rx="1.300"/><rect x="96.8" y="85.6" width="6.4" height="3.900" rx="1.300"/><rect x="96.8" y="91.2" width="6.4" height="3.900" rx="1.300"/><rect x="96.8" y="96.8" width="6.4" height="3.900" rx="1.300"/><rect x="96.8" y="102.4" width="6.4" height="3.900" rx="1.300"/><rect x="95.8" y="108.0" width="8.4" height="3.900" rx="1.300"/><rect x="95.8" y="113.6" width="8.4" height="3.900" rx="1.300"/><rect x="95.8" y="119.2" width="8.4" height="3.900" rx="1.300"/><rect x="95.8" y="124.8" width="8.4" height="3.900" rx="1.300"/><rect x="95.8" y="130.4" width="8.4" height="3.900" rx="1.300"/><rect x="95.8" y="136.0" width="8.4" height="3.900" rx="1.300"/><rect x="95.8" y="141.6" width="8.4" height="3.900" rx="1.300"/></g><g class="rb"><path fill="none" stroke="currentColor" stroke-width="2.100" stroke-linecap="round" d="M96 68.0C90.9 65.0 87.0 69.0 87.0 71.0S92.2 77.0 95 75.0"/><path fill="none" stroke="currentColor" stroke-width="2.100" stroke-linecap="round" d="M104 68.0C109.1 65.0 113.0 69.0 113.0 71.0S107.8 77.0 105 75.0"/><path fill="none" stroke="currentColor" stroke-width="2.100" stroke-linecap="round" d="M96 74.2C87.4 71.2 82.0 75.2 82.0 78.4S89.2 85.2 95 83.2"/><path fill="none" stroke="currentColor" stroke-width="2.100" stroke-linecap="round" d="M104 74.2C112.6 71.2 118.0 75.2 118.0 78.4S110.8 85.2 105 83.2"/><path fill="none" stroke="currentColor" stroke-width="2.100" stroke-linecap="round" d="M96 80.4C85.3 77.4 79.0 81.4 79.0 85.8S87.4 93.4 95 91.4"/><path fill="none" stroke="currentColor" stroke-width="2.100" stroke-linecap="round" d="M104 80.4C114.7 77.4 121.0 81.4 121.0 85.8S112.6 93.4 105 91.4"/><path fill="none" stroke="currentColor" stroke-width="2.100" stroke-linecap="round" d="M96 86.6C84.2 83.6 77.5 87.6 77.5 93.2S86.5 101.6 95 99.6"/><path fill="none" stroke="currentColor" stroke-width="2.100" stroke-linecap="round" d="M104 86.6C115.8 83.6 122.5 87.6 122.5 93.2S113.5 101.6 105 99.6"/><path fill="none" stroke="currentColor" stroke-width="2.100" stroke-linecap="round" d="M96 92.8C83.9 89.8 77.0 93.8 77.0 100.0S86.2 108.8 95 106.8"/><path fill="none" stroke="currentColor" stroke-width="2.100" stroke-linecap="round" d="M104 92.8C116.1 89.8 123.0 93.8 123.0 100.0S113.8 108.8 105 106.8"/><path fill="none" stroke="currentColor" stroke-width="2.100" stroke-linecap="round" d="M96 99.0C84.2 96.0 77.5 100.0 77.5 106.8S86.5 116.0 95 114.0"/><path fill="none" stroke="currentColor" stroke-width="2.100" stroke-linecap="round" d="M104 99.0C115.8 96.0 122.5 100.0 122.5 106.8S113.5 116.0 105 114.0"/><path fill="none" stroke="currentColor" stroke-width="2.100" stroke-linecap="round" d="M96 105.2C86.0 102.2 80.0 106.2 80.0 113.6"/><path fill="none" stroke="currentColor" stroke-width="2.100" stroke-linecap="round" d="M104 105.2C114.0 102.2 120.0 106.2 120.0 113.6"/><path fill="none" stroke="currentColor" stroke-width="2.100" stroke-linecap="round" d="M96 111.4C88.8 108.4 84.0 112.4 84.0 119.2"/><path fill="none" stroke="currentColor" stroke-width="2.100" stroke-linecap="round" d="M104 111.4C111.2 108.4 116.0 112.4 116.0 119.2"/><rect x="98" y="70" width="4" height="34" rx="2"/></g><g class="cl"><path d="M96.1 68.2C93.4 68.3 92.9 67.6 91.5 67.6L68.5 68.4C67.2 68.4 66.8 69.2 64.1 69.2C62.8 68.6 63.4 67.2 63.2 67.0C63.4 66.8 62.7 65.5 63.9 64.8C66.6 64.7 67.1 65.4 68.5 65.4L91.5 64.6C92.8 64.6 93.2 63.8 95.9 63.8C97.3 64.6 97.4 67.3 96.1 68.2Z"/><path d="M104.1 63.8C106.8 63.8 107.2 64.6 108.5 64.6L131.5 65.4C132.9 65.4 133.4 64.7 136.1 64.8C137.3 65.5 136.6 66.8 136.8 67.0C136.6 67.2 137.2 68.6 135.9 69.2C133.2 69.2 132.8 68.4 131.5 68.4L108.5 67.6C107.1 67.6 106.6 68.3 103.9 68.2C102.6 67.3 102.7 64.6 104.1 63.8Z"/></g><g class="pv"><path fill-rule="evenodd" d="M100 146c-8-5-22-8-27 0 0 9 8 15 15 16 5 1 8 4 12 4s7-3 12-4c7-1 15-7 15-16-5-8-19-5-27 0ZM88 156a4 4.500 0 1 1 .1 0ZM112 156a4 4.500 0 1 1-.1 0Z"/></g><g class="ar"><path d="M58.7 71.8C57.7 76.2 56.3 76.7 55.9 78.9L51.0 101.2C50.6 103.4 51.6 104.4 50.7 108.8C49.1 110.6 47.2 109.0 46.7 109.3C46.4 108.8 44.0 109.5 43.3 107.2C44.3 102.8 45.7 102.3 46.1 100.1L51.0 77.8C51.4 75.6 50.4 74.6 51.3 70.2C53.3 68.3 57.7 69.3 58.7 71.8Z"/><path d="M48.0 112.5C47.4 115.0 46.6 115.2 46.3 116.4L39.9 142.3C39.6 143.5 40.1 144.1 39.5 146.5C38.6 147.5 37.6 146.6 37.3 146.7C37.2 146.5 35.8 146.8 35.5 145.5C36.1 143.0 36.9 142.8 37.2 141.6L43.6 115.7C43.9 114.5 43.4 113.9 44.0 111.5C45.1 110.5 47.5 111.1 48.0 112.5Z"/><path d="M50.8 112.4C50.3 114.5 49.6 114.7 49.4 115.8L43.0 143.8C42.7 144.8 43.2 145.3 42.8 147.4C42.0 148.2 41.1 147.5 40.9 147.6C40.7 147.4 39.6 147.7 39.2 146.6C39.7 144.5 40.4 144.3 40.6 143.2L47.0 115.2C47.3 114.2 46.8 113.7 47.2 111.6C48.2 110.7 50.3 111.2 50.8 112.4Z"/></g><g class="hd"><path d="M41.2 149.8C41.5 151.3 41.2 151.6 41.3 152.3L42.3 157.3C42.5 158.1 42.9 158.3 43.2 159.8C42.9 160.5 42.2 160.3 42.1 160.4C41.9 160.3 41.3 160.8 40.8 160.2C40.5 158.7 40.8 158.4 40.7 157.7L39.7 152.7C39.5 151.9 39.1 151.7 38.8 150.2C39.2 149.4 40.6 149.2 41.2 149.8Z"/><path d="M38.7 150.0C38.7 151.5 38.4 151.8 38.4 152.6L38.4 160.4C38.4 161.2 38.7 161.5 38.7 163.0C38.3 163.7 37.6 163.3 37.5 163.4C37.4 163.3 36.7 163.7 36.3 163.0C36.3 161.5 36.6 161.2 36.6 160.4L36.6 152.6C36.6 151.8 36.3 151.5 36.3 150.0C36.8 149.3 38.2 149.3 38.7 150.0Z"/><path d="M36.2 150.2C35.9 151.7 35.5 151.9 35.4 152.7L34.3 159.6C34.1 160.4 34.4 160.7 34.2 162.2C33.7 162.8 33.1 162.3 32.9 162.4C32.8 162.3 32.1 162.5 31.8 161.8C32.1 160.3 32.5 160.1 32.6 159.3L33.7 152.4C33.9 151.6 33.6 151.3 33.8 149.8C34.4 149.2 35.8 149.4 36.2 150.2Z"/><path d="M34.1 149.5C33.4 150.9 33.0 151.0 32.6 151.7L30.9 155.1C30.6 155.8 30.7 156.2 30.1 157.5C29.5 158.0 29.0 157.3 28.8 157.4C28.8 157.2 28.0 157.2 27.9 156.5C28.6 155.1 29.0 155.0 29.4 154.3L31.1 150.9C31.4 150.2 31.3 149.8 31.9 148.5C32.7 148.0 34.0 148.7 34.1 149.5Z"/></g><g class="fe"><path d="M88.9 159.9C89.0 165.7 87.4 166.8 87.5 169.7L88.0 198.2C88.1 201.1 89.8 202.0 89.9 207.9C88.5 210.6 85.5 209.2 85.0 209.7C84.5 209.2 81.6 210.8 80.1 208.1C80.0 202.3 81.6 201.2 81.5 198.3L81.0 169.8C80.9 166.9 79.2 166.0 79.1 160.1C81.0 157.1 86.9 157.0 88.9 159.9Z"/></g><g class="kn"><ellipse cx="85" cy="212" rx="4.600" ry="4.200"/></g><g class="ti"><path d="M89.8 217.0C89.8 221.5 88.5 222.2 88.5 224.5L88.5 253.5C88.5 255.8 89.8 256.5 89.8 261.0C88.6 263.1 86.4 261.9 86.0 262.3C85.6 261.9 83.4 263.1 82.2 261.0C82.2 256.5 83.5 255.8 83.5 253.5L83.5 224.5C83.5 222.2 82.2 221.5 82.2 217.0C83.8 214.8 88.2 214.8 89.8 217.0Z"/><path d="M81.6 219.0C81.7 220.9 81.2 221.3 81.2 222.3L82.0 256.7C82.0 257.7 82.6 258.0 82.6 260.0C82.2 260.9 81.2 260.4 81.0 260.6C80.8 260.4 79.9 260.9 79.4 260.0C79.3 258.1 79.8 257.7 79.8 256.7L79.0 222.3C79.0 221.3 78.4 221.0 78.4 219.0C79.0 218.0 81.0 218.0 81.6 219.0Z"/></g><g class="ft"><path d="M89 264h-7l-9 6q-1 4 3 4h13q3 -4 0 -10Z"/></g><g class="ar"><path d="M148.7 70.2C149.6 74.6 148.6 75.6 149.0 77.8L153.9 100.1C154.3 102.3 155.7 102.8 156.7 107.2C156.0 109.5 153.6 108.8 153.3 109.3C152.8 109.0 150.9 110.6 149.3 108.8C148.4 104.4 149.4 103.4 149.0 101.2L144.1 78.9C143.7 76.7 142.3 76.2 141.3 71.8C142.3 69.3 146.7 68.3 148.7 70.2Z"/><path d="M156.0 111.5C156.6 113.9 156.1 114.5 156.4 115.7L162.8 141.6C163.1 142.8 163.9 143.0 164.5 145.5C164.2 146.8 162.8 146.5 162.7 146.7C162.4 146.6 161.4 147.5 160.5 146.5C159.9 144.1 160.4 143.5 160.1 142.3L153.7 116.4C153.4 115.2 152.6 115.0 152.0 112.5C152.5 111.1 154.9 110.5 156.0 111.5Z"/><path d="M152.8 111.6C153.2 113.7 152.7 114.2 153.0 115.2L159.4 143.2C159.6 144.3 160.3 144.5 160.8 146.6C160.4 147.7 159.3 147.4 159.1 147.6C158.9 147.5 158.0 148.2 157.2 147.4C156.8 145.3 157.3 144.8 157.0 143.8L150.6 115.8C150.4 114.7 149.7 114.5 149.2 112.4C149.7 111.2 151.8 110.7 152.8 111.6Z"/></g><g class="hd"><path d="M161.2 150.2C160.9 151.7 160.5 151.9 160.3 152.7L159.3 157.7C159.2 158.4 159.5 158.7 159.2 160.2C158.7 160.8 158.1 160.3 157.9 160.4C157.8 160.3 157.1 160.5 156.8 159.8C157.1 158.3 157.5 158.1 157.7 157.3L158.7 152.3C158.8 151.6 158.5 151.3 158.8 149.8C159.4 149.2 160.8 149.4 161.2 150.2Z"/><path d="M163.7 150.0C163.7 151.5 163.3 151.8 163.3 152.6L163.3 160.4C163.3 161.2 163.7 161.5 163.7 163.0C163.3 163.7 162.6 163.3 162.5 163.4C162.4 163.3 161.7 163.7 161.3 163.0C161.3 161.5 161.7 161.2 161.7 160.4L161.7 152.6C161.7 151.8 161.3 151.5 161.3 150.0C161.8 149.3 163.2 149.3 163.7 150.0Z"/><path d="M166.2 149.8C166.4 151.3 166.1 151.6 166.3 152.4L167.4 159.3C167.5 160.1 167.9 160.3 168.2 161.8C167.9 162.5 167.2 162.3 167.1 162.4C166.9 162.3 166.3 162.8 165.8 162.2C165.6 160.7 165.9 160.4 165.7 159.6L164.6 152.7C164.5 151.9 164.1 151.7 163.8 150.2C164.2 149.4 165.6 149.2 166.2 149.8Z"/><path d="M168.1 148.5C168.7 149.8 168.6 150.2 168.9 150.9L170.6 154.3C171.0 155.0 171.4 155.1 172.1 156.5C172.0 157.2 171.2 157.2 171.2 157.4C171.0 157.3 170.5 158.0 169.9 157.5C169.3 156.2 169.4 155.8 169.1 155.1L167.4 151.7C167.0 151.0 166.6 150.9 165.9 149.5C166.0 148.7 167.3 148.0 168.1 148.5Z"/></g><g class="fe"><path d="M120.9 160.1C120.8 166.0 119.1 166.9 119.0 169.8L118.5 198.3C118.4 201.2 120.0 202.3 119.9 208.1C118.4 210.8 115.5 209.2 115.0 209.7C114.5 209.2 111.5 210.6 110.1 207.9C110.2 202.0 111.9 201.1 112.0 198.2L112.5 169.7C112.6 166.8 111.0 165.7 111.1 159.9C113.1 157.0 119.0 157.1 120.9 160.1Z"/></g><g class="kn"><ellipse cx="115" cy="212" rx="4.600" ry="4.200"/></g><g class="ti"><path d="M117.8 217.0C117.8 221.5 116.5 222.2 116.5 224.5L116.5 253.5C116.5 255.8 117.8 256.5 117.8 261.0C116.6 263.1 114.4 261.9 114.0 262.3C113.6 261.9 111.4 263.1 110.2 261.0C110.2 256.5 111.5 255.8 111.5 253.5L111.5 224.5C111.5 222.2 110.2 221.5 110.2 217.0C111.8 214.8 116.2 214.8 117.8 217.0Z"/><path d="M121.6 219.0C121.6 221.0 121.0 221.3 121.0 222.3L120.2 256.7C120.2 257.7 120.7 258.1 120.6 260.0C120.1 260.9 119.2 260.4 119.0 260.6C118.8 260.4 117.8 260.9 117.4 260.0C117.4 258.0 118.0 257.7 118.0 256.7L118.8 222.3C118.8 221.3 118.3 220.9 118.4 219.0C119.0 218.0 121.0 218.0 121.6 219.0Z"/></g><g class="ft"><path d="M111 264h7l9 6q1 4 -3 4h-13q-3 -4 0 -10Z"/></g></g></svg>
       </div>
       <div class="detail rv" id="detail"></div>
     </div>
@@ -371,9 +582,9 @@ footer a{color:var(--acid)}
 <!-- FACE -->
 <section class="pad">
   <div class="wrap inner">
-    <p class="lbl rv">Diagram 02</p>
+    <p class="lbl rv">Chart 02</p>
     <h2 class="rv" style="margin-top:10px">The face<br>and <span class="ac">small parts</span></h2>
-    <p class="rv mut" style="margin-top:12px;font-size:15px">Here it's not the words that matter most, it's the plurals. That's exactly where everybody trips.</p>
+    <p class="rv mut" style="margin-top:12px;font-size:15px">Here the plural matters more than the words themselves. That's where everyone trips up.</p>
     <div class="chips" id="face"></div>
   </div>
 </section>
@@ -383,9 +594,9 @@ footer a{color:var(--acid)}
 <!-- PAIN -->
 <section class="pad" style="background:var(--bg2)">
   <div class="wrap inner">
-    <p class="lbl rv">Diagram 03</p>
+    <p class="lbl rv">Chart 03</p>
     <h2 class="rv" style="margin-top:10px">Three ways<br>to say <span class="ac">“it hurts”</span></h2>
-    <p class="rv mut" style="margin-top:12px;font-size:15px;max-width:540px">Pick a body part and see all three constructions at once. They aren't 100% interchangeable, but at the doctor's office any of them will be understood.</p>
+    <p class="rv mut" style="margin-top:12px;font-size:15px;max-width:540px">Pick a body part and see all three patterns at once. They're not 100% interchangeable, but at the doctor's any of them will work.</p>
 
     <div class="pain rv">
       <div class="painsel" id="painsel"></div>
@@ -399,8 +610,9 @@ footer a{color:var(--acid)}
 <section class="pad">
   <div class="wrap inner">
     <p class="lbl rv">Dialogue</p>
-    <h2 class="rv" style="margin-top:10px">At the doctor's<br>in <span class="ac">90 seconds</span></h2>
-    <p class="rv mut" style="margin-top:12px;font-size:15px">The real minimum. These lines are enough to get you from the door to the prescription.</p>
+    <h2 class="rv" style="margin-top:10px">The doctor<br>in <span class="ac">90 seconds</span></h2>
+    <p class="rv mut" style="margin-top:12px;font-size:15px">The bare minimum. These lines will get you from the door to the prescription.</p>
+    <div class="steth" aria-hidden="true"><img src="media/ph-stetho.webp" alt="" width="640" height="427" loading="lazy" decoding="async"></div>
     <div class="dlg" id="dlg"></div>
   </div>
 </section>
@@ -411,8 +623,8 @@ footer a{color:var(--acid)}
     <p class="lbl rv">The rule</p>
     <h2 class="rv" style="margin-top:10px">Why Germans wash<br><span class="ac">“me the hands”</span></h2>
     <div class="cols c3">
-      <div class="card rv"><span class="num">01</span><h3>Not “my hands”</h3><p>English says “I wash <b>my</b> hands.” German doesn't. German says <b>Ich wasche mir die Hände</b>: “I wash me the hands,” with an ordinary article.</p></div>
-      <div class="card rv"><span class="num">02</span><h3>Whose hands? Dativ</h3><p>The owner of the body part goes into Dativ: <b>mir, dir, ihm, ihr, uns, euch</b>. And the body part itself keeps its article der / die / das.</p></div>
+      <div class="card rv"><span class="num">01</span><h3>Not “my hands”</h3><p>English says “I wash <b>my</b> hands”. German doesn't. It says <b>Ich wasche mir die Hände</b>, “I wash me the hands”, with a plain article.</p></div>
+      <div class="card rv"><span class="num">02</span><h3>The owner goes Dativ</h3><p>The owner of the body part goes into Dativ: <b>mir, dir, ihm, ihr, uns, euch</b>, and if people do it to themselves, <b>sich</b>. The body part itself keeps the article der / die / das.</p></div>
       <div class="card rv"><span class="num">03</span><h3>Works everywhere</h3><p><b>Ich putze mir die Zähne</b>: I brush my teeth. <b>Er bricht sich das Bein</b>: he breaks his leg. <b>Sie kämmt sich die Haare</b>: she combs her hair.</p></div>
     </div>
   </div>
@@ -423,7 +635,7 @@ footer a{color:var(--acid)}
   <div class="wrap inner">
     <p class="lbl rv">Trainer</p>
     <h2 class="rv" style="margin-top:10px">Article<br>and <span class="ac">plural</span></h2>
-    <p class="rv mut" style="margin-top:12px;font-size:15px">12 words. Eight on the article, four on the plural.</p>
+    <p class="rv mut" style="margin-top:12px;font-size:15px">12 words. Eight ask for the article, four for the plural.</p>
     <div class="quiz rv">
       <div id="qarea">
         <div class="qbar"><i id="qbar"></i></div>
@@ -438,7 +650,7 @@ footer a{color:var(--acid)}
         <div class="big" id="qbig">0/12</div>
         <div class="lab" id="qlab"></div>
         <p id="qtxt"></p>
-        <button class="qagain" id="qagain">Take it again</button>
+        <button class="qagain" id="qagain">Start over</button>
       </div>
     </div>
   </div>
@@ -457,11 +669,11 @@ footer a{color:var(--acid)}
 <section class="pad">
   <div class="wrap inner">
     <p class="lbl rv">Cheat sheet</p>
-    <h2 class="rv" style="margin-top:10px">The whole body<br>in <span class="ac">one table</span></h2>
+    <h2 class="rv" style="margin-top:10px">The whole body<br>in one <span class="ac">table</span></h2>
     <div class="tscroll rv">
-      <table><thead><tr><th>Word</th><th>Article</th><th>Plural</th><th>Translation</th></tr></thead><tbody id="tbody"></tbody></table>
+      <table><thead><tr><th>Word</th><th>Article</th><th>Plural</th><th>Meaning</th></tr></thead><tbody id="tbody"></tbody></table>
     </div>
-    <p class="hint">← swipe the table sideways →</p>
+    <p class="hint">← swipe the table →</p>
   </div>
 </section>
 
@@ -474,7 +686,7 @@ footer a{color:var(--acid)}
   <div class="wrap">
     <img src="assets/logo.png" alt="Stellas Deutsch">
     <div class="fn">Stellas Deutsch <b>2026</b></div>
-    <p>Der Körper · body parts, pain, doctor · A1–A2</p>
+    <p>Der Körper · body parts, pain, the doctor · A1–A2</p>
     
   </div>
 </footer>
@@ -486,15 +698,15 @@ function $(i){return document.getElementById(i);}
 
 var BODY=[
  {x:50,y:10,de:'der Kopf',ru:'head',pl:'die Köpfe',ex:['Mein Kopf tut weh.','My head hurts.'],note:'It also gives you <b>Kopfschmerzen</b>, a headache. The word is always plural.'},
- {x:50,y:19,de:'der Hals',ru:'neck, throat',pl:'die Hälse',ex:['Ich habe Halsschmerzen.','My throat hurts.'],note:'One word for both the neck and the throat. The doctor will get it from context.'},
+ {x:50,y:19,de:'der Hals',ru:'neck, throat',pl:'die Hälse',ex:['Ich habe Halsschmerzen.','I have a sore throat.'],note:'One word for both the neck and the throat. The doctor will get it from context.'},
  {x:33,y:22,de:'die Schulter',ru:'shoulder',pl:'die Schultern',ex:['Die Schulter tut mir weh.','My shoulder hurts.'],note:'Plural in <b>-n</b>, no umlaut.'},
- {x:50,y:27,de:'die Brust',ru:'chest',pl:'die Brüste',ex:['Ich habe Schmerzen in der Brust.','I have pain in my chest.'],note:'In a medical context it\'s almost always singular.'},
- {x:24,y:36,de:'der Arm',ru:'arm',pl:'die Arme',ex:['Ich habe mir den Arm gebrochen.','I broke my arm.'],note:'Same split as in English: <b>Arm</b> starts at the shoulder, <b>Hand</b> at the wrist. Same spelling too. Enjoy it, it won\'t happen often.'},
+ {x:50,y:27,de:'die Brust',ru:'chest',pl:'die Brüste',ex:['Ich habe Schmerzen in der Brust.','I have chest pain.'],note:'In a medical context it\'s almost always singular.'},
+ {x:24,y:36,de:'der Arm',ru:'arm',pl:'die Arme',ex:['Ich habe mir den Arm gebrochen.','I broke my arm.'],note:'Same split as in English: <b>Arm</b> is the arm, <b>Hand</b> is the hand. Free points. Only the plural changes.'},
  {x:50,y:44,de:'der Bauch',ru:'belly',pl:'die Bäuche',ex:['Mir tut der Bauch weh.','My belly hurts.'],note:'<b>Bauchschmerzen</b> is what people say most often.'},
- {x:20,y:54,de:'die Hand',ru:'hand',pl:'die Hände',ex:['Ich wasche mir die Hände.','I\'m washing my hands.'],note:'Umlaut in the plural: <b>Hände</b>. One of the most common mistakes.'},
- {x:70,y:33,de:'der Rücken',ru:'back',pl:'die Rücken',ex:['Ich habe Rückenschmerzen.','My back hurts.'],note:'The plural is the same as the singular. Only the article changes.'},
- {x:43,y:66,de:'das Bein',ru:'leg',pl:'die Beine',ex:['Meine Beine tun weh.','My legs hurt.'],note:'<b>Bein</b> is the whole leg, <b>Fuß</b> is only the foot. Two different words, not synonyms.'},
- {x:43,y:76,de:'das Knie',ru:'knee',pl:'die Knie',ex:['Mein Knie ist kaputt.','My knee is shot.'],note:'The plural is spelled the same but pronounced “k-NEE-uh.” And yes, you say the k.'},
+ {x:20,y:54,de:'die Hand',ru:'hand',pl:'die Hände',ex:['Ich wasche mir die Hände.','I wash my hands.'],note:'Umlaut in the plural: <b>Hände</b>. One of the most common mistakes.'},
+ {x:70,y:33,de:'der Rücken',ru:'back',pl:'die Rücken',ex:['Ich habe Rückenschmerzen.','My back hurts.'],note:'The plural looks the same as the singular. Only the article changes.'},
+ {x:43,y:66,de:'das Bein',ru:'leg',pl:'die Beine',ex:['Meine Beine tun weh.','My legs hurt.'],note:'<b>Bein</b> looks like “bone”, but it\'s the whole leg. <b>Fuß</b> is just the foot.'},
+ {x:43,y:76,de:'das Knie',ru:'knee',pl:'die Knie',ex:['Mein Knie ist kaputt.','There\'s something wrong with my knee.'],note:'The plural is spelled the same but said [k-NEE-uh]. And the K is never silent.'},
  {x:42,y:92,de:'der Fuß',ru:'foot',pl:'die Füße',ex:['Mir tun die Füße weh.','My feet hurt.'],note:'Umlaut plus <b>ß</b>: <b>Füße</b>. And <b>zu Fuß</b> means on foot.'}
 ];
 
@@ -506,7 +718,7 @@ var FACE=[
  {a:'der',w:'Zahn',r:'tooth',p:'die Zähne'},
  {a:'das',w:'Haar',r:'hair',p:'die Haare'},
  {a:'der',w:'Finger',r:'finger',p:'die Finger'},
- {a:'die',w:'Haut',r:'skin',p:'–'},
+ {a:'die',w:'Haut',r:'skin',p:'-'},
  {a:'das',w:'Herz',r:'heart',p:'die Herzen'},
  {a:'der',w:'Magen',r:'stomach',p:'die Mägen'},
  {a:'das',w:'Gesicht',r:'face',p:'die Gesichter'},
@@ -526,19 +738,19 @@ var DLG=[
  {w:'you',d:'Ich habe seit drei Tagen Halsschmerzen.',r:'I\'ve had a sore throat for three days.'},
  {w:'doc',d:'Haben Sie Fieber?',r:'Do you have a fever?'},
  {w:'you',d:'Ja, 38,5. Und ich huste.',r:'Yes, 38.5 °C. And I\'m coughing.'},
- {w:'doc',d:'Machen Sie bitte den Mund auf.',r:'Please open your mouth.'},
+ {w:'doc',d:'Machen Sie bitte den Mund auf.',r:'Open your mouth, please.'},
  {w:'you',d:'Brauche ich ein Rezept?',r:'Do I need a prescription?'},
- {w:'doc',d:'Ja. Und Sie bekommen eine Krankschreibung für fünf Tage.',r:'Yes. And you\'ll get a sick note for five days.'},
+ {w:'doc',d:'Ja. Und Sie bekommen eine Krankschreibung für fünf Tage.',r:'Yes. And you\'re getting a sick note for five days.'},
  {w:'you',d:'Vielen Dank. Wann soll ich wiederkommen?',r:'Thank you very much. When should I come back?'}
 ];
 
 var TRAPS=[
- {b:'Ich wasche meine Hände.',g:'Ich wasche mir die Hände.',w:'With body parts, Germans don\'t reach for “my.” The owner goes into Dativ (<b>mir</b>), and the body part gets an ordinary article. Same with teeth, hair and face.'},
- {b:'Mein Fuß tut weh. (about the whole leg)',g:'Mein Bein tut weh.',w:'<b>Fuß</b> is only the foot, below the ankle. The whole leg is <b>Bein</b>. In the south you\'ll hear Fuß for the leg too, but don\'t copy it: if your thigh hurts and you say Fuß, the doctor may look in the wrong place.'},
- {b:'Ich habe Kopfschmerz.',g:'Ich habe Kopfschmerzen.',w:'Pains are always plural: Kopf<b>schmerzen</b>, Bauch<b>schmerzen</b>, Zahn<b>schmerzen</b>. The singular sounds like a textbook from the century before last.'},
- {b:'Mir tut die Füße weh.',g:'Mir tun die Füße weh.',w:'The verb agrees with the body part, not with the person. One part takes <b>tut</b>, several take <b>tun</b>. <i>Mir tut der Kopf weh</i>, but <i>mir tun die Zähne weh</i>.'},
- {b:'die Hands',g:'die Hände',w:'Plural with an umlaut. The classic four: Hand → H<b>ä</b>nde, Fuß → F<b>ü</b>ße, Zahn → Z<b>ä</b>hne, Mund → M<b>ü</b>nder.'},
- {b:'Ich bin krank seit Montag. (at the doctor\'s)',g:'Ich bin seit Montag krank.',w:'The time comes earlier, and the adjective closes the sentence. The meaning survives, but people hear the mistake right away.'}
+ {b:'Ich wasche meine Hände.',g:'Ich wasche mir die Hände.',w:'With body parts German skips the possessive. The owner goes into Dativ (<b>mir</b>) and the body part gets a plain article. Same with teeth, hair, face.'},
+ {b:'Mein Fuß tut weh. (about the whole leg)',g:'Mein Bein tut weh.',w:'<b>Fuß</b> is the foot, below the ankle. The leg is <b>Bein</b>. In Austria and the south you\'ll hear Fuß for the whole leg, so don\'t copy it: if your thigh or knee hurts and you say Fuß, the doctor may look in the wrong place.'},
+ {b:'Ich habe Kopfschmerz.',g:'Ich habe Kopfschmerzen.',w:'Words for pain are always plural: Kopf<b>schmerzen</b>, Bauch<b>schmerzen</b>, Zahn<b>schmerzen</b>. “A headache” has an a, German doesn\'t.'},
+ {b:'Mir tut die Füße weh.',g:'Mir tun die Füße weh.',w:'The verb agrees with the body part, not the person. One part is <b>tut</b>, several are <b>tun</b>. <i>Mir tut der Kopf weh</i>, but <i>mir tun die Zähne weh</i>.'},
+ {b:'die Hands',g:'die Hände',w:'A plural with an umlaut, no English -s. The classic four: Hand → H<b>ä</b>nde, Fuß → F<b>ü</b>ße, Zahn → Z<b>ä</b>hne, Mund → M<b>ü</b>nder.'},
+ {b:'Ich bin krank seit Montag. (at the doctor\'s)',g:'Ich bin seit Montag krank.',w:'The time goes earlier and the adjective closes the sentence. It doesn\'t change the meaning, but people hear it right away.'}
 ];
 
 var TABLE=[
@@ -549,24 +761,161 @@ var TABLE=[
  ['Finger','der','die Finger','finger'],['Brust','die','die Brüste','chest'],['Bauch','der','die Bäuche','belly'],
  ['Rücken','der','die Rücken','back'],['Bein','das','die Beine','leg'],['Knie','das','die Knie','knee'],
  ['Fuß','der','die Füße','foot'],['Zeh','der','die Zehen','toe'],['Herz','das','die Herzen','heart'],
- ['Magen','der','die Mägen','stomach'],['Haut','die','–','skin'],['Blut','das','–','blood']
+ ['Magen','der','die Mägen','stomach'],['Haut','die','-','skin'],['Blut','das','-','blood']
 ];
 
 var QUIZ=[
  {w:'___ Hand',h:'hand',o:['der','die','das'],a:1,e:'<b>die Hand</b>. Plural with an umlaut: die H<b>ä</b>nde.'},
- {w:'___ Auge',h:'eye',o:['der','die','das'],a:2,e:'<b>das Auge</b>, plural <b>die Augen</b>: just -n, no umlaut.'},
- {w:'___ Kopf',h:'head',o:['der','die','das'],a:0,e:'<b>der Kopf</b>. That\'s where Kopfschmerzen, a headache, comes from.'},
+ {w:'___ Auge',h:'eye',o:['der','die','das'],a:2,e:'<b>das Auge</b>, plural <b>die Augen</b>: ends in -n, no umlaut.'},
+ {w:'___ Kopf',h:'head',o:['der','die','das'],a:0,e:'<b>der Kopf</b>. That\'s where Kopfschmerzen comes from, a headache.'},
  {w:'der Fuß → ?',h:'plural',o:['die Fuße','die Füße','die Fußen'],a:1,e:'<b>die Füße</b>: umlaut plus -e. One of the most common words at the doctor\'s.'},
- {w:'der Zahn → ?',h:'plural',o:['die Zähne','die Zahnen','die Zähnen'],a:0,e:'<b>die Zähne</b>. And a phrase: Ich putze mir die Zähne, I brush my teeth.'},
+ {w:'der Zahn → ?',h:'plural',o:['die Zähne','die Zahnen','die Zähnen'],a:0,e:'<b>die Zähne</b>. And the phrase: Ich putze mir die Zähne, I brush my teeth.'},
  {w:'___ Bein',h:'leg',o:['der','die','das'],a:2,e:'<b>das Bein</b>, plural die Beine. Don\'t mix it up with der Fuß, that\'s only the foot.'},
- {w:'___ Nase',h:'nose',o:['der','die','das'],a:1,e:'<b>die Nase</b>. Almost all body parts ending in -e are feminine.'},
- {w:'die Hand → ?',h:'plural',o:['die Hands','die Handen','die Hände'],a:2,e:'<b>die Hände</b>. Ich wasche mir die Hände: I\'m washing my hands.'},
+ {w:'___ Nase',h:'nose',o:['der','die','das'],a:1,e:'<b>die Nase</b>. Most body parts ending in -e are feminine. das Auge is the exception.'},
+ {w:'die Hand → ?',h:'plural',o:['die Hands','die Handen','die Hände'],a:2,e:'<b>die Hände</b>. Ich wasche mir die Hände: I wash my hands.'},
  {w:'___ Ohr',h:'ear',o:['der','die','das'],a:2,e:'<b>das Ohr</b>, plural die Ohren.'},
  {w:'___ Rücken',h:'back',o:['der','die','das'],a:0,e:'<b>der Rücken</b>. The plural is the same: die Rücken.'},
- {w:'der Arm → ?',h:'plural',o:['die Ärme','die Arme','die Armen'],a:1,e:'<b>die Arme</b>: no umlaut, just -e. Easy to mix up with Hände.'},
- {w:'___ Herz',h:'heart',o:['der','die','das'],a:2,e:'<b>das Herz</b>. It also has its own way of declining: dem Herzen, des Herzens.'}
+ {w:'der Arm → ?',h:'plural',o:['die Ärme','die Arme','die Armen'],a:1,e:'<b>die Arme</b>: no umlaut, just -e. Easy to confuse with Hände.'},
+ {w:'___ Herz',h:'heart',o:['der','die','das'],a:2,e:'<b>das Herz</b>. And it has its own special case forms: dem Herzen, des Herzens.'}
 ];
 
+var SHOTS=[
+ {s:'assets/platform/p8-situations.jpg',t:'Vocabulary by situation',d:'Hospital, pharmacy, doctor: words sorted by scenario instead of by alphabet.'},
+ {s:'assets/platform/p4-words.jpg',t:'Dictionary with audio',d:'A Hören button on every word: you hear the umlauts instead of guessing.'},
+ {s:'assets/platform/p3-guide.jpg',t:'Topic breakdown',d:'Explanation, video and exercises with answers inside one guide.'},
+ {s:'assets/platform/p2-guides.jpg',t:'All topics at once',d:'You see what you\'ve done and where to go next.'},
+ {s:'assets/platform/p6-tracker.jpg',t:'Habit tracker',d:'Reading, listening, speaking and writing with streaks.'},
+ {s:'assets/platform/p1-home.jpg',t:'Home page A0–A2',d:'Navigation, notes and picked resources on one screen.'}
+];
+var REVS=[
+ {s:'assets/reviews/r6.jpg',w:'Got lost in sources'},
+ {s:'assets/reviews/r7-cert.jpg',w:'Passed DTZ · B1'},
+ {s:'assets/reviews/r1.jpg',w:'On structure and price'},
+ {s:'assets/reviews/r5.jpg',w:'On the author and the method'},
+ {s:'assets/reviews/r2.jpg',w:'On spoken language'},
+ {s:'assets/reviews/r4.jpg',w:'On the video section'}
+];
+
+/* ---- render ---- */
+function tk(el,a){var s='<span>'+a.join('</span><span>')+'</span>';el.innerHTML=s+s;}
+tk($('tick1'),['der Kopf','die Hand','das Bein','die Zähne','der Rücken','die Füße']);
+tk($('tick2'),['Kopfschmerzen','Mir tut der Bauch weh','Ich wasche mir die Hände','Was fehlt Ihnen?']);
+
+var bi=0;
+(function(){
+  var w=$('bodywrap'),h='';
+  BODY.forEach(function(b,i){
+    h+='<button class="hot'+(b.x>60?' back':'')+(i===0?' on':'')+'" data-i="'+i+'" style="left:'+b.x+'%;top:'+b.y+'%" aria-label="'+b.de+'"></button>';
+  });
+  w.insertAdjacentHTML('beforeend',h);
+  w.addEventListener('click',function(e){
+    var t=e.target.closest('.hot');if(!t)return;
+    [].forEach.call(w.querySelectorAll('.hot'),function(x){x.classList.remove('on');});
+    t.classList.add('on');bi=+t.dataset.i;renderDetail();
+  });
+})();
+function renderDetail(){
+  var b=BODY[bi];
+  $('detail').innerHTML='<div class="de">'+b.de+'</div><div class="ru">'+b.ru+'</div>'+
+    '<div class="pl">pl. '+b.pl+'</div>'+
+    '<div class="ex"><div class="d">'+b.ex[0]+'</div><div class="r">'+b.ex[1]+'</div></div>'+
+    '<div class="hintline">'+b.note+'</div>';
+}
+renderDetail();
+
+$('face').innerHTML=FACE.map(function(f){
+  return '<div class="chip rv"><span class="a '+f.a+'">'+f.a+'</span><div class="w">'+f.w+'</div>'+
+    '<div class="r">'+f.r+'</div><div class="p">pl. '+f.p+'</div></div>';}).join('');
+
+var pi=0;
+$('painsel').innerHTML=PAIN.map(function(p,i){
+  return '<button data-i="'+i+'"'+(i===0?' class="on"':'')+'>'+p.ru+'</button>';}).join('');
+function renderPain(){
+  var p=PAIN[pi];
+  $('painout').innerHTML=
+   '<div class="pway"><div class="n">Way 1 · most common</div><div class="d">Ich habe '+p.comp+'.</div><div class="r">A compound: body part + Schmerzen. Always plural.</div></div>'+
+   '<div class="pway"><div class="n">Way 2 · wehtun + Dativ</div><div class="d">Mir tut '+p.art+' '+p.k+' weh.</div><div class="r">Literally “to me hurts the …”. The owner is in Dativ, the body part is the subject.</div></div>'+
+   '<div class="pway"><div class="n">Way 3 · with a possessive</div><div class="d">Mein '+p.k+' tut weh.</div><div class="r">Also correct and sounds natural. The everyday version, close to English.</div></div>';
+  $('painnote').innerHTML='Watch the verb: if <b>one</b> part hurts, it\'s <b>tut</b>, if <b>several</b> do, it\'s <b>tun</b>. <i>Mir tut der Kopf weh</i>, but <i>mir tun die Füße weh</i>.';
+}
+$('painsel').addEventListener('click',function(e){
+  var b=e.target.closest('button');if(!b)return;
+  [].forEach.call(this.children,function(x){x.classList.remove('on');});
+  b.classList.add('on');pi=+b.dataset.i;renderPain();});
+renderPain();
+
+$('dlg').innerHTML=DLG.map(function(m){
+  return '<div class="msg '+m.w+' rv"><div class="who">'+(m.w==='doc'?'Doctor':'You')+'</div>'+
+    '<div class="d">'+m.d+'</div><div class="r">'+m.r+'</div></div>';}).join('');
+
+$('traps').innerHTML=TRAPS.map(function(t){
+  return '<div class="trap rv"><div class="bad"><div class="l">✕ what people say</div><div class="d">'+t.b+'</div></div>'+
+    '<div class="good"><div class="l">✓ what\'s correct</div><div class="d">'+t.g+'</div></div>'+
+    '<div class="w">'+t.w+'</div></div>';}).join('');
+
+$('tbody').innerHTML=TABLE.map(function(r){
+  return '<tr><td>'+r[0]+'</td><td><b style="color:var(--ink)">'+r[1]+'</b></td><td>'+r[2]+'</td><td>'+r[3]+'</td></tr>';}).join('');
+
+if($('shots'))$('shots').innerHTML=SHOTS.map(function(s,i){
+  return '<figure class="shot" data-g="shots" data-i="'+i+'"><img src="'+s.s+'" alt="Stellas platform: '+s.t+'" loading="lazy" decoding="async">'+
+    '<figcaption class="cap"><b>'+s.t+'</b>'+s.d+'</figcaption></figure>';}).join('');
+if($('revs'))$('revs').innerHTML=REVS.map(function(r,i){
+  return '<figure class="rev" data-g="revs" data-i="'+i+'"><img src="'+r.s+'" alt="Student review: '+r.w+'" loading="lazy" decoding="async">'+
+    '<figcaption class="rt"><i>★★★★★</i><span>'+r.w+'</span></figcaption></figure>';}).join('');
+
+var qi=0,qsc=0,ql=false;
+function qr(){
+  var q=QUIZ[qi];ql=false;
+  $('qn').textContent=qi+1;$('qsc').textContent=qsc;
+  $('qbar').style.width=(qi/QUIZ.length*100)+'%';
+  $('qw').textContent=q.w;$('qh').textContent=q.h;
+  $('qopts').className='qopts'+(q.o.length===2?' two':'');
+  $('qopts').innerHTML=q.o.map(function(o,i){return '<button class="qopt" data-i="'+i+'">'+o+'</button>';}).join('');
+  $('qfb').className='qfb';$('qnext').className='qnext';
+}
+$('qopts').addEventListener('click',function(e){
+  var b=e.target.closest('.qopt');if(!b||ql)return;ql=true;
+  var q=QUIZ[qi],p=+b.dataset.i,ok=p===q.a;
+  [].forEach.call(this.children,function(el,i){el.disabled=true;
+    if(i===q.a)el.classList.add('ok');else if(i===p)el.classList.add('no');});
+  if(ok){qsc++;$('qsc').textContent=qsc;}
+  $('qw').textContent=q.w.replace('___',q.o[q.a]).replace('?',q.o[q.a]);
+  $('qfb').className='qfb on '+(ok?'good':'bad');
+  $('qfb').innerHTML=(ok?'<b>Correct.</b> ':'<b>Missed.</b> ')+q.e;
+  $('qnext').className='qnext on';
+  $('qnext').textContent=(qi===QUIZ.length-1)?'Result →':'Next →';});
+$('qnext').addEventListener('click',function(){qi++;if(qi>=QUIZ.length){qf();return;}qr();});
+function qf(){
+  $('qbar').style.width='100%';$('qarea').style.display='none';$('qres').classList.add('on');
+  $('qbig').textContent=qsc+'/'+QUIZ.length;
+  var l,t;
+  if(qsc>=11){l='Ready for the appointment';t='Your articles and plurals are solid. You can see a doctor without a dictionary.';}
+  else if(qsc>=8){l='Almost';t='You have the basics, but the umlauts in the plural still get mixed up. Go back to the table, it\'s all on one screen.';}
+  else if(qsc>=5){l='Halfway';t='You know the words, but the articles wobble. Go through the body map again: every word there comes with its article.';}
+  else{l='Not yet';t='Start with the four you need most: der Kopf, der Bauch, der Hals, die Zähne. Those alone will get you understood.';}
+  $('qlab').textContent=l;$('qtxt').textContent=t;}
+$('qagain').addEventListener('click',function(){qi=0;qsc=0;$('qarea').style.display='';$('qres').classList.remove('on');qr();});
+qr();
+
+(function(){
+  var lb=document.createElement('div');lb.className='lb';
+  lb.innerHTML='<img alt=""><div class="x">✕</div><div class="nv prev">‹</div><div class="nv next">›</div><div class="cnt"></div>';
+  document.body.appendChild(lb);
+  var im=lb.querySelector('img'),cnt=lb.querySelector('.cnt'),g=[],ix=0;
+  function sh(){im.src=g[ix].src;im.alt=g[ix].alt;cnt.textContent=(ix+1)+' / '+g.length;}
+  function cl(){lb.classList.remove('on');document.body.style.overflow='';im.src='';}
+  function st(d){ix=(ix+d+g.length)%g.length;sh();}
+  document.addEventListener('click',function(e){
+    var f=e.target.closest('[data-g]');if(!f)return;
+    g=[].map.call(document.querySelectorAll('[data-g="'+f.dataset.g+'"] img'),function(x){return{src:x.src,alt:x.alt};});
+    ix=+f.dataset.i;sh();lb.classList.add('on');document.body.style.overflow='hidden';});
+  lb.addEventListener('click',function(e){
+    if(e.target.classList.contains('next')){e.stopPropagation();st(1);}
+    else if(e.target.classList.contains('prev')){e.stopPropagation();st(-1);}else cl();});
+  document.addEventListener('keydown',function(e){
+    if(!lb.classList.contains('on'))return;
+    if(e.key==='Escape')cl();else if(e.key==='ArrowRight')st(1);else if(e.key==='ArrowLeft')st(-1);});
+})();
 
 if('IntersectionObserver' in window){
   var io=new IntersectionObserver(function(es){es.forEach(function(en){
@@ -584,6 +933,156 @@ function os(){
 window.addEventListener('scroll',function(){if(!tick){tick=true;requestAnimationFrame(os);}},{passive:true});
 os();
 tt.addEventListener('click',function(){window.scrollTo({top:0,behavior:'smooth'});});
+})();
+</script>
+<script data-polish>
+(function(){
+  var $ = function(s, r){ return (r || document).querySelector(s); };
+  var $$ = function(s, r){ return Array.prototype.slice.call((r || document).querySelectorAll(s)); };
+  var EASE = 'cubic-bezier(.22,1,.36,1)', IO = 'cubic-bezier(.55,0,.3,1)';
+  var play = !matchMedia('(prefers-reduced-motion: reduce)').matches && !!Element.prototype.animate && 'IntersectionObserver' in window;
+  function seen(el, th, fn){ new IntersectionObserver(function(es, o){ if(es[0].isIntersecting){ o.disconnect(); fn(); } }, {threshold:th}).observe(el); }
+
+  /* ---- body map ---- */
+  var box = $('#bodywrap'), svg = box && $('svg', box);
+  if(svg){
+    var NS = 'http://www.w3.org/2000/svg', shp = $$('circle,rect,path,ellipse', svg);
+    [[34.5, 157], [165.5, 157]].forEach(function(p){ var h = document.createElementNS(NS, 'circle'); h.setAttribute('cx', p[0]); h.setAttribute('cy', p[1]); h.setAttribute('r', 8.5); svg.appendChild(h); shp.push(h); });
+    shp.forEach(function(s){ s.setAttribute('class', 'part'); });
+    /* point index to drawn parts: head, neck, shoulder, chest, arm, belly, hand, back, leg, knee, foot */
+    var P = [[0], [1], [], [2], [3], [2], [9], [2], [5], [], [7]];
+    var light = function(){
+      var on = $('.hot.on', box), ids = on ? P[+on.dataset.i] : [];
+      shp.forEach(function(s, i){ s.classList.toggle('lit', ids.indexOf(i) >= 0); });
+    };
+    box.addEventListener('click', light); light();
+    if(play){
+      var line = document.createElement('span'); line.className = 'scan'; line.setAttribute('aria-hidden', 'true'); box.appendChild(line);
+      seen(box, .55, function(){
+        var H = box.clientHeight, T = 1700;
+        line.animate([{transform:'translateY(0)', opacity:0}, {opacity:1, offset:.06}, {opacity:1, offset:.94}, {transform:'translateY(' + H + 'px)', opacity:0}], {duration:T, easing:'linear'});
+        $$('.hot', box).forEach(function(d){
+          d.animate([{scale:'1'}, {scale:'1.5'}, {scale:'1'}], {duration:480, delay:T*d.offsetTop/H, easing:EASE});
+        });
+      });
+    }
+  }
+
+  /* ---- hero: the scanner passes over the frame once ---- */
+  var board = $('.board');
+  if(play && board){
+    var beam = document.createElement('span'); beam.className = 'scan'; beam.setAttribute('aria-hidden', 'true'); board.appendChild(beam);
+    beam.animate([{transform:'translateY(0)', opacity:0}, {opacity:1, offset:.08}, {opacity:1, offset:.9}, {transform:'translateY(' + board.clientHeight + 'px)', opacity:0}], {duration:1100, delay:200, easing:IO});
+  }
+
+  /* ---- ticker: enough copies for a wide screen ---- */
+  $$('.tickin').forEach(function(t){ t.innerHTML += t.innerHTML; });
+
+  /* ---- plural: umlauts stand out ---- */
+  $$('#face .p, #tbody td:nth-child(3)').forEach(function(el){
+    var one = el.className === 'p' ? $('.w', el.parentNode) : el.parentNode.firstElementChild;
+    var t = el.textContent, i = t.search(/[\u00e4\u00f6\u00fc]/); if(i < 0 || one && /[\u00e4\u00f6\u00fc]/.test(one.textContent)) return;
+    el.textContent = ''; el.appendChild(document.createTextNode(t.slice(0, i)));
+    var u = document.createElement('span'); u.className = 'um'; u.textContent = t.charAt(i); el.appendChild(u); el.appendChild(document.createTextNode(t.slice(i + 1)));
+  });
+
+  /* ---- rule: the possessive breaks, the owner becomes Dativ, the noun keeps a plain article ---- */
+  var cols = $('.cols.c3'); if(!cols) return;
+  var S = [['Ich','wasche','meine','mir','die','H\u00e4nde'], ['Ich','putze','meine','mir','die','Z\u00e4hne'], ['Sie','k\u00e4mmt','ihre','sich','die','Haare'], ['Er','bricht','sein','sich','das','Bein']];
+  var own = document.createElement('div'); own.className = 'own'; own.setAttribute('aria-hidden', 'true');
+  own.innerHTML = '<div class="own-row"></div><div class="own-dots">' + S.map(function(){ return '<i></i>'; }).join('') + '</div>';
+  cols.parentNode.insertBefore(own, cols);
+  var row = $('.own-row', own), dots = $$('.own-dots i', own), n = 0, timer = 0, vis = false, left = S.length;
+  function el(t, c, l){ var e = document.createElement('span'); if(c) e.className = c; e.textContent = t; if(l){ var m = document.createElement('em'); m.textContent = l; e.appendChild(m); } row.appendChild(e); return e; }
+  function draw(){
+    var s = S[n]; row.textContent = '';
+    dots.forEach(function(d, i){ d.classList.toggle('on', i === n); });
+    return {a:el(s[0]), v:el(s[1]), m:el(s[3], 'dat', 'Dativ'), d:el(s[4]), w:el(s[5])};
+  }
+  function run(){
+    clearTimeout(timer);
+    var s = S[n], e = draw(), R = row.getBoundingClientRect(), m = e.m.getBoundingClientRect(), d = e.d.getBoundingClientRect(), em = $('em', e.m);
+    var L = m.left - R.left, W = d.right - m.left, half = function(clip){
+      var o = document.createElement('span'); o.className = 'old'; o.textContent = s[2]; o.style.cssText = 'left:' + L + 'px;top:0;width:' + W + 'px;clip-path:' + clip;
+      var k = document.createElement('s'); o.appendChild(k); row.appendChild(o);
+      k.animate([{transform:'scaleX(0)'}, {transform:'scaleX(1)'}], {duration:360, delay:900, easing:IO, fill:'both'});
+      return o;
+    };
+    var l = half('inset(-10% 50% -10% -10%)'), r = half('inset(-10% -10% -10% 50%)'), T = 1650;
+    [[l, -1], [r, 1]].forEach(function(x){
+      x[0].animate([{transform:'none', opacity:1}, {transform:'translate(' + x[1]*10 + 'px,-4px) rotate(' + x[1]*3 + 'deg)', opacity:1, offset:.35, easing:'cubic-bezier(.5,0,.8,.5)'}, {transform:'translate(' + x[1]*26 + 'px,46px) rotate(' + x[1]*16 + 'deg)', opacity:0}], {duration:620, delay:T, fill:'both'}).onfinish = function(){ x[0].remove(); };
+    });
+    e.m.animate([{opacity:0, transform:'translateY(-44px)'}, {opacity:1, transform:'none'}], {duration:520, delay:T + 420, easing:EASE, fill:'backwards'});
+    e.d.animate([{opacity:0, transform:'scale(.6)'}, {opacity:1, transform:'none'}], {duration:420, delay:T + 760, easing:EASE, fill:'backwards'});
+    em.animate([{opacity:0, transform:'translateY(-6px)'}, {opacity:1, transform:'none'}], {duration:320, delay:T + 960, easing:EASE, fill:'backwards'});
+    timer = setTimeout(function(){ if(--left > 0 && vis){ n = (n + 1) % S.length; run(); } }, 5400);
+  }
+  draw();
+  if(!play) return;
+  new IntersectionObserver(function(es){ var v = es[0].isIntersecting; if(v && !vis && left > 0) run(); vis = v; }, {threshold:.7}).observe(own);
+  own.addEventListener('click', function(){ left = 1; n = (n + 1) % S.length; run(); });
+})();
+</script>
+<script data-polish>
+(function(){
+  var still = !window.matchMedia || matchMedia('(prefers-reduced-motion: reduce)').matches;
+  function $(s, r){ return (r || document).querySelector(s); }
+  function $$(s, r){ return Array.prototype.slice.call((r || document).querySelectorAll(s)); }
+
+  function hero(G){
+    var film = $('.film'); if(!film) return;
+    var f = $$('.xhand .fg'), order = [f.filter(function(e){ return e.classList.contains('arm'); })[0], f.filter(function(e){ return e.classList.contains('carp'); })[0]];
+    var t = G.timeline({defaults:{ease:'power3.out'}});
+    t.from(film, {y:-330, duration:.6, ease:'power2.out'}, 0)
+      .fromTo(film, {rotation:9}, {rotation:0, duration:1.5, ease:'elastic.out(1,.32)'}, .35)
+      .fromTo(film, {backgroundColor:'#DDF0E6'}, {backgroundColor:'#0B1518', duration:.09, repeat:2, yoyo:true, ease:'none'}, .5)
+      .from(order, {opacity:0, y:10, duration:.25, stagger:.08}, .62);
+    $$('.xhand .fg:not(.arm):not(.carp)').forEach(function(g, i){ t.from(g.children, {opacity:0, scale:.6, transformOrigin:'50% 100%', duration:.28, stagger:.07}, .78 + i*.07); });
+    t.from('.xl', {scaleX:0, opacity:0, transformOrigin:function(i){ return i === 1 ? '100% 50%' : '0% 50%'; }, duration:.3, stagger:.1}, 1.15).from('.hmeta b', {textContent:0, snap:{textContent:1}, duration:.7, ease:'power1.out'}, .5);
+    G.to('.xph', {yPercent:6, ease:'none', scrollTrigger:{trigger:'.hero', start:'top top', end:'bottom top', scrub:true}});
+    film.addEventListener('pointerdown', function(e){ var b = film.getBoundingClientRect(); G.timeline().to(film, {rotation:(e.clientX - b.left - b.width/2)/b.width*-16, duration:.16}).to(film, {rotation:0, duration:1.5, ease:'elastic.out(1,.28)'}); });
+  }
+
+  /* one tap per tooth; tooth 26 is the one */
+  function teeth(G){
+    var box = $('.mouthbox'), n = $('.cnt b', box || document), mir = $('.mirror', box || document); if(!box || !n) return;
+    var th = $$('.th', box), c = n.parentNode;
+    if(!G){ th[25].classList.add('hurt'); n.textContent = '26'; c.classList.add('hurt'); return; }
+    var P = th.map(function(t){ var m = t.getAttribute('transform').match(/translate\(([-\d.]+) ([-\d.]+)/); return [+m[1], +m[2]]; }), tl;
+    function run(){
+      var k = $('.mouth', box).clientWidth/300, w = 52*26/60;
+      if(tl) tl.kill(); th.forEach(function(t){ t.classList.remove('done', 'hurt'); }); c.classList.remove('hurt'); n.textContent = '0';
+      G.set(mir, {visibility:'visible', x:20 + P[0][0]*k - w, y:14 + P[0][1]*k - w - 60, opacity:0, rotation:0, transformOrigin:'26px 26px'});
+      tl = G.timeline();
+      for(var i = 0; i < 26; i++) (function(i){
+        var d = i < 3 ? .3 : i > 22 ? .32 : .13;
+        tl.to(mir, {x:20 + P[i][0]*k - w, y:14 + P[i][1]*k - w, opacity:1, duration:d, ease:'power1.inOut'})
+          .call(function(){ n.textContent = i + 1; if(i < 25) th[i].classList.add('done'); })
+          .fromTo(th[i].firstChild, {scale:1}, {scale:.82, duration:.06, yoyo:true, repeat:1, svgOrigin:'0 0'}, '<');
+      })(i);
+      tl.call(function(){ th[25].classList.add('hurt'); c.classList.add('hurt'); })
+        .to(th[25].firstChild, {scale:1.5, svgOrigin:'0 0', duration:.3, ease:'back.out(3)'}).to(th[25].firstChild, {scale:1.15, svgOrigin:'0 0', duration:.3})
+        .to(box, {x:7, duration:.05, repeat:7, yoyo:true, ease:'none'}, '<-.3').to(box, {x:0, duration:.1})
+        .to(mir, {y:'+=70', x:'+=40', opacity:0, rotation:24, duration:.45, ease:'power2.in'}, '<');
+    }
+    ScrollTrigger.create({trigger:box, start:'top 62%', once:true, onEnter:run}); box.addEventListener('click', run); box.style.cursor = 'pointer';
+  }
+
+  function init(){
+    var G = !still && window.gsap && window.ScrollTrigger ? window.gsap : null; if(G) G.registerPlugin(ScrollTrigger);
+    teeth(G); if(!G) return;
+    hero(G);
+    /* the beam develops the skeleton, top to bottom */
+    var b = $('.bones'); if(b) G.fromTo(b, {clipPath:'inset(0% 0% 100% 0%)'}, {clipPath:'inset(0% 0% 0% 0%)', duration:1.7, ease:'none', scrollTrigger:{trigger:'.bodywrap', start:'center bottom+=2%', once:true}});
+    var d = $('#detail'); if(d) $('#bodywrap').addEventListener('click', function(e){ if(!e.target.closest('.hot')) return; G.fromTo(d, {rotation:-1.6, y:16}, {rotation:0, y:0, duration:.5, ease:'back.out(2)', clearProps:'transform'}); G.from(d.firstChild, {scale:.8, transformOrigin:'0 50%', duration:.4, ease:'back.out(3)'}); });
+    /* umlauts jump out of the plurals */
+    ScrollTrigger.batch('#face .chip', {start:'top 88%', once:true, onEnter:function(es){ var u = []; es.forEach(function(e){ var x = $('.um', e); if(x) u.push(x); }); if(u.length) G.fromTo(u, {y:-26, scale:2.2}, {y:0, scale:1, duration:.7, delay:.45, stagger:.12, ease:'bounce.out'}); }});
+    /* mistakes are crossed out when they arrive */
+    $$('.trap .bad .d').forEach(function(t){ G.fromTo(t, {'--cut':'0%'}, {'--cut':'100%', duration:.5, delay:.35, ease:'power2.inOut', scrollTrigger:{trigger:t, start:'top 84%', once:true}}); });
+    if($('.steth')) G.fromTo('.steth img', {yPercent:-10}, {yPercent:2, ease:'none', scrollTrigger:{trigger:'.steth', start:'top bottom', end:'bottom top', scrub:true}});
+    var ps = $('#painsel'); if(ps) ps.addEventListener('click', function(e){ if(e.target.closest('button')) G.from('#painout .d', {x:-18, opacity:0, duration:.4, stagger:.08, ease:'power3.out'}); });
+  }
+  if(document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init); else init();
 })();
 </script>
 </body>

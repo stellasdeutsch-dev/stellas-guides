@@ -514,6 +514,154 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px}
 }
 </style>
 
+<style data-polish>
+/* phone first: a night station, a hanging split-flap board, paper tickets, wagons that swap places */
+:root{--ok:#1F7A43;--mute:#ABB0B0;--grain:url(../media/tx-grain.webp) 0 0/256px;--paper:url(../media/tx-paper.webp) 0 0/256px;--out:cubic-bezier(.22,1,.36,1);
+  --cream:#F1E8D4;--rail:#5B6166;--sh-3:0 2px 0 rgba(255,255,255,.05) inset,0 22px 22px -16px rgba(0,0,0,.85)}
+p,li{hyphens:manual;-webkit-hyphens:manual}
+body{background:var(--grain),var(--bg)}
+.dots{display:none}
+section{padding-block:36px}
+.h{line-height:1.24;font-size:clamp(28px,7.6vw,48px)}
+.h3{margin-top:34px}
+.lede{font-size:18px;line-height:1.45;margin-top:12px}
+.brand img{filter:invert(1) brightness(1.7)}
+.tclock,.tag{min-height:44px;display:inline-flex;align-items:center;font-size:16px;padding:0 12px}
+.z-board,.z-swap,.z-om,.z-date,.z-frac,.lane,.z-fp,.quiz,.cheat,.z-form,.z-num{background:var(--grain),var(--board)}
+.card,.memo,.vq,.z-mach{background:var(--grain),var(--panel)}
+.memo{background:var(--grain),var(--panel-2)}
+.btn{min-height:54px;font-size:16px;box-shadow:inset 0 -4px 0 rgba(0,0,0,.22)}
+.btn.ghost{border-width:2px}
+.btn,.z-ib,.z-rnd,.seg button,.vq .vo button,.qo button,.z-num,.say,.z-fpr{transition:translate .16s var(--out),scale .14s var(--out),background .15s,color .15s,border-color .15s}
+.btn:active,.z-ib:active,.z-rnd:active,.seg button:active,.vq .vo button:not(:disabled):active,.qo button:not(:disabled):active,.z-num:active,.say:active,.z-fpr:active{scale:.95}
+.say{position:relative;width:44px;height:44px}
+.say svg{width:18px;height:18px}
+.z-c{box-shadow:inset 0 -2px 0 rgba(0,0,0,.55),inset 0 1px 0 rgba(255,255,255,.08)}
+
+/* hero: the board hangs in the hall */
+.hero{padding-top:18px;padding-bottom:26px;overflow:hidden}
+.hall{position:absolute;left:0;right:0;top:0;height:264px;overflow:hidden;background:#000;border-bottom:4px solid var(--rail)}
+.hall img{width:100%;height:118%;object-fit:cover;object-position:46% 40%;opacity:.42}
+.hero .h1{font-size:clamp(31px,8.7vw,38px);line-height:1.16;position:relative;z-index:2}
+.hero .z-board{margin-top:34px;z-index:1;border:3px solid #33383C;border-radius:6px;padding:12px 12px 14px;transform-origin:50% -120px}
+.hero .z-board::before{content:"";position:absolute;left:14%;right:14%;bottom:100%;height:60px;border:solid #6B7176;border-width:0 5px;z-index:-1}
+.hero-low>div:last-child{display:flex;flex-direction:column}
+.hero .lede{margin-top:16px}
+.hero .cta-row{order:1;margin-top:16px;flex-wrap:nowrap}.hero .cta-row .btn{flex:1 1 auto;padding:0 12px}
+.hero .meta{order:2;margin-top:22px}
+.meta b,.meta small{font-size:16px}.meta small{font-size:14px;font-weight:600}
+.hcap{margin-top:12px}
+
+/* story: real tickets on the dark platform */
+.tks{gap:16px;margin-top:20px}
+.z-tk{background:var(--paper),var(--cream);color:#211C14;border:0;border-radius:6px;padding:14px 18px 18px;box-shadow:0 20px 18px -14px rgba(0,0,0,.9)}
+.z-tk:nth-child(odd){rotate:-.7deg}.z-tk:nth-child(even){rotate:.6deg}
+.z-tk::before,.z-tk::after{border:0;width:20px;height:20px;top:40px;background:#17191A}
+.z-tk::before{left:-10px;clip-path:none}.z-tk::after{right:-10px;clip-path:none}
+.z-tk .no{color:#5A4A2C;font-size:15px;border-bottom:2px dashed rgba(60,45,20,.4)}
+.z-tk .no .ic{color:#A5420F}
+.z-tk .de{color:#6B2C06}
+.z-tk.punch{background:var(--paper),var(--amber)}
+.z-tk.punch .de{color:inherit}
+.z-tk .quote,.z-tk.punch .quote{border-radius:4px;background:var(--grain),#14110D}
+.after{font-size:21px;margin-top:24px}
+
+/* timetable with the station clock */
+.route{padding-block:26px 36px}
+.route .wrap{display:grid;grid-template-columns:1fr auto;align-items:center;gap:0 14px}
+.stclock{width:92px;height:92px;border-radius:50%;overflow:hidden;border:5px solid #33383C;box-shadow:0 0 0 2px #6B7176,0 14px 14px -8px #000}
+.stclock img{width:100%;height:100%;object-fit:cover;transform:scale(1.62) translateY(9%)}
+.route .z-fp{grid-column:1/-1}
+.z-fpr{grid-template-columns:58px 1fr 46px;min-height:52px}.z-fph{grid-template-columns:58px 1fr 46px;font-size:14px}
+.z-fpr .gl{font-size:15px}
+
+/* cards never grow past the screen */
+.cards,.lanes,.z-forms,.vh,.tks{grid-template-columns:minmax(0,1fr)}
+.card>*,.ex>div{min-width:0}
+.card p b,.notes b,.z-omcap b,.z-dcap b{white-space:normal}
+.cards{gap:12px;margin-top:20px}
+.card{border-radius:8px;padding:16px 14px 14px}
+.card h3{font-size:20px}
+.ex span{font-size:16px}
+.lane .q{font-size:15px}.lane .ru{font-size:16px}
+.z-num .w{font-size:14px}
+.z-form small{font-size:16px}
+
+/* rule: two wagons, the last one goes first */
+.z-bh{font-size:14px}
+.z-swrow{flex-wrap:nowrap;align-items:flex-end;justify-content:center;gap:9px;min-height:170px;padding:0 0 30px;position:relative;margin:0 -14px;border-bottom:0}
+.z-swrow::before{content:"";position:absolute;left:0;right:0;bottom:14px;height:5px;background:var(--rail);box-shadow:0 5px 0 #2B2F32}
+.z-swrow::after{content:"";position:absolute;left:0;right:0;bottom:4px;height:6px;background:repeating-linear-gradient(90deg,#4A4037 0 10px,transparent 10px 24px)}
+.z-sw{position:relative;z-index:1;gap:7px;justify-items:center;background:var(--grain),#2C3236;border:2px solid #525A60;border-radius:9px 9px 4px 4px;padding:7px 5px 9px;min-width:62px;box-shadow:inset 0 -4px 0 rgba(0,0,0,.35)}
+.z-sw .z-flap{font-size:clamp(17px,4.75vw,20px);order:2;flex-wrap:nowrap;justify-content:center}
+.z-swap:not(.words) .z-sw .z-flap{font-size:40px}
+.z-sw em{order:1;font-size:13px}
+.z-sw::before,.z-sw::after{content:"";position:absolute;bottom:-12px;width:15px;height:15px;border-radius:50%;background:#15181A;border:3px solid #8A9196}
+.z-sw::before{left:9px}.z-sw::after{right:9px}
+.z-sw.u{border-color:#3E8F59}.z-sw.t{border-color:#A67518}
+.z-sw.und{min-width:0;border-style:solid;border-color:#7B8186}
+.z-swcap{font-size:16px;align-items:center}
+.z-swcap .say{margin-top:0}
+.notes{margin-top:16px}
+.z-ctl{display:grid;grid-template-columns:52px 1fr 1fr 52px}.z-ctl .z-in{grid-column:2/4;width:100%}.z-ctl .z-rnd,.z-ctl .z-yr{grid-column:span 2;justify-content:center;font-size:16px;padding:0 8px}.z-ib{width:52px}
+.z-legend,.z-dl{font-size:15px}
+.z-mword,.z-tt .ru{font-size:16px}
+.seg button{min-height:48px;min-width:48px;font-size:16px}
+#frBtns{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:5px}#frBtns button{padding:0;min-width:0}
+#dtDay{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:5px}#dtDay button{padding:0;min-width:0;font-size:15px}
+#dtCtx{display:grid;grid-template-columns:1fr 1fr}
+.z-fx span{font-size:16px}
+.z-bat{padding:8px;border:3px solid #3A4045;position:relative}
+.z-bat i{height:52px;box-shadow:inset 0 -4px 0 rgba(0,0,0,.3)}
+.slogan,.card.hot{background:var(--paper),var(--amber)}
+
+/* inspection: tickets get punched */
+.vq{border-radius:8px}
+.vq .vn,.vq .vs small{font-size:15px}
+.vq .vs u{min-width:3.4em}
+.vq:not(.done) .vs u,#qz:not(:has(.qnext)) .qq u{color:transparent}
+.vq .vo button{min-height:50px;font-size:16px;flex:1 1 auto}
+.vq .vx{font-size:16px}
+.vq .vstamp{font-size:15px;border-width:3px;padding:5px 9px}
+.hole{position:absolute;width:17px;height:17px;border-radius:50%;background:#17191A;box-shadow:inset 1px 2px 2px #000;right:22px;bottom:14px}
+.chad{position:absolute;width:15px;height:15px;border-radius:50%;background:#3A4147;right:23px;bottom:15px;z-index:3}
+.vid small{font-size:15px}
+.vid button{font-size:17px}
+.quiz{padding:18px 14px}
+.qn{font-size:15px}.qo button{min-height:58px;font-size:17px;border-width:2px}
+.qnext{width:100%}
+.cheat{padding:8px 14px}.cr b{font-size:15px}
+
+/* outro: numbers in the luggage */
+.outro{background:var(--grain),var(--board)}
+.outpic{height:230px;margin:-36px calc(var(--gut)*-1) 20px;overflow:hidden;clip-path:polygon(0 0,100% 0,100% 86%,0 100%)}
+.outpic img{width:100%;height:122%;object-fit:cover;object-position:60% 78%}
+footer{font-size:14px}
+
+@media (min-width:760px){
+  section{padding-block:60px}
+  .lede{font-size:21px}
+  .hero{padding-top:40px}
+  .hall{height:430px}
+  .hero .h1{font-size:clamp(52px,6vw,84px);line-height:1.08}
+  .hero .z-board{padding:20px 24px 22px;margin-top:44px}
+  .hero .z-board::before{height:110px}
+  .hero .cta-row .btn{flex:0 0 auto;padding:0 24px}
+  .tks,.vh,.lanes{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .cards{grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
+  .card{padding:20px 18px 18px}.card h3{font-size:23px}
+  .stclock{width:130px;height:130px}
+  .z-swrow{min-height:210px;gap:14px}
+  .z-sw{padding:10px 10px 12px}.z-sw .z-flap{font-size:38px}.z-swap:not(.words) .z-sw .z-flap{font-size:60px}.z-sw em{font-size:15px}
+  #dtCtx{display:flex}#dtDay{display:flex}#dtDay button{min-width:56px}#frBtns{display:flex}#frBtns button{min-width:72px}
+  .z-ctl{display:flex}.z-ctl .z-rnd,.z-ctl .z-yr{padding:0 16px}.z-ctl .z-in{width:9.2ch}
+  .qnext{width:auto}.vq .vo button{flex:0 0 auto}
+  .cheat{padding:22px 32px}
+  .outro .wrap{display:grid;grid-template-columns:1.1fr .9fr;column-gap:48px}.outro .wrap>*{grid-column:1}
+  .outpic{grid-column:2!important;grid-row:1/6;margin:0;height:100%;min-height:360px;clip-path:polygon(8% 0,100% 0,100% 100%,0 100%);border-radius:6px}
+}
+@media (min-width:1100px){.cards.c3{grid-template-columns:repeat(3,minmax(0,1fr))}.z-forms{grid-template-columns:repeat(2,minmax(0,1fr))}.hero-low{margin-top:44px}.hero .z-board{margin-top:0}.hero-low{grid-template-columns:1.35fr 1fr}.hall{height:404px}.hero-low>div:last-child{padding-top:62px}.hero .lede{margin-top:0}}
+</style>
 </head>
 <body>
 
@@ -574,6 +722,7 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px}
 
 <!-- HERO -->
 <section class="hero">
+  <div class="hall" aria-hidden="true"><img src="../media/hall.webp" alt="" width="900" height="563" decoding="async"></div>
   <div class="wrap hero-grid">
     <div>
       <h1 class="h1"><span class="ln"><span>Числительные,</span></span> <span class="ln"><span>или как я&nbsp;пришёл</span></span> <span class="ln"><span>на&nbsp;<span class="lit">9&nbsp;дней</span> раньше</span></span></h1>
@@ -645,6 +794,7 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px}
 <section class="route" id="route">
   <div class="wrap">
     <h2 class="h">Расписание: двенадцать остановок</h2>
+    <div class="stclock" aria-hidden="true"><img src="../media/clock.webp" alt="" width="320" height="320" loading="lazy" decoding="async"></div>
     <nav class="z-fp" aria-label="Разделы">
       <div class="z-fph" aria-hidden="true"><span>Zeit</span><span>Ziel</span><span>Gleis</span></div>
       <div class="z-fph z-fph2" aria-hidden="true"><span>Zeit</span><span>Ziel</span><span>Gleis</span></div>
@@ -935,11 +1085,11 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px}
       <div class="rows">
         <div class="cr"><svg class="ic"><use href="#i-tally"/></svg><b>Wie viel?</b><span lang="de"><i>drei</i> Bücher</span></div>
         <div class="cr"><svg class="ic"><use href="#i-podium"/></svg><b>Der wievielte?</b><span lang="de">der <i>dritte</i> Tag</span></div>
-        <div class="cr"><svg class="ic"><use href="#i-swap"/></svg><b>21</b><span lang="de"><em>ein</em> + und + <i>zwanzig</i>, слитно</span></div>
+        <div class="cr"><svg class="ic"><use href="#i-swap"/></svg><b>21</b><span><span lang="de"><em>ein</em> + und + <i>zwanzig</i></span>, слитно</span></div>
         <div class="cr"><svg class="ic"><use href="#i-alert"/></svg><b>Подвохи</b><span lang="de">sechzehn, siebzig, dreißig, eins / ein</span></div>
         <div class="cr"><svg class="ic"><use href="#i-hourglass"/></svg><b>Годы</b><span lang="de">1989 <i>neunzehnhundert</i>… / 2026 <i>zweitausend</i>…</span></div>
-        <div class="cr"><svg class="ic"><use href="#i-stack"/></svg><b>Миллион</b><span lang="de">eine Million, zwei Millionen. Отдельно</span></div>
-        <div class="cr"><svg class="ic"><use href="#i-medal"/></svg><b>Порядковые</b><span lang="de">1–19 + <em>te</em>, с 20 + <em>ste</em>. erste, dritte, siebte, achte</span></div>
+        <div class="cr"><svg class="ic"><use href="#i-stack"/></svg><b>Миллион</b><span><span lang="de">eine Million, zwei Millionen</span>. Отдельно</span></div>
+        <div class="cr"><svg class="ic"><use href="#i-medal"/></svg><b>Порядковые</b><span>1–19 + <em>te</em>, с 20 + <em>ste</em>. <span lang="de">erste, dritte, siebte, achte</span></span></div>
         <div class="cr"><svg class="ic"><use href="#i-calendar"/></svg><b>Даты</b><span lang="de">der dritt<em>e</em> Mai / am, im, zum, den dritt<em>en</em></span></div>
         <div class="cr"><svg class="ic"><use href="#i-pie"/></svg><b>Дроби</b><span lang="de">halb, die Hälfte, Drittel (<i><span class="nw">-tel</span></i>), Zwanzigstel (<i><span class="nw">-stel</span></i>)</span></div>
         <div class="cr"><svg class="ic"><use href="#i-comma"/></svg><b>Komma</b><span lang="de">3,14 = drei Komma eins vier</span></div>
@@ -952,6 +1102,7 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px}
 
 <section class="outro">
   <div class="wrap">
+    <div class="outpic" aria-hidden="true"><img src="../media/cases.webp" alt="" width="560" height="700" loading="lazy" decoding="async"></div>
     <h2 class="h">Посадка окончена, числа <span class="lit">в багаже</span></h2>
     <p class="lede">Вернись через три дня и пройди тест снова. Повтор держит дольше новой&nbsp;темы.</p>
     <p class="aph">Немец читает число с хвоста, а дату с точки. Услышал und, переверни цифры. Увидел точку, добавь окончание.</p>
@@ -1416,5 +1567,61 @@ function zInit(){
 if(document.readyState === 'loading') document.addEventListener('DOMContentLoaded', zInit); else zInit();
 </script>
 
+<script data-polish>
+(function(){
+  function run(){
+    var g = window.gsap, ST = window.ScrollTrigger, reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+    var $ = function(s, r){ return (r || document).querySelector(s); }, $$ = function(s, r){ return [].slice.call((r || document).querySelectorAll(s)); };
+
+    /* inspection: a solved ticket gets a punched hole */
+    var vh = $('#vh');
+    vh && vh.addEventListener('click', function(e){
+      var c = e.target.closest('.vq'); if(!c || !c.classList.contains('done') || $('.hole', c)) return;
+      var h = document.createElement('i'); h.className = 'hole'; c.appendChild(h); if(!g || reduce) return;
+      var p = document.createElement('i'); p.className = 'chad'; c.appendChild(p);
+      g.timeline({onComplete:function(){ p.remove(); }}).fromTo(c, {y:0}, {y:5, duration:.07, yoyo:true, repeat:1, delay:.12}).from(h, {scale:0, duration:.1}, .12)
+        .to(p, {y:70, x:18, rotation:220, duration:.75, ease:'power2.in'}, .2).to(p, {opacity:0, duration:.15}, .8);
+    });
+    if(!g || reduce) return;
+
+    /* first screen: the board swings in from the ceiling */
+    var board = $('.hero .z-board');
+    if(board) g.timeline().fromTo(board, {rotation:-7}, {rotation:0, duration:2.4, ease:'elastic.out(1,.28)'}, .45);
+    if(ST){
+      if($('.hall img')) g.fromTo('.hall img', {yPercent:0, scale:1.06}, {yPercent:-14, scale:1.06, ease:'none', scrollTrigger:{trigger:'.hero', start:'top top', end:'bottom top', scrub:true}});
+      if($('.outpic img')) g.fromTo('.outpic img', {yPercent:-16}, {yPercent:0, ease:'none', scrollTrigger:{trigger:'.outpic', start:'top bottom', end:'bottom top', scrub:true}});
+      if($('.stclock')) g.from('.stclock', {rotation:-90, scale:.6, duration:1, ease:'back.out(1.7)', scrollTrigger:{trigger:'.stclock', start:'top 88%', once:true}});
+    }
+
+    /* rule: the ones leave the tail, go over the top and couple in front */
+    (function(){
+      var box = $('#swap'); if(!box) return; var T = $('#swT'), U = $('#swU'), A = $('#swUnd'), tl, was = box.classList.contains('words');
+      new MutationObserver(function(){
+        var now = box.classList.contains('words'); if(now === was) return; was = now; if(tl) tl.progress(1);
+        if(!now){ g.killTweensOf([T, U, A]); g.set([T, U, A], {x:0, y:0, rotation:0, scale:1});
+          tl = g.timeline().fromTo([T, U], {x:-(box.clientWidth)}, {x:0, duration:.85, ease:'power3.out', stagger:.03}).to([T, U], {x:-5, duration:.09, yoyo:true, repeat:1}); return; }
+        var at = function(e){ var w = g.getTweensOf(e)[0]; return w && w.vars.startAt ? +w.vars.startAt.x || 0 : 0; }, ux = at(U), tx = at(T); g.killTweensOf([T, U, A]); g.set(U, {x:ux, y:0}); g.set(T, {x:tx, y:0}); g.set(A, {x:0, y:-120, scale:1, opacity:0});
+        tl = g.timeline()
+          .fromTo(A, {scale:.8}, {scale:1, duration:.24, ease:'power2.in', immediateRender:false}, .42).fromTo(U, {x:ux, y:0}, {x:ux + 12, y:0, duration:.12, ease:'power2.out'}, 0)
+          .to(U, {keyframes:[{y:-86, rotation:-9, duration:.24, ease:'power2.out'}, {y:0, rotation:0, duration:.26, ease:'power2.in'}]}, .12).to(U, {x:0, duration:.5, ease:'power1.inOut'}, .12)
+          .fromTo(T, {x:tx, y:0}, {x:0, y:0, duration:.42, ease:'power2.inOut'}, .16)
+          .to(A, {opacity:1, duration:.08}, .42).to(A, {y:0, duration:.24, ease:'power2.in'}, .42)
+          .fromTo([U, A, T], {y:0}, {y:3, duration:.06, yoyo:true, repeat:1, immediateRender:false}, .67)
+          .fromTo([U, A, T], {x:0}, {keyframes:[{x:7, duration:.12}, {x:0, duration:.6, ease:'elastic.out(1,.4)'}], stagger:.05, immediateRender:false}, 1.35);
+      }).observe(box, {attributes:true, attributeFilter:['class']});
+    })();
+
+    /* test: the answer rattles into the gap like a flap */
+    var qz = $('#qz'), AZ = 'abdeghiklmnorstuwz';
+    qz && qz.addEventListener('click', function(e){
+      var b = e.target.closest('.qo button'), u; if(!b) return; u = $('#blank', qz); if(!u) return; var end = u.textContent, n = 0;
+      (function step(){ if(!u.isConnected) return; if(n++ < 6){ u.textContent = end.split('').map(function(c, i){ return i < n * end.length / 7 - 1 || c === '\u00ad' ? c : AZ[Math.random() * AZ.length | 0]; }).join(''); setTimeout(step, 60); } else u.textContent = end; })();
+      g.fromTo(u, {rotationX:-70}, {rotationX:0, duration:.5, ease:'back.out(2)', clearProps:'transform'});
+      if(b.classList.contains('bad')) g.fromTo(b, {x:-8}, {x:0, duration:.5, ease:'elastic.out(1.2,.2)', clearProps:'transform'});
+    });
+  }
+  if(document.readyState === 'loading') document.addEventListener('DOMContentLoaded', run); else run();
+})();
+</script>
 </body>
 </html>

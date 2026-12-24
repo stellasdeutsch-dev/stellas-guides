@@ -4,18 +4,18 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#1a1c1b">
-<meta name="description" content="Indefinite pronouns in German (man, jemand, jeder, einer, alle, viele…): a human explanation, animations, audio and trainers. A lesson with no ads.">
+<meta name="description" content="Indefinite pronouns in German (man, jemand, jeder, einer, alle, viele…): explained like a human, with animations, audio and drills. An ad-free lesson.">
 <meta property="og:type" content="website">
 <meta property="og:title" content="Jemand, man und Co.: indefinite pronouns">
-<meta property="og:description" content="man, jemand, jeder and 7 more words: an explanation, animations, a quiz and a trainer.">
+<meta property="og:description" content="man, jemand, jeder and 7 more words: explanation, animations, a test and a drill.">
+<meta property="og:url" content="https://stellasdeutsch-dev.github.io/indefinitpronomen-lesson/">
 <meta property="og:image" content="https://stellasdeutsch-dev.github.io/indefinitpronomen-lesson/media/og.jpg">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="media/favicon.png">
+<script defer src="assets/gsap-bundle.min.js"></script>
 <link rel="apple-touch-icon" href="media/favicon.png">
 <title>Jemand, man und Co.</title>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Onest:wght@400;600;800&display=swap">
+<link rel="stylesheet" href="../_fonts/61f49c415f.css">
 <style>
 :root{
   color-scheme: dark;
@@ -742,6 +742,128 @@ input[type=range]:hover{opacity:.85}
 .rule:hover,.tip:hover{box-shadow:0 0 0 2px #cfd8d3}
 .warn:hover{box-shadow:0 0 0 2px #f3c677}
 </style>
+<style data-polish>
+/* --- layout fixes --- */
+p,li{hyphens:manual;-webkit-hyphens:manual}
+.lines .row.on{transform:none}
+.lines .row .k,.pc .kind,.plex .card .k,.spec .txt .k,.morph .case{letter-spacing:.1em}
+.say,.steps-btns button,.replay{min-height:44px}
+.demo,.decl .opt,.btn.pulse::after{animation:none}
+.builder{grid-template-columns:minmax(0,1fr)}
+.builder>*,.bsteps{min-width:0}
+.dtab{min-width:0}
+/* the endings of jemand are letters, not quiz buttons */
+.decl .opt{display:inline;padding:0;border:0;border-radius:0;background:none;font-size:inherit;color:#1f6b49}
+@media (max-width:480px){
+  .seg{display:flex;flex-wrap:nowrap}
+  .seg button{flex:1 1 auto;justify-content:center;padding:11px 8px;font-size:14px;white-space:nowrap;min-height:44px}
+}
+/* dots sit under their own labels */
+.track button:first-of-type::before{left:0}
+.track button:last-of-type::before{left:100%}
+
+/* --- jeder table: the start letter leaves, the ending waits --- */
+.dtab td{overflow:hidden}
+.dtab .px,.dtab .en{transition:none}
+.dtab td.swap .px{transform:translateY(1.5em) rotate(24deg);opacity:0;transition:transform .24s cubic-bezier(.5,0,.8,.5),opacity .24s}
+.dtab td.swap .en{transform:none;opacity:1}
+.dtab td{cursor:pointer}
+.dtab td.cs{cursor:default;overflow:visible}
+.opt.ok{animation:okpop .42s cubic-bezier(.22,1,.36,1)}
+@keyframes okpop{40%{transform:scale(1.05)}}
+
+/* --- wide screen --- */
+@media (min-width:980px){.builder{grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr)}}
+@media (min-width:1000px){
+  #man>.sheet{display:grid;grid-template-columns:1fr 1fr;column-gap:64px}
+  #man>.sheet>*{grid-column:1/-1}
+  #man>.sheet>.head{grid-column:1;margin-bottom:0}
+  #man>.sheet>.prose{grid-column:2}
+  .pc:first-child{grid-column:1/-1;padding:30px 32px}
+  .pc:first-child .w{font-size:var(--fs-7)}
+  .pc:first-child .ex{font-size:var(--fs-4)}
+  .rule{display:flex;flex-direction:column;align-items:stretch}
+  .rule>.num,.rule>.seg{align-self:flex-start}
+  .rule .conj{flex:1;grid-auto-rows:1fr}
+  .rule .conj .cr{padding:12px 20px}
+}
+/* the open step changes, the table below stays put */
+@media (max-width:979px){.bsteps{min-height:336px;align-content:start}}
+/* == phone first == */
+:root{--cc:linear-gradient(rgba(26,28,27,.45),rgba(26,28,27,.45)),url(media/tx-concrete.webp) 0 0/320px;--pc:linear-gradient(rgba(38,41,39,.5),rgba(38,41,39,.5)),url(media/tx-concrete.webp) 0 0/320px;--pp:url(media/tx-paper.webp) 0 0/300px;--pw:linear-gradient(rgba(255,255,255,.62),rgba(255,255,255,.62)),url(media/tx-paper.webp) 0 0/300px;--pm:linear-gradient(rgba(166,220,193,.5),rgba(166,220,193,.5)),url(media/tx-paper.webp) 0 0/300px;--py:linear-gradient(rgba(255,243,184,.5),rgba(255,243,184,.5)),url(media/tx-paper.webp) 0 0/300px;--note:#FFF3B8;--mag:radial-gradient(circle at 36% 30%,#F0B59A 0 18%,#CE8766 40%,#A9623F 74%,transparent 75%);--out:cubic-bezier(.22,1,.36,1)}
+body{background:var(--cc),var(--bg)}body::before,.hero-canvas,.stone{display:none}
+.sheet{background:var(--pw),#fff;border-radius:26px;box-shadow:0 26px 34px -26px #000}
+.stage,.qty,.spec,.plex .card,.demo,.cmp-panel{background:var(--pc),var(--panel)}
+.btn{min-height:60px;border-radius:16px;background:var(--pm),var(--mint);box-shadow:0 5px 0 #5E9A7C,0 20px 20px -14px #000}
+.btn:hover{background:var(--pp),var(--mint-2)}.btn:active{transform:translateY(4px);box-shadow:0 1px 0 #5E9A7C}
+.btn-sm{min-height:46px;box-shadow:0 3px 0 #5E9A7C}
+.say,.steps-btns button,.replay,.seg button{min-height:48px;font-size:15px}
+.say:active,.seg button:active,.steps-btns button:active,.opt:active{transform:scale(.96)}
+.chip,.tile span,.pc .ru,.pc .kind,.msg small,.demo-tag,.row .k,.txt .k{font-size:14px;letter-spacing:.05em}
+.msg .tr,.pc .ext,.pola .r,.note{font-size:16px}
+
+/* first screen: the shared fridge, the sentence hangs on it under a magnet */
+.hero{padding-block:22px 34px}
+.hero-grid{display:flex;flex-direction:column;align-items:stretch;gap:0}
+.hero-grid>div:first-child{display:contents}
+.hero h1{order:1;font-size:clamp(36px,10.4vw,92px)}
+.demo-wrap{order:2;margin:18px calc(var(--gutter)*-1) 0;height:432px;padding:0;overflow:hidden;clip-path:polygon(0 14px,100% 0,100% calc(100% - 14px),0 100%);background:#8FD9B8}
+.hero .ctas{order:3;margin-top:20px;gap:6px;flex-direction:column;align-items:stretch}.hero .btn-ghost{justify-content:center;min-height:48px;border:0}
+.hero .dash{order:4;margin-top:16px}.hero .chips{order:5;margin-top:20px}.hero .tiles{order:6;margin-top:16px;max-width:none}
+.frid{position:absolute;left:-52px;top:-14px;width:640px;max-width:none;height:auto}
+.demo{position:absolute;z-index:3;left:20px;right:34px;bottom:34px;margin:0;width:auto;max-width:none;padding:34px 18px 16px;border:0;border-radius:3px 3px 3px 22px;background:var(--py),var(--note);color:#26281F;rotate:-1.8deg;box-shadow:0 1px 0 rgba(255,255,255,.8) inset,0 22px 18px -10px rgba(10,50,34,.55),0 3px 4px rgba(10,50,34,.3);transform-origin:50% 0}
+.demo::before{content:"";position:absolute;left:50%;top:-14px;width:38px;height:38px;margin-left:-19px;border:0;border-radius:50%;background:var(--mag);filter:drop-shadow(0 6px 4px rgba(0,30,18,.5));opacity:1;inset:auto auto auto 50%;top:-14px}
+.demo::after{content:none}
+.demo-top{margin-bottom:12px}.demo-tag{background:rgba(40,60,45,.11);color:#26523C;font-size:14px}
+.demo .dots i{background:rgba(40,60,45,.22)}.demo .dots i:first-child{background:#2B7A57}
+.demo-de{font-size:26px;line-height:1.2;min-height:2.45em}.demo-de .pr{color:#1F6B49;text-decoration:underline;text-decoration-thickness:3px;text-underline-offset:5px;text-decoration-color:#E58F6B}
+.demo-ru{color:#4C5145;font-size:17px;min-height:2.9em}
+.demo-foot{margin-top:6px}.demo .say{background:#26281F;color:#fff}.demo .prog i{background:rgba(40,60,45,.2)}.demo .prog i.on{background:#2B7A57}
+.tile{border-radius:14px}.tile.mint,.chip.mint{background:var(--pm),var(--mint)}
+
+/* the yoghurt that somebody ate */
+.cup{display:block;width:100%;max-width:330px;height:auto;margin:22px auto 0;overflow:visible}
+.sheet .prose p{font-size:18px}
+.chat{border-radius:20px;box-shadow:0 20px 24px -20px rgba(0,0,0,.6)}
+.msg{font-size:18px}
+
+/* the name goes, the window steams up */
+.who{border-radius:18px;isolation:isolate}
+.who::after{content:"";position:absolute;inset:0;z-index:1;background:url(media/glass.webp) 50% 50%/cover;opacity:0;transition:opacity 1s var(--out);mix-blend-mode:screen}
+.who[data-s="2"]::after{opacity:.62}.who[data-s="3"]::after{opacity:.95}
+.who .q,.who .name{z-index:2}.who .q{font-size:170px;text-shadow:0 10px 0 rgba(0,0,0,.35)}
+.who[data-s="2"] .face{filter:blur(9px)}.who[data-s="3"] .face{filter:blur(16px) brightness(.55)}
+.lines .row{border-radius:14px}.row .v{font-size:19px}.row .t{font-size:16px}
+
+/* ten notes under ten magnets */
+.cards{gap:34px 14px!important;margin-top:40px}
+.pc{border-radius:4px 4px 4px 24px;padding:30px 20px 20px;box-shadow:0 20px 18px -14px rgba(0,0,0,.5)}
+.pc:not(.mint){background:var(--pp),#232826}
+.pc.mint{background:var(--pm),var(--mint)}
+.pc::before{opacity:1!important;inset:auto;content:"";position:absolute;left:50%;top:-16px;width:34px;height:34px;margin-left:-17px;border-radius:50%;background:var(--mag);filter:drop-shadow(0 5px 3px rgba(0,0,0,.45))}
+.pc .w{font-size:32px}.pc .ex{font-size:19px}
+.pc:nth-child(3n+1){rotate:-.8deg}.pc:nth-child(3n+2){rotate:.7deg}
+.pola{border-radius:4px;padding:9px 9px 14px;background:var(--pp),#2B302D}.pola .d{font-size:18px}.pola img{border-radius:2px}
+.cr,.plex .card,.opt{border-radius:14px}
+.opt{min-height:60px}
+@media (max-width:359px){.demo{right:20px}.demo-de{font-size:23px}}
+@media (min-width:640px) and (max-width:959px){.demo-wrap{height:560px}.frid{width:900px;left:-60px}.demo{left:16%;right:16%}}
+@media (min-width:960px){
+  .hero{padding-block:44px 70px}
+  .hero-grid{display:grid;grid-template-columns:1.02fr 1fr;gap:54px;align-items:center}.hero-grid>div:first-child{display:block}
+  .hero h1{font-size:clamp(56px,5.5vw,82px)}
+  .demo-wrap{margin:0 calc((100vw - min(100vw,1240px))/-2 - var(--gutter)) 0 0;height:660px;clip-path:polygon(7% 0,100% 0,100% 100%,0 100%)}
+  .frid{width:max(118%,820px);left:-20px;top:-10px}
+  .demo{left:15%;right:auto;width:440px;bottom:64px;padding:44px 28px 24px}.demo-de{font-size:32px}
+  .hero .ctas{flex-direction:row;align-items:center;gap:22px}.hero .tiles{max-width:460px}
+  .cards{gap:44px 22px!important}
+}
+.pc{overflow:visible}
+.pc .kind{top:auto;bottom:34px}
+.msg.wait{display:block;visibility:hidden}
+.typing.on{height:32px;margin-bottom:calc(-32px - var(--mg,10px));position:relative;z-index:2}
+/* == end phone first == */
+</style>
 </head>
 <body>
 
@@ -787,24 +909,25 @@ input[type=range]:hover{opacity:.85}
   <div class="wrap hero-grid">
     <div>
       <h1><span class="ln"><span>Indefinite</span></span> <span class="ln"><span class="m">pronouns</span></span></h1>
-      <p class="dash">for when you don't know who exactly, how many exactly, or whether it's worth getting specific at all</p>
+      <p class="dash">for when you don't know who exactly, how many exactly, or whether to be exact at all</p>
       <div class="chips">
-        <span class="chip"><svg><use href="#pin"/></svg>Stellas guide · A2–B1</span> <span class="chip mint">15 minutes and the topic is closed</span>
+        <span class="chip"><svg><use href="#pin"/></svg>Stellas guide · A2–B1</span> <span class="chip mint">15 minutes and it's done</span>
       </div>
       <div class="tiles">
-        <div class="tile"><b>man, jemand, jeder</b><span>and seven more of the gang</span></div>
+        <div class="tile"><b>man, jemand, jeder</b><span>and seven more friends</span></div>
         <div class="tile mint"><span class="big">10</span><span>words for every occasion</span></div>
       </div>
       <div class="ctas">
-        <a class="btn pulse" href="#prolog">Start the topic <span class="tri"></span></a> <a class="btn-ghost" href="#practice">Straight to practice →</a>
+        <a class="btn pulse" href="#prolog">Start the guide <span class="tri"></span></a> <a class="btn-ghost" href="#practice">Straight to practice →</a>
       </div>
     </div>
 
     <div class="demo-wrap">
+      <img class="frid" src="media/fridge.webp" alt="" aria-hidden="true" width="860" height="775" decoding="async" fetchpriority="high">
       <div class="demo" aria-live="polite">
-        <div class="demo-top"><div class="dots"><i></i><i></i><i></i></div><span class="demo-tag" id="demoTag">man · everyone and no one</span></div>
+        <div class="demo-top"><div class="dots"><i></i><i></i><i></i></div><span class="demo-tag" id="demoTag">man · all and no one</span></div>
         <div class="demo-de" id="demoDe"><span class="pr">Man</span> sagt, dass es morgen regnet.</div>
-        <div class="demo-ru" id="demoRu">They say it's going to rain tomorrow.</div>
+        <div class="demo-ru" id="demoRu">They say it'll rain tomorrow.</div>
         <div class="demo-foot">
           <button class="say" id="demoSay" type="button"><svg><use href="#spk"/></svg>Hören</button>
           <div class="prog" id="demoProg"><i class="on"></i><i></i><i></i><i></i><i></i></div>
@@ -824,14 +947,25 @@ input[type=range]:hover{opacity:.85}
     <div class="pro-grid">
       <div>
         <h2>Someone ate my <span class="m">yogurt</span></h2>
+        <svg class="cup" viewBox="0 0 330 190" aria-hidden="true">
+          <defs><clipPath id="cupIn"><path d="M112 50H218L206 158Q205 166 197 166H133Q125 166 124 158Z"/></clipPath></defs>
+          <ellipse cx="165" cy="173" rx="150" ry="9" fill="#1B1D1C" opacity=".12"/><rect x="8" y="166" width="314" height="8" rx="4" fill="#BFD8CB"/>
+          <g class="spoon"><path d="M262 166L292 62" stroke="#9AA5A0" stroke-width="7" stroke-linecap="round"/><ellipse cx="297" cy="45" rx="13" ry="20" transform="rotate(16 297 45)" fill="#B6C0BB"/><ellipse cx="294" cy="42" rx="6" ry="11" transform="rotate(16 294 42)" fill="#DCE3DF"/></g>
+          <path d="M106 44H224L210 160Q209 171 198 171H132Q121 171 120 160Z" fill="#EAF6F0"/>
+          <g clip-path="url(#cupIn)"><g class="lvl"><rect x="100" y="60" width="130" height="130" fill="#F6B9C6"/><path d="M100 60Q116 50 132 60T165 60T198 60T232 60V72H100Z" fill="#FCDCE3"/><circle cx="140" cy="94" r="6" fill="#D9566F"/><circle cx="184" cy="116" r="7" fill="#D9566F"/><circle cx="150" cy="142" r="5" fill="#D9566F"/></g></g>
+          <path d="M106 44H224L210 160Q209 171 198 171H132Q121 171 120 160Z" fill="none" stroke="#1B1D1C" stroke-width="3.4" stroke-linejoin="round"/>
+          <g class="tagl"><path d="M126 86L206 82L204 124L130 127Z" fill="#fff" stroke="#1B1D1C" stroke-width="2.6"/><text x="167" y="112" text-anchor="middle" font-family="Onest,sans-serif" font-weight="800" font-size="22" fill="#1B1D1C" transform="rotate(-3 167 106)">MEIN!</text></g>
+          <g class="lid"><path d="M98 44Q98 36 106 36H224Q232 36 232 44T224 51H106Q98 51 98 44Z" fill="#A6DCC1" stroke="#1B1D1C" stroke-width="3"/><path d="M224 42L250 34L244 50Z" fill="#A6DCC1" stroke="#1B1D1C" stroke-width="3" stroke-linejoin="round"/></g>
+          <g class="qs" fill="#2B7A57" font-family="Onest,sans-serif" font-weight="800"><text x="40" y="92" font-size="50">?</text><text x="72" y="140" font-size="34">?</text></g>
+        </svg>
         <div class="prose" style="margin-top:26px">
-          <p>The shared fridge in a WG. The shelf is labeled. The yogurt is gone.</p>
-          <p>Who? No idea. There's no evidence. You don't want a scene.</p>
+          <p>A shared fridge in a WG. The shelf is labeled. The yogurt is gone.</p>
+          <p>Who? No idea. There's no proof. You don't want a scene.</p>
           <p>So this goes out to the group chat: <em class="de">Hat jemand meinen Joghurt gegessen?</em></p>
-          <p class="one">That's it. You've just used an indefinite pronoun.</p>
-          <p>And perfectly, too: nobody was accused, but everybody got the message 🌚</p>
-          <p><strong>Indefinitpronomen</strong>: these are words for when you don't need specifics. You don't know who. You don't want to say who. Or you're just too lazy to count.</p>
-          <p>Sounds trivial. But without them you can't say “they say that…,” or “everyone knows,” or “some people didn't get it.” And that's half of all conversations at the Jobcenter, at work and in the doctor's waiting room.</p>
+          <p class="one">Done. You just used an indefinite pronoun.</p>
+          <p>And used it perfectly: no one was accused, but everyone got the message 🌚</p>
+          <p><strong>Indefinitpronomen</strong>: words for when you don't need specifics. You don't know who. You don't want to say who. Or you just can't be bothered to count.</p>
+          <p>Sounds trivial. But without them you can't say “they say that…”, or “everyone knows”, or “some didn't get it”. And that's half of all conversations at the Jobcenter, at work and in the doctor's waiting room.</p>
         </div>
       </div>
       <div>
@@ -840,13 +974,13 @@ input[type=range]:hover{opacity:.85}
           <div class="msgs" id="msgs">
             <div class="msg me"><small>You</small>Hat <span class="pr">jemand</span> meinen Joghurt gegessen? 😤<span class="tr">Did someone eat my yogurt?</span></div>
             <div class="msg"><small>Lena</small>Ich nicht!<span class="tr">Not me!</span></div>
-            <div class="msg"><small>Tom</small>Ich auch nicht. <span class="pr">Man</span> isst keine fremden Sachen.<span class="tr">Me neither. You don't eat other people's food.</span></div>
+            <div class="msg"><small>Tom</small>Ich auch nicht. <span class="pr">Man</span> isst keine fremden Sachen.<span class="tr">Me neither. You don't eat other people's stuff.</span></div>
             <div class="msg"><small>Mia</small><span class="pr">Einer</span> von uns lügt 🌚<span class="tr">One of us is lying.</span></div>
             <div class="msg me"><span class="pr">Alle</span> sind verdächtig.<span class="tr">Everyone's a suspect.</span></div>
             <div class="typing" id="typing"><i></i><i></i><i></i></div>
           </div>
         </div>
-        <button class="replay" id="replay" type="button">↻ Replay the chat</button>
+        <button class="replay" id="replay" type="button">↻ Play the chat again</button>
       </div>
     </div>
   </div>
@@ -874,8 +1008,8 @@ input[type=range]:hover{opacity:.85}
       <div>
         <div class="lines">
           <div class="row on" data-r="1"><span class="k">Step 1 · A specific person</span><span class="v">Frau Schmidt hat angerufen.</span><span class="t">Ms. Schmidt called.</span></div>
-          <div class="row" data-r="2"><span class="k">Step 2 · No name</span><span class="v"><span class="blurword" style="filter:blur(6px)">Frau Schmidt</span> hat angerufen.</span><span class="t">…called. But who, actually?</span></div>
-          <div class="row" data-r="3"><span class="k">Step 3 · Put in a pronoun</span><span class="v"><span class="m">Jemand</span> hat angerufen.</span><span class="t">Someone called. Done.</span></div>
+          <div class="row" data-r="2"><span class="k">Step 2 · No name</span><span class="v"><span class="blurword" style="filter:blur(6px)">Frau Schmidt</span> hat angerufen.</span><span class="t">… called. But who, actually?</span></div>
+          <div class="row" data-r="3"><span class="k">Step 3 · Add a pronoun</span><span class="v"><span class="m">Jemand</span> hat angerufen.</span><span class="t">Someone called. Done.</span></div>
         </div>
         <div class="steps-btns" role="tablist" aria-label="Steps">
           <button type="button" role="tab" aria-selected="true" data-s="1"><b>1</b>Specific</button>
@@ -883,7 +1017,7 @@ input[type=range]:hover{opacity:.85}
           <button type="button" role="tab" aria-selected="false" data-s="3"><b>3</b>jemand</button>
         </div>
         <div class="bar"><i id="blurBar"></i></div>
-        <p class="note">Same story with amounts. If you don't want to count, say <b class="m">viele</b>. If you can't be bothered to be precise: <b class="m">einige</b>. Germans don't count either, by the way.</p>
+        <p class="note">Same story with amounts. Don't want to count? Say <b class="m">viele</b>. Can't be bothered to be exact? <b class="m">einige</b>. Germans don't count either, by the way.</p>
       </div>
     </div>
   </div>
@@ -893,7 +1027,7 @@ input[type=range]:hover{opacity:.85}
 <section class="scrub" id="scrub">
   <div class="pin wrap">
     <h2>From Frau Schmidt to <span class="m">man</span></h2>
-    <p class="lead">Scroll down: with every step we know less and less about the person.</p>
+    <p class="lead">Scroll down: with every step we know less about the person.</p>
     <div class="spec">
       <div>
         <div class="track" id="track">
@@ -906,9 +1040,9 @@ input[type=range]:hover{opacity:.85}
         <svg class="field" id="specField" viewBox="0 0 360 190" role="img" aria-label="A group of people: who we mean"></svg>
       </div>
       <div class="txt" id="specTxt">
-        <span class="k">Step 1 · the name is known</span> <span class="de"><span class="pr">Frau Schmidt</span> hat angerufen.</span>
+        <span class="k">Step 1 · we know the name</span> <span class="de"><span class="pr">Frau Schmidt</span> hat angerufen.</span>
         <div class="ru">Ms. Schmidt called.</div>
-        <div class="nt">Nothing indefinite here. We know who, so we say who.</div>
+        <div class="nt">Nothing indefinite here. We know who, so we name her.</div>
       </div>
     </div>
     <div class="scroll-hint"><i></i>scroll</div>
@@ -920,7 +1054,7 @@ input[type=range]:hover{opacity:.85}
   <div class="sheet">
     <div class="head center rv">
       <h2>The whole <span class="m">gang</span> is here</h2>
-      <p class="lead">Ten words. Tap “Hören” and you'll hear how each one sounds in German.</p>
+      <p class="lead">Ten words. Tap “Hören” to hear how they sound in German.</p>
     </div>
     <div class="filter-row">
       <div class="seg" role="tablist" aria-label="Filter" id="pcFilter">
@@ -937,7 +1071,7 @@ input[type=range]:hover{opacity:.85}
 <section class="sec">
   <div class="wrap">
     <div class="head rv">
-      <h2>How many is <span class="m">“many”?</span></h2>
+      <h2>How many is <span class="m">many?</span></h2>
       <p class="lead">Move the slider. Out of 20 students, the exam was passed by…</p>
     </div>
     <div class="qty rv">
@@ -954,7 +1088,7 @@ input[type=range]:hover{opacity:.85}
         <div class="qmeta" id="qMeta">14 of 20 · many</div>
         <div class="qde" id="qDe"><span class="pr">Viele</span> Studenten haben die Prüfung bestanden.</div>
         <div class="qru" id="qRu">Many students passed the exam.</div>
-        <p class="note">The scale is approximate. Germans don't count here, they go by feel: <b>wenige</b> - “few, and that's sad,” <b>einige</b> - “some,” <b>mehrere</b> - “several, definitely more than two,” <b>viele</b> - “many.” That's all.</p>
+        <p class="note">The scale is rough. Germans don't count here, they go by feel: <b>wenige</b> is “few, and that's sad”, <b>einige</b> is “some”, <b>mehrere</b> is “several, definitely more than two”, <b>viele</b> is “many”. That's all.</p>
       </div>
     </div>
   </div>
@@ -967,30 +1101,30 @@ input[type=range]:hover{opacity:.85}
       <h2><span class="m">man</span>: the laziest word in German</h2>
     </div>
     <div class="prose rv">
-      <p>Not “I,” not “you,” not “they.” And not “man” either. Just <strong>man</strong>. Everyone at once and no one in particular.</p>
-      <p>Germans adore it. The entire local bureaucracy runs on man: <em class="de">Man muss einen Termin machen. Man darf hier nicht parken.</em> Who has to? Who's not allowed? You. But politely.</p>
-      <p>No need to translate man word for word. English says “you,” “they say” or “no smoking here.” There's also “one,” but that's for the royal family.</p>
+      <p>Neither “I” nor “you” nor “they”. Just <strong>man</strong>. Everyone at once and no one in particular.</p>
+      <p>Germans adore it. The whole local bureaucracy runs on man: <em class="de">Man muss einen Termin machen. Man darf hier nicht parken.</em> Who has to? Who's not allowed? You. But politely.</p>
+      <p>Don't mix it up with the English man, that's der Mann. English says it another way: “they say”, “you have to”, “one doesn't smoke here”.</p>
     </div>
 
-    <h3 style="margin-top:34px">Where you'll run into man as early as tomorrow</h3>
+    <h3 style="margin-top:34px">Where you'll meet man tomorrow</h3>
     <div class="polas" id="polas"></div>
 
     <div class="rules">
       <div class="rule rv">
         <span class="num">1</span>
-        <h3>The verb goes like er</h3>
-        <p>Even though man is about everyone, the verb is always 3rd person singular. No “man sagen.” Just take the form for er/sie/es and swap the pronoun.</p>
+        <h3>The verb works like with er</h3>
+        <p>man may be about everyone, but the verb is always 3rd person singular. Never “man sagen”. Take the er/sie/es form and swap the pronoun.</p>
         <div class="conj" id="conj">
-          <div class="cr"><span class="swapbox"><span class="a">er</span><span class="b">man</span></span><span class="verb">sag<b>t</b></span><span class="eq">3rd pers. sg.</span></div>
-          <div class="cr"><span class="swapbox"><span class="a">er</span><span class="b">man</span></span><span class="verb">mach<b>t</b></span><span class="eq">3rd pers. sg.</span></div>
+          <div class="cr"><span class="swapbox"><span class="a">er</span><span class="b">man</span></span><span class="verb">sag<b>t</b></span><span class="eq">3rd p. sg.</span></div>
+          <div class="cr"><span class="swapbox"><span class="a">er</span><span class="b">man</span></span><span class="verb">mach<b>t</b></span><span class="eq">3rd p. sg.</span></div>
           <div class="cr"><span class="swapbox"><span class="a">er</span><span class="b">man</span></span><span class="verb">mus<b>s</b></span><span class="eq">modal</span></div>
-          <div class="cr"><span class="swapbox"><span class="a">er</span><span class="b">man</span></span><span class="verb">brauch<b>t</b></span><span class="eq">3rd pers. sg.</span></div>
+          <div class="cr"><span class="swapbox"><span class="a">er</span><span class="b">man</span></span><span class="verb">brauch<b>t</b></span><span class="eq">3rd p. sg.</span></div>
         </div>
       </div>
       <div class="rule rv">
         <span class="num">2</span>
         <h3>man doesn't decline. It borrows</h3>
-        <p>In the Akkusativ and Dativ the forms come from einer: <b>einen</b> and <b>einem</b>. Switch the case:</p>
+        <p>In Akkusativ and Dativ it takes its forms from einer: <b>einen</b> and <b>einem</b>. Switch the case:</p>
         <div class="seg morph-tabs" role="tablist" aria-label="Case" id="manTabs">
           <button type="button" role="tab" aria-selected="true" data-c="0">Nominativ</button>
           <button type="button" role="tab" aria-selected="false" data-c="1">Akkusativ</button>
@@ -1011,7 +1145,7 @@ input[type=range]:hover{opacity:.85}
           <div class="ex" id="mEx"><span class="pr">Man</span> sollte sich gesund ernähren.</div>
           <div class="ext" id="mExt">You should eat healthy.</div>
         </div>
-        <div class="warn"><span>⚠︎</span><span><s>mit man</s> → <b>mit einem</b>. <s>für man</s> → <b>für einen</b>. man itself lives only in the Nominativ.</span></div>
+        <div class="warn"><span>⚠︎</span><span><s>mit man</s> → <b>mit einem</b>. <s>für man</s> → <b>für einen</b>. man itself lives only in Nominativ.</span></div>
       </div>
     </div>
   </div>
@@ -1022,7 +1156,7 @@ input[type=range]:hover{opacity:.85}
   <div class="wrap">
     <div class="head rv">
       <h2><span class="m">jemand</span>, einer or man?</h2>
-      <p class="lead">All three are about people unknown. But each has a personality of its own.</p>
+      <p class="lead">All three are about unknown people. But each has its own character.</p>
     </div>
     <div class="seg" role="tablist" aria-label="Comparison" id="cmpTabs" style="margin-bottom:14px">
       <button type="button" role="tab" aria-selected="true" data-k="jemand">jemand</button>
@@ -1030,7 +1164,7 @@ input[type=range]:hover{opacity:.85}
       <button type="button" role="tab" aria-selected="false" data-k="man">man</button>
     </div>
     <div class="cmp">
-      <div class="cmp-panel"><svg class="field" id="cmpField" viewBox="0 0 360 190" role="img" aria-label="Diagram: who the pronoun is talking about"></svg><div id="cmpPanel"></div></div>
+      <div class="cmp-panel"><svg class="field" id="cmpField" viewBox="0 0 360 190" role="img" aria-label="Diagram: who the pronoun is about"></svg><div id="cmpPanel"></div></div>
       <div class="decl rv">
         <h3>How jemand declines</h3>
         <table>
@@ -1039,7 +1173,7 @@ input[type=range]:hover{opacity:.85}
           <tr><td>Dativ</td><td>jemand<span class="opt">(em)</span></td></tr>
           <tr><td>Akkusativ</td><td>jemand<span class="opt">(en)</span></td></tr>
         </table>
-        <p>The endings in brackets often drop off in conversation. <b>Ich habe jemand gesehen</b>: fine. <b>Ich habe jemanden gesehen</b>: neater, for writing and exams. You'll almost never hear the Genitiv, so don't sweat it.</p>
+        <p>The endings in brackets often drop off in speech. <b>Ich habe jemand gesehen</b>: normal. <b>Ich habe jemanden gesehen</b>: neater, for writing and exams. You'll almost never hear the Genitiv, so don't worry about it.</p>
       </div>
     </div>
   </div>
@@ -1049,14 +1183,14 @@ input[type=range]:hover{opacity:.85}
 <section class="wrap" id="jeder">
   <div class="sheet">
     <div class="head rv">
-      <h2>How <span class="m">jeder</span> works</h2>
-      <p class="lead">Good news: there's no new table to learn. You already know it. It's der, die, das in a new suit.</p>
+      <h2>How <span class="m">jeder</span> is built</h2>
+      <p class="lead">Good news: no new table to learn. You know it already. It's der, die, das in a new outfit.</p>
     </div>
     <div class="builder">
-      <div class="bsteps" role="tablist" aria-label="Steps for building it" id="bSteps">
-        <button class="bstep" type="button" role="tab" aria-selected="true" data-b="0"><b>1</b><strong>Take der, die, das</strong><span>The regular definite article. If it doesn't roll off your tongue yet, review it first, then come back.</span></button>
-        <button class="bstep" type="button" role="tab" aria-selected="false" data-b="1"><b>2</b><strong>Swap d- for jed-</strong><span>We barely touch the endings. There are only two traps, and they're highlighted: die → jede and das → jedes.</span></button>
-        <button class="bstep" type="button" role="tab" aria-selected="false" data-b="2"><b>3</b><strong>And now einer</strong><span>Same trick: jed- → ein-. One quirk: the neuter in Nominativ and Akkusativ is eins. Ich habe eins gekauft - I bought one.</span></button>
+      <div class="bsteps" role="tablist" aria-label="Building steps" id="bSteps">
+        <button class="bstep" type="button" role="tab" aria-selected="true" data-b="0"><b>1</b><strong>Take der, die, das</strong><span>The regular definite article. If you can't rattle it off yet, review it first, then come back.</span></button>
+        <button class="bstep" type="button" role="tab" aria-selected="false" data-b="1"><b>2</b><strong>Swap d- for jed-</strong><span>The endings hardly change. There are only two traps, both highlighted: die → jede and das → jedes.</span></button>
+        <button class="bstep" type="button" role="tab" aria-selected="false" data-b="2"><b>3</b><strong>And now einer</strong><span>Same trick: jed- → ein-. One quirk: neuter in Nominativ and Akkusativ is eins. Ich habe eins gekauft: I bought one.</span></button>
       </div>
       <div>
         <div class="table-card">
@@ -1067,7 +1201,7 @@ input[type=range]:hover{opacity:.85}
           <div class="table-note"><span><i style="background:var(--mint)"></i>new beginning</span><span><i style="background:var(--trap)"></i>trap: the ending changes</span></div>
         </div>
         <div class="tips">
-          <div class="tip"><b>jeder: singular only</b>Want “all”? That's already <span class="pr">alle</span>. <em class="de">Jeder Mensch braucht Liebe.</em> Every person needs love.</div>
+          <div class="tip"><b>jeder: singular only</b>Want “all”? That's <span class="pr">alle</span>. <em class="de">Jeder Mensch braucht Liebe.</em> Every person needs love.</div>
           <div class="tip"><b>Dativ in action</b><em class="de">Ich gebe <span class="pr">jedem</span> Kind ein Buch.</em> I give every child a book.</div>
         </div>
       </div>
@@ -1080,7 +1214,7 @@ input[type=range]:hover{opacity:.85}
   <div class="wrap">
     <div class="head rv">
       <h2>alle, beide, viele: <span class="m">like adjectives</span></h2>
-      <p class="lead">einige, viele, mehrere, wenige decline like strong adjectives. alle and beide live mostly in the plural, and there they behave the same way. Tap a case.</p>
+      <p class="lead">einige, viele, mehrere, wenige take strong adjective endings. alle and beide live mostly in the plural, and there they behave the same way. Tap a case.</p>
     </div>
     <div class="pl rv">
       <table id="pltab">
@@ -1090,10 +1224,10 @@ input[type=range]:hover{opacity:.85}
     </div>
     <div class="plex">
       <div class="card" id="plCard"><span class="k" id="plK">Nominativ</span><span class="de" id="plDe"><span class="pr">Alle</span> waren glücklich.</span><div class="ru" id="plRu">Everyone was happy.</div></div>
-      <div class="card hint"><span class="k">A hack for the Dativ</span><span class="de">mit viel<b>en</b> Leute<b>n</b></span><div class="ru">In the Dativ plural both the pronoun and the noun get an -n. Double insurance.</div></div>
+      <div class="card hint"><span class="k">A Dativ life hack</span><span class="de">mit viel<b>en</b> Leute<b>n</b></span><div class="ru">In Dativ plural, both the pronoun and the noun get -n. Double insurance.</div></div>
     </div>
     <details class="more">
-      <summary>And in the singular? (for those aiming for C1)</summary>
+      <summary>What about the singular? (for those aiming at C1)</summary>
       <div class="in-d">
         <table>
           <tr><th></th><th>masc.</th><th>fem.</th><th>neut.</th><th>pl.</th></tr>
@@ -1102,7 +1236,7 @@ input[type=range]:hover{opacity:.85}
           <tr><td class="cs">Dat</td><td>einigem</td><td>einiger</td><td>einigem</td><td>einigen</td></tr>
           <tr><td class="cs">Akk</td><td>einigen</td><td>einige</td><td>einiges</td><td>einige</td></tr>
         </table>
-        <p>You'll meet it with uncountable things: <b>einiges Geld</b>, <b>mit einigem Glück</b>, <b>vieles</b>. For a start the plural is enough, honestly.</p>
+        <p>You'll see it with uncountable things: <b>einiges Geld</b>, <b>mit einigem Glück</b>, <b>vieles</b>. The plural is plenty to start with, honestly.</p>
       </div>
     </details>
   </div>
@@ -1125,8 +1259,8 @@ input[type=range]:hover{opacity:.85}
 <section class="wrap" id="practice">
   <div class="sheet">
     <div class="head rv">
-      <h2>Let's see <span class="m">if it stuck</span></h2>
-      <p class="lead">Six questions with explanations and one sentence to build. Nothing goes on your report card.</p>
+      <h2>Let's see if it <span class="m">stuck</span></h2>
+      <p class="lead">Six questions with explanations and one sentence to build. No grades on your record.</p>
     </div>
     <div class="prac">
       <div class="quiz" id="quiz"></div>
@@ -1149,21 +1283,21 @@ input[type=range]:hover{opacity:.85}
       <h2>In short, <span class="m">on one screen</span></h2>
     </div>
     <div class="sum">
-      <div class="c rv"><b>man = everyone and no one</b><p>The verb goes like er. Akkusativ einen, Dativ einem.</p></div>
-      <div class="c rv"><b>jemand = someone</b><p>einer = one of a group. In conversation you can drop the endings of jemand.</p></div>
-      <div class="c rv"><b>jeder and einer = der in a suit</b><p>Swap d- for jed- or ein-. Traps: jede, jedes, eins.</p></div>
-      <div class="c rv"><b>alle, beide, viele & Co.</b><p>They decline like strong adjectives. In the Dativ pl. there's an -n everywhere.</p></div>
+      <div class="c rv"><b>man = all and no one</b><p>Verb as with er. In Akkusativ einen, in Dativ einem.</p></div>
+      <div class="c rv"><b>jemand = someone</b><p>einer = one of a group. In speech, jemand may lose its endings.</p></div>
+      <div class="c rv"><b>jeder and einer = der in disguise</b><p>Swap d- for jed- or ein-. Traps: jede, jedes, eins.</p></div>
+      <div class="c rv"><b>alle, beide, viele & Co.</b><p>They take strong adjective endings. In Dativ plural, -n everywhere.</p></div>
     </div>
-    <p class="fin">That's it. You've just closed a topic that takes up a whole chapter in a textbook. Not bad for a Tuesday night 😁</p>
+    <p class="fin">Done. You just finished a topic that fills a whole textbook chapter. Not bad for a Tuesday night 😁</p>
   </div>
 </section>
 
 <!-- ================= FINAL ================= -->
 <section class="sec final">
   <div class="wrap">
-    <h2 class="rv">German won't learn itself.<br>But it doesn't <span class="m">take heroics.</span></h2>
-    <p class="lead" style="margin-inline:auto">Twenty minutes a day and one topic at a time. Today's is already done.</p>
-    <div class="ctas"><a class="btn pulse" href="#practice">Take the quiz again <span class="tri"></span></a></div>
+    <h2 class="rv">German won't learn itself.<br>But it doesn't need <span class="m">heroics either.</span></h2>
+    <p class="lead" style="margin-inline:auto">Twenty minutes a day, one topic at a time. Today's is already done.</p>
+    <div class="ctas"><a class="btn pulse" href="#practice">Take the test again <span class="tri"></span></a></div>
   </div>
   <div class="stone" aria-hidden="true">
     <svg viewBox="0 0 1200 150" preserveAspectRatio="none"><path d="M0 150 L0 110 C120 90 180 60 300 64 C420 68 470 26 600 22 C730 18 790 58 900 66 C1010 74 1080 96 1200 104 L1200 150Z" fill="#fff" filter="url(#stoneDark)"/><path d="M0 150 L0 110 C120 90 180 60 300 64 C420 68 470 26 600 22 C730 18 790 58 900 66 C1010 74 1080 96 1200 104 L1200 150Z" fill="url(#rockShade)"/></svg>
@@ -1210,7 +1344,7 @@ input[type=range]:hover{opacity:.85}
 
   /* ---------- hero typewriter ---------- */
   var HERO = [
-    {de:'Man sagt, dass es morgen regnet.', w:'Man', ru:'They say it\'s going to rain tomorrow.', tag:'man · everyone and no one'},
+    {de:'Man sagt, dass es morgen regnet.', w:'Man', ru:'They say it\'ll rain tomorrow.', tag:'man · all and no one'},
     {de:'Hat jemand meinen Schlüssel gesehen?', w:'jemand', ru:'Has anyone seen my key?', tag:'jemand · someone'},
     {de:'Jeder Tag bringt neue Möglichkeiten.', w:'Jeder', ru:'Every day brings new opportunities.', tag:'jeder · every'},
     {de:'Einer von uns muss es tun.', w:'Einer', ru:'One of us has to do it.', tag:'einer · one of'},
@@ -1282,12 +1416,12 @@ input[type=range]:hover{opacity:.85}
   var PC = [
     {w:'man', ru:'“people in general”', de:'Man sollte immer höflich sein.', x:'Man', t:'You should always be polite.', k:'p', mint:true},
     {w:'jemand', ru:'someone, anyone', de:'Hat jemand meinen Schlüssel gesehen?', x:'jemand', t:'Has anyone seen my key?', k:'p'},
-    {w:'jeder · jede · jedes', ru:'each, every, everyone', de:'Jeder Tag bringt neue Möglichkeiten.', x:'Jeder', t:'Every day brings new opportunities.', k:'p'},
+    {w:'jeder · jede · jedes', ru:'every, each, everyone', de:'Jeder Tag bringt neue Möglichkeiten.', x:'Jeder', t:'Every day brings new opportunities.', k:'p'},
     {w:'einer · eine · eins', ru:'one of, someone', de:'Einer von uns muss es tun.', x:'Einer', t:'One of us has to do it.', k:'p'},
     {w:'alle', ru:'all, everyone', de:'Alle haben die Prüfung bestanden.', x:'Alle', t:'Everyone passed the exam.', k:'q'},
     {w:'beide', ru:'both', de:'Beide Kinder gehen in die Schule.', x:'Beide', t:'Both children go to school.', k:'q'},
-    {w:'einige', ru:'some', de:'Einige Studenten haben die Aufgabe nicht verstanden.', x:'Einige', t:'Some students didn\'t understand the assignment.', k:'q'},
-    {w:'viele', ru:'many', de:'Viele Menschen reisen gern.', x:'Viele', t:'Many people love to travel.', k:'q'},
+    {w:'einige', ru:'some', de:'Einige Studenten haben die Aufgabe nicht verstanden.', x:'Einige', t:'Some students didn\'t understand the task.', k:'q'},
+    {w:'viele', ru:'many', de:'Viele Menschen reisen gern.', x:'Viele', t:'Many people like to travel.', k:'q'},
     {w:'mehrere', ru:'several', de:'Ich habe mehrere Bücher gelesen.', x:'mehrere', t:'I\'ve read several books.', k:'q'},
     {w:'wenige', ru:'few', de:'Wenige wissen die Antwort.', x:'Wenige', t:'Few people know the answer.', k:'q'}
   ];
@@ -1321,7 +1455,7 @@ input[type=range]:hover{opacity:.85}
     {max:7,  w:'Einige', m:'some', de:'Einige Studenten haben die Prüfung bestanden.', x:'Einige', ru:'Some students passed the exam.'},
     {max:11, w:'Mehrere', m:'several', de:'Mehrere Studenten haben die Prüfung bestanden.', x:'Mehrere', ru:'Several students passed the exam.'},
     {max:19, w:'Viele', m:'many', de:'Viele Studenten haben die Prüfung bestanden.', x:'Viele', ru:'Many students passed the exam.'},
-    {max:20, w:'Alle', m:'all, everyone', de:'Alle Studenten haben die Prüfung bestanden.', x:'Alle', ru:'All the students passed the exam.'}
+    {max:20, w:'Alle', m:'all, everyone', de:'Alle Studenten haben die Prüfung bestanden.', x:'Alle', ru:'All students passed the exam.'}
   ];
   var qR = $('#qRange'), qW = $('#qWord'), lastW = '';
   function setQ(){
@@ -1335,12 +1469,12 @@ input[type=range]:hover{opacity:.85}
 
   /* ---------- polaroids ---------- */
   var PO = [
-    {img:'c-apotheke', l:'At the pharmacy', de:'Braucht man dafür ein Rezept?', ru:'Do you need a prescription for this?', r:-4},
+    {img:'c-apotheke', l:'Pharmacy', de:'Braucht man dafür ein Rezept?', ru:'Do you need a prescription for this?', r:-4},
     {img:'c-jobcenter', l:'Jobcenter', de:'Man muss einen Termin machen.', ru:'You have to make an appointment.', r:3},
-    {img:'c-strasse', l:'On the street', de:'Wie kommt man zum Bahnhof?', ru:'How do you get to the train station?', r:-2},
-    {img:'c-kasse', l:'At the checkout', de:'Kann man hier mit Karte zahlen?', ru:'Can you pay by card here?', r:4},
-    {img:'c-arzt', l:'At the doctor\'s', de:'Wie lange muss man warten?', ru:'How long do you have to wait?', r:-3},
-    {img:'c-ticket', l:'Tickets', de:'Wo kauft man ein Ticket?', ru:'Where can you buy a ticket?', r:2}
+    {img:'c-strasse', l:'In the street', de:'Wie kommt man zum Bahnhof?', ru:'How do you get to the station?', r:-2},
+    {img:'c-kasse', l:'Checkout', de:'Kann man hier mit Karte zahlen?', ru:'Can you pay by card here?', r:4},
+    {img:'c-arzt', l:'Doctor', de:'Wie lange muss man warten?', ru:'How long do you have to wait?', r:-3},
+    {img:'c-ticket', l:'Tickets', de:'Wo kauft man ein Ticket?', ru:'Where do you buy a ticket?', r:2}
   ];
   $('#polas').innerHTML = PO.map(function(p){
     return '<figure class="pola" style="--rot:'+p.r+'deg;margin:0"><img src="media/'+p.img+'.webp" alt="" loading="lazy"><span class="lbl"><i><svg><use href="#leaf"/></svg></i>'+esc(p.l)+'</span><div class="d">'+hl(p.de, p.de.indexOf('Man')===0?'Man':'man')+'</div><div class="r">'+esc(p.ru)+'</div></figure>';
@@ -1354,8 +1488,8 @@ input[type=range]:hover{opacity:.85}
   /* ---------- man morph ---------- */
   var MC = [
     {c:'Nominativ · wer?', w:'man', q:'Who? “people in general”', de:'Man sollte sich gesund ernähren.', x:'Man', ru:'You should eat healthy.'},
-    {c:'Akkusativ · wen?', w:'einen', q:'Whom? “you, anyone”', de:'Das Wetter macht einen müde.', x:'einen', ru:'This weather makes you tired.'},
-    {c:'Dativ · wem?', w:'einem', q:'To whom? “to you, to anyone”', de:'Ein Laptop hilft einem bei der Arbeit.', x:'einem', ru:'A laptop helps you with your work.'}
+    {c:'Akkusativ · wen?', w:'einen', q:'Whom? “you, people”', de:'Das Wetter macht einen müde.', x:'einen', ru:'This weather makes you tired.'},
+    {c:'Dativ · wem?', w:'einem', q:'To whom? “you, people”', de:'Ein Laptop hilft einem bei der Arbeit.', x:'einem', ru:'A laptop helps you with your work.'}
   ];
   $$('#manTabs button').forEach(function(b){
     b.addEventListener('click', function(){
@@ -1371,9 +1505,9 @@ input[type=range]:hover{opacity:.85}
 
   /* ---------- compare ---------- */
   var CMP = {
-    jemand:{s:'someone', d:'One person, and you don\'t care which one.', ex:[['Jemand klopft an die Tür.','jemand','Someone is knocking on the door.'],['Ich habe jemandem geholfen.','jemandem','I helped someone.']]},
-    einer:{s:'one of', d:'One of. There\'s always a group, even if nobody said so out loud.', ex:[['Einer aus der Gruppe hat gewonnen.','Einer','One of the group won.'],['Einer von uns muss es tun.','Einer','One of us has to do it.']]},
-    man:{s:'everyone in general', d:'Not a specific person, but everyone at once. A rule, a habit, “that\'s how it\'s done.”', ex:[['Man sagt, dass es morgen regnet.','Man','They say it\'s going to rain tomorrow.'],['In Deutschland trennt man den Müll.','man','In Germany you sort your trash.']]}
+    jemand:{s:'someone', d:'One person, and you don\'t care which one.', ex:[['Jemand klopft an die Tür.','jemand','Someone\'s knocking at the door.'],['Ich habe jemandem geholfen.','jemandem','I helped someone.']]},
+    einer:{s:'one of', d:'One of. There\'s always a group, even if nobody mentions it.', ex:[['Einer aus der Gruppe hat gewonnen.','Einer','Someone from the group won.'],['Einer von uns muss es tun.','Einer','One of us has to do it.']]},
+    man:{s:'people in general', d:'No specific person, everyone at once. A rule, a habit, “that\'s how it\'s done”.', ex:[['Man sagt, dass es morgen regnet.','Man','They say it\'ll rain tomorrow.'],['In Deutschland trennt man den Müll.','man','In Germany people sort their trash.']]}
   };
   function setCmp(k){
     var c = CMP[k], jk = k==='jemand'?'Jemand':k;
@@ -1441,10 +1575,10 @@ input[type=range]:hover{opacity:.85}
 
   /* ---------- decision accordion ---------- */
   var ST = [
-    {t:'People in general', h:'A rule, a habit, “that\'s how it\'s done”?', a:['man'], p:'No one in particular. That\'s just how it\'s done.', de:'Hier darf man nicht parken.', x:'man'},
-    {t:'One, but who?', h:'One person, but you don\'t know which?', a:['jemand','einer'], p:'jemand - someone, anyone at all. einer - one of a group.', de:'Jemand hat angerufen.', x:'Jemand'},
-    {t:'Each one', h:'Each one separately?', a:['jeder','jede','jedes'], p:'Singular only. Declines like der.', de:'Jedes Kind bekommt ein Geschenk.', x:'Jedes'},
-    {t:'Amount', h:'Does it matter how many?', a:['alle','beide','viele','einige','mehrere','wenige'], p:'They decline like strong adjectives.', de:'Beide Eltern waren stolz.', x:'Beide'}
+    {t:'People in general', h:'A rule, a habit, “how it\'s done”?', a:['man'], p:'No one in particular. That\'s just what people do.', de:'Hier darf man nicht parken.', x:'man'},
+    {t:'One, but who?', h:'One person, but we don\'t know which?', a:['jemand','einer'], p:'jemand is just someone. einer is one of a group.', de:'Jemand hat angerufen.', x:'Jemand'},
+    {t:'Every one', h:'Each one separately?', a:['jeder','jede','jedes'], p:'Singular only. Declines like der.', de:'Jedes Kind bekommt ein Geschenk.', x:'Jedes'},
+    {t:'Amount', h:'Does it matter how many?', a:['alle','beide','viele','einige','mehrere','wenige'], p:'They take strong adjective endings.', de:'Beide Eltern waren stolz.', x:'Beide'}
   ];
   var acc = $('#acc');
   acc.innerHTML = ST.map(function(s,i){
@@ -1458,17 +1592,17 @@ input[type=range]:hover{opacity:.85}
 
   /* ---------- quiz ---------- */
   var QZ = [
-    {s:'Hier darf ___ nicht rauchen.', r:'You can\'t smoke here.', o:['man','jemand','alle'], a:0, e:'<b>man</b>: a general rule for everyone. And <b>alle</b> doesn\'t fit the verb either: it would be alle dürfen.'},
-    {s:'Ich habe ___ geholfen.', r:'I helped someone.', o:['jemand','jemandem','jemanden'], a:1, e:'<b>helfen</b> demands Dativ: wem? → <b>jemandem</b>. In conversation people also say “jemand,” but in an exam write the full form.'},
+    {s:'Hier darf ___ nicht rauchen.', r:'No smoking here.', o:['man','jemand','alle'], a:0, e:'<b>man</b>: a general rule for everyone. And <b>alle</b> doesn\'t fit the verb either: it would be alle dürfen.'},
+    {s:'Ich habe ___ geholfen.', r:'I helped someone.', o:['jemand','jemandem','jemanden'], a:1, e:'<b>helfen</b> takes Dativ: wem? → <b>jemandem</b>. In speech you\'ll also hear “jemand”, but write the full form in an exam.'},
     {s:'___ Kind bekommt ein Geschenk.', r:'Every child gets a present.', o:['Jeder','Jede','Jedes'], a:2, e:'<b>das Kind</b>: neuter. das → <b>jedes</b>. That very trap from the table.'},
-    {s:'Das Wetter macht ___ müde.', r:'This weather makes you tired.', o:['man','einen','einem'], a:1, e:'<b>machen</b> + Akkusativ: wen? And in the Akkusativ man borrows its form → <b>einen</b>.'},
-    {s:'Ich habe zwei Brüder. ___ wohnen in Berlin.', r:'I have two brothers. Both live in Berlin.', o:['Alle','Beide','Viele'], a:1, e:'Exactly two, and it\'s clear who → <b>beide</b>. “Alle” about two people sounds odd.'},
-    {s:'Ich spreche mit ___ Kollegen.', r:'I\'m talking to many coworkers.', o:['viele','vieler','vielen'], a:2, e:'<b>mit</b> always takes the Dativ. In the plural → <b>vielen</b>. And the noun gets an -n too: Kollegen.'}
+    {s:'Das Wetter macht ___ müde.', r:'This weather makes you tired.', o:['man','einen','einem'], a:1, e:'<b>machen</b> + Akkusativ: wen? And in Akkusativ, man borrows a form → <b>einen</b>.'},
+    {s:'Ich habe zwei Brüder. ___ wohnen in Berlin.', r:'I have two brothers. Both live in Berlin.', o:['Alle','Beide','Viele'], a:1, e:'Exactly two, and we know who they are → <b>beide</b>. “Alle” for two people sounds odd.'},
+    {s:'Ich spreche mit ___ Kollegen.', r:'I\'m talking to many colleagues.', o:['viele','vieler','vielen'], a:2, e:'<b>mit</b> always takes Dativ. In the plural → <b>vielen</b>. And the noun gets -n too: Kollegen.'}
   ];
   var qz = $('#quiz'), qi = 0, score = 0;
   function renderQ(){
     var q = QZ[qi];
-    qz.innerHTML = '<div class="qtop"><span>Question '+(qi+1)+' of '+QZ.length+'</span><span>Correct: '+score+'</span></div><div class="qbar"><i style="width:'+(qi/QZ.length*100)+'%"></i></div>'+
+    qz.innerHTML = '<div class="qtop"><span>Question '+(qi+1)+' of '+QZ.length+'</span><span>Correct: '+score+'</span></div><div class="qbar"><i style="width:'+(qi/QZ.length*100)+'%"></i></div>'+
       '<div class="qq-s">'+esc(q.s).replace('___','<span class="gap">&nbsp;?&nbsp;</span>')+'</div><div class="qq-r">'+esc(q.r)+'</div>'+
       '<div class="opts">'+q.o.map(function(o,i){ return '<button class="opt" type="button" data-i="'+i+'">'+o+'</button>'; }).join('')+'</div>'+
       '<div class="expl" id="expl"></div><button class="btn btn-dark qnext" id="qnext" type="button">'+(qi<QZ.length-1?'Next':'Result')+' →</button>';
@@ -1487,8 +1621,8 @@ input[type=range]:hover{opacity:.85}
   }
   function renderScore(){
     var C = 2*Math.PI*62, pct = score/QZ.length;
-    var msg = score===QZ.length ? 'Perfect. You can close this topic with a clear conscience 🤍' : score>=4 ? 'Good! A couple of traps got you, but that\'s fine: that\'s what traps are for.' : 'No big deal. Skim the tables once more and give it another go. It clicks for everyone the second time.';
-    qz.innerHTML = '<div class="score"><div class="ring"><svg viewBox="0 0 150 150"><circle class="bg" cx="75" cy="75" r="62"/><circle class="fg" id="ringFg" cx="75" cy="75" r="62" stroke-dasharray="'+C+'" stroke-dashoffset="'+C+'"/></svg><b>'+score+'/'+QZ.length+'</b></div><h3>'+(score===QZ.length?'All correct!':'Result')+'</h3><p>'+msg+'</p><button class="btn btn-dark" id="qagain" type="button">Take it again</button></div>';
+    var msg = score===QZ.length ? 'Perfect. You can close this topic with a clear conscience 🤍' : score>=4 ? 'Good! A couple of traps got you, but that\'s fine: that\'s what traps are for.' : 'No big deal. Flip through the tables again and give it another go. The second try works for everyone.';
+    qz.innerHTML = '<div class="score"><div class="ring"><svg viewBox="0 0 150 150"><circle class="bg" cx="75" cy="75" r="62"/><circle class="fg" id="ringFg" cx="75" cy="75" r="62" stroke-dasharray="'+C+'" stroke-dashoffset="'+C+'"/></svg><b>'+score+'/'+QZ.length+'</b></div><h3>'+(score===QZ.length?'All correct!':'Result')+'</h3><p>'+msg+'</p><button class="btn btn-dark" id="qagain" type="button">Try again</button></div>';
     requestAnimationFrame(function(){ requestAnimationFrame(function(){ $('#ringFg').style.strokeDashoffset = C*(1-pct); }); });
     if(score>=4){ var rb = $('.ring', qz).getBoundingClientRect(); setTimeout(function(){ burst(rb.left+rb.width/2, rb.top+rb.height/2, score===QZ.length?140:70); }, 700); }
     $('#qagain').addEventListener('click', function(){ qi=0; score=0; renderQ(); });
@@ -1589,10 +1723,10 @@ input[type=range]:hover{opacity:.85}
 
   /* scroll-scrubbed spectrum */
   var SPEC = [
-    {k:'Step 1 · the name is known', de:'Frau Schmidt hat angerufen.', x:'Frau Schmidt', ru:'Ms. Schmidt called.', nt:'Nothing indefinite here. We know who, so we say who.'},
-    {k:'Step 2 · the group is known', de:'Einer von den Kollegen hat angerufen.', x:'Einer', ru:'One of the coworkers called.', nt:'We know the group. Who exactly, we don\'t. That\'s einer.'},
+    {k:'Step 1 · we know the name', de:'Frau Schmidt hat angerufen.', x:'Frau Schmidt', ru:'Ms. Schmidt called.', nt:'Nothing indefinite here. We know who, so we name her.'},
+    {k:'Step 2 · we know the group', de:'Einer von den Kollegen hat angerufen.', x:'Einer', ru:'One of my colleagues called.', nt:'We know which group. We don\'t know which person. That\'s einer.'},
     {k:'Step 3 · no name, no group', de:'Jemand hat angerufen.', x:'Jemand', ru:'Someone called.', nt:'Just someone. Could have been anybody. That\'s jemand.'},
-    {k:'Step 4 · everyone and no one', de:'Man ruft hier nicht nach 20 Uhr an.', x:'Man', ru:'You don\'t call here after 8 p.m.', nt:'No longer a person, but a rule for everyone. That\'s man.'}
+    {k:'Step 4 · all and no one', de:'Man ruft hier nicht nach 20 Uhr an.', x:'Man', ru:'You don\'t call here after 8 p.m.', nt:'No longer a person, but a rule for everyone. That\'s man.'}
   ];
   var scrub = $('#scrub'), specI = -1, trBtns = $$('#track button'), trFill = $('#trFill'), trKnob = $('#trKnob'), specTxt = $('#specTxt');
   function setSpec(i, p){
@@ -1665,5 +1799,93 @@ input[type=range]:hover{opacity:.85}
 })();
 </script>
 
+<script data-polish>
+(function(){
+  var $ = function(s, r){ return (r || document).querySelector(s); };
+  var $$ = function(s, r){ return Array.prototype.slice.call((r || document).querySelectorAll(s)); };
+  if(matchMedia('(prefers-reduced-motion: reduce)').matches || !Element.prototype.animate || !window.MutationObserver) return;
+  var EASE = 'cubic-bezier(.22,1,.36,1)', tab = $('#dtab'), steps = $$('#bSteps .bstep');
+  if(!tab || steps.length < 3) return;
+
+  /* d- drops out, jed- lands in its place, the ending only moves aside; a changed ending flashes */
+  $$('td[data-r]', tab).forEach(function(td){
+    var px = $('.px', td), en = $('.en', td), was = px.textContent, tail = en.textContent, w = px.offsetWidth;
+    new MutationObserver(function(){
+      if(px.textContent === was) return;
+      var now = px.offsetWidth, d = w - now, moved = en.textContent !== tail;
+      was = px.textContent; tail = en.textContent; w = now;
+      px.animate([{opacity:0, transform:'translateY(-1.5em)'}, {opacity:1, transform:'none'}], {duration:460, delay:90, easing:EASE, fill:'backwards'});
+      en.animate([{transform:'translateX(' + d + 'px)'}, {transform:'none'}], {duration:340, easing:EASE});
+      if(moved && en.classList.contains('trap')) en.animate([{scale:'1'}, {scale:'1.45'}, {scale:'1'}], {duration:620, delay:520, easing:'ease-in-out'});
+    }).observe(px, {childList:true, characterData:true, subtree:true});
+  });
+
+  /* tap the active step or the table: play the change once more */
+  var timer = 0;
+  function active(){ return steps.map(function(b){ return b.getAttribute('aria-selected'); }).indexOf('true'); }
+  function again(){
+    var to = Math.max(1, active());
+    clearTimeout(timer); steps[to - 1].click();
+    timer = setTimeout(function(){ steps[to].click(); }, 1100);
+  }
+  steps.forEach(function(b, i){
+    var on = false;
+    b.addEventListener('pointerdown', function(){ on = active() === i; });
+    b.addEventListener('click', function(e){
+      if(!e.isTrusted) return;
+      clearTimeout(timer);
+      if(on && i > 0) again();
+      on = false;
+    });
+  });
+  tab.addEventListener('click', again);
+
+  /* man borrows its word from einer: the letters travel down from the case line */
+  var big = $('#mBig'), flow = $('#flow');
+  if(big && flow) $$('#manTabs button').forEach(function(b){ b.addEventListener('click', function(){
+    var w = $('[data-n="' + b.dataset.c + '"] .w', flow); if(!w) return;
+    var a = w.getBoundingClientRect(), z = big.getBoundingClientRect();
+    $$('span', big).forEach(function(s, i){
+      s.style.animation = 'none';
+      s.animate([{transform:'translate(' + (a.left - z.left) + 'px,' + (a.top - z.top) + 'px) scale(.4)', opacity:.2}, {transform:'none', opacity:1}], {duration:560, delay:i*45, easing:EASE, fill:'backwards'});
+    });
+  }); });
+})();
+/* == phone first == */
+(function(){
+  var d = document, $ = function(s){ return d.querySelector(s); };
+  function start(){
+    var G = window.gsap; if(!G || !window.ScrollTrigger) return;
+    G.registerPlugin(ScrollTrigger);
+    G.matchMedia().add('(prefers-reduced-motion: no-preference)', function(){
+      /* the fridge slides in, the note swings under its magnet */
+      var note = $('.demo'), fr = $('.frid');
+      if(note && fr){
+        G.fromTo(fr, {xPercent:7, scale:1.07}, {xPercent:0, scale:1, duration:1.3, ease:'power3.out'});
+        G.fromTo(note, {y:-170, rotation:-13, autoAlpha:0}, {y:0, autoAlpha:1, duration:.55, ease:'power3.in', delay:.3});
+        G.to(note, {rotation:0, duration:1.9, ease:'elastic.out(1.1,.28)', delay:.82});
+        G.to(fr, {yPercent:-5, ease:'none', scrollTrigger:{trigger:'.hero', start:'top top', end:'bottom top', scrub:true}});
+        /* every new sentence is a new gust: the note sways */
+        var de = $('#demoTag'), last = 0;
+        if(de && window.MutationObserver) new MutationObserver(function(){ var n = Date.now(); if(n - last < 1500 || G.globalTimeline.time() < 3) return; last = n; G.fromTo(note, {rotation:3.4}, {rotation:0, duration:1.4, ease:'elastic.out(1,.3)', overwrite:'auto'}); }).observe(de, {childList:true, characterData:true, subtree:true});
+      }
+      /* somebody eats the yoghurt while you scroll */
+      if($('.cup')) G.timeline({scrollTrigger:{trigger:'.cup', start:'top 74%', end:'top 16%', scrub:.6}})
+        .fromTo('.cup .lid', {rotation:0, x:0, y:0, svgOrigin:'98 44'}, {rotation:-64, x:-16, y:-8, svgOrigin:'98 44', duration:.7, ease:'power2.inOut'})
+        .fromTo('.cup .spoon', {x:0, y:0, rotation:0}, {x:-104, y:-44, rotation:-12, svgOrigin:'262 166', duration:.5}, .55)
+        .fromTo('.cup .lvl', {y:0}, {y:104, duration:1.7, ease:'none'}, .95)
+        .to('.cup .spoon', {y:-20, duration:.28, repeat:4, yoyo:true, ease:'sine.inOut'}, 1.05)
+        .to('.cup .spoon', {x:0, y:0, rotation:0, duration:.5}, 2.6)
+        .fromTo('.cup .tagl', {rotation:0}, {rotation:24, y:16, svgOrigin:'126 86', duration:.4, ease:'bounce.out'}, 2.5)
+        .fromTo('.cup .qs text', {autoAlpha:0, y:26, scale:.4}, {autoAlpha:1, y:0, scale:1, transformOrigin:'50% 100%', duration:.4, stagger:.16, ease:'back.out(2.4)'}, 2.75);
+      /* notes snap to the door one after another */
+      ScrollTrigger.batch('.pc', {start:'top 90%', once:true, onEnter:function(b){ G.fromTo(b, {rotation:function(i){ return i % 2 ? 9 : -9; }, y:-26, transformOrigin:'50% -16px'}, {rotation:0, y:0, duration:1.2, ease:'elastic.out(1,.42)', stagger:.09, clearProps:'transform'}); }});
+      G.utils.toArray('.pola').forEach(function(p, i){ G.from(p, {y:60, rotation:i % 2 ? 14 : -14, duration:.7, ease:'back.out(1.6)', delay:(i % 2)*.08, clearProps:'transform', scrollTrigger:{trigger:p, start:'top 92%', once:true}}); });
+    });
+  }
+  d.readyState === 'loading' ? d.addEventListener('DOMContentLoaded', start) : start();
+})();
+/* == end phone first == */
+</script>
 </body>
 </html>

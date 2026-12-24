@@ -1,5 +1,5 @@
 /* ============================================================
-   LEXICA 431 – интерфейс, озвучка, тренажёр
+   LEXICA 431 - интерфейс, озвучка, тренажёр
    ============================================================ */
 (function () {
 'use strict';
@@ -35,7 +35,7 @@ const Speech = (function () {
 
   function say(text, onStart, onEnd) {
     if (!synth) {
-      if (!warned) { warned = true; toast('This browser can\'t play audio. Try Chrome or Safari.'); }
+      if (!warned) { warned = true; toast('This browser can\'t speak. Try Chrome or Safari.'); }
       onEnd && onEnd(); return;
     }
     synth.cancel();
@@ -45,7 +45,7 @@ const Speech = (function () {
     u.rate = rate;
     u.pitch = 1;
     if (voice) u.voice = voice;
-    else if (!warned) { warned = true; toast('No German voice found on this system, so it will sound approximate.'); }
+    else if (!warned) { warned = true; toast('No German voice found on your system, so it will only sound close.'); }
     u.onstart = () => onStart && onStart();
     u.onend   = () => onEnd && onEnd();
     u.onerror = () => onEnd && onEnd();
@@ -59,7 +59,7 @@ const Speech = (function () {
   };
 })();
 
-/* кнопка “произнести” – общий обработчик */
+/* кнопка “произнести” - общий обработчик */
 document.addEventListener('click', e => {
   const b = e.target.closest('[data-say]');
   if (!b) return;
@@ -182,7 +182,7 @@ window.LEX = { showObject, TABLE };
   const ul = $('#tableChips');
   TABLE.forEach(o => {
     const li = document.createElement('li');
-    li.innerHTML = '<b>' + o.art + ' ' + o.de + '</b> – ' + o.ru;
+    li.innerHTML = '<b>' + o.art + ' ' + o.de + '</b> - ' + o.ru;
     li.addEventListener('click', () => showObject(o.id));
     ul.appendChild(li);
   });
@@ -221,7 +221,7 @@ window.LEX = { showObject, TABLE };
         '<p class="card__art">' + it.art + '</p>' +
         '<h4 class="card__de">' + it.de + '</h4>' +
         '<p class="card__ru">' + it.ru + '</p>' +
-        '<div class="card__foot"><span class="card__price">' + (it.p === '–' ? '' : it.p + ' €') + '</span>' +
+        '<div class="card__foot"><span class="card__price">' + (it.p === '-' ? '' : it.p + ' €') + '</span>' +
         '<button class="say" data-say="' + it.art + ' ' + it.de + '" aria-label="Say it">' + SAY_ICON + '</button></div>';
       cards.appendChild(el);
       requestAnimationFrame(() => io.observe(el));
@@ -331,7 +331,7 @@ window.LEX = { showObject, TABLE };
         const wrong = shuffle(POOL.filter(x => x.de !== w.de)).slice(0, 3);
         list.push({
           type: 'word',
-          q: 'How do you say “<em>' + w.ru + '</em>”?',
+          q: 'What\'s the German for “<em>' + w.ru + '</em>”?',
           say: w.art + ' ' + w.de,
           right: w.de,
           opts: shuffle([w].concat(wrong)).map(x => ({ label: x.de, sub: x.art, v: x.de }))
@@ -372,7 +372,7 @@ window.LEX = { showObject, TABLE };
     setTimeout(() => {
       i++;
       if (i >= TOTAL) finish(); else render();
-    }, ok ? 900 : 1500);
+    }, ok ? 1500 : 2200);
   }
 
   function finish() {

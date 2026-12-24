@@ -1,4 +1,4 @@
-/* Stellas · Akkusativ vs Dativ – interactions & scroll animations */
+/* Stellas · Akkusativ vs Dativ - interactions & scroll animations */
 (() => {
   const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   const hasGsap = !!(window.gsap && window.ScrollTrigger);
@@ -134,7 +134,7 @@
   }
 
   /* =======================================================
-     STEPS – sentence builder
+     STEPS - sentence builder
      ======================================================= */
   const builder = $('.builder');
   const bubble = $('#bubble');
@@ -174,7 +174,7 @@
     { bubble: 'Wer? Who?', target: 'nom', cls: '', marks: { nom: 'is-nom' }, dat: 'der', akk: 'der' },
     { bubble: 'Was? What?', target: 'akk', cls: 'is-akk', marks: { nom: 'is-nom is-done', akk: 'is-akk' }, dat: 'der', akk: 'den' },
     { bubble: 'Wem? To whom?', target: 'dat', cls: 'is-dat', marks: { nom: 'is-nom is-done', akk: 'is-akk is-done', dat: 'is-dat' }, dat: 'dem', akk: 'den' },
-    { bubble: 'Two questions and you\'re done', target: 'all', cls: '', marks: { nom: 'is-nom is-done', akk: 'is-akk is-done', dat: 'is-dat is-done' }, dat: 'dem', akk: 'den', formula: true },
+    { bubble: 'Two questions and done', target: 'all', cls: '', marks: { nom: 'is-nom is-done', akk: 'is-akk is-done', dat: 'is-dat is-done' }, dat: 'dem', akk: 'den', formula: true },
   ];
 
   const setStep = (n, animate = motion) => {
@@ -218,7 +218,7 @@
   window.addEventListener('resize', () => requestAnimationFrame(placeBubble));
 
   /* =======================================================
-     CHEAT SHEET – article morph
+     CHEAT SHEET - article morph
      ======================================================= */
   const MORPH = {
     def: {
@@ -227,21 +227,21 @@
       dat: [['dem', 'Mann'], ['der', 'Frau'], ['dem', 'Kind'], ['den', 'Kindern']],
     },
     indef: {
-      nom: [['ein', 'Mann'], ['eine', 'Frau'], ['ein', 'Kind'], ['–', 'Kinder']],
-      akk: [['einen', 'Mann'], ['eine', 'Frau'], ['ein', 'Kind'], ['–', 'Kinder']],
-      dat: [['einem', 'Mann'], ['einer', 'Frau'], ['einem', 'Kind'], ['–', 'Kindern']],
+      nom: [['ein', 'Mann'], ['eine', 'Frau'], ['ein', 'Kind'], ['-', 'Kinder']],
+      akk: [['einen', 'Mann'], ['eine', 'Frau'], ['ein', 'Kind'], ['-', 'Kinder']],
+      dat: [['einem', 'Mann'], ['einer', 'Frau'], ['einem', 'Kind'], ['-', 'Kindern']],
     },
   };
   const NOTES = {
     def: {
-      nom: 'The starting form. We count the changes from it.',
-      akk: '1 article out of 4 changed: der → den. The rest stayed put.',
-      dat: 'All 4 changed: dem, der, dem, den. In the plural there\'s an -n too: Kindern.',
+      nom: 'The base form. We count the changes from here.',
+      akk: '1 article out of 4 changed: der → den. The rest stay put.',
+      dat: 'All 4 changed: dem, der, dem, den. The plural also gets an -n: Kindern.',
     },
     indef: {
-      nom: 'Same thing with ein. There\'s just no ein in the plural.',
+      nom: 'Same thing with ein. In the plural ein simply doesn\'t exist.',
       akk: 'Masculine only, again: ein → einen.',
-      dat: 'Every gender: einem, einer, einem. The plural has no article, but gets an -n: Kindern.',
+      dat: 'All genders: einem, einer, einem. The plural has no article but takes an -n: Kindern.',
     },
   };
   const cells = $$('.cell');
@@ -434,11 +434,11 @@
   const QUESTIONS = [
     { pre: 'Ich helfe ', post: ' Mann.', opts: ['dem', 'den'], a: 0, e: 'helfen always takes Dativ. I give help to whom? To the man. der → dem.' },
     { pre: 'Ich sehe ', post: ' Hund.', opts: ['dem', 'den'], a: 1, e: 'sehen: I see whom? That\'s Akkusativ. der Hund → den Hund.' },
-    { pre: 'Wir fahren mit ', post: ' Bus.', opts: ['den', 'dem'], a: 1, e: 'mit is forever Dativ. No thinking required.' },
+    { pre: 'Wir fahren mit ', post: ' Bus.', opts: ['den', 'dem'], a: 1, e: 'mit is Dativ forever. You don\'t even have to think here.' },
     { pre: 'Das Geschenk ist für ', post: ' Mutter.', opts: ['die', 'der'], a: 0, e: 'für always takes Akkusativ. And die doesn\'t change in Akkusativ.' },
-    { pre: 'Ich lege das Handy auf ', post: ' Tisch.', opts: ['den', 'dem'], a: 0, e: 'legen is movement, Wohin? So it\'s Akkusativ: auf den Tisch.' },
-    { pre: 'Das Handy liegt auf ', post: ' Tisch.', opts: ['den', 'dem'], a: 1, e: 'liegen means it\'s already there, Wo? So it\'s Dativ: auf dem Tisch.' },
-    { pre: 'Ich rufe ', post: ' morgen an.', opts: ['dir', 'dich'], a: 1, e: 'anrufen takes Akkusativ, even if in your head you\'re giving a call “to” someone. That\'s the trap.' },
+    { pre: 'Ich lege das Handy auf ', post: ' Tisch.', opts: ['den', 'dem'], a: 0, e: 'legen is movement, Wohin? So Akkusativ: auf den Tisch.' },
+    { pre: 'Das Handy liegt auf ', post: ' Tisch.', opts: ['den', 'dem'], a: 1, e: 'liegen means it\'s already lying there, Wo? So Dativ: auf dem Tisch.' },
+    { pre: 'Ich rufe ', post: ' morgen an.', opts: ['dir', 'dich'], a: 1, e: 'anrufen takes Akkusativ, even if English says “give you a call”. That\'s the trap from the cards.' },
   ];
   const qbox = $('#qbox');
   const qSentence = $('#qSentence');
@@ -465,10 +465,10 @@
     qBar.style.width = '100%';
     qCount.textContent = 'Done';
     const msg =
-      score === QUESTIONS.length ? 'Perfect. You can explain this to a friend while he winces :)'
+      score === QUESTIONS.length ? 'Perfect. Now go explain it to a friend while he winces :)'
       : score >= 5 ? 'Good. A couple of traps still catch you, but you\'re already asking the question.'
-      : score >= 3 ? 'Not bad for a start. Go back to steps 2 and 3, that\'s where the magic is.'
-      : 'Easy now, everyone has bombed this quiz. Scroll through the guide one more time.';
+      : score >= 3 ? 'Fine for a start. Go back to steps 2 and 3, that\'s where the magic is.'
+      : 'Relax, everyone has flunked this kind of test. Scroll through the guide once more.';
     qSentence.innerHTML = '';
     qOpts.innerHTML = '';
     qNext.hidden = true;

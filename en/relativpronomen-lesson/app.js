@@ -1,4 +1,4 @@
-/* Relativpronomen · Stellas – interactions */
+/* Relativpronomen · Stellas - interactions */
 (() => {
   'use strict';
 
@@ -8,7 +8,7 @@
   const EASE = 'cubic-bezier(.2,.8,.2,1)';
 
   /* ============================================================
-     Illustration kit – flat landscapes drawn in SVG
+     Illustration kit - flat landscapes drawn in SVG
      ============================================================ */
   let gid = 0;
   const K = {
@@ -186,7 +186,7 @@
   });
 
   /* ============================================================
-     Sequencer – shared controls, captions, autoplay on view
+     Sequencer - shared controls, captions, autoplay on view
      ============================================================ */
   const ICON = {
     prev: '<svg viewBox="0 0 24 24"><path d="M15 6l-6 6 6 6"/></svg>',
@@ -241,7 +241,7 @@
     syncBtn() {
       const atEnd = this.i === this.n - 1 && !this.timer;
       this.playBtn.innerHTML = this.timer ? ICON.pause : atEnd ? ICON.replay : ICON.play;
-      this.playBtn.setAttribute('aria-label', this.timer ? 'Pause' : atEnd ? 'Start over' : 'Play');
+      this.playBtn.setAttribute('aria-label', this.timer ? 'Pause' : atEnd ? 'From the start' : 'Play');
     }
     play(fromView = false) {
       if (this.i === this.n - 1) this.go(0);
@@ -304,20 +304,20 @@
     };
   }
 
-  const OLGA_RU1 = 'My colleague is thirty. She is called Olga.';
+  const OLGA_RU1 = 'My coworker is thirty. Her name is Olga.';
   const OLGA = [
     { l: [['Meine|m1', 'Kollegin|kol|n', 'ist|ist', 'dreißig|d30', 'Jahre|j', 'alt.|alt'], ['Sie|sie', 'heißt|hei', 'Olga|olga', '.|dot|c']], ru: OLGA_RU1 },
     { l: [['Meine|m1', 'Kollegin|kol|n hl', 'ist|ist', 'dreißig|d30', 'Jahre|j', 'alt.|alt'], ['Sie|sie|hl', 'heißt|hei', 'Olga|olga', '.|dot|c']], ru: OLGA_RU1 },
     { l: [['Meine|m1', 'Kollegin|kol|n', 'ist|ist', 'dreißig|d30', 'Jahre|j', 'alt.|alt'], ['die|sie|p', 'heißt|hei', 'Olga|olga', '.|dot|c']], ru: OLGA_RU1 },
     { l: [['Meine|m1', 'Kollegin|kol|n', 'ist|ist', 'dreißig|d30', 'Jahre|j', 'alt.|alt'], ['die|sie|p', 'Olga|olga', 'heißt|hei|v', '.|dot|c']], ru: OLGA_RU1 },
-    { l: [['Meine|m1', 'Kollegin|kol|n', ',|c1|c', 'die|sie|p', 'Olga|olga', 'heißt|hei|v', ',|c2|c', 'ist|ist', 'dreißig|d30', 'Jahre|j', 'alt.|alt']], ru: 'My colleague, who is called Olga, is thirty.' }
+    { l: [['Meine|m1', 'Kollegin|kol|n', ',|c1|c', 'die|sie|p', 'Olga|olga', 'heißt|hei|v', ',|c2|c', 'ist|ist', 'dreißig|d30', 'Jahre|j', 'alt.|alt']], ru: 'My coworker, whose name is Olga, is thirty.' }
   ];
   const OLGA_CAPS = [
     '<b>Step 1.</b> Two sentences about one person. Sounds like a telegram.',
-    '<b>Step 2.</b> Kollegin and Sie are the same person. A repetition. That\'s what we\'ll get rid of.',
-    '<b>Step 3.</b> We swap Sie for <b>die</b>. Why die? Kollegin is feminine. We take the gender from dad.',
-    '<b>Step 4.</b> The verb moves to the very end. In a subordinate clause it\'s always at the tail.',
-    '<b>Step 5.</b> We slot the train car in right after Kollegin. Commas on both sides. Done.'
+    '<b>Step 2.</b> Kollegin and Sie are the same person. A repeat. That\'s what we\'ll remove.',
+    '<b>Step 3.</b> Swap Sie for <b>die</b>. Why die? Kollegin is feminine. Gender comes from dad.',
+    '<b>Step 4.</b> The verb rolls off to the very end. In a subordinate clause it\'s always the tail.',
+    '<b>Step 5.</b> Slot the car in right after Kollegin. Commas on both sides. Done.'
   ];
 
   const G_RU1 = 'The guests are coming soon. We\'re waiting for them at the station.';
@@ -326,13 +326,13 @@
     { l: [['Bald|bald', 'kommen|kom', 'die|dg', 'Gäste|g|n', '.|d1|c'], ['Wir|wir', 'warten|wa|v', 'auf|auf|pr hl', 'sie|sie', 'am|am', 'Bahnhof|bhf', '.|d2|c']], ru: G_RU1 },
     { l: [['Bald|bald', 'kommen|kom', 'die|dg', 'Gäste|g|n', '.|d1|c'], ['Wir|wir', 'warten|wa|v', 'auf|auf|pr', 'die|sie|p', 'am|am', 'Bahnhof|bhf', '.|d2|c']], ru: G_RU1 },
     { l: [['Bald|bald', 'kommen|kom', 'die|dg', 'Gäste|g|n', '.|d1|c'], ['auf|auf|pr', 'die|sie|p', 'wir|wir', 'am|am', 'Bahnhof|bhf', 'warten|wa|v', '.|d2|c']], ru: G_RU1 },
-    { l: [['Bald|bald', 'kommen|kom', 'die|dg', 'Gäste|g|n', ',|c1|c', 'auf|auf|pr', 'die|sie|p', 'wir|wir', 'am|am', 'Bahnhof|bhf', 'warten|wa|v', '.|d2|c']], ru: 'The guests we\'re waiting for at the station are coming soon.' }
+    { l: [['Bald|bald', 'kommen|kom', 'die|dg', 'Gäste|g|n', ',|c1|c', 'auf|auf|pr', 'die|sie|p', 'wir|wir', 'am|am', 'Bahnhof|bhf', 'warten|wa|v', '.|d2|c']], ru: 'Soon the guests we\'re waiting for at the station will arrive.' }
   ];
   const GAESTE_CAPS = [
     '<b>Step 1.</b> Two sentences. Gäste and sie are the same people.',
-    '<b>Step 2.</b> The verb has a little tail: <b>warten auf</b>. Remember that auf. It\'s about to move.',
+    '<b>Step 2.</b> The verb has a little tail: <b>warten auf</b>. Remember this auf. It\'s about to move.',
     '<b>Step 3.</b> sie → <b>die</b>. Gäste is plural. The case is Akkusativ, because it\'s warten auf + Akk.',
-    '<b>Step 4.</b> auf jumps forward together with die. They\'re inseparable. And warten goes to the tail.',
+    '<b>Step 4.</b> auf jumps to the front together with die. They\'re inseparable. And warten goes to the tail.',
     '<b>Step 5.</b> Coupled. The preposition stands before the pronoun. Never after it.'
   ];
 
@@ -351,9 +351,9 @@
       interval: 2600,
       startDelay: 1500,
       caps: [
-        'The <b>main clause</b> is the engine. It pulls the meaning: <i lang="de">Meine Kollegin ist dreißig.</i>',
-        'The <b>subordinate clause</b> is a train car. It\'s not going anywhere by itself.',
-        'The <b>Relativpronomen</b> is the coupling. Here it\'s <b>die</b>, because Kollegin is feminine.',
+        '<b>The main clause</b> is the locomotive. It pulls the meaning: <i lang="de">Meine Kollegin ist dreißig.</i>',
+        '<b>The subordinate clause</b> is the car. It won\'t go anywhere on its own.',
+        '<b>Relativpronomen</b> is the coupler. Here it\'s <b>die</b>, because Kollegin is feminine.',
         'And the <b>verb</b> always rides in the last compartment. <i lang="de">…, die Olga heißt.</i> Always.'
       ],
       render(i) {
@@ -423,9 +423,9 @@
       interval: 2800,
       startDelay: 900,
       caps: [
-        '<b>Step 1.</b> Who are we attaching to? <b>die Frau</b>. Feminine. We look at column <b>f</b>.',
-        '<b>Step 2.</b> What\'s the job? <i lang="de">ich habe ihr geholfen</i>. helfen takes the Dativ. Row <b>Dat</b>.',
-        '<b>Step 3.</b> Where they meet: <b>der</b>. Yes, der for a woman. German loves to troll.'
+        '<b>Step 1.</b> Who are we hooking on to? <b>die Frau</b>. Feminine. Look at column <b>f</b>.',
+        '<b>Step 2.</b> What\'s the job? <i lang="de">ich habe ihr geholfen</i>. helfen needs Dativ. Row <b>Dat</b>.',
+        '<b>Step 3.</b> Where they cross: <b>der</b>. Yes, der for a woman. German loves trolling.'
       ],
       render(i, anim) {
         if (!anim && i === 0 && !finder.dataset.started) return; // don't spoil the morph before the finder is on screen
@@ -456,9 +456,9 @@
     pl: { de: 'Die Leute', main: 'sind meine Nachbarn', g: 'Plural', ru: 'The people', ruMain: 'are my neighbors', i: 3 }
   };
   const CASE = {
-    nom: { k: 'Nominativ', p: ['der', 'die', 'das', 'die'], de: (p, pl) => `<b>${p}</b> so laut ${pl ? 'singen' : 'singt'}`, ru: ['who', 'who', 'who', 'who'], tail: pl => pl ? 'sing so loudly' : 'sings so loudly', why: 'Who\'s singing? Dad himself. So it\'s Nominativ.' },
+    nom: { k: 'Nominativ', p: ['der', 'die', 'das', 'die'], de: (p, pl) => `<b>${p}</b> so laut ${pl ? 'singen' : 'singt'}`, ru: ['who', 'who', 'who', 'who'], tail: pl => pl ? 'sing so loud' : 'sings so loud', why: 'Who\'s singing? He himself. So it\'s Nominativ.' },
     akk: { k: 'Akkusativ', p: ['den', 'die', 'das', 'die'], de: p => `<b>${p}</b> ich gestern getroffen habe`, ru: ['whom', 'whom', 'whom', 'whom'], tail: () => 'I met yesterday', why: 'Whom did I meet? treffen + Akkusativ.' },
-    dat: { k: 'Dativ', p: ['dem', 'der', 'dem', 'denen'], de: p => `<b>${p}</b> ich geholfen habe`, ru: ['whom', 'whom', 'whom', 'whom'], tail: () => 'I helped', why: 'Whom did I help? helfen always takes the Dativ.' },
+    dat: { k: 'Dativ', p: ['dem', 'der', 'dem', 'denen'], de: p => `<b>${p}</b> ich geholfen habe`, ru: ['whom', 'whom', 'whom', 'whom'], tail: () => 'I helped', why: 'Whom did I help? helfen always takes Dativ.' },
     gen: { k: 'Genitiv', p: ['dessen', 'deren', 'dessen', 'deren'], de: p => `<b>${p}</b> Hund immer bellt`, ru: ['whose', 'whose', 'whose', 'whose'], tail: () => 'dog is always barking', why: 'Whose dog? Genitiv. After dessen/deren the noun has no article.' }
   };
   const cb = { n: 'm', c: 'nom' };
@@ -473,7 +473,7 @@
     $('#cb-why').textContent = C.why;
     const de = `${N.de}, ${C.de(p, pl)}, ${N.main}.`;
     $('#cb-de').innerHTML = de;
-    $('#cb-ru').textContent = `${N.ru}, ${C.ru[N.i]} ${C.tail(pl)}, ${N.ruMain}.`;
+    $('#cb-ru').textContent = `${N.ru} ${C.ru[N.i]} ${C.tail(pl)} ${N.ruMain}.`;
     $('#cb-say').dataset.say = strip(de);
     $$('#cb-noun button').forEach(b => b.classList.toggle('on', b.dataset.n === cb.n));
     $$('#cb-case button').forEach(b => b.classList.toggle('on', b.dataset.c === cb.c));
@@ -491,24 +491,24 @@
      ============================================================ */
   const POSTS = {
     wer: {
-      title: 'wer is “whoever”', lvl: 'B1',
-      text: 'No specific noun? Talking about just any person? Take wer. No gender, no number. It lives almost entirely in proverbs.',
-      ex: [['Wer A sagt, muss auch B sagen.', 'Whoever says A has to say B too.'], ['Wer zuletzt lacht, lacht am besten.', 'Whoever laughs last laughs best.'], ['Wer anderen eine Grube gräbt, fällt selbst hinein.', 'Whoever digs a pit for others falls into it himself.']]
+      title: 'wer means “whoever”', lvl: 'B1',
+      text: 'No specific noun? Talking about any person at all? Take wer. No gender, no number. It almost always lives in proverbs.',
+      ex: [['Wer A sagt, muss auch B sagen.', 'In for a penny, in for a pound.'], ['Wer zuletzt lacht, lacht am besten.', 'He who laughs last laughs best.'], ['Wer anderen eine Grube gräbt, fällt selbst hinein.', 'Dig a pit for others and you\'ll fall in yourself.']]
     },
     was: {
-      title: 'was is “what, that”', lvl: 'B1',
+      title: 'was means “what” or “that”', lvl: 'B1',
       text: 'For things, ideas and anything abstract. Especially after alles, nichts, etwas, das and superlatives. der, die, das don\'t work here.',
-      ex: [['Erzähl mal, was du gemacht hast.', 'Go on, tell me what you did.'], ['Alles, was du sagst, stimmt.', 'Everything that you say is true.'], ['Das ist das Beste, was mir passiert ist.', 'That\'s the best thing that ever happened to me.']]
+      ex: [['Erzähl mal, was du gemacht hast.', 'Come on, tell me what you did.'], ['Alles, was du sagst, stimmt.', 'Everything you say is true.'], ['Das ist das Beste, was mir passiert ist.', 'It\'s the best thing that ever happened to me.']]
     },
     dessen: {
-      title: 'dessen and deren are “whose”', lvl: 'B1–B2',
-      text: 'Genitiv. You show what belongs to whom. Masculine and neuter → dessen. Feminine and plural → deren. The noun after them has no article, just like after “whose.”',
-      ex: [['Der Mann, dessen Auto vor der Tür steht, ist mein Chef.', 'The man whose car is at the door is my boss.'], ['Die Frau, deren Sohn hier studiert, kommt aus Graz.', 'The woman whose son studies here is from Graz.']]
+      title: 'dessen and deren mean “whose”', lvl: 'B1–B2',
+      text: 'Genitiv. You show what belongs to whom. Masculine and neuter → dessen. Feminine and plural → deren. The noun after them has no article.',
+      ex: [['Der Mann, dessen Auto vor der Tür steht, ist mein Chef.', 'The man whose car is parked by the door is my boss.'], ['Die Frau, deren Sohn hier studiert, kommt aus Graz.', 'The woman whose son studies here is from Graz.']]
     },
     welcher: {
       title: 'welcher is der in a suit', lvl: 'B2',
-      text: 'Grammatically you can swap der for welcher. But it sounds like a 19th-century government office. You\'ll hardly ever hear it in real life, sometimes you\'ll see it in official texts. It has no Genitiv of its own, there it\'s still dessen and deren.',
-      ex: [['Sie geht in die Schule, die (welche) neben der Bibliothek liegt.', 'She goes to the school that\'s next to the library.'], ['Das ist die Zeitung, die (welche) wir schon gelesen haben.', 'This is the newspaper that we\'ve already read.']]
+      text: 'Grammatically you can replace der with welcher. But it sounds like a 19th-century office. You\'ll hardly ever hear it in real life, sometimes in official texts. It has no Genitiv, there it\'s still dessen and deren.',
+      ex: [['Sie geht in die Schule, die (welche) neben der Bibliothek liegt.', 'She goes to the school that\'s next to the library.'], ['Das ist die Zeitung, die (welche) wir schon gelesen haben.', 'This is the newspaper we\'ve already read.']]
     }
   };
   const postBody = $('.post-body');
@@ -553,11 +553,11 @@
      ============================================================ */
   const QUIZ = [
     { s: 'Das ist der Mann, ___ ich gestern gesehen habe.', o: ['der', 'den', 'dem', 'dessen'], a: 1, e: 'Mann is masculine. sehen whom? Akkusativ. Masculine + Akk = den.' },
-    { s: 'Die Frau, ___ ich geholfen habe, ist Ärztin.', o: ['die', 'der', 'deren', 'den'], a: 1, e: 'helfen always takes the Dativ. Feminine + Dativ = der. Yes, that troll again.' },
+    { s: 'Die Frau, ___ ich geholfen habe, ist Ärztin.', o: ['die', 'der', 'deren', 'den'], a: 1, e: 'helfen always takes Dativ. Feminine + Dativ = der. Yes, that troll again.' },
     { s: 'Das Buch, ___ auf dem Tisch liegt, ist neu.', o: ['das', 'dem', 'was', 'dessen'], a: 0, e: 'Buch is neuter. What\'s lying there? The Buch itself. Nominativ = das.' },
-    { s: 'Die Leute, mit ___ ich arbeite, sind nett.', o: ['die', 'den', 'denen', 'deren'], a: 2, e: 'mit takes the Dativ. Plural + Dativ = the mutant denen.' },
+    { s: 'Die Leute, mit ___ ich arbeite, sind nett.', o: ['die', 'den', 'denen', 'deren'], a: 2, e: 'mit needs Dativ. Plural + Dativ = the mutant denen.' },
     { s: 'Das Kind, ___ Ball rot ist, weint.', o: ['das', 'dem', 'dessen', 'deren'], a: 2, e: 'Whose ball? Genitiv. Neuter → dessen.' },
-    { s: 'Alles, ___ du sagst, stimmt.', o: ['das', 'was', 'der', 'welches'], a: 1, e: 'After alles it\'s always was. No exceptions.' },
+    { s: 'Alles, ___ du sagst, stimmt.', o: ['das', 'was', 'der', 'welches'], a: 1, e: 'After alles it\'s always was. No options.' },
     { s: '___ zuletzt lacht, lacht am besten.', o: ['Der', 'Wer', 'Was', 'Den'], a: 1, e: 'No specific person. “Whoever” → wer.' },
     { s: 'Die Stadt, in ___ ich wohne, ist klein.', o: ['die', 'der', 'dem', 'denen'], a: 1, e: 'wohnen in + Dativ (where?). Stadt is feminine. Feminine + Dativ = der.' }
   ];
@@ -567,7 +567,7 @@
     const n = QUIZ.length;
     if (qs.i >= n) {
       const s = qs.score;
-      const msg = s === n ? 'Perfect. You can couple sentences with your eyes closed.' : s >= 5 ? 'Good. A couple of mutants still bite. Take a look at the table.' : 'No big deal. Scroll through it one more time, then come back.';
+      const msg = s === n ? 'Perfect. You can couple sentences with your eyes closed.' : s >= 5 ? 'Good. A couple of mutants still bite. Have a look at the table.' : 'No big deal. Scroll through the top once more, then come back.';
       if (s >= 6) setTimeout(() => document.dispatchEvent(new CustomEvent('wow:confetti', { detail: { el: $('.q-score', quizEl), n: 160 } })), 250);
       quizEl.innerHTML = `<div class="q-end"><span class="badge">Result</span><div class="q-score">${s}/${n}</div><p>${msg}</p><button class="btn" type="button" id="q-again">Take it again</button></div>`;
       $('#q-again').onclick = () => { qs.i = 0; qs.score = 0; renderQuiz(); };
@@ -593,7 +593,7 @@
       $('.q-prog i', quizEl).style.width = `${((qs.i + 1) / n) * 100}%`;
       $('.q-top span:last-child', quizEl).textContent = `✓ ${qs.score}`;
       const full = q.s.replace('___', q.o[q.a]);
-      $('.q-fb', quizEl).innerHTML = `<div class="q-exp"><b>${ok ? '✓ Spot on.' : '✗ Missed. Correct answer: ' + q.o[q.a]}</b>${q.e}</div><button class="btn q-next" type="button">${qs.i === n - 1 ? 'Result' : 'Next'}</button>`;
+      $('.q-fb', quizEl).innerHTML = `<div class="q-exp"><b>${ok ? '✓ Spot on.' : '✗ Missed. Correct: ' + q.o[q.a]}</b>${q.e}</div><button class="btn q-next" type="button">${qs.i === n - 1 ? 'Result' : 'Next'}</button>`;
       if (ok) { say(full); document.dispatchEvent(new CustomEvent('wow:confetti', { detail: { el: b, n: 40 } })); }
       $('.q-next', quizEl).onclick = () => { qs.i++; renderQuiz(); quizEl.scrollIntoView({ block: 'nearest', behavior: reduce ? 'auto' : 'smooth' }); };
     });
@@ -604,9 +604,9 @@
      Sentence builder
      ============================================================ */
   const TASKS = [
-    { ru: 'The city in which I live is small.', w: ['Die', 'Stadt,', 'in', 'der', 'ich', 'wohne,', 'ist', 'klein.'] },
-    { ru: 'The man whom I helped is my neighbor.', w: ['Der', 'Mann,', 'dem', 'ich', 'geholfen', 'habe,', 'ist', 'mein', 'Nachbar.'] },
-    { ru: 'This is the newspaper that we\'ve already read.', w: ['Das', 'ist', 'die', 'Zeitung,', 'die', 'wir', 'schon', 'gelesen', 'haben.'] }
+    { ru: 'The city I live in is small.', w: ['Die', 'Stadt,', 'in', 'der', 'ich', 'wohne,', 'ist', 'klein.'] },
+    { ru: 'The man I helped is my neighbor.', w: ['Der', 'Mann,', 'dem', 'ich', 'geholfen', 'habe,', 'ist', 'mein', 'Nachbar.'] },
+    { ru: 'This is the newspaper we\'ve already read.', w: ['Das', 'ist', 'die', 'Zeitung,', 'die', 'wir', 'schon', 'gelesen', 'haben.'] }
   ];
   const sbZone = $('#sb-zone'), sbBank = $('#sb-bank'), sbMsg = $('#sb-msg');
   const sb = { t: 0, zone: [], bank: [] };
@@ -655,7 +655,7 @@
       const ok = built === W.join(' ');
       sbZone.classList.toggle('ok', ok);
       sbZone.classList.toggle('bad', !ok);
-      sbMsg.innerHTML = ok ? '<b style="color:#2A5945">Wunderbar!</b> Everything is in its place.' : 'Almost. Check where the verb is and where the preposition went.';
+      sbMsg.innerHTML = ok ? '<b style="color:#2A5945">Wunderbar!</b> Everything is in its place.' : 'Almost. Check where the verb stands and where the preposition went.';
       if (ok) { say(built); document.dispatchEvent(new CustomEvent('wow:confetti', { detail: { el: sbZone, n: 90 } })); }
     });
     loadTask(0);
@@ -676,11 +676,11 @@
   $$('video').forEach(v => vidIO.observe(v));
 
   const VIDS = [
-    { f: 'gemini-guide', t: 'Interactive guide', d: 'A story with German phrases woven into it. You tap a phrase and hear how it sounds. Words stick in context, not in columns.' },
-    { f: 'sollen-wollen', t: 'Quizzes with explanations', d: 'You pick an answer. Got it wrong? You see right away why it works that way. No “answers at the back of the book.”' },
-    { f: 'article-family', t: 'The article family', d: 'Herr Der, Frau Die and Baby Das. Every article has its own personality and its own circle of words. You remember them like faces, not like a table.' },
-    { f: 'situations', t: 'Vocabulary for real life', d: 'Store, checkout, returning things, barbershop, gym. Situations you end up in during your very first week in Germany or Austria.' },
-    { f: 'grammar', t: 'Grammar in order', d: 'From the alphabet to modal verbs and prefixes. Every guide builds on the one before. No need to guess what to study next.' }
+    { f: 'gemini-guide', t: 'Interactive guide', d: 'A story in your language with German phrases sewn in. Tap a phrase, hear how it sounds. You remember words in context, without columns.' },
+    { f: 'sollen-wollen', t: 'Tests with explanations', d: 'You pick an answer. Slipped up? You see at once why it\'s that way. No “answers at the back of the book”.' },
+    { f: 'article-family', t: 'The article family', d: 'Herr Der, Frau Die and Baby Das. Each article has its own character and its own crowd of words. You remember them as faces, not as a table.' },
+    { f: 'situations', t: 'Vocabulary for life', d: 'Shop, checkout, returns, barbershop, gym. The situations you run into in your very first week in Germany or Austria.' },
+    { f: 'grammar', t: 'Grammar in order', d: 'From the alphabet to modal verbs and prefixes. Each guide builds on the one before. No guessing what to learn next.' }
   ];
   const vMain = $('#vid-main');
   const vTabs = $('#vid-tabs');
@@ -708,7 +708,7 @@
 })();
 
 /* ============================================================
-   WOW layer – split headings, rotator, parallax, ribbons,
+   WOW layer - split headings, rotator, parallax, ribbons,
    counters, confetti, tilt
    ============================================================ */
 (() => {
@@ -747,10 +747,10 @@
   const RIB = {
     de: [
       ['r-o', ['Der Mann, <b>der</b> singt', 'Die Frau, <b>der</b> ich helfe', 'Das Kind, <b>dessen</b> Ball rot ist', 'Die Leute, mit <b>denen</b> ich arbeite', 'Alles, <b>was</b> du sagst', '<b>Wer</b> A sagt, muss auch B sagen']],
-      ['r-b', ['der · die · das', 'den · dem · <b>dessen</b>', '<b>deren</b> · <b>denen</b>', 'Verb to the tail', 'Preposition up front', 'Commas on both sides']]
+      ['r-b', ['der · die · das', 'den · dem · <b>dessen</b>', '<b>deren</b> · <b>denen</b>', 'Verb to the tail', 'Preposition first', 'Commas on both sides']]
     ],
     ad: [
-      ['r-g', ['Stellas A0–C1', 'Once. <b>Forever</b>', 'Grammar in order', 'Checked with explanations', 'Vocabulary for real life', '<b>€30</b> for everything']],
+      ['r-g', ['Stellas A0–C1', 'Once. <b>Forever</b>', 'Grammar in order', 'Checks with explanations', 'Vocabulary for life', '<b>30 €</b> for everything']],
       ['r-o', ['Herr Der', 'Frau Die', 'Baby Das', 'Sentence Builder', 'Hören', 'Progress tracker']]
     ]
   };
@@ -884,26 +884,26 @@
 
   const GAL = {
     a: [
-      ['a-home', 'Home A0–A2: navigation, timer, resources by level'],
+      ['a-home', 'Home page A0–A2: navigation, timer, resources by level'],
       ['a-grammar', 'Grammar from the very basics'],
       ['a-articles', 'Nouns and articles'],
       ['a-verbs', 'Verbs: modals, prefixes, moods'],
       ['a-progress', 'Progress by topic with check marks'],
       ['a-tracker', 'Habit tracker: reading, listening, writing'],
-      ['a-srs', 'Spaced repetition for words'],
+      ['a-srs', 'Spaced repetition of words'],
       ['a-hospital', 'Vocabulary: hospital, shopping and services'],
-      ['a-work', 'Vocabulary: work and colleagues'],
-      ['a-city', 'City, transportation, food and eating out'],
-      ['a-audio', 'Audio tables with transcription'],
+      ['a-work', 'Vocabulary: work and coworkers'],
+      ['a-city', 'City, transport, food and places'],
+      ['a-audio', 'Audio tables with pronunciation'],
       ['a-exams', 'Exams: Goethe-Zertifikat by level']
     ],
     b: [
-      ['b-home', 'Home B1–C1'],
-      ['b-grammar-b1', 'B1 grammar: tenses, passive, modals'],
-      ['b-progress', 'B1–C1 grammar progress'],
-      ['b-themes', 'B1–C1 vocabulary topics'],
+      ['b-home', 'Home page B1–C1'],
+      ['b-grammar-b1', 'Grammar B1: tenses, passive, modals'],
+      ['b-progress', 'Grammar progress B1–C1'],
+      ['b-themes', 'Vocabulary topics B1–C1'],
       ['b-srs', 'Spaced repetition system'],
-      ['b-calendar', 'Study planning calendar'],
+      ['b-calendar', 'Calendar for planning your studies'],
       ['b-more', 'More materials: texts, dialogues, exams']
     ]
   };
@@ -968,7 +968,7 @@
     2: ['r2', 'n-beginner', 'n-checklists', 'r4', 'n-faster', 'n-system', 'n-audio', 'r6', 'n-books']
   };
   $$('[data-rev]').forEach(row => {
-    const cards = REV[row.dataset.rev].map(f => `<figure class="rcard"><img src="assets/reviews/${f}.jpg" alt="Review from a Stellas student" loading="lazy"></figure>`).join('');
+    const cards = REV[row.dataset.rev].map(f => `<figure class="rcard"><img src="assets/reviews/${f}.jpg" alt="Review by a Stellas student" loading="lazy"></figure>`).join('');
     row.innerHTML = `<div class="rev-track">${cards}${cards}</div>`;
   });
 })();
