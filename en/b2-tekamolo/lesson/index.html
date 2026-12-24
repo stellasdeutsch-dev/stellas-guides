@@ -1,0 +1,1183 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="description" content="German B2: the TeKaMoLo order of adverbials, built like a train. Trainer, quiz, cheat sheet.">
+<meta property="og:title" content="TeKaMoLo: word order in the Mittelfeld">
+<meta property="og:description" content="German B2: the TeKaMoLo order of adverbials, built like a train. Trainer, quiz, cheat sheet.">
+<meta name="theme-color" content="#12355B">
+<link rel="icon" href="../media/logo.webp">
+<style>:root{padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}body{margin:0}</style>
+<title>TeKaMoLo: build a German sentence like a train</title>
+<link rel="preload" href="../assets/fonts/exo2-cyrillic.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../assets/fonts/geologica-cyrillic.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../assets/fonts/exo2-latin.woff2" as="font" type="font/woff2" crossorigin>
+<style>/* cyrillic */
+@font-face {
+  font-family: 'Exo 2';
+  font-style: normal;
+  font-weight: 500 900;
+  font-display: swap;
+  src: url(../assets/fonts/exo2-cyrillic.woff2) format('woff2');
+  unicode-range: U+0301, U+0400-045F, U+0490-0491, U+04B0-04B1, U+2116;
+}
+/* latin */
+@font-face {
+  font-family: 'Exo 2';
+  font-style: normal;
+  font-weight: 500 900;
+  font-display: swap;
+  src: url(../assets/fonts/exo2-latin.woff2) format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+/* cyrillic */
+@font-face {
+  font-family: 'Geologica';
+  font-style: normal;
+  font-weight: 300 700;
+  font-display: swap;
+  src: url(../assets/fonts/geologica-cyrillic.woff2) format('woff2');
+  unicode-range: U+0301, U+0400-045F, U+0490-0491, U+04B0-04B1, U+2116;
+}
+/* latin */
+@font-face {
+  font-family: 'Geologica';
+  font-style: normal;
+  font-weight: 300 700;
+  font-display: swap;
+  src: url(../assets/fonts/geologica-latin.woff2) format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+</style>
+<script defer src="../assets/gsap-bundle.min.js"></script>
+
+<style>
+:root{
+  --navy:#12355B; --navy-2:#0B2440; --navy-3:#1D4A7A; --red:#E23C2E; --red-t:#D63A2C; --red-2:#B82A1F; --yel:#F2C14E; --rail:#5C6670;
+  --plat:#F4F6F8; --white:#fff; --ink:#0E1E33; --mute:#4E5B69; --line:#D3DAE2; --soft:#E7ECF2;
+  --f-d:'Exo 2', 'Trebuchet MS', sans-serif; --f-b:'Geologica', 'Segoe UI', sans-serif;
+  --gut:20px; --max:1120px; --prose:760px;
+  color-scheme:light;
+}
+@media (min-width:834px){:root{--gut:36px}}
+*,*::before,*::after{box-sizing:border-box}
+html{background:var(--plat);scroll-behavior:smooth;scrollbar-color:var(--rail) var(--plat);-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--plat);color:var(--ink);font:400 18px/1.6 var(--f-b);caret-color:var(--red)}
+::selection{background:var(--yel);color:var(--ink)}
+main{overflow-x:clip;hyphens:auto;-webkit-hyphens:auto}
+[lang="de"]{hyphens:manual;-webkit-hyphens:manual}
+img,svg{display:block}
+a{color:inherit;text-decoration:none}
+button{font:inherit;color:inherit;cursor:pointer}
+:focus-visible{outline:3px solid var(--navy);outline-offset:3px;border-radius:6px}
+.dark :focus-visible,.topbar :focus-visible,.qz :focus-visible,.board :focus-visible,.done :focus-visible,.formula :focus-visible{outline-color:var(--yel)}
+.ic{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;flex:none}
+.wrap{max-width:var(--max);margin:0 auto;padding:0 var(--gut)}
+.skip{position:absolute;left:12px;top:-60px;z-index:50;background:var(--yel);color:var(--ink);padding:10px 16px;border-radius:8px;font-weight:600}
+.skip:focus{top:10px}
+.tab{font-variant-numeric:tabular-nums}
+
+/* type */
+h1,h2,h3,.aph,summary,.mnemo{hyphens:manual;-webkit-hyphens:manual}
+h1,h2,h3{font-family:var(--f-d);text-transform:none;margin:0;text-wrap:balance;color:inherit}
+h2{font-weight:800;font-size:clamp(32px,7vw,56px);line-height:1.04;letter-spacing:-.015em;max-width:24ch}
+h3{font-weight:700;font-size:clamp(20px,4.6vw,28px);line-height:1.15;letter-spacing:-.01em}
+p{margin:0}
+.lead{font-size:clamp(18px,2.2vw,20px);line-height:1.55;color:var(--mute);max-width:var(--prose);margin-top:18px}
+.mk{background:var(--yel);color:var(--ink);padding:.02em .22em;border-radius:4px;-webkit-box-decoration-break:clone;box-decoration-break:clone;font-weight:600}
+.de{font-weight:600;color:var(--navy)}
+
+section{padding:96px 0 0;scroll-margin-top:64px}
+@media (min-width:834px){section{padding-top:136px}}
+
+/* buttons */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:50px;padding:0 22px;border-radius:12px;border:2px solid transparent;font:700 16px/1 var(--f-d);letter-spacing:.01em;transition:translate .2s cubic-bezier(.2,.8,.2,1),background-color .2s,color .2s,border-color .2s;text-align:center}
+.btn:hover{translate:0 -2px}
+.btn:active{translate:0 0;scale:.98}
+.btn.y{background:var(--yel);color:var(--ink)}
+.btn.y:hover{background:#F6CF6F}
+.btn.n{background:var(--navy);color:#fff}
+.btn.n:hover{background:var(--navy-3)}
+.btn.o{border-color:currentColor;background:transparent}
+.btn.o:hover{background:rgba(255,255,255,.08)}
+.btn.ol{border-color:var(--navy);color:var(--navy);background:transparent}
+.btn.ol:hover{background:var(--soft)}
+.btn[hidden]{display:none}
+.row{display:flex;flex-wrap:wrap;gap:12px;margin-top:24px}
+.say{display:inline-grid;place-items:center;width:44px;height:44px;border-radius:50%;border:0;background:var(--navy);color:#fff;flex:none;transition:scale .15s,background-color .2s}
+.say:hover{scale:1.08;background:var(--navy-3)}
+.say .ic{width:18px;height:18px}
+.say.on{background:var(--red)}
+.no-tts .say{display:none}
+
+/* top bar */
+.topbar{position:sticky;top:0;z-index:30;background:var(--navy);color:#fff}
+.topbar .wrap{display:flex;align-items:center;justify-content:space-between;height:60px}
+.brand{display:flex;align-items:center;gap:12px;font:800 20px/1 var(--f-d);letter-spacing:.01em;padding:6px 0;transition:opacity .2s}
+.brand:hover{opacity:.85}
+.brand img{width:30px;height:30px;border-radius:8px}
+.tlink{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 16px;border-radius:10px;border:2px solid rgba(255,255,255,.35);font:700 16px/1 var(--f-d);transition:background-color .2s,border-color .2s}
+.tlink:hover{background:rgba(255,255,255,.1);border-color:#fff}
+.prog{position:absolute;left:0;right:0;bottom:0;height:3px;background:var(--yel);transform-origin:0 50%;transform:scaleX(0)}
+
+/* wagons */
+.train{display:flex;flex-wrap:wrap;align-items:flex-end;column-gap:12px;row-gap:30px;overflow:hidden;padding:4px 0 14px;min-height:96px}
+.car{--bg:#fff;--fg:var(--navy);--bd:transparent;position:relative;z-index:0;display:inline-flex;flex-direction:column;justify-content:center;align-items:flex-start;min-height:66px;padding:9px 14px 12px;border:2px solid var(--bd);border-radius:10px 10px 6px 6px;background:var(--bg);color:var(--fg);font:600 18px/1.2 var(--f-b);text-align:left;transition:translate .2s cubic-bezier(.2,.8,.2,1),background-color .25s,color .25s,border-color .25s}
+button.car:hover{translate:0 -3px}
+.car small{display:block;font:700 12px/1 var(--f-d);letter-spacing:.08em;opacity:.85;margin-bottom:5px;white-space:nowrap}
+.car b{font-weight:600}
+.car::before,.car::after{content:"";position:absolute;bottom:-9px;width:13px;height:13px;border-radius:50%;background:var(--ink);border:3px solid var(--wb,var(--plat))}
+.car::before{left:12px}.car::after{right:12px}
+.car .rl{position:absolute;left:-7px;right:-7px;bottom:-11px;height:3px;background:var(--rail);z-index:-1;border-radius:2px}
+.car .cp{position:absolute;left:-15px;top:58%;width:16px;height:5px;border-radius:3px;background:var(--ink);transition:background-color .25s}
+.train > .car:first-child .cp{display:none}
+.car.lok{--bg:var(--red-t);--fg:#fff;border-radius:28px 10px 6px 6px;padding-left:22px;font-size:20px;font-weight:700}
+.car.te{--bg:var(--yel);--fg:var(--ink)}
+.car.ka{--bg:var(--navy);--fg:#fff}
+.car.mo{--bg:var(--rail);--fg:#fff}
+.car.lo{--bg:#fff;--fg:var(--navy);--bd:var(--navy)}
+.car.vf,.car.sb,.car.cj{--bg:transparent;--fg:var(--ink);--bd:var(--rail);border-style:dashed}
+.car.tl{--bg:#fff;--fg:var(--red-2);--bd:var(--red)}
+.car.pr{--bg:var(--soft);--fg:var(--navy);--bd:#B9C5D2}
+.car.front{outline:3px solid var(--yel);outline-offset:3px}
+.car.bad{rotate:-5deg;translate:0 -6px;--bd:var(--red)}
+.car.bad .cp{background:var(--red)}
+.car.slot{--bg:transparent;--fg:#7C8896;--bd:#AEB8C3;border-style:dashed;min-width:84px;align-items:center}
+.car.wait{--bg:#fff;--fg:var(--ink);--bd:var(--navy)}
+.car.nope{--bd:var(--red);animation:shake .45s}
+@keyframes shake{20%{transform:translateX(-7px)}40%{transform:translateX(6px)}60%{transform:translateX(-4px)}80%{transform:translateX(2px)}}
+.car.lok .ic{width:16px;height:16px;display:inline-block;vertical-align:-2px;margin-right:4px}
+.dark .car{--wb:var(--navy)}
+.dark .car::before,.dark .car::after{background:#C9D5E2}
+.dark .car.ka{--bg:var(--navy-3);--bd:#5F86B2}
+.car.rs .cp{display:none}
+.dark .car.vf,.dark .car.sb{--fg:#fff;--bd:#8FA6C0}
+.dark .car .rl{background:#8FA6C0}
+.dark .car .cp{background:#C9D5E2}
+.sentence{display:flex;align-items:center;gap:14px;margin-top:6px;flex-wrap:wrap}
+.sentence p{font-weight:600;color:var(--navy);flex:1 1 240px}
+.sentence .ru{display:block;font-weight:400;color:var(--mute);font-size:16px;margin-top:2px}
+
+/* hero */
+.hero{background:var(--navy);color:#fff;padding:56px 0 64px;overflow:hidden;position:relative}
+@media (min-width:834px){.hero{padding:88px 0 96px}}
+.hero h1{font-weight:800;font-size:clamp(36px,8.4vw,80px);line-height:1;letter-spacing:-.02em;max-width:20ch}
+.hero h1 .mk{font-weight:800}
+.hero .lead{color:#C9D5E2}
+.hero .lead b{color:#fff}
+.hero .train{margin-top:44px}
+.hero .train .car{animation:roll 1.5s cubic-bezier(.16,1,.3,1) both;animation-delay:calc(var(--i,0)*90ms + .2s)}
+@keyframes roll{from{transform:translateX(110vw)}}
+.facts{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px;padding:0;list-style:none}
+.facts li{display:inline-flex;align-items:center;gap:8px;min-height:36px;padding:6px 14px;border-radius:999px;background:var(--navy-2);color:#DDE6EF;font:600 14px/1 var(--f-d)}
+.facts .ic{width:16px;height:16px;color:var(--yel)}
+.hero .row{margin-top:30px}
+.hero h1,.hero .lead,.hero .facts,.hero .row{animation:up .9s cubic-bezier(.16,1,.3,1) both}
+.hero .lead{animation-delay:.08s}.hero .facts{animation-delay:.14s}.hero .row{animation-delay:.2s}
+@keyframes up{from{transform:translateY(24px);opacity:0}}
+
+/* story ticket */
+.ticket{margin-top:34px;background:#fff;border-radius:18px;padding:28px 22px;position:relative;box-shadow:0 18px 40px -28px rgba(18,53,91,.45)}
+@media (min-width:834px){.ticket{padding:40px 44px}}
+.ticket::before{content:"";position:absolute;left:0;right:0;top:64px;border-top:2px dashed var(--line)}
+.ticket .tk-head{display:flex;justify-content:space-between;align-items:center;gap:12px;height:36px;margin-top:-6px;font:700 14px/1 var(--f-d);color:var(--mute)}
+.ticket .tk-head span{display:inline-flex;align-items:center;gap:8px}
+.ticket .tk-head .ic{color:var(--red)}
+.story{margin-top:34px;max-width:var(--prose);display:grid;gap:12px;font-size:18px;line-height:1.55}
+.story .punch{font-weight:700;color:var(--navy);margin-top:6px}
+.pair{display:grid;gap:12px;margin-top:28px}
+@media (min-width:834px){.pair{grid-template-columns:1fr 1fr}}
+.pair > div{display:flex;align-items:center;gap:14px;padding:16px 16px 16px 18px;border-radius:14px;background:var(--plat)}
+.pair .ic.big{width:26px;height:26px}
+.pair .no .ic.big{color:var(--red)}
+.pair .yes .ic.big{color:var(--navy)}
+.pair p{flex:1;font-weight:600;line-height:1.4}
+.pair .no p{text-decoration:line-through;text-decoration-color:var(--red);text-decoration-thickness:2px;color:var(--mute)}
+
+/* route */
+.stations{list-style:none;padding:0;margin:34px 0 0;display:grid;grid-template-columns:1fr 1fr;gap:12px}
+@media (min-width:834px){.stations{grid-template-columns:repeat(5,1fr);gap:14px}}
+.stations a{display:flex;flex-direction:column;gap:10px;height:100%;padding:16px;border-radius:14px;background:#fff;border:2px solid var(--navy);transition:translate .2s cubic-bezier(.2,.8,.2,1),background-color .2s,color .2s}
+.stations a:hover{translate:0 -3px;background:var(--navy);color:#fff}
+.stations .no{display:grid;place-items:center;width:34px;height:34px;border-radius:50%;background:var(--red-t);color:#fff;font:800 16px/1 var(--f-d)}
+.stations b{font:700 18px/1.2 var(--f-d)}
+.stations span.h{font-size:14px;line-height:1.35;color:var(--mute);transition:color .2s}
+.stations a:hover span.h{color:#C9D5E2}
+
+/* legend */
+.scene{margin-top:34px;background:#fff;border-radius:18px;padding:24px 18px 22px;box-shadow:0 18px 40px -30px rgba(18,53,91,.45)}
+@media (min-width:834px){.scene{padding:34px 36px 30px}}
+.scene.dark{background:var(--navy);color:#fff}
+.legend{list-style:none;padding:0;margin:26px 0 0;display:grid;gap:16px}
+@media (min-width:834px){.legend{grid-template-columns:repeat(4,1fr);gap:20px}}
+.legend li{display:grid;grid-template-columns:auto 1fr;gap:4px 12px;align-items:start}
+.legend i.sw{grid-row:span 2;width:30px;height:22px;border-radius:5px;margin-top:3px;border:2px solid transparent}
+.legend b{font:700 18px/1.25 var(--f-d)}
+.legend span{font-size:16px;line-height:1.45;color:var(--mute)}
+.note{margin-top:24px;padding-top:20px;border-top:1px solid var(--line);color:var(--mute);max-width:var(--prose)}
+.note b{color:var(--ink)}
+.ctl{display:flex;flex-wrap:wrap;gap:10px;margin-top:20px}
+
+/* departure board */
+.board{margin-top:34px;background:var(--navy-2);color:#fff;border-radius:18px;padding:18px;overflow:hidden}
+@media (min-width:834px){.board{padding:26px 30px}}
+.bhead{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px 16px;padding-bottom:16px;border-bottom:1px solid #27466B}
+.bhead h3{display:flex;align-items:center;gap:10px;font-size:24px}
+.bhead h3 .ic{color:var(--yel)}
+.dest{font:700 18px/1 var(--f-d);color:#C9D5E2;display:flex;gap:10px;align-items:center}
+.flip{display:inline-flex;color:var(--yel);font-variant-numeric:tabular-nums;min-width:6.5ch}
+.fl{display:inline-grid;perspective:300px}
+.fl i{grid-area:1/1;font-style:normal;transition:transform .5s cubic-bezier(.5,0,.2,1),opacity .4s;backface-visibility:hidden}
+.fl .fb{opacity:0;transform:rotateX(90deg)}
+.flip.to .fl .fa{opacity:0;transform:rotateX(-90deg)}
+.flip.to .fl .fb{opacity:1;transform:none}
+.brow{display:grid;grid-template-columns:auto 1fr auto;gap:6px 16px;align-items:center;padding:18px 0;border-bottom:1px solid #27466B}
+.brow:last-child{border-bottom:0;padding-bottom:4px}
+.badge{display:grid;place-items:center;width:58px;height:46px;border-radius:9px;font:800 20px/1 var(--f-d)}
+.badge.te{background:var(--yel);color:var(--ink)}.badge.ka{background:var(--navy-3);color:#fff;border:2px solid #4D74A0}.badge.mo{background:var(--rail);color:#fff}.badge.lo{background:#fff;color:var(--navy)}
+.bname b{display:block;font:700 20px/1.2 var(--f-d)}
+.bname span{color:#AFC0D2;font-size:16px}
+.bq{display:flex;align-items:center;gap:10px;justify-self:end}
+.bq button.q{border:0;background:transparent;color:var(--yel);font:800 20px/1 var(--f-d);padding:8px 4px;min-height:44px;transition:opacity .2s}
+.bq button.q:hover{opacity:.8}
+.bq span{color:#C9D5E2;font-size:16px}
+.bex{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:8px}
+.chip{display:inline-flex;align-items:center;min-height:40px;padding:0 14px;border-radius:9px;border:1px solid #3A5B82;background:transparent;color:#fff;font:500 16px/1 var(--f-b);transition:background-color .2s,border-color .2s}
+.chip:hover{background:#1A3A60;border-color:#6F8FB4}
+@media (min-width:834px){
+  .brow{grid-template-columns:72px 1.1fr 1fr 1.6fr}
+  .bq{justify-self:start}
+  .bex{grid-column:auto}
+}
+.bfoot{margin-top:6px;padding-top:16px;border-top:1px solid #27466B;color:#C9D5E2;display:flex;gap:10px;align-items:flex-start}
+.bfoot .ic{color:var(--yel);margin-top:3px}
+
+/* mnemonic */
+.mnemo{margin-top:34px;display:flex;flex-wrap:wrap;gap:10px 18px;font:800 clamp(40px,11vw,112px)/1 var(--f-d);letter-spacing:-.02em}
+.mnemo span{display:inline-flex;align-items:baseline;padding:10px 16px 14px;border-radius:14px;transition:translate .25s cubic-bezier(.2,.8,.2,1)}
+.mnemo span:hover{translate:0 -4px}
+.mnemo u{text-decoration:none}
+.mnemo em{font-style:normal}
+.mnemo .m1 em{color:#5A4710}.mnemo .m2 em{color:#B9CBE0}.mnemo .m3 em{color:#E6E9EC}.mnemo .m4 em{color:#4A6585}
+.mnemo .m1{background:var(--yel);color:var(--ink)}.mnemo .m2{background:var(--navy);color:#fff}.mnemo .m3{background:var(--rail);color:#fff}.mnemo .m4{background:#fff;color:var(--navy);box-shadow:inset 0 0 0 3px var(--navy)}
+.map4{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px;list-style:none;padding:0}
+.map4 li{display:inline-flex;align-items:center;gap:8px;min-height:40px;padding:6px 14px;border-radius:10px;background:#fff;border:1px solid var(--line);font-weight:600}
+.map4 .ic{width:16px;height:16px;color:var(--red)}
+
+/* segmented */
+.seg{display:flex;flex-wrap:wrap;gap:8px;margin-top:20px}
+.seg button{min-height:46px;padding:0 16px;border-radius:10px;border:2px solid var(--navy);background:#fff;color:var(--navy);font:700 16px/1 var(--f-d);transition:background-color .2s,color .2s,translate .2s}
+.seg button:hover{translate:0 -2px;background:var(--soft)}
+.seg button[aria-pressed="true"]{background:var(--navy);color:#fff}
+.rule{margin-top:26px;display:flex;gap:14px;align-items:flex-start;padding:18px;border-radius:14px;background:var(--yel);color:var(--ink);font-weight:600;font-size:18px;line-height:1.45}
+.rule .ic{width:24px;height:24px;margin-top:1px}
+.crash{margin-top:56px}
+.sign{display:inline-flex;align-items:center;gap:8px;margin-top:14px;min-height:36px;padding:8px 14px;border-radius:999px;background:var(--red-t);color:#fff;font:700 14px/1.2 var(--f-d);transition:background-color .3s}
+.sign.ok{background:var(--navy)}
+.check{list-style:none;padding:0;margin:20px 0 0;display:grid;gap:12px;max-width:var(--prose)}
+.check li{display:flex;gap:12px;align-items:flex-start;font-weight:600}
+.check .ic{color:var(--navy);margin-top:3px}
+.check li.res{font-weight:400;padding-top:14px;border-top:1px solid var(--line)}
+.check li.res .ic{color:var(--red)}
+
+/* depot */
+.depot{margin-top:34px;display:grid;gap:14px}
+details{background:#fff;border-radius:16px;border:1px solid var(--line);transition:border-color .2s}
+details:hover{border-color:var(--navy)}
+summary{list-style:none;cursor:pointer;display:flex;align-items:center;gap:14px;min-height:64px;padding:14px 18px;font:700 clamp(18px,3.6vw,24px)/1.25 var(--f-d);border-radius:16px;transition:background-color .2s}
+summary::-webkit-details-marker{display:none}
+summary:hover{background:var(--soft)}
+summary .ic.lead-ic{width:24px;height:24px;color:var(--red)}
+summary .chev{margin-left:auto;transition:rotate .3s}
+details[open] summary .chev{rotate:180deg}
+.dbody{padding:4px 18px 22px}
+@media (min-width:834px){.dbody{padding:4px 26px 26px}}
+.dbody p{color:var(--mute);max-width:var(--prose)}
+.dbody .train{margin-top:22px}
+.pre{font-weight:600;color:var(--mute);margin-top:18px}
+
+/* try */
+.tasks{display:grid;gap:16px;margin-top:34px}
+@media (min-width:834px){.tasks{grid-template-columns:1fr 1fr}}
+.task{background:#fff;border-radius:18px;padding:22px 18px;box-shadow:0 18px 40px -30px rgba(18,53,91,.45);display:flex;flex-direction:column}
+.task h3{display:flex;gap:12px;align-items:center}
+.task h3 .n{display:grid;place-items:center;width:36px;height:36px;border-radius:50%;background:var(--red-t);color:#fff;font:800 16px/1 var(--f-d);flex:none}
+.loose{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px;list-style:none;padding:0}
+.loose li{display:inline-flex;align-items:center;min-height:40px;padding:6px 13px;border-radius:9px;border:2px dashed #AEB8C3;font-weight:600;color:var(--navy)}
+.task .btn{margin-top:20px;align-self:flex-start}
+.answer{margin-top:18px}
+.answer[hidden]{display:none}
+.answer .hint{font-size:16px;color:var(--mute);margin-top:6px}
+
+/* yard */
+.yard{margin-top:34px;background:#fff;border-radius:18px;padding:20px 16px 22px;box-shadow:0 18px 40px -30px rgba(18,53,91,.45)}
+@media (min-width:834px){.yard{padding:30px 34px}}
+.ybar{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;font:700 16px/1 var(--f-d);color:var(--mute)}
+.ybar span{display:inline-flex;align-items:center;gap:8px;min-height:34px;padding:6px 12px;border-radius:999px;background:var(--plat)}
+.ytask{margin-top:18px;font-size:18px;line-height:1.45}
+.ytask b{color:var(--navy)}
+.ytrain{margin-top:18px;min-height:110px}
+.ymsg{min-height:52px;margin-top:4px;padding:12px 14px;border-radius:12px;background:var(--plat);display:flex;gap:10px;align-items:flex-start;font-weight:500;line-height:1.4}
+.ymsg .ic{margin-top:1px;color:var(--navy)}
+.ymsg.bad{background:#FCE4E1}
+.ymsg.bad .ic{color:var(--red)}
+.ymsg.ok{background:#FBEFCF}
+.siding{margin-top:18px;padding-top:16px;border-top:2px dashed var(--line)}
+.siding > span{display:block;font:700 14px/1 var(--f-d);color:var(--mute);margin-bottom:14px}
+.pool{display:flex;flex-wrap:wrap;column-gap:12px;row-gap:30px;align-items:flex-end;min-height:80px;padding-bottom:12px;overflow:hidden}
+.pool .car .cp{display:none}
+.done{margin-top:16px;padding:16px;border-radius:14px;background:var(--navy);color:#fff;display:flex;gap:14px;align-items:center;flex-wrap:wrap}
+.done[hidden]{display:none}
+.done p{flex:1 1 240px;font-weight:600}
+.done .ru{display:block;font-weight:400;color:#C9D5E2;font-size:16px;margin-top:4px}
+.done .say{background:var(--yel);color:var(--ink)}
+.final{text-align:left}
+.final .big{font:800 clamp(36px,7vw,56px)/1 var(--f-d);color:var(--navy)}
+
+/* quiz */
+.qz{margin-top:34px;background:var(--navy);color:#fff;border-radius:18px;padding:22px 18px;position:relative;overflow:hidden}
+@media (min-width:834px){.qz{padding:34px 38px}}
+.qbar{display:flex;gap:6px}
+.qbar i{flex:1;height:6px;border-radius:3px;background:#2B4F7A}
+.qbar i.cur{background:#fff}.qbar i.ok{background:var(--yel)}.qbar i.bad{background:var(--red)}
+.qn{margin-top:18px;font:700 14px/1 var(--f-d);color:#AFC0D2}
+.qq{margin-top:12px;font:700 clamp(20px,4.6vw,32px)/1.3 var(--f-d)}
+.qq u{text-decoration:none;display:inline-block;min-width:3ch;padding:0 .3em;border-bottom:3px solid var(--yel);color:var(--yel)}
+.qo{display:grid;gap:10px;margin-top:22px}
+.qo button{display:flex;align-items:center;min-height:54px;padding:12px 16px;border-radius:12px;border:2px solid transparent;background:#fff;color:var(--ink);font:600 18px/1.35 var(--f-b);text-align:left;transition:translate .2s,background-color .2s}
+.qo button:hover:not(:disabled){translate:0 -2px;background:#FDF3DA}
+.qo button:disabled{cursor:default}
+.qo button.ok{background:var(--yel)}
+.qo button.bad{background:var(--red-t);color:#fff}
+.qo button.dim{opacity:.55}
+.qx{margin-top:18px;display:flex;gap:12px;align-items:flex-start;padding:14px 16px;border-radius:12px;background:var(--navy-2);color:#DDE6EF;line-height:1.45}
+.qx .ic{color:var(--yel);margin-top:2px}
+.qx.bad .ic{color:#FF8478}
+.qnext{margin-top:18px}
+.qres .score{font:800 clamp(56px,14vw,112px)/1 var(--f-d);color:var(--yel);display:flex;align-items:center;gap:16px}
+.qres .score .ic{width:56px;height:56px}
+.conf{position:absolute;left:50%;top:40%;width:10px;height:14px;border-radius:2px;pointer-events:none}
+
+/* cheat */
+.sched{margin-top:34px;background:#fff;border-radius:18px;overflow:hidden;box-shadow:0 18px 40px -30px rgba(18,53,91,.45)}
+.formula{background:var(--navy);color:#fff;padding:22px 18px;display:flex;flex-wrap:wrap;align-items:center;gap:10px 12px;font:800 clamp(20px,4.4vw,32px)/1.1 var(--f-d)}
+@media (min-width:834px){.formula{padding:28px 34px}}
+.formula .t{display:inline-flex;align-items:center;min-height:46px;padding:0 14px;border-radius:9px}
+.formula .ic{color:#8FA6C0}
+.formula .ru{flex-basis:100%;font:600 18px/1.4 var(--f-b);color:#C9D5E2;margin-top:4px}
+.srow{display:grid;grid-template-columns:auto 1fr;gap:6px 14px;padding:18px;border-top:1px solid var(--line);align-items:start}
+@media (min-width:834px){.srow{grid-template-columns:44px 1fr 1.25fr;padding:20px 34px;align-items:center}}
+.srow .si{display:grid;place-items:center;width:44px;height:44px;border-radius:12px;background:var(--soft);color:var(--navy);grid-row:span 2}
+@media (min-width:834px){.srow .si{grid-row:auto}}
+.srow b{font:700 18px/1.3 var(--f-d)}
+.srow .ex{display:flex;align-items:center;justify-content:space-between;gap:10px;color:var(--navy);font-weight:500;line-height:1.4}
+
+/* outro */
+.outro{margin-top:120px;background:var(--navy);color:#fff;padding:80px 0 72px}
+.outro .aph{font:800 clamp(36px,7.6vw,72px)/1.04 var(--f-d);letter-spacing:-.02em;max-width:16ch}
+.outro .aph span{color:var(--yel)}
+.outro p.lead{color:#C9D5E2}
+.why{list-style:none;padding:0;margin:26px 0 0;display:grid;gap:12px;max-width:var(--prose)}
+.why li{display:flex;gap:12px;align-items:flex-start;font-size:18px}
+.why .ic{color:var(--yel);margin-top:4px}
+footer{background:var(--navy-2);color:#93A6BC;padding:26px 0 40px;font-size:14px}
+footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
+
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation:none!important;transition-duration:.01s!important;scroll-behavior:auto!important}
+  html{scroll-behavior:auto}
+}
+</style>
+
+<!--TYPO-->
+<style id="typo-fix">
+/* Общая типографика гайдов B2. Заголовки без переносов и с ровными строками. */
+h1,h2,h3,h4,.typo-head{-webkit-hyphens:manual;hyphens:manual;text-wrap-style:balance;overflow-wrap:normal;word-break:normal}
+/* Текст: переносы только в длинных словах, без одиночного слова в последней строке. */
+p,li,dd,dt,blockquote,figcaption,td,th,label,small,.typo-text{text-wrap-style:pretty;hyphenate-limit-chars:10 4 4;-webkit-hyphenate-limit-before:4;-webkit-hyphenate-limit-after:4}
+/* Немецкий текст и короткие подписи, кнопки и плашки не переносятся по слогам. */
+[lang^="de"],button,.btn,.typo-short{-webkit-hyphens:manual;hyphens:manual}
+</style>
+<script id="typo-fix-js">
+(function(){
+  var CY=/[A-Za-z]/, DE=new Set(["TeKaMoLo","Ich fahre morgen wegen der Prüfung mit dem Zug nach Wien.","Gleis 2","Sie fahren morgen wegen der Prüfung mit dem Zug nach Wien?","Ich bin gestern wegen der Arbeit mit dem Auto nach München gefahren.","bin, habe, fahre","Mittelfeld","gefahren, gelernt, kaufen","Satzklammer","Abfahrt","Ziel","München","TE","Temporal","KA","Kausal","MO","Modal","LO","Lokal","Ich bin nach München gestern mit dem Auto gefahren.","weil, dass, wenn","dich, es, mir","Ich habe dich gestern im Park gesehen.","Er hat es mir heute schnell erklärt.","Mit dem Auto bin ich gestern nach München gefahren.","Ich bin letzte Woche aus familiären Gründen mit dem Zug nach Köln gefahren.","bin ... gefahren","Wir gehen heute Abend aus Hunger schnell ins Restaurant.","Gestern bin ich nach München gefahren.","Nach München bin ich gestern mit dem Auto gefahren.","Ich bin gestern mit dem Auto nach München gefahren.","Ich habe gestern in der Bibliothek gelernt.","..., weil ich gestern mit dem Auto gefahren bin.","Wann?"]), LAT=/[A-Za-zÄÖÜäöüß]{2}/;
+  var SHORT='a|an|the|of|to|in|on|at|by|or|and|is|it|as|if';
+  var reShort=new RegExp('(^|[\\s(“])('+SHORT+')\\s+(?=\\S)','gi');
+  var reTail=new RegExp('(^|[\\s(“])('+SHORT+')\\s+$','i');
+  var reNum=/(\d)\s+(?=[А-Яа-яЁё€%№])/g, rePart=/\s+(же|ли|бы)(?=[\s.,!?:;)]|$)/gi;
+  var skip=/^(SCRIPT|STYLE|TEXTAREA|INPUT|SELECT|OPTION|CODE|PRE|SVG|NOSCRIPT)$/;
+  function fixText(root){
+    var w=document.createTreeWalker(root,NodeFilter.SHOW_TEXT,{acceptNode:function(n){
+      for(var p=n.parentNode;p&&p!==root.parentNode;p=p.parentNode){ if(p.nodeType===1&&(skip.test(p.nodeName.toUpperCase())||p.isContentEditable)) return NodeFilter.FILTER_REJECT; }
+      return CY.test(n.nodeValue)?NodeFilter.FILTER_ACCEPT:NodeFilter.FILTER_REJECT;}});
+    var n; while((n=w.nextNode())){ var v=n.nodeValue, o=v;
+      for(var i=0;i<3;i++) v=v.replace(reShort,function(m,a,b){return a+b+' ';});
+      v=v.replace(reNum,'$1 ').replace(rePart,' $1');
+      v=v.replace(reTail,function(m,a,b){return a+b+' ';});
+      if(v!==o) n.nodeValue=v; }
+  }
+  function markLang(){
+    var els=document.body.querySelectorAll('b,strong,em,i,span,mark,q,cite');
+    for(var k=0;k<els.length;k++){ var el=els[k]; if(el.closest('[lang]')!==document.documentElement&&el.closest('[lang]')) continue;
+      var t=el.textContent; if(t.length<2||t.length>400||!DE.has(t.trim())) continue; el.setAttribute('lang','de'); }
+  }
+  function markHeads(){
+    var els=document.body.querySelectorAll('div,span,p,strong,b,a');
+    for(var k=0;k<els.length;k++){ var el=els[k]; if(!el.firstChild||el.children.length>3) continue;
+      var fs=parseFloat(getComputedStyle(el).fontSize); if(fs>=24) el.classList.add('typo-head'); }
+  }
+  function run(){ try{ fixText(document.body); markLang(); markHeads(); }catch(e){} }
+  if(document.readyState==='loading') document.addEventListener('DOMContentLoaded',run); else run();
+})();
+</script>
+<!--/TYPO-->
+</head>
+<body>
+
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="spk" viewBox="0 0 24 24"><path fill="currentColor" stroke="none" d="M3 9v6h4l5 4V5L7 9H3zm13.5 3a4.5 4.5 0 0 0-2.5-4v8a4.5 4.5 0 0 0 2.5-4zM14 3.2v2.1a7 7 0 0 1 0 13.4v2.1a9 9 0 0 0 0-17.6z"/></symbol>
+<symbol id="i-arrow-left-right" viewBox="0 0 24 24"><path d="M8 3 4 7l4 4"/><path d="M4 7h16"/><path d="m16 21 4-4-4-4"/><path d="M20 17H4"/></symbol>
+<symbol id="i-arrow-right" viewBox="0 0 24 24"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></symbol>
+<symbol id="i-arrow-up" viewBox="0 0 24 24"><path d="m5 12 7-7 7 7"/><path d="M12 19V5"/></symbol>
+<symbol id="i-book-open" viewBox="0 0 24 24"><path d="M12 7v14"/><path d="M3 18a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h5a4 4 0 0 1 4 4 4 4 0 0 1 4-4h5a1 1 0 0 1 1 1v13a1 1 0 0 1-1 1h-6a3 3 0 0 0-3 3 3 3 0 0 0-3-3z"/></symbol>
+<symbol id="i-brain" viewBox="0 0 24 24"><path d="M12 5a3 3 0 1 0-5.997.125 4 4 0 0 0-2.526 5.77 4 4 0 0 0 .556 6.588A4 4 0 1 0 12 18Z"/><path d="M12 5a3 3 0 1 1 5.997.125 4 4 0 0 1 2.526 5.77 4 4 0 0 1-.556 6.588A4 4 0 1 1 12 18Z"/><path d="M15 13a4.5 4.5 0 0 1-3-4 4.5 4.5 0 0 1-3 4"/><path d="M17.599 6.5a3 3 0 0 0 .399-1.375"/><path d="M6.003 5.125A3 3 0 0 0 6.401 6.5"/><path d="M3.477 10.896a4 4 0 0 1 .585-.396"/><path d="M19.938 10.5a4 4 0 0 1 .585.396"/><path d="M6 18a4 4 0 0 1-1.967-.516"/><path d="M19.967 17.484A4 4 0 0 1 18 18"/></symbol>
+<symbol id="i-chevron-down" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></symbol>
+<symbol id="i-circle-check" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="m9 12 2 2 4-4"/></symbol>
+<symbol id="i-circle-x" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="m15 9-6 6"/><path d="m9 9 6 6"/></symbol>
+<symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></symbol>
+<symbol id="i-corner-down-right" viewBox="0 0 24 24"><polyline points="15 10 20 15 15 20"/><path d="M4 4v7a4 4 0 0 0 4 4h12"/></symbol>
+<symbol id="i-eye" viewBox="0 0 24 24"><path d="M2.062 12.348a1 1 0 0 1 0-.696 10.75 10.75 0 0 1 19.876 0 1 1 0 0 1 0 .696 10.75 10.75 0 0 1-19.876 0"/><circle cx="12" cy="12" r="3"/></symbol>
+<symbol id="i-flag" viewBox="0 0 24 24"><path d="M4 15s1-1 4-1 5 2 8 2 4-1 4-1V3s-1 1-4 1-5-2-8-2-4 1-4 1z"/><line x1="4" x2="4" y1="22" y2="15"/></symbol>
+<symbol id="i-layers" viewBox="0 0 24 24"><path d="M12.83 2.18a2 2 0 0 0-1.66 0L2.6 6.08a1 1 0 0 0 0 1.83l8.58 3.91a2 2 0 0 0 1.66 0l8.58-3.9a1 1 0 0 0 0-1.83z"/><path d="M2 12a1 1 0 0 0 .58.91l8.6 3.91a2 2 0 0 0 1.65 0l8.58-3.9A1 1 0 0 0 22 12"/><path d="M2 17a1 1 0 0 0 .58.91l8.6 3.91a2 2 0 0 0 1.65 0l8.58-3.9A1 1 0 0 0 22 17"/></symbol>
+<symbol id="i-lightbulb" viewBox="0 0 24 24"><path d="M15 14c.2-1 .7-1.7 1.5-2.5 1-.9 1.5-2.2 1.5-3.5A6 6 0 0 0 6 8c0 1 .2 2.2 1.5 3.5.7.7 1.3 1.5 1.5 2.5"/><path d="M9 18h6"/><path d="M10 22h4"/></symbol>
+<symbol id="i-link-2" viewBox="0 0 24 24"><path d="M9 17H7A5 5 0 0 1 7 7h2"/><path d="M15 7h2a5 5 0 1 1 0 10h-2"/><line x1="8" x2="16" y1="12" y2="12"/></symbol>
+<symbol id="i-megaphone" viewBox="0 0 24 24"><path d="m3 11 18-5v12L3 14v-3z"/><path d="M11.6 16.8a3 3 0 1 1-5.8-1.6"/></symbol>
+<symbol id="i-message-circle" viewBox="0 0 24 24"><path d="M7.9 20A9 9 0 1 0 4 16.1L2 22Z"/></symbol>
+<symbol id="i-pen-line" viewBox="0 0 24 24"><path d="M12 20h9"/><path d="M16.376 3.622a1 1 0 0 1 3.002 3.002L7.368 18.635a2 2 0 0 1-.855.506l-2.872.838a.5.5 0 0 1-.62-.62l.838-2.872a2 2 0 0 1 .506-.854z"/></symbol>
+<symbol id="i-puzzle" viewBox="0 0 24 24"><path d="M15.39 4.39a1 1 0 0 0 1.68-.474 2.5 2.5 0 1 1 3.014 3.015 1 1 0 0 0-.474 1.68l1.683 1.682a2.414 2.414 0 0 1 0 3.414L19.61 15.39a1 1 0 0 1-1.68-.474 2.5 2.5 0 1 0-3.014 3.015 1 1 0 0 1 .474 1.68l-1.683 1.682a2.414 2.414 0 0 1-3.414 0L8.61 19.61a1 1 0 0 0-1.68.474 2.5 2.5 0 1 1-3.014-3.015 1 1 0 0 0 .474-1.68l-1.683-1.682a2.414 2.414 0 0 1 0-3.414L4.39 8.61a1 1 0 0 1 1.68.474 2.5 2.5 0 1 0 3.014-3.015 1 1 0 0 1-.474-1.68l1.683-1.682a2.414 2.414 0 0 1 3.414 0z"/></symbol>
+<symbol id="i-repeat" viewBox="0 0 24 24"><path d="m17 2 4 4-4 4"/><path d="M3 11v-1a4 4 0 0 1 4-4h14"/><path d="m7 22-4-4 4-4"/><path d="M21 13v1a4 4 0 0 1-4 4H3"/></symbol>
+<symbol id="i-rotate-ccw" viewBox="0 0 24 24"><path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/></symbol>
+<symbol id="i-route" viewBox="0 0 24 24"><circle cx="6" cy="19" r="3"/><path d="M9 19h8.5a3.5 3.5 0 0 0 0-7h-11a3.5 3.5 0 0 1 0-7H15"/><circle cx="18" cy="5" r="3"/></symbol>
+<symbol id="i-signpost" viewBox="0 0 24 24"><path d="M12 13v8"/><path d="M12 3v3"/><path d="M18 6a2 2 0 0 1 1.387.56l2.307 2.22a1 1 0 0 1 0 1.44l-2.307 2.22A2 2 0 0 1 18 13H6a2 2 0 0 1-1.387-.56l-2.306-2.22a1 1 0 0 1 0-1.44l2.306-2.22A2 2 0 0 1 6 6z"/></symbol>
+<symbol id="i-ticket" viewBox="0 0 24 24"><path d="M2 9a3 3 0 0 1 0 6v2a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-2a3 3 0 0 1 0-6V7a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2Z"/><path d="M13 5v2"/><path d="M13 17v2"/><path d="M13 11v2"/></symbol>
+<symbol id="i-train-front" viewBox="0 0 24 24"><path d="M8 3.1V7a4 4 0 0 0 8 0V3.1"/><path d="m9 15-1-1"/><path d="m15 15 1-1"/><path d="M9 19c-2.8 0-5-2.2-5-5v-4a8 8 0 0 1 16 0v4c0 2.8-2.2 5-5 5Z"/><path d="m8 19-2 3"/><path d="m16 19 2 3"/></symbol>
+<symbol id="i-triangle-alert" viewBox="0 0 24 24"><path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3"/><path d="M12 9v4"/><path d="M12 17h.01"/></symbol>
+<symbol id="i-trophy" viewBox="0 0 24 24"><path d="M6 9H4.5a2.5 2.5 0 0 1 0-5H6"/><path d="M18 9h1.5a2.5 2.5 0 0 0 0-5H18"/><path d="M4 22h16"/><path d="M10 14.66V17c0 .55-.47.98-.97 1.21C7.85 18.75 7 20.24 7 22"/><path d="M14 14.66V17c0 .55.47.98.97 1.21C16.15 18.75 17 20.24 17 22"/><path d="M18 2H6v7a6 6 0 0 0 12 0V2Z"/></symbol>
+<symbol id="i-unlink" viewBox="0 0 24 24"><path d="m18.84 12.25 1.72-1.71h-.02a5.004 5.004 0 0 0-.12-7.07 5.006 5.006 0 0 0-6.95 0l-1.72 1.71"/><path d="m5.17 11.75-1.71 1.71a5.004 5.004 0 0 0 .12 7.07 5.006 5.006 0 0 0 6.95 0l1.71-1.71"/><line x1="8" x2="8" y1="2" y2="5"/><line x1="2" x2="5" y1="8" y2="8"/><line x1="16" x2="16" y1="19" y2="22"/><line x1="19" x2="22" y1="16" y2="16"/></symbol>
+<symbol id="i-user-round" viewBox="0 0 24 24"><circle cx="12" cy="8" r="5"/><path d="M20 21a8 8 0 0 0-16 0"/></symbol>
+<symbol id="i-wrench" viewBox="0 0 24 24"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"/></symbol>
+<symbol id="i-sparkles" viewBox="0 0 24 24"><path d="M9.937 15.5A2 2 0 0 0 8.5 14.063l-6.135-1.582a.5.5 0 0 1 0-.962L8.5 9.936A2 2 0 0 0 9.937 8.5l1.582-6.135a.5.5 0 0 1 .963 0L14.063 8.5A2 2 0 0 0 15.5 9.937l6.135 1.581a.5.5 0 0 1 0 .964L15.5 14.063a2 2 0 0 0-1.437 1.437l-1.582 6.135a.5.5 0 0 1-.963 0z"/><path d="M20 3v4"/><path d="M22 5h-4"/><path d="M4 17v2"/><path d="M5 18H3"/></symbol>
+
+</svg>
+
+<a class="skip" href="#top">Skip to content</a>
+
+<header class="topbar">
+  <div class="wrap">
+    <a class="brand" href="#top"><img src="../media/logo.webp" alt="" width="30" height="30">stellas</a>
+    <a class="tlink" href="#quiz"><svg class="ic"><use href="#i-trophy"/></svg>Quiz</a>
+  </div>
+  <div class="prog" id="prog"></div>
+</header>
+
+<main id="top" lang="en">
+
+<section class="hero dark">
+  <div class="wrap">
+    <h1><span class="mk" lang="de">TeKaMoLo</span>: build a German sentence like a train</h1>
+    <p class="lead">The verb is the locomotive. It stands in <b>second place</b> and pulls the train. The wagons hook on in strict order: <b>when, why, how, where</b>. Mix up a wagon and the train won't move.</p>
+    <ul class="facts">
+      <li><svg class="ic"><use href="#i-flag"/></svg>Level B2</li>
+      <li><svg class="ic"><use href="#i-route"/></svg>10 stations</li>
+      <li><svg class="ic"><use href="#i-ticket"/></svg>8-question quiz</li>
+    </ul>
+    <div class="train" data-train='[["vf","Ich"],["lok","fahre"],["te","morgen"],["ka","wegen der Prüfung"],["mo","mit dem Zug"],["lo","nach Wien"]]'><span lang="de">Ich fahre morgen wegen der Prüfung mit dem Zug nach Wien.</span></div>
+    <div class="row">
+      <a class="btn y" href="#yard"><svg class="ic"><use href="#i-train-front"/></svg>Build the train</a> <a class="btn o" href="#route"><svg class="ic"><use href="#i-signpost"/></svg>See the route</a>
+    </div>
+  </div>
+</section>
+
+<section id="story">
+  <div class="wrap">
+    <h2>Ticket window number three</h2>
+    <article class="ticket">
+      <div class="tk-head"><span><svg class="ic"><use href="#i-ticket"/></svg>Klagenfurt Hbf → Wien Hbf</span><span class="tab">Gleis 2</span></div>
+      <div class="story">
+        <p>Klagenfurt station. The ÖBB ticket window. In front of the window, a line. In the line, three retirees and me.</p>
+        <p>I'm rehearsing a sentence. A long one. It has everything at once: tomorrow, Vienna, train, exam.</p>
+        <p>I step up. I say, ikh fahreh nakh Veen morgen mit dem tsook vaygen dehr Prüfoong.</p>
+        <p>The clerk says nothing. She looks like a GPS recalculating the route.</p>
+        <p>She says, <span class="de" lang="de">Sie fahren morgen wegen der Prüfung mit dem Zug nach Wien?</span> I say, ja. She says, <span class="mk tab">39.90</span>. Gleis 2.</p>
+        <p>Same words. Different order. And suddenly it sounds like German.</p>
+        <p class="punch">I repeated her sentence all the way to Vienna. Out loud. The retiree across from me changed seats.</p>
+      </div>
+      <div class="pair">
+        <div class="no"><svg class="ic big"><use href="#i-circle-x"/></svg><p lang="de">Ich fahre nach Wien morgen mit dem Zug wegen der Prüfung.</p></div>
+        <div class="yes"><svg class="ic big"><use href="#i-circle-check"/></svg><p lang="de">Ich fahre morgen wegen der Prüfung mit dem Zug nach Wien.</p><button class="say" type="button" aria-label="Play audio" data-say="Ich fahre morgen wegen der Prüfung mit dem Zug nach Wien."><svg class="ic"><use href="#spk"/></svg></button></div>
+      </div>
+    </article>
+  </div>
+</section>
+
+<section id="route">
+  <div class="wrap">
+    <h2>Guide route</h2>
+    <p class="lead">Ten stations. We go in order, as you should in German.</p>
+    <ol class="stations">
+      <li><a href="#train"><span class="no">1</span><b>The train</b><span class="h">Verb and wagons</span></a></li>
+      <li><a href="#cars"><span class="no">2</span><b>Wagons</b><span class="h">Four questions</span></a></li>
+      <li><a href="#mnemo"><span class="no">3</span><b>Ten kangaroos</b><span class="h">Memory hook</span></a></li>
+      <li><a href="#skip"><span class="no">4</span><b>Missing wagon</b><span class="h">If there's no reason</span></a></li>
+      <li><a href="#swap"><span class="no">5</span><b>Platform</b><span class="h">Who goes first</span></a></li>
+      <li><a href="#depot"><span class="no">6</span><b>Depot</b><span class="h">Details for B2</span></a></li>
+      <li><a href="#try"><span class="no">7</span><b>Try it yourself</b><span class="h">Two trips</span></a></li>
+      <li><a href="#yard"><span class="no">8</span><b>Build the train</b><span class="h">Trainer</span></a></li>
+      <li><a href="#quiz"><span class="no">9</span><b>Ticket check</b><span class="h">Quiz</span></a></li>
+      <li><a href="#cheat"><span class="no">10</span><b>Cheat sheet</b><span class="h">All on one board</span></a></li>
+    </ol>
+  </div>
+</section>
+
+<section id="train">
+  <div class="wrap">
+    <h2>The verb is second. Always</h2>
+    <p class="lead">Second place in a German sentence belongs to the locomotive. That's the conjugated verb. (Deutsche Bahn trains run late. The verb never does.)</p>
+    <div class="scene">
+      <div class="train" id="mainTrain" data-train='[["vf","Ich"],["lok","bin"],["te","gestern"],["ka","wegen der Arbeit"],["mo","mit dem Auto"],["lo","nach München"],["tl","gefahren"]]'><span lang="de">Ich bin gestern wegen der Arbeit mit dem Auto nach München gefahren.</span></div>
+      <div class="sentence">
+        <p><span lang="de">Ich bin gestern wegen der Arbeit mit dem Auto nach München gefahren.</span><span class="ru">Yesterday / for work / by car / to Munich. Nearly the reverse of English. Say it in this order and it's beautiful.</span></p>
+        <button class="say" type="button" aria-label="Play audio" data-say="Ich bin gestern wegen der Arbeit mit dem Auto nach München gefahren."><svg class="ic"><use href="#spk"/></svg></button>
+      </div>
+      <ul class="legend">
+        <li><i class="sw" style="border:2px dashed var(--rail)"></i><b>Platform</b><span>Position 1. Anyone can stand here: the subject, the time, the place.</span></li>
+        <li><i class="sw" style="background:var(--red)"></i><b>Locomotive</b><span>Position 2. The conjugated verb: <span lang="de">bin, habe, fahre</span>.</span></li>
+        <li><i class="sw" style="background:var(--yel)"></i><b>Wagons</b><span>The middle, the <span lang="de">Mittelfeld</span>. Everything that rides between the locomotive and the tail.</span></li>
+        <li><i class="sw" style="background:#fff;border-color:var(--red)"></i><b>Tail</b><span>The second part of the predicate: <span lang="de">gefahren, gelernt, kaufen</span>.</span></li>
+      </ul>
+      <p class="note">Germans call the locomotive and the tail together the <b lang="de">Satzklammer</b>, the bracket. Inside the bracket is the middle. That's where TeKaMoLo works: all the adverbials ride <span class="mk">between the parts of the predicate</span>.</p>
+      <div class="ctl"><button class="btn ol" type="button" id="replay"><svg class="ic"><use href="#i-rotate-ccw"/></svg>Bring the train in again</button></div>
+    </div>
+  </div>
+</section>
+
+<section id="cars">
+  <div class="wrap">
+    <h2>Four wagons, four questions</h2>
+    <p class="lead">TeKaMoLo is the golden formula for the order in the middle of a sentence. Each wagon answers its own question. Ask the question and you know where it goes.</p>
+    <div class="board" role="table" aria-label="The TeKaMoLo pattern">
+      <div class="bhead"><h3><svg class="ic"><use href="#i-clock"/></svg><span lang="de">Abfahrt</span></h3><div class="dest"><span>Ziel</span><span class="flip" id="dest" lang="de">München</span></div></div>
+      <div class="brow" role="row">
+        <span class="badge te" role="cell">TE</span>
+        <div class="bname" role="cell"><b lang="de">Temporal</b><span>time</span></div>
+        <div class="bq" role="cell"><button class="q" type="button" data-say="Wann?" lang="de">Wann?</button><span>when?</span></div>
+        <div class="bex" role="cell"><button class="chip" type="button" lang="de" data-say="gestern">gestern</button><button class="chip" type="button" lang="de" data-say="heute">heute</button><button class="chip" type="button" lang="de" data-say="im Sommer">im Sommer</button></div>
+      </div>
+      <div class="brow" role="row">
+        <span class="badge ka" role="cell">KA</span>
+        <div class="bname" role="cell"><b lang="de">Kausal</b><span>reason</span></div>
+        <div class="bq" role="cell"><button class="q" type="button" data-say="Warum?" lang="de">Warum?</button><span>why?</span></div>
+        <div class="bex" role="cell"><button class="chip" type="button" lang="de" data-say="wegen des Regens">wegen des Regens</button><button class="chip" type="button" lang="de" data-say="deshalb">deshalb</button></div>
+      </div>
+      <div class="brow" role="row">
+        <span class="badge mo" role="cell">MO</span>
+        <div class="bname" role="cell"><b lang="de">Modal</b><span>manner</span></div>
+        <div class="bq" role="cell"><button class="q" type="button" data-say="Wie?" lang="de">Wie?</button><span>how?</span></div>
+        <div class="bex" role="cell"><button class="chip" type="button" lang="de" data-say="schnell">schnell</button><button class="chip" type="button" lang="de" data-say="mit Freude">mit Freude</button><button class="chip" type="button" lang="de" data-say="leise">leise</button></div>
+      </div>
+      <div class="brow" role="row">
+        <span class="badge lo" role="cell">LO</span>
+        <div class="bname" role="cell"><b lang="de">Lokal</b><span>place</span></div>
+        <div class="bq" role="cell"><button class="q" type="button" data-say="Wo? Wohin?" lang="de">Wo? Wohin?</button><span>where? where to?</span></div>
+        <div class="bex" role="cell"><button class="chip" type="button" lang="de" data-say="nach Berlin">nach Berlin</button><button class="chip" type="button" lang="de" data-say="im Büro">im Büro</button></div>
+      </div>
+      <p class="bfoot"><svg class="ic"><use href="#i-puzzle"/></svg><span>And all of it goes between the parts of the predicate. Between the locomotive and the tail.</span></p>
+    </div>
+  </div>
+</section>
+
+<section id="mnemo">
+  <div class="wrap">
+    <h2>Want to remember it forever? Ten kangaroos mow London</h2>
+    <div class="mnemo" aria-label="Ten kangaroos mow London">
+      <span class="m1"><u>Te</u><em>n</em></span><span class="m2"><u>ka</u><em>ngaroos</em></span><span class="m3"><u>mo</u><em>w</em></span><span class="m4"><u>Lo</u><em>ndon</em></span>
+    </div>
+    <ul class="map4">
+      <li>Te<svg class="ic"><use href="#i-arrow-right"/></svg><span lang="de">Temporal</span></li>
+      <li>Ka<svg class="ic"><use href="#i-arrow-right"/></svg><span lang="de">Kausal</span></li>
+      <li>Mo<svg class="ic"><use href="#i-arrow-right"/></svg><span lang="de">Modal</span></li>
+      <li>Lo<svg class="ic"><use href="#i-arrow-right"/></svg><span lang="de">Lokal</span></li>
+    </ul>
+    <p class="lead">Sounds weird. But you won't forget it. Don't ask why the kangaroos are mowing London. What matters is the order.</p>
+  </div>
+</section>
+
+<section id="skip">
+  <div class="wrap">
+    <h2>No reason? We don't hook on the KA wagon</h2>
+    <p class="lead">Nobody needs a damn wagon with no passengers. Skip it, and the rest roll on by the same formula.</p>
+    <div class="scene">
+      <div class="train" id="skipTrain"><span lang="de">Ich bin gestern wegen der Arbeit mit dem Auto nach München gefahren.</span></div>
+      <div class="sentence">
+        <p><span lang="de" id="skipDe">Ich bin gestern wegen der Arbeit mit dem Auto nach München gefahren.</span><span class="ru" id="skipRu">I drove to Munich for work yesterday.</span></p>
+        <button class="say" type="button" id="skipSay" aria-label="Play audio" data-say="Ich bin gestern wegen der Arbeit mit dem Auto nach München gefahren."><svg class="ic"><use href="#spk"/></svg></button>
+      </div>
+      <div class="ctl"><button class="btn n" type="button" id="skipBtn" aria-pressed="false"><svg class="ic"><use href="#i-unlink"/></svg><span>Unhook KA</span></button></div>
+    </div>
+  </div>
+</section>
+
+<section id="swap">
+  <div class="wrap">
+    <h2>Anyone can stand on the platform</h2>
+    <p class="lead">First place is open. Start with the subject, the time, the place, the reason. The locomotive is still second.</p>
+    <div class="scene">
+      <div class="seg" role="group" aria-label="What to put in first place">
+        <button type="button" data-front="sb" aria-pressed="true" lang="de">Ich</button>
+        <button type="button" data-front="te" aria-pressed="false" lang="de">Gestern</button>
+        <button type="button" data-front="ka" aria-pressed="false" lang="de">Wegen der Arbeit</button>
+        <button type="button" data-front="mo" aria-pressed="false" lang="de">Mit dem Auto</button>
+        <button type="button" data-front="lo" aria-pressed="false" lang="de">Nach München</button>
+      </div>
+      <div class="train" id="swapTrain" style="margin-top:26px"><span lang="de">Ich bin gestern wegen der Arbeit mit dem Auto nach München gefahren.</span></div>
+      <div class="sentence">
+        <p><span lang="de" id="swapDe">Ich bin gestern wegen der Arbeit mit dem Auto nach München gefahren.</span></p>
+        <button class="say" type="button" id="swapSay" aria-label="Play audio" data-say="Ich bin gestern wegen der Arbeit mit dem Auto nach München gefahren."><svg class="ic"><use href="#spk"/></svg></button>
+      </div>
+      <p class="rule"><svg class="ic"><use href="#i-triangle-alert"/></svg><span>But everything after the verb rides in strict order: TE, KA, MO, LO.</span></p>
+    </div>
+
+    <div class="crash">
+      <h3>Train wreck: LO cut in front of TE</h3>
+      <p class="lead">This is where it all goes to hell. English puts the place before the time, so your hand reaches for LO first. A German hears that the train is crooked, even if they can't explain why.</p>
+      <div class="scene">
+        <div class="train" id="crashTrain"><span lang="de">Ich bin nach München gestern mit dem Auto gefahren.</span></div>
+        <div class="sentence">
+          <p><span lang="de" id="crashDe">Ich bin nach München gestern mit dem Auto gefahren.</span></p>
+          <button class="say" type="button" id="crashSay" aria-label="Play the correct version" data-say="Ich bin gestern mit dem Auto nach München gefahren."><svg class="ic"><use href="#spk"/></svg></button>
+        </div>
+        <span class="sign" id="crashSign"><svg class="ic"><use href="#i-unlink"/></svg><span>LO before TE: won't couple</span></span>
+        <div class="ctl"><button class="btn n" type="button" id="crashBtn"><svg class="ic"><use href="#i-wrench"/></svg><span>Rearrange the wagons</span></button></div>
+      </div>
+    </div>
+
+    <div class="crash">
+      <h3>Quick checklist</h3>
+      <ul class="check">
+        <li><svg class="ic"><use href="#i-circle-check"/></svg><span>Several adverbials in one sentence?</span></li>
+        <li><svg class="ic"><use href="#i-circle-check"/></svg><span>Not sure which of them goes first?</span></li>
+        <li class="res"><svg class="ic"><use href="#i-arrow-right"/></svg><span>Use TeKaMoLo as the <span class="mk">basic, neutral order</span> inside the Mittelfeld. You can depart from it for emphasis.</span></li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section id="depot">
+  <div class="wrap">
+    <h2>Depot: what else they'll ask at B2</h2>
+    <p class="lead">Three details that trip up even people who know TeKaMoLo.</p>
+    <div class="depot">
+      <details open>
+        <summary><svg class="ic lead-ic"><use href="#i-corner-down-right"/></svg>Subordinate clause: the locomotive moves to the tail<svg class="ic chev"><use href="#i-chevron-down"/></svg></summary>
+        <div class="dbody">
+          <p>After <span lang="de">weil, dass, wenn</span> the verb goes to the very end. The wagons inside keep the same order.</p>
+          <p class="pre" lang="de" hidden>Ich bin müde,</p>
+          <div class="train" id="subTrain"><span lang="de">Ich bin gestern wegen der Arbeit mit dem Auto nach München gefahren.</span></div>
+          <div class="sentence">
+            <p><span lang="de" id="subDe">Ich bin gestern wegen der Arbeit mit dem Auto nach München gefahren.</span></p>
+            <button class="say" type="button" id="subSay" aria-label="Play audio" data-say="Ich bin gestern wegen der Arbeit mit dem Auto nach München gefahren."><svg class="ic"><use href="#spk"/></svg></button>
+          </div>
+          <div class="ctl"><button class="btn n" type="button" id="subBtn" aria-pressed="false"><svg class="ic"><use href="#i-arrow-left-right"/></svg><span>Make it a subordinate clause</span></button></div>
+        </div>
+      </details>
+      <details>
+        <summary><svg class="ic lead-ic"><use href="#i-user-round"/></svg>Pronouns ride right behind the locomotive<svg class="ic chev"><use href="#i-chevron-down"/></svg></summary>
+        <div class="dbody">
+          <p>Short pronouns (<span lang="de">dich, es, mir</span>) ride first class, right behind the locomotive. Then come the wagons, by the formula.</p>
+          <div class="train" data-train='[["vf","Ich"],["lok","habe"],["pr","dich"],["te","gestern"],["lo","im Park"],["tl","gesehen"]]'><span lang="de">Ich habe dich gestern im Park gesehen.</span></div>
+          <div class="sentence"><p><span lang="de">Ich habe dich gestern im Park gesehen.</span><span class="ru">I saw you in the park yesterday. (You didn't notice me. That hurt.)</span></p><button class="say" type="button" aria-label="Play audio" data-say="Ich habe dich gestern im Park gesehen."><svg class="ic"><use href="#spk"/></svg></button></div>
+          <div class="train" data-train='[["vf","Er"],["lok","hat"],["pr","es mir"],["te","heute"],["mo","schnell"],["tl","erklärt"]]'><span lang="de">Er hat es mir heute schnell erklärt.</span></div>
+          <div class="sentence"><p><span lang="de">Er hat es mir heute schnell erklärt.</span><span class="ru">He quickly explained it to me today.</span></p><button class="say" type="button" aria-label="Play audio" data-say="Er hat es mir heute schnell erklärt."><svg class="ic"><use href="#spk"/></svg></button></div>
+        </div>
+      </details>
+      <details>
+        <summary><svg class="ic lead-ic"><use href="#i-megaphone"/></svg>Emphasis: the key part goes to the platform<svg class="ic chev"><use href="#i-chevron-down"/></svg></summary>
+        <div class="dbody">
+          <p>Want to stress a part? Put it first. The other wagons still ride by TeKaMoLo.</p>
+          <div class="train" data-train='[["mo","Mit dem Auto","Position 1 · MO"],["lok","bin"],["sb","ich"],["te","gestern"],["lo","nach München"],["tl","gefahren"]]'><span lang="de">Mit dem Auto bin ich gestern nach München gefahren.</span></div>
+          <div class="sentence"><p><span lang="de">Mit dem Auto bin ich gestern nach München gefahren.</span><span class="ru">By car, that is. The train got canceled.</span></p><button class="say" type="button" aria-label="Play audio" data-say="Mit dem Auto bin ich gestern nach München gefahren."><svg class="ic"><use href="#spk"/></svg></button></div>
+        </div>
+      </details>
+    </div>
+  </div>
+</section>
+
+<section id="try">
+  <div class="wrap">
+    <h2>Try it yourself: two trips</h2>
+    <p class="lead">Connect the parts by TeKaMoLo. Build it in your head first, then press the button.</p>
+    <div class="tasks">
+      <div class="task">
+        <h3><span class="n">1</span>A trip to Cologne</h3>
+        <ul class="loose" lang="de"><li>Ich</li><li>mit dem Zug</li><li>letzte Woche</li><li>aus familiären Gründen</li><li>nach Köln</li><li>fahren</li></ul>
+        <button class="btn ol" type="button" data-reveal="ans1"><svg class="ic"><use href="#i-eye"/></svg>Show the answer</button>
+        <div class="answer" id="ans1" hidden>
+          <div class="train" data-train='[["vf","Ich"],["lok","bin"],["te","letzte Woche"],["ka","aus familiären Gründen"],["mo","mit dem Zug"],["lo","nach Köln"],["tl","gefahren"]]'><span lang="de">Ich bin letzte Woche aus familiären Gründen mit dem Zug nach Köln gefahren.</span></div>
+          <div class="sentence"><p><span lang="de">Ich bin letzte Woche aus familiären Gründen mit dem Zug nach Köln gefahren.</span><span class="hint">fahren in Perfekt: <span lang="de">bin ... gefahren</span>. Locomotive and tail.</span></p><button class="say" type="button" aria-label="Play audio" data-say="Ich bin letzte Woche aus familiären Gründen mit dem Zug nach Köln gefahren."><svg class="ic"><use href="#spk"/></svg></button></div>
+        </div>
+      </div>
+      <div class="task">
+        <h3><span class="n">2</span>Going to a restaurant</h3>
+        <ul class="loose" lang="de"><li>Wir</li><li>heute Abend</li><li>aus Hunger</li><li>schnell</li><li>ins Restaurant</li><li>gehen</li></ul>
+        <button class="btn ol" type="button" data-reveal="ans2"><svg class="ic"><use href="#i-eye"/></svg>Show the answer</button>
+        <div class="answer" id="ans2" hidden>
+          <div class="train" data-train='[["vf","Wir"],["lok","gehen"],["te","heute Abend"],["ka","aus Hunger"],["mo","schnell"],["lo","ins Restaurant"]]'><span lang="de">Wir gehen heute Abend aus Hunger schnell ins Restaurant.</span></div>
+          <div class="sentence"><p><span lang="de">Wir gehen heute Abend aus Hunger schnell ins Restaurant.</span><span class="hint">No tail: there's only one verb, and it's the locomotive.</span></p><button class="say" type="button" aria-label="Play audio" data-say="Wir gehen heute Abend aus Hunger schnell ins Restaurant."><svg class="ic"><use href="#spk"/></svg></button></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="yard">
+  <div class="wrap">
+    <h2>Build the train</h2>
+    <p class="lead">Tap the wagons in order. The right one couples to the train. The wrong one won't. Finish it and the train departs.</p>
+    <div class="yard" id="yardBox">
+      <div class="ybar"><span class="tab" id="yNum">Train 1 of 7</span><span class="tab" id="yErr">Mistakes: 0</span></div>
+      <p class="ytask" id="yTask">Build: <b>...</b></p>
+      <div class="train ytrain" id="yTrain"></div>
+      <p class="ymsg" id="yMsg" aria-live="polite"><svg class="ic"><use href="#i-lightbulb"/></svg><span>Tap the wagon that hooks on next.</span></p>
+      <div class="siding"><span>Siding</span><div class="pool" id="yPool"></div></div>
+      <div class="done" id="yDone" hidden><p id="yDoneTxt"></p><button class="say" type="button" id="yDoneSay" aria-label="Play audio"><svg class="ic"><use href="#spk"/></svg></button></div>
+      <div class="ctl"><button class="btn y" type="button" id="yNext" hidden><svg class="ic"><use href="#i-arrow-right"/></svg><span>Next train</span></button><button class="btn ol" type="button" id="yReset"><svg class="ic"><use href="#i-rotate-ccw"/></svg><span>Rebuild</span></button></div>
+    </div>
+  </div>
+</section>
+
+<section id="quiz">
+  <div class="wrap">
+    <h2>Ticket check: 8 questions</h2>
+    <p class="lead">Every answer comes with an explanation and audio. Don't open the cheat sheet, the inspector sees everything.</p>
+    <div class="qz" id="qz"><p>The quiz is loading.</p></div>
+  </div>
+</section>
+
+<section id="cheat">
+  <div class="wrap">
+    <h2>Cheat sheet: the whole timetable on one board</h2>
+    <div class="sched">
+      <div class="formula">
+        <span class="t" style="background:var(--yel);color:var(--ink)">TE</span><svg class="ic"><use href="#i-arrow-right"/></svg>
+        <span class="t" style="background:var(--navy-3);box-shadow:inset 0 0 0 2px #4D74A0">KA</span><svg class="ic"><use href="#i-arrow-right"/></svg>
+        <span class="t" style="background:var(--rail)">MO</span><svg class="ic"><use href="#i-arrow-right"/></svg>
+        <span class="t" style="background:#fff;color:var(--navy)">LO</span> <span class="ru">When, why, how, where. Ten kangaroos mow London.</span>
+      </div>
+      <div class="srow"><span class="si"><svg class="ic"><use href="#i-train-front"/></svg></span><b>The verb is in second place. Always.</b><span class="ex"><span lang="de">Gestern bin ich nach München gefahren.</span><button class="say" type="button" aria-label="Play audio" data-say="Gestern bin ich nach München gefahren."><svg class="ic"><use href="#spk"/></svg></button></span></div>
+      <div class="srow"><span class="si"><svg class="ic"><use href="#i-signpost"/></svg></span><b>The platform takes anyone. After the verb only TE, KA, MO, LO.</b><span class="ex"><span lang="de">Nach München bin ich gestern mit dem Auto gefahren.</span><button class="say" type="button" aria-label="Play audio" data-say="Nach München bin ich gestern mit dem Auto gefahren."><svg class="ic"><use href="#spk"/></svg></button></span></div>
+      <div class="srow"><span class="si"><svg class="ic"><use href="#i-unlink"/></svg></span><b>A wagon's missing? Keep going by the formula.</b><span class="ex"><span lang="de">Ich bin gestern mit dem Auto nach München gefahren.</span><button class="say" type="button" aria-label="Play audio" data-say="Ich bin gestern mit dem Auto nach München gefahren."><svg class="ic"><use href="#spk"/></svg></button></span></div>
+      <div class="srow"><span class="si"><svg class="ic"><use href="#i-link-2"/></svg></span><b>The tail holds the second part of the predicate.</b><span class="ex"><span lang="de">Ich habe gestern in der Bibliothek gelernt.</span><button class="say" type="button" aria-label="Play audio" data-say="Ich habe gestern in der Bibliothek gelernt."><svg class="ic"><use href="#spk"/></svg></button></span></div>
+      <div class="srow"><span class="si"><svg class="ic"><use href="#i-corner-down-right"/></svg></span><b>Subordinate clause: the locomotive goes to the very tail.</b><span class="ex"><span lang="de">..., weil ich gestern mit dem Auto gefahren bin.</span><button class="say" type="button" aria-label="Play audio" data-say="weil ich gestern mit dem Auto gefahren bin."><svg class="ic"><use href="#spk"/></svg></button></span></div>
+      <div class="srow"><span class="si"><svg class="ic"><use href="#i-user-round"/></svg></span><b>Pronouns right behind the locomotive.</b><span class="ex"><span lang="de">Ich habe dich gestern im Park gesehen.</span><button class="say" type="button" aria-label="Play audio" data-say="Ich habe dich gestern im Park gesehen."><svg class="ic"><use href="#spk"/></svg></button></span></div>
+      <div class="srow"><span class="si"><svg class="ic"><use href="#i-megaphone"/></svg></span><b>Emphasis: the key part goes to the platform.</b><span class="ex"><span lang="de">Mit dem Auto bin ich gestern nach München gefahren.</span><button class="say" type="button" aria-label="Play audio" data-say="Mit dem Auto bin ich gestern nach München gefahren."><svg class="ic"><use href="#spk"/></svg></button></span></div>
+    </div>
+  </div>
+</section>
+
+<section class="outro dark" id="end">
+  <div class="wrap">
+    <p class="aph">Chaos is a traffic jam. <span>Order is a timetable.</span></p>
+    <p class="lead">TeKaMoLo is your template for a correct German sentence. It helps if you want to:</p>
+    <ul class="why">
+      <li><svg class="ic"><use href="#i-pen-line"/></svg><span>write essays without mistakes;</span></li>
+      <li><svg class="ic"><use href="#i-layers"/></svg><span>build long sentences at B2+;</span></li>
+      <li><svg class="ic"><use href="#i-message-circle"/></svg><span>have Germans understand you without asking twice.</span></li>
+    </ul>
+    <p class="lead">Just build your word order by the formula: <span class="mk">when, why, how, where</span>.</p>
+    <p class="lead">Still in doubt? Take the quiz again: the questions are short.</p>
+    <div class="row"><a class="btn o" href="#quiz"><svg class="ic"><use href="#i-repeat"/></svg>Take the quiz again</a><a class="btn o" href="#top"><svg class="ic"><use href="#i-arrow-up"/></svg>Back to top</a></div>
+  </div>
+</section>
+
+</main>
+
+<footer><div class="wrap"><span>Stellas · German grammar B2</span><span>TeKaMoLo · word order in the Mittelfeld</span></div></footer>
+
+<script>
+function tkInit(){
+  var reduce = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var G = window.gsap && window.ScrollTrigger ? window.gsap : null;
+  if(G){ try{ G.registerPlugin(ScrollTrigger); }catch(e){ G = null; } }
+  if(G){ document.documentElement.classList.add('gs'); ScrollTrigger.config({ignoreMobileResize:true}); }
+  function $(s,r){ return (r||document).querySelector(s); }
+  function $$(s,r){ return Array.prototype.slice.call((r||document).querySelectorAll(s)); }
+  var WA = !reduce && typeof Element !== 'undefined' && Element.prototype.animate;
+
+  /* ---------- speech ---------- */
+  var tts = 'speechSynthesis' in window;
+  if(!tts) document.documentElement.classList.add('no-tts');
+  var deVoice = null;
+  function pickVoice(){ try{ var v = speechSynthesis.getVoices(); deVoice = v.find(function(x){return /^de/i.test(x.lang)}) || null; }catch(e){} }
+  if(tts){ pickVoice(); try{ speechSynthesis.onvoiceschanged = pickVoice; }catch(e){} }
+  function say(text, btn){
+    if(!tts || !text) return;
+    try{
+      speechSynthesis.cancel();
+      var u = new SpeechSynthesisUtterance(text);
+      u.lang = 'de-DE'; u.rate = .88; if(deVoice) u.voice = deVoice;
+      if(btn){ btn.classList.add('on'); u.onend = u.onerror = function(){ btn.classList.remove('on'); }; }
+      speechSynthesis.speak(u);
+    }catch(e){}
+  }
+  document.addEventListener('click', function(e){
+    var b = e.target.closest('[data-say]');
+    if(!b || b.closest('#yPool')) return;
+    say(b.getAttribute('data-say'), b.classList.contains('say') ? b : null);
+  });
+
+  function whenVisible(el, on, off, th){
+    if(!el) return;
+    if(!('IntersectionObserver' in window)){ on(); return; }
+    new IntersectionObserver(function(es){ es.forEach(function(en){ en.isIntersecting ? on() : (off && off()); }); }, {threshold:th||.25}).observe(el);
+  }
+
+  /* ---------- wagons ---------- */
+  var TAG = {vf:'Position 1', lok:'Lok', te:'TE · Wann?', ka:'KA · Warum?', mo:'MO · Wie?', lo:'LO · Wo?', tl:'Tail', sb:'Subjekt', pr:'Pronomen', cj:'Position 1', wait:'Wagon', slot:'Empty'};
+  function car(type, text, tag, tagName){
+    var b = document.createElement(tagName || 'button');
+    if(b.tagName === 'BUTTON') b.type = 'button';
+    b.className = 'car ' + type;
+    b.setAttribute('lang', 'de');
+    if(type !== 'slot') b.setAttribute('data-say', text);
+    b.innerHTML = '<small lang="en">' + (tag || TAG[type]) + '</small><b>' + (type === 'lok' ? '<svg class="ic" aria-hidden="true"><use href="#i-train-front"/></svg>' : '') + text + '</b><i class="rl" aria-hidden="true"></i><i class="cp" aria-hidden="true"></i>';
+    return b;
+  }
+  function render(train, list){
+    train.innerHTML = '';
+    list.forEach(function(c, i){ var el = car(c[0], c[1], c[2]); el.style.setProperty('--i', i); train.appendChild(el); });
+  }
+  $$('[data-train]').forEach(function(t){ try{ render(t, JSON.parse(t.getAttribute('data-train'))); }catch(e){} });
+
+  // FLIP: animate cars from old to new positions after a DOM change
+  function flip(container, mutate, dur){
+    if(!WA){ mutate(); return; }
+    var before = new Map();
+    $$('.car', container).forEach(function(k){ before.set(k, k.getBoundingClientRect()); });
+    mutate();
+    $$('.car', container).forEach(function(k){
+      var f = before.get(k), l = k.getBoundingClientRect();
+      if(!f){ k.animate([{transform:'translateY(-26px) scale(.85)', opacity:0}, {transform:'none', opacity:1}], {duration:520, easing:'cubic-bezier(.16,1,.3,1)'}); return; }
+      var dx = f.left - l.left, dy = f.top - l.top;
+      if(Math.abs(dx) > .5 || Math.abs(dy) > .5) k.animate([{transform:'translate(' + dx + 'px,' + dy + 'px)'}, {transform:'none'}], {duration:dur || 650, easing:'cubic-bezier(.16,1,.3,1)'});
+    });
+  }
+  // a car that starts a new row has nothing to couple to on its left
+  function markRows(){
+    $$('.train').forEach(function(t){
+      var prev = null;
+      $$('.car', t).forEach(function(c){ c.classList.toggle('rs', !prev || c.offsetTop > prev.offsetTop + 8); prev = c; });
+    });
+  }
+  var mrT = null;
+  function markSoon(){ cancelAnimationFrame(mrT); mrT = requestAnimationFrame(markRows); }
+  window.addEventListener('resize', markSoon);
+  if('MutationObserver' in window) new MutationObserver(markSoon).observe(document.querySelector('main'), {childList:true, subtree:true});
+  if(document.fonts && document.fonts.ready) document.fonts.ready.then(markSoon);
+  $$('details').forEach(function(d){ d.addEventListener('toggle', markSoon); });
+  function sentenceOf(container){ return $$('.car', container).map(function(c){ return c.getAttribute('data-say'); }).join(' ') + '.'; }
+
+  // moment 1: the train rolls in from the right
+  function arrive(train){
+    if(!WA) return;
+    var w = train.clientWidth + 160;
+    $$('.car', train).forEach(function(c, i){
+      c.animate([{transform:'translateX(' + w + 'px)'}, {transform:'translateX(0)'}], {duration:1300, delay:i * 110, easing:'cubic-bezier(.16,1,.3,1)', fill:'backwards'});
+    });
+  }
+  var mainTrain = $('#mainTrain'), arrived = false;
+  whenVisible(mainTrain, function(){ if(arrived) return; arrived = true; arrive(mainTrain); }, null, .4);
+  $('#replay').onclick = function(){ arrive(mainTrain); };
+
+  /* ---------- skip KA ---------- */
+  var S1 = [['vf','Ich'],['lok','bin'],['te','gestern'],['ka','wegen der Arbeit'],['mo','mit dem Auto'],['lo','nach München'],['tl','gefahren']];
+  var skipT = $('#skipTrain'), skipBtn = $('#skipBtn'), kaOn = true, skipBusy = false;
+  render(skipT, S1);
+  function skipText(){
+    var s = sentenceOf(skipT);
+    $('#skipDe').textContent = s; $('#skipSay').setAttribute('data-say', s);
+    $('#skipRu').textContent = kaOn ? 'I drove to Munich for work yesterday.' : 'I drove to Munich yesterday. We just skipped KA and rolled on.';
+    $('span', skipBtn).textContent = kaOn ? 'Unhook KA' : 'Hook KA back on';
+    skipBtn.setAttribute('aria-pressed', String(!kaOn));
+  }
+  skipBtn.onclick = function(){
+    if(skipBusy) return;
+    if(kaOn){
+      var k = $('.car.ka', skipT); kaOn = false;
+      var finish = function(){ flip(skipT, function(){ k.remove(); }); skipText(); skipBusy = false; };
+      if(WA){ skipBusy = true; k.animate([{transform:'none', opacity:1}, {transform:'translateY(-46px) rotate(-8deg)', opacity:0}], {duration:420, easing:'cubic-bezier(.5,0,.75,0)', fill:'forwards'}).onfinish = finish; }
+      else finish();
+    } else {
+      kaOn = true;
+      flip(skipT, function(){ var k = car('ka','wegen der Arbeit'); $('.car.te', skipT).after(k); });
+      skipText();
+    }
+  };
+
+  /* ---------- swap: anyone can stand on the platform ---------- */
+  var SW = {sb:['sb','ich','Ich'], te:['te','gestern','Gestern'], ka:['ka','wegen der Arbeit','Wegen der Arbeit'], mo:['mo','mit dem Auto','Mit dem Auto'], lo:['lo','nach München','Nach München']};
+  var swapT = $('#swapTrain'), swEl = {}, swLok = car('lok','bin'), swTl = car('tl','gefahren');
+  Object.keys(SW).forEach(function(k){ swEl[k] = car(SW[k][0], SW[k][1]); });
+  function setCar(el, text, tag){ el.setAttribute('data-say', text); $('b', el).textContent = text; $('small', el).textContent = tag; }
+  function arrange(front, animate){
+    var go = function(){
+      swapT.innerHTML = '';
+      var order = [front, 'lok'];
+      if(front !== 'sb') order.push('sb');
+      ['te','ka','mo','lo'].forEach(function(k){ if(k !== front) order.push(k); });
+      order.push('tl');
+      order.forEach(function(k){
+        if(k === 'lok'){ swapT.appendChild(swLok); return; }
+        if(k === 'tl'){ swapT.appendChild(swTl); return; }
+        var el = swEl[k], isF = k === front;
+        if(k === 'sb') el.className = 'car ' + (isF ? 'vf' : 'sb');
+        el.classList.toggle('front', isF);
+        setCar(el, isF ? SW[k][2] : SW[k][1], isF ? (k === 'sb' ? 'Position 1' : 'Position 1 · ' + k.toUpperCase()) : TAG[SW[k][0]]);
+        swapT.appendChild(el);
+      });
+    };
+    animate ? flip(swapT, go) : go();
+    var s = sentenceOf(swapT);
+    $('#swapDe').textContent = s; $('#swapSay').setAttribute('data-say', s);
+  }
+  arrange('sb', false);
+  $$('#swap .seg button').forEach(function(b){
+    b.onclick = function(){
+      $$('#swap .seg button').forEach(function(x){ x.setAttribute('aria-pressed', String(x === b)); });
+      arrange(b.getAttribute('data-front'), true);
+    };
+  });
+
+  /* ---------- crash ---------- */
+  var crT = $('#crashTrain'), crBtn = $('#crashBtn'), crSign = $('#crashSign'), broken = true;
+  var crEl = {vf:car('vf','Ich'), lok:car('lok','bin'), lo:car('lo','nach München'), te:car('te','gestern'), mo:car('mo','mit dem Auto'), tl:car('tl','gefahren')};
+  function crash(br, animate){
+    var go = function(){
+      crT.innerHTML = '';
+      (br ? ['vf','lok','lo','te','mo','tl'] : ['vf','lok','te','mo','lo','tl']).forEach(function(k){ crT.appendChild(crEl[k]); });
+      crEl.lo.classList.toggle('bad', br); crEl.te.classList.toggle('bad', br);
+    };
+    animate ? flip(crT, go, 800) : go();
+    $('#crashDe').textContent = sentenceOf(crT);
+    crSign.classList.toggle('ok', !br);
+    $('span', crSign).textContent = br ? 'LO before TE: won\'t couple' : 'TE, MO, LO: coupled and ready';
+    $('use', crSign).setAttribute('href', br ? '#i-unlink' : '#i-link-2');
+    $('span', crBtn).textContent = br ? 'Rearrange the wagons' : 'Break it again';
+  }
+  crash(true, false);
+  crBtn.onclick = function(){ broken = !broken; crash(broken, true); };
+
+  /* ---------- subordinate clause ---------- */
+  var subT = $('#subTrain'), subBtn = $('#subBtn'), sub = false;
+  var sbEl = {vf:car('vf','Ich'), lok:car('lok','bin'), te:car('te','gestern'), ka:car('ka','wegen der Arbeit'), mo:car('mo','mit dem Auto'), lo:car('lo','nach München'), tl:car('tl','gefahren')};
+  function clause(isSub, animate){
+    var go = function(){
+      subT.innerHTML = '';
+      setCar(sbEl.vf, isSub ? 'weil ich' : 'Ich', isSub ? 'weil + subject' : 'Position 1');
+      (isSub ? ['vf','te','ka','mo','lo','tl','lok'] : ['vf','lok','te','ka','mo','lo','tl']).forEach(function(k){ subT.appendChild(sbEl[k]); });
+    };
+    animate ? flip(subT, go, 900) : go();
+    var s = isSub ? 'Ich bin müde, ' + sentenceOf(subT) : sentenceOf(subT);
+    $('#subDe').textContent = s; $('#subSay').setAttribute('data-say', s);
+    $('.pre', subT.parentNode).hidden = !isSub;
+    $('span', subBtn).textContent = isSub ? 'Back to the main clause' : 'Make it a subordinate clause';
+    subBtn.setAttribute('aria-pressed', String(isSub));
+  }
+  clause(false, false);
+  subBtn.onclick = function(){ sub = !sub; clause(sub, true); };
+
+  /* ---------- reveal answers ---------- */
+  $$('[data-reveal]').forEach(function(b){
+    b.onclick = function(){
+      var a = document.getElementById(b.getAttribute('data-reveal'));
+      a.hidden = false; b.hidden = true;
+      markRows();
+      arrive($('.train', a));
+    };
+  });
+
+  /* ---------- departure board flip ---------- */
+  function buildFlip(el, a, b){
+    var n = Math.max(a.length, b.length), html = '';
+    for(var i=0;i<n;i++){
+      var x = a[i] || ' ', y = b[i] || ' ';
+      html += x === y ? '<span>' + x + '</span>' : '<span class="fl"><i class="fa">' + x + '</i><i class="fb">' + y + '</i></span>';
+    }
+    el.innerHTML = html;
+  }
+  var dest = $('#dest'), words = ['München','Köln','Wien','Graz','Berlin'], di = 0, dt = null;
+  if(dest && !reduce){
+    whenVisible(dest, function(){
+      if(dt) return;
+      dt = setInterval(function(){
+        var a = words[di], b = words[(di + 1) % words.length]; di = (di + 1) % words.length;
+        dest.classList.remove('to'); buildFlip(dest, a, b); void dest.offsetWidth;
+        requestAnimationFrame(function(){ requestAnimationFrame(function(){ dest.classList.add('to'); }); });
+      }, 2600);
+    }, function(){ clearInterval(dt); dt = null; });
+  }
+
+  /* ---------- yard: build the train ---------- */
+  var TASKS = [
+    {f:['Wir','fahren'], c:[['te','morgen'],['ka','wegen des Streiks'],['mo','mit dem Fahrrad'],['lo','zur Uni']], ru:'Because of the strike, we\'re biking to the university tomorrow.'},
+    {f:['Sie','ist'], c:[['te','letztes Jahr'],['ka','aus Liebe'],['mo','ganz spontan'],['lo','nach Wien']], t:'gezogen', ru:'Last year she moved to Vienna for love, completely on a whim.'},
+    {f:['Ich','bleibe'], c:[['te','heute'],['ka','wegen des Regens'],['lo','zu Hause']], ru:'I\'m staying home today because of the rain.'},
+    {f:['Er','kommt'], c:[['te','heute'],['ka','wegen des Staus'],['mo','mit dem Taxi'],['lo','ins Büro']], ru:'Because of the traffic jam, he\'s taking a taxi to the office today.'},
+    {f:['Ich','habe'], c:[['te','gestern'],['ka','wegen der Prüfung'],['mo','mit Kopfhörern'],['lo','in der Bibliothek']], t:'gelernt', ru:'Because of the exam, I studied in the library with headphones on yesterday.'},
+    {f:['Wir','sind'], c:[['te','am Samstag'],['ka','aus Langeweile'],['mo','mit dem Rad'],['lo','zum See']], t:'gefahren', ru:'On Saturday we rode our bikes to the lake out of boredom.'},
+    {f:['Der Zug','fährt'], c:[['te','jeden Morgen'],['ka','wegen Bauarbeiten'],['mo','langsam'],['lo','durch den Tunnel']], ru:'Every morning the train goes slowly through the tunnel because of construction.'}
+  ];
+  var NAME = {te:'TE (Wann? when?)', ka:'KA (Warum? why?)', mo:'MO (Wie? how?)', lo:'LO (Wo? Wohin? where? where to?)'};
+  var yT = $('#yTrain'), yP = $('#yPool'), yMsg = $('#yMsg'), yNext = $('#yNext'), yDone = $('#yDone'), ti = 0, step = 0, errs = 0, busy = false;
+  function msg(kind, icon, html){ yMsg.className = 'ymsg' + (kind ? ' ' + kind : ''); yMsg.innerHTML = '<svg class="ic"><use href="#i-' + icon + '"/></svg><span>' + html + '</span>'; }
+  function shuffle(a){ var b = a.slice(), same = true; while(same){ for(var i=b.length-1;i>0;i--){ var j = Math.floor(Math.random()*(i+1)), t = b[i]; b[i] = b[j]; b[j] = t; } same = b.every(function(x,i){ return x === a[i]; }) && a.length > 1; } return b; }
+  function fullSentence(T){ return [T.f[0], T.f[1]].concat(T.c.map(function(x){ return x[1]; })).concat(T.t ? [T.t] : []).join(' ') + '.'; }
+  function loadTask(){
+    var T = TASKS[ti]; step = 0; busy = false;
+    $('#yNum').textContent = 'Train ' + (ti+1) + ' of ' + TASKS.length;
+    $('#yTask').innerHTML = 'Build: <b>' + T.ru + '</b>';
+    yT.innerHTML = '';
+    yT.appendChild(car('vf', T.f[0])); yT.appendChild(car('lok', T.f[1]));
+    T.c.forEach(function(){ yT.appendChild(car('slot', '?', null, 'span')); });
+    if(T.t) yT.appendChild(car('tl', T.t));
+    yP.innerHTML = '';
+    shuffle(T.c).forEach(function(x){
+      var b = car('wait', x[1], 'Wagon ?');
+      b.dataset.type = x[0];
+      b.setAttribute('aria-label', 'Wagon ' + x[1]);
+      b.onclick = function(){ pick(b); };
+      yP.appendChild(b);
+    });
+    $('.siding').hidden = false;
+    yDone.hidden = true; yNext.hidden = true;
+    msg('', 'lightbulb', 'Tap the wagon that hooks on next. The first one to go answers the question <b lang="de">Wann?</b>');
+  }
+  function pick(b){
+    if(busy) return;
+    var T = TASKS[ti], want = T.c[step][0], type = b.dataset.type;
+    if(type !== want){
+      errs++; $('#yErr').textContent = 'Mistakes: ' + errs;
+      b.classList.remove('nope'); void b.offsetWidth; b.classList.add('nope');
+      setTimeout(function(){ b.classList.remove('nope'); }, 500);
+      msg('bad', 'unlink', 'It won\'t couple. That\'s wagon ' + NAME[type] + '. Right now you need ' + NAME[want] + '.');
+      return;
+    }
+    say(b.getAttribute('data-say'));
+    var slot = $('.car.slot', yT), from = b.getBoundingClientRect();
+    var real = car(type, b.getAttribute('data-say'));
+    slot.replaceWith(real); b.remove();
+    if(WA){ var to = real.getBoundingClientRect(); real.animate([{transform:'translate(' + (from.left - to.left) + 'px,' + (from.top - to.top) + 'px)'}, {transform:'none'}], {duration:620, easing:'cubic-bezier(.16,1,.3,1)'}); }
+    step++;
+    if(step < T.c.length){ msg('', 'link-2', 'Coupled. Next you need ' + NAME[T.c[step][0]] + '.'); return; }
+    complete();
+  }
+  function complete(){
+    var T = TASKS[ti], s = fullSentence(T); busy = true;
+    msg('ok', 'circle-check', 'All coupled. Departure!');
+    $('.siding').hidden = true;
+    var show = function(){
+      $('#yDoneTxt').innerHTML = '<span lang="de">' + s + '</span><span class="ru">' + T.ru + '</span>';
+      $('#yDoneSay').setAttribute('data-say', s);
+      yDone.hidden = false;
+      if(ti < TASKS.length - 1){ yNext.hidden = false; yNext.focus({preventScroll:true}); }
+      else finale();
+    };
+    setTimeout(function(){ say(s); }, 300);
+    // moment 2: the finished train departs to the left
+    if(G && !reduce){
+      var cars = $$('.car', yT), w = yT.clientWidth + 200;
+      G.timeline({delay:.9, onComplete:show})
+        .to(cars, {y:-3, duration:.12, yoyo:true, repeat:1, ease:'power1.inOut', stagger:.02})
+        .to(cars, {x:-w, duration:1.25, ease:'power3.in', stagger:.05});
+    } else show();
+  }
+  function finale(){
+    msg('ok', 'trophy', 'All ' + TASKS.length + ' trains left on schedule. Mistakes: ' + errs + '. ' + (errs === 0 ? 'Not a single wreck. Deutsche Bahn is green with envy.' : errs < 5 ? 'A couple of wagons squeaked, but we got there.' : 'A lot of wrecks. Scroll through the cheat sheet and build another round.'));
+    yNext.hidden = false; $('span', yNext).textContent = 'Another round';
+    yNext.onclick = function(){ ti = 0; errs = 0; $('#yErr').textContent = 'Mistakes: 0'; $('span', yNext).textContent = 'Next train'; yNext.onclick = nextTask; loadTask(); };
+  }
+  function nextTask(){ ti++; loadTask(); }
+  yNext.onclick = nextTask;
+  $('#yReset').onclick = loadTask;
+  loadTask();
+
+  /* ---------- quiz ---------- */
+  var Q = [
+    {q:'Ich fahre ___ nach Hamburg.', o:['morgen mit dem Zug','mit dem Zug morgen','mit morgen dem Zug'], c:0, x:'First TE (morgen, when), then MO (mit dem Zug, how). “Ten” comes before “mow.”'},
+    {q:'Sie bleibt ___ zu Hause.', o:['wegen der Erkältung heute','heute wegen der Erkältung','wegen heute der Erkältung'], c:1, x:'TE before KA. First when (heute), then why (wegen der Erkältung).'},
+    {q:'Wir sind ___ gefahren.', o:['nach Graz gestern mit dem Auto','mit dem Auto gestern nach Graz','gestern mit dem Auto nach Graz'], c:2, x:'The full order without KA: TE gestern, MO mit dem Auto, LO nach Graz. The tail gefahren is at the end.'},
+    {q:'Nach Berlin bin ich ___ geflogen.', o:['wegen eines Meetings letzte Woche','letzte Woche wegen eines Meetings','letzte Woche nach Berlin wegen eines Meetings'], c:1, x:'LO went to the platform. Behind the locomotive the rest go in order: TE letzte Woche, then KA.'},
+    {q:'Which train goes off the rails?', o:['Ich bin gestern mit dem Rad ins Büro gefahren.','Gestern bin ich mit dem Rad ins Büro gefahren.','Ich bin ins Büro gestern mit dem Rad gefahren.'], c:2, s:'Ich bin gestern mit dem Rad ins Büro gefahren.', x:'In the third one, LO (ins Büro) cut in front of TE (gestern). After the verb only TE, KA, MO, LO. The first two are fine.'},
+    {q:'Ich bin müde, weil ich ___ habe.', o:['gestern wegen des Lärms schlecht geschlafen','schlecht gestern wegen des Lärms geschlafen','wegen des Lärms gestern geschlafen schlecht'], c:0, x:'In the subordinate clause the locomotive habe moved to the tail. Same wagons: TE gestern, KA wegen des Lärms, MO schlecht.'},
+    {q:'Er hat ___ erklärt.', o:['es mir heute schnell','heute es mir schnell','schnell es mir heute'], c:0, x:'The pronouns es mir ride right behind the locomotive. Then the wagons: TE heute, MO schnell.'},
+    {q:'Ten kangaroos mow London. Who\'s hiding in “mow”?', o:['Modal: Wie?','Lokal: Wo?','Kausal: Warum?'], c:0, s:'Temporal, Kausal, Modal, Lokal.', x:'Mo = Modal. How? In what way? mit dem Auto, schnell, leise.'}
+  ];
+  var qz = $('#qz'), qi = 0, res = [];
+  function esc(s){ return s.replace(/&/g,'&amp;').replace(/</g,'&lt;'); }
+  function bar(){ return '<div class="qbar">' + Q.map(function(_,i){ return '<i class="' + (res[i]===true?'ok':res[i]===false?'bad':i===qi?'cur':'') + '"></i>'; }).join('') + '</div>'; }
+  function drawQ(){
+    var it = Q[qi], de = /___/.test(it.q);
+    qz.innerHTML = bar() + '<p class="qn">Question ' + (qi+1) + ' of ' + Q.length + '</p>' +
+      '<p class="qq"' + (de ? ' lang="de"' : '') + '>' + esc(it.q).replace('___','<u id="blank">___</u>') + '</p>' +
+      '<div class="qo">' + it.o.map(function(o,i){ return '<button type="button" lang="de" data-i="'+i+'">'+esc(o)+'</button>'; }).join('') + '</div>' +
+      '<div class="qx" id="qx"><svg class="ic"><use href="#i-brain"/></svg><span>Pick an answer. Remember the ten kangaroos.</span></div>';
+    $$('.qo button', qz).forEach(function(b){ b.onclick = function(){ answer(+b.getAttribute('data-i')); }; });
+    if(G && !reduce) G.from($$('.qo button', qz), {y:16, duration:.45, ease:'power3.out', stagger:.05});
+  }
+  function burst(n){
+    if(!G || reduce) return;
+    var colors = ['#F2C14E','#E23C2E','#FFFFFF','#8FA6C0'];
+    for(var i=0;i<n;i++){
+      var c = document.createElement('i'); c.className = 'conf'; c.style.background = colors[i%colors.length]; qz.appendChild(c);
+      G.fromTo(c, {x:0, y:0, rotation:0}, {x:G.utils.random(-240,240), y:G.utils.random(-200,160), rotation:G.utils.random(-540,540), opacity:0, duration:G.utils.random(1,1.7), ease:'power3.out', onComplete:(function(el){ return function(){ el.remove(); }; })(c)});
+    }
+  }
+  function answer(i){
+    var it = Q[qi], ok = i === it.c; res[qi] = ok;
+    $$('.qo button', qz).forEach(function(b){ b.disabled = true; var k = +b.getAttribute('data-i'); if(k === it.c) b.classList.add('ok'); else if(k === i) b.classList.add('bad'); else b.classList.add('dim'); });
+    var bl = $('#blank'); if(bl) bl.textContent = it.o[it.c];
+    var qx = $('#qx'); qx.classList.toggle('bad', !ok);
+    qx.innerHTML = '<svg class="ic"><use href="#i-' + (ok ? 'circle-check' : 'circle-x') + '"/></svg><span>' + (ok ? '<b>Correct.</b> ' : '<b>Missed.</b> ') + esc(it.x) + '</span>';
+    if(ok) burst(12);
+    say(it.s || it.q.replace('___', it.o[it.c]));
+    $('.qbar', qz).outerHTML = bar();
+    var nb = document.createElement('button'); nb.className = 'btn y qnext'; nb.type = 'button';
+    nb.innerHTML = qi < Q.length - 1 ? 'Next <svg class="ic"><use href="#i-arrow-right"/></svg>' : 'Result <svg class="ic"><use href="#i-trophy"/></svg>';
+    nb.onclick = function(){ qi++; qi < Q.length ? drawQ() : done(); };
+    qz.appendChild(nb); nb.focus({preventScroll:true});
+  }
+  function done(){
+    var s = res.filter(Boolean).length, n = Q.length;
+    var m = s === n ? 'All tickets are valid. The inspector nodded and left. That\'s B2.' : s >= 6 ? 'Almost clean. Reread the Depot: that\'s where subordinate clauses and pronouns are.' : 'Fine for a first time. Scroll through the cheat sheet and build a couple of trains in the trainer.';
+    qz.innerHTML = bar() + '<div class="qres"><div class="score tab">' + s + '/' + n + ' <svg class="ic"><use href="#i-trophy"/></svg></div><p class="qq">' + m + '</p>' +
+      '<div class="row"><button type="button" class="btn y" id="again"><svg class="ic"><use href="#i-repeat"/></svg>Try again</button><a class="btn o" href="#cheat"><svg class="ic"><use href="#i-book-open"/></svg>Cheat sheet</a></div></div>';
+    $('#again').onclick = function(){ qi = 0; res = []; drawQ(); };
+    if(G && !reduce){ G.from('.qres .score', {scale:.4, rotation:-12, duration:.9, ease:'elastic.out(1,.45)'}); burst(s * 6); }
+  }
+  drawQ();
+
+  markRows();
+
+  /* ---------- reading progress ---------- */
+  if(G && !reduce){
+    G.to('#prog', {scaleX:1, ease:'none', scrollTrigger:{trigger:'main', start:'top top', end:'bottom bottom', scrub:.3}});
+    window.addEventListener('load', function(){ ScrollTrigger.refresh(); });
+    if(document.fonts && document.fonts.ready) document.fonts.ready.then(function(){ ScrollTrigger.refresh(); });
+  }
+}
+if(document.readyState === 'loading') document.addEventListener('DOMContentLoaded', tkInit); else tkInit();
+</script>
+
+</body>
+</html>

@@ -1,0 +1,885 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Modal particles: denn, doch, eigentlich, ja | Stellas Deutsch</title>
+<meta name="description" content="German modal particles: denn, doch, eigentlich, ja. What they change, where they go, where people slip up. Diagrams, tables, a trainer. Stellas Deutsch 2026.">
+<meta name="theme-color" content="#E4F1FB">
+<link rel="icon" href="../assets/favicon.png">
+<link rel="apple-touch-icon" href="../assets/favicon.png">
+<script>document.documentElement.className='js';</script>
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html{-webkit-text-size-adjust:100%;scroll-behavior:smooth}
+body{overflow-x:hidden}
+img,svg{display:block;max-width:100%}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+a{text-decoration:none;color:inherit}
+:focus-visible{outline:3px solid var(--gold2);outline-offset:3px;border-radius:6px}
+
+:root{
+  --ink:#2F3E4B;
+  --ink2:#6C7E8D;
+  --ink3:#9AACBA;
+  --ru:#5A6B79;
+  --sky:#DCEEFB;
+  --sky2:#F1F8FE;
+  --blue:#E7F2FC;
+  --blue2:#CFE5F7;
+  --accent:#3E90D6;
+  --gold:#F8D77F;
+  --gold2:#EFC24F;
+  --goldink:#4A3714;
+  --red:#F2453C;
+  --green:#8FBF3F;
+  --line:rgba(47,62,75,.10);
+  --pad:20px;
+  --head:'Arial Black','Archivo Black','Helvetica Neue',Impact,system-ui,sans-serif;
+  --body:'Inter','Helvetica Neue',system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;
+  --sh:0 20px 44px -26px rgba(47,62,75,.42);
+  /* шкала кеглей: 8 ступеней */
+  --fs-1:13px;                                 /* метки, бирки, кнопки, подписи */
+  --fs-2:15px;                                 /* вторичный текст, переводы */
+  --fs-3:clamp(16px,15.2px + .2vw,17px);       /* основной текст, немецкие примеры */
+  --fs-4:clamp(20px,18.5px + .35vw,22px);      /* заголовки карточек */
+  --fs-5:clamp(22px,19.6px + .6vw,28px);       /* h3, лид */
+  --fs-6:clamp(26px,20px + 1.9vw,48px);      /* h2, крупные цифры */
+  --fs-7:clamp(34px,26px + 3vw,68px);          /* h1 */
+  --fs-8:clamp(44px,30px + 4.5vw,96px);        /* display */
+}
+body{font-family:var(--body);background:#fff;color:var(--ink);font-size:var(--fs-3);line-height:1.55;font-weight:400;-webkit-font-smoothing:antialiased;hyphens:manual;-webkit-hyphens:manual}
+.wrap{width:100%;max-width:520px;margin-inline:auto;padding-inline:var(--pad)}
+@media(min-width:760px){:root{--pad:40px}.wrap{max-width:1140px}}
+
+/* переносы и висячие строки */
+p,li,.ru,.why,.pdesc,.posnote,.qfb{text-wrap:pretty}
+p,li,.why,.pdesc,.posnote,.qfb,.ru{hyphens:auto;-webkit-hyphens:auto}
+h1,h2,h3,.lead,.kick,.coda,.qs,.quote b,.pm b,.stepb b,.qres .lab{text-wrap:balance;hyphens:manual;-webkit-hyphens:manual}
+.de,.psent .de,.use .de,.abrow .de,.trap .de{text-wrap:pretty;hyphens:manual;-webkit-hyphens:manual}
+
+h1,h2,h3{font-family:var(--head);line-height:1.1;letter-spacing:-.01em;font-weight:900;color:var(--ink)}
+h1{font-size:var(--fs-7);line-height:1.05}
+h2{font-size:var(--fs-6)}
+h3{font-size:var(--fs-5);line-height:1.15}
+.mut{color:var(--ink2)}
+.gr{color:var(--ink3)}
+.sub{font-size:var(--fs-3);line-height:1.5;max-width:68ch}
+
+section{position:relative}
+/* grid-элементы по умолчанию имеют min-width:auto и распирают 1fr-треки, глушим глобально */
+[class*="grid"]>*,.pmg>*,.stats3>*,.paths>*,.qstats>*,.qopts>*,.ptabs>*{min-width:0}
+.pad{padding-block:56px}
+@media(min-width:760px){.pad{padding-block:92px}}
+.skybg{background:#EDF6FD}
+.skybg2{background:#EFF7FD}
+.softbg{background:#F1F8FE}
+.deco{position:absolute;pointer-events:none;z-index:0;opacity:.85}
+.inner{position:relative;z-index:2}
+
+.rv{opacity:0;transform:translateY(24px)}
+.js .rv{transition:opacity .7s cubic-bezier(.19,1,.22,1),transform .7s cubic-bezier(.19,1,.22,1)}
+.js .rv.in,html:not(.js) .rv{opacity:1;transform:none}
+@media(prefers-reduced-motion:reduce){.js .rv{opacity:1;transform:none}*{animation-duration:.01ms!important;transition-duration:.01ms!important}}
+
+/* NAV */
+nav{position:fixed;top:0;left:0;right:0;z-index:80;transition:.32s}
+nav.stuck{background:rgba(255,255,255,.92);backdrop-filter:blur(14px);box-shadow:0 2px 20px -10px rgba(47,62,75,.4)}
+.navin{display:flex;align-items:center;justify-content:space-between;gap:10px;padding-block:11px}
+.brand{display:flex;align-items:center;gap:9px}
+.brand img{width:34px;height:auto}
+.bw{display:flex;flex-direction:column;line-height:1.2}
+.bw b{font-family:var(--head);font-size:var(--fs-1);text-transform:uppercase;letter-spacing:.02em;color:var(--ink)}
+.bw span{font-size:var(--fs-1);font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--ink3)}
+@media(min-width:760px){.brand img{width:44px}}
+.navbtn{background:var(--gold);transition:background-color .2s,transform .2s;color:var(--goldink);font-weight:800;font-size:var(--fs-1);line-height:1.2;
+  padding:11px 16px;border-radius:9px;letter-spacing:.06em;text-transform:uppercase;white-space:nowrap}
+.navbtn:active{transform:scale(.96)}
+.sb{height:2px;background:var(--accent);width:0}
+
+/* HERO */
+.hero{position:relative;min-height:100svh;display:flex;flex-direction:column;justify-content:center;overflow:hidden;
+  background:#E3F1FC}
+.cloud{position:absolute;border-radius:100px;background:#fff;filter:blur(1px);opacity:.72;pointer-events:none}
+.heroin{position:relative;z-index:4;padding-top:88px;padding-bottom:36px}
+h1 .thin{font-family:var(--body);font-weight:800;font-size:var(--fs-4);line-height:1.2;letter-spacing:.02em;color:var(--ink2);display:block;margin-bottom:10px}
+.parts{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px}
+.parts span{background:#fff;border-radius:10px;padding:9px 14px;font-family:var(--head);font-size:var(--fs-3);line-height:1.2;
+  color:var(--accent);box-shadow:0 10px 24px -16px rgba(47,62,75,.6);text-transform:lowercase}
+@media(min-width:560px){.parts span{font-size:var(--fs-4)}}
+.hsub{margin-top:18px;max-width:46ch;font-size:var(--fs-3);line-height:1.5;color:var(--ink2)}
+.goldbtn{display:inline-flex;align-items:center;justify-content:center;gap:10px;
+  background:var(--gold);color:var(--goldink);font-weight:800;text-transform:uppercase;transition:background-color .2s,transform .2s;
+  letter-spacing:.08em;padding:18px 30px;border-radius:12px;font-size:var(--fs-1);line-height:1.2;margin-top:24px;
+  position:relative;overflow:hidden}
+.goldbtn:active{transform:scale(.97)}
+.redbtn{display:inline-flex;align-items:center;justify-content:center;background:var(--red);color:#fff;font-weight:800;
+  text-transform:uppercase;letter-spacing:.08em;padding:18px 30px;border-radius:12px;font-size:var(--fs-1);line-height:1.2;
+  transition:background-color .2s,transform .2s}
+.redbtn:active{transform:scale(.97)}
+
+/* EXPERT / QUOTE CARD */
+.qcard{background:#fff;border-radius:20px;padding:22px;box-shadow:var(--sh);margin-top:-30px;position:relative;z-index:6}
+@media(min-width:760px){.qcard{padding:32px}}
+.qtop{display:flex;align-items:center;gap:16px}
+.qtop img{width:64px;height:64px;border-radius:50%;background:var(--blue);padding:8px;flex:none}
+.qtop h3{font-size:var(--fs-5)}
+.qtop p{font-size:var(--fs-2);color:var(--ink2);margin-top:4px;line-height:1.4}
+.qstats{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:18px}
+@media(min-width:640px){.qstats{grid-template-columns:repeat(4,minmax(0,1fr))}}
+.qstat{display:flex;align-items:center;gap:10px}
+.qstat b{font-family:var(--head);font-size:var(--fs-5);color:var(--accent);line-height:1}
+.qstat span{font-size:var(--fs-1);color:var(--ink2);line-height:1.3}
+.quote{background:var(--blue);border-radius:14px;padding:17px;margin-top:20px;display:flex;gap:13px}
+.quote .qm{font-family:var(--head);font-size:var(--fs-6);color:var(--accent);line-height:1;flex:none}
+.quote b{display:block;font-family:var(--head);font-size:var(--fs-4);line-height:1.2;color:var(--ink);margin-bottom:8px}
+.quote p{font-size:var(--fs-3);color:var(--ink2);font-style:italic;line-height:1.55;max-width:68ch}
+
+/* STORY */
+.story{font-size:var(--fs-3);line-height:1.6;max-width:720px;color:var(--ink2)}
+.story p{margin-top:15px}
+.story p:first-child{margin-top:0}
+.story .lead{font-family:var(--head);font-size:var(--fs-5);line-height:1.2;color:var(--ink)}
+.story .kick{font-family:var(--head);color:var(--accent);font-size:var(--fs-4);line-height:1.2;margin-top:22px}
+.story b{color:var(--ink)}
+
+/* TWO PATHS */
+.paths{display:grid;gap:14px;margin-top:28px}
+@media(min-width:820px){.paths{grid-template-columns:1fr 1fr;gap:22px}}
+.path{border-radius:20px;padding:22px;position:relative}
+.path.dead{background:#ECEFF1}
+.path.alive{background:#E1EFFB}
+.pnum{display:inline-block;font-size:var(--fs-1);line-height:1.2;font-weight:800;letter-spacing:.08em;text-transform:uppercase;
+  padding:6px 12px;border-radius:7px;margin-bottom:12px}
+.path.dead .pnum{background:#8A97A2;color:#fff}
+.path.alive .pnum{background:var(--ink);color:#fff}
+.path h3{font-size:var(--fs-4);line-height:1.2}
+.path.dead h3{color:#6E7C87}
+.path ul{margin-top:15px;display:grid;gap:10px}
+.path li{list-style:none;display:flex;gap:10px;font-size:var(--fs-2);line-height:1.5}
+.path li i{width:20px;height:20px;border-radius:50%;flex:none;display:grid;place-content:center;
+  font-style:normal;font-size:var(--fs-1);line-height:1;font-weight:800;margin-top:2px}
+.path.dead li{color:#78858F}
+.path.dead li i{background:#B6C0C8;color:#fff}
+.path.alive li{color:var(--ink2)}
+.path.alive li i{background:var(--green);color:#fff}
+.psent{margin-top:16px;background:rgba(255,255,255,.75);border-radius:12px;padding:14px}
+.psent .de{font-weight:800;color:var(--ink);font-size:var(--fs-3);line-height:1.4}
+.path.dead .psent .de{color:#6E7C87}
+.psent .ru{font-size:var(--fs-2);color:var(--ru);margin-top:5px;line-height:1.45}
+
+/* STAT CARDS */
+.stats3{display:grid;gap:12px;margin-top:28px}
+@media(min-width:700px){.stats3{grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}}
+.st{background:#fff;border-radius:18px;padding:22px;box-shadow:var(--sh);position:relative;overflow:hidden}
+.st .big{font-family:var(--head);font-size:var(--fs-6);color:var(--accent);line-height:1}
+.st .big small{font-size:var(--fs-4)}
+.st p{margin-top:10px;font-size:var(--fs-2);color:var(--ink2);line-height:1.5}
+.st .ghost{position:absolute;right:-8px;bottom:-22px;font-family:var(--head);font-size:var(--fs-8);color:rgba(62,144,214,.07);line-height:1}
+
+/* PARTICLE BLOCKS */
+.ptabs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:7px;margin-top:26px}
+.ptabs button{padding:14px 4px;border-radius:12px;background:#fff;box-shadow:0 10px 24px -18px rgba(47,62,75,.7);
+  font-family:var(--head);font-size:var(--fs-1);line-height:1.2;color:var(--ink3);transition:.24s;text-transform:lowercase;
+  border:2px solid transparent}
+@media(min-width:560px){.ptabs button{font-size:var(--fs-4)}}
+.ptabs button.on{background:var(--gold);color:var(--goldink);border-color:var(--gold2)}
+.pbox{display:none;margin-top:18px}
+.pbox.on{display:block;animation:pp .42s cubic-bezier(.19,1,.22,1)}
+@keyframes pp{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+.pmain{background:#fff;border-radius:20px;padding:22px;box-shadow:var(--sh)}
+.phead{display:flex;align-items:baseline;gap:12px;flex-wrap:wrap}
+.phead .pw{font-family:var(--head);font-size:var(--fs-6);color:var(--accent);line-height:1.05;text-transform:lowercase}
+.phead .pr{font-size:var(--fs-1);line-height:1.2;font-weight:800;color:var(--ink2);background:var(--blue);padding:6px 12px;border-radius:8px}
+.pdesc{margin-top:14px;font-size:var(--fs-3);color:var(--ink2);line-height:1.55;max-width:68ch}
+.pdesc b{color:var(--ink)}
+.uses{margin-top:18px;display:grid;gap:11px}
+.use{background:var(--sky2);border-radius:14px;padding:15px}
+.use .un{font-size:var(--fs-1);line-height:1.2;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:var(--accent)}
+.use .de{margin-top:7px;font-size:var(--fs-3);font-weight:800;color:var(--ink);line-height:1.4}
+.use .de em{font-style:normal;box-shadow:inset 0 -.4em 0 rgba(248,215,127,.85);padding:0 2px}
+.use .ru{margin-top:5px;font-size:var(--fs-2);color:var(--ru);line-height:1.45}
+
+/* AB COMPARE */
+.ab{background:var(--blue);border-radius:16px;padding:17px;margin-top:18px}
+.ab .abt{font-size:var(--fs-1);line-height:1.2;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:var(--ink2);margin-bottom:12px}
+.abrow{background:#fff;border-radius:11px;padding:13px 15px;margin-bottom:9px}
+.abrow:last-child{margin-bottom:0}
+.abrow .lbl{font-size:var(--fs-1);line-height:1.2;font-weight:800;letter-spacing:.06em;text-transform:uppercase;margin-bottom:5px}
+.abrow.off .lbl{color:var(--ink3)}
+.abrow.on2 .lbl{color:var(--green)}
+.abrow .de{font-size:var(--fs-3);font-weight:800;color:var(--ink);line-height:1.4}
+.abrow.off .de{color:#8A97A2}
+.abrow .ru{font-size:var(--fs-2);color:var(--ru);margin-top:4px;line-height:1.45}
+.abrow .de em{font-style:normal;color:var(--accent)}
+
+/* PLUS MINUS CIRCLES */
+.pmg{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin-top:28px}
+@media(min-width:760px){.pmg{grid-template-columns:repeat(4,minmax(0,1fr));gap:22px}}
+.pm{text-align:center}
+.pmc{width:82px;height:82px;border-radius:50%;background:var(--blue);margin:0 auto 14px;position:relative;
+  display:grid;place-content:center;font-family:var(--head);font-size:var(--fs-4);color:var(--accent)}
+.pmc .badge{position:absolute;top:-2px;right:-2px;width:28px;height:28px;border-radius:50%;display:grid;place-content:center;
+  font-size:var(--fs-2);line-height:1;font-weight:800;color:#fff;border:3px solid #fff}
+.pm.neg .pmc{background:#EEF1F3;color:#8A97A2}
+.pm.neg .badge{background:#8A97A2}
+.pm.plus2 .badge{background:var(--green)}
+.pm b{display:block;font-family:var(--head);font-size:var(--fs-4);color:var(--ink);line-height:1.2}
+.pm p{margin-top:8px;font-size:var(--fs-2);color:var(--ink2);line-height:1.5}
+
+/* TABLE */
+.tscroll{overflow-x:auto;margin-top:24px;border-radius:18px;background:#fff;box-shadow:var(--sh);-webkit-overflow-scrolling:touch}
+table{border-collapse:collapse;width:100%;min-width:540px;font-size:var(--fs-2)}
+th,td{padding:14px 16px;text-align:left;border-bottom:1px solid var(--line)}
+th{background:var(--blue);font-size:var(--fs-1);line-height:1.2;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:var(--ink);white-space:nowrap}
+td{color:var(--ink2);vertical-align:top}
+td:first-child{font-family:var(--head);font-size:var(--fs-4);color:var(--accent);white-space:nowrap;text-transform:lowercase}
+td.note{font-family:var(--body);font-size:var(--fs-2);color:var(--ink2);white-space:normal;text-transform:none;padding-top:0;line-height:1.5;text-wrap:pretty}
+td b{color:var(--ink)}
+tr:last-child td{border-bottom:0}
+.yes{color:var(--green);font-weight:800;font-size:var(--fs-3)}
+.no{color:#C3CDD5;font-weight:800;font-size:var(--fs-3)}
+.hint{font-size:var(--fs-1);color:var(--ink3);margin-top:10px;text-align:center;letter-spacing:.02em}
+
+/* POSITION DIAGRAM */
+.pos{background:#fff;border-radius:20px;padding:22px 18px;margin-top:26px;box-shadow:var(--sh)}
+.posrow{display:flex;flex-wrap:wrap;gap:8px 6px;justify-content:center;align-items:flex-start;margin-top:16px}
+.slot{display:flex;flex-direction:column;align-items:center;gap:6px;min-width:62px}
+.slot .sv{padding:12px 11px;border-radius:11px;font-weight:800;font-size:var(--fs-2);line-height:1.2;background:var(--sky2);color:var(--ink);
+  border:2px solid var(--blue2);white-space:nowrap}
+.slot.part .sv{background:var(--gold);border-color:var(--gold2);color:var(--goldink);font-family:var(--head)}
+.slot .sl{font-size:var(--fs-1);line-height:1.2;font-weight:700;color:var(--ink3);text-align:center}
+.slot.part .sl{color:var(--accent)}
+.posnote{margin-top:16px;background:var(--blue);border-radius:12px;padding:14px;font-size:var(--fs-2);color:var(--ink2);line-height:1.5}
+.posnote b{color:var(--ink)}
+.posnote{padding-right:max(14px,calc(100% - 76ch))}
+.posswitch{display:flex;gap:7px;flex-wrap:wrap;justify-content:center;margin-top:16px}
+.posswitch button{border:1px solid var(--line);background:#fff;color:var(--ink2);font-size:var(--fs-1);line-height:1.2;font-weight:700;
+  padding:9px 13px;border-radius:99px;transition:.2s}
+.posswitch button.on{background:var(--ink);color:#fff;border-color:var(--ink)}
+
+/* TRAPS */
+.trap{background:#fff;border-radius:16px;overflow:hidden;margin-bottom:12px;box-shadow:var(--sh)}
+.trap .bad{background:rgba(242,69,60,.05);padding:15px 18px;border-bottom:1px dashed var(--line)}
+.trap .good{padding:15px 18px}
+.trap .lab{font-size:var(--fs-1);line-height:1.2;font-weight:800;letter-spacing:.06em;text-transform:uppercase;margin-bottom:6px}
+.trap .bad .lab{color:var(--red)}
+.trap .good .lab{color:var(--green)}
+.trap .de{font-size:var(--fs-3);font-weight:800;color:var(--ink);line-height:1.4}
+.trap .bad .de{text-decoration:line-through;text-decoration-color:rgba(242,69,60,.5);opacity:.62}
+.trap .why{padding:0 18px 16px;font-size:var(--fs-2);color:var(--ink2);line-height:1.5;max-width:68ch}
+
+/* QUIZ */
+.quiz{background:#fff;border-radius:22px;padding:22px;margin-top:26px;box-shadow:var(--sh)}
+.qbar{height:6px;background:var(--blue);border-radius:9px;overflow:hidden}
+.qbar i{display:block;height:100%;width:0;background:var(--gold2);border-radius:9px;transition:width .45s}
+.qmeta{display:flex;justify-content:space-between;font-size:var(--fs-1);line-height:1.2;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:var(--ink3);margin-top:11px}
+.qmeta b{color:var(--accent)}
+.qs{margin-top:20px;font-size:var(--fs-4);font-weight:800;color:var(--ink);line-height:1.35;text-align:center}
+.qs .gap{display:inline-block;min-width:72px;border-bottom:3px solid var(--gold2);text-align:center;color:var(--gold2)}
+.qi{text-align:center;font-size:var(--fs-2);color:var(--ink2);margin-top:10px;line-height:1.45}
+.qopts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px;margin-top:20px}
+.qopt{padding:15px 5px;border-radius:12px;background:var(--sky2);border:2px solid var(--blue2);
+  font-family:var(--head);font-size:var(--fs-3);line-height:1.2;color:var(--ink);transition:.2s;text-transform:lowercase}
+.qopt:active{transform:scale(.97)}
+.qopt.ok{background:rgba(143,191,63,.18);border-color:var(--green);color:#4E7014}
+.qopt.no{background:rgba(242,69,60,.12);border-color:var(--red);color:#B7241C;animation:shk .4s}
+@keyframes shk{25%{transform:translateX(-6px)}75%{transform:translateX(6px)}}
+.qfb{margin-top:15px;border-radius:13px;padding:14px;font-size:var(--fs-2);display:none;line-height:1.5}
+.qfb.on{display:block;animation:pp .35s}
+.qfb.good{background:rgba(143,191,63,.13);color:#4E7014}
+.qfb.bad{background:rgba(242,69,60,.09);color:#A8231C}
+.qfb b{color:var(--ink)}
+.qnext{width:100%;margin-top:14px;background:var(--gold);transition:background-color .2s;color:var(--goldink);
+  font-family:var(--head);text-transform:uppercase;padding:15px;border-radius:11px;font-size:var(--fs-2);line-height:1.2;display:none;letter-spacing:.04em}
+.qnext.on{display:block}
+.qres{display:none;text-align:center;padding:10px 0}
+.qres.on{display:block;animation:pp .45s}
+.qres .big{font-family:var(--head);font-size:var(--fs-8);color:var(--accent);line-height:1}
+.qres .lab{font-family:var(--head);color:var(--ink);font-size:var(--fs-5);line-height:1.2;margin-top:12px}
+.qres p{color:var(--ink2);font-size:var(--fs-3);line-height:1.55;margin-top:10px;max-width:46ch;margin-inline:auto}
+.qagain{margin-top:18px;background:var(--blue);color:var(--ink);padding:13px 26px;border-radius:99px;
+  font-weight:800;font-size:var(--fs-1);line-height:1.2;letter-spacing:.06em;text-transform:uppercase}
+
+/* STEPS */
+.steps{margin-top:26px;background:#fff;border-radius:20px;padding:8px 6px;box-shadow:var(--sh)}
+.step{display:flex;gap:14px;align-items:flex-start;padding:16px 14px;border-bottom:1px solid var(--line)}
+.step:last-child{border-bottom:0}
+.stepn{width:40px;height:40px;border-radius:50%;background:var(--blue);color:var(--accent);flex:none;
+  display:grid;place-content:center;font-family:var(--head);font-size:var(--fs-2);line-height:1}
+.stepb{flex:1}
+.stepb b{display:block;font-family:var(--head);font-size:var(--fs-4);color:var(--ink);line-height:1.2}
+.stepb p{margin-top:6px;font-size:var(--fs-2);color:var(--ink2);line-height:1.5;max-width:68ch}
+.stept{flex:none;background:var(--sky2);border:1px solid var(--blue2);border-radius:8px;padding:7px 11px;
+  font-size:var(--fs-1);line-height:1.2;font-weight:800;color:var(--ink2);white-space:nowrap;align-self:center}
+@media(max-width:600px){.step{flex-wrap:wrap}.stepb{flex-basis:calc(100% - 54px)}.stept{margin-left:54px}}
+
+/* FINAL + FOOTER */
+.final{text-align:center;padding-block:72px;background:#EFF7FD}
+.final h2{font-size:var(--fs-7);line-height:1.05}
+.finalp{max-width:60ch;margin:18px auto 0;color:var(--ink2);font-size:var(--fs-3);line-height:1.6}
+.coda{font-family:var(--head);color:var(--accent);font-size:var(--fs-5);margin-top:24px;line-height:1.2}
+footer{background:#2F3E4B;color:rgba(255,255,255,.5);padding-block:36px;text-align:center;font-size:var(--fs-1);line-height:1.5}
+footer img{width:58px;margin:0 auto 12px;filter:brightness(0) invert(1);opacity:.9}
+.fname{font-family:var(--head);text-transform:uppercase;font-size:var(--fs-3);color:#fff;margin-bottom:13px}
+.fname b{color:var(--gold)}
+footer a{color:var(--gold)}
+.toTop{position:fixed;right:14px;bottom:18px;z-index:65;width:46px;height:46px;border-radius:50%;
+  background:var(--accent);color:#fff;display:grid;place-content:center;opacity:0;pointer-events:none;transition:.35s;
+  transform:translateY(12px)}
+.toTop.on{opacity:1;pointer-events:auto;transform:none}
+/* таблица на телефоне: карточки вместо бокового скролла */
+@media(max-width:599px){
+  .tscroll{overflow:visible;background:none;box-shadow:none;border-radius:0}
+  table{min-width:0}
+  thead{display:none}
+  table,tbody,tr,td{display:block}
+  tr.mrow{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));background:#fff;border-radius:18px 18px 0 0;box-shadow:var(--sh);margin-top:12px}
+  tr.mrow td{border-bottom:1px solid var(--line);padding:12px 16px}
+  tr.mrow td:first-child{grid-column:1/-1;background:var(--blue);border-radius:18px 18px 0 0}
+  tr.mrow td[data-l]::before{content:attr(data-l);display:block;font-size:var(--fs-1);line-height:1.2;font-weight:800;color:var(--ink2);margin-bottom:4px}
+  tr.nrow{background:#fff;border-radius:0 0 18px 18px;box-shadow:var(--sh)}
+  tr.nrow td.note{padding:12px 16px 16px;border-bottom:0}
+}
+/* hover: у всех кнопок, карточек, ссылок, вкладок */
+@media(hover:hover){
+  .navbtn:hover,.goldbtn:hover,.qnext:hover{background:var(--gold2)}
+  .redbtn:hover{background:#D9362E}
+  .ptabs button:not(.on):hover{border-color:var(--gold2);color:var(--ink)}
+  .posswitch button:not(.on):hover{border-color:var(--accent);color:var(--ink)}
+  .qopt:hover{border-color:var(--accent)}
+  .qagain:hover{background:var(--blue2)}
+  .toTop:hover{background:#2F7BBE}
+  footer a:hover{color:#fff}
+  .brand{transition:opacity .2s}
+  .st,.path,.trap,.use,.pm,.step,.abrow,.qcard,.pmain,.quote,.psent{transition:transform .25s,box-shadow .25s,background-color .25s}
+  .st:hover,.trap:hover,.qcard:hover,.pmain:hover{transform:translateY(-3px);box-shadow:0 26px 50px -26px rgba(47,62,75,.5)}
+  .path:hover,.quote:hover{transform:translateY(-3px)}
+  .use:hover{background:var(--blue);transform:translateX(3px)}
+  .abrow:hover{background:var(--sky2);transform:translateX(3px)}
+  .psent:hover{background:#fff;transform:translateX(3px)}
+  .pm:hover{transform:translateY(-3px)}
+  .step:hover{background:var(--sky2)}
+}
+</style>
+</head>
+<body>
+
+<button class="toTop" id="toTop" aria-label="Back to top">↑</button>
+
+<nav id="nav">
+  <div class="wrap navin">
+    <div class="brand">
+      <img src="../assets/logo.png" alt="Stellas Deutsch">
+      <span class="bw"><b>Stellas Deutsch</b><span>Modalpartikeln</span></span>
+    </div>
+    <a href="#trainer" class="navbtn">Trainer</a>
+  </div>
+  <div class="sb" id="sb"></div>
+</nav>
+
+<!-- HERO -->
+<header class="hero">
+  <div id="clouds"></div>
+  <svg class="deco" style="left:-60px;top:8%;width:210px;transform:rotate(-14deg)" viewBox="0 0 200 120" aria-hidden="true">
+    <g fill="#9FC98A" opacity=".55">
+      <path d="M10 60C50 20 130 8 195 12 150 30 120 52 96 74 74 94 44 100 10 60Z"/>
+      <path d="M18 62C60 40 130 26 190 20" stroke="#7FB36B" stroke-width="2" fill="none"/>
+    </g>
+  </svg>
+  <svg class="deco" style="right:-40px;bottom:10%;width:180px;transform:rotate(160deg)" viewBox="0 0 200 120" aria-hidden="true">
+    <g fill="#A8D293" opacity=".45"><path d="M10 60C50 20 130 8 195 12 150 30 120 52 96 74 74 94 44 100 10 60Z"/></g>
+  </svg>
+  <svg class="deco" id="plane" style="right:8%;top:16%;width:74px" viewBox="0 0 100 40" aria-hidden="true">
+    <path d="M2 22l30-4 18-16h9l-8 18 26-3 7-8h6l-4 11 6 4-6 4 4 11h-6l-7-8-26-3 8 18h-9L32 26 2 22z" fill="#C9DCE8"/>
+  </svg>
+
+  <div class="wrap heroin">
+    <h1><span class="thin">Modal particles</span> Four words that change everything</h1>
+    <div class="parts"><span>denn</span><span>doch</span><span>eigentlich</span><span>ja</span></div>
+    <p class="hsub">Nobody translates them. No dictionary really explains them. But they're what separates a living person from a textbook. And they're how Germans can tell you're “one of us.”</p>
+    <a href="#paths" class="goldbtn">Get it in 10 minutes</a>
+  </div>
+</header>
+
+<!-- QUOTE CARD -->
+<section style="background:#fff">
+  <div class="wrap">
+    <div class="qcard rv">
+      <div class="qtop">
+        <img src="../assets/logo.png" alt="Stellas Deutsch">
+        <div>
+          <h3>Modal particles</h3>
+          <p>People often take them for verbal clutter</p>
+        </div>
+      </div>
+      <div class="qstats">
+        <div class="qstat"><b>4</b><span>particles<br>cover 80% of speech</span></div>
+        <div class="qstat"><b>0</b><span>direct translations<br>into English</span></div>
+        <div class="qstat"><b>1</b><span>position<br>in the sentence</span></div>
+        <div class="qstat"><b>∞</b><span>shades<br>of meaning</span></div>
+      </div>
+      <div class="quote">
+        <span class="qm">“</span>
+        <div>
+          <b>This isn't clutter. It's intonation written down as words</b>
+          <p>In English we change the meaning with our voice: “Where are you?” and “Where ARE you?” are two different questions. In German the voice alone won't do it. They put in a small word instead. Take it out and the sentence goes cold, even though the grammar is still correct.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- STORY -->
+<section class="pad" style="background:#fff">
+  <div class="wrap inner">
+    <div class="story rv">
+      <p class="lead">I had a neighbor. The neighbor was German. The German was polite.</p>
+      <p>One night I ran into him in the stairwell at two in the morning. I asked: <b>Was machst du hier?</b></p>
+      <p>My neighbor looked at me the way you look at someone who's come to repossess the furniture. Then he answered and left in a hurry.</p>
+      <p>The next day I told my teacher about it. She goes, and how did you ask. I go, was machst du hier. She goes, wow, that was rude.</p>
+      <p>I go, but I just asked. She goes, exactly. You just asked. You should have said <b>was machst du denn hier</b>.</p>
+      <p>One word. Four letters. It held the entire difference between “hey, what are you doing here?” and “papers, please.”</p>
+      <p class="kick">I haven't forgotten those four letters since.</p>
+    </div>
+  </div>
+</section>
+
+<!-- TWO PATHS -->
+<section class="pad skybg" id="paths">
+  <div class="wrap inner">
+    <h2 class="rv" style="text-align:center">Your German has two paths</h2>
+    <p class="rv mut sub" style="text-align:center;margin-top:12px;margin-inline:auto">Which one are you taking?</p>
+
+    <div class="paths">
+      <div class="path dead rv">
+        <span class="pnum">Path 1</span>
+        <h3>Speak without particles</h3>
+        <ul>
+          <li><i>−</i>The grammar is right, but it sounds like a phrasebook</li>
+          <li><i>−</i>Your questions come out harsh, though you're a polite person</li>
+          <li><i>−</i>You miss half the meaning in shows and podcasts</li>
+          <li><i>−</i>Germans answer briefly and switch to English</li>
+        </ul>
+        <div class="psent">
+          <div class="de">Was machst du hier?</div>
+          <div class="ru">Formally correct. Sounds like an interrogation.</div>
+        </div>
+      </div>
+
+      <div class="path alive rv">
+        <span class="pnum">Path 2</span>
+        <h3>Add four words</h3>
+        <ul>
+          <li><i>✓</i>Same grammar, but your speech turns warm and alive</li>
+          <li><i>✓</i>Your questions sound like interest, not like a complaint</li>
+          <li><i>✓</i>You start catching the undertones in movies and conversations</li>
+          <li><i>✓</i>People keep talking to you in German</li>
+        </ul>
+        <div class="psent">
+          <div class="de">Was machst du <span style="color:var(--accent)">denn</span> hier?</div>
+          <div class="ru">Hey, what are you doing here? Surprise, interest, friendliness.</div>
+        </div>
+      </div>
+    </div>
+
+    <div style="text-align:center;margin-top:26px" class="rv"><a href="#particles" class="redbtn">I want path two</a></div>
+  </div>
+</section>
+
+<!-- STATS -->
+<section class="pad" style="background:#fff">
+  <div class="wrap inner">
+    <h2 class="rv" style="text-align:center">What one small word gets you</h2>
+    <div class="stats3">
+      <div class="st rv"><div class="big">×2</div><p>as many meanings in one and the same sentence: with the particle and without it. The grammar doesn't change, the speaker's attitude does.</p><span class="ghost">01</span></div>
+      <div class="st rv"><div class="big">80%</div><p>of real spoken German contains at least one modal particle. A1–A2 textbooks barely mention them. Hence the gap.</p><span class="ghost">02</span></div>
+      <div class="st rv"><div class="big">10 <small>min</small></div><p>is all it takes to understand the system. After that you just listen and repeat after native speakers. There are fewer rules here than in the cases.</p><span class="ghost">03</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- PARTICLES -->
+<section class="pad softbg" id="particles">
+  <div class="wrap inner">
+    <h2 class="rv" style="text-align:center">The four particles, one by one</h2>
+    <p class="rv mut sub" style="text-align:center;margin-top:12px;margin-inline:auto">Switch the tabs. Each one has its own job, its own sentences and its own trap.</p>
+
+    <div class="ptabs rv" id="ptabs"></div>
+    <div id="pboxes"></div>
+  </div>
+</section>
+
+<!-- PLUS MINUS -->
+<section class="pad" style="background:#fff">
+  <div class="wrap inner">
+    <h2 class="rv" style="text-align:center">Pros and cons of modal particles</h2>
+    <p class="rv mut sub" style="text-align:center;margin-top:12px;margin-inline:auto">Honestly: there's a downside too. Better to know up front.</p>
+    <div class="pmg" id="pmg"></div>
+  </div>
+</section>
+
+<!-- POSITION -->
+<section class="pad skybg2">
+  <div class="wrap inner">
+    <h2 class="rv">Where to put it</h2>
+    <p class="rv mut sub" style="margin-top:12px">Modal particles have one permanent address: the <b style="color:var(--ink)">Mittelfeld</b>, right after the conjugated verb and the pronouns. Never at the start of the sentence.</p>
+
+    <div class="pos rv">
+      <div class="posswitch" id="posswitch"></div>
+      <div class="posrow" id="posrow"></div>
+      <div class="posnote" id="posnote"></div>
+    </div>
+  </div>
+</section>
+
+<!-- TABLE -->
+<section class="pad" style="background:#fff">
+  <div class="wrap inner">
+    <h2 class="rv">Which particle goes in which sentence</h2>
+    <div class="tscroll rv">
+      <table>
+        <thead><tr><th>Particle</th><th>Statement</th><th>W-question</th><th>Yes/no question</th><th>Imperative</th></tr></thead>
+        <tbody id="matrix"></tbody>
+      </table>
+    </div>
+  </div>
+</section>
+
+<!-- TRAINER -->
+<section class="pad softbg" id="trainer">
+  <div class="wrap inner">
+    <h2 class="rv">Fill in the right particle</h2>
+    <p class="rv mut sub" style="margin-top:12px">12 sentences. Watch the hint in parentheses: it tells you which shade you need.</p>
+
+    <div class="quiz rv">
+      <div id="qarea">
+        <div class="qbar"><i id="qbar"></i></div>
+        <div class="qmeta"><span>Sentence <b id="qn">1</b> / 12</span><span>Correct: <b id="qsc">0</b></span></div>
+        <div class="qs" id="qs"></div>
+        <div class="qi" id="qi"></div>
+        <div class="qopts" id="qopts"></div>
+        <div class="qfb" id="qfb"></div>
+        <button class="qnext" id="qnext">Next →</button>
+      </div>
+      <div class="qres" id="qres">
+        <div class="big" id="qbig">0/12</div>
+        <div class="lab" id="qlab"></div>
+        <p id="qtxt"></p>
+        <button class="qagain" id="qagain">Take it again</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- TRAPS -->
+<section class="pad" style="background:#fff">
+  <div class="wrap inner">
+    <h2 class="rv">Seven mistakes people hear right away</h2>
+    <div style="margin-top:26px" id="traps"></div>
+  </div>
+</section>
+
+<!-- STEPS -->
+<section class="pad skybg">
+  <div class="wrap inner">
+    <h2 class="rv">Mastering particles: 5 steps</h2>
+    <div class="steps rv" id="steps"></div>
+  </div>
+</section>
+
+<!-- FINAL -->
+<section class="final">
+  <div class="wrap inner">
+    <h2>You get the system</h2>
+    <p class="finalp">Modal particles aren't decoration. They're how German says the things English says with the voice: surprise, reproach, interest, softness.</p>
+    <p class="finalp" style="margin-top:14px">Only one thing left to do: listen to real speech and notice them. In a week you'll start dropping them in yourself without thinking.</p>
+    <p class="coda">By the way, I did explain it all to my neighbor later. He said: ach so. And that so, incidentally, is a particle too.</p>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <img src="../assets/logo.png" alt="Stellas Deutsch">
+    <div class="fname">Stellas Deutsch <b>2026</b></div>
+    <p>Modal particles: denn · doch · eigentlich · ja · A2–B2</p>
+    <p style="margin-top:8px;opacity:.7">You don't translate them, you hear them</p>
+    <p style="margin-top:14px"></p>
+  </div>
+</footer>
+
+<script>
+(function(){
+'use strict';
+function $(id){return document.getElementById(id);}
+
+/* ============ DATA ============ */
+var PARTS=[
+ {k:'denn',rule:'questions only',
+  d:'Turns a bare question into a living one. Shows interest, surprise or concern. In English it\'s usually “so,” “then” or a rising “hey,” and sometimes it isn\'t translated at all, it just softens the tone.',
+  uses:[
+   {n:'Surprise',de:'Was machst du <em>denn</em> hier?',ru:'Hey, what are you doing here? (didn\'t expect to see you)'},
+   {n:'Friendly interest',de:'Wie heißt du <em>denn</em>?',ru:'So what\'s your name? (softly, kindly)'},
+   {n:'Objecting with a question',de:'Warum <em>denn</em> nicht?',ru:'Well, why not?'},
+   {n:'Yes/no question',de:'Hast du <em>denn</em> Zeit?',ru:'Do you even have time?'}
+  ],
+  ab:{t:'One sentence, two tones',off:{de:'Was machst du hier?',ru:'What are you doing here? Dry, close to a complaint.'},
+      on:{de:'Was machst du <em>denn</em> hier?',ru:'Hey, what are you doing here? Surprise and interest.'}},
+  trap:'<b>Careful.</b> There\'s a second <b>denn</b>, the conjunction “because”: <i>Ich bleibe zu Hause, <b>denn</b> ich bin krank.</i> That\'s a different word. It stands between two clauses and has nothing to do with the particle.'},
+
+ {k:'doch',rule:'statements and requests',
+  d:'The biggest multitasker of the four. In a statement it means “you know, after all”: it points to something the other person already knows. In an imperative it softens an order into a friendly invitation. And it\'s also a separate answer word that English simply doesn\'t have.',
+  uses:[
+   {n:'You know this',de:'Das weißt du <em>doch</em>!',ru:'Come on, you know that! (mild reproach)'},
+   {n:'I told you so',de:'Ich hab es dir <em>doch</em> gesagt.',ru:'I did tell you.'},
+   {n:'A soft request',de:'Komm <em>doch</em> mit!',ru:'Come on, join us! (an invitation, not an order)'},
+   {n:'After all',de:'Er ist <em>doch</em> noch gekommen.',ru:'He came after all.'}
+  ],
+  ab:{t:'Order vs. invitation',off:{de:'Setz dich!',ru:'Sit down! Sounds like a command.'},
+      on:{de:'Setz dich <em>doch</em>!',ru:'Come on, have a seat! A warm invitation.'}},
+  trap:'<b>The big bonus.</b> A stressed <b>Doch!</b> works as an answer all by itself, the one that knocks down a negative. <i>“Hast du keine Zeit?” “<b>Doch</b>, ich habe Zeit.”</i> English has no single word for this, you have to say “yes, I do.”'},
+
+ {k:'eigentlich',rule:'questions and statements',
+  d:'Means “actually, by the way.” In a question it gently changes the subject or adds curiosity. In a statement it shows the gap between how it was planned and how it turned out.',
+  uses:[
+   {n:'Changing the subject',de:'Wie alt bist du <em>eigentlich</em>?',ru:'So how old are you, by the way? (in passing)'},
+   {n:'Curiosity',de:'Was machst du <em>eigentlich</em> beruflich?',ru:'So what do you actually do for a living?'},
+   {n:'Plan vs. reality',de:'<em>Eigentlich</em> wollte ich lernen.',ru:'I was actually going to study… (but it didn\'t happen)'},
+   {n:'Softening a no',de:'Ich habe <em>eigentlich</em> keine Zeit.',ru:'I don\'t really have time. (softer than a flat “no”)'}
+  ],
+  ab:{t:'Interrogation vs. small talk',off:{de:'Wie alt bist du?',ru:'How old are you? Point-blank, almost rude.'},
+      on:{de:'Wie alt bist du <em>eigentlich</em>?',ru:'So how old are you, by the way? In passing, no pressure.'}},
+  trap:'<b>Exception.</b> With an ending in front of a noun, <b>eigentlich</b> stops being a particle and becomes an ordinary adjective, “real, actual”: <i>Der <b>eigentliche</b> Grund war ein anderer</i>: the real reason was a different one.'},
+
+ {k:'ja',rule:'statements and warnings',
+  d:'An unstressed <b>ja</b> in the middle of a sentence doesn\'t mean “yes.” It\'s more like “you know” or “wow”: a signal that something is obvious or that you\'re surprised by it. Under stress it turns into a stern warning.',
+  uses:[
+   {n:'It\'s obvious',de:'Das ist <em>ja</em> toll!',ru:'Well, that\'s great!'},
+   {n:'Surprise',de:'Du bist <em>ja</em> schon da!',ru:'Oh, you\'re already here! (didn\'t expect you so early)'},
+   {n:'Shared knowledge',de:'Du weißt <em>ja</em>, dass ich morgen arbeite.',ru:'You know I\'m working tomorrow, of course.'},
+   {n:'Warning (stressed)',de:'Mach das <em>ja</em> nicht!',ru:'Don\'t you dare do that! (a stern warning)'}
+  ],
+  ab:{t:'Fact vs. emotion',off:{de:'Das ist toll.',ru:'That\'s great. A neutral verdict.'},
+      on:{de:'Das ist <em>ja</em> toll!',ru:'Wow, that\'s great! A live reaction, surprise.'}},
+  trap:'<b>Don\'t mix them up.</b> <b>Ja</b> at the start of the sentence, with a pause, is a plain “yes”: <i>“Kommst du?” “<b>Ja</b>.”</i> It only becomes a particle inside the sentence and without stress.'}
+];
+
+var PM=[
+ {t:'neg',ic:'−',b:'The dictionary won\'t help',p:'You open the Duden and it says “particle, intensifying.” You only catch the meaning from context and examples.'},
+ {t:'neg',ic:'−',b:'No word-for-word translation',p:'The English equivalent changes every time: now “so,” now “you know,” now “come on,” now nothing at all.'},
+ {t:'plus2',ic:'+',b:'You sound human',p:'One word, and the sentence stops being a line from a phrasebook. People hear it right away.'},
+ {t:'plus2',ic:'+',b:'You understand movies and people',p:'Half the undertones in real speech rest on them. Once you start noticing, you start understanding.'}
+];
+
+var POS=[
+ {k:'W-question',slots:[['Was','question'],['machst','verb'],['du','subject'],['denn','particle'],['hier?','the rest']],
+  note:'The particle goes <b>after the subject</b> and before everything else. The order is strict: question word → verb → who → particle → details.'},
+ {k:'Yes/no question',slots:[['Hast','verb'],['du','subject'],['denn','particle'],['Zeit?','the rest']],
+  note:'Here the verb comes first, but the rule is the same: the particle goes right after the subject.'},
+ {k:'Statement',slots:[['Ich','subject'],['habe','verb'],['es dir','pronouns'],['doch','particle'],['gesagt.','the rest']],
+  note:'The pronouns (es dir) slip in ahead of the particle. Everything else (nouns, adverbials) comes after it.'},
+ {k:'Imperative',slots:[['Komm','verb'],['doch','particle'],['mit!','prefix']],
+  note:'An order has no subject, so the particle goes right after the verb. The separable prefix still moves to the end.'},
+ {k:'Not like this',slots:[['Denn','particle'],['was','question'],['machst','verb'],['du?','subject']],
+  note:'❌ <b>Mistake.</b> A modal particle <b>never</b> takes first place. It\'s the one ironclad rule worth memorizing word for word.'}
+];
+
+var MATRIX=[
+ ['denn',0,1,1,0,'Questions only. In a statement denn is the conjunction “because,” a different word.'],
+ ['doch',1,0,0,1,'Statements and requests. Plus Doch!, a separate answer word that cancels a negative.'],
+ ['eigentlich',1,1,1,0,'The most versatile one: works in questions and in statements.'],
+ ['ja',1,0,0,1,'In a statement it means “you know.” In an order only stressed, as a warning.']
+];
+
+var TRAPS=[
+ {b:'Denn was machst du hier?',g:'Was machst du denn hier?',w:'A modal particle never takes first place. It belongs in the middle, after the subject. No exceptions to this rule.'},
+ {b:'Ich komme denn später.',g:'Ich komme doch später.',w:'<b>denn</b> lives only in questions. A statement needs <b>doch</b> or <b>ja</b>. And “Ich komme, denn…” is the conjunction “because,” with a whole clause after it.'},
+ {b:'“Hast du keine Zeit?” “Ja, ich habe Zeit.”',g:'“Hast du keine Zeit?” “Doch, ich habe Zeit.”',w:'You answer a negative question with <b>Doch</b> when you want to knock the negative down. <b>Ja</b> here would mean agreeing with the negative, as in “right, I don\'t have time.” The meaning flips.'},
+ {b:'Doch, ich bin müde. (at the start of a statement)',g:'Ich bin doch müde.',w:'As a particle, <b>doch</b> sits inside the sentence. At the start it\'s the answer word, and it sounds like you\'re contradicting someone, not like “I\'m tired, you know.”'},
+ {b:'Setz dich ja!',g:'Setz dich doch!',w:'A soft invitation needs <b>doch</b>. A stressed <b>ja</b> in an order sounds like a threat: <i>Mach das ja nicht!</i>, meaning “Don\'t you dare!” An awkward one to mix up.'},
+ {b:'Eigentlich, ich wollte lernen.',g:'Eigentlich wollte ich lernen.',w:'When <b>eigentlich</b> opens the sentence, it works as an adverb. No comma after it, and the word order holds: the verb stays second, the subject moves behind it. Ordinary inversion.'},
+ {b:'Was machst du denn eigentlich ja hier?',g:'Was machst du denn eigentlich hier?',w:'You can combine particles, but not all of them and not at random. Pairs that work: <b>denn eigentlich</b>, <b>ja doch</b>. And <b>ja</b> isn\'t used in questions at all.'}
+];
+
+var QUIZ=[
+ {s:'Was machst du ___ hier?',i:'(surprise: didn\'t expect to see you here)',a:0,
+  e:'In questions it\'s <b>denn</b>. It turns a dry question into live surprise.'},
+ {s:'Das weißt du ___!',i:'(come on, you know that yourself)',a:1,
+  e:'<b>doch</b> in a statement points to shared knowledge: “you know that.” denn is impossible here: it lives only in questions.'},
+ {s:'Wie alt bist du ___?',i:'(in passing, changing the subject)',a:2,
+  e:'<b>eigentlich</b>: “so how old are you, by the way.” Softly, no pressure, just in passing.'},
+ {s:'Das ist ___ toll!',i:'(a live reaction, surprise)',a:3,
+  e:'Unstressed <b>ja</b> = “wow, well.” It\'s an emotion, not a “yes.”'},
+ {s:'Komm ___ mit!',i:'(a friendly invitation, not an order)',a:1,
+  e:'<b>doch</b> in an imperative softens a command into an invitation: “come on, join us.”'},
+ {s:'Hast du ___ Zeit?',i:'(so do you even have time?)',a:0,
+  e:'A yes/no question takes <b>denn</b> again. It adds interest instead of a dry inquiry.'},
+ {s:'___ wollte ich lernen, aber ich habe geschlafen.',i:'(planned one thing, got another)',a:2,
+  e:'<b>eigentlich</b>: “actually.” The classic gap between plan and reality.'},
+ {s:'Du bist ___ schon da!',i:'(didn\'t expect you so early)',a:3,
+  e:'<b>ja</b> shows surprise at something unexpected.'},
+ {s:'Warum ___ nicht?',i:'(well, why not?)',a:0,
+  e:'<b>denn</b> in a short question that pushes back. It\'s a set phrase, worth learning whole.'},
+ {s:'Ich habe es dir ___ gesagt.',i:'(I warned you, didn\'t I)',a:1,
+  e:'<b>doch</b> with mild reproach: “I did tell you.” Note its place: after the pronouns es dir.'},
+ {s:'Was machst du ___ beruflich?',i:'(so what do you do for a living, by the way?)',a:2,
+  e:'<b>eigentlich</b> gives the question a shade of “by the way, incidentally.”'},
+ {s:'Mach das ___ nicht!',i:'(a stern warning: don\'t you dare!)',a:3,
+  e:'A stressed <b>ja</b> in an imperative is no longer “you know,” it\'s a stern warning.'}
+];
+var OPTS=['denn','doch','eigentlich','ja'];
+
+var STEPS=[
+ {n:'01',b:'Get the logic',p:'Remember the main thing: a particle isn\'t translated, it carries an attitude. And its place is always in the middle of the sentence.',t:'10 minutes'},
+ {n:'02',b:'Learn four pairs',p:'One sentence per particle, memorized whole, as ready-made blocks. Was machst du denn hier? Das weißt du doch!',t:'1 day'},
+ {n:'03',b:'Start noticing',p:'Watch a show or listen to a podcast and hunt for denn and doch on purpose. At first you\'ll hear one in ten, then all of them.',t:'1–2 weeks'},
+ {n:'04',b:'Use them on purpose',p:'When you speak, deliberately add a particle where you\'d have said it dry before. At first it\'ll be slow and with a pause, that\'s normal.',t:'2–4 weeks'},
+ {n:'05',b:'Stop thinking',p:'The moment denn pops out by itself because you were surprised. From here on you\'re not learning particles, you\'re speaking with them.',t:'2–3 months'}
+];
+
+/* ============ RENDER ============ */
+
+/* clouds */
+(function(){
+  var box=$('clouds'),h='';
+  var c=[[6,12,180,42],[62,6,130,34],[18,72,150,38],[70,58,110,30],[38,30,90,26],[84,80,120,32]];
+  for(var i=0;i<c.length;i++){
+    h+='<span class="cloud" style="left:'+c[i][0]+'%;top:'+c[i][1]+'%;width:'+c[i][2]+'px;height:'+c[i][3]+'px"></span>';
+  }
+  box.innerHTML=h;
+})();
+
+/* particles */
+$('ptabs').innerHTML=PARTS.map(function(p,i){
+  return '<button data-i="'+i+'"'+(i===0?' class="on"':'')+'>'+p.k+'</button>';}).join('');
+$('pboxes').innerHTML=PARTS.map(function(p,i){
+  return '<div class="pbox'+(i===0?' on':'')+'" data-i="'+i+'"><div class="pmain">'+
+    '<div class="phead"><span class="pw">'+p.k+'</span><span class="pr">'+p.rule+'</span></div>'+
+    '<p class="pdesc">'+p.d+'</p>'+
+    '<div class="uses">'+p.uses.map(function(u){
+      return '<div class="use"><div class="un">'+u.n+'</div><div class="de">'+u.de+'</div><div class="ru">'+u.ru+'</div></div>';
+    }).join('')+'</div>'+
+    '<div class="ab"><div class="abt">'+p.ab.t+'</div>'+
+      '<div class="abrow off"><div class="lbl">Without the particle</div><div class="de">'+p.ab.off.de+'</div><div class="ru">'+p.ab.off.ru+'</div></div>'+
+      '<div class="abrow on2"><div class="lbl">With the particle</div><div class="de">'+p.ab.on.de+'</div><div class="ru">'+p.ab.on.ru+'</div></div>'+
+    '</div>'+
+    '<div class="posnote" style="margin-top:16px">'+p.trap+'</div>'+
+  '</div></div>';}).join('');
+$('ptabs').addEventListener('click',function(e){
+  var b=e.target.closest('button');if(!b)return;
+  [].forEach.call(this.children,function(x){x.classList.remove('on');});
+  b.classList.add('on');
+  [].forEach.call(document.querySelectorAll('.pbox'),function(x){
+    x.classList.toggle('on',x.dataset.i===b.dataset.i);});
+});
+
+/* plus-minus */
+$('pmg').innerHTML=PM.map(function(m){
+  return '<div class="pm '+m.t+' rv"><div class="pmc">'+(m.t==='plus2'?'✓':'✕')+
+    '<span class="badge">'+m.ic+'</span></div><b>'+m.b+'</b><p>'+m.p+'</p></div>';}).join('');
+
+/* position */
+var posI=0;
+$('posswitch').innerHTML=POS.map(function(p,i){
+  return '<button data-i="'+i+'"'+(i===0?' class="on"':'')+'>'+p.k+'</button>';}).join('');
+function renderPos(){
+  var p=POS[posI];
+  $('posrow').innerHTML=p.slots.map(function(s){
+    var isPart=/denn|doch|eigentlich|ja/.test(s[0])&&s[1]==='particle';
+    return '<span class="slot'+(isPart?' part':'')+'"><span class="sv">'+s[0]+'</span><span class="sl">'+s[1]+'</span></span>';
+  }).join('');
+  $('posnote').innerHTML=p.note;
+}
+$('posswitch').addEventListener('click',function(e){
+  var b=e.target.closest('button');if(!b)return;
+  [].forEach.call(this.children,function(x){x.classList.remove('on');});
+  b.classList.add('on');posI=+b.dataset.i;renderPos();
+});
+renderPos();
+
+/* matrix */
+$('matrix').innerHTML=MATRIX.map(function(r){
+  function m(v){return v?'<span class="yes">✓</span>':'<span class="no">−</span>';}
+  return '<tr class="mrow"><td>'+r[0]+'</td><td data-l="Statement">'+m(r[1])+'</td><td data-l="W-question">'+m(r[2])+'</td><td data-l="Yes/no question">'+m(r[3])+'</td><td data-l="Imperative">'+m(r[4])+'</td></tr>'+
+    '<tr class="nrow"><td colspan="5" class="note">'+r[5]+'</td></tr>';}).join('');
+
+/* traps */
+$('traps').innerHTML=TRAPS.map(function(t){
+  return '<div class="trap rv"><div class="bad"><div class="lab">✕ the common mistake</div><div class="de">'+t.b+'</div></div>'+
+    '<div class="good"><div class="lab">✓ the right way</div><div class="de">'+t.g+'</div></div>'+
+    '<div class="why">'+t.w+'</div></div>';}).join('');
+
+/* steps */
+$('steps').innerHTML=STEPS.map(function(s){
+  return '<div class="step rv"><span class="stepn">'+s.n+'</span><span class="stepb"><b>'+s.b+'</b><p>'+s.p+'</p></span>'+
+    '<span class="stept">'+s.t+'</span></div>';}).join('');
+
+/* quiz */
+var qi=0,qsc=0,qlock=false;
+function qrender(){
+  var q=QUIZ[qi];qlock=false;
+  $('qn').textContent=qi+1;$('qsc').textContent=qsc;
+  $('qbar').style.width=(qi/QUIZ.length*100)+'%';
+  $('qs').innerHTML=q.s.replace('___','<span class="gap">?</span>');
+  $('qi').textContent=q.i;
+  $('qopts').innerHTML=OPTS.map(function(o,i){return '<button class="qopt" data-i="'+i+'">'+o+'</button>';}).join('');
+  $('qfb').className='qfb';$('qnext').className='qnext';
+}
+$('qopts').addEventListener('click',function(e){
+  var b=e.target.closest('.qopt');if(!b||qlock)return;qlock=true;
+  var q=QUIZ[qi],pick=+b.dataset.i,ok=pick===q.a;
+  [].forEach.call($('qopts').children,function(el,i){
+    el.disabled=true;
+    if(i===q.a)el.classList.add('ok');else if(i===pick)el.classList.add('no');});
+  if(ok){qsc++;$('qsc').textContent=qsc;}
+  $('qs').innerHTML=q.s.replace('___','<span class="gap">'+OPTS[q.a]+'</span>');
+  $('qfb').className='qfb on '+(ok?'good':'bad');
+  $('qfb').innerHTML=(ok?'<b>Correct.</b> ':'<b>Missed.</b> ')+q.e;
+  $('qnext').className='qnext on';
+  $('qnext').textContent=(qi===QUIZ.length-1)?'Result →':'Next →';
+});
+$('qnext').addEventListener('click',function(){
+  qi++;if(qi>=QUIZ.length){qfin();return;}qrender();});
+function qfin(){
+  $('qbar').style.width='100%';
+  $('qarea').style.display='none';$('qres').classList.add('on');
+  $('qbig').textContent=qsc+'/'+QUIZ.length;
+  var lab,txt;
+  if(qsc>=11){lab='You sound like a local';txt='You feel the shades, you didn\'t just memorize a table. Now just listen to real speech and catch particles in the wild.';}
+  else if(qsc>=8){lab='Almost there';txt='Solid base. Polish eigentlich and stressed ja: go back to the tabs and reread their traps.';}
+  else if(qsc>=5){lab='You caught the logic';txt='You\'ve got the idea, but the particles still blur together. Reread the table: denn only in questions, doch only in statements and requests.';}
+  else{lab='Still dry';txt='A normal start. For now remember one pair: Was machst du denn hier? and Das weißt du doch! That\'s enough for the first week.';}
+  $('qlab').textContent=lab;$('qtxt').textContent=txt;
+}
+$('qagain').addEventListener('click',function(){
+  qi=0;qsc=0;$('qarea').style.display='';$('qres').classList.remove('on');qrender();});
+qrender();
+
+/* reveal */
+if('IntersectionObserver' in window){
+  var io=new IntersectionObserver(function(es){
+    es.forEach(function(en){if(en.isIntersecting){en.target.classList.add('in');io.unobserve(en.target);}});
+  },{threshold:.1,rootMargin:'0px 0px -6% 0px'});
+  [].forEach.call(document.querySelectorAll('.rv'),function(el,i){
+    el.style.transitionDelay=(Math.min(i%4,3)*70)+'ms';io.observe(el);});
+}else{[].forEach.call(document.querySelectorAll('.rv'),function(el){el.classList.add('in');});}
+
+/* scroll */
+var navEl=$('nav'),sbEl=$('sb'),topBtn=$('toTop'),plane=$('plane'),tick=false;
+function onScroll(){
+  var y=window.pageYOffset||document.documentElement.scrollTop;
+  var doc=document.documentElement.scrollHeight-window.innerHeight;
+  var p=doc>0?Math.min(y/doc,1):0;
+  navEl.classList.toggle('stuck',y>60);
+  sbEl.style.width=(p*100)+'%';
+  topBtn.classList.toggle('on',y>window.innerHeight);
+  if(plane&&y<window.innerHeight)plane.style.transform='translateX('+(-y*0.35)+'px) translateY('+(y*0.12)+'px)';
+  tick=false;
+}
+window.addEventListener('scroll',function(){if(!tick){tick=true;requestAnimationFrame(onScroll);}},{passive:true});
+onScroll();
+topBtn.addEventListener('click',function(){window.scrollTo({top:0,behavior:'smooth'});});
+})();
+</script>
+</body>
+</html>

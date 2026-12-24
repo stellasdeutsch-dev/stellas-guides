@@ -1,0 +1,1428 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>German word order</title>
+<meta name="description" content="German word order: the V2 rule, inversion, the bracket, TeKaMoLo, ADUSO and subordinate clauses, with diagrams and examples.">
+<meta property="og:title" content="German word order">
+<meta property="og:description" content="German word order: the V2 rule, inversion, the bracket, TeKaMoLo, ADUSO and subordinate clauses, with diagrams and examples.">
+<meta property="og:type" content="article">
+<link rel="icon" href="favicon.png">
+</head>
+<body>
+<style>
+/* ════════════════════════════════════════════════════════════
+   ТОКЕНЫ – палитра снята с макета
+   ════════════════════════════════════════════════════════════ */
+:root{
+  /* сайт всегда светлый – как макет */
+  color-scheme:light;
+
+  --ground:#F3F4F3;
+  --card:rgba(255,255,255,.92);
+  --card-solid:#FFFFFF;
+  --card-2:#F5F8F7;
+
+  --ink:#1A1D1C;
+  --ink-2:#5A6462;
+  --ink-3:#9AA3A1;
+  --line:#E3E8E7;
+  --line-2:#EFF2F1;
+
+  --pink:#F2789F;
+  --pink-2:#E85C89;
+  --pink-ink:#D64A79;
+  --pink-soft:#FDEAF1;
+
+  --teal:#4BA9BE;
+  --teal-2:#3893A8;
+  --teal-soft:#E2F1F4;
+
+  --green:#8CBF74;
+  --green-2:#76A95E;
+
+  --on-fill:#FFFFFF;
+
+  --sh-s:0 2px 6px rgba(26,29,28,.03), 0 14px 34px -18px rgba(26,29,28,.16);
+  --sh-m:0 3px 10px rgba(26,29,28,.03), 0 32px 66px -30px rgba(26,29,28,.24);
+  --sh-l:0 6px 16px rgba(26,29,28,.04), 0 60px 110px -44px rgba(26,29,28,.32);
+
+  --display:"Didot","Bodoni 72","Bodoni MT","Playfair Display",Georgia,"Times New Roman",serif;
+  --body:system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
+  --de:"Iowan Old Style","Palatino Linotype",Palatino,Georgia,serif;
+}
+
+
+/* ════════════════════════════════════════════════════════════
+   БАЗА
+   ════════════════════════════════════════════════════════════ */
+*,*::before,*::after{box-sizing:border-box}
+body{
+  margin:0;background:var(--ground);color:var(--ink);
+  font-family:var(--body);font-size:16px;line-height:1.6;
+  -webkit-font-smoothing:antialiased;overflow-x:hidden;
+}
+
+/* ── ФОН: белый шёлк с розовыми лепестками, как в макете ── */
+.silk{
+  position:fixed;inset:0;pointer-events:none;z-index:0;overflow:hidden;
+  background:
+    radial-gradient(120% 70% at 78% -8%,  rgba(255,255,255,.95), rgba(255,255,255,0) 60%),
+    radial-gradient(90%  60% at 12% 18%,  rgba(255,255,255,.85), rgba(255,255,255,0) 62%),
+    radial-gradient(120% 80% at 96% 58%,  rgba(255,255,255,.90), rgba(255,255,255,0) 58%),
+    radial-gradient(100% 70% at 4%  92%,  rgba(255,255,255,.85), rgba(255,255,255,0) 60%),
+    linear-gradient(168deg,#FBFBFA 0%,#EFF2F1 42%,#F6F6F5 68%,#EDF0EF 100%);
+}
+/* складки ткани */
+.silk::before{
+  content:"";position:absolute;inset:-25%;opacity:.6;
+  background:
+    repeating-linear-gradient(101deg, rgba(255,255,255,.40) 0 4px, rgba(255,255,255,0) 4px 190px),
+    repeating-linear-gradient(74deg,  rgba(26,29,28,.012) 0 2px, rgba(26,29,28,0) 2px 260px);
+  filter:blur(7px);
+}
+/* зерно */
+.silk::after{
+  content:"";position:absolute;inset:0;opacity:.05;mix-blend-mode:multiply;
+  background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='160' height='160'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3'/></filter><rect width='160' height='160' filter='url(%23n)'/></svg>");
+}
+
+.petals{position:fixed;inset:0;pointer-events:none;z-index:0;overflow:hidden}
+.petals span{
+  position:absolute;display:block;
+  background:radial-gradient(closest-side, var(--pink), rgba(242,120,159,0) 72%);
+  filter:blur(34px);will-change:transform;
+}
+.petals .p1{width:74vw;height:52vw;top:-8vh;right:-26vw;opacity:.30;border-radius:58% 42% 47% 53%}
+.petals .p2{width:52vw;height:38vw;top:34vh;left:-22vw;opacity:.16;border-radius:44% 56% 60% 40%}
+.petals .p3{width:80vw;height:56vw;top:112vh;right:-32vw;opacity:.20;border-radius:52% 48% 40% 60%}
+.petals .p4{width:60vw;height:44vw;top:196vh;left:-26vw;opacity:.14;border-radius:60% 40% 55% 45%;
+  background:radial-gradient(closest-side, var(--teal), rgba(75,169,190,0) 72%)}
+.petals .p5{width:70vw;height:50vw;top:268vh;right:-28vw;opacity:.18;border-radius:46% 54% 52% 48%}
+
+
+a{color:inherit}
+img{max-width:100%;display:block;height:auto}
+:focus-visible{outline:2px solid var(--pink);outline-offset:3px;border-radius:6px}
+
+.page{position:relative;z-index:1}
+.wrap{width:100%;max-width:36rem;margin-inline:auto;padding-inline:18px}
+.wrap.wide{max-width:72rem}
+.stack{display:flex;flex-direction:column}
+.s-10{gap:10px}.s-14{gap:14px}.s-20{gap:20px}.s-28{gap:28px}.s-40{gap:40px}
+section{padding-block:74px}
+.center{text-align:center}
+
+.rail{position:fixed;top:0;left:0;right:0;height:3px;z-index:60}
+.rail i{display:block;height:100%;width:100%;transform:scaleX(0);transform-origin:0 50%;
+  background:linear-gradient(90deg,var(--teal),var(--pink),var(--green))}
+
+/* ════════════════════════════════════════════════════════════
+   ТИПОГРАФИКА МАКЕТА
+   ════════════════════════════════════════════════════════════ */
+h1,h2,h3,h4{margin:0;font-weight:400;text-wrap:balance}
+
+/* большой капс-дидон: ПЛАТФОРМА GETCOURSE */
+.t-caps{
+  font-family:var(--display);font-weight:300;text-transform:uppercase;
+  font-size:clamp(31px,9.6vw,74px);line-height:.98;letter-spacing:.028em;
+}
+/* мягкий дидон в обычном регистре: Как проходит обучение */
+.t-soft{
+  font-family:var(--display);font-weight:300;
+  font-size:clamp(31px,8.6vw,60px);line-height:1.04;letter-spacing:.004em;
+}
+.t-mid{font-family:var(--display);font-weight:300;font-size:clamp(22px,5.6vw,34px);line-height:1.1}
+.t-it{font-family:var(--display);font-style:italic;letter-spacing:-.01em}
+.t-it.pink{color:var(--pink-ink)}
+.t-it.teal{color:var(--teal-2)}
+
+.eyebrow{
+  font-family:var(--body);font-size:10px;letter-spacing:.3em;text-transform:uppercase;
+  color:var(--ink-3);font-weight:700;
+}
+.eyebrow.pink{color:var(--pink-ink)}
+.eyebrow.teal{color:var(--teal-2)}
+.eyebrow.dark{color:var(--ink)}
+
+p{margin:0}
+.lead{font-size:15.5px;line-height:1.62;color:var(--ink-2)}
+.lead b{color:var(--ink);font-weight:650}
+.small{font-size:14px;line-height:1.55;color:var(--ink-2)}
+.tiny{font-size:12px;line-height:1.5;color:var(--ink-3)}
+strong{font-weight:650}
+
+.head{display:flex;flex-direction:column;align-items:center;gap:16px;text-align:center;margin-bottom:36px}
+.head .lead{max-width:32rem}
+
+.reveal-line{display:block;overflow:hidden}
+.reveal-line > span{display:inline-block;transform:translateY(105%);opacity:0}
+.reveal-line.on > span{transform:none;opacity:1;
+  transition:transform .85s cubic-bezier(.16,.84,.28,1),opacity .6s ease}
+
+.rise{opacity:0;transform:translateY(20px)}
+.rise.in{opacity:1;transform:none;
+  transition:opacity .8s cubic-bezier(.2,.7,.25,1),transform .8s cubic-bezier(.2,.7,.25,1)}
+
+/* ════════════════════════════════════════════════════════════
+   КНОПКИ МАКЕТА
+   ════════════════════════════════════════════════════════════ */
+.btn{
+  display:inline-flex;align-items:center;justify-content:center;gap:12px;
+  font:inherit;font-size:11.5px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;
+  text-decoration:none;border:0;border-radius:999px;padding:18px 30px;cursor:pointer;
+  background:linear-gradient(180deg,var(--green),var(--green-2));color:var(--on-fill);
+  box-shadow:0 10px 24px -12px rgba(118,169,94,.9), inset 0 1px 0 rgba(255,255,255,.28);
+  will-change:transform;transition:filter .2s ease,box-shadow .2s ease;
+}
+.btn .ic{font-size:13px;opacity:.9}
+.btn:hover{filter:brightness(1.05);box-shadow:0 16px 32px -14px rgba(118,169,94,.95), inset 0 1px 0 rgba(255,255,255,.3)}
+.btn.teal{background:linear-gradient(180deg,var(--teal),var(--teal-2));
+  box-shadow:0 10px 24px -12px rgba(56,147,168,.9), inset 0 1px 0 rgba(255,255,255,.26)}
+.btn.pink{background:linear-gradient(180deg,var(--pink),var(--pink-2));
+  box-shadow:0 10px 24px -12px rgba(232,92,137,.9), inset 0 1px 0 rgba(255,255,255,.26)}
+.btn.full{width:100%}
+
+/* призрачный чип “4 УРОКА ↗” */
+.chip-ghost{
+  display:inline-flex;align-items:center;gap:8px;
+  font-size:10.5px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;
+  color:var(--ink-3);background:var(--card-2);border-radius:999px;padding:13px 18px;
+}
+
+/* дата-чип и статус из макета */
+.datechip{
+  display:inline-flex;align-items:center;gap:6px;
+  background:var(--teal);color:var(--on-fill);border-radius:8px;
+  font-size:10.5px;font-weight:700;letter-spacing:.06em;padding:6px 10px;
+}
+.statuschip{
+  display:inline-flex;align-items:center;gap:6px;
+  background:var(--card-2);color:var(--ink-3);border-radius:8px;
+  font-size:10px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;padding:6px 10px;
+}
+
+/* ════════════════════════════════════════════════════════════
+   КАРТОЧКИ
+   ════════════════════════════════════════════════════════════ */
+.card{background:var(--card);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);
+  border-radius:24px;box-shadow:var(--sh-m);padding:24px 20px}
+.card.soft{box-shadow:var(--sh-s)}
+.tilt{will-change:transform;transition:transform .5s cubic-bezier(.2,.8,.3,1)}
+
+/* “Результат:” – розовая плашка из макета */
+.result{
+  background:linear-gradient(135deg,var(--pink),var(--pink-2));
+  color:var(--on-fill);border-radius:14px;padding:16px 18px;
+  box-shadow:0 14px 30px -16px rgba(232,92,137,.8);
+}
+.result .lbl{font-size:11px;font-weight:700;letter-spacing:.1em;margin-bottom:5px;opacity:.92}
+.result p{font-size:14px;line-height:1.5;color:color-mix(in srgb,var(--on-fill) 94%,transparent)}
+.result b{font-weight:700;color:var(--on-fill)}
+
+/* модуль программы */
+.module{display:flex;flex-direction:column;gap:16px}
+.module-head{
+  background:var(--card);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);
+  border-radius:24px;box-shadow:var(--sh-m);padding:24px 20px;
+  display:flex;flex-direction:column;gap:14px;
+}
+.module-no{font-size:10.5px;font-weight:700;letter-spacing:.18em;text-transform:uppercase;color:var(--pink-ink)}
+.module-head h3{font-size:20px;font-weight:650;letter-spacing:-.01em}
+.module-head .sub{font-size:11px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--ink-3)}
+.lessons{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:9px}
+.lessons li{display:flex;gap:10px;font-size:14.5px;line-height:1.45;color:var(--ink-2)}
+.lessons li::before{content:"";flex:0 0 auto;width:5px;height:5px;border-radius:50%;margin-top:8px;background:var(--ink-3)}
+.module-actions{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+
+/* ════════════════════════════════════════════════════════════
+   ПРИМЕРЫ
+   ════════════════════════════════════════════════════════════ */
+.ex{display:flex;flex-direction:column;gap:3px;padding:13px 0;border-top:1px solid var(--line-2)}
+.ex:first-child{border-top:0;padding-top:0}
+.ex:last-child{padding-bottom:0}
+.de{font-family:var(--de);font-size:18.5px;line-height:1.45}
+.ru{font-size:13.5px;color:var(--ink-3)}
+.v{color:var(--pink-ink);font-weight:600}
+.v-tail{color:var(--pink-ink);font-weight:600;border-bottom:2px dotted var(--pink)}
+.s{color:var(--teal-2);font-weight:600}
+.de.bad{color:var(--ink-3);text-decoration:line-through;text-decoration-color:var(--pink);text-decoration-thickness:1.5px}
+
+.legend{display:flex;flex-wrap:wrap;gap:8px 16px;justify-content:center;font-size:12px;color:var(--ink-3)}
+.legend .dot{display:inline-block;width:8px;height:8px;border-radius:50%;margin-right:6px;vertical-align:1px}
+.dot.p{background:var(--pink)}
+.dot.t{background:var(--teal)}
+
+/* ════════════════════════════════════════════════════════════
+   СХЕМЫ
+   ════════════════════════════════════════════════════════════ */
+.figure{display:flex;flex-direction:column;gap:8px}
+.figure figcaption{font-size:11.5px;color:var(--ink-3);text-align:center;line-height:1.45}
+.diagram{width:100%;height:auto;display:block;overflow:visible}
+.dg-box{fill:var(--card-2);stroke:var(--line);stroke-width:1}
+.dg-box.v{fill:var(--pink-soft);stroke:var(--pink);stroke-width:1.4}
+.dg-box.s{fill:var(--teal-soft);stroke:var(--teal)}
+.dg-box.g{fill:none;stroke:var(--line);stroke-dasharray:3 4}
+.dg-box.k{fill:#F0F6EC;stroke:var(--green)}
+.dg-t{font-family:var(--de);font-size:13px;fill:var(--ink);text-anchor:middle}
+.dg-t.v{fill:var(--pink-ink);font-weight:600}
+.dg-t.s{fill:var(--teal-2);font-weight:600}
+.dg-t.sm{font-size:11px}
+.dg-n{font-family:var(--body);font-size:8px;fill:var(--ink-3);text-anchor:middle;letter-spacing:.08em;font-weight:700}
+.dg-n.v{fill:var(--pink-ink)}
+.dg-l{font-family:var(--body);font-size:9px;fill:var(--ink-3);text-anchor:middle;letter-spacing:.14em;font-weight:700}
+.dg-l.pink{fill:var(--pink-ink)}
+.dg-l.teal{fill:var(--teal-2)}
+.dg-l.start,.dg-t.start{text-anchor:start}
+.dg-arc{fill:none;stroke:var(--pink);stroke-width:1.6;stroke-linecap:round}
+.dg-arc.teal{stroke:var(--teal)}
+.dg-head{fill:var(--pink)}
+.dg-head.teal{fill:var(--teal)}
+.dg-item{opacity:0}
+.diagram.on .dg-item{opacity:1;transition:opacity .55s ease}
+.dg-seg{transform:scaleX(0);transform-origin:left center;transform-box:fill-box}
+.diagram.on .dg-seg{transform:scaleX(1);transition:transform .7s cubic-bezier(.2,.85,.3,1)}
+
+/* ════════════════════════════════════════════════════════════
+   СЦЕНА СО СТУЛОМ №2
+   ════════════════════════════════════════════════════════════ */
+.scene{position:relative}
+.scene-inner{position:sticky;top:0;min-height:100svh;display:flex;flex-direction:column;
+  justify-content:center;gap:16px;padding-block:56px}
+.scene-steps{display:flex;gap:6px;justify-content:center}
+.scene-steps i{width:24px;height:3px;border-radius:2px;background:var(--line);transition:background .3s ease}
+.scene-steps i.on{background:var(--pink)}
+.chairs{display:flex;flex-wrap:wrap;gap:6px;align-items:flex-end;justify-content:center;min-height:92px}
+.chair{display:flex;flex-direction:column;align-items:center;gap:6px;padding:13px 14px 14px;
+  border-radius:16px;font-family:var(--de);font-size:20px;background:var(--card-solid);box-shadow:var(--sh-s);
+  animation:pop .45s cubic-bezier(.2,.9,.25,1) both}
+.chair .num{font-family:var(--body);font-size:9.5px;letter-spacing:.14em;color:var(--ink-3);font-weight:700}
+.chair.is-verb{background:var(--pink-soft);color:var(--pink-ink);font-weight:600;
+  box-shadow:inset 0 0 0 1.5px color-mix(in srgb,var(--pink) 55%,transparent),var(--sh-m)}
+.chair.is-verb .num{color:var(--pink-ink)}
+.chair.is-subj{color:var(--teal-2)}
+@keyframes pop{from{opacity:0;transform:translateY(14px) scale(.92)}to{opacity:1;transform:none}}
+.scene-ru{text-align:center;font-size:14px;color:var(--ink-3);min-height:22px}
+
+.chips{display:flex;flex-wrap:wrap;gap:8px;justify-content:center}
+.chip{font:inherit;font-size:13px;font-weight:600;color:var(--ink-2);background:var(--card-solid);
+  border:1px solid var(--line);border-radius:999px;padding:8px 15px;cursor:pointer;
+  transition:transform .18s ease,background .18s ease,color .18s ease,border-color .18s ease}
+.chip:hover{transform:translateY(-2px)}
+.chip[aria-pressed="true"]{background:var(--ink);border-color:var(--ink);color:var(--ground)}
+
+/* ════════════════════════════════════════════════════════════
+   СЕТКИ КАРТОЧЕК
+   ════════════════════════════════════════════════════════════ */
+.grid{display:grid;gap:12px;grid-template-columns:1fr}
+.gcard{background:var(--card);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);border-radius:20px;box-shadow:var(--sh-s);padding:20px;
+  display:flex;flex-direction:column;gap:8px;
+  transition:transform .26s cubic-bezier(.2,.9,.25,1),box-shadow .26s ease}
+.gcard:hover{transform:translateY(-4px);box-shadow:var(--sh-m)}
+.gcard .tt{font-family:var(--display);font-style:italic;font-size:20px;line-height:1.1;color:var(--pink-ink)}
+.gcard .tt.teal{color:var(--teal-2)}
+.gcard .dd{font-size:13.5px;line-height:1.5;color:var(--ink-2)}
+.gcard .dd b{color:var(--ink)}
+
+/* инфо-полоска под заголовком раздела (как “Иван / 4 дня / Адаптация”) */
+.infobar{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.info{background:var(--card);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);border-radius:18px;box-shadow:var(--sh-s);padding:16px;
+  display:flex;flex-direction:column;gap:3px;text-align:center}
+.info .k{font-family:var(--display);font-style:italic;font-size:22px;line-height:1;color:var(--pink-ink)}
+.info .l{font-size:11.5px;color:var(--ink-3);line-height:1.35}
+
+/* фича с галочкой */
+.feat{background:var(--card);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);border-radius:20px;box-shadow:var(--sh-s);padding:20px;
+  display:flex;flex-direction:column;gap:10px;position:relative}
+.feat .badge-check{width:24px;height:24px;border-radius:8px;background:var(--teal);color:#fff;
+  display:grid;place-items:center;font-size:13px;box-shadow:var(--sh-s)}
+.feat h4{font-size:15.5px;font-weight:650}
+.feat p{font-size:13.5px;line-height:1.5;color:var(--ink-2)}
+
+/* ════════════════════════════════════════════════════════════
+   ТОЧКА А → ТОЧКА Б
+   ════════════════════════════════════════════════════════════ */
+.stories{display:grid;gap:14px;grid-template-columns:1fr}
+.story{background:var(--card);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);border-radius:24px;box-shadow:var(--sh-m);padding:24px 20px;
+  display:flex;flex-direction:column;gap:14px}
+.story .who{display:flex;flex-direction:column;align-items:center;gap:6px;text-align:center}
+.story .ava{width:56px;height:56px;border-radius:50%;background:var(--pink-soft);
+  display:grid;place-items:center;font-size:24px;box-shadow:var(--sh-s)}
+.story .nm{font-size:15px;font-weight:650}
+.story .age{display:inline-block;background:var(--pink-soft);color:var(--pink-ink);
+  border-radius:6px;font-size:10px;font-weight:700;letter-spacing:.1em;padding:3px 7px;text-transform:uppercase}
+.story .title{font-family:var(--display);text-transform:uppercase;font-size:16px;line-height:1.2;
+  text-align:center;letter-spacing:.01em}
+.story hr{border:0;border-top:1px solid var(--line-2);margin:0}
+.pt-lbl{font-size:10px;font-weight:700;letter-spacing:.18em;text-transform:uppercase;color:var(--ink-3)}
+.pt-list{list-style:none;margin:6px 0 0;padding:0;display:flex;flex-direction:column;gap:7px}
+.pt-list li{font-size:13.5px;line-height:1.45;color:var(--ink-2);display:flex;gap:8px}
+.pt-list li::before{content:"";flex:0 0 auto;width:4px;height:4px;border-radius:50%;margin-top:8px;background:var(--ink-3)}
+.pt-b{background:var(--teal);color:var(--on-fill);border-radius:14px;padding:16px}
+.pt-b .pt-lbl{color:color-mix(in srgb,var(--on-fill) 82%,transparent)}
+.pt-b .pt-list li{color:color-mix(in srgb,var(--on-fill) 94%,transparent)}
+.pt-b .pt-list li::before{background:color-mix(in srgb,var(--on-fill) 70%,transparent)}
+.pt-b .de{color:var(--on-fill)}
+.pt-b .v,.pt-b .s{color:var(--on-fill);font-weight:700}
+
+/* ════════════════════════════════════════════════════════════
+   9 ИЗ 9
+   ════════════════════════════════════════════════════════════ */
+.score{background:var(--card);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);border-radius:26px;box-shadow:var(--sh-m);padding:30px 20px;
+  display:flex;flex-direction:column;gap:18px;align-items:center;text-align:center}
+.dots{display:flex;flex-wrap:wrap;gap:9px;justify-content:center}
+.dots i{width:38px;height:38px;border-radius:50%;display:grid;place-items:center;color:#fff;font-size:15px;
+  background:var(--green);box-shadow:0 8px 16px -8px rgba(118,169,94,.9);
+  transform:scale(0);opacity:0}
+.dots i:last-child{background:var(--pink);box-shadow:0 8px 16px -8px rgba(232,92,137,.9)}
+.dots.on i{transform:scale(1);opacity:1;transition:transform .5s cubic-bezier(.2,1.3,.4,1),opacity .3s ease}
+
+/* ════════════════════════════════════════════════════════════
+   СКРИНЫ / ОТЗЫВЫ
+   ════════════════════════════════════════════════════════════ */
+.shot{border-radius:16px;overflow:hidden;box-shadow:var(--sh-m);background:var(--card-2)}
+.shot-cap{font-size:11.5px;color:var(--ink-3);text-align:center;margin-top:8px;line-height:1.4}
+.strip{display:flex;gap:12px;overflow-x:auto;padding-block:4px 12px;scroll-snap-type:x mandatory}
+.strip::-webkit-scrollbar{height:6px}
+.strip::-webkit-scrollbar-thumb{background:var(--line);border-radius:3px}
+.strip > figure{flex:0 0 84%;scroll-snap-align:center;margin:0}
+
+.reviews{display:flex;gap:14px;overflow-x:auto;padding:6px 18px 16px;scroll-snap-type:x mandatory}
+.reviews::-webkit-scrollbar{height:6px}
+.reviews::-webkit-scrollbar-thumb{background:var(--line);border-radius:3px}
+.review{flex:0 0 86%;scroll-snap-align:center;border-radius:16px;overflow:hidden;
+  box-shadow:var(--sh-m);background:#1d1f22;transition:transform .35s cubic-bezier(.2,.9,.25,1)}
+.review:hover{transform:translateY(-4px)}
+
+.stats{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.stat{background:var(--card);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);border-radius:18px;box-shadow:var(--sh-s);padding:20px 14px;
+  text-align:center;display:flex;flex-direction:column;gap:2px}
+.stat .n{font-family:var(--display);font-size:clamp(28px,8vw,40px);line-height:1;font-variant-numeric:tabular-nums}
+.stat .l{font-size:11.5px;color:var(--ink-3);line-height:1.35}
+
+/* ════════════════════════════════════════════════════════════
+   ТАРИФЫ
+   ════════════════════════════════════════════════════════════ */
+.tariffs{display:grid;gap:16px;grid-template-columns:1fr}
+.tariff{position:relative;background:var(--card);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);border-radius:24px;box-shadow:var(--sh-m);
+  padding:30px 22px;display:flex;flex-direction:column;gap:14px;
+  transition:transform .3s cubic-bezier(.2,.9,.25,1),box-shadow .3s ease}
+.tariff:hover{transform:translateY(-5px);box-shadow:var(--sh-l)}
+.tariff .kind{font-size:10px;letter-spacing:.2em;text-transform:uppercase;color:var(--ink-3);font-weight:700;text-align:center}
+.tariff .name{font-family:var(--display);text-transform:uppercase;font-size:26px;line-height:1;text-align:center;letter-spacing:.01em}
+.tariff hr{border:0;border-top:1px solid var(--line-2);margin:0}
+.tariff ul{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:9px;font-size:14px}
+.tariff li{display:flex;gap:9px;align-items:flex-start;line-height:1.45}
+.tariff li::before{content:"";flex:0 0 auto;width:5px;height:5px;border-radius:50%;margin-top:8px;background:var(--ink-3)}
+.tariff li.off{color:var(--ink-3);text-decoration:line-through;text-decoration-thickness:1px}
+.tariff .price{text-align:center;display:flex;flex-direction:column;gap:2px;margin-top:auto}
+.tariff .price .lbl{font-size:10px;letter-spacing:.2em;text-transform:uppercase;color:var(--ink-3);font-weight:700;margin-bottom:4px}
+.tariff .price .n{font-family:var(--display);font-size:38px;line-height:1}
+.tariff .price .o{font-size:14px;color:var(--ink-3);text-decoration:line-through}
+.tariff.mid{background:var(--teal);color:var(--on-fill)}
+.tariff.mid .kind{color:color-mix(in srgb,var(--on-fill) 80%,transparent)}
+.tariff.mid hr{border-top-color:color-mix(in srgb,var(--on-fill) 28%,transparent)}
+.tariff.mid li::before{background:color-mix(in srgb,var(--on-fill) 72%,transparent)}
+.tariff.mid .price .lbl{color:color-mix(in srgb,var(--on-fill) 80%,transparent)}
+.tariff.mid .price .o{color:color-mix(in srgb,var(--on-fill) 72%,transparent)}
+.pin{position:absolute;top:-12px;left:50%;transform:translateX(-50%);padding:7px 15px;border-radius:999px;
+  background:var(--pink);color:var(--on-fill);font-size:9.5px;letter-spacing:.16em;text-transform:uppercase;
+  font-weight:700;white-space:nowrap;box-shadow:var(--sh-s)}
+
+/* ════════════════════════════════════════════════════════════
+   ДВА ПУТИ
+   ════════════════════════════════════════════════════════════ */
+.paths{display:grid;gap:14px;grid-template-columns:1fr}
+.path{background:var(--card);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);border-radius:24px;box-shadow:var(--sh-m);padding:28px 22px;
+  display:flex;flex-direction:column;gap:10px}
+.path .ttl{font-family:var(--display);text-transform:uppercase;font-size:22px;line-height:1.1}
+.path .no{font-family:var(--display);font-size:30px;line-height:1;color:var(--ink-3)}
+.path.good .no{color:var(--green)}
+
+/* ════════════════════════════════════════════════════════════
+   СПАСИБО ЗА ПРОСМОТР
+   ════════════════════════════════════════════════════════════ */
+.thanks-wrap{position:relative;padding-top:34px}
+.thanks{
+  border-radius:26px;padding:52px 20px 34px;text-align:center;
+  background:linear-gradient(140deg,var(--pink),var(--pink-2) 60%,#F09FB5);
+  color:var(--on-fill);box-shadow:var(--sh-l);
+  display:flex;flex-direction:column;gap:14px;align-items:center;
+}
+.thanks-wrap .heart{
+  position:absolute;top:0;left:50%;transform:translateX(-50%);
+  width:68px;height:68px;border-radius:50%;background:var(--card-solid);
+  display:grid;place-items:center;font-size:28px;box-shadow:var(--sh-m);z-index:2;
+}
+.thanks h2{color:var(--on-fill)}
+.thanks p{color:color-mix(in srgb,var(--on-fill) 92%,transparent);max-width:30rem;font-size:15px}
+.thanks p b{color:var(--on-fill)}
+
+.contacts{display:grid;gap:12px;grid-template-columns:1fr;margin-top:-26px;padding-inline:6px}
+.contact{
+  background:var(--card-solid);border-radius:18px;box-shadow:var(--sh-m);padding:18px;
+  display:flex;flex-direction:column;gap:10px;
+  border:2px dashed color-mix(in srgb,var(--pink) 35%,transparent);
+}
+.contact .row{display:flex;align-items:center;gap:12px}
+.contact .ava{width:40px;height:40px;border-radius:50%;background:var(--teal-soft);
+  display:grid;place-items:center;font-size:18px}
+.contact .nm{font-family:var(--display);font-style:italic;font-size:18px;line-height:1.1}
+.contact .rl{font-size:12px;color:var(--ink-3);line-height:1.35}
+.contact a.lnk{display:flex;align-items:center;gap:9px;font-family:var(--display);font-style:italic;
+  font-size:15px;text-decoration:none;padding-top:10px;border-top:1px solid var(--line-2)}
+.contact .tg{width:26px;height:26px;border-radius:50%;background:var(--teal);color:#fff;
+  display:grid;place-items:center;font-size:13px}
+
+footer{padding-block:40px 60px;text-align:center}
+.quote{font-family:var(--display);font-style:italic;font-size:clamp(20px,5.8vw,30px);
+  line-height:1.25;max-width:22rem;margin-inline:auto}
+.logo{width:96px;margin:0 auto;opacity:.75}
+
+/* ════════════════════════════════════════════════════════════
+   ПЛАНШЕТ / ДЕСКТОП
+   ════════════════════════════════════════════════════════════ */
+@media (min-width:720px){
+  body{font-size:17px}
+  .wrap{padding-inline:28px}
+  section{padding-block:118px}
+  .card,.module-head{padding:40px 38px}
+  .grid{grid-template-columns:1fr 1fr;gap:14px}
+  .grid.g3{grid-template-columns:repeat(3,1fr)}
+  .infobar{grid-template-columns:repeat(4,1fr)}
+  .stats{grid-template-columns:repeat(4,1fr)}
+  .stories{grid-template-columns:repeat(3,1fr)}
+  .paths{grid-template-columns:1fr 1fr}
+  .contacts{grid-template-columns:repeat(3,1fr)}
+  .strip > figure{flex:0 0 56%}
+  .review{flex:0 0 52%}
+  .de{font-size:20px}
+  .chair{font-size:23px}
+  .thanks{padding:64px 44px 46px}
+  .thanks-wrap{padding-top:40px}
+  .module{display:grid;grid-template-columns:1fr;gap:18px}
+}
+@media (min-width:1040px){
+  .wrap{max-width:40rem}
+  .tariffs{grid-template-columns:repeat(3,1fr)}
+  .strip > figure{flex:0 0 40%}
+  .review{flex:0 0 38%}
+  .module-split{display:grid;grid-template-columns:1.05fr .95fr;gap:18px;align-items:start}
+}
+
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation-duration:.001ms !important;animation-iteration-count:1 !important;
+    transition-duration:.001ms !important;scroll-behavior:auto !important}
+  .rise{opacity:1;transform:none}
+  .reveal-line > span{transform:none;opacity:1}
+  .dg-item{opacity:1}
+  .dg-seg{transform:none}
+  .dots i{transform:none;opacity:1}
+  .scene-inner{position:static;min-height:0}
+}
+</style>
+
+<div class="rail" aria-hidden="true"><i id="railFill"></i></div>
+<div class="silk" aria-hidden="true"></div>
+<div class="petals" aria-hidden="true">
+  <span class="p1"></span><span class="p2"></span><span class="p3"></span><span class="p4"></span><span class="p5"></span>
+</div>
+
+<div class="page">
+
+  <!-- ═════════ ПЕРВЫЙ ЭКРАН ═════════ -->
+  <section style="padding-block:56px 30px">
+    <div class="wrap center stack s-20">
+      <span class="eyebrow rise" data-d="0">German · A1 → B1</span>
+      <h1 class="t-soft" data-reveal>Learn to hear<br>where the verb sits…</h1>
+      <p class="t-it pink rise" data-d="380" style="font-size:clamp(19px,5.4vw,28px)">and German stops falling apart</p>
+      <p class="lead rise" data-d="460" style="max-width:27rem;margin-inline:auto">
+        Let's sort out <b>word order</b> so your head stops building it in English. Seven rules, a diagram for each and examples from real speech.
+      </p>
+      <div class="rise" data-d="540" style="display:flex;flex-direction:column;gap:10px;align-items:center">
+        <a class="btn magnet" href="#program">Start the guide <span class="ic">↓</span></a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═════════ ИНФО-ПОЛОСКА ═════════ -->
+  <section style="padding-block:10px 46px">
+    <div class="wrap">
+      <div class="infobar rise">
+        <div class="info"><span class="k">7</span><span class="l">rules<br>make up the whole thing</span></div>
+        <div class="info"><span class="k">12 min</span><span class="l">for the<br>whole guide</span></div>
+        <div class="info"><span class="k">A1–B1</span><span class="l">level of<br>the material</span></div>
+        <div class="info"><span class="k">8</span><span class="l">diagrams<br>instead of walls of text</span></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═════════ ИСТОРИЯ ═════════ -->
+  <section style="padding-block:0 46px">
+    <div class="wrap stack s-20">
+      <div class="card rise">
+        <div class="stack s-14">
+          <span class="eyebrow pink">How it all started</span>
+          <p class="lead">First semester in Austria. I'm sitting in class. The professor asks something about the weekend.</p>
+          <p class="lead">I build the sentence in my head. In English. Then I remember: in German the verb goes to the end.</p>
+          <div class="ex">
+            <div class="de bad">Ich morgen nach Wien fahre.</div>
+            <div class="ru">I'm going to Vienna tomorrow.</div>
+          </div>
+          <p class="lead">The professor raises an eyebrow. Not because I'm stupid. Because I <b>put the verb in the wrong chair</b>.</p>
+          <p class="lead">English is relaxed about the verb's place. Look, three sentences, all correct:</p>
+
+          <figure class="figure">
+            <svg class="diagram" viewBox="0 0 360 124" role="img" aria-label="Diagram: in an English sentence the verb can be third, first or fourth, and it is still correct">
+              <g class="dg-item" style="transition-delay:60ms">
+                <rect class="dg-box s" x="34" y="10" width="34" height="24" rx="7"/><text class="dg-t s sm" x="51" y="26">I</text>
+                <rect class="dg-box" x="72" y="10" width="56" height="24" rx="7"/><text class="dg-t sm" x="100" y="26">finally</text>
+                <rect class="dg-box v" x="132" y="10" width="38" height="24" rx="7"/><text class="dg-t v sm" x="151" y="26">go</text>
+                <rect class="dg-box" x="174" y="10" width="60" height="24" rx="7"/><text class="dg-t sm" x="204" y="26">to Vienna</text>
+                <text class="dg-l" x="278" y="26">VERB: 3RD</text>
+              </g>
+              <g class="dg-item" style="transition-delay:220ms">
+                <rect class="dg-box v" x="34" y="46" width="38" height="24" rx="7"/><text class="dg-t v sm" x="53" y="62">Do</text>
+                <rect class="dg-box s" x="76" y="46" width="30" height="24" rx="7"/><text class="dg-t s sm" x="91" y="62">I</text>
+                <rect class="dg-box" x="110" y="46" width="56" height="24" rx="7"/><text class="dg-t sm" x="138" y="62">finally</text>
+                <rect class="dg-box" x="170" y="46" width="60" height="24" rx="7"/><text class="dg-t sm" x="200" y="62">go there?</text>
+                <text class="dg-l" x="278" y="62">VERB: 1ST</text>
+              </g>
+              <g class="dg-item" style="transition-delay:380ms">
+                <rect class="dg-box" x="34" y="82" width="60" height="24" rx="7"/><text class="dg-t sm" x="64" y="98">Tomorrow</text>
+                <rect class="dg-box s" x="98" y="82" width="30" height="24" rx="7"/><text class="dg-t s sm" x="113" y="98">I</text>
+                <rect class="dg-box" x="132" y="82" width="56" height="24" rx="7"/><text class="dg-t sm" x="160" y="98">finally</text>
+                <rect class="dg-box v" x="192" y="82" width="38" height="24" rx="7"/><text class="dg-t v sm" x="211" y="98">go</text>
+                <text class="dg-l" x="278" y="98">VERB: 4TH</text>
+              </g>
+            </svg>
+            <figcaption>In English the verb trails after the subject, wherever that ends up. Nobody minds.</figcaption>
+          </figure>
+
+          <p class="lead">German won't have it. Here <b>the verb doesn't move</b>. Everyone else does.</p>
+        </div>
+      </div>
+      <div class="legend rise">
+        <span><span class="dot p"></span>pink: conjugated verb</span> <span><span class="dot t"></span>teal: subject</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═════════ ЭТОТ РАЗБОР ДЛЯ ТЕБЯ ═════════ -->
+  <section>
+    <div class="wrap">
+      <div class="head">
+        <span class="eyebrow">Check yourself</span>
+        <h2 class="t-soft" data-reveal>This guide is for you<br>if you</h2>
+      </div>
+      <div class="grid g3 rise">
+        <div class="gcard"><span class="tt">Build sentences<br>in English</span><span class="dd">First you think the sentence in English, then you shuffle the words. A German hears it within a second.</span></div>
+        <div class="gcard"><span class="tt teal">Mix up<br>deshalb and aber</span><span class="dd">After one the word order changes, after the other it doesn't. And they look exactly the same.</span></div>
+        <div class="gcard"><span class="tt">Get lost<br>in long sentences</span><span class="dd">By the time you reach the end, you've forgotten which verb was supposed to go there.</span></div>
+        <div class="gcard"><span class="tt teal">Know weil,<br>but fear it</span><span class="dd">You remember that “the verb goes to the end,” but you double-check yourself for three seconds every time.</span></div>
+        <div class="gcard"><span class="tt">Learned the rules,<br>but don't speak</span><span class="dd">Your exercises are perfect. Your mouth is full of mush. Because the rule lives in your head, not on your lips.</span></div>
+        <div class="gcard"><span class="tt teal">Have an exam<br>coming up</span><span class="dd">Goethe and telc take points off for word order silently and without explanation.</span></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═════════ 7 ПРАВИЛ – СТОЛБИКИ ═════════ -->
+  <section>
+    <div class="wrap">
+      <div class="head">
+        <span class="eyebrow pink">What word order is made of</span>
+        <h2 class="t-caps" data-reveal>7 key rules</h2>
+      </div>
+      <div class="card rise">
+        <figure class="figure">
+          <svg class="diagram" viewBox="0 0 360 150" role="img" aria-label="Seven word order rules: verb position, inversion, bracket, questions, objects, adverbials, subordinate clause">
+            <g class="dg-seg" style="transition-delay:0ms"><rect x="14" y="60" width="38" height="70" rx="10" fill="var(--green)"/></g>
+            <g class="dg-seg" style="transition-delay:90ms"><rect x="60" y="78" width="38" height="52" rx="10" fill="var(--teal)"/></g>
+            <g class="dg-seg" style="transition-delay:180ms"><rect x="106" y="66" width="38" height="64" rx="10" fill="var(--green)"/></g>
+            <g class="dg-seg" style="transition-delay:270ms"><rect x="152" y="88" width="38" height="42" rx="10" fill="var(--pink)"/></g>
+            <g class="dg-seg" style="transition-delay:360ms"><rect x="198" y="82" width="38" height="48" rx="10" fill="var(--teal)"/></g>
+            <g class="dg-seg" style="transition-delay:450ms"><rect x="244" y="92" width="38" height="38" rx="10" fill="var(--green)"/></g>
+            <g class="dg-seg" style="transition-delay:540ms"><rect x="290" y="54" width="38" height="76" rx="10" fill="var(--pink)"/></g>
+
+            <g class="dg-item" style="transition-delay:640ms">
+              <text class="dg-n" x="33" y="52">01</text><text class="dg-l" x="33" y="142">CHAIR #2</text>
+              <text class="dg-n" x="79" y="70">02</text><text class="dg-l" x="79" y="142">INVERSION</text>
+              <text class="dg-n" x="125" y="58">03</text><text class="dg-l" x="125" y="142">BRACKET</text>
+              <text class="dg-n" x="171" y="80">04</text><text class="dg-l" x="171" y="142">QUESTIONS</text>
+              <text class="dg-n" x="217" y="74">05</text><text class="dg-l" x="217" y="142">WHO/WHAT</text>
+              <text class="dg-n" x="263" y="84">06</text><text class="dg-l" x="263" y="142">TEKAMOLO</text>
+              <text class="dg-n" x="309" y="46">07</text><text class="dg-l" x="309" y="142">WEIL</text>
+            </g>
+          </svg>
+          <figcaption>The height of a bar is how often people trip there. The first and last rules cause almost all the mistakes.</figcaption>
+        </figure>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═════════ ПРОГРАММА РАЗБОРА ═════════ -->
+  <section id="program">
+    <div class="wrap">
+      <div class="head">
+        <span class="eyebrow">Now for the meat</span>
+        <h2 class="t-soft" data-reveal>What's in the guide</h2>
+      </div>
+    </div>
+
+    <!-- ─── МОДУЛЬ 1 ─── -->
+    <div class="wrap stack s-20" style="margin-bottom:34px">
+      <div class="module-head rise">
+        <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap">
+          <span class="datechip">The V2 rule</span> <span class="statuschip">◉ The base of all grammar</span>
+        </div>
+        <span class="module-no">Module 1</span>
+        <h3>The verb takes second place</h3>
+        <span class="sub">Lessons:</span>
+        <ul class="lessons">
+          <li>Why “second place” isn't “second word”</li>
+          <li>Direct order: subject first</li>
+          <li>Inversion: who scoots over when somebody else goes first</li>
+          <li>How to count in blocks and stop slipping up</li>
+        </ul>
+        <div class="result">
+          <div class="lbl">Result:</div>
+          <p>You'll stop saying <b>“Heute ich gehe”</b> and start hearing where the verb sits when others speak</p>
+        </div>
+        <div class="module-actions">
+          <a class="btn magnet" href="#m1">Go to the guide <span class="ic">↗</span></a> <span class="chip-ghost">4 lessons ↗</span>
+        </div>
+      </div>
+    </div>
+
+    <div id="m1">
+      <div class="scene" id="scene">
+        <div class="scene-inner">
+          <div class="wrap stack s-14">
+            <p class="center eyebrow">Swap the first place, watch chair #2</p>
+            <div class="scene-steps" id="sceneSteps" aria-hidden="true"><i class="on"></i><i></i><i></i><i></i></div>
+            <div class="chairs" id="chairs"></div>
+            <p class="scene-ru" id="sceneRu"></p>
+            <div class="chips" id="chips">
+              <button class="chip" type="button" data-i="0" aria-pressed="true">Ich</button>
+              <button class="chip" type="button" data-i="1" aria-pressed="false">Heute</button>
+              <button class="chip" type="button" data-i="2" aria-pressed="false">Ins Kino</button>
+              <button class="chip" type="button" data-i="3" aria-pressed="false">Mit meiner Schwester</button>
+            </div>
+            <p class="tiny center">Anyone can take first place. Chair #2 always belongs to the verb.</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="wrap stack s-20" style="padding-bottom:44px">
+        <div class="card rise">
+          <div class="stack s-14">
+            <h3 style="font-size:18px;font-weight:650">What happens to the subject</h3>
+            <p class="lead">If some other block goes first, the subject doesn't disappear. It steps back to third place, right behind the verb. That's <b>inversion</b>.</p>
+            <figure class="figure">
+              <svg class="diagram" viewBox="0 0 360 156" role="img" aria-label="Inversion diagram: the subject ich moves from first place to third, the verb gehe stays in second">
+                <text class="dg-l teal dg-item" x="180" y="12" style="transition-delay:0ms">DIRECT ORDER</text>
+                <g class="dg-item" style="transition-delay:100ms">
+                  <rect class="dg-box s" x="45" y="22" width="54" height="30" rx="8"/>
+                  <text class="dg-n" x="72" y="35">1</text><text class="dg-t s" x="72" y="47">Ich</text>
+                  <rect class="dg-box v" x="105" y="22" width="58" height="30" rx="8"/>
+                  <text class="dg-n v" x="134" y="35">2</text><text class="dg-t v" x="134" y="47">gehe</text>
+                  <rect class="dg-box" x="169" y="22" width="62" height="30" rx="8"/>
+                  <text class="dg-n" x="200" y="35">3</text><text class="dg-t" x="200" y="47">heute</text>
+                  <rect class="dg-box" x="237" y="22" width="78" height="30" rx="8"/>
+                  <text class="dg-n" x="276" y="35">4</text><text class="dg-t" x="276" y="47">ins Kino</text>
+                </g>
+                <path class="dg-arc" d="M72 56 C 72 78, 150 88, 196 96"/>
+                <polygon class="dg-head dg-item" points="196,92 206,97 196,102" style="transition-delay:1100ms"/>
+                <g class="dg-item" style="transition-delay:220ms">
+                  <rect class="dg-box" x="48" y="104" width="62" height="30" rx="8"/>
+                  <text class="dg-n" x="79" y="117">1</text><text class="dg-t" x="79" y="129">Heute</text>
+                  <rect class="dg-box v" x="116" y="104" width="58" height="30" rx="8"/>
+                  <text class="dg-n v" x="145" y="117">2</text><text class="dg-t v" x="145" y="129">gehe</text>
+                  <rect class="dg-box s" x="180" y="104" width="48" height="30" rx="8"/>
+                  <text class="dg-n" x="204" y="117">3</text><text class="dg-t s" x="204" y="129">ich</text>
+                  <rect class="dg-box" x="234" y="104" width="78" height="30" rx="8"/>
+                  <text class="dg-n" x="273" y="117">4</text><text class="dg-t" x="273" y="129">ins Kino</text>
+                </g>
+                <text class="dg-l pink dg-item" x="180" y="150" style="transition-delay:320ms">INVERSION · THE SUBJECT WENT BEHIND THE VERB</text>
+              </svg>
+            </figure>
+            <p class="small"><b>A place is a block, not a word.</b> “Mit meiner Schwester” is three words and one place. Count in blocks and half your mistakes disappear.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ─── МОДУЛЬ 2 ─── -->
+    <div class="wrap stack s-20" style="margin-bottom:20px">
+      <div class="module-head rise">
+        <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap">
+          <span class="datechip">Satzklammer</span> <span class="statuschip">◉ The sentence bracket</span>
+        </div>
+        <span class="module-no">Module 2</span>
+        <h3>The verb has a tail</h3>
+        <span class="sub">Lessons:</span>
+        <ul class="lessons">
+          <li>Separable prefixes: anrufen → ruft … an</li>
+          <li>Perfekt: haben … gelernt</li>
+          <li>Modal verbs: muss … bleiben</li>
+        </ul>
+        <div class="result">
+          <div class="lbl">Result:</div>
+          <p>You'll start <b>hearing Germans out to the end</b>, because the meaning often hides in the last word</p>
+        </div>
+      </div>
+
+      <div class="card rise">
+        <figure class="figure">
+          <svg class="diagram" viewBox="0 0 360 116" role="img" aria-label="Bracket diagram: the verb ruft in second place and the prefix an at the end form a bracket">
+            <path class="dg-arc" d="M122 44 C 122 12, 286 12, 286 44"/>
+            <text class="dg-l pink dg-item" x="204" y="10" style="transition-delay:1000ms">BRACKET</text>
+            <g class="dg-item" style="transition-delay:80ms">
+              <rect class="dg-box" x="52" y="48" width="36" height="30" rx="8"/>
+              <text class="dg-n" x="70" y="61">1</text><text class="dg-t" x="70" y="73">Er</text>
+              <rect class="dg-box v" x="94" y="48" width="56" height="30" rx="8"/>
+              <text class="dg-n v" x="122" y="61">2</text><text class="dg-t v" x="122" y="73">ruft</text>
+              <rect class="dg-box" x="156" y="48" width="112" height="30" rx="8"/>
+              <text class="dg-n" x="212" y="61">3</text><text class="dg-t sm" x="212" y="73">seine Schwester</text>
+              <rect class="dg-box v" x="274" y="48" width="34" height="30" rx="8"/>
+              <text class="dg-n v" x="291" y="61">END</text><text class="dg-t v" x="291" y="73">an</text>
+            </g>
+            <text class="dg-l dg-item" x="180" y="98" style="transition-delay:200ms">ANRUFEN = AN + RUFEN · THE VERB GOT TORN IN TWO</text>
+            <text class="dg-t sm dg-item" x="180" y="112" style="transition-delay:260ms">He calls his sister.</text>
+          </svg>
+        </figure>
+        <div style="margin-top:14px">
+          <div class="ex">
+            <div class="de">Wir <span class="v">haben</span> gestern Deutsch <span class="v-tail">gelernt</span>.</div>
+            <div class="ru">We studied German yesterday. Perfekt</div>
+          </div>
+          <div class="ex">
+            <div class="de">Sie <span class="v">muss</span> heute lange im Büro <span class="v-tail">bleiben</span>.</div>
+            <div class="ru">She has to stay at the office for a long time today. Modal verb</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ─── МОДУЛЬ 3 ─── -->
+    <div class="wrap stack s-20" style="margin-bottom:20px">
+      <div class="module-head rise">
+        <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap">
+          <span class="datechip">Fragen</span> <span class="statuschip">◉ Three patterns</span>
+        </div>
+        <span class="module-no">Module 3</span>
+        <h3>Questions and commands</h3>
+        <span class="sub">Lessons:</span>
+        <ul class="lessons">
+          <li>Ja/Nein-Frage: the verb steps up to first place</li>
+          <li>W-Frage: question word in front, verb second again</li>
+          <li>Imperativ: we throw the subject out</li>
+        </ul>
+        <div class="result">
+          <div class="lbl">Result:</div>
+          <p>You'll see that <b>the rule never changed</b>: a different block just took first place</p>
+        </div>
+      </div>
+
+      <div class="card rise">
+        <figure class="figure">
+          <svg class="diagram" viewBox="0 0 360 200" role="img" aria-label="Four patterns: a normal sentence, a yes-no question, a question with a W-word and the imperative">
+            <g class="dg-item" style="transition-delay:60ms">
+              <text class="dg-l teal start" x="20" y="16">NORMAL SENTENCE</text>
+              <rect class="dg-box s" x="20" y="22" width="56" height="26" rx="7"/><text class="dg-t s sm" x="48" y="39">subj.</text>
+              <rect class="dg-box v" x="82" y="22" width="62" height="26" rx="7"/><text class="dg-t v sm" x="113" y="39">verb</text>
+              <rect class="dg-box" x="150" y="22" width="86" height="26" rx="7"/><text class="dg-t sm" x="193" y="39">the rest</text>
+              <text class="dg-t sm start" x="250" y="39">Du gehst heute.</text>
+            </g>
+            <g class="dg-item" style="transition-delay:200ms">
+              <text class="dg-l pink start" x="20" y="76">YES / NO QUESTION</text>
+              <rect class="dg-box v" x="20" y="82" width="62" height="26" rx="7"/><text class="dg-t v sm" x="51" y="99">verb</text>
+              <rect class="dg-box s" x="88" y="82" width="56" height="26" rx="7"/><text class="dg-t s sm" x="116" y="99">subj.</text>
+              <rect class="dg-box" x="150" y="82" width="86" height="26" rx="7"/><text class="dg-t sm" x="193" y="99">the rest</text>
+              <text class="dg-t sm start" x="250" y="99">Gehst du heute?</text>
+            </g>
+            <g class="dg-item" style="transition-delay:340ms">
+              <text class="dg-l pink start" x="20" y="136">QUESTION WITH A W-WORD</text>
+              <rect class="dg-box k" x="20" y="142" width="46" height="26" rx="7"/><text class="dg-t sm" x="43" y="159">Wann</text>
+              <rect class="dg-box v" x="72" y="142" width="62" height="26" rx="7"/><text class="dg-t v sm" x="103" y="159">verb</text>
+              <rect class="dg-box s" x="140" y="142" width="56" height="26" rx="7"/><text class="dg-t s sm" x="168" y="159">subj.</text>
+              <rect class="dg-box" x="202" y="142" width="34" height="26" rx="7"/><text class="dg-t sm" x="219" y="159">…</text>
+              <text class="dg-t sm start" x="250" y="159">Wann gehst du?</text>
+            </g>
+            <g class="dg-item" style="transition-delay:480ms">
+              <text class="dg-l start" x="20" y="190">COMMAND, NO SUBJECT:</text>
+              <text class="dg-t sm start" x="250" y="190">Geh nach Hause!</text>
+            </g>
+          </svg>
+        </figure>
+        <div style="margin-top:14px">
+          <div class="ex">
+            <div class="de"><span class="v">Kommst</span> <span class="s">du</span> morgen <span class="v-tail">zurück</span>?</div>
+            <div class="ru">Are you coming back tomorrow? The tail still goes last</div>
+          </div>
+          <div class="ex">
+            <div class="de">Warum <span class="v">hast</span> <span class="s">du</span> mir nicht <span class="v-tail">geschrieben</span>?</div>
+            <div class="ru">Why didn't you write to me?</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ─── МОДУЛЬ 4 ─── -->
+    <div class="wrap stack s-20" style="margin-bottom:20px">
+      <div class="module-head rise">
+        <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap">
+          <span class="datechip">Objekte</span> <span class="statuschip">◉ Objects</span>
+        </div>
+        <span class="module-no">Module 4</span>
+        <h3>To whom and what</h3>
+        <span class="sub">Lessons:</span>
+        <ul class="lessons">
+          <li>Two nouns: first Dativ, then Akkusativ</li>
+          <li>A pronoun cuts in line, whatever its case</li>
+          <li>Two pronouns: the order flips</li>
+        </ul>
+        <div class="result">
+          <div class="lbl">Result:</div>
+          <p>You'll say <b>“gibt es ihm”</b> on autopilot, without freezing for half a second</p>
+        </div>
+      </div>
+
+      <div class="card rise">
+        <figure class="figure">
+          <svg class="diagram" viewBox="0 0 360 178" role="img" aria-label="Three patterns for object order: two nouns, one pronoun, two pronouns">
+            <g class="dg-item" style="transition-delay:60ms">
+              <text class="dg-l start" x="20" y="14">TWO NOUNS · TO WHOM → WHAT</text>
+              <rect class="dg-box v" x="20" y="20" width="46" height="28" rx="7"/><text class="dg-t v sm" x="43" y="38">gibt</text>
+              <rect class="dg-box s" x="72" y="20" width="94" height="28" rx="7"/>
+              <text class="dg-n" x="119" y="31">DATIV</text><text class="dg-t sm" x="119" y="43">dem Vater</text>
+              <rect class="dg-box k" x="172" y="20" width="94" height="28" rx="7"/>
+              <text class="dg-n" x="219" y="31">AKKUSATIV</text><text class="dg-t sm" x="219" y="43">das Buch</text>
+            </g>
+            <g class="dg-item" style="transition-delay:220ms">
+              <text class="dg-l start" x="20" y="72">ONE PRONOUN · IT GOES FIRST</text>
+              <rect class="dg-box v" x="20" y="78" width="46" height="28" rx="7"/><text class="dg-t v sm" x="43" y="96">gibt</text>
+              <rect class="dg-box s" x="72" y="78" width="60" height="28" rx="7"/>
+              <text class="dg-n" x="102" y="89">PRONOMEN</text><text class="dg-t sm" x="102" y="101">ihm</text>
+              <rect class="dg-box k" x="138" y="78" width="94" height="28" rx="7"/>
+              <text class="dg-n" x="185" y="89">AKKUSATIV</text><text class="dg-t sm" x="185" y="101">das Buch</text>
+            </g>
+            <g class="dg-item" style="transition-delay:380ms">
+              <text class="dg-l pink start" x="20" y="130">TWO PRONOUNS · THE ORDER FLIPS</text>
+              <rect class="dg-box v" x="20" y="136" width="46" height="28" rx="7"/><text class="dg-t v sm" x="43" y="154">gibt</text>
+              <rect class="dg-box k" x="72" y="136" width="52" height="28" rx="7"/>
+              <text class="dg-n" x="98" y="147">AKK.</text><text class="dg-t sm" x="98" y="159">es</text>
+              <rect class="dg-box s" x="130" y="136" width="52" height="28" rx="7"/>
+              <text class="dg-n" x="156" y="147">DAT.</text><text class="dg-t sm" x="156" y="159">ihm</text>
+            </g>
+            <path class="dg-arc" d="M98 168 C 110 178, 144 178, 154 170"/>
+          </svg>
+          <figcaption>A pronoun always cuts in line. Like that guy who “just has a quick question.”</figcaption>
+        </figure>
+        <div style="margin-top:14px">
+          <div class="ex"><div class="de">Die Tochter <span class="v">gibt</span> dem Vater das Buch.</div><div class="ru">The daughter gives her father the book.</div></div>
+          <div class="ex"><div class="de">Die Tochter <span class="v">gibt</span> es ihm.</div><div class="ru">The daughter gives it to him.</div></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ─── МОДУЛЬ 5 ─── -->
+    <div class="wrap stack s-20" style="margin-bottom:20px">
+      <div class="module-head rise">
+        <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap">
+          <span class="datechip">TeKaMoLo</span> <span class="statuschip">◉ Adverbials</span>
+        </div>
+        <span class="module-no">Module 5</span>
+        <h3>When, why, how, where</h3>
+        <span class="sub">Lessons:</span>
+        <ul class="lessons">
+          <li>Four syllables that set the order in the middle of the sentence</li>
+          <li>What a neutral sentence sounds like</li>
+          <li>When you can break the order, and when it's too early</li>
+        </ul>
+        <div class="result">
+          <div class="lbl">Result:</div>
+          <p>You'll stop putting long sentences together <b>at random</b></p>
+        </div>
+      </div>
+
+      <div class="card rise">
+        <figure class="figure">
+          <svg class="diagram" viewBox="0 0 360 128" role="img" aria-label="The TeKaMoLo track: time, reason, manner, place">
+            <g class="dg-seg" style="transition-delay:0ms"><rect x="20" y="34" width="78" height="30" rx="9" fill="var(--teal-soft)" stroke="var(--teal)"/></g>
+            <g class="dg-seg" style="transition-delay:140ms"><rect x="102" y="34" width="78" height="30" rx="9" fill="#F0F6EC" stroke="var(--green)"/></g>
+            <g class="dg-seg" style="transition-delay:280ms"><rect x="184" y="34" width="78" height="30" rx="9" fill="var(--card-2)" stroke="var(--line)"/></g>
+            <g class="dg-seg" style="transition-delay:420ms"><rect x="266" y="34" width="78" height="30" rx="9" fill="var(--pink-soft)" stroke="var(--pink)"/></g>
+            <g class="dg-item" style="transition-delay:520ms">
+              <text class="dg-t" x="59" y="54" style="font-family:var(--display)">Te</text>
+              <text class="dg-t" x="141" y="54" style="font-family:var(--display)">Ka</text>
+              <text class="dg-t" x="223" y="54" style="font-family:var(--display)">Mo</text>
+              <text class="dg-t" x="305" y="54" style="font-family:var(--display)">Lo</text>
+              <text class="dg-l" x="59" y="26">WHEN</text>
+              <text class="dg-l" x="141" y="26">WHY</text>
+              <text class="dg-l" x="223" y="26">HOW</text>
+              <text class="dg-l" x="305" y="26">WHERE</text>
+              <text class="dg-t sm" x="59" y="82">gestern</text>
+              <text class="dg-t sm" x="141" y="82">wegen…</text>
+              <text class="dg-t sm" x="223" y="82">schnell</text>
+              <text class="dg-t sm" x="305" y="82">im Park</text>
+              <text class="dg-l" x="59" y="98">TEMPORAL</text>
+              <text class="dg-l" x="141" y="98">KAUSAL</text>
+              <text class="dg-l" x="223" y="98">MODAL</text>
+              <text class="dg-l" x="305" y="98">LOKAL</text>
+            </g>
+            <path class="dg-arc teal" d="M20 116 L332 116"/>
+            <polygon class="dg-head teal dg-item" points="332,112 342,117 332,122" style="transition-delay:1200ms"/>
+          </svg>
+        </figure>
+        <div style="margin-top:14px">
+          <div class="ex">
+            <div class="de">Ich <span class="v">habe</span> meinem Freund <b>gestern</b> <b>wegen des Wetters</b> <b>schnell</b> <b>im Park</b> <span class="v-tail">geholfen</span>.</div>
+            <div class="ru">Because of the weather, I quickly helped my friend in the park yesterday.</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ─── МОДУЛЬ 6 ─── -->
+    <div class="wrap stack s-20" style="margin-bottom:20px">
+      <div class="module-head rise">
+        <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap">
+          <span class="datechip">ADUSO</span> <span class="statuschip">◉ Conjunctions and a trap</span>
+        </div>
+        <span class="module-no">Module 6</span>
+        <h3>Conjunctions that don't break anything</h3>
+        <span class="sub">Lessons:</span>
+        <ul class="lessons">
+          <li>aber, denn, und, sondern, oder leave the order alone</li>
+          <li>aber or sondern: the difference is a negation</li>
+          <li>deshalb, trotzdem, dann are adverbs, not conjunctions</li>
+        </ul>
+        <div class="result">
+          <div class="lbl">Result:</div>
+          <p>The most common B1 mistake goes away: <b>“deshalb ich bleibe”</b></p>
+        </div>
+      </div>
+
+      <div class="card rise">
+        <figure class="figure">
+          <svg class="diagram" viewBox="0 0 360 150" role="img" aria-label="Comparison: after the conjunction aber the word order doesn't change, after the adverb deshalb there is inversion">
+            <g class="dg-item" style="transition-delay:60ms">
+              <text class="dg-l teal start" x="20" y="14">ADUSO CONJUNCTION · NOTHING CHANGES</text>
+              <rect class="dg-box" x="20" y="22" width="86" height="28" rx="7"/><text class="dg-t sm" x="63" y="40">Ich bin krank,</text>
+              <rect class="dg-box g" x="112" y="22" width="44" height="28" rx="7"/><text class="dg-t sm" x="134" y="40">aber</text>
+              <rect class="dg-box s" x="162" y="22" width="42" height="28" rx="7"/><text class="dg-t s sm" x="183" y="40">ich</text>
+              <rect class="dg-box v" x="210" y="22" width="70" height="28" rx="7"/><text class="dg-t v sm" x="245" y="40">arbeite</text>
+              <text class="dg-l teal" x="316" y="40">CORRECT</text>
+            </g>
+            <g class="dg-item" style="transition-delay:260ms">
+              <text class="dg-l pink start" x="20" y="82">ADVERB DESHALB · TAKES FIRST PLACE → INVERSION</text>
+              <rect class="dg-box" x="20" y="90" width="86" height="28" rx="7"/><text class="dg-t sm" x="63" y="108">Ich bin krank,</text>
+              <rect class="dg-box k" x="112" y="90" width="62" height="28" rx="7"/><text class="dg-t sm" x="143" y="108">deshalb</text>
+              <rect class="dg-box v" x="180" y="90" width="62" height="28" rx="7"/><text class="dg-t v sm" x="211" y="108">bleibe</text>
+              <rect class="dg-box s" x="248" y="90" width="42" height="28" rx="7"/><text class="dg-t s sm" x="269" y="108">ich</text>
+            </g>
+            <path class="dg-arc" d="M269 122 C 262 138, 196 140, 186 126"/>
+            <polygon class="dg-head dg-item" points="190,130 180,122 188,120" style="transition-delay:1100ms"/>
+            <text class="dg-l pink dg-item" x="150" y="146" style="transition-delay:1200ms">THE SUBJECT MOVED BACK</text>
+          </svg>
+          <figcaption>A conjunction stands “outside” the sentence. An adverb is inside, in first place.</figcaption>
+        </figure>
+        <div style="margin-top:14px">
+          <div class="ex">
+            <div class="de">Ich <span class="v">habe</span> <b>nicht</b> dich gefragt, <b>sondern</b> ihn.</div>
+            <div class="ru">I didn't ask you, I asked him. sondern only after a negation</div>
+          </div>
+          <div class="ex">
+            <div class="de bad">…, deshalb ich bleibe zu Hause.</div>
+            <div class="ru">Not like that. Like this: deshalb bleibe ich zu Hause.</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ─── МОДУЛЬ 7 ─── -->
+    <div class="wrap stack s-20">
+      <div class="module-head rise">
+        <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap">
+          <span class="datechip">Nebensatz</span> <span class="statuschip">◉ Subordinate clause</span>
+        </div>
+        <span class="module-no">Module 7</span>
+        <h3>weil kicks the verb to the end</h3>
+        <span class="sub">Lessons:</span>
+        <ul class="lessons">
+          <li>What a subordinating conjunction does to the verb</li>
+          <li>Compound forms: who goes last</li>
+          <li>Subordinate clause first, and the main one gets inversion again</li>
+        </ul>
+        <div class="result">
+          <div class="lbl">Result:</div>
+          <p>You'll be able to build <b>complex sentences</b> and give reasons without the whole thing collapsing</p>
+        </div>
+      </div>
+
+      <div class="card rise">
+        <figure class="figure">
+          <svg class="diagram" viewBox="0 0 360 154" role="img" aria-label="Diagram: the verb lebe moves from second place to the end of the subordinate clause after the conjunction weil">
+            <text class="dg-l teal dg-item" x="180" y="12" style="transition-delay:0ms">MAIN CLAUSE</text>
+            <g class="dg-item" style="transition-delay:100ms">
+              <rect class="dg-box s" x="82" y="22" width="46" height="30" rx="8"/>
+              <text class="dg-n" x="105" y="35">1</text><text class="dg-t s" x="105" y="47">Ich</text>
+              <rect class="dg-box v" x="134" y="22" width="56" height="30" rx="8"/>
+              <text class="dg-n v" x="162" y="35">2</text><text class="dg-t v" x="162" y="47">lebe</text>
+              <rect class="dg-box" x="196" y="22" width="82" height="30" rx="8"/>
+              <text class="dg-n" x="237" y="35">3</text><text class="dg-t sm" x="237" y="47">in Berlin</text>
+            </g>
+            <path class="dg-arc" d="M162 56 C 162 82, 268 84, 288 96"/>
+            <polygon class="dg-head dg-item" points="284,90 296,98 282,101" style="transition-delay:1100ms"/>
+            <g class="dg-item" style="transition-delay:220ms">
+              <rect class="dg-box g" x="34" y="104" width="52" height="30" rx="8"/><text class="dg-t sm" x="60" y="123">…, weil</text>
+              <rect class="dg-box s" x="92" y="104" width="46" height="30" rx="8"/><text class="dg-t s" x="115" y="123">ich</text>
+              <rect class="dg-box" x="144" y="104" width="82" height="30" rx="8"/><text class="dg-t sm" x="185" y="123">in Berlin</text>
+              <rect class="dg-box v" x="232" y="104" width="56" height="30" rx="8"/>
+              <text class="dg-n v" x="260" y="117">END</text><text class="dg-t v" x="260" y="128">lebe</text>
+            </g>
+            <text class="dg-l pink dg-item" x="180" y="148" style="transition-delay:320ms">SUBORDINATE CLAUSE · VERB AT THE VERY END</text>
+          </svg>
+        </figure>
+        <div style="margin-top:14px">
+          <div class="ex">
+            <div class="de">Ich weiß, dass er heute <span class="v-tail">arbeiten</span> <span class="v">muss</span>.</div>
+            <div class="ru">I know that he has to work today.</div>
+          </div>
+          <div class="ex">
+            <div class="de">Wenn ich Zeit <span class="v">habe</span>, <span class="v">komme</span> <span class="s">ich</span> vorbei.</div>
+            <div class="ru">If I have time, I'll drop by. Subordinate clause first, inversion in the main one</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═════════ ТОЧКА А → ТОЧКА Б ═════════ -->
+  <section>
+    <div class="wrap wide">
+      <div class="head">
+        <span class="eyebrow">From people who've been there</span>
+        <h2 class="t-soft" data-reveal>See what changes<br>in real speech</h2>
+      </div>
+      <div class="stories rise">
+        <div class="story">
+          <div class="who">
+            <span class="ava">🗣️</span> <span class="nm">Talking about plans</span> <span class="age">A1</span>
+          </div>
+          <p class="title">How to stop<br>starting with the subject</p>
+          <hr>
+          <div>
+            <span class="pt-lbl">Point A</span>
+            <ul class="pt-list">
+              <li><span class="de bad" style="font-size:15px">Heute ich gehe ins Kino.</span></li>
+              <li>The sentence is built out of an English one</li>
+              <li>Inversion might as well not exist</li>
+            </ul>
+          </div>
+          <div class="pt-b">
+            <span class="pt-lbl">Point B</span>
+            <ul class="pt-list">
+              <li><span class="de" style="font-size:15px">Heute <span class="v">gehe</span> <span class="s">ich</span> ins Kino.</span></li>
+              <li>The verb lands in second place automatically</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="story">
+          <div class="who">
+            <span class="ava">🧩</span> <span class="nm">Giving a reason</span> <span class="age">A2 – B1</span>
+          </div>
+          <p class="title">How not to mix up<br>deshalb and weil</p>
+          <hr>
+          <div>
+            <span class="pt-lbl">Point A</span>
+            <ul class="pt-list">
+              <li><span class="de bad" style="font-size:15px">…, deshalb ich bleibe.</span></li>
+              <li>The adverb gets mistaken for a conjunction</li>
+              <li>Subordinate clauses are scary and never get used</li>
+            </ul>
+          </div>
+          <div class="pt-b">
+            <span class="pt-lbl">Point B</span>
+            <ul class="pt-list">
+              <li><span class="de" style="font-size:15px">…, deshalb <span class="v">bleibe</span> <span class="s">ich</span>.</span></li>
+              <li><span class="de" style="font-size:15px">…, weil ich krank <span class="v">bin</span>.</span></li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="story">
+          <div class="who">
+            <span class="ava">🎧</span> <span class="nm">Listening</span> <span class="age">B1</span>
+          </div>
+          <p class="title">How to listen<br>to the very last word</p>
+          <hr>
+          <div>
+            <span class="pt-lbl">Point A</span>
+            <ul class="pt-list">
+              <li>The meaning gets lost in a long sentence</li>
+              <li>The verb's tail slips right past your ears</li>
+              <li>Germans seem to speak too fast</li>
+            </ul>
+          </div>
+          <div class="pt-b">
+            <span class="pt-lbl">Point B</span>
+            <ul class="pt-list">
+              <li>You hear the bracket open and wait for it to close</li>
+              <li>You get the whole meaning, not bits of it</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═════════ 7 ИЗ 7 ═════════ -->
+  <section>
+    <div class="wrap">
+      <div class="head">
+        <span class="eyebrow">To sum up the whole guide</span>
+        <h2 class="t-caps" data-reveal>7 rules out of 7</h2>
+        <p class="lead">Six of them are pure logic, the same principle every time. The seventh you just have to memorize.</p>
+      </div>
+      <div class="score rise">
+        <div class="dots" id="dots" aria-hidden="true">
+          <i>★</i><i>★</i><i>★</i><i>★</i><i>★</i><i>★</i><i>★</i>
+        </div>
+        <div class="grid g3" style="width:100%">
+          <div class="gcard"><span class="tt">Chair #2</span><span class="dd">The conjugated verb is always in second place. Place, not word.</span></div>
+          <div class="gcard"><span class="tt teal">Inversion</span><span class="dd">Some other block goes first, and the subject steps behind the verb.</span></div>
+          <div class="gcard"><span class="tt">Bracket</span><span class="dd">Prefix, Partizip II and infinitive live at the end.</span></div>
+          <div class="gcard"><span class="tt teal">Questions</span><span class="dd">Yes/no: verb first. With a W-word: verb second again.</span></div>
+          <div class="gcard"><span class="tt">To whom and what</span><span class="dd">Pronoun first. Two pronouns: Akkusativ goes first.</span></div>
+          <div class="gcard"><span class="tt teal">TeKaMoLo</span><span class="dd">Time, reason, manner, place.</span></div>
+        </div>
+        <div class="result" style="width:100%">
+          <div class="lbl">And the seventh:</div>
+          <p><b>weil, dass, wenn, obwohl</b> send the verb to the very end of the subordinate clause. But deshalb and trotzdem aren't conjunctions: after them comes inversion.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <div class="wrap stack s-20">
+      <p class="quote">In English you move the words.<br>In German the words move you.</p>
+      <p class="tiny">A guide to German word order · A1 → B1</p>
+    </div>
+  </footer>
+
+</div>
+
+<script>
+(function(){
+  "use strict";
+  var reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  var raf = window.requestAnimationFrame.bind(window);
+
+  var scrollJobs = [], pending = false;
+  function onScroll(){
+    if(pending) return;
+    pending = true;
+    raf(function(){
+      var y = window.scrollY;
+      for(var i=0;i<scrollJobs.length;i++) scrollJobs[i](y);
+      pending = false;
+    });
+  }
+  window.addEventListener("scroll", onScroll, {passive:true});
+  window.addEventListener("resize", onScroll, {passive:true});
+
+  var fill = document.getElementById("railFill");
+  scrollJobs.push(function(y){
+    var h = document.documentElement.scrollHeight - window.innerHeight;
+    fill.style.transform = "scaleX(" + (h>0 ? Math.min(1,Math.max(0,y/h)) : 0) + ")";
+  });
+
+  if(!reduce){
+    var petals = [].slice.call(document.querySelectorAll(".petals span"));
+    var speeds = [-0.05, -0.09, -0.04, -0.07, -0.06];
+    var spins  = [0.006, -0.004, 0.005, -0.006, 0.003];
+    scrollJobs.push(function(y){
+      petals.forEach(function(p, i){
+        p.style.transform = "translate3d(0," + (y*speeds[i]).toFixed(1) + "px,0) rotate(" + (y*spins[i]).toFixed(2) + "deg)";
+      });
+    });
+  }
+
+  function watch(nodes, cb, opts){
+    if(reduce || !("IntersectionObserver" in window)){ nodes.forEach(cb); return; }
+    var io = new IntersectionObserver(function(entries){
+      entries.forEach(function(e){
+        if(!e.isIntersecting) return;
+        cb(e.target);
+        io.unobserve(e.target);
+      });
+    }, opts);
+    nodes.forEach(function(n){ io.observe(n); });
+  }
+
+  watch([].slice.call(document.querySelectorAll(".rise")), function(el){
+    var d = parseInt(el.getAttribute("data-d")||"0",10);
+    setTimeout(function(){ el.classList.add("in"); }, d);
+  }, {rootMargin:"0px 0px -8% 0px", threshold:.05});
+
+  [].slice.call(document.querySelectorAll("[data-reveal]")).forEach(function(h){
+    var lines = h.innerHTML.split(/<br\s*\/?>/i);
+    h.innerHTML = "";
+    lines.forEach(function(html){
+      var line = document.createElement("span");
+      line.className = "reveal-line";
+      var inner = document.createElement("span");
+      inner.innerHTML = html;
+      line.appendChild(inner);
+      h.appendChild(line);
+    });
+  });
+  watch([].slice.call(document.querySelectorAll("[data-reveal]")), function(h){
+    var lines = h.querySelectorAll(".reveal-line");
+    for(var i=0;i<lines.length;i++){
+      (function(el,i){ setTimeout(function(){ el.classList.add("on"); }, reduce ? 0 : i*110); })(lines[i], i);
+    }
+  }, {rootMargin:"0px 0px -12% 0px", threshold:.2});
+
+  /* схемы */
+  [].slice.call(document.querySelectorAll(".dg-arc")).forEach(function(p){
+    var len = p.getTotalLength();
+    p.style.strokeDasharray = len;
+    p.style.strokeDashoffset = reduce ? 0 : len;
+  });
+  watch([].slice.call(document.querySelectorAll(".diagram")), function(svg){
+    svg.classList.add("on");
+    if(reduce) return;
+    [].slice.call(svg.querySelectorAll(".dg-arc")).forEach(function(p, i){
+      p.style.transition = "stroke-dashoffset 1s cubic-bezier(.3,.8,.3,1) " + (300 + i*160) + "ms";
+      p.style.strokeDashoffset = 0;
+    });
+  }, {rootMargin:"0px 0px -10% 0px", threshold:.2});
+
+  /* кружки 7 из 7 */
+  watch([document.getElementById("dots")].filter(Boolean), function(box){
+    box.classList.add("on");
+    if(reduce) return;
+    [].slice.call(box.children).forEach(function(d,i){ d.style.transitionDelay = (i*80) + "ms"; });
+  }, {threshold:.4});
+
+  /* сцена */
+  var STAGES = [
+    {w:[["Ich","s"],["gehe","v"],["heute",""],["ins Kino",""]], ru:"I'm going to the movies today."},
+    {w:[["Heute",""],["gehe","v"],["ich","s"],["ins Kino",""]], ru:"Today I'm going to the movies."},
+    {w:[["Ins Kino",""],["gehe","v"],["ich","s"],["heute",""]], ru:"To the movies I'm going today."},
+    {w:[["Mit meiner Schwester",""],["gehe","v"],["ich","s"],["heute",""],["ins Kino",""]], ru:"With my sister I'm going to the movies today."}
+  ];
+  var chairs = document.getElementById("chairs");
+  var sceneRu = document.getElementById("sceneRu");
+  var steps = document.getElementById("sceneSteps");
+  var chips = document.getElementById("chips");
+  var scene = document.getElementById("scene");
+  var current = -1, manual = false;
+
+  function renderStage(i){
+    if(i === current) return;
+    current = i;
+    var st = STAGES[i];
+    chairs.innerHTML = "";
+    st.w.forEach(function(pair, k){
+      var el = document.createElement("div");
+      el.className = "chair" + (pair[1]==="v" ? " is-verb" : pair[1]==="s" ? " is-subj" : "");
+      el.style.animationDelay = reduce ? "0ms" : (k*60) + "ms";
+      var num = document.createElement("span");
+      num.className = "num"; num.textContent = k+1;
+      var word = document.createElement("span"); word.textContent = pair[0];
+      el.appendChild(num); el.appendChild(word);
+      chairs.appendChild(el);
+    });
+    sceneRu.textContent = st.ru;
+    for(var d=0; d<steps.children.length; d++) steps.children[d].className = (d===i ? "on" : "");
+    var btns = chips.querySelectorAll(".chip");
+    for(var b=0; b<btns.length; b++){
+      btns[b].setAttribute("aria-pressed", String(Number(btns[b].getAttribute("data-i"))===i));
+    }
+  }
+  renderStage(0);
+
+  chips.addEventListener("click", function(e){
+    var btn = e.target.closest(".chip");
+    if(!btn) return;
+    manual = true;
+    renderStage(Number(btn.getAttribute("data-i")));
+  });
+
+  if(!reduce){
+    scene.style.height = (STAGES.length * 60) + "vh";
+    scrollJobs.push(function(){
+      if(manual) return;
+      var r = scene.getBoundingClientRect();
+      var total = r.height - window.innerHeight;
+      if(total <= 0) return;
+      var p = Math.min(1, Math.max(0, -r.top / total));
+      renderStage(Math.min(STAGES.length-1, Math.floor(p * STAGES.length)));
+    });
+  }
+
+  /* счётчики */
+  watch([].slice.call(document.querySelectorAll("[data-count]")), function(el){
+    var target = Number(el.getAttribute("data-count"));
+    var suf = el.getAttribute("data-suf") || "";
+    if(reduce){ el.textContent = target + suf; return; }
+    var t0 = null;
+    (function step(t){
+      if(!t0) t0 = t;
+      var p = Math.min(1, (t - t0) / 1500);
+      el.textContent = Math.round(target * (1 - Math.pow(1 - p, 3))) + suf;
+      if(p < 1) raf(step);
+    })(0);
+  }, {threshold:.5});
+
+  /* наклон + магнит */
+  if(!reduce && window.matchMedia("(hover:hover)").matches){
+    [].slice.call(document.querySelectorAll("[data-tilt]")).forEach(function(el){
+      el.addEventListener("pointermove", function(e){
+        var r = el.getBoundingClientRect();
+        var x = (e.clientX - r.left) / r.width - .5;
+        var y = (e.clientY - r.top) / r.height - .5;
+        el.style.transition = "transform .12s linear";
+        el.style.transform = "perspective(900px) rotateX(" + (-y*4).toFixed(2) + "deg) rotateY(" + (x*5).toFixed(2) + "deg) translateY(-4px)";
+      });
+      el.addEventListener("pointerleave", function(){
+        el.style.transition = "transform .5s cubic-bezier(.2,.8,.3,1)";
+        el.style.transform = "";
+      });
+    });
+    [].slice.call(document.querySelectorAll(".magnet")).forEach(function(btn){
+      btn.addEventListener("pointermove", function(e){
+        var r = btn.getBoundingClientRect();
+        btn.style.transform = "translate(" + ((e.clientX - r.left - r.width/2)*.14).toFixed(1) + "px," +
+                                             ((e.clientY - r.top - r.height/2)*.24).toFixed(1) + "px)";
+      });
+      btn.addEventListener("pointerleave", function(){
+        btn.style.transition = "transform .45s cubic-bezier(.2,.9,.25,1)";
+        btn.style.transform = "";
+        setTimeout(function(){ btn.style.transition = ""; }, 460);
+      });
+    });
+  }
+
+  document.addEventListener("click", function(e){
+    var a = e.target.closest('a[href^="#"]');
+    if(!a) return;
+    var t = document.querySelector(a.getAttribute("href"));
+    if(!t) return;
+    e.preventDefault();
+    t.scrollIntoView({behavior: reduce ? "auto" : "smooth", block:"start"});
+  });
+
+  onScroll();
+})();
+</script>
+
+</body>
+</html>

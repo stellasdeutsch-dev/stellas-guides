@@ -1,0 +1,1301 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>SATZBAU: German word order</title>
+<meta name="description" content="Why the German verb sits in second place, where the prefix flies off to, and what the sentence bracket is. With trainers and audio.">
+<link rel="icon" href="assets/favicon.png">
+<meta name="theme-color" content="#0B0B0C">
+<meta property="og:type" content="website">
+<meta property="og:title" content="SATZBAU: German word order">
+<meta property="og:description" content="Verb in second place, the sentence bracket, separable prefixes and TeKaMoLo. A guide with trainers.">
+<meta property="og:image" content="assets/logo.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+<style>
+/* ============ RESET ============ */
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html{-webkit-text-size-adjust:100%}
+img,video{display:block;max-width:100%;height:auto}
+button{font:inherit;color:inherit;background:none;border:none;cursor:pointer}
+a{color:inherit;text-decoration:none}
+ul{list-style:none}
+
+/* ============ TOKENS ============ */
+:root{
+  --yellow:#F3FF26;
+  --yellow-soft:#FBFF9E;
+  --pink:#FFAED6;
+  --pink-deep:#FF7FBE;
+  --pink-soft:#FFD9EC;
+  --peri:#AEC6F8;
+  --peri-soft:#D6E3FC;
+  --mint:#9FE8C4;
+  --mint-soft:#D6F6E6;
+  --ink:#0B0B0C;
+  --ink-2:#3A3A3D;
+  --gray:#8C8C93;
+  --paper:#FFFFFF;
+  --night:#131318;
+  --r-lg:40px;
+  --r-xl:56px;
+  --pad:20px;
+  --maxw:1240px;
+  --ease:cubic-bezier(.16,1,.3,1);
+}
+@media (min-width:768px){:root{--pad:40px;--r-lg:52px;--r-xl:72px}}
+
+body{
+  background:var(--paper);color:var(--ink);
+  font-family:'Inter',-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif;
+  font-size:16px;line-height:1.5;-webkit-font-smoothing:antialiased;overflow-x:hidden;
+}
+.wrap{position:relative;z-index:2;width:100%;max-width:var(--maxw);margin:0 auto;padding-inline:var(--pad)}
+.disp{font-family:'Anton',Impact,'Arial Narrow',sans-serif;font-weight:400;
+  text-transform:uppercase;line-height:.98;letter-spacing:-.01em}
+.mono-label{font-size:11px;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:var(--gray)}
+.sec{position:relative;padding-block:72px}
+@media (min-width:768px){.sec{padding-block:120px}}
+
+/* ============ REVEAL ============ */
+.rv{opacity:0;transform:translateY(28px);transition:opacity .8s var(--ease),transform .8s var(--ease)}
+.rv.in{opacity:1;transform:none}
+.rv-s{opacity:0;transform:translateY(20px) scale(.97);transition:opacity .7s var(--ease),transform .7s var(--ease)}
+.rv-s.in{opacity:1;transform:none}
+@media (prefers-reduced-motion:reduce){
+  .rv,.rv-s{opacity:1!important;transform:none!important;transition:none!important}
+  *{animation-duration:.001ms!important;animation-iteration-count:1!important}
+}
+html.nofx .rv,html.nofx .rv-s,html.nofx .tok,html.nofx .rline{
+  opacity:1!important;transform:none!important;transition:none!important}
+
+/* ============ NAV ============ */
+.prog{position:fixed;top:0;left:0;height:4px;width:0;z-index:120;
+  background:linear-gradient(90deg,var(--pink),var(--yellow));border-radius:0 4px 4px 0;
+  transition:width .12s linear}
+.nav{position:fixed;inset:12px 12px auto 12px;z-index:90;display:flex;align-items:center;
+  justify-content:space-between;gap:12px;padding:10px 12px 10px 16px;
+  background:rgba(255,255,255,.72);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);
+  border-radius:999px;box-shadow:0 6px 30px rgba(11,11,12,.10);
+  transition:transform .4s var(--ease),opacity .4s var(--ease)}
+.nav.hide{transform:translateY(-140%);opacity:0}
+.brand{display:flex;align-items:center;gap:9px}
+.brand img{width:24px;height:24px}
+.brand .wm{font-family:'Anton',sans-serif;font-size:17px;text-transform:uppercase}
+.brand .wm i{font-style:normal;background:var(--yellow);padding:1px 5px 2px;border-radius:6px;margin-left:2px}
+.nav-links{display:none;gap:26px;font-size:14px;font-weight:600}
+.nav-links a{opacity:.65;transition:opacity .2s}
+.nav-links a:hover{opacity:1}
+.nav-cta{background:var(--ink);color:#fff;font-size:13px;font-weight:700;padding:11px 18px;
+  border-radius:999px;white-space:nowrap;transition:transform .25s var(--ease)}
+.nav-cta:hover{transform:translateY(-2px)}
+@media (min-width:900px){
+  .nav{inset:18px 24px auto 24px;padding:12px 14px 12px 22px}
+  .nav-links{display:flex}.brand .wm{font-size:20px}.brand img{width:28px;height:28px}
+}
+
+/* ============ HERO (ночной) ============ */
+.hero{position:relative;min-height:100svh;display:flex;flex-direction:column;
+  justify-content:space-between;padding:104px 0 0;overflow:hidden;
+  background:radial-gradient(120% 80% at 78% 22%,#2A2438 0%,#141419 46%,#0B0B0C 100%)}
+.hero::after{content:"";position:absolute;left:0;right:0;bottom:0;height:120px;
+  background:linear-gradient(180deg,rgba(11,11,12,0),#fff);z-index:2}
+.hero-inner{position:relative;z-index:3;width:100%;max-width:var(--maxw);margin:0 auto;padding:0 var(--pad)}
+.hero-wm{font-family:'Anton',sans-serif;text-transform:uppercase;
+  font-size:clamp(62px,20vw,250px);line-height:.9;letter-spacing:-.02em;color:#fff;
+  display:flex;flex-wrap:wrap;gap:0 .04em}
+.hero-wm span{display:inline-block;transform:translateY(110%);opacity:0;animation:rise .95s var(--ease) forwards}
+.hero-wm .y{color:var(--yellow)}
+@keyframes rise{to{transform:none;opacity:1}}
+.hero-sub{margin-top:20px;max-width:540px;color:#D6D6DE;font-size:16.5px;line-height:1.5;font-weight:500}
+.hero-sub b{font-weight:800;color:#fff}
+.hero-actions{margin-top:24px;display:flex;flex-wrap:wrap;gap:10px}
+.hero-actions .btn{flex:1 1 auto;min-width:150px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;padding:18px 34px;
+  border-radius:999px;font-weight:800;font-size:16px;
+  transition:transform .3s var(--ease),box-shadow .3s var(--ease)}
+.btn:hover{transform:translateY(-3px)}
+.btn-y{background:var(--yellow);color:var(--ink);box-shadow:0 10px 34px rgba(190,210,0,.35)}
+.btn-k{background:var(--ink);color:#fff}
+.btn-w{background:#fff;color:var(--ink)}
+.btn-ghost{background:rgba(255,255,255,.08);color:#fff;border:2px solid rgba(255,255,255,.35)}
+.btn-ghost:hover{background:rgba(255,255,255,.16)}
+.btn-lg{padding:22px 40px;font-size:18px;width:100%}
+@media (min-width:560px){.btn-lg{width:auto}}
+.hero-stats{margin-top:26px;display:grid;grid-template-columns:repeat(3,1fr);gap:6px;
+  background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.12);
+  border-radius:26px;padding:16px 14px}
+.hero-stats div{text-align:center;color:#fff}
+.hero-stats b{display:block;font-family:'Anton',sans-serif;font-size:clamp(26px,7vw,40px);line-height:1;color:var(--yellow)}
+.hero-stats span{display:block;font-size:10.5px;font-weight:700;color:#9A9AA6;line-height:1.25;margin-top:4px}
+.crane{position:absolute;right:-12vw;top:44vh;font-size:clamp(190px,56vw,430px);line-height:1;
+  z-index:1;filter:drop-shadow(0 30px 60px rgba(0,0,0,.6));opacity:.95;
+  animation:bob 7s ease-in-out infinite;pointer-events:none}
+@keyframes bob{0%,100%{transform:translateY(0) rotate(-3deg)}50%{transform:translateY(-24px) rotate(2deg)}}
+.spark{position:absolute;border-radius:50%;z-index:1;filter:blur(38px);opacity:.5}
+.s1{width:220px;height:220px;background:var(--pink-deep);left:-8%;top:26%}
+.s2{width:180px;height:180px;background:#6E5BE8;left:66%;top:8%}
+.scroll-cue{position:relative;z-index:4;margin:0 auto;display:flex;flex-direction:column;
+  align-items:center;gap:8px;padding:22px 0;font-size:11px;font-weight:800;
+  letter-spacing:.14em;text-transform:uppercase;color:var(--ink)}
+.scroll-cue i{display:grid;place-items:center;width:42px;height:42px;border-radius:50%;
+  background:var(--pink);font-style:normal;font-size:16px;animation:nudge 2s ease-in-out infinite}
+@keyframes nudge{0%,100%{transform:translateY(0)}50%{transform:translateY(6px)}}
+@media (min-width:900px){
+  .hero{padding-top:150px}
+  .hero-sub{font-size:20px;margin-top:26px}
+  .crane{right:2vw;top:22vh;font-size:clamp(260px,28vw,460px)}
+  .hero-stats{margin-top:40px;display:flex;gap:44px;background:none;border:0;padding:0}
+  .hero-stats div{text-align:left}
+  .hero-stats b{font-size:44px}
+  .hero-stats span{font-size:12px}
+  .hero-actions .btn{flex:0 0 auto}
+}
+
+/* ============ TYPO ============ */
+.kicker{font-family:'Anton',sans-serif;text-transform:uppercase;color:var(--peri);
+  font-size:clamp(34px,9.4vw,86px);line-height:1}
+.big-state{font-size:clamp(26px,6.4vw,52px);font-weight:800;line-height:1.14;letter-spacing:-.025em}
+.big-state em{font-style:normal;color:var(--pink-deep)}
+.big-state u{text-decoration:none;color:#8FA9E8}
+.lead{font-size:17px;line-height:1.6;color:var(--ink-2);max-width:62ch}
+.lead p+p{margin-top:16px}
+.lead b{color:var(--ink)}
+@media (min-width:768px){.lead{font-size:19px}}
+.story{font-size:19px;line-height:1.5;font-weight:600;max-width:22ch}
+.story p{margin-bottom:14px}
+@media (min-width:768px){.story{font-size:26px;max-width:26ch}}
+.sh{display:flex;align-items:baseline;gap:14px;margin-bottom:26px}
+.sh .n{font-family:'Anton',sans-serif;font-size:clamp(40px,12vw,92px);color:var(--peri);line-height:.9}
+.sh .t{font-size:clamp(22px,5.6vw,42px);font-weight:800;letter-spacing:-.03em;line-height:1.08}
+
+/* ============ БЛОКИ-ПОЛОСЫ ============ */
+.band{border-radius:var(--r-xl);padding:32px 22px;position:relative;overflow:hidden}
+@media (min-width:768px){.band{padding:56px 50px}}
+.band-y{background:var(--yellow)}
+.band-p{background:var(--pink)}
+.band-b{background:var(--peri)}
+.band-m{background:var(--mint)}
+.band-k{background:var(--ink);color:#fff}
+
+/* ============ КОНСТРУКТОР ПРЕДЛОЖЕНИЯ ============ */
+.builder{background:#F4F4F6;border-radius:var(--r-lg);padding:22px 18px 26px}
+.slots{display:flex;gap:6px;margin-bottom:12px;font-size:10px;font-weight:800;
+  letter-spacing:.1em;color:var(--gray);text-transform:uppercase}
+.slots span{flex:1;text-align:center}
+.slots .p2{color:var(--ink);background:var(--yellow);border-radius:8px;padding:3px 0}
+.sent{display:flex;flex-wrap:wrap;gap:8px;min-height:64px;align-items:center}
+.tok{
+  display:inline-flex;flex-direction:column;gap:1px;padding:11px 15px;border-radius:16px;
+  background:#fff;color:var(--ink);font-size:15px;font-weight:800;line-height:1.2;cursor:pointer;
+  box-shadow:0 3px 12px rgba(11,11,12,.08);
+  transition:transform .55s var(--ease),background .3s,box-shadow .25s,color .3s;
+}
+.tok i{font-style:normal;font-weight:600;font-size:11px;color:var(--gray)}
+#tekamolo .note b{color:var(--yellow)}
+.tok.verb{background:var(--yellow);box-shadow:0 6px 20px rgba(190,210,0,.45)}
+.tok.subj{background:var(--peri)}
+.tok.pref{background:var(--pink)}
+.tok.speaking{outline:3px solid #1E86D6;outline-offset:2px}
+.tok.tekamolo-te{background:var(--pink)}
+.tok.tekamolo-ka{background:var(--peri)}
+.tok.tekamolo-mo{background:var(--yellow)}
+.tok.tekamolo-lo{background:var(--mint)}
+.picker{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px}
+.pick{padding:11px 16px;border-radius:999px;background:#E6E6EA;font-size:13.5px;font-weight:700;
+  transition:.25s var(--ease)}
+.pick[aria-pressed="true"]{background:var(--ink);color:#fff}
+.note{margin-top:16px;font-size:13.5px;font-weight:600;color:var(--ink-2);line-height:1.5;min-height:42px}
+.note b{color:var(--ink)}
+@media (min-width:768px){.builder{padding:30px 30px 34px}.tok{font-size:17px;padding:13px 18px}}
+
+/* ============ РАМКА (Satzklammer) ============ */
+.klammer{position:relative;background:var(--night);color:#fff;border-radius:var(--r-lg);
+  padding:26px 18px 30px;overflow:hidden}
+.kl-wrap{position:relative}
+.kl-wrap::after{content:"";position:absolute;right:0;top:0;bottom:0;width:52px;
+  background:linear-gradient(90deg,rgba(19,19,24,0),var(--night));
+  pointer-events:none;opacity:0;transition:opacity .3s}
+.kl-wrap.more::after{opacity:1}
+.kl-hint{display:none;text-align:right;font-size:11px;font-weight:800;letter-spacing:.12em;
+  text-transform:uppercase;color:#6F6F7C;margin-top:10px}
+.kl-wrap.more .kl-hint{display:block}
+.kl-scroll{overflow-x:auto;scrollbar-width:none;margin-inline:-4px;padding-inline:4px;
+  scroll-behavior:smooth}
+.kl-scroll::-webkit-scrollbar{display:none}
+.kl-track{display:inline-flex;align-items:center;gap:6px;position:relative;
+  padding:38px 4px 2px;min-width:100%;justify-content:center}
+@media (min-width:520px){.kl-track{gap:8px}}
+.kl-arc{position:absolute;left:0;top:0;height:38px;pointer-events:none}
+.kl-arc path{fill:none;stroke:var(--yellow);stroke-width:3;stroke-linecap:round;
+  stroke-dasharray:var(--len);stroke-dashoffset:var(--len);
+  transition:stroke-dashoffset 1.1s var(--ease)}
+.klammer.in .kl-arc path{stroke-dashoffset:0}
+.kw{padding:9px 10px;border-radius:13px;font-size:13.5px;font-weight:800;background:#26262E;
+  white-space:nowrap;cursor:pointer}
+@media (min-width:520px){.kw{padding:10px 14px;font-size:15px;border-radius:14px}}
+.kw.b{background:var(--yellow);color:var(--ink);box-shadow:0 0 0 0 rgba(243,255,38,.6);
+  animation:pulseK 2.6s ease-in-out infinite}
+@keyframes pulseK{0%,100%{box-shadow:0 0 0 0 rgba(243,255,38,.5)}50%{box-shadow:0 0 0 10px rgba(243,255,38,0)}}
+.kl-mid{font-size:11px;font-weight:800;letter-spacing:.14em;text-transform:uppercase;
+  color:#7C7C8A;text-align:center;margin-top:16px}
+.kl-tabs{display:flex;gap:8px;overflow-x:auto;padding-bottom:6px;margin-bottom:20px;scrollbar-width:none}
+.kl-tabs::-webkit-scrollbar{display:none}
+.kl-tab{white-space:nowrap;padding:10px 16px;border-radius:999px;background:#26262E;color:#B9B9C4;
+  font-size:13px;font-weight:700;transition:.25s}
+.kl-tab[aria-selected="true"]{background:var(--yellow);color:var(--ink)}
+.kl-ru{text-align:center;font-size:14px;color:#9A9AA6;font-weight:600;margin-top:14px}
+
+/* ============ ОТДЕЛЯЕМАЯ ПРИСТАВКА ============ */
+.split{background:var(--pink-soft);border-radius:var(--r-lg);padding:26px 20px 30px;overflow:hidden}
+.split-stage{position:relative;min-height:190px;display:flex;flex-direction:column;
+  align-items:center;justify-content:center;gap:20px}
+.inf{display:flex;align-items:center;font-family:'Anton',sans-serif;font-size:clamp(30px,9vw,54px);
+  text-transform:lowercase;letter-spacing:.01em}
+.inf .pfx{background:var(--pink-deep);color:#fff;padding:2px 10px 4px;border-radius:12px}
+.inf .stem{padding:2px 4px 4px}
+.split.go .inf .pfx{animation:fly 1s var(--ease) forwards}
+@keyframes fly{
+  0%  {transform:none;opacity:1}
+  55% {transform:translate(calc(var(--dx,150px)*.55), calc(var(--dy,96px)*.3 - 26px)) rotate(-16deg) scale(.92)}
+  92% {transform:translate(var(--dx,150px),var(--dy,96px)) rotate(0deg) scale(1);opacity:1}
+  100%{transform:translate(var(--dx,150px),var(--dy,96px)) rotate(0deg) scale(1);opacity:0}
+}
+.split-out{display:flex;flex-wrap:nowrap;gap:6px;justify-content:center;align-items:center;
+  cursor:pointer;overflow-x:auto;scrollbar-width:none;max-width:100%;
+  opacity:0;transform:translateY(10px);transition:.6s var(--ease) .35s}
+.split-out::-webkit-scrollbar{display:none}
+.split.go .split-out{opacity:1;transform:none}
+.sw2{padding:8px 11px;border-radius:12px;background:#fff;font-size:13.5px;font-weight:800;white-space:nowrap}
+@media (min-width:520px){.sw2{padding:9px 13px;font-size:15px;border-radius:13px}}
+.sw2.hole{background:transparent;box-shadow:inset 0 0 0 2px rgba(255,126,190,.55);color:transparent;
+  transition:background .25s,color .25s,box-shadow .25s}
+.split.go .sw2.hole{background:var(--pink-deep);color:#fff;box-shadow:none;transition-delay:.88s}
+.split-ctl{display:flex;gap:10px;justify-content:center;margin-top:22px;flex-wrap:wrap}
+
+/* ============ СПИСОК ГЛАГОЛОВ ============ */
+.vgrid{display:grid;gap:10px;grid-template-columns:1fr}
+@media (min-width:600px){.vgrid{grid-template-columns:1fr 1fr}}
+@media (min-width:1000px){.vgrid{grid-template-columns:repeat(3,1fr)}}
+.vcard{display:flex;align-items:center;gap:12px;padding:14px 16px;border-radius:20px;
+  background:#F4F4F6;text-align:left;width:100%;transition:transform .3s var(--ease)}
+.vcard:hover{transform:translateY(-3px)}
+.vcard .ic{font-size:22px;flex:0 0 auto}
+.vcard .tx{flex:1;min-width:0}
+.vcard .de{display:block;font-size:15.5px;font-weight:800;line-height:1.25}
+.vcard .de mark{background:var(--pink);border-radius:5px;padding:0 3px;color:inherit}
+.vcard .ru{display:block;font-size:12.5px;font-weight:600;color:var(--gray);margin-top:2px}
+.vcard.no .de mark{background:var(--peri)}
+
+/* ============ ОШИБКИ ============ */
+.errs{display:grid;gap:12px}
+.err{border-radius:26px;padding:20px 22px;background:#F4F4F6}
+.err .bad,.err .good{display:flex;align-items:flex-start;gap:10px;font-size:15px;font-weight:700;line-height:1.4}
+.err .bad{color:#C2334D;margin-bottom:8px}
+.err .good{color:#1B7A4B}
+.err .mark{flex:0 0 auto;font-size:15px}
+.err .why{margin-top:12px;font-size:13.5px;color:var(--ink-2);font-weight:600;line-height:1.5}
+
+/* ============ ЛЕНТА / МАРКИ ============ */
+.mq{overflow:hidden;padding:18px 0;background:var(--ink);color:#fff}
+.mq-in{display:flex;align-items:center;width:max-content;animation:slide 34s linear infinite}
+.mq span{font-family:'Anton',sans-serif;font-size:clamp(26px,6.4vw,50px);line-height:1.08;
+  text-transform:uppercase;padding:0 20px;white-space:nowrap;display:block}
+.mq span:nth-child(even){color:var(--yellow)}
+@keyframes slide{to{transform:translateX(-50%)}}
+
+/* ============ РЯДЫ ============ */
+.rows{display:grid;gap:12px}
+.row{border-radius:var(--r-lg);padding:26px 22px;background:#F4F4F6;display:grid;gap:10px}
+.row .rhead{display:flex;align-items:center;gap:16px}
+.ibadge{width:56px;height:56px;border-radius:20px;display:grid;place-items:center;font-size:26px;
+  background:rgba(255,255,255,.6);flex:0 0 auto;box-shadow:inset 0 0 0 1px rgba(11,11,12,.06);
+  transition:transform .5s var(--ease)}
+.row:hover .ibadge{transform:rotate(-8deg) scale(1.06)}
+.row .rt{font-size:20px;font-weight:800;letter-spacing:-.02em;line-height:1.15}
+.row .rd{font-size:14px;line-height:1.55;color:var(--ink-2)}
+.row .rd b{color:var(--ink)}
+.row-b{background:var(--peri)}.row-p{background:var(--pink)}
+.row-y{background:var(--yellow)}.row-m{background:var(--mint)}.row-w{background:#F4F4F6}
+@media (min-width:820px){
+  .row{grid-template-columns:minmax(220px,.9fr) 1.4fr;gap:34px;align-items:start;padding:34px 40px}
+  .row .rhead{flex-direction:column;align-items:flex-start;gap:16px}
+  .row .rt{font-size:26px}.row .rd{font-size:15px}
+}
+
+/* ============ СТАТИСТИКА ============ */
+.stats{display:grid;grid-template-columns:1fr 1fr;gap:26px 18px}
+@media (min-width:900px){.stats{grid-template-columns:repeat(4,1fr);gap:34px}}
+.stat b{font-family:'Anton',sans-serif;font-size:clamp(48px,13vw,86px);line-height:.85;display:block}
+.stat:nth-child(odd) b{color:var(--pink-deep)}
+.stat:nth-child(even) b{color:#8FA9E8}
+.stat .l{font-size:14px;font-weight:800;margin-top:8px}
+.stat .s{font-size:12.5px;color:var(--gray);font-weight:600}
+
+/* ============ КАРУСЕЛИ ============ */
+.shots,.revs{display:flex;align-items:flex-start;gap:14px;overflow-x:auto;
+  margin-inline:calc(var(--pad)*-1);padding-inline:var(--pad);padding-bottom:18px;
+  scroll-snap-type:x mandatory;scrollbar-width:none}
+.shots::-webkit-scrollbar,.revs::-webkit-scrollbar{display:none}
+.shot{flex:0 0 82%;max-width:520px;scroll-snap-align:center;border-radius:26px;overflow:hidden;
+  background:#fff;box-shadow:0 14px 44px rgba(11,11,12,.13)}
+.shot .cap{padding:14px 18px 16px;font-size:13px;font-weight:700}
+.shot .cap i{display:block;font-style:normal;font-weight:600;color:var(--gray);font-size:12px;margin-top:3px}
+.rev{flex:0 0 84%;max-width:430px;scroll-snap-align:center;border-radius:24px;overflow:hidden;
+  background:#1E1E22;box-shadow:0 10px 32px rgba(11,11,12,.16)}
+@media (min-width:768px){.shot{flex:0 0 46%}.rev{flex:0 0 44%}}
+@media (min-width:1200px){.shot{flex:0 0 38%}.rev{flex:0 0 30%}}
+
+/* ============ FAQ ============ */
+.faq{border-radius:var(--r-xl);background:#fff;padding:6px 0}
+.q{border-radius:var(--r-lg);padding:22px;width:100%;text-align:left;display:flex;gap:16px;
+  align-items:flex-start;transition:background .35s var(--ease)}
+.q .num{font-family:'Anton',sans-serif;font-size:34px;color:var(--peri);line-height:.9;flex:0 0 auto;transition:color .3s}
+.q .qt{flex:1;font-size:17px;font-weight:800;letter-spacing:-.02em;line-height:1.25}
+.q .pm{flex:0 0 auto;font-size:26px;font-weight:300;line-height:1;color:#7E9BE0;transition:transform .35s var(--ease)}
+.qi{max-height:0;overflow:hidden;transition:max-height .5s var(--ease)}
+.qi p{padding:0 22px 24px;font-size:15px;line-height:1.6;color:var(--ink-2)}
+.qw.open{background:var(--pink);border-radius:var(--r-lg)}
+.qw.open .q{background:var(--pink)}
+.qw.open .q .num{color:#fff}
+.qw.open .q .pm{transform:rotate(45deg);color:var(--ink)}
+.qw.open .qi{max-height:340px}
+.qw.open .qi p{color:var(--ink)}
+@media (min-width:768px){.q{padding:26px 34px;gap:26px}.q .qt{font-size:21px}.q .num{font-size:46px}
+  .qi p{padding:0 34px 30px 100px;font-size:16px}}
+
+/* ============ ЦЕНА ============ */
+.price-grid{display:grid;gap:14px;margin-top:26px}
+@media (min-width:820px){.price-grid{grid-template-columns:1fr 1fr 1.25fr}}
+.pc{border-radius:34px;padding:26px 24px;display:flex;flex-direction:column;gap:8px;background:#F4F4F6}
+.pc .lvl{font-family:'Anton',sans-serif;font-size:30px;text-transform:uppercase}
+.pc .amt{font-family:'Anton',sans-serif;font-size:52px;line-height:.9}
+.pc .note2{font-size:13px;color:var(--ink-2);font-weight:600}
+.pc.best{background:var(--yellow);position:relative}
+.pc.best .tagx{position:absolute;top:-12px;right:20px;background:var(--ink);color:#fff;font-size:11px;
+  font-weight:800;letter-spacing:.1em;text-transform:uppercase;padding:8px 14px;border-radius:999px}
+.pc .old{text-decoration:line-through;opacity:.45;font-family:'Inter';font-size:20px;font-weight:800;margin-left:8px}
+.pc ul{margin-top:8px;display:grid;gap:6px}
+.pc li{font-size:13.5px;font-weight:600;padding-left:20px;position:relative}
+.pc li::before{content:"→";position:absolute;left:0;opacity:.55}
+
+/* ============ ПОДВАЛ ============ */
+.foot{background:var(--peri);border-radius:var(--r-xl) var(--r-xl) 0 0;margin-top:60px;padding:38px 0 0;overflow:hidden}
+.foot-top{display:grid;gap:22px}
+@media (min-width:820px){.foot-top{grid-template-columns:1fr 1fr;align-items:start}}
+.foot .big{display:block;font-size:22px;font-weight:800;color:var(--ink);letter-spacing:-.02em;word-break:break-word}
+.foot .fl{display:flex;flex-wrap:wrap;gap:14px 26px;font-size:14px;font-weight:700}
+.foot-wm{font-family:'Anton',sans-serif;text-transform:uppercase;color:#fff;
+  font-size:clamp(56px,19vw,220px);line-height:.9;letter-spacing:-.02em;margin-top:26px;padding-bottom:10px}
+.foot-wm i{font-style:normal;color:var(--yellow)}
+.foot-legal{font-size:12px;color:rgba(11,11,12,.55);font-weight:600;padding-bottom:22px}
+
+/* ============ TTS ============ */
+.sayable{cursor:pointer}
+.spk{width:36px;height:36px;border-radius:50%;display:grid;place-items:center;flex:0 0 auto;
+  background:rgba(11,11,12,.08);font-size:15px;transition:transform .25s var(--ease),background .25s}
+.spk:hover{background:rgba(11,11,12,.16);transform:scale(1.08)}
+.spk.speaking{background:var(--ink);color:#fff}
+.fab{position:fixed;left:12px;bottom:74px;z-index:85;display:flex;align-items:center;gap:8px;
+  padding:11px 16px 11px 13px;border-radius:999px;background:#fff;color:var(--ink);
+  font-size:13px;font-weight:800;box-shadow:0 10px 30px rgba(11,11,12,.22);
+  transform:translateY(calc(100% + 90px));opacity:0;pointer-events:none;
+  transition:transform .5s var(--ease),opacity .3s}
+.fab.show{transform:none;opacity:1;pointer-events:auto}
+.fab .nm{max-width:104px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-weight:600;color:var(--gray)}
+@media (min-width:900px){.fab{left:24px;bottom:24px}}
+.sheet-bg{position:fixed;inset:0;z-index:100;background:rgba(11,11,12,.5);opacity:0;
+  pointer-events:none;transition:opacity .3s}
+.sheet-bg.open{opacity:1;pointer-events:auto}
+.sheet{position:fixed;left:0;right:0;bottom:0;z-index:101;max-height:82svh;overflow:auto;
+  background:#fff;border-radius:30px 30px 0 0;padding:10px 20px calc(24px + env(safe-area-inset-bottom));
+  transform:translateY(101%);transition:transform .4s var(--ease)}
+.sheet.open{transform:none}
+@media (min-width:720px){
+  .sheet{left:auto;right:24px;bottom:24px;width:400px;border-radius:28px;max-height:74svh;
+    transform:translateY(calc(100% + 40px))}
+  .sheet.open{transform:none}
+}
+.sheet .grab{width:44px;height:5px;border-radius:3px;background:#DDD;margin:6px auto 16px}
+.sheet h3{font-size:20px;font-weight:800;letter-spacing:-.02em;margin-bottom:4px}
+.sheet .hint2{font-size:13px;color:var(--gray);font-weight:600;margin-bottom:18px}
+.sheet .close{position:absolute;top:16px;right:18px;font-size:24px;line-height:1;color:var(--gray)}
+.vlist{display:grid;gap:8px;margin-bottom:20px}
+.vopt{display:flex;align-items:center;gap:12px;padding:13px 15px;border-radius:18px;background:#F4F4F6;
+  text-align:left;width:100%;transition:background .2s}
+.vopt[aria-checked="true"]{background:var(--yellow)}
+.vopt .tick{width:20px;height:20px;border-radius:50%;flex:0 0 auto;
+  box-shadow:inset 0 0 0 2px rgba(11,11,12,.25);display:grid;place-items:center;font-size:11px}
+.vopt[aria-checked="true"] .tick{background:var(--ink);color:var(--yellow);box-shadow:none}
+.vopt .vn{flex:1;font-size:14.5px;font-weight:700;line-height:1.25}
+.vopt .vl{display:block;font-size:11.5px;font-weight:600;color:var(--gray);margin-top:2px}
+.vopt .play{font-size:16px;opacity:.5}
+.srow{display:flex;align-items:center;gap:14px;margin-bottom:18px}
+.srow label{font-size:13px;font-weight:800}
+.srow input[type=range]{flex:1;accent-color:#1E86D6}
+.srow output{font-size:13px;font-weight:700;color:var(--gray);min-width:38px;text-align:right;
+  font-variant-numeric:tabular-nums}
+.sw{display:flex;align-items:center;justify-content:space-between;gap:14px;padding:14px 16px;
+  border-radius:18px;background:#F4F4F6;margin-bottom:14px}
+.sw .lb{font-size:14px;font-weight:700}
+.sw .lb i{display:block;font-style:normal;font-size:12px;font-weight:600;color:var(--gray);margin-top:2px}
+.tgl{width:50px;height:30px;border-radius:999px;background:#D2D2D8;position:relative;flex:0 0 auto;transition:background .25s}
+.tgl::after{content:"";position:absolute;top:3px;left:3px;width:24px;height:24px;border-radius:50%;
+  background:#fff;transition:transform .25s var(--ease);box-shadow:0 2px 6px rgba(0,0,0,.2)}
+.tgl[aria-checked="true"]{background:#1E86D6}
+.tgl[aria-checked="true"]::after{transform:translateX(20px)}
+.novoice{padding:16px;border-radius:18px;background:var(--pink-soft);font-size:13.5px;line-height:1.5;font-weight:600}
+
+/* фокус */
+:where(button,a,input,[tabindex]):focus-visible{outline:3px solid #1E86D6;outline-offset:3px}
+
+/* липкая CTA */
+.sticky{position:fixed;left:12px;right:12px;bottom:12px;z-index:80;display:flex;gap:10px;
+  align-items:center;justify-content:space-between;background:var(--ink);color:#fff;
+  border-radius:999px;padding:10px 10px 10px 20px;box-shadow:0 12px 36px rgba(11,11,12,.3);
+  transform:translateY(140%);transition:transform .5s var(--ease)}
+.sticky.show{transform:none}
+.sticky .st{font-size:13px;font-weight:700;line-height:1.2}
+.sticky .st i{font-style:normal;display:block;font-size:11px;opacity:.6;font-weight:600}
+.sticky a{background:var(--yellow);color:var(--ink);font-size:13px;font-weight:800;
+  padding:13px 20px;border-radius:999px;white-space:nowrap}
+@media (min-width:900px){.sticky{display:none}}
+
+.floaters{position:absolute;inset:0;pointer-events:none;overflow:hidden;z-index:0}
+.fl{position:absolute;font-size:clamp(38px,10vw,72px);opacity:.14;animation:bob 9s ease-in-out infinite}
+</style>
+</head>
+<body>
+<div class="prog" id="prog"></div>
+
+<nav class="nav" id="nav">
+  <a class="brand" href="#top">
+    <img src="assets/logo.png" alt="">
+    <span class="wm">SATZ<i>BAU</i></span>
+  </a>
+  <ul class="nav-links">
+    <li><a href="#pos2">Position 2</a></li>
+    <li><a href="#klammer">Bracket</a></li>
+    <li><a href="#trennbar">Prefixes</a></li>
+    <li><a href="#nebensatz">Nebensatz</a></li>
+  </ul>
+  <a class="nav-cta" href="#cheat">Cheat sheet</a>
+</nav>
+
+<!-- ================= HERO ================= -->
+<header class="hero" id="top">
+  <span class="spark s1"></span><span class="spark s2"></span>
+  <div class="crane" aria-hidden="true">🏗️</div>
+  <div class="hero-inner">
+    <h1 class="hero-wm" id="heroWm" aria-label="Satzbau"></h1>
+    <p class="hero-sub">German word order. Why the verb is always in second place, where the prefix flies off to, and what bracket clamps half the sentence. <b>Seven rules, and Germans will stop asking you to repeat yourself.</b></p>
+    <div class="hero-actions">
+      <a class="btn btn-y" href="#hook">Let's go</a> <a class="btn btn-ghost" href="#cheat">Straight to the cheat sheet</a>
+    </div>
+    <div class="hero-stats">
+      <div><b>7</b><span>word order rules</span></div>
+      <div><b>5</b><span>live trainers</span></div>
+      <div><b>0</b><span>tables to memorize</span></div>
+    </div>
+  </div>
+  <div class="scroll-cue"><span>Scroll</span><i>↓</i></div>
+</header>
+
+<!-- ================= 01 ХУК ================= -->
+<section class="sec" id="hook">
+  <div class="floaters" aria-hidden="true">
+    <span class="fl" style="left:80%;top:10%">🧱</span>
+    <span class="fl" style="left:5%;top:70%;animation-delay:-3s">🔩</span>
+  </div>
+  <div class="wrap">
+    <div class="story rv">
+      <p>For my first year I spoke German words in English order.</p>
+      <p>The words were right. Every single one.</p>
+      <p>And Germans still made a face like I was reading them a spell.</p>
+    </div>
+    <div style="height:26px"></div>
+    <p class="lead rv">
+      Then one colleague couldn't take it anymore and said it straight: <b>“Your words I understand. Your sentence, no.”</b> That was the first time it hit me that German words don't just stand next to each other. They stand in their places.
+    </p>
+    <div style="height:34px"></div>
+    <h2 class="big-state rv">English word order is built around the <u>subject</u>. German word order is built around the <em>verb</em>.</h2>
+    <div style="height:22px"></div>
+    <p class="lead rv">
+      “Yesterday I bought bread”: in English you put “yesterday” up front and nothing else moves. In German one swap turns a statement into a question, and another simply breaks it. The good news: there are only a few rules, and they're ironclad.
+    </p>
+  </div>
+</section>
+
+<div class="mq" aria-hidden="true"><div class="mq-in" id="mq1"></div></div>
+
+<!-- ================= 02 ПОЗИЦИЯ 2 ================= -->
+<section class="sec" id="pos2">
+  <div class="wrap">
+    <div class="sh rv"><span class="n">01</span><span class="t">The verb is nailed to second place</span></div>
+    <p class="lead rv">
+      This is the main rule of the German sentence. In a normal statement <b>the conjugated verb is always second</b>. Not the second word, the second <i>place</i>. One place can hold a whole group of words.
+    </p>
+    <div style="height:14px"></div>
+    <p class="lead rv" style="font-size:15px">
+      <b>🔊 Tap any German word to hear how it sounds.</b> Change the voice with the button at the bottom.
+    </p>
+    <div style="height:26px"></div>
+
+    <div class="builder rv-s">
+      <div class="slots" aria-hidden="true">
+        <span>place 1</span><span class="p2">2: the verb</span><span>the rest</span>
+      </div>
+      <div class="sent" id="sent1"></div>
+      <p class="note" id="note1"></p>
+      <div class="picker" id="pick1"></div>
+    </div>
+
+    <div style="height:26px"></div>
+    <div class="band band-y rv-s">
+      <p class="mono-label" style="color:rgba(11,11,12,.55)">What just happened</p>
+      <div style="height:10px"></div>
+      <p style="font-size:17px;font-weight:700;line-height:1.5">
+        You moved everything around, and <b>fahre</b> never budged. When something other than the subject takes first place, the subject doesn't disappear. It just hops to the right, behind the verb. This is called <b>inversion</b>, and it's not an exception. It follows from the very same rule.
+      </p>
+    </div>
+  </div>
+</section>
+
+<!-- ================= 03 РАМКА ================= -->
+<section class="sec" id="klammer" style="background:#FAFAFB">
+  <div class="wrap">
+    <div class="sh rv"><span class="n">02</span><span class="t">The bracket: Satzklammer</span></div>
+    <p class="lead rv">
+      As soon as a second verb piece shows up (a participle, an infinitive, a prefix), it moves to the very end. Everything else goes in between. You get a bracket, and Germans hold it in their heads until the last word.
+    </p>
+    <div style="height:26px"></div>
+
+    <div class="klammer rv-s" id="klammer">
+      <div class="kl-tabs" role="tablist" id="klTabs"></div>
+      <div class="kl-wrap" id="klWrap">
+      <div class="kl-scroll" id="klScroll">
+        <div class="kl-track" id="klRow">
+          <svg class="kl-arc" id="klArc" viewBox="0 0 400 38" preserveAspectRatio="none" aria-hidden="true">
+            <path d="M 40 34 C 40 6, 360 6, 360 34"></path>
+          </svg>
+        </div>
+      </div>
+      <p class="kl-hint">scroll right to the end of the bracket →</p>
+      </div>
+      <p class="kl-mid">inside the bracket: everything else</p>
+      <p class="kl-ru" id="klRu"></p>
+    </div>
+
+    <div style="height:22px"></div>
+    <div class="band band-p rv-s">
+      <p style="font-size:17px;font-weight:700;line-height:1.5">
+        That's why it's pointless to interrupt a German mid-sentence. The meaning hangs on the last word. <b>“Ich habe den Kuchen nicht…”</b> And until the very end you have no idea what he didn't do to that cake: eat it, bake it or throw it out.
+      </p>
+    </div>
+  </div>
+</section>
+
+<!-- ================= 04 ПРИСТАВКИ ================= -->
+<section class="sec" id="trennbar">
+  <div class="wrap">
+    <div class="sh rv"><span class="n">03</span><span class="t">The prefix that flies away</span></div>
+    <p class="lead rv">
+      It feels like half of all German verbs have a detachable prefix. In the dictionary the verb looks whole, but in a sentence it falls apart: the stem stays in second place, the prefix flies to the end. Press the button and watch.
+    </p>
+    <div style="height:26px"></div>
+
+    <div class="split rv-s" id="split">
+      <div class="split-stage">
+        <div class="inf" id="infWord"></div>
+        <div class="split-out" id="splitOut"></div>
+      </div>
+      <div class="split-ctl">
+        <button class="btn btn-k" id="splitGo" type="button">Split it</button>
+        <button class="btn btn-w" id="splitNext" type="button">Another verb</button>
+      </div>
+      <p class="note" id="splitRu" style="text-align:center"></p>
+    </div>
+
+    <div style="height:30px"></div>
+    <p class="mono-label rv">Separable: stressed prefixes</p>
+    <div style="height:12px"></div>
+    <div class="vgrid" id="vTrenn"></div>
+
+    <div style="height:26px"></div>
+    <p class="mono-label rv">Inseparable: there are eight, learn them once</p>
+    <div style="height:12px"></div>
+    <div class="vgrid" id="vUn"></div>
+
+    <div style="height:26px"></div>
+    <div class="band band-b rv-s">
+      <p style="font-size:17px;font-weight:700;line-height:1.5">
+        Test it by ear: if the stress falls on the prefix, it's separable (<b>ÁUF</b>stehen). If it falls on the stem, the prefix stays put (be<b>KÓM</b>men). Germans tell them apart by ear, and you'll learn to.
+      </p>
+    </div>
+  </div>
+</section>
+
+<!-- ================= 05 TEKAMOLO ================= -->
+<section class="sec" id="tekamolo" style="background:var(--night);color:#fff">
+  <div class="wrap">
+    <div class="sh rv"><span class="n" style="color:var(--yellow)">04</span><span class="t">TeKaMoLo: the adverbial line</span></div>
+    <p class="lead rv" style="color:#B9B9C2">
+      When a sentence has several adverbials, they line up: <b style="color:#fff">when → why → how → where to</b>. Germans don't study this rule, they hear it. Press “Put in order” and watch the cards take their places.
+    </p>
+    <div style="height:26px"></div>
+
+    <div class="builder rv-s" style="background:#1D1D24">
+      <div class="sent" id="sentTk"></div>
+      <p class="note" id="noteTk" style="color:#9A9AA6"></p>
+      <div class="picker">
+        <button class="pick" id="tkShuffle" type="button" style="background:#33333D;color:#fff">Shuffle</button>
+        <button class="pick" id="tkSort" type="button" style="background:var(--yellow);color:var(--ink)">Put in order</button>
+      </div>
+    </div>
+
+    <div style="height:26px"></div>
+    <div class="rows" id="tkRows"></div>
+  </div>
+</section>
+
+<!-- ================= 06 NEBENSATZ ================= -->
+<section class="sec" id="nebensatz">
+  <div class="wrap">
+    <div class="sh rv"><span class="n">05</span><span class="t">Subordinate clause: verb at the very end</span></div>
+    <p class="lead rv">
+      Along comes <b>weil</b>, <b>dass</b>, <b>wenn</b> or <b>ob</b>, and the verb moves to the very tail. Not second place, not the middle. The end. Tap a conjunction.
+    </p>
+    <div style="height:26px"></div>
+
+    <div class="builder rv-s">
+      <div class="sent" id="sentNb"></div>
+      <p class="note" id="noteNb"></p>
+      <div class="picker" id="pickNb"></div>
+    </div>
+
+    <div style="height:26px"></div>
+    <div class="band band-m rv-s">
+      <p class="mono-label" style="color:rgba(11,11,12,.55)">The comma is mandatory</p>
+      <div style="height:10px"></div>
+      <p style="font-size:17px;font-weight:700;line-height:1.5">
+        German <b>always</b> puts a comma before a subordinate clause. None of that English “if it feels like a pause.” There's a conjunction, there's a comma. That frees up your head: one thing less to decide.
+      </p>
+    </div>
+  </div>
+</section>
+
+<!-- ================= 07 ВОПРОСЫ ================= -->
+<section class="sec" id="fragen" style="background:#FAFAFB">
+  <div class="wrap">
+    <div class="sh rv"><span class="n">06</span><span class="t">A question is a verb shift</span></div>
+    <p class="lead rv">
+      To ask a question, German needs no extra words. No “do,” no “does.” It just moves the verb. Compare the three lines.
+    </p>
+    <div style="height:26px"></div>
+    <div class="rows" id="fragenRows"></div>
+  </div>
+</section>
+
+<!-- ================= 08 ОШИБКИ ================= -->
+<section class="sec" id="fehler">
+  <div class="wrap">
+    <div class="sh rv"><span class="n">07</span><span class="t">Mistakes that give you away</span></div>
+    <p class="lead rv">I've made all five myself. Some of them for years.</p>
+    <div style="height:26px"></div>
+    <div class="errs" id="errs"></div>
+  </div>
+</section>
+
+<!-- ================= 09 ШПАРГАЛКА ================= -->
+<section class="sec" id="cheat">
+  <div class="wrap">
+    <div class="band band-k rv-s">
+      <p class="mono-label" style="color:rgba(255,255,255,.5)">Cheat sheet</p>
+      <div style="height:18px"></div>
+      <ul style="display:grid;gap:14px;font-size:17px;font-weight:600;line-height:1.45">
+        <li><b style="color:var(--yellow)">Statement</b>: the conjugated verb is in second place. Always.</li>
+        <li><b style="color:var(--yellow)">Something else up front</b>: the subject goes right behind the verb.</li>
+        <li><b style="color:var(--yellow)">Second verb piece</b>: to the end. Participle, infinitive, prefix.</li>
+        <li><b style="color:var(--yellow)">Several adverbials</b>: when, why, how, where to.</li>
+        <li><b style="color:var(--yellow)">Conjunction weil / dass / wenn</b>: verb at the very tail, comma mandatory.</li>
+        <li><b style="color:var(--yellow)">Ja/Nein question</b>: verb in first place, and that's it.</li>
+      </ul>
+      <div style="height:30px"></div>
+      <p class="disp" style="font-size:clamp(26px,7vw,54px)">
+        Words are bricks.<br><span style="color:var(--yellow)">Order is the<br>load-bearing wall.</span>
+      </p>
+    </div>
+  </div>
+</section>
+
+<div class="mq" aria-hidden="true"><div class="mq-in" id="mq2"></div></div>
+
+<!-- ================= FOOTER ================= -->
+<footer class="foot">
+  <div class="wrap">
+    <div class="foot-top">
+      <div>
+        <span class="big">German for humans</span>
+        <div style="height:10px"></div>
+        <p style="font-size:14px;font-weight:600;color:rgba(11,11,12,.62)">German word order · level A1–B1</p>
+      </div>
+      <ul class="fl">
+        <li><a href="#pos2">Position 2</a></li>
+        <li><a href="#klammer">Bracket</a></li>
+        <li><a href="#trennbar">Prefixes</a></li>
+        <li><a href="#cheat">Cheat sheet</a></li>
+      </ul>
+    </div>
+    <div class="foot-wm">SATZ<i>BAU</i></div>
+    <p class="foot-legal">This guide is free. Take it and use it.</p>
+  </div>
+</footer>
+
+<button class="fab" id="fab" aria-haspopup="dialog">
+  <span class="ico" aria-hidden="true">🔊</span><span>Voice</span><span class="nm" id="fabName">…</span>
+</button>
+
+<div class="sheet-bg" id="sheetBg"></div>
+<div class="sheet" id="sheet" role="dialog" aria-modal="true" aria-labelledby="sheetTitle">
+  <div class="grab" aria-hidden="true"></div>
+  <button class="close" id="sheetClose" aria-label="Close">×</button>
+  <h3 id="sheetTitle">Word audio</h3>
+  <p class="hint2">Tap any German word or phrase on the page to hear how it sounds. You can choose the voice.</p>
+  <div id="voiceBox"></div>
+  <div class="srow">
+    <label for="rate">Speed</label>
+    <input type="range" id="rate" min="0.5" max="1.3" step="0.05" value="0.9">
+    <output id="rateOut">0.90×</output>
+  </div>
+  <div class="sw">
+    <span class="lb">Audio on tap<i>Turn it off if it bugs you</i></span>
+    <button class="tgl" id="ttsToggle" role="switch" aria-checked="true" aria-label="Audio on tap"></button>
+  </div>
+  <button class="btn btn-y btn-lg" id="testVoice" type="button">Test it: “Ich fahre nach Berlin”</button>
+</div>
+
+<script>
+const $ = (s,c=document)=>c.querySelector(s);
+const $$ = (s,c=document)=>[...c.querySelectorAll(s)];
+const esc = s=>String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
+const NOFX = /(?:\?|&)nofx\b/.test(location.search);
+if(NOFX) document.documentElement.classList.add('nofx');
+const reduce = NOFX || matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+/* ---------- вордмарк ---------- */
+(function(){
+  const el=$('#heroWm'); let i=0;
+  [['SATZ',''],['BAU','y']].forEach(([w,cls])=>{
+    const g=document.createElement('span');
+    g.style.display='inline-flex'; if(cls) g.className=cls;
+    [...w].forEach(ch=>{
+      const s=document.createElement('span');
+      s.textContent=ch; s.style.animationDelay=(0.05*i+0.15)+'s'; i++;
+      g.appendChild(s);
+    });
+    el.appendChild(g);
+  });
+})();
+
+/* ================= FLIP: плавная перестановка ================= */
+function flip(container, mutate){
+  if(reduce){ mutate(); return }
+  const kids = [...container.children];
+  const first = new Map(kids.map(k=>[k, k.getBoundingClientRect()]));
+  mutate();
+  [...container.children].forEach(k=>{
+    const f = first.get(k); if(!f) return;
+    const l = k.getBoundingClientRect();
+    const dx = f.left - l.left, dy = f.top - l.top;
+    if(!dx && !dy) return;
+    k.style.transition='none';
+    k.style.transform=`translate(${dx}px,${dy}px)`;
+    requestAnimationFrame(()=>{
+      k.style.transition='';
+      k.style.transform='';
+    });
+  });
+}
+function tokHTML(t){
+  return `<span class="tok ${t.cls||''} sayable" data-say="${esc(t.say||t.de)}" role="button" tabindex="0">${esc(t.de)}<i>${esc(t.ru)}</i></span>`;
+}
+function render(host, arr){ host.innerHTML = arr.map(tokHTML).join('') }
+
+/* ================= 01 ПОЗИЦИЯ 2 ================= */
+(function(){
+  const VERB = {de:'fahre', ru:'am going', cls:'verb'};
+  const SUBJ = {de:'ich', ru:'I', cls:'subj'};
+  const TIME = {de:'morgen', ru:'tomorrow'};
+  const MODE = {de:'mit dem Bus', ru:'by bus'};
+  const PLACE= {de:'nach Berlin', ru:'to Berlin'};
+
+  const VARIANTS = [
+    {label:'Ich', first:SUBJ, rest:[TIME,MODE,PLACE],
+     note:'Neutral order. Subject first, verb second, just like in the textbook.'},
+    {label:'Morgen', first:TIME, rest:[SUBJ,MODE,PLACE],
+     note:'Time stepped up front, and <b>ich</b> went straight behind the verb. The emphasis: <b>tomorrow</b>, not today.'},
+    {label:'Mit dem Bus', first:MODE, rest:[SUBJ,TIME,PLACE],
+     note:'Emphasis on how: <b>by bus</b>, not by car. Once again the verb didn\'t budge.'},
+    {label:'Nach Berlin', first:PLACE, rest:[SUBJ,TIME,MODE],
+     note:'Emphasis on the destination: <b>to Berlin</b>, not to Hamburg. Same rule.'}
+  ];
+
+  const sent=$('#sent1'), note=$('#note1'), pick=$('#pick1');
+  pick.innerHTML = VARIANTS.map((v,i)=>
+    `<button class="pick" type="button" data-i="${i}" aria-pressed="${i===0}">${esc(v.label)}…</button>`).join('');
+
+  function apply(i){
+    const v = VARIANTS[i];
+    const arr = [v.first, VERB, ...v.rest];
+    flip(sent, ()=>{ render(sent, arr) });
+    note.innerHTML = v.note;
+    $$('.pick',pick).forEach(b=>b.setAttribute('aria-pressed', +b.dataset.i===i));
+  }
+  $$('.pick',pick).forEach(b=>b.addEventListener('click',()=>apply(+b.dataset.i)));
+  apply(0);
+})();
+
+/* ================= 02 РАМКА ================= */
+(function(){
+  const CASES = [
+    {tab:'Perfekt', words:['Ich','habe','gestern','einen Film','gesehen'], b:[1,4],
+     ru:'I watched a movie yesterday. Bracket: habe … gesehen'},
+    {tab:'Modal', words:['Ich','muss','morgen','früh','aufstehen'], b:[1,4],
+     ru:'I have to get up early tomorrow. Bracket: muss … aufstehen'},
+    {tab:'Separable', words:['Ich','rufe','dich','heute Abend','an'], b:[1,4],
+     ru:'I\'ll call you tonight. Bracket: rufe … an'},
+    {tab:'Futur', words:['Wir','werden','im Sommer','nach Wien','fahren'], b:[1,4],
+     ru:'We\'ll go to Vienna in the summer. Bracket: werden … fahren'}
+  ];
+  const tabs=$('#klTabs'), row=$('#klRow'), ru=$('#klRu'), arc=$('#klArc');
+  tabs.innerHTML = CASES.map((c,i)=>
+    `<button class="kl-tab" role="tab" data-i="${i}" aria-selected="${i===0}">${esc(c.tab)}</button>`).join('');
+
+  function apply(i){
+    const c=CASES[i];
+    row.querySelectorAll('.kw').forEach(n=>n.remove());
+    c.words.forEach((w,j)=>{
+      const s=document.createElement('span');
+      s.className='kw'+(c.b.includes(j)?' b':'')+' sayable';
+      s.dataset.say=w; s.setAttribute('role','button'); s.tabIndex=0;
+      s.textContent=w; row.appendChild(s);
+    });
+    ru.textContent=c.ru;
+    $$('.kl-tab',tabs).forEach(b=>b.setAttribute('aria-selected', +b.dataset.i===i));
+    // дуга между скобками: координаты считаем внутри трека
+    requestAnimationFrame(()=>{
+      const kws=[...row.querySelectorAll('.kw')];
+      const a=kws[c.b[0]], z=kws[c.b[1]];
+      if(!a||!z) return;
+      const w=row.scrollWidth || row.offsetWidth;
+      const x1=a.offsetLeft + a.offsetWidth/2;
+      const x2=z.offsetLeft + z.offsetWidth/2;
+      arc.setAttribute('width', w);
+      arc.setAttribute('viewBox',`0 0 ${Math.max(w,1)} 38`);
+      const p=arc.querySelector('path');
+      p.setAttribute('d',`M ${x1} 36 C ${x1} 4, ${x2} 4, ${x2} 36`);
+      p.style.setProperty('--len', p.getTotalLength());
+
+      // если рамка не влезает – показать, что конец справа
+      const sc=$('#klScroll'), wrap=$('#klWrap');
+      const overflow = sc.scrollWidth - sc.clientWidth;
+      wrap.classList.toggle('more', overflow > 8);
+      sc.scrollLeft = 0;
+      if(overflow > 8 && !reduce){
+        setTimeout(()=>{ sc.scrollLeft = overflow }, 700);
+        setTimeout(()=>{ sc.scrollLeft = 0 }, 2400);
+      }
+    });
+  }
+  $$('.kl-tab',tabs).forEach(b=>b.addEventListener('click',()=>apply(+b.dataset.i)));
+  apply(0);
+  addEventListener('resize', ()=>{
+    const i = $$('.kl-tab',tabs).findIndex(b=>b.getAttribute('aria-selected')==='true');
+    apply(i < 0 ? 0 : i);
+  });
+})();
+
+/* ================= 03 ОТДЕЛЯЕМЫЕ ================= */
+const TRENN = [
+  ['auf','stehen','to get up','⏰','Ich stehe um sieben auf.','I get up at seven.'],
+  ['an','rufen','to call','📞','Ich rufe dich morgen an.','I\'ll call you tomorrow.'],
+  ['ein','kaufen','to go shopping','🛒','Wir kaufen am Samstag ein.','We\'re going shopping on Saturday.'],
+  ['mit','kommen','to come along','🚶','Kommst du heute mit?','Are you coming along today?'],
+  ['zurück','geben','to give back','↩️','Ich gebe das Buch zurück.','I\'m giving the book back.'],
+  ['aus','gehen','to go out','🌃','Wir gehen am Freitag aus.','We\'re going out on Friday.'],
+  ['an','fangen','to start','▶️','Der Film fängt um acht an.','The movie starts at eight.'],
+  ['auf','hören','to stop','🛑','Hör bitte auf!','Stop it, please!']
+];
+const UNTRENN = [
+  ['be','kommen','to get','📬'],
+  ['ver','stehen','to understand','💡'],
+  ['er','zählen','to tell','🗣️'],
+  ['ge','fallen','to appeal to','❤️'],
+  ['ent','scheiden','to decide','⚖️'],
+  ['emp','fehlen','to recommend','👍'],
+  ['zer','stören','to destroy','💥'],
+  ['miss','verstehen','to misunderstand','🤷']
+];
+
+(function(){
+  let idx = 0;
+  const stage=$('#split'), word=$('#infWord'), out=$('#splitOut'), ru=$('#splitRu');
+  const btnGo=$('#splitGo'), btnNext=$('#splitNext');
+
+  function paint(){
+    const [pfx,stem,mean,ic,sentence,srus] = TRENN[idx];
+    stage.classList.remove('go');
+    stage.style.removeProperty('--dx'); stage.style.removeProperty('--dy');
+    word.innerHTML = `<span class="pfx">${esc(pfx)}</span><span class="stem">${esc(stem)}</span>`;
+    const words = sentence.replace(/[.!?]+$/,'').split(' ');
+    const tail = words.pop();                    // приставка – последнее слово
+    out.innerHTML = words.map(w=>`<span class="sw2">${esc(w)}</span>`).join('') +
+                    `<span class="sw2 hole">${esc(tail)}</span>`;
+    ru.innerHTML = `<b>${esc(sentence)}</b> ${esc(srus)} <span style="opacity:.6">· ${ic} ${esc(pfx+stem)} = ${esc(mean)}</span>`;
+    out.dataset.say = sentence;
+  }
+  btnGo.addEventListener('click',()=>{
+    if(stage.classList.contains('go')){ paint(); return }
+    // приставка должна прилететь ровно в дырку
+    const a = word.querySelector('.pfx').getBoundingClientRect();
+    const z = out.querySelector('.hole').getBoundingClientRect();
+    const shift = 10;   // .split-out до анимации сдвинут на 10px вниз
+    stage.style.setProperty('--dx', (z.left - a.left) + 'px');
+    stage.style.setProperty('--dy', (z.top  - a.top - shift) + 'px');
+    stage.classList.add('go');
+  });
+  btnNext.addEventListener('click',()=>{
+    idx=(idx+1)%TRENN.length; paint();
+  });
+  paint();
+})();
+
+$('#vTrenn').innerHTML = TRENN.map(([p,s,ru,ic,sent])=>`
+  <button class="vcard sayable" type="button" data-say="${esc(sent)}">
+    <span class="ic" aria-hidden="true">${ic}</span>
+    <span class="tx"><span class="de"><mark>${esc(p)}</mark>${esc(s)}</span><span class="ru">${esc(ru)} · ${esc(sent)}</span></span>
+  </button>`).join('');
+
+$('#vUn').innerHTML = UNTRENN.map(([p,s,ru,ic])=>`
+  <button class="vcard no sayable" type="button" data-say="${esc(p+s)}">
+    <span class="ic" aria-hidden="true">${ic}</span>
+    <span class="tx"><span class="de"><mark>${esc(p)}</mark>${esc(s)}</span><span class="ru">${esc(ru)}</span></span>
+  </button>`).join('');
+
+/* ================= 04 TEKAMOLO ================= */
+(function(){
+  const RIGHT = [
+    {de:'Ich', ru:'I', cls:'subj'},
+    {de:'fahre', ru:'am going', cls:'verb'},
+    {de:'heute', ru:'today · Te', cls:'tekamolo-te'},
+    {de:'wegen der Arbeit', ru:'because of work · Ka', cls:'tekamolo-ka'},
+    {de:'mit dem Zug', ru:'by train · Mo', cls:'tekamolo-mo'},
+    {de:'nach Hamburg', ru:'to Hamburg · Lo', cls:'tekamolo-lo'}
+  ];
+  const sent=$('#sentTk'), note=$('#noteTk');
+  let cur = RIGHT.slice();
+  const ok = ()=>cur.every((t,i)=>t===RIGHT[i]);
+
+  function paint(msg){
+    render(sent, cur);
+    note.innerHTML = msg;
+  }
+  $('#tkShuffle').addEventListener('click',()=>{
+    const tail = cur.slice(2);
+    for(let i=tail.length-1;i>0;i--){ const j=(i*7+3)%(i+1); [tail[i],tail[j]]=[tail[j],tail[i]] }
+    flip(sent, ()=>{ cur=[RIGHT[0],RIGHT[1],...tail]; render(sent,cur) });
+    note.innerHTML = ok() ? 'You got it right by accident. It happens.'
+      : 'A German will understand this too, but they\'ll hear that the sentence wasn\'t assembled locally.';
+  });
+  $('#tkSort').addEventListener('click',()=>{
+    flip(sent, ()=>{ cur=RIGHT.slice(); render(sent,cur) });
+    note.innerHTML = '<b>Te</b> when → <b>Ka</b> why → <b>Mo</b> how → <b>Lo</b> where to. That\'s how it sounds natural.';
+  });
+  paint('<b>Te</b> when → <b>Ka</b> why → <b>Mo</b> how → <b>Lo</b> where to.');
+})();
+
+const TK_ROWS = [
+  ['row-p','⏰','Te: Temporal · when','<b>heute, morgen, um acht, seit zwei Jahren.</b> Time goes first. If a sentence has any adverbial at all, it\'s usually this one.'],
+  ['row-b','❓','Ka: Kausal · why','<b>wegen des Wetters, aus Angst, deshalb.</b> The reason is second in line. In speech it shows up less than the others.'],
+  ['row-y','🎛️','Mo: Modal · how','<b>mit dem Zug, schnell, zu Fuß, gern.</b> The way it\'s done. Almost everything that answers “how exactly” lands here too.'],
+  ['row-m','📍','Lo: Lokal · where and where to','<b>nach Hause, in der Stadt, ins Büro.</b> Place always closes the line, right before the bracket shuts, if there is one.']
+];
+
+/* ================= 05 NEBENSATZ ================= */
+(function(){
+  const MAIN = [
+    {de:'Ich', ru:'I', cls:'subj'},
+    {de:'bleibe', ru:'am staying', cls:'verb'},
+    {de:'heute', ru:'today'},
+    {de:'zu Hause', ru:'at home'}
+  ];
+  const CONJ = [
+    ['weil','because','Ich bleibe heute zu Hause, weil ich krank bin.','Reason. The most common conjunction, and the most common excuse to forget about word order.'],
+    ['dass','that','Ich glaube, dass ich heute zu Hause bleibe.','Introduces what you think: I think / say / hope <b>that</b>…'],
+    ['wenn','if / when','Wenn ich heute zu Hause bleibe, schlafe ich aus.','Condition. When the subordinate clause goes first, the main clause starts right with the verb.'],
+    ['ob','whether','Ich weiß nicht, ob ich heute zu Hause bleibe.','An indirect question with no question word.']
+  ];
+  const sent=$('#sentNb'), note=$('#noteNb'), pick=$('#pickNb');
+  pick.innerHTML = `<button class="pick" type="button" data-i="-1" aria-pressed="true">No conjunction</button>` +
+    CONJ.map((c,i)=>`<button class="pick" type="button" data-i="${i}" aria-pressed="false">${esc(c[0])}</button>`).join('');
+
+  function apply(i){
+    let arr, msg;
+    if(i<0){
+      arr = MAIN.slice();
+      msg = 'A normal main clause: the verb <b>bleibe</b> is in second place.';
+    } else {
+      const [c,cru,full,why] = CONJ[i];
+      arr = [
+        {de:c, ru:cru, cls:'pref'},
+        MAIN[0], MAIN[2], MAIN[3], MAIN[1]
+      ];
+      msg = `The verb <b>bleibe</b> moved to the very end. ${why}<br><span style="opacity:.75">${esc(full)}</span>`;
+    }
+    flip(sent, ()=>{ render(sent, arr) });
+    note.innerHTML = msg;
+    $$('.pick',pick).forEach(b=>b.setAttribute('aria-pressed', +b.dataset.i===i));
+  }
+  $$('.pick',pick).forEach(b=>b.addEventListener('click',()=>apply(+b.dataset.i)));
+  apply(-1);
+})();
+
+/* ================= 06 ВОПРОСЫ ================= */
+const FRAGEN_ROWS = [
+  ['row-w','•','Aussage: a statement','<b>Du fährst morgen nach Berlin.</b><br>You\'re going to Berlin tomorrow. The verb <b>fährst</b> is in second place.'],
+  ['row-b','❓','W-Frage: a wh- question','<b>Wann fährst du nach Berlin?</b><br>When are you going to Berlin? The question word takes first place, the verb stays second.'],
+  ['row-y','🙋','Ja/Nein-Frage','<b>Fährst du morgen nach Berlin?</b><br>Are you going to Berlin tomorrow? The verb steps into <b>first</b> place, and that\'s already a question. Nothing else to change.']
+];
+
+/* ================= 07 ОШИБКИ ================= */
+const ERRS = [
+  ['Ich morgen fahre nach Berlin.','Ich fahre morgen nach Berlin.',
+   'English lets you say “I often drive.” In German nothing squeezes in between the subject and the verb.'],
+  ['Morgen ich fahre nach Berlin.','Morgen fahre ich nach Berlin.',
+   '<b>morgen</b> stepped up front, so the subject has to go behind the verb. Inversion isn\'t optional.'],
+  ['Ich habe gesehen einen Film.','Ich habe einen Film gesehen.',
+   'The participle closes the bracket and stands at the very end. The object lives inside the bracket, not after it.'],
+  ['Ich stehe auf um sieben.','Ich stehe um sieben auf.',
+   'The prefix <b>auf</b> flies to the end. It doesn\'t stay stuck to the verb.'],
+  ['…, weil ich bin müde.','…, weil ich müde bin.',
+   'After <b>weil</b> the verb goes to the very tail. Even <b>bin</b>. Especially <b>bin</b>.']
+];
+
+/* ================= РЕКЛАМА: ряды и FAQ ================= */
+/* ================= СБОРКА БЛОКОВ ================= */
+function rowsHTML(arr){
+  return arr.map(([cls,icon,t,d])=>`<div class="row ${cls} rv-s">
+      <div class="rhead"><span class="ibadge" aria-hidden="true">${icon}</span><div class="rt">${esc(t)}</div></div>
+      <div class="rd">${d}</div>
+    </div>`).join('');
+}
+$('#tkRows').innerHTML = rowsHTML(TK_ROWS);
+$('#fragenRows').innerHTML = rowsHTML(FRAGEN_ROWS);
+
+$('#errs').innerHTML = ERRS.map(([bad,good,why])=>`
+  <div class="err rv-s">
+    <div class="bad"><span class="mark" aria-hidden="true">✕</span><span>${esc(bad)}</span></div>
+    <div class="good"><span class="mark" aria-hidden="true">✓</span>
+      <span class="sayable" data-say="${esc(good)}" role="button" tabindex="0">${esc(good)}</span></div>
+    <p class="why">${why}</p>
+  </div>`).join('');
+
+if(false) $('#faq').innerHTML = [].map(([q,a],i)=>`
+  <div class="qw rv">
+    <button class="q" aria-expanded="false">
+      <span class="num">${String(i+1).padStart(2,'0')}</span>
+      <span class="qt">${esc(q)}</span><span class="pm">+</span>
+    </button>
+    <div class="qi"><p>${esc(a)}</p></div>
+  </div>`).join('');
+$$('#faq .q').forEach(b=>b.addEventListener('click',()=>{
+  const w=b.parentElement, open=w.classList.contains('open');
+  $$('#faq .qw').forEach(x=>{x.classList.remove('open');x.querySelector('.q').setAttribute('aria-expanded','false')});
+  if(!open){w.classList.add('open');b.setAttribute('aria-expanded','true')}
+}));
+
+const MQ1=['Position 2','Satzklammer','weil → Ende','TeKaMoLo','Inversion','trennbar'];
+const MQ2=['Position 2','Satzklammer','weil → Ende','TeKaMoLo','Inversion','trennbar'];
+function mq(el,arr){el.setAttribute('aria-hidden','true');
+  el.innerHTML=(arr.map(w=>`<span>${esc(w)}</span><span>✦</span>`).join('')).repeat(2)}
+mq($('#mq1'),MQ1); mq($('#mq2'),MQ2);
+
+/* ================= НАБЛЮДАТЕЛИ ================= */
+if(NOFX){
+  $$('.rv,.rv-s').forEach(el=>el.classList.add('in'));
+  $$('[data-count]').forEach(el=>el.textContent=(+el.dataset.count).toLocaleString('en-US')+(el.dataset.suffix||''));
+  $('#klammer').classList.add('in');
+}
+const io=new IntersectionObserver(es=>{es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}})},
+  {threshold:.12,rootMargin:'0px 0px -8% 0px'});
+$$('.rv,.rv-s').forEach(el=>io.observe(el));
+
+const rowIO=new IntersectionObserver(es=>{es.forEach(e=>{
+  if(!e.isIntersecting)return;
+  $$('.rv-s',e.target).forEach((c,i)=>setTimeout(()=>c.classList.add('in'), reduce?0:i*90));
+  rowIO.unobserve(e.target);
+})},{threshold:.05});
+$$('.rows,.shots,.revs,.stats,.errs').forEach(el=>rowIO.observe(el));
+
+const klIO=new IntersectionObserver(es=>{es.forEach(e=>{
+  if(e.isIntersecting){e.target.classList.add('in'); klIO.unobserve(e.target)}})},{threshold:.3});
+klIO.observe($('#klammer'));
+
+const cIO=new IntersectionObserver(es=>{es.forEach(e=>{
+  if(!e.isIntersecting)return;
+  const el=e.target, target=+el.dataset.count, suf=el.dataset.suffix||'';
+  if(reduce){el.textContent=target.toLocaleString('en-US')+suf; cIO.unobserve(el); return}
+  const t0=performance.now(), dur=1500;
+  (function step(t){
+    const p=Math.min(1,(t-t0)/dur), e2=1-Math.pow(1-p,3);
+    el.textContent=Math.round(target*e2).toLocaleString('en-US')+(p===1?suf:'');
+    if(p<1) requestAnimationFrame(step);
+  })(performance.now());
+  cIO.unobserve(el);
+})},{threshold:.5});
+$$('[data-count]').forEach(el=>cIO.observe(el));
+
+/* ================= ОЗВУЧКА ================= */
+const TTS=(function(){
+  const synth=window.speechSynthesis;
+  const supported=!!synth && typeof SpeechSynthesisUtterance==='function';
+  const store={
+    get(k,d){try{const v=localStorage.getItem('stellas.'+k);return v===null?d:v}catch(e){return d}},
+    set(k,v){try{localStorage.setItem('stellas.'+k,v)}catch(e){}}
+  };
+  let voices=[],current=null,current$=null;
+  let rate=parseFloat(store.get('rate','0.9'))||0.9;
+  let enabled=store.get('tts','1')!=='0';
+  const wantURI=store.get('voiceURI','');
+
+  function loadVoices(){
+    if(!supported)return;
+    const all=synth.getVoices()||[];
+    const de=all.filter(v=>/^de(-|_|$)/i.test(v.lang));
+    voices=de.length?de:all.filter(v=>/^en(-|_|$)/i.test(v.lang)).slice(0,3);
+    voices.sort((a,b)=>(a.localService===b.localService)?a.name.localeCompare(b.name):(a.localService?-1:1));
+    current=voices.find(v=>v.voiceURI===wantURI)||voices.find(v=>/^de-DE/i.test(v.lang))||voices[0]||null;
+    renderVoices();
+  }
+  function stop(){
+    if(supported)try{synth.cancel()}catch(e){}
+    if(current$){current$.classList.remove('speaking');current$=null}
+  }
+  function say(text,el){
+    if(!supported||!enabled||!text)return;
+    stop();
+    const u=new SpeechSynthesisUtterance(text);
+    if(current){u.voice=current;u.lang=current.lang} else u.lang='de-DE';
+    u.rate=rate;u.pitch=1;
+    if(el){current$=el;el.classList.add('speaking')}
+    u.onend=u.onerror=()=>{if(el)el.classList.remove('speaking');if(current$===el)current$=null};
+    try{synth.speak(u)}catch(e){}
+  }
+  const fab=$('#fab'),fabName=$('#fabName'),sheet=$('#sheet'),bg=$('#sheetBg'),box=$('#voiceBox');
+  const shortName=v=>v?v.name.replace(/\s*\((.*?)\)\s*/g,' ').replace(/Microsoft |Google |Apple /,'').trim().split(/[\s,]/)[0]:'…';
+
+  function renderVoices(){
+    if(!box)return;
+    fabName.textContent=supported?shortName(current):'none';
+    if(!supported){
+      box.innerHTML='<div class="novoice"><b>This browser can\'t read text aloud.</b><br>Open the page in Safari, Chrome or Edge.</div>';
+      return;
+    }
+    if(!voices.length){
+      box.innerHTML='<div class="novoice"><b>No German voice found on this device.</b><br>'+
+        'iPhone: Settings → Accessibility → Spoken Content → Voices → German (Deutsch).<br>'+
+        'Mac: System Settings → Accessibility → Spoken Content → System voice.<br>'+
+        'Windows: Settings → Time & language → Speech → Add voices.</div>';
+      return;
+    }
+    box.innerHTML='<div class="vlist" role="radiogroup" aria-label="Voice">'+voices.map((v,i)=>`
+      <button type="button" class="vopt" role="radio" data-i="${i}" aria-checked="${v===current?'true':'false'}">
+        <span class="tick" aria-hidden="true">${v===current?'✓':''}</span>
+        <span class="vn">${esc(shortName(v))}<span class="vl">${esc(v.name)} · ${esc(v.lang)}${v.localService?' · offline':''}</span></span>
+        <span class="play" aria-hidden="true">▶</span>
+      </button>`).join('')+'</div>';
+    $$('.vopt',box).forEach(b=>b.addEventListener('click',()=>{
+      current=voices[+b.dataset.i];
+      store.set('voiceURI',current.voiceURI);
+      renderVoices();
+      say('Ich fahre morgen nach Berlin.');
+    }));
+  }
+  const open=()=>{bg.classList.add('open');sheet.classList.add('open')};
+  const close=()=>{bg.classList.remove('open');sheet.classList.remove('open');stop()};
+  if(fab){
+    fab.addEventListener('click',open);
+    bg.addEventListener('click',close);
+    $('#sheetClose').addEventListener('click',close);
+    addEventListener('keydown',e=>{if(e.key==='Escape')close()});
+    const r=$('#rate'),ro=$('#rateOut');
+    r.value=rate;ro.textContent=rate.toFixed(2)+'×';
+    r.addEventListener('input',()=>{rate=parseFloat(r.value);ro.textContent=rate.toFixed(2)+'×';store.set('rate',rate)});
+    r.addEventListener('change',()=>say('Ich stehe um sieben auf.'));
+    const tg=$('#ttsToggle');
+    const paint=()=>tg.setAttribute('aria-checked',enabled?'true':'false');
+    paint();
+    tg.addEventListener('click',()=>{enabled=!enabled;store.set('tts',enabled?'1':'0');paint();if(!enabled)stop()});
+    $('#testVoice').addEventListener('click',()=>say('Ich fahre morgen nach Berlin.'));
+  }
+  document.addEventListener('click',e=>{
+    const t=e.target.closest('[data-say]');
+    if(!t)return;
+    say(t.dataset.say,t);
+  });
+  document.addEventListener('keydown',e=>{
+    if(e.key!=='Enter'&&e.key!==' ')return;
+    const t=e.target.closest('.sayable[data-say]');
+    if(!t)return;
+    e.preventDefault();say(t.dataset.say,t);
+  });
+  if(supported){
+    loadVoices();
+    if(typeof synth.addEventListener==='function')synth.addEventListener('voiceschanged',loadVoices);
+    else synth.onvoiceschanged=loadVoices;
+    setTimeout(loadVoices,400);
+    addEventListener('pagehide',stop);
+  } else renderVoices();
+  return {say,stop};
+})();
+
+/* ================= ПРОГРЕСС, НАВИГАЦИЯ ================= */
+(function(){
+  const bar=$('#prog');
+  const upd=()=>{const h=document.documentElement.scrollHeight-innerHeight;
+    bar.style.width=(h>0?(scrollY/h)*100:0)+'%'};
+  addEventListener('scroll',upd,{passive:true});addEventListener('resize',upd);upd();
+})();
+
+let lastY=0;
+const nav=$('#nav'), sticky=$('#sticky'), fabEl=$('#fab'), hookTop=()=>$('#hook').offsetTop;
+addEventListener('scroll',()=>{
+  const y=scrollY;
+  nav.classList.toggle('hide', y>lastY && y>240);
+  const past = y>hookTop()+200;
+  if(sticky) sticky.classList.toggle('show', past);
+  fabEl.classList.toggle('show', past);
+  lastY=y;
+},{passive:true});
+
+$$('a[href^="#"]').forEach(a=>a.addEventListener('click',ev=>{
+  const t=document.querySelector(a.getAttribute('href'));
+  if(!t)return;
+  ev.preventDefault();
+  t.scrollIntoView({behavior:reduce?'auto':'smooth',block:'start'});
+}));
+
+if(!reduce){
+  const crane=$('.crane'), wm=$('#heroWm');
+  addEventListener('scroll',()=>{
+    const y=Math.min(scrollY,900);
+    crane.style.transform=`translateY(${y*.22}px)`;
+    wm.style.transform=`translateY(${y*-.06}px)`;
+  },{passive:true});
+}
+</script>
+</body>
+</html>

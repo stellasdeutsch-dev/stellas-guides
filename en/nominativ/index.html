@@ -1,0 +1,855 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<title>Nominativ: a German guide</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<style>
+  :root{
+    --blue:#5B7CEE;
+    --blue-deep:#4A69D9;
+    --blue-btn:#7E99F4;
+    --ink:#141414;
+    --ink-card:#1C1C1E;
+    --paper:#FFFFFF;
+    --paper-dim:#F2F4FB;
+    --gold:#DFAE72;
+    --ok:#63D68A;
+    --bad:#F16D6D;
+    --tx-on-blue:rgba(255,255,255,.92);
+    --radius:26px;
+  }
+  *{margin:0;padding:0;box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{
+    font-family:"Helvetica Neue","Segoe UI",Roboto,Arial,sans-serif;
+    background:var(--paper);
+    color:var(--ink);
+    line-height:1.55;
+    -webkit-font-smoothing:antialiased;
+    overflow-x:hidden;
+  }
+  ::selection{background:var(--blue);color:#fff}
+
+  /* ---------- utilities ---------- */
+  .wrap{width:min(1100px,100% - 40px);margin-inline:auto}
+  .chip{
+    display:inline-flex;align-items:center;gap:8px;
+    font-size:11px;letter-spacing:.16em;text-transform:uppercase;
+    padding:8px 16px;border-radius:999px;border:1px solid currentColor;
+    opacity:.85;font-weight:500;
+  }
+  .dots{display:flex;gap:6px;margin:18px 0}
+  .dots i{width:6px;height:6px;border-radius:50%;background:var(--blue);display:block}
+  .dots i:nth-child(2){opacity:.55}
+  .dots i:nth-child(3){opacity:.3}
+  .h-display{
+    font-weight:200;text-transform:uppercase;
+    letter-spacing:.04em;line-height:1.02;
+    text-wrap:balance;
+  }
+  .h-section{
+    font-weight:300;text-transform:uppercase;
+    font-size:clamp(26px,5.4vw,44px);
+    letter-spacing:.06em;line-height:1.15;text-wrap:balance;
+  }
+  .h-section b{font-weight:700}
+  .kicker{
+    font-size:12px;letter-spacing:.22em;text-transform:uppercase;
+    color:var(--blue);font-weight:600;margin-bottom:14px;
+  }
+  .btn{
+    display:inline-flex;align-items:center;gap:10px;
+    background:var(--blue-btn);color:#fff;border:none;cursor:pointer;
+    font:600 13px/1 "Helvetica Neue","Segoe UI",Roboto,Arial,sans-serif;
+    letter-spacing:.14em;text-transform:uppercase;text-decoration:none;
+    padding:20px 34px;border-radius:999px;
+    box-shadow:0 10px 30px rgba(74,105,217,.35);
+    transition:transform .25s ease,box-shadow .25s ease,background .25s ease;
+  }
+  .btn::before{content:"";width:8px;height:8px;border-radius:50%;background:#fff;opacity:.9}
+  .btn:hover{transform:translateY(-3px);box-shadow:0 16px 36px rgba(74,105,217,.45)}
+  .btn:active{transform:translateY(0) scale(.97)}
+  .btn:focus-visible,button:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+
+  /* reveal on scroll */
+  .rv{opacity:0;transform:translateY(26px);transition:opacity .7s ease,transform .7s ease}
+  .rv.on{opacity:1;transform:none}
+  .rv-stag>*{opacity:0;transform:translateY(22px);transition:opacity .6s ease,transform .6s ease}
+  .rv-stag.on>*{opacity:1;transform:none}
+  .rv-stag.on>*:nth-child(1){transition-delay:.05s}
+  .rv-stag.on>*:nth-child(2){transition-delay:.15s}
+  .rv-stag.on>*:nth-child(3){transition-delay:.25s}
+  .rv-stag.on>*:nth-child(4){transition-delay:.35s}
+  .rv-stag.on>*:nth-child(5){transition-delay:.45s}
+  .rv-stag.on>*:nth-child(6){transition-delay:.55s}
+
+  /* ---------- progress bar ---------- */
+  #bar{position:fixed;top:0;left:0;height:3px;width:0;background:var(--gold);z-index:99;transition:width .1s linear}
+
+  /* ---------- header ---------- */
+  header{
+    position:absolute;top:0;left:0;right:0;z-index:10;
+    display:flex;justify-content:space-between;align-items:center;gap:14px;
+    padding:22px;color:#fff;
+  }
+  header .logo{font-size:12px;letter-spacing:.26em;text-transform:uppercase;font-weight:600;white-space:nowrap}
+  header a{color:#fff;text-decoration:none}
+  @media (max-width:480px){
+    header .logo{font-size:10px;letter-spacing:.16em}
+    header .chip{font-size:10px;letter-spacing:.1em;padding:7px 12px}
+  }
+
+  /* ---------- hero ---------- */
+  .hero{
+    background:var(--blue);color:#fff;
+    position:relative;overflow:hidden;
+    padding:110px 0 0;
+    min-height:92svh;display:flex;flex-direction:column;justify-content:space-between;
+  }
+  .hero .ring{
+    position:absolute;border:1px solid rgba(255,255,255,.25);border-radius:50%;
+    width:130vw;height:130vw;max-width:900px;max-height:900px;
+    top:-30vw;right:-40vw;pointer-events:none;
+    will-change:transform;
+  }
+  .hero .ring2{
+    position:absolute;border:1px solid rgba(255,255,255,.15);border-radius:50%;
+    width:70vw;height:70vw;max-width:520px;max-height:520px;
+    bottom:-20vw;left:-25vw;pointer-events:none;will-change:transform;
+  }
+  .hero-inner{position:relative;z-index:2}
+  .hero .chip{color:#fff}
+  .hero h1{
+    font-size:clamp(46px,12.6vw,168px);
+    margin:26px 0 10px;
+  }
+  .hero h1 .l{display:inline-block;opacity:0;transform:translateY(.35em);transition:opacity .5s ease,transform .5s ease}
+  .hero.loaded h1 .l{opacity:1;transform:none}
+  .hero-sub{
+    max-width:400px;font-size:16px;color:var(--tx-on-blue);
+    margin:8px 0 30px;
+  }
+  .hero-cta{display:flex;align-items:center;gap:18px;flex-wrap:wrap;margin-bottom:46px}
+  .hero-cta .scroll-hint{font-size:11px;letter-spacing:.2em;text-transform:uppercase;opacity:.7}
+
+  .art-circles{display:flex;margin:6px 0 8px}
+  .art-circles span{
+    width:64px;height:64px;border-radius:50%;background:#fff;color:var(--blue);
+    display:flex;align-items:center;justify-content:center;
+    font-weight:700;font-size:15px;letter-spacing:.03em;
+    border:3px solid var(--blue);
+    animation:bob 5s ease-in-out infinite;
+  }
+  .art-circles span+span{margin-left:-14px}
+  .art-circles span:nth-child(2){animation-delay:-1.6s}
+  .art-circles span:nth-child(3){animation-delay:-3.2s}
+  @keyframes bob{0%,100%{transform:translateY(0)}50%{transform:translateY(-8px)}}
+
+  .blob{
+    position:relative;z-index:2;
+    background:#fff;color:var(--ink);
+    width:170px;height:170px;
+    border-radius:50% 50% 46% 54%/58% 52% 48% 42%;
+    display:flex;flex-direction:column;justify-content:center;align-items:center;gap:2px;
+    margin:0 0 30px 8px;
+    box-shadow:0 20px 40px rgba(0,0,0,.14);
+    animation:bob 6s ease-in-out infinite;
+  }
+  .blob b{font-size:34px;font-weight:200}
+  .blob small{font-size:11px;letter-spacing:.14em;text-transform:uppercase;opacity:.6;text-align:center}
+
+  /* ---------- marquee ---------- */
+  .marquee{
+    background:var(--ink);color:#fff;overflow:hidden;white-space:nowrap;
+    padding:16px 0;position:relative;z-index:3;
+  }
+  .marquee .track{display:inline-flex;gap:38px;animation:slide 22s linear infinite;padding-right:38px}
+  .marquee span{font-size:13px;letter-spacing:.3em;text-transform:uppercase;font-weight:300}
+  .marquee span b{color:var(--blue-btn);font-weight:700}
+  @keyframes slide{to{transform:translateX(-50%)}}
+
+  /* ---------- story ---------- */
+  .story{padding:90px 0}
+  .story .line{
+    font-size:clamp(19px,4.6vw,30px);font-weight:300;line-height:1.5;
+    max-width:640px;
+  }
+  .story .line b{font-weight:600}
+  .story .line.punch{color:var(--blue);font-weight:600;margin-top:22px}
+  .story .line+.line{margin-top:14px}
+
+  /* ---------- sections ---------- */
+  section{position:relative}
+  .sec-pad{padding:90px 0}
+  .sec-head{max-width:640px;margin-bottom:44px}
+  .sec-head p{margin-top:14px;color:#555;font-size:16px}
+  .on-blue .sec-head p{color:var(--tx-on-blue)}
+  .on-ink .sec-head p{color:rgba(255,255,255,.7)}
+  .on-blue .kicker{color:#fff;opacity:.8}
+  .on-ink .kicker{color:var(--blue-btn)}
+
+  /* what-is cards */
+  .cards3{display:grid;gap:16px}
+  .card-ink{
+    background:var(--ink-card);color:#fff;border-radius:var(--radius);
+    padding:30px 26px 34px;position:relative;overflow:hidden;
+    transition:transform .3s ease;
+  }
+  .card-ink:hover{transform:translateY(-6px)}
+  .card-ink .ghost{
+    position:absolute;right:-12px;bottom:-30px;
+    font-size:110px;font-weight:200;opacity:.1;text-transform:uppercase;
+    pointer-events:none;line-height:1;
+  }
+  .card-ink h3{font-size:24px;font-weight:200;letter-spacing:.08em;text-transform:uppercase;margin-bottom:6px}
+  .card-ink h3 b{font-weight:700}
+  .card-ink .ru{font-size:12px;letter-spacing:.2em;text-transform:uppercase;color:var(--blue-btn);margin-bottom:16px}
+  .card-ink p{font-size:15px;color:rgba(255,255,255,.82)}
+  .card-ink p b{color:#fff}
+
+  /* ---------- flip cards ---------- */
+  .flips{display:grid;grid-template-columns:repeat(2,1fr);gap:14px}
+  .flip{perspective:1000px;min-height:280px}
+  .flip button{
+    position:relative;width:100%;height:100%;min-height:280px;
+    background:none;border:none;cursor:pointer;
+    transform-style:preserve-3d;transition:transform .6s cubic-bezier(.4,.1,.2,1);
+    font-family:inherit;text-align:left;
+  }
+  .flip.go button{transform:rotateY(180deg)}
+  .face{
+    position:absolute;inset:0;border-radius:var(--radius);
+    backface-visibility:hidden;-webkit-backface-visibility:hidden;
+    padding:22px;display:flex;flex-direction:column;
+  }
+  .face.front{background:var(--paper-dim);justify-content:space-between}
+  .face.front .art{font-size:clamp(40px,9vw,64px);font-weight:200;text-transform:uppercase;letter-spacing:.02em;color:var(--ink)}
+  .face.front .genus{font-size:11px;letter-spacing:.18em;text-transform:uppercase;color:var(--blue);font-weight:600}
+  .face.front .tap{font-size:11px;letter-spacing:.14em;text-transform:uppercase;opacity:.4;color:var(--ink)}
+  .face.back{background:var(--blue);color:#fff;transform:rotateY(180deg);justify-content:center;gap:8px}
+  .face.back .w{font-size:15px;font-weight:600}
+  .face.back .w small{display:block;font-weight:400;opacity:.75;font-size:12px}
+  .face.back .joke{margin-top:10px;font-size:12px;line-height:1.5;opacity:.85;font-style:normal}
+
+  .callout{
+    margin-top:40px;background:var(--paper-dim);border-radius:var(--radius);
+    padding:30px 26px;display:flex;flex-direction:column;gap:10px;
+  }
+  .callout .tag{font-size:11px;letter-spacing:.2em;text-transform:uppercase;color:var(--blue);font-weight:700}
+  .callout p{font-size:16px;max-width:560px}
+  .callout p b{color:var(--blue)}
+
+  /* ein vs der */
+  .vs{display:grid;gap:14px;margin-top:8px}
+  .vs .half{
+    border-radius:var(--radius);padding:28px 26px;
+    border:1px solid #E3E7F4;transition:transform .3s ease,box-shadow .3s ease;
+  }
+  .vs .half:hover{transform:translateY(-4px);box-shadow:0 14px 30px rgba(20,20,20,.08)}
+  .vs .half .de{font-size:26px;font-weight:200;letter-spacing:.02em;margin-bottom:6px}
+  .vs .half .de b{font-weight:700;color:var(--blue)}
+  .vs .half p{font-size:15px;color:#555}
+  .vs .half.dark{background:var(--ink-card);border-color:var(--ink-card);color:#fff}
+  .vs .half.dark p{color:rgba(255,255,255,.75)}
+  .vs .half.dark .de b{color:var(--blue-btn)}
+
+  /* ---------- pronouns ---------- */
+  .pron{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+  .pron button{
+    background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.35);
+    color:#fff;border-radius:18px;padding:16px 6px 13px;cursor:pointer;
+    font-family:inherit;text-align:center;
+    transition:background .25s ease,transform .2s ease,border-color .25s ease;
+  }
+  .pron button:hover{transform:translateY(-3px)}
+  .pron button.act{background:#fff;color:var(--blue);border-color:#fff}
+  .pron .de{font-size:19px;font-weight:600;display:block}
+  .pron .ru{font-size:11px;opacity:.75;letter-spacing:.06em;text-transform:uppercase}
+  .pron button.act .ru{opacity:.6}
+  #pron-out{
+    margin-top:22px;background:rgba(0,0,0,.18);border-radius:18px;
+    padding:22px;min-height:96px;display:flex;flex-direction:column;justify-content:center;gap:4px;
+    transition:opacity .25s ease;
+  }
+  #pron-out .de-line{font-size:19px;font-weight:600}
+  #pron-out .ru-line{font-size:14px;opacity:.8}
+  .sie-note{margin-top:18px;font-size:14px;color:var(--tx-on-blue);max-width:560px}
+  .sie-note b{color:#fff}
+
+  /* ---------- rules / wrong-right ---------- */
+  .rule{max-width:640px;margin-bottom:36px}
+  .rule .num{
+    display:inline-flex;align-items:center;justify-content:center;
+    width:44px;height:44px;border-radius:50%;background:var(--blue);color:#fff;
+    font-weight:600;font-size:15px;margin-bottom:14px;
+  }
+  .rule h3{font-size:22px;font-weight:600;margin-bottom:10px}
+  .rule p{font-size:16px;color:#444}
+  .rule p b{color:var(--blue)}
+  .ex{
+    margin-top:14px;background:var(--paper-dim);border-radius:18px;padding:18px 20px;
+    font-size:16px;
+  }
+  .ex .de{font-weight:600}
+  .ex .de u{color:var(--blue);text-decoration:none;border-bottom:2px solid var(--blue)}
+  .ex .ru{font-size:13px;color:#777;margin-top:2px}
+  .wr{display:grid;gap:12px;margin-top:16px}
+  .wr .row{border-radius:18px;padding:16px 20px;font-size:16px;display:flex;flex-direction:column;gap:2px}
+  .wr .row small{font-size:11px;letter-spacing:.18em;text-transform:uppercase;font-weight:700}
+  .wr .no{background:#FDEEEE;color:#B04A4A}
+  .wr .no small{color:#D96A6A}
+  .wr .no s{opacity:.85}
+  .wr .yes{background:#EAF8EF;color:#2E7D4B}
+  .wr .yes small{color:#4CAF72}
+
+  /* ---------- stats ---------- */
+  .stats{display:grid;grid-template-columns:repeat(2,1fr);gap:34px 20px;margin-bottom:40px}
+  .stat b{font-size:clamp(44px,9vw,72px);font-weight:200;display:block;line-height:1;font-variant-numeric:tabular-nums}
+  .stat b i{font-style:normal;color:var(--blue-btn)}
+  .stat span{font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:rgba(255,255,255,.6);display:block;margin-top:8px;max-width:150px}
+  .stats-note{color:rgba(255,255,255,.75);font-size:16px;max-width:520px}
+  .stats-note b{color:#fff}
+
+  /* ---------- quiz ---------- */
+  .quiz-box{
+    background:var(--ink-card);border-radius:var(--radius);
+    padding:30px 24px 34px;max-width:560px;
+    border:1px solid rgba(255,255,255,.08);
+  }
+  .q-prog{display:flex;gap:8px;margin-bottom:24px}
+  .q-prog i{width:28px;height:4px;border-radius:4px;background:rgba(255,255,255,.15);transition:background .3s ease}
+  .q-prog i.done{background:var(--blue-btn)}
+  .q-sent{font-size:clamp(21px,5vw,28px);font-weight:300;color:#fff;margin-bottom:6px;line-height:1.4}
+  .q-sent .gap{
+    display:inline-block;min-width:74px;border-bottom:2px solid var(--blue-btn);
+    text-align:center;font-weight:700;color:var(--blue-btn);
+  }
+  .q-ru{font-size:13px;color:rgba(255,255,255,.5);margin-bottom:22px}
+  .q-opts{display:flex;gap:10px;flex-wrap:wrap}
+  .q-opts button{
+    flex:1;min-width:90px;
+    background:none;border:1px solid rgba(255,255,255,.4);color:#fff;
+    font:600 15px/1 "Helvetica Neue","Segoe UI",Roboto,Arial,sans-serif;
+    padding:16px 10px;border-radius:999px;cursor:pointer;
+    transition:background .2s ease,border-color .2s ease,transform .2s ease,color .2s ease;
+  }
+  .q-opts button:hover{background:rgba(255,255,255,.1)}
+  .q-opts button.ok{background:var(--ok);border-color:var(--ok);color:#10331C}
+  .q-opts button.bad{background:var(--bad);border-color:var(--bad);color:#3A1010;animation:shake .4s ease}
+  @keyframes shake{0%,100%{transform:translateX(0)}25%{transform:translateX(-6px)}50%{transform:translateX(6px)}75%{transform:translateX(-4px)}}
+  .q-fb{margin-top:18px;font-size:14px;color:rgba(255,255,255,.85);min-height:44px}
+  .q-fb b{color:var(--ok)}
+  .q-result{text-align:left}
+  .q-result .score{font-size:clamp(52px,12vw,84px);font-weight:200;color:#fff;line-height:1}
+  .q-result .score i{font-style:normal;color:var(--blue-btn)}
+  .q-result p{color:rgba(255,255,255,.85);font-size:17px;margin:16px 0 26px;max-width:400px}
+
+  /* ---------- finale ---------- */
+  .finale{background:var(--blue);color:#fff;overflow:hidden;position:relative}
+  .finale .ring3{
+    position:absolute;border:1px solid rgba(255,255,255,.2);border-radius:50%;
+    width:110vw;height:110vw;max-width:760px;max-height:760px;
+    bottom:-55vw;right:-30vw;pointer-events:none;
+  }
+  .finale h2{font-size:clamp(34px,8.4vw,72px)}
+  .finale p{max-width:520px;margin:22px 0 34px;color:var(--tx-on-blue);font-size:17px}
+  .finale p b{color:#fff}
+  .finale .actions{display:flex;gap:14px;flex-wrap:wrap;align-items:center}
+  .btn.ghost{background:transparent;border:1px solid rgba(255,255,255,.6);box-shadow:none}
+  .btn.ghost::before{background:#fff}
+  .btn.ghost:hover{background:rgba(255,255,255,.12)}
+
+  footer{
+    background:var(--ink);color:rgba(255,255,255,.5);
+    padding:30px 0;font-size:12px;letter-spacing:.1em;text-transform:uppercase;
+  }
+  footer .wrap{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap}
+
+  /* ---------- desktop ---------- */
+  @media (min-width:760px){
+    .hero{padding-top:130px}
+    .hero-grid{display:flex;justify-content:space-between;align-items:flex-start;gap:30px}
+    .cards3{grid-template-columns:repeat(3,1fr)}
+    .flips{grid-template-columns:repeat(4,1fr)}
+    .flip,.flip button{min-height:250px}
+    .vs{grid-template-columns:1fr 1fr}
+    .pron{grid-template-columns:repeat(9,1fr)}
+    .pron .de{font-size:17px}
+    .stats{grid-template-columns:repeat(4,1fr)}
+    .blob{width:190px;height:190px;margin-left:0}
+    .story .line{font-size:26px}
+    .rules2{display:grid;grid-template-columns:1fr 1fr;gap:40px}
+    .rules2 .rule{margin-bottom:0}
+  }
+  @media (prefers-reduced-motion:reduce){
+    *,*::before,*::after{animation:none!important;transition:none!important}
+    .rv,.rv-stag>*{opacity:1;transform:none}
+    .hero h1 .l{opacity:1;transform:none}
+    html{scroll-behavior:auto}
+  }
+</style>
+
+<div id="bar"></div>
+
+<header>
+  <div class="logo">Deutsch&nbsp;&middot;&nbsp;Guide</div>
+</header>
+
+<!-- HERO -->
+<section class="hero" id="top">
+  <div class="ring" data-par="0.15"></div>
+  <div class="ring2" data-par="-0.1"></div>
+  <div class="wrap hero-inner">
+    <span class="chip">German guide &middot; case 1 of 4</span>
+    <div class="hero-grid">
+      <div>
+        <h1 class="h-display" id="title" aria-label="Nominativ">NOMINATIV</h1>
+        <p class="hero-sub">I moved to Austria. I'm learning German. It has four cases. Let's start with the one where nothing breaks yet.</p>
+        <div class="hero-cta">
+          <a class="btn" href="#story">Get it in 5 minutes</a> <span class="scroll-hint">scroll down ↓</span>
+        </div>
+      </div>
+      <div>
+        <div class="art-circles" aria-hidden="true">
+          <span>der</span><span>die</span><span>das</span>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="wrap">
+    <div class="blob" aria-hidden="true">
+      <b>1</b> <small>case<br>0 cramming</small>
+    </div>
+  </div>
+</section>
+
+<!-- MARQUEE -->
+<div class="marquee" aria-hidden="true">
+  <div class="track">
+    <span><b>DER</b> · DIE · DAS · WER? · WAS? · NOMINATIV ·</span>
+    <span><b>DER</b> · DIE · DAS · WER? · WAS? · NOMINATIV ·</span>
+    <span><b>DER</b> · DIE · DAS · WER? · WAS? · NOMINATIV ·</span>
+    <span><b>DER</b> · DIE · DAS · WER? · WAS? · NOMINATIV ·</span>
+  </div>
+</div>
+
+<!-- STORY -->
+<section class="story" id="story">
+  <div class="wrap">
+    <div class="kicker rv">How I met the cases</div>
+    <div class="rv-stag">
+      <p class="line">I showed up for my German course. The teacher says, German has <b>four cases</b>.</p>
+      <p class="line">I say, English threw those out centuries ago. You guys should try it.</p>
+      <p class="line">The teacher smiles. I shouldn't have said that.</p>
+      <p class="line">Turns out German cases mostly leave the noun alone. They change the <b>articles</b>. Der turns into den. Den into dem. Your brain into mush.</p>
+      <p class="line">But there's good news. The first case doesn't touch anyone. It just is.</p>
+      <p class="line punch">Meet Nominativ.</p>
+    </div>
+  </div>
+</section>
+
+<!-- WHAT IS -->
+<section class="sec-pad" style="background:var(--paper-dim)">
+  <div class="wrap">
+    <div class="sec-head rv">
+      <div class="kicker">Basics</div>
+      <h2 class="h-section">What is <b>Nominativ</b></h2>
+      <p>It's the dictionary form. You open a dictionary and see a word in Nominativ. Nobody has declined it. Nobody has touched it. A word in its natural habitat.</p>
+      <div class="dots"><i></i><i></i><i></i></div>
+    </div>
+    <div class="cards3 rv-stag">
+      <div class="card-ink">
+        <div class="ghost">Wer</div>
+        <h3><b>Wer?</b></h3>
+        <div class="ru">Who?</div>
+        <p>The question about people. <b>Wer ist das?</b> Who is that? Das ist Anna. Anna is in Nominativ. Just standing there, minding her own business.</p>
+      </div>
+      <div class="card-ink">
+        <div class="ghost">Was</div>
+        <h3><b>Was?</b></h3>
+        <div class="ru">What?</div>
+        <p>The question about everything else. <b>Was ist das?</b> What is that? Das ist ein Tisch. That's a table. The table is in Nominativ too.</p>
+      </div>
+      <div class="card-ink">
+        <div class="ghost">Held</div>
+        <h3>Sub<b>ject</b></h3>
+        <div class="ru">The main character</div>
+        <p>Whoever does the action is in Nominativ. <b>Der Mann trinkt Kaffee.</b> Who's drinking? The guy. He's the hero of the sentence.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ARTICLES -->
+<section class="sec-pad">
+  <div class="wrap">
+    <div class="sec-head rv">
+      <div class="kicker">Articles</div>
+      <h2 class="h-section">Four articles. <b>One case</b></h2>
+      <p>In Nominativ the articles behave themselves. Enjoy it, because after this the circus begins. Press a card.</p>
+      <div class="dots"><i></i><i></i><i></i></div>
+    </div>
+    <div class="flips rv-stag">
+      <div class="flip">
+        <button type="button" aria-label="der, masculine. Press to see examples">
+          <span class="face front"><span class="genus">Masculine</span><span class="art">der</span><span class="tap">press →</span></span> <span class="face back"> <span class="w">der Mann <small>man</small></span> <span class="w">der Tisch <small>table</small></span> <span class="w">der Kaffee <small>coffee</small></span> <span class="joke">Der is “he.” A guy, a table and coffee. The logic is already wobbling.</span> </span>
+        </button>
+      </div>
+      <div class="flip">
+        <button type="button" aria-label="die, feminine. Press to see examples">
+          <span class="face front"><span class="genus">Feminine</span><span class="art">die</span><span class="tap">press →</span></span> <span class="face back"> <span class="w">die Frau <small>woman</small></span> <span class="w">die Lampe <small>lamp</small></span> <span class="w">die Zeit <small>time</small></span> <span class="joke">Die is “she.” All calm so far.</span> </span>
+        </button>
+      </div>
+      <div class="flip">
+        <button type="button" aria-label="das, neuter. Press to see examples">
+          <span class="face front"><span class="genus">Neuter</span><span class="art">das</span><span class="tap">press →</span></span> <span class="face back"> <span class="w">das Kind <small>child</small></span> <span class="w">das Buch <small>book</small></span> <span class="w">das Bier <small>beer</small></span> <span class="joke">Das is “it.” A child, a book, a beer. Strange company.</span> </span>
+        </button>
+      </div>
+      <div class="flip">
+        <button type="button" aria-label="die, plural. Press to see examples">
+          <span class="face front"><span class="genus">Plural</span><span class="art">die</span><span class="tap">press →</span></span> <span class="face back"> <span class="w">die Eltern <small>parents</small></span> <span class="w">die Bücher <small>books</small></span> <span class="w">die Leute <small>people</small></span> <span class="joke">In the plural everything is die. Finally, a break.</span> </span>
+        </button>
+      </div>
+    </div>
+    <div class="callout rv">
+      <span class="tag">Important</span>
+      <p>Gender in German is a lottery. A girl, <b>das Mädchen</b>, is neuter. Don't ask. Learn every word together with its article. Not Tisch, but der Tisch. The whole secret = <b>word plus article</b>. Know the article and you know half the word.</p>
+    </div>
+  </div>
+</section>
+
+<!-- EIN vs DER -->
+<section class="sec-pad" style="background:var(--paper-dim)">
+  <div class="wrap">
+    <div class="sec-head rv">
+      <div class="kicker">Ein versus Der</div>
+      <h2 class="h-section">Some guy <b>or that very one</b></h2>
+      <p>There are also indefinite articles. Ein and eine. The difference is the same as between a and the.</p>
+      <div class="dots"><i></i><i></i><i></i></div>
+    </div>
+    <div class="vs rv-stag">
+      <div class="half" style="background:#fff">
+        <div class="de"><b>ein</b> Mann</div>
+        <p>Some guy. First we've heard of him. Ein for masculine and neuter. Eine for feminine. Eine Frau, ein Kind.</p>
+      </div>
+      <div class="half dark">
+        <div class="de"><b>der</b> Mann</div>
+        <p>That very guy. We've already met. The definite article is a finger pointing at one specific thing.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PRONOUNS -->
+<section class="sec-pad on-blue" style="background:var(--blue);color:#fff">
+  <div class="wrap">
+    <div class="sec-head rv">
+      <div class="kicker">Pronouns</div>
+      <h2 class="h-section">They all live <b>in Nominativ</b></h2>
+      <p>Ich, du, er and company are nominative too. Press any of them and I'll show you a live example.</p>
+    </div>
+    <div class="pron rv" role="group" aria-label="Pronouns: press to see an example">
+      <button type="button" data-p="0" class="act"><span class="de">ich</span><span class="ru">I</span></button>
+      <button type="button" data-p="1"><span class="de">du</span><span class="ru">you (informal)</span></button>
+      <button type="button" data-p="2"><span class="de">er</span><span class="ru">he</span></button>
+      <button type="button" data-p="3"><span class="de">sie</span><span class="ru">she</span></button>
+      <button type="button" data-p="4"><span class="de">es</span><span class="ru">it</span></button>
+      <button type="button" data-p="5"><span class="de">wir</span><span class="ru">we</span></button>
+      <button type="button" data-p="6"><span class="de">ihr</span><span class="ru">you all</span></button>
+      <button type="button" data-p="7"><span class="de">sie</span><span class="ru">they</span></button>
+      <button type="button" data-p="8"><span class="de">Sie</span><span class="ru">you (formal)</span></button>
+    </div>
+    <div id="pron-out" aria-live="polite">
+      <span class="de-line">Ich lerne Deutsch.</span> <span class="ru-line">I'm learning German. Every day. Sometimes even voluntarily.</span>
+    </div>
+    <p class="sie-note rv"><b>Sie</b> with a capital S is the formal “you.” <b>sie</b> with a small s is “she.” Or “they.” Which one? Look at the verb. Welcome to German.</p>
+  </div>
+</section>
+
+<!-- FIND IT -->
+<section class="sec-pad">
+  <div class="wrap">
+    <div class="sec-head rv">
+      <div class="kicker">Practice</div>
+      <h2 class="h-section">How to find Nominativ <b>in a sentence</b></h2>
+      <div class="dots"><i></i><i></i><i></i></div>
+    </div>
+    <div class="rules2">
+      <div class="rule rv">
+        <span class="num">1</span>
+        <h3>Ask who</h3>
+        <p>Whoever does it is in Nominativ. You're looking for the hero, not the victim.</p>
+        <div class="ex">
+          <div class="de"><u>Der Mann</u> trinkt Kaffee.</div>
+          <div class="ru">Who's drinking? The guy. He's your Nominativ.</div>
+        </div>
+        <div class="ex">
+          <div class="de"><u>Die Katze</u> schläft.</div>
+          <div class="ru">Who's sleeping? The cat. Nominativ again.</div>
+        </div>
+      </div>
+      <div class="rule rv">
+        <span class="num">2</span>
+        <h3>The verb sein is a mirror</h3>
+        <p>Nominativ on the left. Nominativ on the right too. <b>Sein, werden, bleiben</b> don't decline anything. A mirror doesn't distort.</p>
+        <div class="ex">
+          <div class="de"><u>Das</u> ist <u>der Chef</u>.</div>
+          <div class="ru">Both are nominative. The boss was left alone.</div>
+        </div>
+        <div class="wr">
+          <div class="row no"><small>Bleeding ears</small><span>Ich bin <s>einen</s> Lehrer.</span></div>
+          <div class="row yes"><small>How it should be</small><span>Ich bin <b>ein</b> Lehrer.</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- STATS -->
+<section class="sec-pad on-ink" style="background:var(--ink);color:#fff">
+  <div class="wrap">
+    <div class="sec-head rv">
+      <div class="kicker">The scale of the disaster</div>
+      <h2 class="h-section">German <b>in numbers</b></h2>
+    </div>
+    <div class="stats rv-stag">
+      <div class="stat"><b><i data-count="4">0</i></b><span>cases in German</span></div>
+      <div class="stat"><b><i data-count="3">0</i></b><span>genders. Zero logic</span></div>
+      <div class="stat"><b><i data-count="16">0</i></b><span>article forms in total</span></div>
+      <div class="stat"><b><i data-count="1">0</i></b><span>evening for Nominativ</span></div>
+    </div>
+    <p class="stats-note rv">Sixteen forms sounds scary. Today you learned four. <b>A quarter of German declension in five minutes.</b> Not a bad exchange rate.</p>
+  </div>
+</section>
+
+<!-- QUIZ -->
+<section class="sec-pad on-ink" style="background:var(--ink);color:#fff;padding-top:0" id="quiz">
+  <div class="wrap">
+    <div class="sec-head rv">
+      <div class="kicker">Check</div>
+      <h2 class="h-section">Take a short <b>quiz</b></h2>
+      <p>Five questions. No sign-up, no credit card. Get one wrong, no big deal. I spent a week on der.</p>
+    </div>
+    <div class="quiz-box rv" id="quiz-box">
+      <div class="q-prog" id="q-prog" aria-hidden="true"></div>
+      <div id="q-body"></div>
+    </div>
+  </div>
+</section>
+
+<!-- FINALE -->
+<section class="finale sec-pad">
+  <div class="ring3"></div>
+  <div class="wrap" style="position:relative;z-index:2">
+    <div class="kicker rv" style="color:#fff;opacity:.8">Summary</div>
+    <h2 class="h-display rv" style="font-weight:200">Those were <b style="font-weight:700">the basics</b></h2>
+    <p class="rv">Nominativ is the dictionary form. Whoever does it is in it. After sein, it's Nominativ again. Der, die, das, die. <b>Learn every word together with its article.</b> Next comes Akkusativ. That's where der turns into den. But that's another guide.</p>
+    <div class="actions rv">
+      <a class="btn ghost" href="#quiz">Take the quiz again</a>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <span>A German guide in Shyngys's style</span> <span>Klagenfurt - Almaty</span>
+  </div>
+</footer>
+
+<script>
+(function(){
+  var reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  /* hero letters */
+  var t = document.getElementById('title');
+  var word = t.textContent;
+  t.textContent = '';
+  for (var i = 0; i < word.length; i++) {
+    var s = document.createElement('span');
+    s.className = 'l';
+    s.textContent = word[i];
+    s.style.transitionDelay = (0.08 + i * 0.05) + 's';
+    t.appendChild(s);
+  }
+  requestAnimationFrame(function(){
+    requestAnimationFrame(function(){
+      document.querySelector('.hero').classList.add('loaded');
+    });
+  });
+
+  /* progress bar */
+  var bar = document.getElementById('bar');
+  addEventListener('scroll', function(){
+    var h = document.documentElement;
+    var p = h.scrollTop / (h.scrollHeight - h.clientHeight);
+    bar.style.width = (p * 100) + '%';
+  }, {passive:true});
+
+  /* parallax rings */
+  if (!reduce) {
+    var rings = document.querySelectorAll('[data-par]');
+    addEventListener('scroll', function(){
+      var y = scrollY;
+      rings.forEach(function(r){
+        r.style.transform = 'translateY(' + (y * parseFloat(r.dataset.par)) + 'px)';
+      });
+    }, {passive:true});
+  }
+
+  /* reveal on scroll */
+  var io = new IntersectionObserver(function(entries){
+    entries.forEach(function(e){
+      if (e.isIntersecting) { e.target.classList.add('on'); io.unobserve(e.target); }
+    });
+  }, {threshold:.15});
+  document.querySelectorAll('.rv,.rv-stag').forEach(function(el){ io.observe(el); });
+
+  /* flip cards */
+  document.querySelectorAll('.flip button').forEach(function(b){
+    b.addEventListener('click', function(){
+      b.parentElement.classList.toggle('go');
+    });
+  });
+
+  /* pronouns */
+  var prons = [
+    ['Ich lerne Deutsch.','I\'m learning German. Every day. Sometimes even voluntarily.'],
+    ['Du bist dran.','Your turn. You\'ll hear it in board games and in waiting lines.'],
+    ['Er trinkt Kaffee.','He\'s drinking coffee. Der Mann, only shorter.'],
+    ['Sie wohnt in Wien.','She lives in Vienna. Lucky her.'],
+    ['Es ist kalt.','It\'s cold. Es works just like it. Weather, time and everything impersonal.'],
+    ['Wir sind hier.','We\'re here. Short and to the point.'],
+    ['Ihr seid laut.','You\'re loud. Ihr is “you” for a group of friends.'],
+    ['Sie kommen morgen.','They\'re coming tomorrow. Probably.'],
+    ['Sie sind der Chef.','You\'re the boss. The polite Sie. Note that Chef is in Nominativ. The sein mirror works.']
+  ];
+  var out = document.getElementById('pron-out');
+  var deLine = out.querySelector('.de-line');
+  var ruLine = out.querySelector('.ru-line');
+  document.querySelectorAll('.pron button').forEach(function(b){
+    b.addEventListener('click', function(){
+      document.querySelectorAll('.pron button').forEach(function(x){ x.classList.remove('act'); });
+      b.classList.add('act');
+      out.style.opacity = 0;
+      setTimeout(function(){
+        var p = prons[+b.dataset.p];
+        deLine.textContent = p[0];
+        ruLine.textContent = p[1];
+        out.style.opacity = 1;
+      }, reduce ? 0 : 180);
+    });
+  });
+
+  /* counters */
+  var cio = new IntersectionObserver(function(entries){
+    entries.forEach(function(e){
+      if (!e.isIntersecting) return;
+      cio.unobserve(e.target);
+      var el = e.target, target = +el.dataset.count, cur = 0;
+      if (reduce) { el.textContent = target; return; }
+      var step = Math.max(1, Math.round(target / 30));
+      var tick = setInterval(function(){
+        cur += step;
+        if (cur >= target) { cur = target; clearInterval(tick); }
+        el.textContent = cur;
+      }, 40);
+    });
+  }, {threshold:.6});
+  document.querySelectorAll('[data-count]').forEach(function(el){ cio.observe(el); });
+
+  /* quiz */
+  var QS = [
+    {s:['','Mann trinkt Kaffee.'], ru:'The man is drinking coffee.', o:['Der','Den','Dem'], a:0,
+     fb:'Who\'s drinking? The guy. The hero of the sentence. Der.'},
+    {s:['Das ist','Frau.'], ru:'This is a woman.', o:['die','das','der'], a:0,
+     fb:'Frau is feminine. Die. Plus sein is a mirror.'},
+    {s:['','Kind schläft.'], ru:'The child is sleeping.', o:['Das','Die','Der'], a:0,
+     fb:'Kind is neuter. Das Kind. Whoever is sleeping is in Nominativ.'},
+    {s:['Ich bin','Lehrer.'], ru:'I\'m a teacher.', o:['ein','einen','einem'], a:0,
+     fb:'Sein is a mirror. No einen. Just ein.'},
+    {s:['','Bücher liegen auf dem Tisch.'], ru:'The books are on the table.', o:['Die','Das','Der'], a:0,
+     fb:'Plural. Always die. Finally, a break.'}
+  ];
+  /* shuffle options per question, remember correct */
+  QS.forEach(function(q){
+    var correct = q.o[q.a];
+    for (var i = q.o.length - 1; i > 0; i--) {
+      var j = Math.floor(Math.random() * (i + 1));
+      var tmp = q.o[i]; q.o[i] = q.o[j]; q.o[j] = tmp;
+    }
+    q.a = q.o.indexOf(correct);
+  });
+
+  var qi = 0, score = 0, lock = false;
+  var body = document.getElementById('q-body');
+  var prog = document.getElementById('q-prog');
+  QS.forEach(function(){ prog.appendChild(document.createElement('i')); });
+
+  function esc(x){ return x.replace(/&/g,'&amp;').replace(/</g,'&lt;'); }
+
+  function renderQ(){
+    lock = false;
+    var q = QS[qi];
+    Array.prototype.forEach.call(prog.children, function(el, i){
+      el.className = i < qi ? 'done' : '';
+    });
+    var sent = q.s[0]
+      ? esc(q.s[0]) + ' <span class="gap">?</span> ' + esc(q.s[1])
+      : '<span class="gap">?</span> ' + esc(q.s[1]);
+    body.innerHTML =
+      '<div class="q-sent">' + sent + '</div>' +
+      '<div class="q-ru">' + esc(q.ru) + '</div>' +
+      '<div class="q-opts">' + q.o.map(function(o, i){
+        return '<button type="button" data-i="' + i + '">' + esc(o) + '</button>';
+      }).join('') + '</div>' +
+      '<div class="q-fb" aria-live="polite"></div>';
+    body.querySelectorAll('.q-opts button').forEach(function(b){
+      b.addEventListener('click', function(){ answer(b, q); });
+    });
+  }
+
+  function answer(btn, q){
+    if (lock) return;
+    lock = true;
+    var i = +btn.dataset.i;
+    var fb = body.querySelector('.q-fb');
+    var gap = body.querySelector('.gap');
+    body.querySelectorAll('.q-opts button').forEach(function(b, bi){
+      if (bi === q.a) b.classList.add('ok');
+    });
+    if (i === q.a) {
+      score++;
+      fb.innerHTML = '<b>Correct.</b> ' + esc(q.fb);
+    } else {
+      btn.classList.add('bad');
+      fb.textContent = q.fb;
+    }
+    gap.textContent = q.o[q.a];
+    setTimeout(function(){
+      qi++;
+      if (qi < QS.length) renderQ(); else renderResult();
+    }, 1600);
+  }
+
+  function renderResult(){
+    Array.prototype.forEach.call(prog.children, function(el){ el.className = 'done'; });
+    var msg;
+    if (score === 5) msg = 'Five out of five. You\'re a machine. Go get some rest, Akkusativ is tomorrow.';
+    else if (score >= 3) msg = 'Solid. Reread the part about articles and you\'ll get five out of five.';
+    else msg = 'It happens. Scroll up and reread. I\'ll wait.';
+    body.innerHTML =
+      '<div class="q-result">' +
+        '<div class="score"><i>' + score + '</i> / ' + QS.length + '</div>' +
+        '<p>' + msg + '</p>' +
+        '<button type="button" class="btn" id="q-again">Try again</button>' +
+      '</div>';
+    document.getElementById('q-again').addEventListener('click', function(){
+      qi = 0; score = 0; renderQ();
+    });
+  }
+
+  renderQ();
+})();
+</script>
+
+</html>

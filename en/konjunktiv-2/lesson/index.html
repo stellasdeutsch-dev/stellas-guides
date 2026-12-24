@@ -1,0 +1,1316 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="description" content="Konjunktiv II without the boredom: wäre, hätte, würde, animations, trainers and a quiz.">
+<meta name="theme-color" content="#E4F33A">
+<meta property="og:title" content="Konjunktiv II for humans">
+<meta property="og:description" content="The grammar of all your “woulds.” We'll cover it in 10 minutes, with animations and trainers.">
+<meta property="og:type" content="website">
+<meta property="og:image" content="../media/p1-home.webp">
+<link rel="icon" href="../favicon.png">
+<link rel="apple-touch-icon" href="../favicon.png">
+<title>Konjunktiv II for humans</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Urbanist:wght@300;400;500;600;700;800&display=swap">
+<link rel="preload" href="../fonts/manrope-cyrillic.woff2" as="font" type="font/woff2" crossorigin>
+<style>
+/* Cyrillic: Urbanist has no Cyrillic glyphs, Manrope takes them (same weight range) */
+@font-face{font-family:"Manrope";font-style:normal;font-weight:300 800;font-display:swap;src:url(../fonts/manrope-cyrillic.woff2) format("woff2");unicode-range:U+0301,U+0400-045F,U+0490-0491,U+04B0-04B1,U+2116}
+:root{
+  --lime:#E4F33A;
+  --lime-deep:#CFDE22;
+  --ink:#131313;
+  --ink-2:#2A2A28;
+  --mute:#66665F;
+  --paper:#FFFFFF;
+  --mist:#F4F4F1;
+  --mist-2:#ECECE7;
+  --line:#E6E6E0;
+  --good:#1F8A4C;
+  --bad:#D2452F;
+  --r-lg:28px;
+  --r-md:20px;
+  --r-sm:12px;
+  --ease:cubic-bezier(.2,.8,.2,1);
+  color-scheme:light;
+  /* type scale: 8 steps */
+  --t1:clamp(13px,calc(12.6px + .1vw),14px);
+  --t2:clamp(15px,calc(14.6px + .1vw),16px);
+  --t3:clamp(17px,calc(16.6px + .1vw),18px);
+  --t4:clamp(21px,calc(19.5px + .38vw),25px);
+  --t5:clamp(26px,calc(20.4px + 1.43vw),41px);
+  --t6:clamp(32px,calc(23.1px + 2.29vw),56px);
+  --t7:clamp(42px,calc(25.7px + 4.19vw),86px);
+  --t8:clamp(120px,38vw,190px);
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{background:var(--paper);color:var(--ink);font-family:"Urbanist","Manrope",ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;font-size:var(--t3);line-height:1.55;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+img,video{max-width:100%;display:block}
+a{color:inherit}
+b,strong{font-weight:700}
+button{font:inherit;color:inherit;cursor:pointer}
+:focus-visible{outline:2px solid var(--ink);outline-offset:3px;border-radius:8px}
+.wrap{max-width:1160px;margin:0 auto;padding-inline:16px}
+@media(min-width:720px){.wrap{padding-inline:32px}}
+
+/* ---------- type ---------- */
+.display{font-weight:300;font-size:var(--t7);line-height:1.04;letter-spacing:-.03em;margin:0;text-wrap:balance}
+.display b{font-weight:700}
+h2.h{font-weight:300;font-size:var(--t6);line-height:1.1;letter-spacing:-.03em;margin:0 0 18px;text-wrap:balance}
+h2.h b{font-weight:700}
+h2.h.sm{font-size:var(--t5)}
+h3{font-size:var(--t4);font-weight:700;letter-spacing:-.01em;line-height:1.2;margin:0 0 8px}
+.lead{font-size:var(--t3);line-height:1.4;color:var(--ink-2);max-width:60ch}
+.muted{color:var(--mute)}
+.small{font-size:var(--t1)}
+.prose p{margin:0 0 14px;max-width:62ch;font-size:var(--t3)}
+.prose p.one{font-size:var(--t4);font-weight:700;line-height:1.3;letter-spacing:-.01em}
+.de{font-weight:700}
+
+/* ---------- atoms ---------- */
+.chip{display:inline-flex;align-items:center;gap:6px;background:var(--lime);color:var(--ink);font-size:var(--t1);font-weight:700;letter-spacing:.02em;padding:5px 10px;border-radius:7px}
+.chip.gray{background:var(--mist)}
+.chip.dark{background:var(--ink);color:var(--paper)}
+.btn{display:inline-flex;align-items:center;gap:14px;background:var(--ink);color:var(--paper);text-decoration:none;font-weight:400;font-size:var(--t2);padding:7px 7px 7px 20px;border-radius:14px;border:0;transition:transform .25s var(--ease)}
+.btn:hover{transform:translateY(-2px)}
+.btn .ar{display:grid;place-items:center;width:38px;height:38px;border-radius:10px;background:var(--lime);color:var(--ink)}
+.btn .ar svg{width:18px;height:18px}
+.btn.lime{background:var(--lime);color:var(--ink)}
+.btn.lime .ar{background:var(--ink);color:var(--lime)}
+.btn.ghost{background:transparent;color:var(--ink);border:1px solid var(--line);padding:13px 20px}
+.link{font-weight:700;text-decoration:none;border-bottom:1.5px solid var(--lime-deep)}
+.ib{display:inline-grid;place-items:center;width:40px;height:40px;border-radius:11px;background:var(--ink);color:var(--lime);flex:none}
+.ib.l{background:var(--lime);color:var(--ink)}
+.ib svg{width:20px;height:20px}
+.card{background:var(--mist);border-radius:var(--r-lg);padding:24px}
+@media(min-width:720px){.card{padding:32px}}
+
+/* scroll-linked reveal: content is visible without it */
+@supports (animation-timeline: view()){
+  @media (prefers-reduced-motion: no-preference){
+    .rv{animation:rv linear both;animation-timeline:view();animation-range:entry 0% entry 55%}
+    @keyframes rv{from{opacity:0;transform:translateY(36px) scale(.985)}}
+    .rv-x{animation:rvx linear both;animation-timeline:view();animation-range:entry 0% entry 60%}
+    @keyframes rvx{from{opacity:0;transform:translateX(40px)}}
+  }
+}
+
+/* ---------- nav ---------- */
+.nav{position:sticky;top:env(safe-area-inset-top,0px);z-index:40;background:rgba(255,255,255,.86);backdrop-filter:saturate(1.4) blur(14px);-webkit-backdrop-filter:saturate(1.4) blur(14px);border-bottom:1px solid transparent;transition:border-color .3s}
+.nav.sc{border-color:var(--line)}
+.nav .wrap{display:flex;align-items:center;justify-content:space-between;gap:12px;height:64px}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none;font-weight:700;font-size:var(--t3);letter-spacing:-.02em}
+.brand img{width:34px;height:34px}
+.nav-links{display:none;gap:26px;font-size:var(--t2);color:var(--ink-2)}
+.nav-links a{text-decoration:none}
+.nav-links a:hover{color:var(--ink)}
+@media(min-width:900px){.nav-links{display:flex}}
+.nav .btn{font-size:var(--t2);padding:5px 5px 5px 14px;gap:10px;border-radius:12px}
+.nav .btn .ar{width:32px;height:32px;border-radius:9px}
+
+/* ---------- hero ---------- */
+.hero{padding-block:34px 18px}
+.hero-grid{display:grid;gap:30px;align-items:center}
+@media(min-width:960px){.hero-grid{grid-template-columns:1.02fr 1fr;gap:40px}}
+.hero .chip{margin-bottom:22px}
+.hero .lead{margin:22px 0 28px}
+.hero-cta{display:flex;flex-wrap:wrap;gap:12px;align-items:center}
+.hero-cta .link{font-size:var(--t2)}
+.load>*{animation:up .9s var(--ease) both}
+.load>*:nth-child(2){animation-delay:.08s}.load>*:nth-child(3){animation-delay:.16s}.load>*:nth-child(4){animation-delay:.24s}
+@keyframes up{from{opacity:0;transform:translateY(22px)}}
+
+.stage{position:relative;display:grid;place-items:center;padding-block:10px 20px;min-height:560px}
+.wave{position:absolute;left:-16px;right:-16px;top:64%;height:90px;display:flex;align-items:center;justify-content:space-between;pointer-events:none}
+.wave .side{display:flex;align-items:center;gap:4px;height:100%}
+.wave i{display:block;width:4px;border-radius:4px;background:var(--lime);height:20%;transform-origin:center;animation:bar 1.6s ease-in-out infinite}
+.stage.talk .wave i{animation-duration:.7s}
+@keyframes bar{0%,100%{transform:scaleY(.35)}50%{transform:scaleY(1)}}
+
+.phone{position:relative;z-index:2;width:min(318px,82vw);aspect-ratio:9/18.6;background:var(--paper);border:10px solid #111;border-radius:50px;box-shadow:0 40px 80px -30px rgba(20,20,10,.35),0 0 0 1.5px #3a3a3a inset;display:flex;flex-direction:column;padding:14px 16px 16px;overflow:hidden}
+.phone .island{position:absolute;top:10px;left:50%;transform:translateX(-50%);width:96px;height:28px;background:#0c0c0c;border-radius:20px}
+.phone .status{display:flex;justify-content:space-between;font-size:var(--t1);font-weight:700;padding:2px 10px 0;height:26px}
+.phone .status .sig{display:flex;gap:4px;align-items:center}
+.phone .status .sig i{display:block;width:3px;background:#111;border-radius:1px}
+.p-head{display:flex;align-items:center;justify-content:space-between;margin:14px 0 18px;font-size:var(--t1);font-weight:400}
+.p-head .sq{width:34px;height:34px;border:1px solid var(--line);border-radius:10px;display:grid;place-items:center}
+.p-head .sq svg{width:14px;height:14px}
+.avatar{width:54px;height:54px;border-radius:50%;background:var(--lime);display:grid;place-items:center;box-shadow:0 0 0 4px #fff,0 0 0 5px var(--line)}
+.avatar img{width:34px;height:34px}
+.p-msg{font-size:var(--t4);line-height:1.24;font-weight:300;letter-spacing:-.015em;margin:16px 0 8px;min-height:3.8em}
+.p-msg b{font-weight:700}
+.p-msg .w{display:inline-block;animation:wIn .55s var(--ease) both}
+@keyframes wIn{from{opacity:0;transform:translateY(10px);filter:blur(5px)}}
+.p-tr{font-size:var(--t1);color:var(--mute);min-height:2.6em;transition:opacity .4s}
+.p-listen{margin-top:auto;display:flex;align-items:center;justify-content:center;gap:10px}
+.p-listen .pill{font-size:var(--t1);background:var(--mist);padding:5px 12px;border-radius:20px;border:1px solid var(--line)}
+.p-mic{width:44px;height:44px;border-radius:50%;background:#111;display:grid;place-items:center;margin:14px auto;color:#fff}
+.p-mic svg{width:18px;height:18px}
+.p-input{display:flex;align-items:center;gap:10px;border:1px solid var(--line);border-radius:18px;padding:6px 6px 6px 14px;font-size:var(--t1)}
+.p-input .txt{flex:1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;color:var(--ink-2)}
+.p-input .txt::after{content:"";display:inline-block;width:1.5px;height:1em;background:var(--ink);vertical-align:-2px;margin-left:1px;animation:blink 1s steps(1) infinite}
+@keyframes blink{50%{opacity:0}}
+.p-send{width:36px;height:36px;border-radius:50%;background:#111;color:#fff;display:grid;place-items:center;transition:transform .2s}
+.p-send.go{transform:scale(.82)}
+.p-send svg{width:15px;height:15px}
+/* stat cards */
+.stats{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:10px}
+@media(min-width:760px){.stats{grid-template-columns:repeat(3,1fr);gap:16px}}
+.stat{border-radius:var(--r-md);padding:20px 18px 18px;background:var(--mist);display:flex;flex-direction:column;min-height:190px}
+.stat.l{background:var(--lime)}
+.stat.d{background:var(--ink);color:var(--paper)}
+.stat .n{font-size:var(--t7);font-weight:300;line-height:1;letter-spacing:-.03em;font-variant-numeric:tabular-nums}
+.stat p{margin:auto 0 0;font-size:var(--t2);line-height:1.45}
+.stats .stat:first-child{grid-column:1/-1}
+@media(min-width:760px){.stats .stat:first-child{grid-column:auto}}
+
+/* sections */
+section{padding-block:56px}
+@media(min-width:900px){section{padding-block:84px}}
+.sec-top{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:22px}
+.num{display:grid;place-items:center;min-width:44px;height:44px;border-radius:11px;background:var(--lime);font-weight:400;font-size:var(--t2);font-variant-numeric:tabular-nums}
+.split{display:grid;gap:28px}
+@media(min-width:900px){.split{grid-template-columns:1fr 1fr;gap:48px;align-items:start}}
+
+/* quote */
+.quote{position:relative;font-size:var(--t5);font-weight:300;line-height:1.2;letter-spacing:-.025em;margin:0;padding-top:30px;text-wrap:balance}
+.quote::before{content:"\201C";position:absolute;top:-18px;left:-4px;font-size:84px;font-weight:700;line-height:1;color:var(--ink)}
+.quote b{font-weight:700}
+.who{display:flex;align-items:center;gap:14px;margin-top:26px}
+.who .av{width:54px;height:54px;border-radius:12px;background:var(--lime);display:grid;place-items:center}
+.who .av img{width:36px;height:36px}
+.who span{display:block;font-size:var(--t1);color:var(--mute)}
+.who strong{font-weight:700;font-size:var(--t3)}
+
+/* problem / solution folder */
+.ps{display:grid;gap:18px;margin-top:40px}
+@media(min-width:760px){.ps{grid-template-columns:1fr 1fr;align-items:end}}
+.prob{background:var(--mist);border-radius:var(--r-lg);padding:26px;min-height:300px;display:flex;flex-direction:column}
+.prob .ib{background:var(--lime);color:var(--ink);font-weight:700;font-size:var(--t4)}
+.prob h3,.fold h3{margin-top:auto;padding-top:60px}
+.fold{position:relative;background:var(--lime);border-radius:0 var(--r-lg) var(--r-lg) var(--r-lg);padding:26px;min-height:300px;display:flex;flex-direction:column;margin-top:46px}
+.fold .tab{position:absolute;left:0;bottom:100%;height:48px;width:58%;max-width:240px;background:var(--lime);border-radius:22px 0 0 0;padding:14px 0 0 26px;font-size:var(--t2);font-weight:400;clip-path:polygon(0 0,78% 0,100% 100%,0 100%)}
+.fold .tab::after{content:"";position:absolute}
+.fold .ib{background:var(--ink);color:var(--lime)}
+.fold p,.prob p{margin:0;color:var(--ink-2);font-size:var(--t3)}
+
+/* verb machine */
+.machine{background:var(--mist);border-radius:var(--r-lg);padding:20px;overflow:hidden}
+@media(min-width:720px){.machine{padding:32px}}
+.vchips{display:flex;flex-wrap:wrap;gap:8px;padding-bottom:4px}
+.vchip{flex:none;border:1px solid var(--line);background:var(--paper);border-radius:12px;padding:9px 14px;font-weight:700;font-size:var(--t2);transition:background .2s,color .2s}
+.vchip[aria-pressed="true"]{background:var(--ink);color:var(--paper);border-color:var(--ink)}
+.vchip small{font-weight:400;opacity:.7;margin-left:4px;font-size:var(--t1)}
+.vstage{background:var(--paper);border-radius:var(--r-md);margin-top:16px;padding:26px 18px 22px;text-align:center;position:relative;min-height:250px;display:flex;flex-direction:column;align-items:center;justify-content:center}
+.vstep-l{font-size:var(--t1);color:var(--mute);letter-spacing:.02em;font-weight:700}
+.vword{font-size:var(--t7);font-weight:300;letter-spacing:-.03em;line-height:1.05;margin:10px 0 8px;display:flex;justify-content:center;flex-wrap:wrap;gap:0}
+.vword .ch{display:inline-block;padding:0 .02em}
+.vword .ch.chg{background:var(--lime);border-radius:10px;animation:pop .55s var(--ease) both}
+.vword .ch.in{animation:pop .5s var(--ease) both}
+@keyframes pop{0%{opacity:0;transform:translateY(-22px) scale(1.25)}}
+.vword.fin{font-weight:700}
+.vold{font-size:var(--t4);color:var(--mute);text-decoration:line-through;min-height:26px;line-height:1.2}
+.vnote{font-size:var(--t2);color:var(--ink-2);min-height:44px;max-width:34ch;margin:0 auto}
+.vtag{display:inline-flex;align-items:center;gap:6px;font-size:var(--t1);font-weight:700;padding:5px 10px;border-radius:8px;margin-top:8px}
+.vtag.ok{background:var(--lime)}
+.vtag.no{background:var(--ink);color:var(--paper)}
+.vprog{display:grid;grid-template-columns:repeat(5,1fr);gap:6px;margin-top:16px}
+.vprog i{height:5px;border-radius:5px;background:var(--mist-2);transition:background .35s}
+.vprog i.on{background:var(--ink)}
+.vlabels{display:grid;grid-template-columns:repeat(5,1fr);gap:6px;margin-top:6px;font-size:var(--t1);color:var(--mute);text-align:left}
+@media(max-width:480px){.vlabels{display:none}}
+.vctl{display:flex;gap:10px;justify-content:space-between;margin-top:16px}
+.vctl .btn{padding:6px 6px 6px 16px}
+
+.callout{display:flex;gap:16px;align-items:flex-start;background:var(--paper);border:1px solid var(--line);border-radius:var(--r-md);padding:20px;margin-top:18px}
+.callout p{margin:0}
+
+/* spec rows (typography sheet look) */
+.spec{margin-top:10px}
+.spec-row{display:grid;grid-template-columns:1fr auto;align-items:end;gap:12px;padding:18px 0;border-bottom:1px solid var(--line)}
+.spec-row:first-child{border-top:1px solid var(--line)}
+.spec-row .big{font-size:var(--t5);font-weight:300;letter-spacing:-.02em;line-height:1}
+.spec-row .big em{font-style:normal;background:var(--lime);border-radius:6px;padding:0 4px}
+.spec-row .rt{text-align:right;font-size:var(--t3);line-height:1.2}
+.spec-row .rt sup{font-size:var(--t1);color:var(--mute);margin-left:4px;vertical-align:super}
+.spec-row .rt small{display:block;font-size:var(--t1);color:var(--mute);margin-top:4px}
+
+/* conjugation */
+.conj{background:var(--ink);color:var(--paper);border-radius:var(--r-lg);padding:22px;margin-top:22px}
+.tabs{display:inline-flex;flex-wrap:wrap;gap:6px;background:rgba(255,255,255,.08);padding:4px;border-radius:14px;max-width:100%}
+.tabs button{border:0;background:transparent;color:inherit;padding:8px 14px;border-radius:10px;font-weight:700;font-size:var(--t2);opacity:.75}
+.tabs button[aria-selected="true"]{background:var(--lime);color:var(--ink);opacity:1}
+.conj-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px 12px;margin-top:20px;font-size:var(--t4)}
+.conj-grid div{display:flex;gap:8px;align-items:baseline;animation:up .5s var(--ease) both}
+.conj-grid span{color:rgba(255,255,255,.6);font-size:var(--t2);min-width:48px}
+.conj-grid mark{background:var(--lime);color:var(--ink);border-radius:5px;padding:0 3px}
+
+/* time route */
+.route{background:var(--mist);border-radius:var(--r-lg);padding:18px 18px 22px;overflow:hidden}
+@media(min-width:720px){.route{padding:28px}}
+.seg{display:inline-flex;background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:4px;gap:4px}
+.seg button{border:0;background:transparent;padding:9px 16px;border-radius:10px;font-weight:700;font-size:var(--t2);transition:background .25s,color .25s}
+.seg button[aria-pressed="true"]{background:var(--ink);color:var(--paper)}
+.route svg{width:100%;height:auto;display:block;margin:6px 0 4px}
+.route .blob{transition:fill .5s}
+.route .blob.on{fill:var(--lime)}
+.route .blob:not(.on){fill:var(--mist-2)}
+.sent{font-size:var(--t5);font-weight:300;letter-spacing:-.02em;line-height:1.3;min-height:2.7em}
+.sent .w{display:inline-block;margin-right:.26em;animation:wIn .5s var(--ease) both}
+.sent .w.hl{font-weight:700;background:linear-gradient(transparent 58%,var(--lime) 58%)}
+.sent-tr{color:var(--ink-2);margin:6px 0 14px;min-height:1.6em}
+.formula{display:inline-flex;flex-wrap:wrap;gap:6px;align-items:center;font-size:var(--t2);font-weight:700}
+.formula span{background:var(--paper);border:1px solid var(--line);border-radius:8px;padding:5px 9px}
+.formula span.k{background:var(--ink);color:var(--paper);border-color:var(--ink)}
+.mini{background:var(--paper);border-radius:var(--r-md);padding:18px;margin-top:16px;font-size:var(--t2)}
+.mini .de{font-size:var(--t4);line-height:1.25;display:block;margin:4px 0 2px}
+
+/* situations carousel */
+.rail{display:grid;grid-template-columns:1fr;gap:14px;padding:6px 0 18px;overflow-x:clip}
+@media(min-width:620px){.rail{grid-template-columns:repeat(2,1fr)}}
+@media(min-width:1100px){.rail.grid4{grid-template-columns:repeat(4,1fr)}}
+.sit{background:var(--mist);border-radius:var(--r-md);padding:20px;display:flex;flex-direction:column;min-height:300px}
+.sit .qb{width:30px;height:30px;border-radius:8px;display:grid;place-items:center;font-size:var(--t4);font-weight:700;line-height:1;padding-top:8px}
+.sit:nth-child(odd) .qb{background:var(--ink);color:var(--paper)}
+.sit:nth-child(even) .qb{background:var(--lime)}
+.sit h3{font-size:var(--t4);margin:16px 60px 10px 0}
+.sit .ex{font-size:var(--t4);line-height:1.3;font-weight:300;letter-spacing:-.01em}
+.sit .ex b{font-weight:700}
+.sit .tr{font-size:var(--t3);color:var(--mute);margin-top:4px}
+.sit .nt{margin-top:auto;padding-top:16px;font-size:var(--t2);color:var(--ink-2);display:flex;gap:10px;align-items:flex-start}
+.sit .nt i{flex:none;width:22px;height:22px;border-radius:50%;overflow:hidden;background:var(--lime);display:grid;place-items:center;font-style:normal;font-size:var(--t1);font-weight:700}
+
+/* politeness */
+.polite{background:var(--ink);color:var(--paper);border-radius:var(--r-lg);padding:24px;overflow:hidden;position:relative}
+@media(min-width:720px){.polite{padding:36px}}
+.pol-lvl{display:inline-flex;align-items:center;gap:8px;background:var(--lime);color:var(--ink);border-radius:8px;padding:5px 10px;font-size:var(--t1);font-weight:700}
+.pol-say{font-size:var(--t5);font-weight:300;letter-spacing:-.025em;line-height:1.12;margin:18px 0 10px;min-height:2.3em}
+.pol-say .w{display:inline-block;margin-right:.24em;animation:wIn .45s var(--ease) both}
+.pol-say .w.k{color:var(--lime);font-weight:700}
+.pol-note{color:rgba(255,255,255,.72);min-height:3em;max-width:52ch}
+.meter{margin-top:22px}
+.meter-bar{height:12px;border-radius:12px;background:rgba(255,255,255,.12);overflow:hidden}
+.meter-bar i{display:block;height:100%;background:var(--lime);border-radius:12px;transition:width .6s var(--ease);width:20%}
+.meter-ends{display:flex;justify-content:space-between;font-size:var(--t1);color:rgba(255,255,255,.65);margin-top:8px}
+input[type=range]{-webkit-appearance:none;appearance:none;width:100%;background:transparent;margin:18px 0 0;height:36px}
+input[type=range]::-webkit-slider-runnable-track{height:4px;background:rgba(255,255,255,.2);border-radius:4px}
+input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:30px;height:30px;border-radius:50%;background:var(--lime);margin-top:-13px;border:4px solid var(--ink);box-shadow:0 0 0 1.5px var(--lime)}
+input[type=range]::-moz-range-track{height:4px;background:rgba(255,255,255,.2);border-radius:4px}
+input[type=range]::-moz-range-thumb{width:22px;height:22px;border-radius:50%;background:var(--lime);border:4px solid var(--ink)}
+
+/* word order */
+.wo{background:var(--mist);border-radius:var(--r-lg);padding:22px}
+@media(min-width:720px){.wo{padding:32px}}
+.wo-line{display:flex;flex-wrap:wrap;gap:10px 8px;align-items:center;min-height:130px;padding:24px 16px;background:var(--paper);border-radius:var(--r-md);justify-content:center}
+.tk{display:inline-block;font-size:var(--t5);line-height:1.2;font-weight:400;padding:6px 12px;border-radius:12px;background:var(--mist);transition:transform .75s var(--ease),opacity .4s,background .3s,color .3s;will-change:transform}
+.tk.v1{background:var(--lime);font-weight:700}
+.tk.v2{background:var(--ink);color:var(--paper);font-weight:700}
+.tk.p{background:transparent;padding:6px 2px;margin-left:-8px}
+.tk.strike{opacity:.3;text-decoration:line-through}
+.tk.gone{display:none}
+.tk.enter{animation:tkIn .55s var(--ease) both}
+@keyframes tkIn{from{opacity:0;transform:translateY(-16px) scale(.9)}}
+.wo-cap{font-size:var(--t3);margin:18px 0 16px;min-height:3.2em;max-width:60ch}
+.wo-ctl{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
+.dots{display:flex;gap:8px}
+.dots button{width:40px;height:40px;border-radius:11px;border:1px solid var(--line);background:var(--paper);font-weight:700}
+.dots button[aria-current="true"]{background:var(--lime);border-color:var(--lime)}
+/* hover: same for every tab, segment and chip */
+.seg button,.vchip,.dots button,.b-tok,.tabs button{transition:background .2s,color .2s,opacity .2s}
+.seg button:not([aria-pressed="true"]):hover,.vchip:not([aria-pressed="true"]):hover,.dots button:not([aria-current="true"]):hover,.b-tok:hover{background:var(--mist-2)}
+.tabs button:not([aria-selected="true"]):hover{background:rgba(255,255,255,.14);opacity:1}
+.b-reset:hover{background:var(--mist-2)}
+.b-check:hover{background:var(--ink-2)}
+.b-check.next:hover{background:var(--lime-deep)}
+
+/* builder */
+.builder{background:var(--paper);border:1px solid var(--line);border-radius:var(--r-lg);padding:22px;box-shadow:0 30px 60px -40px rgba(0,0,0,.25)}
+@media(min-width:720px){.builder{padding:32px}}
+.b-top{display:flex;justify-content:space-between;align-items:center;gap:10px}
+.b-ru{font-size:var(--t4);font-weight:700;line-height:1.25;letter-spacing:-.01em;margin:14px 0 16px}
+.b-ans{min-height:92px;background:var(--mist);border-radius:var(--r-md);padding:14px;display:flex;flex-wrap:wrap;gap:8px;align-content:flex-start;border:2px solid transparent;transition:border-color .3s,background .3s}
+.b-ans.ok{border-color:var(--lime-deep);background:#F7FBD9}
+.b-ans.err{animation:shake .45s}
+@keyframes shake{20%,60%{transform:translateX(-7px)}40%,80%{transform:translateX(7px)}}
+.b-ans:empty::before{content:"Tap the words below";color:var(--mute);font-size:var(--t2);padding:8px 4px}
+.b-pool{display:flex;flex-wrap:wrap;gap:8px;margin:16px 0}
+.b-tok{border:1px solid var(--line);background:var(--paper);border-radius:11px;padding:9px 14px;font-weight:700;font-size:var(--t2);animation:tkIn .35s var(--ease) both;box-shadow:0 2px 0 var(--line)}
+.b-ans .b-tok{background:var(--paper)}
+.b-msg{min-height:1.6em;font-size:var(--t2);margin-bottom:14px}
+.b-msg.ok{color:var(--good)}
+.b-msg.err{color:var(--bad)}
+.b-ctl{display:grid;grid-template-columns:1fr 2fr;gap:10px}
+.b-ctl button{border:0;border-radius:14px;padding:15px;font-weight:700;font-size:var(--t2)}
+.b-reset{background:var(--mist)}
+.b-check{background:var(--ink);color:var(--paper)}
+.b-check.next{background:var(--lime);color:var(--ink)}
+
+/* quiz */
+.quiz{background:var(--mist);border-radius:var(--r-lg);padding:22px}
+@media(min-width:720px){.quiz{padding:32px}}
+.q-top{display:flex;justify-content:space-between;align-items:center;font-size:var(--t2);color:var(--mute)}
+.q-bar{height:5px;background:var(--mist-2);border-radius:5px;margin:10px 0 22px;overflow:hidden}
+.q-bar i{display:block;height:100%;background:var(--ink);transition:width .5s var(--ease)}
+.q-q{font-size:var(--t5);font-weight:300;letter-spacing:-.02em;line-height:1.25;margin-bottom:18px}
+.q-q .gap{display:inline-block;min-width:3.6em;border-bottom:2.5px solid var(--ink);text-align:center;font-weight:700}
+.q-q .gap.ok{background:var(--lime);border-color:var(--lime-deep);border-radius:6px 6px 0 0}
+.q-opts{display:grid;gap:10px}
+@media(min-width:620px){.q-opts{grid-template-columns:repeat(3,1fr)}}
+.q-opt{border:1px solid var(--line);background:var(--paper);border-radius:14px;padding:15px 16px;font-weight:700;font-size:var(--t3);text-align:left;transition:background .25s,border-color .25s,transform .2s}
+.q-opt:hover:not(:disabled){transform:translateY(-2px)}
+.q-opt.ok{background:var(--lime);border-color:var(--lime-deep)}
+.q-opt.bad{background:#FBE3DE;border-color:#F0B6AA;color:#7A2415}
+.q-opt:disabled{cursor:default}
+.q-exp{background:var(--paper);border-radius:var(--r-md);padding:18px;margin-top:16px;font-size:var(--t2);animation:up .45s var(--ease) both}
+.q-exp strong{display:block;margin-bottom:4px}
+.q-next{margin-top:16px}
+.q-end{text-align:center;padding:20px 0}
+.q-end .big{font-size:var(--t7);font-weight:300;letter-spacing:-.03em;line-height:1}
+
+/* cheat sheet + poster */
+.cheat{display:grid;gap:12px}
+@media(min-width:620px){.cheat{grid-template-columns:1fr 1fr}}
+.ch-card{background:var(--mist);border-radius:var(--r-md);padding:18px}
+.ch-card .t{font-size:var(--t1);font-weight:700;color:var(--mute);letter-spacing:.02em}
+.ch-card .f{font-size:var(--t3);font-weight:700;margin:6px 0 4px;line-height:1.3}
+.ch-card .f mark{background:var(--lime);border-radius:5px;padding:0 3px}
+.ch-card .e{font-size:var(--t2);color:var(--ink-2)}
+.poster-wrap{display:grid;place-items:center;background:var(--mist);border-radius:var(--r-lg);padding:0 20px 40px;overflow:hidden}
+.wires{display:flex;justify-content:space-between;width:min(300px,70vw);height:70px}
+.wires i{position:relative;width:2px;background:#9A9A94;margin-inline:22px}
+.wires i::after{content:"";position:absolute;bottom:-6px;left:50%;transform:translateX(-50%);width:16px;height:12px;background:#222;border-radius:2px}
+.poster{width:min(300px,70vw);aspect-ratio:3/4.1;background:var(--ink);position:relative;overflow:hidden;box-shadow:0 30px 50px -30px rgba(0,0,0,.45);transform-origin:top center;animation:sway 6s ease-in-out infinite}
+@keyframes sway{0%,100%{transform:rotate(-.8deg)}50%{transform:rotate(.8deg)}}
+.poster .roman{position:absolute;top:6%;left:0;right:0;text-align:center;font-size:var(--t8);font-weight:300;color:var(--lime);letter-spacing:-.03em;line-height:1}
+.poster svg{position:absolute;left:0;bottom:0;width:100%;height:58%}
+.poster .pt{position:absolute;left:9%;right:9%;bottom:9%;color:var(--ink)}
+.poster .pt small{font-size:var(--t1);opacity:.75;display:block;margin-bottom:6px}
+.poster .pt div{font-size:var(--t5);font-weight:700;line-height:1.05;letter-spacing:-.02em}
+
+footer{padding-block:34px calc(34px + env(safe-area-inset-bottom,0px));border-top:1px solid var(--line);margin-top:56px}
+footer .wrap{display:flex;flex-wrap:wrap;gap:16px;justify-content:space-between;align-items:center;font-size:var(--t1);color:var(--mute)}
+
+body{margin:0}
+
+/* ===== extra motion & visuals ===== */
+.prog{position:fixed;top:0;left:0;right:0;height:3px;z-index:60;pointer-events:none}
+.prog i{display:block;height:100%;background:var(--ink);transform-origin:0 50%;transform:scaleX(0)}
+@supports (animation-timeline: scroll()){ .prog i{animation:grow linear both;animation-timeline:scroll(root)} @keyframes grow{to{transform:scaleX(1)}} }
+
+/* floating form pills around phone */
+.orb{position:absolute;z-index:3;background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:8px 14px;font-weight:700;font-size:var(--t3);box-shadow:0 18px 30px -18px rgba(0,0,0,.3);animation:bob 4.2s ease-in-out infinite}
+.orb.l{background:var(--lime);border-color:var(--lime-deep)}
+.orb.d{background:var(--ink);color:var(--paper);border-color:var(--ink)}
+.orb small{display:block;font-size:var(--t1);font-weight:400;opacity:.75}
+.orb.o1{top:8%;left:0;animation-delay:-1s}
+.orb.o2{top:36%;right:0;animation-delay:-2.2s}
+.orb.o3{bottom:8%;left:4%;animation-delay:-3.1s}
+@keyframes bob{50%{translate:0 -10px}}
+.phone{transition:transform .4s var(--ease);transform:perspective(900px) rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg));animation:bob 6s ease-in-out infinite}
+
+/* marquee */
+.marq{overflow:hidden;padding-block:26px;margin-top:30px}
+.band{display:flex;margin-inline:-30px;transform:rotate(-2deg);background:var(--lime)}
+.band.dk{background:var(--ink);color:var(--paper);transform:rotate(1.4deg);margin-top:-4px}
+.band .row{display:flex;width:max-content;animation:mq 34s linear infinite}
+.band.dk .row{animation-direction:reverse;animation-duration:40s}
+.band span{font-size:var(--t5);line-height:1.1;font-weight:300;letter-spacing:-.02em;padding:10px 0 12px 26px;white-space:nowrap;display:flex;align-items:center;gap:26px}
+.band span b{font-weight:700}
+.band span svg{width:.55em;height:.55em}
+@keyframes mq{to{transform:translateX(-50%)}}
+
+/* reality vs dream */
+.real{background:var(--mist);border-radius:var(--r-lg);padding:20px;margin-top:40px}
+@media(min-width:720px){.real{padding:32px}}
+.real-top{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+.real-stage{position:relative;height:260px;display:grid;place-items:center;margin-top:10px}
+.cloud{position:absolute;left:50%;top:50%;width:min(460px,100%);height:auto;transform:translate(-50%,-50%) scale(.55);opacity:0;transition:transform .8s var(--ease),opacity .5s}
+.real-stage.dream .cloud{transform:translate(-50%,-50%) scale(1);opacity:1}
+.cloud path{animation:bob 4s ease-in-out infinite}
+.real-card{position:relative;z-index:1;background:var(--ink);color:var(--paper);border-radius:18px;padding:20px 26px;text-align:center;transition:background .5s,color .5s,transform .7s var(--ease),box-shadow .5s;box-shadow:0 24px 40px -24px rgba(0,0,0,.5)}
+.real-stage.dream .real-card{background:transparent;color:var(--ink);transform:translateY(-6px);box-shadow:none}
+.real-de{display:block;font-size:var(--t5);font-weight:700;letter-spacing:-.02em;line-height:1.1}
+.real-de .v{transition:background .4s;border-radius:8px;padding:0 4px}
+.real-stage.dream .real-de .v{background:var(--paper)}
+.real-ru{display:block;font-size:var(--t3);opacity:.8;margin-top:6px}
+.real-stage.dream .real-ru{max-width:21ch;margin-inline:auto;opacity:.85}
+.bub{position:absolute;border-radius:50%;background:var(--lime);opacity:0;transition:opacity .4s,transform .5s var(--ease);transform:scale(.3)}
+.real-stage.dream .bub{opacity:1;transform:scale(1)}
+.bub.b1{width:26px;height:26px;left:14%;bottom:12%;transition-delay:.15s}
+.bub.b2{width:16px;height:16px;left:8%;bottom:4%;transition-delay:.3s}
+.bub.b3{width:10px;height:10px;left:4%;bottom:-2%;transition-delay:.45s}
+.real-stamp{position:absolute;z-index:2;top:8px;right:6px;font-size:var(--t1);font-weight:700;letter-spacing:.06em;text-transform:uppercase;padding:6px 10px;border-radius:8px;border:2px solid var(--ink);transform:rotate(8deg);background:var(--paper);transition:transform .5s var(--ease)}
+.real-stage.dream .real-stamp{transform:rotate(-8deg) scale(1.05);background:var(--lime)}
+.real-note{margin:8px 0 0;font-size:var(--t2);color:var(--ink-2);min-height:1.6em;max-width:68ch}
+
+/* 4 forms -> 3 bricks */
+.forms{display:flex;flex-wrap:wrap;gap:6px;margin-top:18px}
+.forms span{position:relative;font-size:var(--t1);font-weight:700;background:var(--paper);border:1px solid var(--line);border-radius:8px;padding:5px 9px}
+.forms span::after{content:"";position:absolute;left:6px;right:6px;top:50%;height:2px;background:var(--bad);transform:scaleX(0);transform-origin:left}
+.forms.play span::after{animation:cross .45s var(--ease) forwards}
+.forms.play span:nth-child(2)::after{animation-delay:.25s}.forms.play span:nth-child(3)::after{animation-delay:.5s}.forms.play span:nth-child(4)::after{animation-delay:.75s}
+@keyframes cross{to{transform:scaleX(1)}}
+.bricks{display:flex;flex-direction:column-reverse;align-items:flex-start;gap:6px;margin-top:18px}
+.brick{background:var(--ink);color:var(--lime);font-weight:700;font-size:var(--t3);border-radius:10px;padding:8px 16px;box-shadow:0 8px 0 -2px rgba(0,0,0,.18)}
+.brick:nth-child(2){margin-left:22px}.brick:nth-child(3){margin-left:44px}
+.bricks.play .brick{animation:drop .8s cubic-bezier(.3,1.45,.5,1) backwards}
+.bricks.play .brick:nth-child(2){animation-delay:.9s}.bricks.play .brick:nth-child(3){animation-delay:1.2s}
+.bricks.play .brick:nth-child(1){animation-delay:.6s}
+@keyframes drop{from{opacity:0;transform:translateY(-120px) rotate(-8deg)}}
+
+/* situation icons */
+.sit{position:relative}
+.sic{position:absolute;top:16px;right:16px;width:46px;height:46px}
+.sic svg{width:100%;height:100%;overflow:visible}
+.sic .spin{transform-origin:23px 23px;animation:spin 6s linear infinite}
+.sic .dash{stroke-dasharray:4 5;animation:dash 1s linear infinite}
+@keyframes dash{to{stroke-dashoffset:-18}}
+.sic .ring{transform-origin:23px 23px;animation:ring 1.6s ease-in-out infinite}
+@keyframes ring{0%,60%,100%{transform:rotate(0)}10%,30%,50%{transform:rotate(-14deg)}20%,40%{transform:rotate(14deg)}}
+.sic .drive{animation:drive 2.6s ease-in-out infinite}
+@keyframes drive{0%{transform:translateX(-10px)}50%{transform:translateX(6px)}100%{transform:translateX(-10px)}}
+.sic .beat{transform-origin:23px 25px;animation:beat 1.2s ease-in-out infinite}
+@keyframes beat{0%,100%{transform:scale(1)}15%{transform:scale(1.18)}30%{transform:scale(.96)}45%{transform:scale(1.1)}}
+.sic .glow{animation:glow 1.8s ease-in-out infinite}
+@keyframes glow{50%{opacity:.25}}
+.sic .typing circle{animation:typ 1.2s ease-in-out infinite}
+.sic .typing circle:nth-child(2){animation-delay:.15s}.sic .typing circle:nth-child(3){animation-delay:.3s}
+@keyframes typ{0%,60%,100%{transform:translateY(0)}30%{transform:translateY(-4px)}}
+.sic .wob{transform-origin:23px 23px;animation:wob 2.4s ease-in-out infinite}
+@keyframes wob{25%{transform:rotate(-10deg)}75%{transform:rotate(10deg)}}
+
+/* politeness face */
+.pol-head{display:flex;justify-content:space-between;align-items:flex-start;gap:14px}
+.face{width:92px;height:92px;flex:none;position:relative}
+.face svg{width:100%;height:100%;overflow:visible}
+.face .mouth{transition:d .5s var(--ease)}
+.face .brow{transition:transform .5s var(--ease);transform-box:fill-box;transform-origin:center}
+.face .cheek{transition:opacity .5s}
+.face.wig svg{animation:wig .5s var(--ease)}
+@keyframes wig{30%{transform:rotate(-8deg) scale(1.06)}60%{transform:rotate(6deg)}}
+.hearts{position:absolute;inset:0;pointer-events:none}
+.hearts i{position:absolute;bottom:60%;left:50%;width:14px;height:14px;color:var(--lime);animation:rise 1.6s ease-out forwards}
+.hearts i svg{width:100%;height:100%}
+@keyframes rise{from{opacity:1;transform:translate(0,0) scale(.6)}to{opacity:0;transform:translate(var(--dx),-70px) scale(1.2)}}
+
+/* slot machine */
+.slot{background:var(--ink);color:var(--paper);border-radius:var(--r-lg);padding:20px;position:relative;overflow:hidden}
+@media(min-width:720px){.slot{padding:32px}}
+.slot-lights{display:flex;gap:8px;margin-bottom:16px}
+.slot-lights i{width:10px;height:10px;border-radius:50%;background:rgba(255,255,255,.18)}
+.slot.spinning .slot-lights i{animation:lamp .5s steps(1) infinite}
+.slot-lights i:nth-child(even){animation-delay:.25s!important}
+@keyframes lamp{50%{background:var(--lime)}}
+.reels{display:grid;gap:10px}
+@media(min-width:760px){.reels{grid-template-columns:1fr 1fr}}
+.reel{height:96px;border-radius:16px;overflow:hidden;position:relative;background:var(--lime);color:var(--ink)}
+.reel.b{background:var(--paper)}
+.strip{will-change:transform}
+.strip div{height:96px;display:flex;align-items:center;justify-content:center;text-align:center;padding:0 16px;font-size:var(--t4);line-height:1.2;letter-spacing:-.01em}
+.strip b{font-weight:700;text-decoration:underline;text-decoration-thickness:3px;text-underline-offset:4px}
+.slot-ru{margin:16px 0 4px;font-size:var(--t3);min-height:1.6em;color:rgba(255,255,255,.85)}
+.slot-hint{font-size:var(--t1);color:rgba(255,255,255,.65);margin:0 0 18px}
+.slot .btn.lime .ar{transition:transform .5s var(--ease)}
+.slot.spinning .btn.lime .ar{transform:rotate(360deg)}
+
+/* confetti */
+#confetti{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:70}
+
+/* heading word reveal */
+@supports (animation-timeline: view()){
+  @media (prefers-reduced-motion: no-preference){
+    h2.h .hw{display:inline-block;animation:hw linear both;animation-timeline:view();animation-range:entry calc(var(--i) * 5%) entry calc(45% + var(--i) * 5%)}
+    @keyframes hw{from{opacity:0;transform:translateY(.45em) rotate(4deg)}}
+  }
+}
+
+/* typography */
+.real-top .lbl{font-size:var(--t3);font-weight:700}
+p,li,.lead,.vnote,.real-ru,.sent-tr,.wo-cap,.pol-note,.slot-ru,.q-exp,.b-msg,.real-note,.callout p{text-wrap:pretty;hyphens:auto;-webkit-hyphens:auto}
+h1,h2,h3,.display,.h,.quote,.sent,.pol-say,.real-de,.q-q,.b-ru,.vword,.spec-row .big,.poster .pt div,.p-msg,.strip div,.ch-card .f,.sit .ex{text-wrap:balance;hyphens:manual;-webkit-hyphens:manual}
+button,.btn,.chip,.link,.tab,.vchip,.vstep-l,.vtag,.vlabels,.tk,.formula span,.pol-lvl,.real-stamp,.forms span,.brick,.b-tok,.q-opt,.orb,.num,.nav-links a,.brand,.spec-row .rt,.ch-card .t,.meter-ends,.conj-grid,.p-head,.pill{hyphens:manual;-webkit-hyphens:manual}
+
+@media (prefers-reduced-motion: reduce){
+  *,*::before,*::after{animation-duration:.001ms!important;animation-iteration-count:1!important;transition-duration:.001ms!important;scroll-behavior:auto!important}
+}
+</style>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M7 17L17 7M9 7h8v8" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="i-down" viewBox="0 0 24 24"><path d="M7 7l10 10M17 9v8H9" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="i-spark" viewBox="0 0 24 24"><path d="M11 2.5l1.9 6.3 6.3 1.9-6.3 1.9L11 19l-1.9-6.4-6.3-1.9 6.3-1.9z" fill="currentColor"/><path d="M18.5 14.5l.8 2.4 2.4.8-2.4.8-.8 2.4-.8-2.4-2.4-.8 2.4-.8z" fill="currentColor"/></symbol>
+    <symbol id="i-check" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="i-back" viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="i-book" viewBox="0 0 24 24"><path d="M4 5.5A2.5 2.5 0 016.5 3H20v15H6.5A2.5 2.5 0 004 20.5zM4 20.5A2.5 2.5 0 016.5 18H20v3H6.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></symbol>
+    <symbol id="i-mic" viewBox="0 0 24 24"><rect x="9" y="3" width="6" height="11" rx="3" fill="currentColor"/><path d="M5.5 11a6.5 6.5 0 0013 0M12 17.5V21" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></symbol>
+    <symbol id="i-send" viewBox="0 0 24 24"><path d="M21 3L10 14M21 3l-7 18-4-7-7-4z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/></symbol>
+  </defs>
+</svg>
+
+<div class="prog" aria-hidden="true"><i id="progbar"></i></div>
+<canvas id="confetti" aria-hidden="true"></canvas>
+<header class="nav" id="nav">
+  <div class="wrap">
+    <a class="brand" href="#top"><img src="../media/logo.webp" alt="" width="34" height="34">Stellas</a>
+    <nav class="nav-links" aria-label="Sections">
+      <a href="#s1">How it's built</a> <a href="#s3">When you need it</a> <a href="#s7">Quiz</a>
+    </nav>
+    <a class="btn" href="#s7">Go to the quiz<span class="ar"><svg><use href="#i-down"/></svg></span></a>
+  </div>
+</header>
+
+<main id="top">
+  <!-- HERO -->
+  <div class="hero wrap">
+    <div class="hero-grid">
+      <div class="load">
+        <h1 class="display">The grammar of all your <b>“woulds”</b></h1>
+        <p class="lead">Konjunktiv II has a scary name. In reality it's three words and a couple of rules. We'll cover it in 10 minutes, with pictures and no half-screen tables.</p>
+        <div class="hero-cta">
+          <a class="btn" href="#intro">Let's figure it out<span class="ar"><svg><use href="#i-down"/></svg></span></a> <a class="link" href="#s7">or straight to the quiz</a>
+        </div>
+      </div>
+
+      <div class="stage" id="stage">
+        <div class="wave" aria-hidden="true"><div class="side" id="wl"></div><div class="side" id="wr"></div></div>
+        <span class="orb l o1" aria-hidden="true"><small>sein</small>wäre</span> <span class="orb d o2" aria-hidden="true"><small>haben</small>hätte</span> <span class="orb o3" aria-hidden="true"><small>everyone else</small>würde</span>
+        <div class="phone" role="img" aria-label="A phone with a chat where Konjunktiv II introduces itself">
+          <span class="island"></span>
+          <div class="status"><span>9:41</span><span class="sig"><i style="height:5px"></i><i style="height:7px"></i><i style="height:9px"></i><i style="height:11px"></i></span></div>
+          <div class="p-head"><span class="sq"><svg><use href="#i-back"/></svg></span><span>Lesson: Konjunktiv II</span><span class="sq"><svg><use href="#i-book"/></svg></span></div>
+          <div class="avatar"><img src="../media/logo.webp" alt=""></div>
+          <div class="p-msg" id="pmsg">Hallo! Ich <b>wäre</b> gern dein Lieblingsthema.</div>
+          <div class="p-tr" id="ptr">Hi! I'd like to be your favorite topic.</div>
+          <div class="p-listen"><span class="pill">Listening…</span></div>
+          <div class="p-mic"><svg><use href="#i-mic"/></svg></div>
+          <div class="p-input"><span class="txt" id="ptxt">Wer bist du?</span><span class="p-send" id="psend"><svg><use href="#i-send"/></svg></span></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="stats">
+      <div class="stat l rv"><span class="n" data-count="3">3</span><p>words hold up almost all of spoken Konjunktiv: <b>wäre, hätte, würde</b></p></div>
+      <div class="stat rv"><span class="n" data-count="2">2</span><p>modes: “still possible” and “that ship has sailed.” There are no others</p></div>
+      <div class="stat rv"><span class="n" data-count="8">8</span><p>real-life situations where you can't do without it. We'll cover them all</p></div>
+    </div>
+  </div>
+
+  <div class="marq" aria-hidden="true">
+    <div class="band"><div class="row">
+      <span><b>wäre</b> would be <svg><use href="#i-spark"/></svg></span><span><b>hätte</b> would have <svg><use href="#i-spark"/></svg></span><span><b>würde</b> + infinitive <svg><use href="#i-spark"/></svg></span><span><b>könnte</b> could <svg><use href="#i-spark"/></svg></span><span><b>müsste</b> would have to <svg><use href="#i-spark"/></svg></span> <span><b>wäre</b> would be <svg><use href="#i-spark"/></svg></span><span><b>hätte</b> would have <svg><use href="#i-spark"/></svg></span><span><b>würde</b> + infinitive <svg><use href="#i-spark"/></svg></span><span><b>könnte</b> could <svg><use href="#i-spark"/></svg></span><span><b>müsste</b> would have to <svg><use href="#i-spark"/></svg></span>
+    </div></div>
+    <div class="band dk"><div class="row">
+      <span>Wenn ich Zeit <b>hätte</b>… <svg><use href="#i-spark"/></svg></span><span><b>Könnten</b> Sie bitte… <svg><use href="#i-spark"/></svg></span><span>Fast <b>hätte</b> ich… <svg><use href="#i-spark"/></svg></span><span>An deiner Stelle <b>würde</b> ich… <svg><use href="#i-spark"/></svg></span>
+      <span>Wenn ich Zeit <b>hätte</b>… <svg><use href="#i-spark"/></svg></span><span><b>Könnten</b> Sie bitte… <svg><use href="#i-spark"/></svg></span><span>Fast <b>hätte</b> ich… <svg><use href="#i-spark"/></svg></span><span>An deiner Stelle <b>würde</b> ich… <svg><use href="#i-spark"/></svg></span>
+    </div></div>
+  </div>
+
+  <!-- INTRO -->
+  <section id="intro">
+    <div class="wrap">
+      <div class="split">
+        <div class="prose rv">
+          <p class="one">Let's be honest.</p>
+          <p>The word Konjunktiv sounds like a diagnosis.</p>
+          <p>You open a textbook and there it is: Präteritum Konjunktiv, Plusquamperfekt Konjunktiv, Konditionalis I, Konditionalis II. A table. A footnote to the table. An asterisk to the footnote.</p>
+          <p>And all you wanted was to order a coffee politely 🌚</p>
+          <p>Good news: Germans don't use half of this beauty in everyday speech. At all.</p>
+          <p>Konjunktiv II is simply the German “would.” Everything that's unreal, wished for, missed, or too polite to say straight out.</p>
+        </div>
+        <div class="rv">
+          <p class="quote">Konjunktiv II isn't about time. It's about <b>attitude</b>. It's like saying: <b>“this isn't for real.”</b></p>
+          <div class="who"><span class="av"><img src="../media/logo.webp" alt=""></span><div><strong>Stellas</strong><span>the main idea of the lesson. The rest is details</span></div></div>
+        </div>
+      </div>
+
+      <div class="real" id="real">
+        <div class="real-top">
+          <span class="lbl">Reality or dream?</span>
+          <div class="seg" role="group" aria-label="Mood">
+            <button type="button" data-r="ind" aria-pressed="true">Indikativ</button>
+            <button type="button" data-r="konj" aria-pressed="false">Konjunktiv II</button>
+          </div>
+        </div>
+        <div class="real-stage" id="realstage" aria-live="polite">
+          <svg class="cloud" viewBox="0 0 460 260" aria-hidden="true"><path d="M96 214 C44 214 26 150 78 132 C62 76 128 44 170 80 C188 30 262 22 290 70 C330 36 404 62 396 118 C446 130 446 206 388 212 C372 236 316 238 296 216 C272 240 206 242 186 218 C160 236 110 236 96 214 Z" fill="#E4F33A" stroke="#131313" stroke-width="2" stroke-dasharray="7 7"/></svg>
+          <i class="bub b1"></i><i class="bub b2"></i><i class="bub b3"></i> <span class="real-stamp" id="realstamp">fact</span>
+          <div class="real-card"><span class="real-de" id="realde">Ich <span class="v">habe</span> Zeit.</span><span class="real-ru" id="realru">I have time. Fact.</span></div>
+        </div>
+        <p class="real-note" id="realnote">Indikativ is what's actually there. Press Konjunktiv II and see what happens.</p>
+      </div>
+
+      <div class="ps">
+        <div class="prob rv">
+          <span class="ib">!</span>
+          <h3>Textbook: 4 forms</h3>
+          <p>Präteritum, Plusquamperfekt, Konditionalis I and II. A mush of terms that makes you give up before your first sentence.</p>
+          <div class="forms" id="forms"><span>Präteritum Konj.</span><span>Plusquamperfekt Konj.</span><span>Konditionalis I</span><span>Konditionalis II</span></div>
+        </div>
+        <div class="fold rv">
+          <span class="tab">Solution</span> <span class="ib"><svg><use href="#i-check"/></svg></span>
+          <div class="bricks" id="bricks"><span class="brick">würde</span><span class="brick">hätte</span><span class="brick">wäre</span></div>
+          <h3 style="padding-top:28px">Real life: 3 bricks</h3>
+          <p><b>wäre</b> and <b>hätte</b> for sein and haben. Modals: könnte, müsste, sollte. For everything else <b>würde + infinitive</b>. That's it.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 01 MACHINE -->
+  <section id="s1">
+    <div class="wrap">
+      <div class="sec-top"><span class="num">01</span></div>
+      <div class="split">
+        <div>
+          <h2 class="h rv">Take the past tense and <b>mess it up a little</b></h2>
+          <div class="prose rv">
+            <p>Konjunktiv II is made from the Präteritum. Strong verbs get an umlaut and an -e at the end.</p>
+            <p>Weak verbs get… nothing. They already look exactly like the past, and that's the whole drama.</p>
+            <p>Pick a verb and watch it transform. Step by step.</p>
+          </div>
+          <div class="callout rv">
+            <span class="ib l"><svg><use href="#i-spark"/></svg></span>
+            <p>Forms like <span class="de">führe</span>, <span class="de">stünde</span> or (hold on tight) <span class="de">schwömme</span> sound like Grandma's jewelry box in conversation. Pretty, dusty, nobody opens it. So for almost all verbs people take <b>würde + infinitive</b> and don't sweat it.</p>
+          </div>
+        </div>
+
+        <div class="machine rv" id="machine">
+          <div class="vchips" role="group" aria-label="Verb" id="vchips"></div>
+          <div class="vstage" aria-live="polite">
+            <span class="vstep-l" id="vlabel">Infinitive</span>
+            <div class="vold" id="vold"></div>
+            <div class="vword" id="vword">fahren</div>
+            <p class="vnote" id="vnote">Press “Step” or just watch.</p>
+            <span id="vtag"></span>
+          </div>
+          <div class="vprog" id="vprog"><i></i><i></i><i></i><i></i><i></i></div>
+          <div class="vlabels"><span>Infinitive</span><span>Präteritum</span><span>Umlaut</span><span>+ e</span><span>In real life</span></div>
+          <div class="vctl">
+            <button class="btn ghost" id="vreset" type="button">Start over</button>
+            <button class="btn" id="vnext" type="button">Step<span class="ar"><svg><use href="#i-arrow"/></svg></span></button>
+          </div>
+        </div>
+      </div>
+
+      <div class="split" style="margin-top:56px">
+        <div>
+          <h2 class="h rv">What you really <b>need to remember</b></h2>
+          <p class="lead rv">These forms are alive, people say them every day. Everything else goes through würde. It's a short list, honest.</p>
+          <div class="conj rv">
+            <div class="tabs" role="tablist" id="ctabs"></div>
+            <div class="conj-grid" id="cgrid"></div>
+            <p class="small" style="margin:18px 0 0;color:rgba(255,255,255,.6)">The endings are the same as in the Präteritum. Highlighted in lime.</p>
+          </div>
+        </div>
+        <div class="spec">
+          <div class="spec-row rv"><span class="big">w<em>ä</em>re</span><span class="rt">sein<sup>would be</sup></span></div>
+          <div class="spec-row rv"><span class="big">h<em>ä</em>tte</span><span class="rt">haben<sup>would have</sup></span></div>
+          <div class="spec-row rv"><span class="big">w<em>ü</em>rde</span><span class="rt">werden<sup>+ infinitive</sup><small>“would” for everyone else</small></span></div>
+          <div class="spec-row rv"><span class="big">k<em>ö</em>nnte</span><span class="rt">können<sup>could</sup></span></div>
+          <div class="spec-row rv"><span class="big">m<em>ü</em>sste</span><span class="rt">müssen<sup>would have to</sup></span></div>
+          <div class="spec-row rv"><span class="big">d<em>ü</em>rfte</span><span class="rt">dürfen<sup>would be allowed to</sup></span></div>
+          <div class="spec-row rv"><span class="big">w<em>ü</em>sste</span><span class="rt">wissen<sup>would know</sup></span></div>
+          <div class="spec-row rv"><span class="big">m<em>ö</em>chte</span><span class="rt">mögen<sup>would like</sup></span></div>
+          <div class="spec-row rv"><span class="big">sollte</span><span class="rt">sollen<sup>should</sup><small>no umlaut, that's not a typo</small></span></div>
+          <div class="spec-row rv"><span class="big">wollte</span><span class="rt">wollen<sup>would want</sup><small>none here either. Two rebels</small></span></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 02 ROUTE -->
+  <section id="s2">
+    <div class="wrap">
+      <div class="sec-top"><span class="num">02</span></div>
+      <div class="split">
+        <div>
+          <h2 class="h rv">Two modes: <b>“not too late yet”</b> and <b>“that ship has sailed”</b></h2>
+          <div class="prose rv">
+            <p>Konjunktiv II doesn't have the usual tenses. It has two states instead.</p>
+            <p>Now: the situation can still change, at least in theory. Plans got canceled, and there's your time.</p>
+            <p>Back then: it's over, let it go. All you can do is sigh beautifully, in German.</p>
+          </div>
+          <div class="mini rv">
+            <span class="chip gray">Modals in the past</span> <span class="de">Du hättest mich anrufen können.</span> <span class="muted">You could have called.</span>
+            <p style="margin:10px 0 0">hätte + two infinitives at the very end. Looks strange. Sounds normal. Memorize it as is.</p>
+          </div>
+        </div>
+
+        <div class="route rv" id="route">
+          <div class="seg" role="group" aria-label="Mode">
+            <button type="button" data-mode="now" aria-pressed="true">Now</button>
+            <button type="button" data-mode="past" aria-pressed="false">Back then</button>
+          </div>
+          <svg viewBox="0 0 600 250" aria-hidden="true">
+            <path class="blob" id="b-past" d="M84 132 C92 96,150 90,182 108 C214 126,218 166,192 188 C166 210,108 208,88 186 C70 166,78 150,84 132 Z"/>
+            <path class="blob on" id="b-now" d="M418 92 C438 58,502 56,528 84 C554 112,544 150,514 166 C484 182,434 174,418 150 C404 128,408 110,418 92 Z"/>
+            <path id="rpath" d="M472 118 C380 20,232 44,138 150" fill="none" stroke="#131313" stroke-width="2" stroke-dasharray="6 7"/>
+            <circle cx="472" cy="118" r="5" fill="#131313"/>
+            <circle cx="138" cy="150" r="5" fill="#131313"/>
+            <g id="rpill">
+              <rect x="202" y="38" width="210" height="48" rx="24" fill="#131313"/>
+              <text id="rpilltext" x="307" y="71" text-anchor="middle" font-family="Urbanist, Manrope, sans-serif" font-size="25" font-weight="700" fill="#FFFFFF">not too late yet</text>
+            </g>
+            <text x="138" y="238" text-anchor="middle" font-family="Urbanist, Manrope, sans-serif" font-size="26" font-weight="700" fill="#131313">Back then</text>
+            <text x="472" y="212" text-anchor="middle" font-family="Urbanist, Manrope, sans-serif" font-size="26" font-weight="700" fill="#131313">Now</text>
+            <circle id="rdot" cx="472" cy="118" r="11" fill="#E4F33A" stroke="#131313" stroke-width="3"/>
+          </svg>
+          <div class="sent" id="sent" aria-live="polite"></div>
+          <p class="sent-tr" id="senttr"></p>
+          <div class="formula" id="formula"></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 03 SITUATIONS -->
+  <section id="s3">
+    <div class="wrap">
+      <div class="sec-top"><span class="num">03</span></div>
+      <h2 class="h rv">8 situations where <b>you can't do without it</b></h2>
+      <div class="rail grid4">
+        <article class="sit rv-x"><span class="qb">“</span><span class="sic" aria-hidden="true"><svg viewBox="0 0 46 46"><g class="spin"><path d="M23 6l3.5 12.5L39 22l-12.5 3.5L23 38l-3.5-12.5L7 22l12.5-3.5z" fill="#E4F33A" stroke="#131313" stroke-width="2" stroke-linejoin="round"/></g></svg></span><h3>Dreaming</h3><p class="ex"><b>Wäre</b> doch schon Freitag!</p><p class="tr">If only it were Friday already.</p><p class="nt"><i>!</i>Doch and nur make the longing stronger. You can put the verb first, or you can start with wenn.</p></article>
+        <article class="sit rv-x"><span class="qb">“</span><span class="sic" aria-hidden="true"><svg viewBox="0 0 46 46"><circle cx="8" cy="23" r="6" fill="#E4F33A" stroke="#131313" stroke-width="2"/><circle cx="38" cy="23" r="6" fill="#131313"/><path class="dash" d="M15 23h16" stroke="#131313" stroke-width="2.5" fill="none" stroke-linecap="round"/></svg></span><h3>If… would…</h3><p class="ex">Wenn ich reich <b>wäre</b>, <b>würde</b> ich im Wald <b>wohnen</b>.</p><p class="tr">If I were rich, I'd live in the woods.</p><p class="nt"><i>!</i>Both halves are unreal, so both are in Konjunktiv.</p></article>
+        <article class="sit rv-x"><span class="qb">“</span><span class="sic" aria-hidden="true"><svg viewBox="0 0 46 46"><g class="ring"><rect x="14" y="6" width="18" height="34" rx="4" fill="#E4F33A" stroke="#131313" stroke-width="2"/><circle cx="23" cy="34" r="2" fill="#131313"/></g><path class="glow" d="M38 12c3 3 3 8 0 11M8 12c-3 3-3 8 0 11" stroke="#131313" stroke-width="2" fill="none" stroke-linecap="round"/></svg></span><h3>Missed your chance</h3><p class="ex">Du <b>hättest</b> mich anrufen <b>können</b>!</p><p class="tr">You could have called!</p><p class="nt"><i>!</i>A mom-level reproach. Never fails.</p></article>
+        <article class="sit rv-x"><span class="qb">“</span><span class="sic" aria-hidden="true"><svg viewBox="0 0 46 46"><g class="drive"><rect x="6" y="10" width="34" height="22" rx="5" fill="#E4F33A" stroke="#131313" stroke-width="2"/><path d="M10 18h26" stroke="#131313" stroke-width="2"/><circle cx="14" cy="34" r="3.5" fill="#131313"/><circle cx="32" cy="34" r="3.5" fill="#131313"/></g></svg></span><h3>Almost</h3><p class="ex">Fast <b>hätte</b> ich den Bus <b>verpasst</b>.</p><p class="tr">I almost missed the bus.</p><p class="nt"><i>!</i>fast / beinahe + hätte / wäre + Partizip II. Almost, but you got lucky.</p></article>
+        <article class="sit rv-x"><span class="qb">“</span><span class="sic" aria-hidden="true"><svg viewBox="0 0 46 46"><path class="beat" d="M23 38s-14-8.5-14-18a7.5 7.5 0 0114-3.8A7.5 7.5 0 0137 20c0 9.5-14 18-14 18z" fill="#E4F33A" stroke="#131313" stroke-width="2" stroke-linejoin="round"/></svg></span><h3>Asking politely</h3><p class="ex"><b>Könnten</b> Sie mir kurz helfen?</p><p class="tr">Could you help me, please?</p><p class="nt"><i>!</i>Softens any request. In Germany that's not an option, that's survival.</p></article>
+        <article class="sit rv-x"><span class="qb">“</span><span class="sic" aria-hidden="true"><svg viewBox="0 0 46 46"><circle class="glow" cx="23" cy="19" r="16" fill="#E4F33A"/><path d="M17 27a9 9 0 1112 0c-1.5 1.3-2 2.6-2 4h-8c0-1.4-.5-2.7-2-4z" fill="#FFFFFF" stroke="#131313" stroke-width="2" stroke-linejoin="round"/><path d="M19 35h8M20 39h6" stroke="#131313" stroke-width="2" stroke-linecap="round"/></svg></span><h3>Giving advice</h3><p class="ex">An deiner Stelle <b>würde</b> ich <b>kündigen</b>.</p><p class="tr">If I were you, I'd quit.</p><p class="nt"><i>!</i><span>Another option: Du <b>solltest</b> mehr schlafen. Advice without the lecture.</span></p></article>
+        <article class="sit rv-x"><span class="qb">“</span><span class="sic" aria-hidden="true"><svg viewBox="0 0 46 46"><path d="M8 8h30a4 4 0 014 4v14a4 4 0 01-4 4H20l-8 7v-7H8a4 4 0 01-4-4V12a4 4 0 014-4z" fill="#E4F33A" stroke="#131313" stroke-width="2" stroke-linejoin="round"/><g class="typing"><circle cx="16" cy="19" r="2.4" fill="#131313"/><circle cx="23" cy="19" r="2.4" fill="#131313"/><circle cx="30" cy="19" r="2.4" fill="#131313"/></g></svg></span><h3>Retelling</h3><p class="ex">Er sagt, er <b>hätte</b> keine Zeit.</p><p class="tr">He says he (supposedly) has no time.</p><p class="nt"><i>!</i>In casual speech it often replaces Konjunktiv I. And adds a light aftertaste of “yeah, right.”</p></article>
+        <article class="sit rv-x"><span class="qb">“</span><span class="sic" aria-hidden="true"><svg viewBox="0 0 46 46"><g class="wob"><circle cx="23" cy="23" r="17" fill="#E4F33A" stroke="#131313" stroke-width="2"/><rect x="11" y="17" width="10" height="7" rx="2" fill="#131313"/><rect x="25" y="17" width="10" height="7" rx="2" fill="#131313"/><path d="M21 20h4" stroke="#131313" stroke-width="2"/><path d="M17 31q6 3 12-1" stroke="#131313" stroke-width="2" fill="none" stroke-linecap="round"/></g></svg></span><h3>As if</h3><p class="ex">Er tut so, als ob er alles <b>wüsste</b>.</p><p class="tr">He acts as if he knew everything.</p><p class="nt"><i>!</i>als ob / als wenn + Konjunktiv II. For all the know-it-alls in your life.</p></article>
+      </div>
+    </div>
+  </section>
+
+  <!-- 04 POLITENESS -->
+  <section id="s4">
+    <div class="wrap">
+      <div class="sec-top"><span class="num">04</span></div>
+      <div class="split">
+        <div>
+          <h2 class="h rv">From sergeant to <b>queen</b> in five steps</h2>
+          <div class="prose rv">
+            <p>Konjunktiv II: the main tool of German politeness.</p>
+            <p>Move the slider and watch an order turn into polite conversation. The word is the same: water. Only the attitude changes.</p>
+          </div>
+        </div>
+        <div class="polite rv">
+          <div class="pol-head"><span class="pol-lvl" id="pollvl">Level: sergeant</span>
+            <div class="face" id="face" aria-hidden="true"><svg viewBox="0 0 120 120"><circle cx="60" cy="60" r="52" fill="#E4F33A"/><ellipse class="cheek" cx="32" cy="74" rx="9" ry="5" fill="#F4A58F" opacity="0"/><ellipse class="cheek" cx="88" cy="74" rx="9" ry="5" fill="#F4A58F" opacity="0"/><circle cx="42" cy="54" r="5.5" fill="#131313"/><circle cx="78" cy="54" r="5.5" fill="#131313"/><rect class="brow" id="browl" x="32" y="38" width="20" height="4.5" rx="2.2" fill="#131313"/><rect class="brow" id="browr" x="68" y="38" width="20" height="4.5" rx="2.2" fill="#131313"/><path class="mouth" id="mouth" d="M40 86 Q60 70 80 86" fill="none" stroke="#131313" stroke-width="5" stroke-linecap="round"/></svg><div class="hearts" id="hearts"></div></div></div>
+          <div class="pol-say" id="polsay" aria-live="polite">Gib mir Wasser.</div>
+          <p class="pol-note" id="polnote">An order. In a café they might not even bring it to you after that.</p>
+          <div class="meter"><div class="meter-bar"><i id="polbar"></i></div><div class="meter-ends"><span>rude</span><span>very polite</span></div></div>
+          <label class="small" for="polrange" style="position:absolute;left:-9999px">Politeness level</label>
+          <input type="range" id="polrange" min="0" max="4" step="1" value="0">
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 05 WORD ORDER -->
+  <section id="s5">
+    <div class="wrap">
+      <div class="sec-top"><span class="num">05</span></div>
+      <h2 class="h rv">Where the <b>verb runs off to</b></h2>
+      <div class="wo rv" id="wo">
+        <div class="wo-line" id="woline" aria-live="polite"></div>
+        <p class="wo-cap" id="wocap"></p>
+        <div class="wo-ctl">
+          <div class="dots" id="wodots"></div>
+          <button class="btn" type="button" id="wonext">Next<span class="ar"><svg><use href="#i-arrow"/></svg></span></button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 06 SLOT -->
+  <section id="s-slot">
+    <div class="wrap">
+      <div class="sec-top"><span class="num">06</span></div>
+      <div class="split">
+        <div>
+          <h2 class="h sm rv">Spin. Dream.<br><b>With correct grammar</b></h2>
+          <div class="prose rv">
+            <p>Any half on the left fits any half on the right. Because both are unreal, and both are in Konjunktiv.</p>
+            <p>Watch the verbs: in the first part the verb moves to the end, in the second würde stands right after the comma.</p>
+            <p>Some combinations come out silly. That's fine. Silly sticks better :)</p>
+          </div>
+        </div>
+        <div class="slot rv" id="slot">
+          <div class="slot-lights" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+          <div class="reels">
+            <div class="reel" id="reelA"><div class="strip"></div></div>
+            <div class="reel b" id="reelB"><div class="strip"></div></div>
+          </div>
+          <p class="slot-ru" id="slotru" aria-live="polite"></p>
+          <p class="slot-hint">Verbs in Konjunktiv II are underlined</p>
+          <button class="btn lime" type="button" id="spin">Spin<span class="ar"><svg><use href="#i-arrow"/></svg></span></button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 06 BUILDER -->
+  <section id="s6">
+    <div class="wrap">
+      <div class="sec-top"><span class="num">07</span></div>
+      <div class="split">
+        <div>
+          <h2 class="h rv">Theory without practice <b>is worth nothing</b></h2>
+          <div class="prose rv">
+            <p>Build a sentence from the pieces. Like a gym, only with no sign-up and no credit card :)</p>
+            <p>Got it wrong? No big deal. We'll show you where you tripped.</p>
+          </div>
+        </div>
+        <div class="builder rv" id="builder">
+          <div class="b-top"><span class="chip">Sentence Builder</span><span class="small muted" id="bcount">1 / 3</span></div>
+          <p class="b-ru" id="bru"></p>
+          <div class="b-ans" id="bans"></div>
+          <div class="b-pool" id="bpool"></div>
+          <p class="b-msg" id="bmsg" aria-live="polite"></p>
+          <div class="b-ctl"><button type="button" class="b-reset" id="breset">Reset</button><button type="button" class="b-check" id="bcheck">Check</button></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 07 QUIZ -->
+  <section id="s7">
+    <div class="wrap">
+      <div class="sec-top"><span class="num">08</span></div>
+      <div class="split">
+        <div>
+          <h2 class="h rv">Six questions. <b>The world won't end</b></h2>
+          <p class="lead rv">You're allowed to be wrong. Every answer comes with an explanation: why this and not that.</p>
+        </div>
+        <div class="quiz rv" id="quiz" aria-live="polite"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 08 CHEAT -->
+  <section id="s8">
+    <div class="wrap">
+      <div class="sec-top"><span class="num">09</span></div>
+      <h2 class="h rv">Save it for yourself. <b>I know how you are</b></h2>
+      <p class="lead rv" style="margin-bottom:26px">You'll close the tab, and a week later in a café it's “Ich will” again.</p>
+      <div class="split">
+        <div class="cheat">
+          <div class="ch-card rv"><span class="t">Dream</span><p class="f"><mark>Wäre</mark> doch … ! / Wenn … doch <mark>hätte</mark>!</p><p class="e">Wäre doch schon Sommer!</p></div>
+          <div class="ch-card rv"><span class="t">Unreal now</span><p class="f">Wenn … <mark>hätte</mark>, <mark>würde</mark> … + Inf.</p><p class="e">Wenn ich Zeit hätte, würde ich kommen.</p></div>
+          <div class="ch-card rv"><span class="t">Unreal back then</span><p class="f">Wenn … Part. II <mark>hätte</mark>, <mark>wäre</mark> … Part. II</p><p class="e">Wenn ich Zeit gehabt hätte, wäre ich gekommen.</p></div>
+          <div class="ch-card rv"><span class="t">Politeness</span><p class="f"><mark>Könnten</mark> / <mark>Würden</mark> / <mark>Hätten</mark> Sie …?</p><p class="e">Hätten Sie kurz Zeit?</p></div>
+          <div class="ch-card rv"><span class="t">Advice</span><p class="f">An deiner Stelle <mark>würde</mark> ich … / Du <mark>solltest</mark> …</p><p class="e">Du solltest das probieren.</p></div>
+          <div class="ch-card rv"><span class="t">Almost</span><p class="f">Fast / Beinahe <mark>hätte</mark> / <mark>wäre</mark> … Part. II</p><p class="e">Beinahe wäre ich hingefallen.</p></div>
+        </div>
+        <div class="poster-wrap rv" aria-label="Cheat sheet poster: wäre, hätte, würde">
+          <div class="wires"><i></i><i></i></div>
+          <div class="poster">
+            <div class="roman">II</div>
+            <svg viewBox="0 0 300 240" preserveAspectRatio="none" aria-hidden="true"><path d="M0 90 C70 20,190 0,300 24 L300 240 L0 240 Z" fill="#E4F33A"/></svg>
+            <div class="pt"><small>stellas · cheat sheet for your fridge</small><div>Wäre. Hätte. Würde.</div></div>
+          </div>
+        </div>
+      </div>
+      <div class="prose rv" style="margin-top:34px">
+        <p class="one">And that's it.</p>
+        <p>Seriously, that's all the Konjunktiv II you need for life. The rest is for linguists and fans of Grandma's jewelry boxes :)</p>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    <a class="brand" href="#top"><img src="../media/logo.webp" alt="" width="28" height="28">Stellas</a> <span>German from A0 to C1 · © 2026 Stellas</span>
+  </div>
+</footer>
+
+<script>
+/* typography: no-break space after short Russian words and before a short last word (also in text inserted later by JS) */
+(function(){
+  var SHORT=/(^|[^0-9A-Za-zА-Яа-яЁё\-])([вксиаоуВКСИАОУ]|но|на|не|по|за|от|до|из|Но|На|Не|По|За|От|До|Из) (?=\S)/g;
+  var LAST='p,li,h1,h2,h3,h4,small,figcaption,blockquote,q,dd,dt,td,th,.real-ru,.q-exp,.spec-row small';
+  var busy=false, done=new WeakMap();
+  function shortWords(root){
+    var tw=document.createTreeWalker(root,NodeFilter.SHOW_TEXT,null),t;
+    while((t=tw.nextNode())){
+      var p=t.parentNode; if(!p||/^(SCRIPT|STYLE|TEXTAREA|INPUT)$/.test(p.nodeName)) continue;
+      var d=t.data, n=d.replace(SHORT,'$1$2\u00a0').replace(SHORT,'$1$2\u00a0');
+      if(n!==d) t.data=n;
+    }
+  }
+  function lastWord(el){
+    if(done.get(el)===el.textContent) return;
+    var cs=getComputedStyle(el); if(cs.whiteSpace.indexOf('nowrap')>-1){ done.set(el,el.textContent); return; }
+    var tw=document.createTreeWalker(el,NodeFilter.SHOW_TEXT,null),t,nodes=[],full='';
+    while((t=tw.nextNode())){ nodes.push([t,full.length]); full+=t.data; }
+    var len=full.replace(/\s+$/,'').length, k=full.lastIndexOf(' ',len-1);
+    var j=full.slice(0,k).search(/\s\S*$/), chunk=full.slice(j+1,len), fs=parseFloat(cs.fontSize)||16;
+    if(k<1||!/\S/.test(full.charAt(k-1))||full.slice(0,len).split(/\s+/).length<4||len-k-1>14||chunk.length*fs*.62>el.clientWidth*.85){ done.set(el,el.textContent); return; }
+    for(var i=nodes.length-1;i>=0;i--){ if(nodes[i][1]<=k){ var nd=nodes[i][0], o=k-nodes[i][1]; nd.data=nd.data.slice(0,o)+'\u00a0'+nd.data.slice(o+1); break; } }
+    done.set(el,el.textContent);
+  }
+  function run(root){
+    if(busy) return; busy=true;
+    try{ shortWords(root); var els=[].slice.call((root.querySelectorAll?root:document).querySelectorAll(LAST)); if(root.matches&&root.matches(LAST)) els.push(root); els.forEach(lastWord); }catch(e){}
+    busy=false;
+  }
+  function start(){
+    run(document.body);
+    var q=new Set(), pend=false;
+    new MutationObserver(function(ms){
+      if(busy) return;
+      ms.forEach(function(m){ var el=m.target.nodeType===1?m.target:m.target.parentElement; if(el) q.add(el.closest(LAST)||el); });
+      if(!pend){ pend=true; requestAnimationFrame(function(){ pend=false; var a=[].slice.call(q); q.clear(); a.forEach(function(el){ if(el.isConnected) run(el); }); }); }
+    }).observe(document.body,{childList:true,subtree:true,characterData:true});
+  }
+  if(document.readyState==='loading') document.addEventListener('DOMContentLoaded',start); else start();
+})();
+</script>
+<script>
+(function(){
+const $=(s,r=document)=>r.querySelector(s), $$=(s,r=document)=>[...r.querySelectorAll(s)];
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const onView=(el,cb,th=.35)=>{ if(!el) return; if(!('IntersectionObserver' in window)){cb();return;}
+  const io=new IntersectionObserver(es=>es.forEach(e=>{ if(e.isIntersecting){ io.disconnect(); cb(); } }),{threshold:th}); io.observe(el); };
+const esc=s=>s.replace(/[&<>]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'}[c]));
+
+/* nav border */
+const nav=$('#nav'); addEventListener('scroll',()=>nav.classList.toggle('sc',scrollY>8),{passive:true});
+
+/* ---------- waveform ---------- */
+(function(){
+  const mk=(host,n,rev)=>{ for(let i=0;i<n;i++){ const b=document.createElement('i'); const k=rev?n-i:i; const h=18+Math.abs(Math.sin(k*1.7))*62+(k%5===0?20:0); b.style.height=Math.min(100,h)+'%'; b.style.animationDelay=(-(k*97)%1600)+'ms'; host.appendChild(b);} };
+  mk($('#wl'),22,false); mk($('#wr'),22,true);
+})();
+
+/* ---------- hero chat ---------- */
+(function(){
+  const CHAT=[
+    {q:'Wer bist du?', a:'Hallo! Ich <b>wäre</b> gern dein Lieblingsthema.', t:'Hi! I\'d like to be your favorite topic.'},
+    {q:'Du machst mir Angst…', a:'Wenn du mich <b>kennen würdest</b>, <b>hättest</b> du keine Angst.', t:'If you knew me, you wouldn\'t be scared.'},
+    {q:'Na gut. Und jetzt?', a:'<b>Könnten</b> wir es kurz versuchen? Zehn Minuten.', t:'Could we give it a quick try? Ten minutes.'}
+  ];
+  const msg=$('#pmsg'), tr=$('#ptr'), txt=$('#ptxt'), send=$('#psend'), stage=$('#stage');
+  if(reduce) return;
+  const words=a=>a.split(/(<b>.*?<\/b>)/).flatMap(p=>p.startsWith('<b>')?p.slice(3,-4).split(' ').map(w=>[w,1]):p.split(' ').filter(Boolean).map(w=>[w,0]));
+  let i=0, timer;
+  const wait=ms=>new Promise(r=>timer=setTimeout(r,ms));
+  async function loop(){
+    while(true){
+      await wait(3600);
+      i=(i+1)%CHAT.length; const c=CHAT[i];
+      txt.textContent='';
+      for(const ch of c.q){ txt.textContent+=ch; await wait(55); }
+      await wait(350); send.classList.add('go'); await wait(160); send.classList.remove('go');
+      txt.textContent=''; tr.style.opacity=0; stage.classList.add('talk');
+      msg.innerHTML=words(c.a).map(([w,b],k)=>`<span class="w" style="animation-delay:${k*80}ms">${b?'<b>'+esc(w)+'</b>':esc(w)}</span>`).join(' ');
+      await wait(words(c.a).length*80+400);
+      tr.textContent=c.t; tr.style.opacity=1;
+      await wait(900); stage.classList.remove('talk');
+    }
+  }
+  loop();
+})();
+
+/* ---------- count up ---------- */
+$$('[data-count]').forEach(el=>{
+  const to=+el.dataset.count, suf=el.dataset.suffix||'';
+  if(reduce || el.getBoundingClientRect().top<innerHeight) return;
+  onView(el,()=>{ const t0=performance.now(), d=1200; const f=now=>{ const k=Math.min(1,(now-t0)/d), e=1-Math.pow(1-k,3); el.textContent=Math.round(to*e)+(k===1?suf:''); if(k<1) requestAnimationFrame(f); }; el.textContent='0'; requestAnimationFrame(f); },.5);
+});
+
+/* ---------- 01 verb machine ---------- */
+(function(){
+  const V={
+    fahren:{s:['fahren','fuhr','führ','führe'],fin:'würde fahren',ok:false,n:['A strong verb. Here comes the magic.','Präteritum: fuhr','u → ü. Umlaut in place','+ e at the end. There it is, führe','In conversation Führe sounds like a fairy tale. People say würde fahren.']},
+    sein:{s:['sein','war','wär','wäre'],fin:'wäre',ok:true,n:['The star of the lesson.','Präteritum: war','a → ä','+ e. Done: wäre','That\'s really what people say. We\'re keeping this form.']},
+    haben:{s:['haben','hatte','hätte','hätte'],fin:'hätte',ok:true,n:['The second star.','Präteritum: hatte','a → ä','The -e is already there. Hands off','Alive and well. We\'re keeping it.']},
+    wissen:{s:['wissen','wusste','wüsste','wüsste'],fin:'wüsste',ok:true,n:['A German favorite.','Präteritum: wusste','u → ü','The -e is already in place','Ich wüsste nicht… It sounds good, it\'s alive, we use it.']},
+    kommen:{s:['kommen','kam','käm','käme'],fin:'käme',ok:true,n:['A strong verb.','Präteritum: kam','a → ä','+ e: käme','You\'ll meet it often. But würde kommen is fine too.']},
+    gehen:{s:['gehen','ging','ging','ginge'],fin:'würde gehen',ok:false,n:['A strong verb.','Präteritum: ging','No umlaut on an i. We skip it','+ e: ginge','They\'ll understand Ginge, but in real life people say würde gehen.']},
+    fragen:{s:['fragen','fragte','fragte','fragte'],fin:'würde fragen',ok:false,n:['A weak verb. Watch closely.','Präteritum: fragte','No umlaut. Weak verbs don\'t get one','The -e is already there. And… that\'s it','fragte = the ordinary past. You can\'t tell them apart. That\'s why it\'s würde fragen.']}
+  };
+  const L=['Infinitive','Präteritum','Umlaut','Ending -e','In everyday speech'];
+  const chips=$('#vchips'), word=$('#vword'), note=$('#vnote'), lab=$('#vlabel'), old=$('#vold'), tag=$('#vtag'), prog=$$('#vprog i');
+  let verb='fahren', step=0, auto;
+  Object.keys(V).forEach(k=>{ const b=document.createElement('button'); b.type='button'; b.className='vchip'; b.innerHTML=k+(k==='fragen'?'<small>weak</small>':''); b.setAttribute('aria-pressed',k===verb); b.onclick=()=>{ verb=k; $$('.vchip',chips).forEach(x=>x.setAttribute('aria-pressed',x===b)); play(); }; chips.appendChild(b); });
+  function render(){
+    const v=V[verb]; lab.textContent=L[step]; note.textContent=v.n[step]; tag.innerHTML=''; old.textContent='';
+    prog.forEach((p,i)=>p.classList.toggle('on',i<=step));
+    if(step<4){
+      const w=v.s[step], prev=step>0?v.s[step-1]:null; word.classList.remove('fin');
+      word.innerHTML=[...w].map((c,i)=>{ let cls='ch'; if(step===0) cls+=' in'; else if(step>1 && (i>=prev.length || prev[i]!==c)) cls+=' chg'; else if(step===1) cls+=' in'; return `<span class="${cls}" style="animation-delay:${(step<2?i*45:0)}ms">${c}</span>`; }).join('');
+      if(step>1 && w===prev){ tag.innerHTML='<span class="vtag no">= no change</span>'; }
+    } else {
+      word.classList.add('fin');
+      if(!v.ok) old.textContent=v.s[3];
+      word.innerHTML=[...v.fin].map((c,i)=>`<span class="ch in" style="animation-delay:${i*35}ms">${c===' '?'&nbsp;':c}</span>`).join('');
+      tag.innerHTML=v.ok?'<span class="vtag ok">✓ people really say it</span>':'<span class="vtag no">→ würde + infinitive</span>';
+    }
+  }
+  function next(){ step=(step+1)%5; render(); }
+  function play(){ clearInterval(auto); step=0; render(); if(reduce) return; auto=setInterval(()=>{ if(step>=4){ clearInterval(auto); return;} next(); },1500); }
+  $('#vnext').onclick=()=>{ clearInterval(auto); next(); };
+  $('#vreset').onclick=()=>{ clearInterval(auto); step=0; render(); };
+  render();
+  onView($('#machine'),play,.5);
+})();
+
+/* ---------- conjugation tabs ---------- */
+(function(){
+  const P=['ich','du','er/sie','wir','ihr','sie/Sie'];
+  const C={'wäre':['wär',['e','st','e','en','t','en']],'hätte':['hätt',['e','est','e','en','et','en']],'würde':['würd',['e','est','e','en','et','en']],'könnte':['könnt',['e','est','e','en','et','en']]};
+  const tabs=$('#ctabs'), grid=$('#cgrid');
+  const show=k=>{ $$('button',tabs).forEach(b=>b.setAttribute('aria-selected',b.dataset.k===k)); const [st,en]=C[k]; grid.innerHTML=P.map((p,i)=>`<div style="animation-delay:${i*60}ms"><span>${p}</span>${st}<mark>${en[i]}</mark></div>`).join(''); };
+  Object.keys(C).forEach(k=>{ const b=document.createElement('button'); b.type='button'; b.setAttribute('role','tab'); b.dataset.k=k; b.textContent=k; b.onclick=()=>show(k); tabs.appendChild(b); });
+  show('wäre');
+})();
+
+/* ---------- 02 route ---------- */
+(function(){
+  const path=$('#rpath'), dot=$('#rdot'), len=path.getTotalLength(), bNow=$('#b-now'), bPast=$('#b-past'), pill=$('#rpilltext');
+  const sent=$('#sent'), tr=$('#senttr'), fo=$('#formula');
+  const M={
+    now:{w:[['Wenn'],['ich'],['Zeit'],['hätte,',1],['würde',1],['ich'],['kommen.',1]],t:'If I had time, I would come. It\'s not too late yet.',f:['hätte / wäre / würde','+','Infinitiv'],pill:'not too late yet',p:0},
+    past:{w:[['Wenn'],['ich'],['Zeit'],['gehabt',1],['hätte,',1],['wäre',1],['ich'],['gekommen.',1]],t:'If I\'d had time back then, I would have come. But it\'s over, let it go.',f:['hätte / wäre','+','Partizip II'],pill:'too late now',p:1}
+  };
+  let p=0, raf, mode='now';
+  const place=v=>{ const pt=path.getPointAtLength(v*len); dot.setAttribute('cx',pt.x); dot.setAttribute('cy',pt.y); };
+  const move=t=>{ cancelAnimationFrame(raf); if(reduce){p=t;place(p);return;} const s=p,t0=performance.now(),d=1200; const f=now=>{ const k=Math.min(1,(now-t0)/d), e=k<.5?4*k*k*k:1-Math.pow(-2*k+2,3)/2; p=s+(t-s)*e; place(p); if(k<1) raf=requestAnimationFrame(f); }; raf=requestAnimationFrame(f); };
+  function set(m,first){
+    mode=m; const d=M[m];
+    $$('.seg button',$('#route')).forEach(b=>b.setAttribute('aria-pressed',b.dataset.mode===m));
+    bNow.classList.toggle('on',m==='now'); bPast.classList.toggle('on',m==='past'); pill.textContent=d.pill;
+    sent.innerHTML=d.w.map(([w,h],i)=>`<span class="w${h?' hl':''}" style="animation-delay:${first?0:i*70}ms">${w}</span>`).join('');
+    tr.textContent=d.t;
+    fo.innerHTML=d.f.map((x,i)=>`<span class="${i===0?'k':''}">${x}</span>`).join('');
+    if(!first) move(d.p);
+  }
+  $$('.seg button',$('#route')).forEach(b=>b.onclick=()=>{ demoDone=true; set(b.dataset.mode); });
+  let demoDone=false;
+  set('now',true); place(0);
+  onView($('#route'),()=>{ if(reduce) return; setTimeout(()=>{ if(!demoDone) set('past'); },1100); },.55);
+})();
+
+/* ---------- 04 politeness ---------- */
+(function(){
+  const P=[
+    ['Gib mir Wasser.','Level: sergeant','An order. In a café they might not even bring it to you after that.',[]],
+    ['Ich will Wasser.','Level: five-year-old at the supermarket','Grammatically fine. Socially: meh.',[]],
+    ['Ich möchte ein Wasser.','Level: normal person','Surprise: möchte is Konjunktiv II too. From mögen. You\'ve been using it for ages :)',['möchte']],
+    ['Könnten Sie mir bitte ein Wasser bringen?','Level: the waiter smiles','Könnten + bitte = the gold standard of any request.',['Könnten','bitte']],
+    ['Hätten Sie vielleicht ein Glas Wasser für mich?','Level: queen in Munich','Hätten + vielleicht. The only thing softer is silent eye contact.',['Hätten','vielleicht']]
+  ];
+  const r=$('#polrange'), say=$('#polsay'), lvl=$('#pollvl'), note=$('#polnote'), bar=$('#polbar');
+  let touched=false, cur=-1;
+  const set=i=>{ if(i===cur) return; cur=i; const [s,l,n,k]=P[i]; lvl.textContent=l; note.textContent=n; bar.style.width=((i+1)/P.length*100)+'%';
+    say.innerHTML=s.split(' ').map((w,j)=>`<span class="w${k.includes(w.replace(/[.?]/,''))?' k':''}" style="animation-delay:${j*55}ms">${w}</span>`).join(''); r.value=i; face(i); };
+  r.addEventListener('input',()=>{ touched=true; set(+r.value); });
+  set(0);
+  onView(r,()=>{ if(reduce) return; let i=0; const t=setInterval(()=>{ if(touched||i>=3){ clearInterval(t); return;} set(++i); },1500); },.8);
+})();
+
+/* ---------- 05 word order (FLIP) ---------- */
+(function(){
+  const S=[
+    {k:[['w','Wenn'],['i1','ich'],['z','Zeit'],['h','hätte',1],['c',','],['wu','würde',2],['i2','ich'],['k','kommen'],['d','.']],cap:'Wenn is a conjunction with an attitude: it sends the verb to the very end. Hätte moved to the tail, and würde opens the second part.'},
+    {k:[['w','Wenn'],['i1','ich'],['z','Zeit'],['h','hätte',1],['c',','],['wu','würde',2],['i2','ich'],['k','kommen'],['d','.']],x:'w',cap:'And now the trick. You can just throw out Wenn…'},
+    {k:[['h','Hätte',1],['i1','ich'],['z','Zeit'],['c',','],['wu','würde',2],['i2','ich'],['k','kommen'],['d','.']],cap:'…and the verb jumps to first place. “Hätte ich Zeit” sounds a bit bookish, but beautiful.'},
+    {k:[['i2','Ich'],['wu','würde',2],['k','kommen'],['c',','],['w','wenn'],['i1','ich'],['z','Zeit'],['h','hätte',1],['d','.']],cap:'Or we swap the halves. Then würde is second, like in any normal sentence. And hätte is still at the end.'}
+  ];
+  const line=$('#woline'), cap=$('#wocap'), dots=$('#wodots'), ids=['w','i1','z','h','c','wu','i2','k','d'], el={};
+  ids.forEach(id=>{ const s=document.createElement('span'); s.className='tk'; el[id]=s; line.appendChild(s); });
+  S.forEach((_,i)=>{ const b=document.createElement('button'); b.type='button'; b.textContent=i+1; b.setAttribute('aria-label','Step '+(i+1)); b.onclick=()=>{ stopAuto(); go(i); }; dots.appendChild(b); });
+  let cur=-1, auto;
+  function go(n,anim=true){
+    const st=S[n], first={}; anim=anim&&!reduce;
+    if(anim) ids.forEach(id=>{ if(!el[id].classList.contains('gone')) first[id]=el[id].getBoundingClientRect(); });
+    const present=new Set(st.k.map(t=>t[0]));
+    ids.forEach(id=>{ const s=el[id]; s.style.transition='none'; s.style.transform=''; if(!present.has(id)) s.className='tk gone'; });
+    st.k.forEach(([id,txt,role])=>{ const s=el[id]; s.textContent=txt; s.className='tk'+(role===1?' v1':role===2?' v2':'')+((id==='c'||id==='d')?' p':'')+(st.x===id?' strike':''); line.appendChild(s); });
+    if(anim){
+      st.k.forEach(([id])=>{ const s=el[id], a=first[id]; if(a){ const b=s.getBoundingClientRect(), dx=a.left-b.left, dy=a.top-b.top; if(dx||dy) s.style.transform=`translate(${dx}px,${dy}px)`; } else s.classList.add('enter'); });
+      void line.offsetWidth;
+      st.k.forEach(([id])=>{ el[id].style.transition=''; el[id].style.transform=''; });
+    } else st.k.forEach(([id])=>{ el[id].style.transition=''; });
+    cap.textContent=st.cap; cur=n;
+    $$('button',dots).forEach((b,i)=>b.setAttribute('aria-current',i===n));
+  }
+  const stopAuto=()=>clearInterval(auto);
+  $('#wonext').onclick=()=>{ stopAuto(); go((cur+1)%S.length); };
+  go(0,false);
+  onView($('#wo'),()=>{ if(reduce) return; auto=setInterval(()=>{ if(cur>=S.length-1){ stopAuto(); return; } go(cur+1); },2600); },.5);
+})();
+
+/* ---------- 06 builder ---------- */
+(function(){
+  const T=[
+    {ru:'If I had known that, I would have said so.',a:['Wenn','ich','es','gewusst','hätte,','hätte','ich','es','gesagt.'],h:'Both parts are about the past: hätte + Partizip II. The first half ends with the verb.'},
+    {ru:'In your place, I would go to the doctor.',a:['An','deiner','Stelle','würde','ich','zum','Arzt','gehen.'],h:'An deiner Stelle comes first, so würde goes right behind it, and gehen at the very end.'},
+    {ru:'Could you please speak more slowly?',a:['Könnten','Sie','bitte','langsamer','sprechen?'],h:'A question with no question word: verb first, infinitive at the end.'}
+  ];
+  const ru=$('#bru'), ans=$('#bans'), pool=$('#bpool'), msg=$('#bmsg'), chk=$('#bcheck'), cnt=$('#bcount');
+  let ti=0, picked=[], left=[], solved=false;
+  const shuffle=a=>{ const b=a.map((w,i)=>({w,i})); for(let i=b.length-1;i>0;i--){ const j=Math.floor(Math.random()*(i+1)); [b[i],b[j]]=[b[j],b[i]]; } if(b.every((x,i)=>x.i===i)) b.reverse(); return b; };
+  function load(){ const t=T[ti]; ru.textContent=t.ru; cnt.textContent=(ti+1)+' / '+T.length; picked=[]; left=shuffle(t.a); solved=false; msg.textContent=''; msg.className='b-msg'; ans.classList.remove('ok'); chk.textContent='Check'; chk.classList.remove('next'); draw(); }
+  function draw(){
+    ans.innerHTML=''; pool.innerHTML='';
+    picked.forEach((x,i)=>{ const b=document.createElement('button'); b.type='button'; b.className='b-tok'; b.textContent=x.w; b.onclick=()=>{ if(solved) return; picked.splice(i,1); left.push(x); draw(); }; ans.appendChild(b); });
+    left.forEach((x,i)=>{ const b=document.createElement('button'); b.type='button'; b.className='b-tok'; b.textContent=x.w; b.onclick=()=>{ if(solved) return; left.splice(i,1); picked.push(x); msg.textContent=''; draw(); }; pool.appendChild(b); });
+  }
+  chk.onclick=()=>{
+    if(solved){ ti=(ti+1)%T.length; load(); return; }
+    const t=T[ti];
+    if(picked.length<t.a.length){ msg.className='b-msg err'; msg.textContent='Not all the words are in place yet.'; return; }
+    if(picked.map(x=>x.w).join(' ')===t.a.join(' ')){ solved=true; ans.classList.add('ok'); msg.className='b-msg ok'; msg.textContent='Perfect. Germans would approve.'; const ar=ans.getBoundingClientRect(); burst(ar.left+ar.width/2,ar.top+ar.height/2,90); chk.textContent=ti<T.length-1?'Next one':'Start over'; chk.classList.add('next'); }
+    else { ans.classList.remove('err'); void ans.offsetWidth; ans.classList.add('err'); msg.className='b-msg err'; msg.textContent='Almost. '+t.h; }
+  };
+  $('#breset').onclick=()=>load();
+  load();
+})();
+
+/* ---------- 07 quiz ---------- */
+(function(){
+  const Q=[
+    {s:'Wenn ich du ___, würde ich das nicht machen.',o:['wäre','bin','war'],c:0,e:'An unreal condition: I\'m not you and never will be. So it\'s wäre.'},
+    {s:'___ Sie mir bitte das Salz geben?',o:['Konnten','Könnten','Können'],c:1,e:'Können works too, but Könnten is politer. And Konnten is just the past: “were you able to (yesterday).”'},
+    {s:'Fast ___ ich meinen Pass vergessen.',o:['habe','würde','hätte'],c:2,e:'fast + hätte + Partizip II = “almost.” The passport\'s here, that was close.'},
+    {s:'Wenn er früher losgefahren ___, wäre er pünktlich gewesen.',o:['hätte','wäre','würde'],c:1,e:'losfahren is movement, in the Perfekt it goes with sein. Since we\'re talking about “back then,” we take wäre + Partizip II.'},
+    {s:'Du ___ mich wenigstens anrufen können!',o:['hättest','würdest','wärst'],c:0,e:'A reproach about the past with a modal: hätte + infinitive + können. Two infinitives at the end, as promised.'},
+    {s:'Er tut so, als ob er alles ___.',o:['weiß','wüsste','würde'],c:1,e:'als ob + Konjunktiv II. Wüsste sounds way more natural than würde wissen.'}
+  ];
+  const box=$('#quiz'); let qi=0, score=0;
+  function draw(){
+    if(qi>=Q.length){
+      const v=score===6?'That\'s it. You\'re ready to argue politely in German.':score>=4?'Good! Fix a couple of little things and it\'ll be perfect.':'No big deal. Scroll up and try again, the world didn\'t end.';
+      box.innerHTML=`<div class="q-end"><div class="big">${score}/6</div><p class="lead" style="margin:12px auto 20px">${v}</p><button class="btn" type="button" id="qagain">Again<span class="ar"><svg><use href="#i-arrow"/></svg></span></button></div>`;
+      $('#qagain').onclick=()=>{ qi=0; score=0; draw(); }; return;
+    }
+    const q=Q[qi];
+    box.innerHTML=`<div class="q-top"><span>Question ${qi+1} of ${Q.length}</span><span>correct: ${score}</span></div><div class="q-bar"><i style="width:${qi/Q.length*100}%"></i></div>
+      <p class="q-q">${q.s.replace('___','<span class="gap" id="qgap">…</span>')}</p><div class="q-opts">${q.o.map((o,i)=>`<button class="q-opt" type="button" data-i="${i}">${o}</button>`).join('')}</div><div id="qexp"></div>`;
+    $$('.q-opt',box).forEach(b=>b.onclick=()=>{
+      const i=+b.dataset.i, ok=i===q.c; if(ok){ score++; const rr=b.getBoundingClientRect(); burst(rr.left+rr.width/2,rr.top+rr.height/2,70); }
+      $$('.q-opt',box).forEach(x=>{ x.disabled=true; if(+x.dataset.i===q.c) x.classList.add('ok'); });
+      if(!ok) b.classList.add('bad');
+      const g=$('#qgap'); g.textContent=q.o[q.c]; g.classList.add('ok');
+      $('#qexp').innerHTML=`<div class="q-exp"><strong>${ok?'Yes!':'Nope.'}</strong>${q.e}</div><button class="btn q-next" type="button" id="qnext">${qi<Q.length-1?'Next':'Result'}<span class="ar"><svg><use href="#i-arrow"/></svg></span></button>`;
+      $('#qnext').onclick=()=>{ qi++; draw(); };
+    });
+  }
+  draw();
+})();
+
+/* ---------- confetti ---------- */
+function burst(x,y,n=60){
+  if(reduce) return;
+  const cv=$('#confetti'), ctx=cv.getContext('2d'), dpr=Math.min(2,devicePixelRatio||1);
+  cv.width=innerWidth*dpr; cv.height=innerHeight*dpr; ctx.setTransform(dpr,0,0,dpr,0,0);
+  const cols=['#E4F33A','#131313','#CFDE22','#FFFFFF'];
+  const P=Array.from({length:n},()=>{ const a=Math.random()*Math.PI*2, v=4+Math.random()*7; return {x,y,vx:Math.cos(a)*v,vy:Math.sin(a)*v-5,w:5+Math.random()*7,h:3+Math.random()*5,r:Math.random()*6,vr:(Math.random()-.5)*.4,c:cols[Math.floor(Math.random()*cols.length)],life:0}; });
+  const t0=performance.now();
+  (function f(now){
+    ctx.clearRect(0,0,innerWidth,innerHeight);
+    P.forEach(p=>{ p.vy+=.28; p.vx*=.985; p.x+=p.vx; p.y+=p.vy; p.r+=p.vr; ctx.save(); ctx.translate(p.x,p.y); ctx.rotate(p.r); ctx.fillStyle=p.c; ctx.strokeStyle='#131313'; ctx.lineWidth=p.c==='#FFFFFF'?1:0; ctx.fillRect(-p.w/2,-p.h/2,p.w,p.h); if(p.c==='#FFFFFF') ctx.strokeRect(-p.w/2,-p.h/2,p.w,p.h); ctx.restore(); });
+    if(now-t0<1800) requestAnimationFrame(f); else ctx.clearRect(0,0,innerWidth,innerHeight);
+  })(t0);
+}
+
+/* ---------- progress fallback ---------- */
+if(!CSS.supports('animation-timeline','scroll()')){
+  const pb=$('#progbar'); const u=()=>{ const h=document.documentElement.scrollHeight-innerHeight; pb.style.transform='scaleX('+(h>0?scrollY/h:0)+')'; };
+  addEventListener('scroll',u,{passive:true}); u();
+}
+
+/* ---------- heading word split ---------- */
+$$('h2.h').forEach(h=>{
+  let i=0;
+  const wrap=node=>{ [...node.childNodes].forEach(c=>{
+    if(c.nodeType===3){ const frag=document.createDocumentFragment(); c.textContent.split(/(\s+)/).forEach(t=>{ if(!t) return; if(/^\s+$/.test(t)) frag.appendChild(document.createTextNode(t)); else { const sp=document.createElement('span'); sp.className='hw'; sp.style.setProperty('--i',i++); sp.textContent=t; frag.appendChild(sp);} }); c.replaceWith(frag); }
+    else if(c.nodeType===1) wrap(c);
+  }); };
+  wrap(h); h.classList.remove('rv');
+});
+
+/* ---------- phone tilt ---------- */
+(function(){
+  const st=$('#stage'), ph=$('.phone',st);
+  if(reduce || !matchMedia('(pointer:fine)').matches) return;
+  st.addEventListener('pointermove',e=>{ const r=st.getBoundingClientRect(), x=(e.clientX-r.left)/r.width-.5, y=(e.clientY-r.top)/r.height-.5; ph.style.setProperty('--ry',(x*16)+'deg'); ph.style.setProperty('--rx',(-y*12)+'deg'); });
+  st.addEventListener('pointerleave',()=>{ ph.style.setProperty('--ry','0deg'); ph.style.setProperty('--rx','0deg'); });
+})();
+
+/* ---------- reality vs dream ---------- */
+(function(){
+  const PAIRS=[
+    {ind:['Ich ','habe',' Zeit.'],konj:['Ich ','hätte',' Zeit.'],ir:'I have time. Fact.',kr:'If only I had time… But I don\'t.'},
+    {ind:['Ich ','bin',' in Berlin.'],konj:['Ich ','wäre',' in Berlin.'],ir:'I\'m in Berlin. Actually sitting right here.',kr:'If only I were in Berlin… But I\'m at work.'},
+    {ind:['Ich ','kann',' surfen.'],konj:['Ich ','könnte',' surfen.'],ir:'I can surf. I really can.',kr:'I could surf… if I weren\'t afraid of water.'}
+  ];
+  const st=$('#realstage'), de=$('#realde'), ru=$('#realru'), note=$('#realnote'), stamp=$('#realstamp'), btns=$$('#real .seg button');
+  let k=0, mode='ind', auto, touched=false;
+  function set(m){
+    mode=m; const p=PAIRS[k], w=p[m];
+    btns.forEach(b=>b.setAttribute('aria-pressed',b.dataset.r===m));
+    st.classList.toggle('dream',m==='konj');
+    de.innerHTML=w[0]+'<span class="v">'+w[1]+'</span>'+w[2]; ru.textContent=m==='konj'?p.kr:p.ir;
+    stamp.textContent=m==='konj'?'dream':'fact';
+    note.textContent=m==='konj'?'Konjunktiv II turns a fact into a little cloud. Same verb, but now it\'s “not for real.”':'Indikativ is what\'s actually there. Solid, clear, no clouds.';
+  }
+  btns.forEach(b=>b.onclick=()=>{ touched=true; clearInterval(auto); set(b.dataset.r); });
+  onView($('#real'),()=>{ if(reduce) return; auto=setInterval(()=>{ if(touched) return clearInterval(auto); if(mode==='konj'){ k=(k+1)%PAIRS.length; set('ind'); } else set('konj'); },2600); },.5);
+})();
+
+/* ---------- forms -> bricks ---------- */
+onView($('#forms'),()=>$('#forms').classList.add('play'),.6);
+onView($('#bricks'),()=>$('#bricks').classList.add('play'),.3);
+
+/* ---------- politeness face ---------- */
+function face(i){
+  const m=$('#mouth'), bl=$('#browl'), br=$('#browr'), f=$('#face'); if(!m) return;
+  const M=['M40 88 Q60 70 80 88','M42 84 Q60 82 78 84','M42 80 Q60 90 78 80','M40 78 Q60 98 80 78','M36 74 Q60 110 84 74'];
+  const B=[[18,-18],[8,-8],[0,0],[-6,6],[-12,12]];
+  m.setAttribute('d',M[i]);
+  bl.style.transform='rotate('+B[i][0]+'deg) translateY('+(i>=3?-3:0)+'px)'; br.style.transform='rotate('+B[i][1]+'deg) translateY('+(i>=3?-3:0)+'px)';
+  $$('.cheek',f).forEach(c=>c.setAttribute('opacity',i>=3?.9:0));
+  f.classList.remove('wig'); void f.offsetWidth; f.classList.add('wig');
+  if(i===4 && !reduce){ const h=$('#hearts'); for(let j=0;j<6;j++){ const e=document.createElement('i'); e.style.setProperty('--dx',((Math.random()-.5)*80)+'px'); e.style.left=(30+Math.random()*40)+'%'; e.style.animationDelay=(j*120)+'ms'; e.innerHTML='<svg viewBox="0 0 24 24"><path d="M12 21s-8-5-8-11a4.5 4.5 0 018-2.8A4.5 4.5 0 0120 10c0 6-8 11-8 11z" fill="currentColor" stroke="#131313" stroke-width="1.5"/></svg>'; h.appendChild(e); setTimeout(()=>e.remove(),2400); } }
+}
+
+/* ---------- slot machine ---------- */
+(function(){
+  const A=[['Wenn ich reich <b>wäre</b>,','If I were rich,'],['Wenn ich mehr Zeit <b>hätte</b>,','If I had more time,'],['Wenn ich perfekt Deutsch <b>könnte</b>,','If my German were perfect,'],['Wenn ich eine Katze <b>hätte</b>,','If I had a cat,'],['Wenn heute Sonntag <b>wäre</b>,','If today were Sunday,'],['Wenn ich Chefin <b>wäre</b>,','If I were the boss,']];
+  const B=[['<b>würde</b> ich im Wald wohnen.','I would live in the woods.'],['<b>würde</b> ich jeden Tag Brezeln essen.','I would eat pretzels every day.'],['<b>würde</b> ich nie wieder Formulare ausfüllen.','I would never fill out forms again.'],['<b>würde</b> ich Goethe im Original lesen.','I would read Goethe in the original.'],['<b>würde</b> ich den ganzen Tag schlafen.','I would sleep all day.'],['<b>würde</b> ich allen freitags frei geben.','I would give everyone Fridays off.']];
+  const H=96, slot=$('#slot'), ru=$('#slotru'), btn=$('#spin');
+  const reels=[[$('#reelA .strip'),A,0],[$('#reelB .strip'),B,1]];
+  const cur=[0,2];
+  const fill=(strip,arr,seq)=>{ strip.innerHTML=seq.map(j=>'<div><span>'+arr[j][0]+'</span></div>').join(''); };
+  reels.forEach(([st,arr],r)=>{ fill(st,arr,[cur[r]]); st.style.transform='translateY(0)'; });
+  const say=()=>{ ru.textContent=A[cur[0]][1]+' '+B[cur[1]][1]; };
+  say();
+  let busy=false;
+  btn.onclick=()=>{
+    if(busy) return; busy=true; slot.classList.add('spinning'); ru.textContent='…';
+    let done=0;
+    reels.forEach(([st,arr],r)=>{
+      let t; do{ t=Math.floor(Math.random()*arr.length); }while(t===cur[r]);
+      const n=12+r*6, seq=[cur[r]]; for(let q=1;q<n;q++) seq.push(Math.floor(Math.random()*arr.length)); seq.push(t);
+      fill(st,arr,seq); st.style.transition='none'; st.style.transform='translateY(0)'; void st.offsetWidth;
+      const d=reduce?10:1500+r*700;
+      st.style.transition='transform '+d+'ms cubic-bezier(.15,.85,.25,1.04)'; st.style.transform='translateY(-'+(seq.length-1)*H+'px)';
+      setTimeout(()=>{ cur[r]=t; st.style.transition='none'; fill(st,arr,[t]); st.style.transform='translateY(0)'; if(++done===2){ busy=false; slot.classList.remove('spinning'); say(); const b=btn.getBoundingClientRect(); burst(b.left+b.width/2,b.top,45); } },d+60);
+    });
+  };
+})();
+})();
+</script>
+
+</body>
+</html>
