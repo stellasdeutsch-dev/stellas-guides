@@ -1,0 +1,430 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<script src="conf.js"></script>
+<script src="../app-kit/shim.min.js"></script>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Stellas Deutsch 2026 | Prepositions of cause</title>
+    <link rel="stylesheet" href="app.css">
+    <link href="../app-kit/fonts/fa702beb03.css" rel="stylesheet">
+    <style>
+        :root {
+            --glass-bg: rgba(255, 255, 255, 0.4);
+            --glass-border: rgba(255, 255, 255, 0.6);
+            --accent: #0071e3;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background: #f5f5f7;
+            overflow-x: hidden;
+            color: #1d1d1f;
+        }
+
+        /* Liquid Background */
+        .liquid-bg {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -1;
+            filter: blur(80px);
+            background: linear-gradient(135deg, #e0c3fc 0%, #8ec5fc 100%);
+            opacity: 0.6;
+        }
+
+        .blob {
+            position: absolute;
+            width: 500px;
+            height: 500px;
+            background: rgba(0, 113, 227, 0.2);
+            border-radius: 50%;
+            animation: move 20s infinite alternate;
+        }
+
+        @keyframes move {
+            from { transform: translate(-10%, -10%) scale(1); }
+            to { transform: translate(20%, 30%) scale(1.2); }
+        }
+
+        /* Liquid Glass Card */
+        .glass-card {
+            background: var(--glass-bg);
+            backdrop-filter: blur(25px) saturate(180%);
+            -webkit-backdrop-filter: blur(25px) saturate(180%);
+            border: 1px solid var(--glass-border);
+            border-radius: 24px;
+            box-shadow: 0 8px 32px 0 rgba(31, 38, 135, 0.07);
+            transition: all 0.4s cubic-bezier(0.25, 1, 0.5, 1);
+        }
+
+        .glass-card:hover {
+            transform: translateY(-5px);
+            background: rgba(255, 255, 255, 0.5);
+            box-shadow: 0 12px 40px 0 rgba(31, 38, 135, 0.12);
+        }
+
+        .btn-audio {
+            width: 36px;
+            height: 36px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: rgba(255, 255, 255, 0.8);
+            border-radius: 50%;
+            cursor: pointer;
+            transition: 0.2s;
+        }
+
+        .btn-audio:hover {
+            background: var(--accent);
+            color: white;
+            transform: scale(1.1);
+        }
+
+        .tag-genitiv { color: #8e44ad; font-weight: 600; }
+        .tag-akkusativ { color: #2980b9; font-weight: 600; }
+        .tag-dativ { color: #27ae60; font-weight: 600; }
+
+        .progress-bar {
+            height: 6px;
+            background: #eee;
+            border-radius: 3px;
+            overflow: hidden;
+        }
+
+        .progress-fill {
+            height: 100%;
+            background: var(--accent);
+            width: 0%;
+            transition: width 0.3s ease;
+        }
+
+        /* Tabs/Selection */
+        .check-item {
+            cursor: pointer;
+            padding: 12px 20px;
+            border-radius: 12px;
+            border: 1px solid transparent;
+            transition: 0.3s;
+        }
+
+        .check-item.selected {
+            background: rgba(0, 113, 227, 0.1);
+            border-color: var(--accent);
+            color: var(--accent);
+        }
+
+        .feedback-box {
+            display: none;
+            animation: fadeIn 0.4s ease;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+    </style>
+</head>
+<body class="pb-20">
+
+    <div class="liquid-bg">
+        <div class="blob" style="top: -100px; left: -100px; background: #ff9a9e;"></div>
+        <div class="blob" style="bottom: -100px; right: -100px; background: #a18cd1;"></div>
+    </div>
+
+    <!-- Header -->
+    <header class="max-w-5xl mx-auto pt-20 px-6 mb-12 text-center">
+        <h1 class="text-6xl font-extrabold tracking-tight mb-4 bg-clip-text text-transparent bg-gradient-to-r from-blue-600 to-purple-600">
+            Stellas Deutsch 2026
+        </h1>
+        <p class="text-xl text-gray-600 font-light max-w-2xl mx-auto">
+            Prepositions of cause: Warum? Wozu? A deep dive into the logic of German.
+        </p>
+    </header>
+
+    <main class="max-w-5xl mx-auto px-6">
+        
+        <!-- Theory Section -->
+        <section class="mb-20">
+            <h2 class="text-3xl font-bold mb-8 flex items-center gap-3">
+                <span>📚</span> The main prepositions
+            </h2>
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                <!-- Card 1 -->
+                <div class="glass-card p-6 flex flex-col justify-between">
+                    <div>
+                        <div class="flex justify-between items-start mb-4">
+                            <span class="px-3 py-1 rounded-full bg-purple-100 text-purple-700 text-xs font-bold uppercase">Genitiv</span>
+                            <div class="btn-audio" onclick="speak('anlässlich')">🔊</div>
+                        </div>
+                        <h3 class="text-2xl font-bold mb-2">anlässlich</h3>
+                        <p class="text-gray-500 mb-4">on the occasion of</p>
+                    </div>
+                    <div class="bg-white/40 p-3 rounded-xl italic text-sm">
+                        "Wir geben ein Fest <strong>anlässlich</strong> seiner Rückkehr."
+                    </div>
+                </div>
+
+                <!-- Card 2 -->
+                <div class="glass-card p-6 flex flex-col justify-between">
+                    <div>
+                        <div class="flex justify-between items-start mb-4">
+                            <span class="px-3 py-1 rounded-full bg-blue-100 text-blue-700 text-xs font-bold uppercase">Akkusativ</span>
+                            <div class="btn-audio" onclick="speak('durch')">🔊</div>
+                        </div>
+                        <h3 class="text-2xl font-bold mb-2">durch</h3>
+                        <p class="text-gray-500 mb-4">by, through</p>
+                    </div>
+                    <div class="bg-white/40 p-3 rounded-xl italic text-sm">
+                        "<strong>Durch</strong> tiefes Atmen kann man sich beruhigen."
+                    </div>
+                </div>
+
+                <!-- Card 3 -->
+                <div class="glass-card p-6 flex flex-col justify-between">
+                    <div>
+                        <div class="flex justify-between items-start mb-4">
+                            <span class="px-3 py-1 rounded-full bg-purple-100 text-purple-700 text-xs font-bold uppercase">Genitiv</span>
+                            <div class="btn-audio" onclick="speak('aufgrund')">🔊</div>
+                        </div>
+                        <h3 class="text-2xl font-bold mb-2">aufgrund</h3>
+                        <p class="text-gray-500 mb-4">due to, as a result of</p>
+                    </div>
+                    <div class="bg-white/40 p-3 rounded-xl italic text-sm">
+                        "<strong>Aufgrund</strong> einer Krankheit kam er nicht."
+                    </div>
+                </div>
+
+                <!-- Card 4 -->
+                <div class="glass-card p-6 flex flex-col justify-between">
+                    <div>
+                        <div class="flex justify-between items-start mb-4">
+                            <span class="px-3 py-1 rounded-full bg-purple-100 text-purple-700 text-xs font-bold uppercase">Genitiv</span>
+                            <div class="btn-audio" onclick="speak('dank')">🔊</div>
+                        </div>
+                        <h3 class="text-2xl font-bold mb-2">dank</h3>
+                        <p class="text-gray-500 mb-4">thanks to</p>
+                    </div>
+                    <div class="bg-white/40 p-3 rounded-xl italic text-sm">
+                        "<strong>Dank</strong> meiner Eltern geht es mir gut."
+                    </div>
+                </div>
+
+                 <!-- Card 5 -->
+                 <div class="glass-card p-6 flex flex-col justify-between">
+                    <div>
+                        <div class="flex justify-between items-start mb-4">
+                            <span class="px-3 py-1 rounded-full bg-purple-100 text-purple-700 text-xs font-bold uppercase">Genitiv</span>
+                            <div class="btn-audio" onclick="speak('trotz')">🔊</div>
+                        </div>
+                        <h3 class="text-2xl font-bold mb-2">trotz</h3>
+                        <p class="text-gray-500 mb-4">despite</p>
+                    </div>
+                    <div class="bg-white/40 p-3 rounded-xl italic text-sm">
+                        "<strong>Trotz</strong> seiner Müdigkeit hat er 10 Stunden gearbeitet."
+                    </div>
+                </div>
+
+                <!-- Card 6 -->
+                <div class="glass-card p-6 flex flex-col justify-between">
+                    <div>
+                        <div class="flex justify-between items-start mb-4">
+                            <span class="px-3 py-1 rounded-full bg-purple-100 text-purple-700 text-xs font-bold uppercase">Genitiv</span>
+                            <div class="btn-audio" onclick="speak('wegen')">🔊</div>
+                        </div>
+                        <h3 class="text-2xl font-bold mb-2">wegen</h3>
+                        <p class="text-gray-500 mb-4">because of</p>
+                    </div>
+                    <div class="bg-white/40 p-3 rounded-xl italic text-sm">
+                        "<strong>Wegen</strong> des Unwetters haben wir das Picknick verschoben."
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Context Text Section -->
+        <section class="mb-20">
+            <div class="glass-card p-8 bg-white/60">
+                <h2 class="text-3xl font-bold mb-6">📝 In real context</h2>
+                <div class="text-lg leading-relaxed text-gray-700 space-y-4">
+                    <p>
+                        "Selbst während des Regens gehe ich gerne spazieren, <span class="text-blue-600 font-bold underline decoration-wavy">wegen</span> der frischen Luft und der Entspannung, die ich dabei finde. <span class="text-blue-600 font-bold underline decoration-wavy">Anstatt</span> zu Hause zu bleiben, <span class="text-blue-600 font-bold underline decoration-wavy">trotz</span> des Wetters, ziehe ich meine Regenjacke an und gehe in den Park. <span class="text-blue-600 font-bold underline decoration-wavy">Außer</span> mir sind nur wenige Leute unterwegs, aber das stört mich nicht."
+                    </p>
+                    <p class="text-sm text-gray-500 italic">
+                        Teacher's tip: Watch the word order. Prepositions of cause often open the sentence and take Genitiv (except durch and außer).
+                    </p>
+                </div>
+            </div>
+        </section>
+
+        <!-- INTERACTIVE EXERCISES -->
+        <section id="exercises" class="mb-20">
+            <h2 class="text-3xl font-bold mb-8 flex items-center gap-3">
+                <span>⚡</span> Interactive practice
+            </h2>
+
+            <!-- Exercise 1 -->
+            <div class="glass-card p-8 mb-8 border-l-4 border-l-blue-500">
+                <div class="mb-6">
+                    <span class="text-xs font-bold text-blue-600 uppercase tracking-widest">Exercise 1</span>
+                    <h3 class="text-2xl font-bold mt-2">Pick the right preposition</h3>
+                </div>
+
+                <div id="quiz-1" class="space-y-6">
+                    <div>
+                        <p class="text-lg mb-4">1. Wir feiern heute ein Fest ______ seines Diploms.</p>
+                        <div class="flex flex-wrap gap-3">
+                            <button class="check-item glass-card" onclick="checkAnswer(this, 'anlässlich', 'q1')">anlässlich</button>
+                            <button class="check-item glass-card" onclick="checkAnswer(this, 'durch', 'q1')">durch</button>
+                            <button class="check-item glass-card" onclick="checkAnswer(this, 'trotz', 'q1')">trotz</button>
+                        </div>
+                        <div id="feedback-q1" class="feedback-box mt-4 p-4 rounded-xl"></div>
+                    </div>
+
+                    <div class="pt-6 border-t border-white/20">
+                        <p class="text-lg mb-4">2. ______ der Hilfe meiner Freunde habe ich es geschafft.</p>
+                        <div class="flex flex-wrap gap-3">
+                            <button class="check-item glass-card" onclick="checkAnswer(this, 'wegen', 'q2')">wegen</button>
+                            <button class="check-item glass-card" onclick="checkAnswer(this, 'dank', 'q2')">dank</button>
+                            <button class="check-item glass-card" onclick="checkAnswer(this, 'außer', 'q2')">außer</button>
+                        </div>
+                        <div id="feedback-q2" class="feedback-box mt-4 p-4 rounded-xl"></div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Exercise 2 -->
+            <div class="glass-card p-8 border-l-4 border-l-purple-500">
+                <div class="mb-6">
+                    <span class="text-xs font-bold text-purple-600 uppercase tracking-widest">Exercise 2</span>
+                    <h3 class="text-2xl font-bold mt-2">Which case does it take?</h3>
+                    <p class="text-gray-500">Which case does the preposition <strong>"wegen"</strong> take?</p>
+                </div>
+
+                <div class="flex gap-4">
+                    <button class="px-8 py-4 glass-card font-bold hover:bg-green-100" onclick="checkCase('Genitiv', true)">Genitiv</button>
+                    <button class="px-8 py-4 glass-card font-bold hover:bg-red-100" onclick="checkCase('Akkusativ', false)">Akkusativ</button>
+                    <button class="px-8 py-4 glass-card font-bold hover:bg-red-100" onclick="checkCase('Dativ', false)">Dativ</button>
+                </div>
+                <div id="case-feedback" class="feedback-box mt-4 p-4 rounded-xl"></div>
+            </div>
+
+        </section>
+
+        <!-- Summary Table -->
+        <section class="mb-20">
+            <h2 class="text-3xl font-bold mb-8">📊 Summary table</h2>
+            <div class="glass-card overflow-hidden">
+                <table class="w-full text-left">
+                    <thead class="bg-white/30">
+                        <tr>
+                            <th class="p-4 font-bold">Case</th>
+                            <th class="p-4 font-bold">Prepositions</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr class="border-t border-white/20">
+                            <td class="p-4 tag-genitiv">Genitiv</td>
+                            <td class="p-4">anlässlich, aufgrund, trotz, ungeachtet, wegen, infolge, anstatt</td>
+                        </tr>
+                        <tr class="border-t border-white/20">
+                            <td class="p-4 tag-akkusativ">Akkusativ</td>
+                            <td class="p-4">durch</td>
+                        </tr>
+                        <tr class="border-t border-white/20">
+                            <td class="p-4 tag-dativ">Dativ</td>
+                            <td class="p-4">außer (sometimes dank)</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </section>
+
+    </main>
+
+    <footer class="text-center text-gray-400 text-sm mt-20">
+        &copy; 2026 Stellas Deutsch. Made with love for the German language.
+    </footer>
+
+    <script>
+        // Audio Logic
+        function speak(text) {
+            const utterance = new SpeechSynthesisUtterance(text);
+            utterance.lang = 'de-DE';
+            utterance.rate = 0.9;
+            window.speechSynthesis.speak(utterance);
+        }
+
+        // Quiz Logic
+        const explanations = {
+            q1: {
+                correct: 'anlässlich',
+                text: 'Correct! We use <strong>anlässlich</strong> when we talk about a festive occasion or event (a diploma, an anniversary). It takes Genitiv.'
+            },
+            q2: {
+                correct: 'dank',
+                text: 'Correct! <strong>Dank</strong> stresses a positive cause (thanks to). In modern German it mostly goes with Genitiv, but Dativ is fine too.'
+            }
+        };
+
+        function checkAnswer(btn, answer, questionId) {
+            const feedback = document.getElementById(`feedback-${questionId}`);
+            const options = btn.parentElement.querySelectorAll('.check-item');
+            
+            // Clear selections
+            options.forEach(opt => opt.classList.remove('selected'));
+            btn.classList.add('selected');
+
+            feedback.style.display = 'block';
+            
+            if (answer === explanations[questionId].correct) {
+                feedback.className = 'feedback-box mt-4 p-4 rounded-xl bg-green-100 text-green-800 border border-green-200';
+                feedback.innerHTML = `<strong>Richtig! 🎉</strong><br>${explanations[questionId].text}`;
+                playSuccess();
+            } else {
+                feedback.className = 'feedback-box mt-4 p-4 rounded-xl bg-red-50 text-red-800 border border-red-100';
+                feedback.innerHTML = `<strong>Versuch es nochmal!</strong><br>This preposition doesn't fit the meaning. Check the theory above.`;
+            }
+        }
+
+        function checkCase(caseName, isCorrect) {
+            const feedback = document.getElementById('case-feedback');
+            feedback.style.display = 'block';
+            
+            if (isCorrect) {
+                feedback.className = 'feedback-box mt-4 p-4 rounded-xl bg-green-100 text-green-800 border border-green-200';
+                feedback.innerHTML = `<strong>Great!</strong> The preposition <i>wegen</i> is a classic genitive preposition (Genitiv). Germans often use Dativ when they speak, but in grammar and in exams it's only Genitiv!`;
+                playSuccess();
+            } else {
+                feedback.className = 'feedback-box mt-4 p-4 rounded-xl bg-red-50 text-red-800 border border-red-100';
+                feedback.innerHTML = `Not quite. Remember the rule: "Wegen des Regens" (Genitiv).`;
+            }
+        }
+
+        function playSuccess() {
+            // Simple visual "ping" or can add a small audio file
+            console.log("Methodist: Well done!");
+        }
+
+        // Add a smooth reveal for cards on scroll
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.style.opacity = '1';
+                    entry.target.style.transform = 'translateY(0)';
+                }
+            });
+        }, { threshold: 0.1 });
+
+        document.querySelectorAll('.glass-card').forEach(card => {
+            card.style.opacity = '0';
+            card.style.transform = 'translateY(20px)';
+            card.style.transition = 'all 0.6s ease-out';
+            observer.observe(card);
+        });
+    </script>
+</body>
+</html>

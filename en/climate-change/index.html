@@ -1,0 +1,333 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<script src="conf.js"></script>
+<script src="../app-kit/shim.min.js"></script>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Klima & Klimawandel · B2–C1</title>
+<link href="../app-kit/fonts/3003e6d7ba.css" rel="stylesheet">
+<style>
+:root{--bg:#fdfaf4;--paper:#ffffff;--ink:#231d1a;--soft:#6b5f57;--line:#ece2d6;
+--hot:#d6322a;--hot2:#a8201a;--warm:#e8893a;--warm2:#c06820;--cold:#2f8fc0;--cold2:#1f6e98;--amber:#e6b13a;
+--hotbg:#f8ddd8;--warmbg:#f8e8d4;--coldbg:#d8ebf4;
+--der:#2f8fc0;--die:#d6322a;--das:#cf8a2c;}
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:"Inter",sans-serif;color:var(--ink);line-height:1.55;-webkit-font-smoothing:antialiased;padding-bottom:40px;background:var(--bg)}
+.wrap{max-width:580px;margin:0 auto;padding:0 16px}
+nav{position:sticky;top:0;z-index:5;background:rgba(253,250,244,.95);backdrop-filter:blur(9px);margin:0 -16px;padding:11px 16px;display:flex;gap:7px;overflow-x:auto;scrollbar-width:none;border-bottom:2px solid var(--hot)}
+nav::-webkit-scrollbar{display:none}
+nav a{flex:0 0 auto;font-family:"Space Mono";font-size:12px;font-weight:700;text-decoration:none;color:#fff;background:var(--hot);padding:6px 12px;border-radius:6px;white-space:nowrap}
+nav a:active{background:var(--hot2)}
+header{padding:30px 0 0}
+.hero{background:linear-gradient(120deg,var(--cold) 0%,var(--amber) 55%,var(--hot) 100%);border-radius:18px;padding:24px 20px;color:#fff;position:relative;overflow:hidden;box-shadow:0 12px 30px rgba(214,50,42,.2)}
+.kick{display:inline-flex;align-items:center;gap:7px;font-family:"Space Mono";font-size:11px;letter-spacing:.06em;text-transform:uppercase;font-weight:700;background:rgba(255,255,255,.22);padding:6px 13px;border-radius:999px;margin-bottom:12px}
+.kick svg{width:14px;height:14px}
+h1{font-weight:900;font-size:clamp(2.3rem,11vw,3.6rem);line-height:.96;letter-spacing:-.03em;text-shadow:0 2px 10px rgba(0,0,0,.15)}
+.sub{font-size:1rem;color:rgba(255,255,255,.95);margin-top:8px;font-weight:500}
+.scale{margin-top:18px;display:flex;align-items:center;gap:2px}
+.scale i{height:10px;flex:1;border-radius:2px}
+.scale .lbl{font-family:"Space Mono";font-size:9px;letter-spacing:.05em;opacity:.9;display:flex;justify-content:space-between;margin-top:5px;width:100%}
+.scalewrap{margin-top:16px}
+.tags{display:flex;flex-wrap:wrap;gap:6px;margin-top:18px}
+.tag{font-family:"Space Mono";font-size:11px;font-weight:700;padding:6px 11px;border-radius:6px;background:var(--paper);color:var(--soft);border:2px solid var(--line)}
+.tag.on{background:var(--hot);color:#fff;border-color:var(--hot)}
+.tag.t{background:var(--cold);color:#fff;border-color:var(--cold)}
+.intro{font-size:.97rem;color:var(--soft);margin:18px 0;background:var(--paper);border:2px solid var(--line);border-left:6px solid var(--warm);border-radius:12px;padding:14px 16px}
+.intro b{color:var(--ink)}
+.leg{display:flex;flex-wrap:wrap;gap:14px;margin:14px 0;padding:13px 16px;background:var(--paper);border:2px solid var(--line);border-radius:12px}
+.leg span{display:flex;align-items:center;gap:6px;font-size:.84rem;font-weight:700}
+.sw{width:13px;height:13px;border-radius:50%}
+.art{font-weight:800;font-family:"Space Mono"}.art.der{color:var(--der)}.art.die{color:var(--die)}.art.das{color:var(--das)}
+.sh{display:flex;align-items:center;gap:11px;margin:46px 0 6px}
+.sh .n{flex:0 0 auto;width:42px;height:42px;border-radius:10px;background:linear-gradient(135deg,var(--warm),var(--hot));color:#fff;display:grid;place-items:center;font-weight:900;font-size:1.3rem}
+.sh h2{font-family:"Familjen Grotesk";font-size:1.55rem;font-weight:700;letter-spacing:-.01em;line-height:1.04}
+.sh .ln{flex:1;height:3px;background:linear-gradient(90deg,var(--cold),var(--hot));opacity:.4;border-radius:2px}
+.ssub{color:var(--soft);font-size:.9rem;margin-bottom:14px}
+.lvl{margin:24px 0 9px;font-family:"Space Mono";font-weight:700;font-size:.72rem;letter-spacing:.04em;text-transform:uppercase;color:#fff;background:var(--der);padding:6px 12px;border-radius:6px;display:inline-block}
+.lvl.l2{background:var(--warm2)}.lvl.l3{background:var(--hot2)}
+.w{display:flex;gap:13px;align-items:flex-start;background:var(--paper);border:2px solid var(--line);border-radius:14px;padding:13px 15px;margin-bottom:8px}
+.w .ic{flex:0 0 46px;width:46px;height:46px;border-radius:12px;display:grid;place-items:center;background:var(--coldbg);color:var(--cold2)}
+.w.l2 .ic{background:var(--warmbg);color:var(--warm2)}
+.w.l3 .ic{background:var(--hotbg);color:var(--hot2)}
+.w .ic svg{width:25px;height:25px}
+.w .t{font-size:1.09rem;font-weight:800;line-height:1.16}
+.w .tr{font-family:"Space Mono";font-size:.74rem;color:var(--cold2);font-weight:400;margin-top:3px}.w .tr::before{content:"["}.w .tr::after{content:"]"}
+.w.l2 .tr{color:var(--warm2)}.w.l3 .tr{color:var(--hot2)}
+.w .ru{font-size:.93rem;font-weight:700;margin-top:1px}
+.w .ex{font-size:.86rem;color:var(--soft);font-style:italic;margin-top:5px}
+.p{background:var(--paper);border:2px solid var(--line);border-radius:12px;padding:12px 15px;margin-bottom:7px;border-left:6px solid var(--warm)}
+.p .de{font-weight:800;font-size:1.01rem}
+.p .tr{font-family:"Space Mono";font-size:.73rem;color:var(--warm2);font-weight:400;margin-top:2px}
+.p .ru{font-size:.87rem;color:var(--soft);margin-top:1px}
+.booster{background:#231d1a;color:#e8ddd4;border-radius:16px;padding:22px 18px;margin-top:6px;border-top:5px solid var(--hot)}
+.booster .bh{font-family:"Familjen Grotesk";font-weight:700;font-size:1.05rem;color:#f0b08a;margin:24px 0 12px;display:flex;align-items:center;gap:9px}
+.booster .bh:first-child{margin-top:0}
+.booster .bh svg{width:19px;height:19px}
+.booster .bh.cd{color:#8fc6e0}.booster .bh.am{color:#f0cf8a}
+.red{background:rgba(255,255,255,.05);border-left:3px solid var(--hot);padding:10px 13px;margin-bottom:7px;border-radius:0 8px 8px 0}
+.red .de{font-weight:600;font-size:.98rem;color:#fff}
+.red .ru{font-size:.85rem;color:#aa9e94;margin-top:1px}
+.gram{background:var(--paper);color:var(--ink);padding:15px 16px;border-radius:12px}
+.gram p{font-size:.91rem;line-height:1.58;margin-bottom:6px}
+.gram .ex{font-family:"Space Mono";font-size:.83rem;background:var(--coldbg);padding:9px 12px;margin:7px 0;border-radius:8px;line-height:1.5}
+.gram b{color:var(--cold2)}.gram .o{color:var(--hot2);font-weight:700}.gram u{color:var(--hot2);text-decoration:none;font-weight:700}
+.wb{display:grid;gap:7px;margin-top:4px}
+.wbi{background:var(--paper);color:var(--ink);padding:11px 14px;border-radius:12px;border:2px solid var(--line)}
+.wbi .root{font-family:"Familjen Grotesk";font-weight:700;font-size:.98rem;color:var(--hot2)}
+.wbi .deriv{font-size:.86rem;color:var(--soft);margin-top:3px;line-height:1.55}
+.wbi .deriv b{color:var(--ink);font-weight:700}
+.pair{display:flex;align-items:center;gap:8px;padding:9px 0;border-bottom:1px solid rgba(255,255,255,.12);font-size:.93rem}
+.pair .l,.pair .r{font-weight:600;color:#fff}
+.pair .sym{font-family:"Space Mono";font-weight:700;color:#f0b08a;width:18px;text-align:center;flex:0 0 18px}
+.pair .pru{margin-left:auto;font-size:.79rem;color:#aa9e94;text-align:right}
+.chat{background:var(--paper);border:2px solid var(--line);border-radius:16px;overflow:hidden}
+.chat .top{background:linear-gradient(120deg,var(--cold),var(--hot));color:#fff;padding:15px;font-family:"Familjen Grotesk";font-weight:700;text-align:center;font-size:1.05rem}
+.chat .body{padding:15px}
+.msg{max-width:85%;margin-bottom:9px;padding:11px 14px;font-size:.92rem;line-height:1.45;border-radius:13px}
+.msg.l{background:var(--coldbg);border-bottom-left-radius:3px}
+.msg.r{background:var(--hot);color:#fff;margin-left:auto;border-bottom-right-radius:3px}
+.msg b{font-weight:800;text-decoration:underline;text-underline-offset:2px}
+.msg .who{display:block;font-family:"Space Mono";font-size:.64rem;text-transform:uppercase;letter-spacing:.04em;opacity:.7;font-weight:700;margin-bottom:2px}
+.read{background:var(--paper);border:2px solid var(--line);border-top:5px solid var(--hot);border-radius:16px;padding:20px 18px}
+.read h3{font-family:"Familjen Grotesk";font-weight:700;font-size:1.45rem;margin-bottom:10px;color:var(--hot2)}
+.read p{font-size:1rem;line-height:1.74}.read b{font-weight:700;color:var(--cold2)}
+.read .ru{margin-top:14px;padding-top:13px;border-top:2px dashed var(--line);font-size:.92rem;color:var(--soft);line-height:1.62}
+.read .ru b{color:var(--soft);font-weight:700}
+.tgl{margin-top:13px;background:var(--hot);color:#fff;border:none;padding:11px 24px;border-radius:8px;font-family:"Space Mono";font-weight:700;cursor:pointer}
+.quiz{background:var(--paper);border:2px solid var(--line);border-radius:16px;padding:20px 18px}
+.qp{height:8px;background:var(--line);border-radius:999px;overflow:hidden;margin-bottom:16px}.qp i{display:block;height:100%;background:linear-gradient(90deg,var(--cold),var(--amber),var(--hot));width:0;transition:.4s}
+.qt{font-family:"Familjen Grotesk";font-size:1.25rem;font-weight:700;margin-bottom:13px;line-height:1.25}
+.opt{display:block;width:100%;text-align:left;background:var(--bg);border:2px solid var(--line);padding:12px 15px;margin-bottom:8px;border-radius:11px;font-family:inherit;font-size:.95rem;font-weight:700;color:var(--ink);cursor:pointer}
+.opt.ok{background:var(--coldbg);border-color:var(--cold);color:var(--cold2)}
+.opt.no{background:var(--hotbg);border-color:var(--hot);color:var(--hot2)}
+.exp{font-size:.86rem;color:var(--soft);margin-top:2px;padding:12px 14px;background:var(--warmbg);border-radius:8px;display:none}.exp.show{display:block}
+.qf{display:flex;justify-content:space-between;align-items:center;margin-top:13px;gap:10px}.qs{font-family:"Space Mono";font-weight:700;font-size:.95rem;color:var(--hot2)}
+.qn{background:var(--hot);color:#fff;border:none;padding:11px 24px;border-radius:8px;font-family:"Space Mono";font-weight:700;cursor:pointer}.qn:disabled{opacity:.3}
+.qr{text-align:center;padding:14px}.qr .big{font-family:"Familjen Grotesk";font-size:2.9rem;font-weight:700;color:var(--hot)}
+footer{margin-top:46px;padding:18px 0;text-align:center;font-family:"Space Mono";font-weight:400;font-size:.8rem;color:var(--soft);border-top:2px solid var(--hot)}
+</style><style>[data-cut]{display:none!important}footer{display:none!important}img.fe{display:inline-block;width:1em;height:1em;vertical-align:-.12em}html,body{overflow-x:clip}h1,h2,h3{overflow-wrap:anywhere}:lang(de){-webkit-hyphens:auto;hyphens:auto;hyphenate-limit-chars:12 4 4}@media (max-width:640px){:is(nav,header):is(.sticky,.fixed) :is(.text-xl,.text-lg,.text-2xl).font-bold{font-size:1rem;line-height:1.2;white-space:nowrap}:is(nav,header):is(.sticky,.fixed) .tracking-widest{display:none}}@media (max-width:640px){nav{flex-wrap:wrap;overflow-x:visible!important}}</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute"><defs>
+<symbol id="ic-temp" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13V5a2 2 0 0 1 4 0v8a4 4 0 1 1-4 0Z"/><path d="M12 13V9"/></g></symbol>
+<symbol id="ic-sun" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2M5 5l1.5 1.5M17.5 17.5L19 19M19 5l-1.5 1.5M6.5 17.5L5 19"/></g></symbol>
+<symbol id="ic-co2" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3 14a3 3 0 0 0 6 0 3 3 0 0 0-6 0M11 11h3a2 2 0 0 1 0 4h-3v-4ZM18 11h3M21 11v8M18 11v8M18 15h3M18 19h3"/></g></symbol>
+<symbol id="ic-ice" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2v20M4 7l16 10M20 7L4 17M12 2l-3 3M12 2l3 3M12 22l-3-3M12 22l3-3"/></g></symbol>
+<symbol id="ic-flood" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3 16c2 0 2-1.5 4.5-1.5S10 16 12 16s2-1.5 4.5-1.5S19 16 21 16M3 20c2 0 2-1.5 4.5-1.5S10 20 12 20s2-1.5 4.5-1.5S19 20 21 20M7 11l5-7 5 7"/></g></symbol>
+<symbol id="ic-storm" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M7 12a4 4 0 0 1 0-8 5 5 0 0 1 9.6-1.5A3.5 3.5 0 0 1 18 12M13 12l-3 4h4l-3 5"/></g></symbol>
+<symbol id="ic-drought" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4"/><path d="M12 8v.01M5 16h2M10 16h2M15 16h2M19 16h.01M6 20h2M11 20h2M16 20h2"/></g></symbol>
+<symbol id="ic-tree" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"><path d="M12 3l5 7h-3l4 6H6l4-6H7l5-7ZM12 16v5"/></g></symbol>
+<symbol id="ic-factory" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"><path d="M3 21V10l5 3V10l5 3V8l8 4v9H3ZM7 17h2M13 17h2"/></g></symbol>
+<symbol id="ic-globe" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 3 2.5 15 0 18M12 3c-2.5 3-2.5 15 0 18"/></g></symbol>
+<symbol id="ic-cloud" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"><path d="M7 18a4 4 0 0 1 0-8 5 5 0 0 1 9.6-1.5A3.5 3.5 0 0 1 18 18H7Z"/></g></symbol>
+<symbol id="ic-car" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"><path d="M3 13l2-5h14l2 5v5h-3M3 13v5h3M3 13h18M7 18a1.5 1.5 0 0 0 3 0M14 18a1.5 1.5 0 0 0 3 0"/></g></symbol>
+<symbol id="ic-energy" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"><path d="M13 2L4 14h6l-1 8 9-12h-6l1-8Z"/></g></symbol>
+<symbol id="ic-warn" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4l9 16H3L12 4ZM12 10v4M12 17h.01"/></g></symbol>
+<symbol id="ic-water" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"><path d="M12 3c4 5 6 8 6 11a6 6 0 0 1-12 0c0-3 2-6 6-11Z"/></g></symbol>
+<symbol id="ic-up" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 17l6-6 4 4 6-7M16 8h4v4"/></g></symbol>
+<symbol id="ic-down" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7l6 6 4-4 6 7M16 16h4v-4"/></g></symbol>
+<symbol id="ic-shield" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"><path d="M12 3l8 3v6c0 5-4 8-8 9-4-1-8-4-8-9V6l8-3Z"/><path d="M9 12l2 2 4-4"/></g></symbol>
+<symbol id="ic-wind" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="M3 8h11a2.5 2.5 0 1 0-2.5-2.5M3 12h15a2.5 2.5 0 1 1-2.5 2.5M3 16h9a2 2 0 1 1-2 2"/></g></symbol>
+<symbol id="ic-leaf" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 21c0-9 5-14 14-14 0 9-5 14-14 14ZM5 21c2-6 5-9 10-11"/></g></symbol>
+<symbol id="ic-stack" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"><path d="M12 3l9 5-9 5-9-5 9-5ZM3 13l9 5 9-5M3 17l9 5 9-5"/></g></symbol>
+<symbol id="ic-doc" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"><path d="M6 3h8l4 4v14H6V3ZM14 3v4h4"/></g></symbol>
+<symbol id="ic-swap" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 8h13l-3-3M20 16H7l3 3"/></g></symbol>
+<symbol id="ic-talk" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"><path d="M4 5h16v11H8l-4 4V5Z"/><path d="M8 9h8M8 12h5"/></g></symbol>
+<symbol id="ic-clock" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></g></symbol>
+</defs></svg>
+
+<div class="wrap">
+<nav><a href="#w">Wörter</a><a href="#s">Sätze</a><a href="#c">Chat</a><a href="#t">Text</a><a href="#b">Prüfung</a><a href="#q">Quiz</a></nav>
+<header>
+<div class="hero">
+<span class="kick"><svg><use href="#ic-temp"/></svg>Wortschatz · Thema 21</span>
+<h1>Klima &amp;<br>Klimawandel</h1>
+<div class="sub">Climate and climate change: warming, causes, consequences</div>
+<div class="scalewrap">
+<div class="scale"><i style="background:#2f8fc0"></i><i style="background:#5aa8c8"></i><i style="background:#8ec4b0"></i><i style="background:#e6b13a"></i><i style="background:#e8893a"></i><i style="background:#d6322a"></i><i style="background:#a8201a"></i></div>
+<div class="scale"><span class="lbl"><span>kühl</span><span>+1.5°C</span><span>heiß</span></span></div>
+</div>
+</div>
+<div class="tags"><span class="tag on">B1</span><span class="tag on">B2</span><span class="tag on">C1</span><span class="tag">45 Wörter</span><span class="tag">22 Wendungen</span><span class="tag t">+ Prüfung</span></div>
+</header>
+<p class="intro">Climate change is a top topic for making an argument: causes, consequences, measures. <b>45 words + 22 phrases</b>, a dialogue, a text with translation, and an expanded <b>Prüfungs-Booster</b>: Redemittel, word formation, collocations, pairs, and grammar (clauses of result: so…dass, deshalb).</p>
+<div class="leg"><span><i class="sw" style="background:var(--der)"></i><span class="art der">der</span></span><span><i class="sw" style="background:var(--die)"></i><span class="art die">die</span></span><span><i class="sw" style="background:var(--das)"></i><span class="art das">das</span></span></div>
+
+<section id="w"><div class="sh"><span class="n">1</span><h2>Wortschatz</h2><span class="ln"></span></div><p class="ssub">45 words by level, B1 → C1</p><div id="vocab"></div></section>
+<section id="s"><div class="sh"><span class="n">2</span><h2>Sätze &amp; Wendungen</h2><span class="ln"></span></div><p class="ssub">22 phrases about the climate</p><div id="phr"></div></section>
+
+<section id="c"><div class="sh"><span class="n">3</span><h2>Chat-Dialog</h2><span class="ln"></span></div><p class="ssub">Sora and Max on the climate crisis</p>
+<div class="chat"><div class="top">Sora &amp; Max · Klimakrise</div><div class="body">
+<div class="msg l"><span class="who">Sora</span>Hast du gesehen? Dieser Sommer war so heiß, dass es überall <b>Dürren</b> und Waldbrände gab.</div>
+<div class="msg r"><span class="who">Max</span>Ja, der <b>Klimawandel</b> ist nicht mehr zu leugnen. Die <b>Erderwärmung</b> beschleunigt sich deutlich.</div>
+<div class="msg l"><span class="who">Sora</span>Die Hauptursache sind die <b>Treibhausgase</b>, vor allem <b>CO₂</b> aus fossilen Brennstoffen.</div>
+<div class="msg r"><span class="who">Max</span>Genau. Deshalb müssen wir die <b>Emissionen</b> drastisch senken und auf <b>erneuerbare Energien</b> umsteigen.</div>
+<div class="msg l"><span class="who">Sora</span>Stimmt. Aber reicht das? Der <b>Meeresspiegel</b> steigt schon, und das Eis an den Polen <b>schmilzt</b>.</div>
+<div class="msg r"><span class="who">Max</span>Es ist ernst. Trotzdem dürfen wir nicht resignieren. Jede Tonne <b>CO₂</b> weniger zählt.</div>
+<div class="msg l"><span class="who">Sora</span>Da bin ich ganz deiner Meinung. <b>Klimaschutz</b> ist die Aufgabe unserer Generation.</div>
+<div class="msg r"><span class="who">Max</span>Absolut. Handeln wir, solange es noch nicht zu spät ist. Es geht um unsere Zukunft! 🌍</div>
+</div></div></section>
+
+<section id="t"><div class="sh"><span class="n">4</span><h2>Lesetext</h2><span class="ln"></span></div><p class="ssub">Climate change: a B2–C1 text + translation</p>
+<div class="read"><h3>Der Klimawandel betrifft uns alle</h3>
+<p>Der <b>Klimawandel</b> ist die wohl größte Bedrohung des 21. Jahrhunderts. Durch den Ausstoß von <b>Treibhausgasen</b> wie <b>CO₂</b> steigt die <b>Durchschnittstemperatur</b> der Erde stetig an. Diese <b>Erderwärmung</b> ist inzwischen so stark, dass die Folgen überall spürbar sind: Gletscher und Polkappen <b>schmelzen</b>, der <b>Meeresspiegel</b> steigt, und <b>extreme Wetterereignisse</b> wie <b>Dürren</b>, <b>Überschwemmungen</b> und Stürme nehmen zu. Die Hauptursache ist der Mensch, vor allem die Verbrennung <b>fossiler Brennstoffe</b> und die Abholzung der Wälder. Die <b>Klimakrise</b> bedroht nicht nur die Natur, sondern auch die Lebensgrundlage von Millionen Menschen. Deshalb ist entschlossener <b>Klimaschutz</b> dringend nötig. Wir müssen die <b>Emissionen</b> reduzieren, auf <b>erneuerbare Energien</b> umsteigen und nachhaltiger leben. Die gute Nachricht: Es ist noch nicht zu spät. Wenn alle – Politik, Wirtschaft und jeder Einzelne – Verantwortung übernehmen, können wir die schlimmsten Folgen noch <b>verhindern</b>.</p>
+<button class="tgl" onclick="this.nextElementSibling.style.display='block';this.style.display='none'">Translation ↓</button>
+<div class="ru" style="display:none"><b>Climate change</b> is probably the greatest threat of the 21st century. Because of emissions of <b>greenhouse gases</b> like <b>CO₂</b>, the Earth's <b>average temperature</b> is steadily rising. This <b>global warming</b> is now so strong that the consequences can be felt everywhere: glaciers and polar ice caps are <b>melting</b>, the <b>sea level</b> is rising, and <b>extreme weather events</b> like <b>droughts</b>, <b>floods</b>, and storms are on the increase. The main cause is people, above all the burning of <b>fossil fuels</b> and the clearing of forests. The <b>climate crisis</b> threatens not only nature but also the livelihoods of millions of people. That's why determined <b>climate protection</b> is urgently needed. We have to cut <b>emissions</b>, switch to <b>renewable energy</b>, and live more sustainably. The good news: it's not too late yet. If everyone takes responsibility (politics, business, and each one of us), we can still <b>prevent</b> the worst consequences.</div>
+</div></section>
+
+<section id="b"><div class="sh"><span class="n">5</span><h2>Prüfungs-Booster</h2><span class="ln"></span></div><p class="ssub">Redemittel, word formation, collocations, and pairs</p>
+<div class="booster">
+<div class="bh"><svg><use href="#ic-talk"/></svg>Redemittel · Sprechen &amp; Schreiben</div>
+<div id="red"></div>
+<div class="bh cd"><svg><use href="#ic-stack"/></svg>Wortbildung · roots and derivatives</div>
+<div class="wb" id="wb"></div>
+<div class="bh am"><svg><use href="#ic-clock"/></svg>Mini-Grammatik · result (so…dass, deshalb)</div>
+<div class="gram">
+<p>To express a result, use <span class="o">so + adj. + dass</span> or <span class="o">solch-</span>. The verb goes to the end of the subordinate clause.</p>
+<div class="ex">Der Sommer war <b>so</b> heiß, <b>dass</b> es Dürren <b>gab</b>. · Es gab <b>solche</b> Hitze, <b>dass</b> Felder vertrockneten.</div>
+<p>Result adverbs (in the main clause, V2): <span class="o">deshalb, deswegen, daher, folglich, somit</span>.</p>
+<div class="ex">Die Emissionen steigen, <b>deshalb</b> <u>erwärmt</u> sich die Erde. · …, <b>folglich</b> <u>schmilzt</u> das Eis.</div>
+</div>
+<div class="bh cd"><svg><use href="#ic-doc"/></svg>Kollokationen · “word + word”</div>
+<div class="gram">
+<p><b>CO₂ / Emissionen</b> ausstoßen ↔ reduzieren · <b>die Temperatur</b> steigt / sinkt · <b>das Klima</b> schützen · <b>Treibhausgase</b> verursachen · <b>den Meeresspiegel</b> ansteigen lassen · <b>auf erneuerbare Energien</b> umsteigen · <b>den Klimawandel</b> bekämpfen / verlangsamen · <b>Folgen</b> verhindern.</p>
+</div>
+<div class="bh"><svg><use href="#ic-swap"/></svg>Synonyme &amp; Gegenteile</div>
+<div id="pairs"></div>
+</div></section>
+
+<section id="q"><div class="sh"><span class="n">6</span><h2>Quiz</h2><span class="ln"></span></div><p class="ssub">8 questions, level B2–C1, with answers</p>
+<div class="quiz"><div class="qp"><i id="qbar"></i></div><div id="qbody"><div class="qt" id="qt"></div><div id="qo"></div><div class="exp" id="qe"></div></div>
+<div class="qf"><span class="qs" id="qs">0 / 8</span><button class="qn" id="qn" disabled>Weiter ›</button></div></div></section>
+
+<footer>Wortschatz · Klima &amp; Klimawandel · B1–C1</footer>
+</div>
+
+<script>
+const vocab=[
+{lvl:1,ic:'globe',art:'das',w:'Klima',tr:'KLEE-mah',ru:'climate',ex:'Das Klima verändert sich.'},
+{lvl:1,ic:'temp',art:'die',w:'Temperatur',tr:'tem-peh-rah-TOOR',ru:'temperature',ex:'Die Temperatur steigt jedes Jahr.'},
+{lvl:1,ic:'sun',art:'die',w:'Hitze',tr:'HIT-suh',ru:'heat',ex:'Die Hitze war unerträglich.'},
+{lvl:1,ic:'cloud',art:'das',w:'Wetter',tr:'VET-ah',ru:'weather',ex:'Das Wetter ist heute schön.'},
+{lvl:1,ic:'water',art:'der',w:'Regen',tr:'RAY-gen',ru:'rain',ex:'Es gibt immer weniger Regen.'},
+{lvl:1,ic:'sun',art:'die',w:'Sonne',tr:'ZON-uh',ru:'sun',ex:'Die Sonne scheint sehr stark.'},
+{lvl:1,ic:'ice',art:'der',w:'Schnee',tr:'shnay',ru:'snow',ex:'Es gibt weniger Schnee als früher.'},
+{lvl:1,ic:'wind',art:'der',w:'Wind',tr:'vint',ru:'wind',ex:'Der Wind ist sehr stark.'},
+{lvl:1,ic:'tree',art:'der',w:'Wald',tr:'vahlt',ru:'forest',ex:'Der Wald brennt im Sommer oft.'},
+{lvl:1,ic:'globe',art:'die',w:'Erde',tr:'AIR-duh',ru:'Earth',ex:'Die Erde wird wärmer.'},
+{lvl:1,ic:'up',art:'',w:'steigen',tr:'SHTY-gen',ru:'to rise',ex:'Die Temperaturen steigen.'},
+{lvl:1,ic:'down',art:'',w:'sinken',tr:'ZIN-ken',ru:'to fall, to drop',ex:'Die Emissionen müssen sinken.'},
+{lvl:1,ic:'ice',art:'',w:'schmelzen',tr:'SHMEL-tsen',ru:'to melt',ex:'Das Eis schmilzt schnell.'},
+{lvl:1,ic:'warn',art:'',w:'warm',tr:'varm',ru:'warm',ex:'Die Winter werden immer wärmer.'},
+{lvl:1,ic:'ice',art:'',w:'kalt',tr:'kahlt',ru:'cold',ex:'Früher waren die Winter kälter.'},
+{lvl:1,ic:'water',art:'das',w:'Meer',tr:'mair',ru:'sea',ex:'Das Meer wird wärmer.'},
+{lvl:1,ic:'factory',art:'',w:'verändern',tr:'fer-EN-dern',ru:'to change',ex:'Das Klima verändert sich rasch.'},
+{lvl:1,ic:'tree',art:'',w:'trocken',tr:'TROK-en',ru:'dry',ex:'Der Sommer war sehr trocken.'},
+{lvl:1,ic:'cloud',art:'',w:'feucht',tr:'foykht',ru:'damp, humid',ex:'Die Luft ist feucht und warm.'},
+{lvl:1,ic:'globe',art:'die',w:'Natur',tr:'nah-TOOR',ru:'nature',ex:'Die Natur leidet unter der Hitze.'},
+{lvl:2,ic:'temp',art:'der',w:'Klimawandel',tr:'KLEE-mah-vahn-del',ru:'climate change',ex:'Der Klimawandel ist real.'},
+{lvl:2,ic:'sun',art:'die',w:'Erderwärmung',tr:'AIRT-er-vair-moong',ru:'global warming',ex:'Die Erderwärmung beschleunigt sich.'},
+{lvl:2,ic:'co2',art:'das',w:'Treibhausgas',tr:'TRYP-hows-gahs',ru:'greenhouse gas',ex:'CO₂ ist ein Treibhausgas.'},
+{lvl:2,ic:'factory',art:'die',w:'Emission',tr:'ay-mee-SYOHN',ru:'emission',ex:'Die Emissionen müssen sinken.'},
+{lvl:2,ic:'drought',art:'die',w:'Dürre',tr:'DÜR-uh',ru:'drought',ex:'Die Dürre zerstörte die Ernte.'},
+{lvl:2,ic:'flood',art:'die',w:'Überschwemmung',tr:'ü-bah-SHVEM-oong',ru:'flood',ex:'Die Überschwemmung traf die Stadt.'},
+{lvl:2,ic:'storm',art:'die',w:'Naturkatastrophe',tr:'nah-TOOR-kah-tah-stroh-fuh',ru:'natural disaster',ex:'Naturkatastrophen werden häufiger.'},
+{lvl:2,ic:'water',art:'der',w:'Meeresspiegel',tr:'MAIR-es-shpee-gel',ru:'sea level',ex:'Der Meeresspiegel steigt an.'},
+{lvl:2,ic:'shield',art:'der',w:'Klimaschutz',tr:'KLEE-mah-shoots',ru:'climate protection',ex:'Klimaschutz ist dringend nötig.'},
+{lvl:2,ic:'energy',art:'',w:'erneuerbar',tr:'er-NOY-ah-bar',ru:'renewable',ex:'Erneuerbare Energien sind die Zukunft.'},
+{lvl:2,ic:'factory',art:'',w:'ausstoßen',tr:'OWS-shtoh-sen',ru:'to emit (gases)',ex:'Autos stoßen viel CO₂ aus.'},
+{lvl:2,ic:'down',art:'',w:'reduzieren',tr:'ray-doo-TSEE-ren',ru:'to reduce',ex:'Wir müssen den Verbrauch reduzieren.'},
+{lvl:2,ic:'car',art:'',w:'fossil',tr:'fos-EEL',ru:'fossil',ex:'Fossile Brennstoffe schaden dem Klima.'},
+{lvl:2,ic:'shield',art:'',w:'verhindern',tr:'fer-HIN-dern',ru:'to prevent',ex:'Wir müssen das Schlimmste verhindern.'},
+{lvl:2,ic:'storm',art:'das',w:'Wetterereignis',tr:'VET-ah-er-eyeg-niss',ru:'weather event',ex:'Extreme Wetterereignisse nehmen zu.'},
+{lvl:3,ic:'warn',art:'die',w:'Klimakrise',tr:'KLEE-mah-kree-zuh',ru:'climate crisis',ex:'Die Klimakrise spitzt sich zu.'},
+{lvl:3,ic:'temp',art:'die',w:'Durchschnittstemperatur',tr:'',ru:'average temperature',ex:'Die Durchschnittstemperatur steigt.'},
+{lvl:3,ic:'co2',art:'der',w:'CO₂-Ausstoß',tr:'tsay-oh-TSVY-ows-shtohs',ru:'CO₂ emissions',ex:'Der CO₂-Ausstoß muss sinken.'},
+{lvl:3,ic:'globe',art:'die',w:'Klimaneutralität',tr:'KLEE-mah-noy-trah-lee-tayt',ru:'climate neutrality',ex:'Das Ziel ist Klimaneutralität bis 2045.'},
+{lvl:3,ic:'leaf',art:'der',w:'CO₂-Fußabdruck',tr:'',ru:'carbon footprint',ex:'Verkleinere deinen CO₂-Fußabdruck.'},
+{lvl:3,ic:'factory',art:'die',w:'Klimaerwärmung',tr:'KLEE-mah-er-vair-moong',ru:'warming of the climate',ex:'Die Klimaerwärmung ist messbar.'},
+{lvl:3,ic:'tree',art:'die',w:'Abholzung',tr:'AHP-hol-tsoong',ru:'deforestation',ex:'Die Abholzung verschärft das Problem.'},
+{lvl:3,ic:'warn',art:'der',w:'Kipppunkt',tr:'KIP-poonkt',ru:'tipping point',ex:'Manche Kipppunkte sind schon erreicht.'},
+{lvl:3,ic:'energy',art:'die',w:'Energiewende',tr:'eh-nair-GEE-ven-duh',ru:'energy transition',ex:'Die Energiewende ist unausweichlich.'},
+{lvl:3,ic:'shield',art:'',w:'eindämmen',tr:'EYEN-dem-en',ru:'to curb, to contain',ex:'Wir müssen die Erwärmung eindämmen.'}
+];
+const phrases=[
+{de:'der Klimawandel schreitet voran',tr:'',ru:'climate change is advancing'},
+{de:'die Temperatur steigt an',tr:'',ru:'the temperature is rising'},
+{de:'das Klima schützen',tr:'dahs KLEE-mah SHÜT-sen',ru:'to protect the climate'},
+{de:'CO₂ ausstoßen',tr:'tsay-oh-TSVY OWS-shtoh-sen',ru:'to emit CO₂'},
+{de:'Emissionen reduzieren',tr:'',ru:'to reduce emissions'},
+{de:'Treibhausgase verursachen',tr:'',ru:'to cause greenhouse gases'},
+{de:'auf erneuerbare Energien umsteigen',tr:'',ru:'to switch to renewables'},
+{de:'den Klimawandel bekämpfen',tr:'',ru:'to fight climate change'},
+{de:'die Erderwärmung begrenzen',tr:'',ru:'to limit global warming'},
+{de:'das Eis schmilzt',tr:'dahs ice shmiltst',ru:'the ice is melting'},
+{de:'der Meeresspiegel steigt',tr:'',ru:'the sea level is rising'},
+{de:'fossile Brennstoffe verbrennen',tr:'',ru:'to burn fossil fuels'},
+{de:'die Folgen spüren',tr:'dee FOL-gen SHPÜ-ren',ru:'to feel the consequences'},
+{de:'Verantwortung übernehmen',tr:'',ru:'to take on responsibility'},
+{de:'klimaneutral werden',tr:'KLEE-mah-noy-trahl VAIR-den',ru:'to become climate-neutral'},
+{de:'die Natur zerstören',tr:'dee nah-TOOR tser-SHTÖ-ren',ru:'to destroy nature'},
+{de:'einen Beitrag leisten',tr:'',ru:'to do your part'},
+{de:'das Schlimmste verhindern',tr:'',ru:'to prevent the worst'},
+{de:'unter Wassermangel leiden',tr:'',ru:'to suffer from water shortages'},
+{de:'extreme Wetterereignisse nehmen zu',tr:'',ru:'extreme weather events are on the increase'},
+{de:'es ist höchste Zeit',tr:'es ist HÖKH-stuh tsite',ru:'it\'s high time'},
+{de:'die Welt retten',tr:'dee velt RET-en',ru:'to save the world'}
+];
+const redemittel=[
+{de:'Der Klimawandel ist meiner Meinung nach die größte Bedrohung, weil …',ru:'In my opinion, climate change is the greatest threat because …'},
+{de:'Eine der Hauptursachen ist der Ausstoß von …',ru:'One of the main causes is the emission of …'},
+{de:'Die Folgen sind bereits deutlich spürbar, zum Beispiel …',ru:'The consequences can already be clearly felt, for example …'},
+{de:'Einerseits ist das Problem global, andererseits …',ru:'On the one hand the problem is global, on the other hand …'},
+{de:'Es ist höchste Zeit, dass wir entschlossen handeln.',ru:'It\'s high time we took determined action.'},
+{de:'Nicht nur die Politik, sondern auch jeder Einzelne muss …',ru:'Not only politicians but also every individual has to …'},
+{de:'Man sollte unbedingt auf erneuerbare Energien umsteigen.',ru:'We should definitely switch to renewables.'},
+{de:'Wenn wir nicht handeln, werden die Folgen katastrophal sein.',ru:'If we don\'t act, the consequences will be catastrophic.'},
+{de:'Im Vergleich zu früher sind die Sommer heute viel heißer.',ru:'Compared to the past, summers today are much hotter.'},
+{de:'Letztlich geht es um die Zukunft unseres Planeten.',ru:'In the end, it\'s about the future of our planet.'}
+];
+const wordbuild=[
+{root:'das Klima (climate)',d:'der <b>Klima</b>wandel · der <b>Klima</b>schutz · die <b>Klima</b>krise · <b>klima</b>neutral · die <b>Klima</b>politik'},
+{root:'warm (warm)',d:'die Er<b>wärm</b>ung · die <b>Wärme</b> · er<b>wärm</b>en · die Klima<b>erwärmung</b> · <b>wärm</b>er'},
+{root:'die Umwelt (environment)',d:'der <b>Umwelt</b>schutz · <b>umwelt</b>freundlich · die <b>Umwelt</b>katastrophe · das <b>Umwelt</b>amt'},
+{root:'die Energie (energy)',d:'die <b>Energie</b>wende · <b>energie</b>effizient · der <b>Energie</b>verbrauch · die <b>Energie</b>quelle'},
+{root:'stoßen (to push)',d:'der Aus<b>stoß</b> · aus<b>stoßen</b> · der CO₂-Aus<b>stoß</b> · der Zusammen<b>stoß</b>'}
+];
+const pairs=[
+{a:'steigen',b:'sinken',t:'opp',ru:'to rise / to fall'},
+{a:'warm',b:'kalt',t:'opp',ru:'warm / cold'},
+{a:'erneuerbar',b:'fossil',t:'opp',ru:'renewable / fossil'},
+{a:'die Dürre',b:'die Überschwemmung',t:'opp',ru:'drought / flood'},
+{a:'die Erderwärmung',b:'die Klimaerwärmung',t:'syn',ru:'global warming'},
+{a:'ausstoßen',b:'reduzieren',t:'opp',ru:'to emit / to reduce'},
+{a:'trocken',b:'feucht',t:'opp',ru:'dry / damp'},
+{a:'schützen',b:'zerstören',t:'opp',ru:'to protect / to destroy'},
+{a:'die Folge',b:'die Auswirkung',t:'syn',ru:'consequence / effect'}
+];
+const quiz=[
+{q:'“The summer was so hot that there were droughts”:',o:['Der Sommer war so heiß, dass es Dürren gab','Der Sommer war so heiß, dass es gab Dürren','Der Sommer war zu heiß, dass es Dürren gab'],a:0,ex:'so + adj. + dass; the verb (gab) goes to the end of the subordinate clause.'},
+{q:'“Emissions are rising, so the Earth is getting warmer”:',o:['…, deshalb die Erde erwärmt sich','…, deshalb erwärmt sich die Erde','…, deshalb sich die Erde erwärmt'],a:1,ex:'After deshalb comes inversion (V2): deshalb erwärmt sich…'},
+{q:'The article of “Klima”:',o:['der','die','das'],a:2,ex:'das Klima (climate).'},
+{q:'The opposite of “erneuerbar”:',o:['fossil','sauber','warm'],a:0,ex:'erneuerbar (renewable) ↔ fossil (fossil).'},
+{q:'“To reduce emissions”:',o:['Emissionen reduzieren','Emissionen ausstoßen','Emissionen steigen'],a:0,ex:'Emissionen reduzieren: a fixed collocation.'},
+{q:'The verb “schmelzen” means:',o:['to freeze','to melt','to emit'],a:1,ex:'schmelzen: to melt (ice, snow).'},
+{q:'A synonym for “deshalb”:',o:['obwohl','folglich','während'],a:1,ex:'deshalb = folglich/daher (result).'},
+{q:'“Treibhausgas” is:',o:['renewable energy','greenhouse gas','sea level'],a:1,ex:'Treibhausgas (e.g. CO₂) makes the greenhouse effect stronger.'}
+];
+const vc=document.getElementById('vocab');let cur=0;
+vocab.forEach(v=>{if(v.lvl!==cur){cur=v.lvl;const h=document.createElement('div');h.className='lvl l'+cur;h.textContent=cur===1?'B1 · Grundwortschatz':cur===2?'B2 · Aufbauwortschatz':'C1 · Oberstufe';vc.appendChild(h);}
+const a=v.art?'<span class="art '+v.art+'">'+v.art+'</span> ':'';
+const d=document.createElement('div');d.className='w l'+v.lvl;d.innerHTML='<div class="ic"><svg><use href="#ic-'+v.ic+'"/></svg></div><div class="b"><div class="t">'+a+v.w+'</div><div class="tr">'+v.tr+'</div><div class="ru">'+v.ru+'</div><div class="ex">'+v.ex+'</div></div>';vc.appendChild(d);});
+const pc=document.getElementById('phr');phrases.forEach(p=>{const d=document.createElement('div');d.className='p';d.innerHTML='<div class="de">'+p.de+'</div>'+(p.tr?'<div class="tr">['+p.tr+']</div>':'')+'<div class="ru">'+p.ru+'</div>';pc.appendChild(d);});
+const rc=document.getElementById('red');redemittel.forEach(r=>{const d=document.createElement('div');d.className='red';d.innerHTML='<div class="de">'+r.de+'</div><div class="ru">'+r.ru+'</div>';rc.appendChild(d);});
+const wbc=document.getElementById('wb');wordbuild.forEach(w=>{const d=document.createElement('div');d.className='wbi';d.innerHTML='<div class="root">'+w.root+'</div><div class="deriv">'+w.d+'</div>';wbc.appendChild(d);});
+const prc=document.getElementById('pairs');pairs.forEach(p=>{const d=document.createElement('div');d.className='pair';d.innerHTML='<span class="l">'+p.a+'</span><span class="sym">'+(p.t==='opp'?'≠':'=')+'</span><span class="r">'+p.b+'</span><span class="pru">'+p.ru+'</span>';prc.appendChild(d);});
+let qi=0,sc=0,ans=false;const qt=document.getElementById('qt'),qo=document.getElementById('qo'),qe=document.getElementById('qe'),qbar=document.getElementById('qbar'),qs=document.getElementById('qs'),qn=document.getElementById('qn'),qbody=document.getElementById('qbody');
+function rq(){ans=false;qn.disabled=true;qe.className='exp';const it=quiz[qi];qt.textContent=(qi+1)+'. '+it.q;qo.innerHTML='';qbar.style.width=(qi/quiz.length*100)+'%';it.o.forEach((o,i)=>{const b=document.createElement('button');b.className='opt';b.textContent=o;b.onclick=()=>pick(i,b,it);qo.appendChild(b);});}
+function pick(i,b,it){if(ans)return;ans=true;[...qo.children].forEach((x,j)=>{x.disabled=true;if(j===it.a)x.classList.add('ok');});if(i!==it.a)b.classList.add('no');if(i===it.a)sc++;qs.textContent=sc+' / '+quiz.length;qe.textContent='✔ '+it.ex;qe.className='exp show';qn.disabled=false;}
+qn.onclick=()=>{if(qi<quiz.length-1){qi++;rq();}else{qbar.style.width='100%';const p=Math.round(sc/quiz.length*100);qbody.innerHTML='<div class="qr"><div class="big">'+sc+' / '+quiz.length+'</div><p>'+(p>=80?'Ausgezeichnet!':p>=50?'Gut gemacht!':'Weiter üben!')+' ('+p+'%)</p></div>';qn.textContent='Neu';qn.onclick=()=>location.reload();}};
+rq();
+</script>
+</body></html>

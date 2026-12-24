@@ -1,0 +1,641 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<script src="conf.js"></script>
+<script src="../app-kit/shim.min.js"></script>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Imperativ | Stellas Deutsch 2026</title>
+    <!-- Tailwind CSS -->
+    <link rel="stylesheet" href="app.css">
+    <!-- Fonts: SF Pro Display equivalent (Inter) -->
+    <link href="../app-kit/fonts/4f052ee6d9.css" rel="stylesheet">
+    <!-- Icons -->
+    <link rel="stylesheet" href="../app-kit/fa/css/all.min.css">
+    
+    
+    <style>
+        body {
+            background-color: #f0f2f5;
+            color: #1d1d1f;
+            -webkit-font-smoothing: antialiased;
+            overflow-x: hidden;
+        }
+
+        /* Liquid Background */
+        .liquid-bg {
+            position: fixed;
+            top: 0; left: 0; width: 100vw; height: 100vh;
+            z-index: -1;
+            overflow: hidden;
+            background: #f2f4f6;
+        }
+        .blob {
+            position: absolute;
+            filter: blur(80px);
+            opacity: 0.6;
+            animation: blob 15s infinite alternate;
+        }
+        .blob-1 { top: -10%; left: -10%; width: 500px; height: 500px; background: #a5d3fe; animation-delay: 0s; }
+        .blob-2 { bottom: -10%; right: -10%; width: 600px; height: 600px; background: #e8dff5; animation-delay: 2s; }
+        .blob-3 { top: 40%; left: 30%; width: 400px; height: 400px; background: #fde2e4; animation-delay: 4s; }
+
+        /* Glassmorphism Classes */
+        .glass-panel {
+            background: rgba(255, 255, 255, 0.65);
+            backdrop-filter: blur(20px) saturate(180%);
+            -webkit-backdrop-filter: blur(20px) saturate(180%);
+            border: 1px solid rgba(255, 255, 255, 0.6);
+            box-shadow: 0 8px 32px 0 rgba(31, 38, 135, 0.05);
+            transition: all 0.4s cubic-bezier(0.25, 0.8, 0.25, 1);
+        }
+        
+        .glass-panel:hover {
+            background: rgba(255, 255, 255, 0.85);
+            transform: translateY(-5px) scale(1.01);
+            box-shadow: 0 15px 40px 0 rgba(31, 38, 135, 0.1);
+            border-color: rgba(255, 255, 255, 0.9);
+        }
+
+        .glass-nav {
+            background: rgba(255, 255, 255, 0.7);
+            backdrop-filter: blur(25px) saturate(180%);
+            border-bottom: 1px solid rgba(255, 255, 255, 0.5);
+        }
+
+        .glass-card-dark {
+            background: rgba(20, 20, 25, 0.85);
+            backdrop-filter: blur(20px) saturate(180%);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            color: white;
+        }
+
+        /* Interactive Elements */
+        .interactive-btn {
+            background: rgba(255, 255, 255, 0.5);
+            border: 1px solid rgba(0, 113, 227, 0.2);
+            transition: all 0.2s;
+        }
+        .interactive-btn:hover {
+            background: #0071e3;
+            color: white;
+            border-color: #0071e3;
+            box-shadow: 0 0 15px rgba(0, 113, 227, 0.4);
+        }
+        .interactive-btn.correct {
+            background: #34c759;
+            color: white;
+            border-color: #34c759;
+        }
+        .interactive-btn.wrong {
+            background: #ff3b30;
+            color: white;
+            border-color: #ff3b30;
+            animation: shake 0.4s ease-in-out;
+        }
+
+        @keyframes shake {
+            0%, 100% { transform: translateX(0); }
+            25% { transform: translateX(-5px); }
+            75% { transform: translateX(5px); }
+        }
+
+        .anim-fade-up {
+            animation: fadeUp 0.8s cubic-bezier(0.2, 0.8, 0.2, 1) forwards;
+            opacity: 0;
+            transform: translateY(30px);
+        }
+        @keyframes fadeUp {
+            to { opacity: 1; transform: translateY(0); }
+        }
+        
+        /* Smooth Scrollbar */
+        ::-webkit-scrollbar { width: 6px; }
+        ::-webkit-scrollbar-track { background: transparent; }
+        ::-webkit-scrollbar-thumb { background: rgba(0,0,0,0.2); border-radius: 10px; }
+        ::-webkit-scrollbar-thumb:hover { background: rgba(0,0,0,0.4); }
+    </style>
+</head>
+<body class="font-sans leading-relaxed selection:bg-blue-100 selection:text-blue-900">
+
+    <!-- Liquid Background Elements -->
+    <div class="liquid-bg">
+        <div class="blob blob-1"></div>
+        <div class="blob blob-2"></div>
+        <div class="blob blob-3"></div>
+    </div>
+
+    <!-- Header / Navigation -->
+    <nav class="glass-nav fixed w-full z-50 top-0 transition-all duration-300">
+        <div class="max-w-5xl mx-auto px-6 h-16 flex items-center justify-between">
+            <div class="flex items-center gap-2 font-semibold text-xl tracking-tight text-gray-900">
+                <div class="w-8 h-8 rounded-full bg-gradient-to-tr from-blue-500 to-purple-500 flex items-center justify-center text-white text-xs shadow-lg">S</div>
+                <span>Stellas</span>
+            </div>
+            <div class="hidden md:flex space-x-10 text-sm font-medium text-gray-500">
+                <a href="#theory" class="hover:text-black transition-colors">Theory</a> <a href="#trainer" class="hover:text-black transition-colors relative group"> Trainer <span class="absolute -bottom-1 left-0 w-0 h-0.5 bg-blue-500 transition-all group-hover:w-full"></span> </a> <a href="#practice" class="hover:text-black transition-colors">Practice</a>
+            </div>
+            <button data-cut="1" class="bg-black/90 text-white text-xs font-medium px-5 py-2.5 rounded-full hover:bg-black hover:scale-105 transition shadow-lg transform">
+                Courses 2026
+            </button>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <header class="pt-40 pb-20 px-6 text-center max-w-4xl mx-auto anim-fade-up">
+        <div class="inline-flex items-center gap-2 mb-6 px-4 py-1.5 bg-white/40 border border-white/60 rounded-full backdrop-blur-md shadow-sm">
+            <span class="w-2 h-2 rounded-full bg-green-500 animate-pulse"></span> <span class="text-xs font-bold text-gray-600 uppercase tracking-wider">Grammar 2.0</span>
+        </div>
+        <h1 class="text-5xl md:text-7xl font-bold tracking-tight mb-8 text-gray-900 bg-clip-text text-transparent bg-gradient-to-b from-gray-900 to-gray-600">
+            The imperative.
+        </h1>
+        <p class="text-xl md:text-2xl text-gray-500 font-light max-w-2xl mx-auto leading-normal">
+            The art of getting things done. Imperativ for requests, advice, and orders.
+        </p>
+    </header>
+
+    <!-- Main Content -->
+    <main class="max-w-5xl mx-auto px-6 pb-20 space-y-20" id="theory">
+
+        <!-- Section 1: DU (Cards Layout) -->
+        <section class="anim-fade-up" style="animation-delay: 0.1s;">
+            <div class="flex items-center gap-4 mb-10">
+                <div class="w-12 h-12 rounded-2xl bg-white/80 shadow-sm flex items-center justify-center text-blue-600 font-bold text-xl border border-white">1</div>
+                <h2 class="text-4xl font-semibold tracking-tight">Informal, to one person (Du)</h2>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+                <!-- Basic Rule -->
+                <div class="glass-panel p-10 rounded-[32px]">
+                    <h3 class="text-2xl font-semibold mb-4">The main rule</h3>
+                    <p class="text-gray-600 mb-6 leading-relaxed">Take the verb form for <b>du</b> and drop the personal ending <b>-st</b>. The pronoun <b>du</b> is left out, just like “you” in English.</p>
+                    <div class="bg-white/40 rounded-2xl p-6 space-y-4 border border-white/50">
+                        <div class="flex justify-between items-center border-b border-gray-200/50 pb-3">
+                            <span class="font-mono text-blue-600 bg-blue-50 px-2 py-1 rounded">du kommst</span>
+                            <span class="text-gray-400">→</span>
+                            <span class="font-bold text-lg">Komm!</span>
+                        </div>
+                        <div class="flex justify-between items-center border-b border-gray-200/50 pb-3">
+                            <span class="font-mono text-blue-600 bg-blue-50 px-2 py-1 rounded">du hörst</span>
+                            <span class="text-gray-400">→</span>
+                            <span class="font-bold text-lg">Hör!</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Strong Verbs -->
+                <div class="glass-panel p-10 rounded-[32px]">
+                    <h3 class="text-2xl font-semibold mb-4">Strong verbs</h3>
+                    <p class="text-gray-600 mb-4">The stem vowel change (e → i) stays.</p>
+                    
+                    <div class="grid grid-cols-2 gap-4 mb-6">
+                        <div class="bg-green-50/50 p-4 rounded-xl border border-green-100 text-center">
+                            <div class="text-xs text-green-600 uppercase font-bold mb-1">Stays</div>
+                            <div class="font-bold text-gray-800">Nimm!</div>
+                            <div class="text-xs text-gray-400">(nehmen)</div>
+                        </div>
+                        <div class="bg-green-50/50 p-4 rounded-xl border border-green-100 text-center">
+                            <div class="text-xs text-green-600 uppercase font-bold mb-1">Stays</div>
+                            <div class="font-bold text-gray-800">Gib!</div>
+                            <div class="text-xs text-gray-400">(geben)</div>
+                        </div>
+                    </div>
+
+                    <p class="text-gray-600 mb-2"><b>But!</b> The umlaut disappears:</p>
+                    <div class="bg-red-50/50 p-4 rounded-xl border border-red-100 flex justify-between items-center">
+                         <span>schlafen (du schläfst)</span>
+                         <span class="font-bold text-red-500">→ Schlaf!</span>
+                    </div>
+                </div>
+
+                <!-- Endings Logic -->
+                <div class="glass-panel p-10 rounded-[32px] md:col-span-2">
+                    <h3 class="text-2xl font-semibold mb-6">Special endings</h3>
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-10">
+                        <div class="relative">
+                            <div class="absolute -left-4 top-0 bottom-0 w-1 bg-gradient-to-b from-blue-400 to-transparent rounded-full opacity-50"></div>
+                            <p class="text-gray-900 font-medium mb-3 pl-2">Stem in <b>-d, -t, -ig</b> + <b>rechnen, öffnen</b></p>
+                            <p class="text-sm text-gray-500 mb-4 pl-2">You have to add the vowel <b>-e</b></p>
+                            <ul class="space-y-3 pl-2">
+                                <li class="bg-white/50 px-4 py-2 rounded-lg border border-white shadow-sm flex items-center justify-between">
+                                    <span>arbeiten</span>
+                                    <span class="font-bold text-blue-600">Arbeite!</span>
+                                </li>
+                                <li class="bg-white/50 px-4 py-2 rounded-lg border border-white shadow-sm flex items-center justify-between">
+                                    <span>öffnen</span>
+                                    <span class="font-bold text-blue-600">Öffne!</span>
+                                </li>
+                            </ul>
+                        </div>
+                        <div class="relative">
+                            <div class="absolute -left-4 top-0 bottom-0 w-1 bg-gradient-to-b from-purple-400 to-transparent rounded-full opacity-50"></div>
+                            <p class="text-gray-900 font-medium mb-3 pl-2">Infinitive in <b>-eln</b></p>
+                            <p class="text-sm text-gray-500 mb-4 pl-2"><b>e</b> and <b>l</b> trade places</p>
+                            <ul class="space-y-3 pl-2">
+                                <li class="bg-white/50 px-4 py-2 rounded-lg border border-white shadow-sm flex items-center justify-between">
+                                    <span>lächeln</span>
+                                    <span class="font-bold text-purple-600">Lächle!</span>
+                                </li>
+                            </ul>
+                            <div class="mt-4 flex items-start gap-2 text-xs text-gray-400 bg-gray-50/50 p-3 rounded-lg">
+                                <i class="fa-solid fa-clock-rotate-left mt-0.5"></i> <span>The ending -e used to be common with other verbs too. Today the short forms are the norm.</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Section 2 & 3: Sie & Ihr -->
+        <section class="grid grid-cols-1 md:grid-cols-2 gap-8 anim-fade-up">
+            <!-- Sie Form -->
+            <div class="glass-card-dark p-10 rounded-[40px] relative overflow-hidden group">
+                <div class="absolute -top-10 -right-10 w-40 h-40 bg-blue-500 rounded-full filter blur-[60px] opacity-40 group-hover:opacity-60 transition duration-700"></div>
+                
+                <div class="relative z-10">
+                    <div class="flex items-center gap-4 mb-8">
+                        <div class="w-10 h-10 rounded-full bg-white/10 flex items-center justify-center text-white font-bold border border-white/20">2</div>
+                        <h2 class="text-3xl font-semibold">Formal “you”</h2>
+                    </div>
+                    
+                    <div class="space-y-6">
+                        <div class="bg-white/5 border border-white/10 p-6 rounded-2xl backdrop-blur-md">
+                            <p class="text-gray-400 text-sm mb-2 uppercase tracking-wide">Formula</p>
+                            <div class="text-xl">Verb + <b>Sie</b> + <b>bitte</b></div>
+                        </div>
+
+                        <div class="space-y-4">
+                            <div class="flex items-center justify-between border-b border-white/10 pb-3">
+                                <span class="text-gray-300">schreiben</span>
+                                <span class="font-bold text-blue-300">Schreiben Sie!</span>
+                            </div>
+                            <div class="flex items-center justify-between border-b border-white/10 pb-3">
+                                <span class="text-gray-300">zuhören</span>
+                                <span class="font-bold text-blue-300">Hören Sie zu!</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Ihr Form -->
+            <div class="glass-panel p-10 rounded-[40px] relative overflow-hidden">
+                <div class="absolute top-0 right-0 p-8 opacity-5 text-[120px] font-bold font-serif leading-none select-none">Ihr</div>
+                
+                <div class="relative z-10">
+                    <div class="flex items-center gap-4 mb-8">
+                        <div class="w-10 h-10 rounded-full bg-black/5 flex items-center justify-center text-black font-bold border border-black/10">3</div>
+                        <h2 class="text-3xl font-semibold">To a group (ihr)</h2>
+                    </div>
+                    
+                    <p class="text-gray-600 mb-6">The verb form for <b>ihr</b> (2nd person pl.). The pronoun is left out.</p>
+                    
+                    <div class="space-y-3">
+                        <div class="bg-white/60 p-4 rounded-xl shadow-sm border border-white flex justify-between items-center">
+                            <span>lesen</span>
+                            <span class="font-bold text-gray-900 text-lg">Lest!</span>
+                        </div>
+                        <div class="bg-white/60 p-4 rounded-xl shadow-sm border border-white flex justify-between items-center">
+                            <span>rennen</span>
+                            <span class="font-bold text-gray-900 text-lg">Rennt!</span>
+                        </div>
+                        <div class="bg-yellow-50/80 p-4 rounded-xl shadow-sm border border-yellow-100 flex flex-col gap-1">
+                            <div class="flex justify-between items-center w-full">
+                                <span>abbiegen</span>
+                                <span class="font-bold text-yellow-800 text-lg">Biegt ab!</span>
+                            </div>
+                            <span class="text-xs text-yellow-600">separable prefix at the end</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Special Section: SEIN -->
+        <section class="rounded-[40px] p-1 bg-gradient-to-r from-blue-400 via-purple-400 to-pink-400 shadow-neon anim-fade-up">
+            <div class="bg-white/90 backdrop-blur-xl rounded-[38px] p-10 h-full">
+                <div class="flex flex-col md:flex-row items-center gap-10">
+                    <div class="md:w-1/3 text-center md:text-left">
+                        <span class="inline-block px-3 py-1 bg-blue-100 text-blue-600 rounded-full text-xs font-bold mb-3">Exception</span>
+                        <h2 class="text-4xl font-bold mb-2 text-gray-900">The verb sein</h2>
+                        <p class="text-gray-500">Learn these forms by heart.</p>
+                    </div>
+                    <div class="md:w-2/3 grid grid-cols-1 sm:grid-cols-3 gap-4 w-full">
+                        <div class="group bg-white border border-gray-100 p-6 rounded-2xl text-center shadow-sm hover:shadow-lg transition-all duration-300 hover:-translate-y-1">
+                            <div class="text-xs uppercase tracking-wider text-gray-400 mb-2">To one person</div>
+                            <div class="font-bold text-2xl mb-1 text-blue-600 group-hover:scale-110 transition-transform">Sei</div>
+                            <div class="text-xs text-gray-400">Sei nicht böse!</div>
+                        </div>
+                        <div class="group bg-white border border-gray-100 p-6 rounded-2xl text-center shadow-sm hover:shadow-lg transition-all duration-300 hover:-translate-y-1">
+                            <div class="text-xs uppercase tracking-wider text-gray-400 mb-2">To a group</div>
+                            <div class="font-bold text-2xl mb-1 text-purple-600 group-hover:scale-110 transition-transform">Seid</div>
+                            <div class="text-xs text-gray-400">Seid lieb!</div>
+                        </div>
+                        <div class="group bg-white border border-gray-100 p-6 rounded-2xl text-center shadow-sm hover:shadow-lg transition-all duration-300 hover:-translate-y-1">
+                            <div class="text-xs uppercase tracking-wider text-gray-400 mb-2">Formal</div>
+                            <div class="font-bold text-2xl mb-1 text-pink-600 group-hover:scale-110 transition-transform">Seien Sie</div>
+                            <div class="text-xs text-gray-400">Seien Sie dankbar!</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- NEW INTERACTIVE TRAINER SECTION (Replaces Video) -->
+        <section id="trainer" class="py-10 anim-fade-up">
+            <div class="glass-panel rounded-[40px] p-8 md:p-12 border-2 border-white/50 relative overflow-hidden">
+                <div class="absolute top-0 left-0 w-full h-2 bg-gray-200">
+                    <div id="progress-bar" class="h-full bg-gradient-to-r from-blue-500 to-purple-600 w-0 transition-all duration-500"></div>
+                </div>
+
+                <div class="text-center mb-10 mt-4">
+                    <span class="bg-black text-white text-xs px-3 py-1 rounded-full uppercase tracking-wider font-bold mb-4 inline-block">Interactive</span>
+                    <h2 class="text-4xl font-bold mb-3">Imperativ Trainer</h2>
+                    <p class="text-gray-500">Choose the correct imperative form.</p>
+                </div>
+
+                <div id="quiz-container" class="max-w-2xl mx-auto">
+                    <!-- Question Card -->
+                    <div class="bg-white/80 backdrop-blur-md rounded-3xl p-8 shadow-glass mb-8 text-center border border-white">
+                        <div class="text-sm text-gray-400 mb-2 uppercase tracking-wide">Verb</div>
+                        <h3 id="question-verb" class="text-5xl font-bold text-gray-800 mb-2">Machen</h3>
+                        <div id="question-context" class="inline-block px-4 py-1 bg-blue-100 text-blue-700 rounded-full text-sm font-semibold mt-2">Talking to: one person, informal (du)</div>
+                    </div>
+
+                    <!-- Options -->
+                    <div class="grid grid-cols-1 md:grid-cols-3 gap-4" id="options-container">
+                        <button class="interactive-btn p-5 rounded-2xl text-lg font-semibold shadow-sm">Mache!</button>
+                        <button class="interactive-btn p-5 rounded-2xl text-lg font-semibold shadow-sm">Mach!</button>
+                        <button class="interactive-btn p-5 rounded-2xl text-lg font-semibold shadow-sm">Machst!</button>
+                    </div>
+
+                    <!-- Result Feedback -->
+                    <div id="feedback" class="mt-8 text-center h-8 font-medium transition-all opacity-0 transform translate-y-4">
+                        Correct! 🎉
+                    </div>
+                </div>
+
+                <!-- Final Score View (Hidden initially) -->
+                <div id="score-view" class="hidden text-center py-10">
+                    <div class="text-6xl mb-4 animate-float">🏆</div>
+                    <h3 class="text-3xl font-bold mb-2">Great work!</h3>
+                    <p class="text-xl text-gray-600 mb-8">Your score: <span id="final-score" class="font-bold text-blue-600">0</span> out of <span id="total-questions">0</span></p>
+                    <button onclick="restartQuiz()" class="bg-black text-white px-8 py-4 rounded-full font-semibold hover:bg-gray-800 transition shadow-xl">
+                        Try again
+                    </button>
+                </div>
+            </div>
+        </section>
+
+        <!-- Static Exercises -->
+        <section id="practice" class="anim-fade-up">
+            <div class="glass-panel rounded-[40px] overflow-hidden shadow-glass">
+                <div class="p-10 border-b border-gray-200/50 bg-white/40">
+                    <h2 class="text-3xl font-bold mb-2">Practice</h2>
+                    <p class="text-gray-500">Tap a card to check the answer.</p>
+                </div>
+                
+                <div class="divide-y divide-gray-200/50" id="exercise-list">
+                    <!-- JS will simplify this, but keeping HTML for robustness -->
+                    <div class="group p-6 hover:bg-white/60 transition cursor-pointer" onclick="toggleAnswer(this)">
+                        <div class="flex justify-between items-center">
+                            <div class="flex items-center gap-5">
+                                <span class="w-8 h-8 rounded-full bg-white border border-gray-200 text-gray-400 flex items-center justify-center text-xs font-mono">1</span>
+                                <span class="text-xl font-medium text-gray-800">du / lesen</span>
+                            </div>
+                            <i class="fa-solid fa-chevron-down text-gray-400 group-hover:text-blue-500 transition"></i>
+                        </div>
+                        <div class="hidden mt-4 pl-14 pt-2 text-gray-700 animate-fadeIn">
+                            <div class="text-2xl font-bold text-gray-900 mb-1">Lies!</div>
+                            <p class="text-sm text-gray-500">Strong verb, the stem vowel e changes to ie.</p>
+                        </div>
+                    </div>
+                    
+                    <div class="group p-6 hover:bg-white/60 transition cursor-pointer" onclick="toggleAnswer(this)">
+                        <div class="flex justify-between items-center">
+                            <div class="flex items-center gap-5">
+                                <span class="w-8 h-8 rounded-full bg-white border border-gray-200 text-gray-400 flex items-center justify-center text-xs font-mono">2</span>
+                                <span class="text-xl font-medium text-gray-800">ihr / schreiben</span>
+                            </div>
+                            <i class="fa-solid fa-chevron-down text-gray-400 group-hover:text-blue-500 transition"></i>
+                        </div>
+                        <div class="hidden mt-4 pl-14 pt-2 text-gray-700 animate-fadeIn">
+                            <div class="text-2xl font-bold text-gray-900 mb-1">Schreibt!</div>
+                            <p class="text-sm text-gray-500">The form for ihr, no pronoun.</p>
+                        </div>
+                    </div>
+
+                    <div class="group p-6 hover:bg-white/60 transition cursor-pointer" onclick="toggleAnswer(this)">
+                        <div class="flex justify-between items-center">
+                            <div class="flex items-center gap-5">
+                                <span class="w-8 h-8 rounded-full bg-white border border-gray-200 text-gray-400 flex items-center justify-center text-xs font-mono">3</span>
+                                <span class="text-xl font-medium text-gray-800">Sie / warten / bitte</span>
+                            </div>
+                            <i class="fa-solid fa-chevron-down text-gray-400 group-hover:text-blue-500 transition"></i>
+                        </div>
+                        <div class="hidden mt-4 pl-14 pt-2 text-gray-700 animate-fadeIn">
+                            <div class="text-2xl font-bold text-gray-900 mb-1">Warten Sie bitte!</div>
+                            <p class="text-sm text-gray-500">Polite form: the verb comes before Sie.</p>
+                        </div>
+                    </div>
+
+                    <div class="group p-6 hover:bg-white/60 transition cursor-pointer" onclick="toggleAnswer(this)">
+                        <div class="flex justify-between items-center">
+                            <div class="flex items-center gap-5">
+                                <span class="w-8 h-8 rounded-full bg-white border border-gray-200 text-gray-400 flex items-center justify-center text-xs font-mono">4</span>
+                                <span class="text-xl font-medium text-gray-800">du / schlafen</span>
+                            </div>
+                            <i class="fa-solid fa-chevron-down text-gray-400 group-hover:text-blue-500 transition"></i>
+                        </div>
+                        <div class="hidden mt-4 pl-14 pt-2 text-gray-700 animate-fadeIn">
+                            <div class="text-2xl font-bold text-gray-900 mb-1">Schlaf!</div>
+                            <p class="text-sm text-gray-500">With this strong verb the umlaut drops out.</p>
+                        </div>
+                    </div>
+                     <div class="group p-6 hover:bg-white/60 transition cursor-pointer" onclick="toggleAnswer(this)">
+                        <div class="flex justify-between items-center">
+                            <div class="flex items-center gap-5">
+                                <span class="w-8 h-8 rounded-full bg-white border border-gray-200 text-gray-400 flex items-center justify-center text-xs font-mono">5</span>
+                                <span class="text-xl font-medium text-gray-800">ihr / laufen</span>
+                            </div>
+                            <i class="fa-solid fa-chevron-down text-gray-400 group-hover:text-blue-500 transition"></i>
+                        </div>
+                        <div class="hidden mt-4 pl-14 pt-2 text-gray-700 animate-fadeIn">
+                            <div class="text-2xl font-bold text-gray-900 mb-1">Lauft!</div>
+                            <p class="text-sm text-gray-500">For ihr, add -t.</p>
+                        </div>
+                    </div>
+                     <div class="group p-6 hover:bg-white/60 transition cursor-pointer" onclick="toggleAnswer(this)">
+                        <div class="flex justify-between items-center">
+                            <div class="flex items-center gap-5">
+                                <span class="w-8 h-8 rounded-full bg-white border border-gray-200 text-gray-400 flex items-center justify-center text-xs font-mono">6</span>
+                                <span class="text-xl font-medium text-gray-800">du / öffnen</span>
+                            </div>
+                            <i class="fa-solid fa-chevron-down text-gray-400 group-hover:text-blue-500 transition"></i>
+                        </div>
+                        <div class="hidden mt-4 pl-14 pt-2 text-gray-700 animate-fadeIn">
+                            <div class="text-2xl font-bold text-gray-900 mb-1">Öffne!</div>
+                            <p class="text-sm text-gray-500">The stem ends in a consonant plus -n, so add e.</p>
+                        </div>
+                    </div>
+                     <div class="group p-6 hover:bg-white/60 transition cursor-pointer" onclick="toggleAnswer(this)">
+                        <div class="flex justify-between items-center">
+                            <div class="flex items-center gap-5">
+                                <span class="w-8 h-8 rounded-full bg-white border border-gray-200 text-gray-400 flex items-center justify-center text-xs font-mono">7</span>
+                                <span class="text-xl font-medium text-gray-800">Sie / zuhören / bitte</span>
+                            </div>
+                            <i class="fa-solid fa-chevron-down text-gray-400 group-hover:text-blue-500 transition"></i>
+                        </div>
+                        <div class="hidden mt-4 pl-14 pt-2 text-gray-700 animate-fadeIn">
+                            <div class="text-2xl font-bold text-gray-900 mb-1">Hören Sie bitte zu!</div>
+                            <p class="text-sm text-gray-500">The prefix zu- splits off.</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="p-6 text-center border-t border-gray-200/50">
+                    <button onclick="document.getElementById('exercise-list').querySelectorAll('.hidden').forEach(el => el.classList.remove('hidden'))" class="text-blue-600 text-sm font-semibold hover:underline">Show all answers</button>
+                </div>
+            </div>
+        </section>
+
+        <!-- Footer -->
+        <footer class="glass-panel mt-20 py-10 border-t border-white/50 rounded-t-[40px] text-center md:text-left">
+            <div class="max-w-5xl mx-auto px-6 flex flex-col md:flex-row justify-between items-center gap-6">
+                <div>
+                    <div class="flex items-center gap-2 font-bold text-xl mb-1 justify-center md:justify-start">
+                        <div class="w-6 h-6 rounded-md bg-black text-white flex items-center justify-center text-xs">S</div>
+                        <span>Stellas Deutsch</span>
+                    </div>
+                    <p class="text-sm text-gray-500">Next-generation online German courses.</p>
+                </div>
+                <div class="text-sm text-gray-400 text-center md:text-right">
+                    <p>&copy; 2026 Stellas Inc.</p>
+                    <p class="mt-1">Designed with Liquid Glass aesthetics.</p>
+                </div>
+            </div>
+        </footer>
+
+    </main>
+
+    <script>
+        // --- Static Exercises Logic ---
+        function toggleAnswer(element) {
+            const answerDiv = element.querySelector('.hidden, .block');
+            const icon = element.querySelector('.fa-chevron-down');
+            
+            if (answerDiv.classList.contains('hidden')) {
+                answerDiv.classList.remove('hidden');
+                answerDiv.classList.add('block');
+                icon.style.transform = 'rotate(180deg)';
+            } else {
+                answerDiv.classList.add('hidden');
+                answerDiv.classList.remove('block');
+                icon.style.transform = 'rotate(0deg)';
+            }
+        }
+
+        // --- Interactive Trainer Logic ---
+        const questions = [
+            { verb: "Machen", context: "du", options: ["Mach!", "Machen!", "Machst!"], correct: 0 },
+            { verb: "Sprechen", context: "du (strong)", options: ["Sprech!", "Sprich!", "Spreche!"], correct: 1 },
+            { verb: "Gehen", context: "ihr", options: ["Geht!", "Geh!", "Gehen!"], correct: 0 },
+            { verb: "Kommen", context: "Sie", options: ["Komm Sie!", "Kommen Sie!", "Kommt!"], correct: 1 },
+            { verb: "Sein", context: "du", options: ["Bist!", "Sein!", "Sei!"], correct: 2 },
+            { verb: "Arbeiten", context: "du (stem in -t)", options: ["Arbeit!", "Arbeite!", "Arbeitst!"], correct: 1 },
+            { verb: "Aufstehen", context: "du (separable)", options: ["Steh auf!", "Aufsteh!", "Steht auf!"], correct: 0 }
+        ];
+
+        let currentQ = 0;
+        let score = 0;
+
+        const qVerb = document.getElementById('question-verb');
+        const qContext = document.getElementById('question-context');
+        const optContainer = document.getElementById('options-container');
+        const feedback = document.getElementById('feedback');
+        const progressBar = document.getElementById('progress-bar');
+        const quizContainer = document.getElementById('quiz-container');
+        const scoreView = document.getElementById('score-view');
+
+        function loadQuestion() {
+            const q = questions[currentQ];
+            qVerb.innerText = q.verb;
+            qContext.innerText = `Form: ${q.context}`;
+            
+            // Clear old options
+            optContainer.innerHTML = '';
+            
+            // Create buttons
+            q.options.forEach((opt, index) => {
+                const btn = document.createElement('button');
+                btn.className = 'interactive-btn p-5 rounded-2xl text-lg font-semibold shadow-sm text-gray-700 bg-white';
+                btn.innerText = opt;
+                btn.onclick = () => checkAnswer(index, btn);
+                optContainer.appendChild(btn);
+            });
+
+            // Reset feedback
+            feedback.style.opacity = '0';
+            feedback.style.transform = 'translateY(10px)';
+        }
+
+        function checkAnswer(selectedIndex, btnElement) {
+            // Disable all buttons
+            const buttons = optContainer.querySelectorAll('button');
+            buttons.forEach(b => b.disabled = true);
+
+            const isCorrect = selectedIndex === questions[currentQ].correct;
+
+            if (isCorrect) {
+                btnElement.classList.add('correct');
+                feedback.innerHTML = '<span class="text-green-600 bg-green-100 px-3 py-1 rounded-full">Correct! 🎉</span>';
+                score++;
+            } else {
+                btnElement.classList.add('wrong');
+                // Highlight correct one
+                buttons[questions[currentQ].correct].classList.add('correct');
+                feedback.innerHTML = '<span class="text-red-500 bg-red-100 px-3 py-1 rounded-full">Wrong</span>';
+            }
+
+            // Show feedback
+            feedback.style.opacity = '1';
+            feedback.style.transform = 'translateY(0)';
+
+            // Update progress
+            const progress = ((currentQ + 1) / questions.length) * 100;
+            progressBar.style.width = `${progress}%`;
+
+            // Next question delay
+            setTimeout(() => {
+                currentQ++;
+                if (currentQ < questions.length) {
+                    loadQuestion();
+                } else {
+                    showScore();
+                }
+            }, 1500);
+        }
+
+        function showScore() {
+            quizContainer.classList.add('hidden');
+            scoreView.classList.remove('hidden');
+            document.getElementById('final-score').innerText = score;
+            document.getElementById('total-questions').innerText = questions.length;
+        }
+
+        function restartQuiz() {
+            currentQ = 0;
+            score = 0;
+            scoreView.classList.add('hidden');
+            quizContainer.classList.remove('hidden');
+            progressBar.style.width = '0%';
+            loadQuestion();
+        }
+
+        // Initialize
+        loadQuestion();
+
+    </script>
+
+</body>
+</html>
+

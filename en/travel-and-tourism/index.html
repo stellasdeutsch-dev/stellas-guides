@@ -1,0 +1,337 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<script src="conf.js"></script>
+<script src="../app-kit/shim.min.js"></script>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Reisen & Tourismus · B2–C1</title>
+<link href="../app-kit/fonts/558a3cb0f6.css" rel="stylesheet">
+<style>
+:root{--bg:#f3efe6;--paper:#fdfbf5;--ink:#23292c;--soft:#5e675f;--line:#e0d8c6;
+--teal:#1f8a8a;--teal2:#136868;--coral:#e87a52;--coral2:#c25733;--sun:#e8b13a;--navy:#2a4a5c;
+--tealbg:#d5e9e7;--coralbg:#f7e0d4;--sunbg:#f3e6c6;
+--der:#2a4a5c;--die:#e87a52;--das:#1f8a8a;}
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:"Mulish",sans-serif;color:var(--ink);line-height:1.55;-webkit-font-smoothing:antialiased;padding-bottom:40px;background:var(--bg);
+background-image:radial-gradient(circle at 88% -4%,rgba(232,122,82,.12),transparent 42%),radial-gradient(circle at 4% 12%,rgba(31,138,138,.1),transparent 40%)}
+.wrap{max-width:580px;margin:0 auto;padding:0 16px}
+nav{position:sticky;top:0;z-index:5;background:rgba(243,239,230,.95);backdrop-filter:blur(9px);margin:0 -16px;padding:11px 16px;display:flex;gap:7px;overflow-x:auto;scrollbar-width:none;border-bottom:2px solid var(--teal)}
+nav::-webkit-scrollbar{display:none}
+nav a{flex:0 0 auto;font-family:"Space Mono";font-size:12px;font-weight:700;text-decoration:none;color:#fff;background:var(--teal);padding:6px 12px;border-radius:4px;white-space:nowrap}
+nav a:active{background:var(--teal2)}
+header{padding:30px 0 0}
+.ticket{background:var(--paper);border:2px solid var(--teal);border-radius:16px;overflow:hidden;position:relative;box-shadow:0 12px 30px rgba(31,138,138,.14)}
+.ticket .strip{background:repeating-linear-gradient(90deg,var(--teal) 0 14px,var(--coral) 14px 28px);height:7px}
+.ticket .body{padding:22px 20px;position:relative}
+.stamp{position:absolute;top:14px;right:14px;width:64px;height:64px;border:2px dashed var(--coral2);border-radius:50%;display:grid;place-items:center;transform:rotate(-14deg);opacity:.7}
+.stamp span{font-family:"Space Mono";font-size:8px;font-weight:700;color:var(--coral2);text-align:center;line-height:1.2;text-transform:uppercase}
+.kick{display:inline-flex;align-items:center;gap:7px;font-family:"Space Mono";font-size:11px;letter-spacing:.06em;text-transform:uppercase;font-weight:700;color:var(--teal2);margin-bottom:8px}
+.kick svg{width:14px;height:14px}
+h1{font-family:"Yeseva One";font-weight:400;font-size:clamp(2.6rem,12vw,4.1rem);line-height:.98;letter-spacing:0}
+h1 .a{color:var(--coral2)}h1 .b{color:var(--teal2)}
+.sub{font-size:1.02rem;color:var(--soft);margin-top:8px;font-weight:500}
+.route{margin-top:16px;display:flex;align-items:center;gap:10px;font-family:"Space Mono";font-weight:700;color:var(--navy)}
+.route .pt{font-size:1.1rem}
+.route .ln{flex:1;border-top:2px dotted var(--teal);position:relative}
+.route .ln svg{position:absolute;top:-9px;left:50%;transform:translateX(-50%);width:18px;height:18px;color:var(--coral)}
+.tags{display:flex;flex-wrap:wrap;gap:6px;margin-top:18px}
+.tag{font-family:"Space Mono";font-size:11px;font-weight:700;padding:6px 11px;border-radius:4px;background:var(--paper);color:var(--soft);border:2px solid var(--line)}
+.tag.on{background:var(--teal);color:#fff;border-color:var(--teal)}
+.tag.t{background:var(--coral);color:#fff;border-color:var(--coral)}
+.intro{font-size:.97rem;color:var(--soft);margin:18px 0;background:var(--paper);border:2px solid var(--line);border-left:6px solid var(--sun);border-radius:10px;padding:14px 16px}
+.intro b{color:var(--ink)}
+.leg{display:flex;flex-wrap:wrap;gap:14px;margin:14px 0;padding:13px 16px;background:var(--paper);border:2px solid var(--line);border-radius:10px}
+.leg span{display:flex;align-items:center;gap:6px;font-size:.84rem;font-weight:700}
+.sw{width:13px;height:13px;border-radius:50%}
+.art{font-weight:800;font-family:"Space Mono"}.art.der{color:var(--der)}.art.die{color:var(--die)}.art.das{color:var(--das)}
+.sh{display:flex;align-items:center;gap:11px;margin:46px 0 6px}
+.sh .n{flex:0 0 auto;width:42px;height:42px;border-radius:10px;background:var(--coral);color:#fff;display:grid;place-items:center;font-family:"Yeseva One";font-size:1.3rem}
+.sh h2{font-family:"Yeseva One";font-weight:400;font-size:1.6rem;line-height:1.04}
+.sh .ln{flex:1;height:2px;background:var(--teal);opacity:.35;border-radius:2px}
+.ssub{color:var(--soft);font-size:.9rem;margin-bottom:14px}
+.lvl{margin:24px 0 9px;font-family:"Space Mono";font-weight:700;font-size:.72rem;letter-spacing:.04em;text-transform:uppercase;color:#fff;background:var(--der);padding:6px 12px;border-radius:4px;display:inline-block}
+.lvl.l2{background:var(--coral2)}.lvl.l3{background:var(--teal2)}
+.w{display:flex;gap:13px;align-items:flex-start;background:var(--paper);border:2px solid var(--line);border-radius:13px;padding:13px 15px;margin-bottom:8px}
+.w .ic{flex:0 0 46px;width:46px;height:46px;border-radius:12px;display:grid;place-items:center;background:#dde7ec;color:var(--navy)}
+.w.l2 .ic{background:var(--coralbg);color:var(--coral2)}
+.w.l3 .ic{background:var(--tealbg);color:var(--teal2)}
+.w .ic svg{width:25px;height:25px}
+.w .t{font-size:1.09rem;font-weight:800;line-height:1.16}
+.w .tr{font-family:"Space Mono";font-size:.74rem;color:var(--navy);font-weight:400;margin-top:3px}.w .tr::before{content:"["}.w .tr::after{content:"]"}
+.w.l2 .tr{color:var(--coral2)}.w.l3 .tr{color:var(--teal2)}
+.w .ru{font-size:.93rem;font-weight:700;margin-top:1px}
+.w .ex{font-size:.86rem;color:var(--soft);font-style:italic;margin-top:5px}
+.p{background:var(--paper);border:2px solid var(--line);border-radius:11px;padding:12px 15px;margin-bottom:7px;border-left:6px solid var(--sun)}
+.p .de{font-weight:800;font-size:1.01rem}
+.p .tr{font-family:"Space Mono";font-size:.73rem;color:var(--coral2);font-weight:400;margin-top:2px}
+.p .ru{font-size:.87rem;color:var(--soft);margin-top:1px}
+.booster{background:var(--navy);color:#dde7ea;border-radius:14px;padding:22px 18px;margin-top:6px}
+.booster .bh{font-family:"Yeseva One";font-weight:400;font-size:1.2rem;color:var(--sun);margin:24px 0 12px;display:flex;align-items:center;gap:9px}
+.booster .bh:first-child{margin-top:0}
+.booster .bh svg{width:19px;height:19px}
+.booster .bh.tl{color:#7fcfcf}.booster .bh.co{color:#f0a888}
+.red{background:rgba(255,255,255,.07);border-left:3px solid var(--sun);padding:10px 13px;margin-bottom:7px;border-radius:0 8px 8px 0}
+.red .de{font-weight:600;font-size:.98rem;color:#fff}
+.red .ru{font-size:.85rem;color:#a9bcbf;margin-top:1px}
+.gram{background:var(--paper);color:var(--ink);padding:15px 16px;border-radius:11px}
+.gram p{font-size:.91rem;line-height:1.58;margin-bottom:6px}
+.gram .ex{font-family:"Space Mono";font-size:.83rem;background:var(--tealbg);padding:9px 12px;margin:7px 0;border-radius:8px;line-height:1.5}
+.gram b{color:var(--teal2)}.gram .o{color:var(--coral2);font-weight:700}.gram u{color:var(--coral2);text-decoration:none;font-weight:700}
+.wb{display:grid;gap:7px;margin-top:4px}
+.wbi{background:var(--paper);color:var(--ink);padding:11px 14px;border-radius:11px;border:2px solid var(--line)}
+.wbi .root{font-family:"Yeseva One";font-weight:400;font-size:1rem;color:var(--teal2)}
+.wbi .deriv{font-size:.86rem;color:var(--soft);margin-top:3px;line-height:1.55}
+.wbi .deriv b{color:var(--ink);font-weight:800}
+.pair{display:flex;align-items:center;gap:8px;padding:9px 0;border-bottom:1px solid rgba(255,255,255,.14);font-size:.93rem}
+.pair .l,.pair .r{font-weight:600;color:#fff}
+.pair .sym{font-family:"Space Mono";font-weight:700;color:var(--sun);width:18px;text-align:center;flex:0 0 18px}
+.pair .pru{margin-left:auto;font-size:.79rem;color:#a9bcbf;text-align:right}
+.chat{background:var(--paper);border:2px solid var(--line);border-radius:14px;overflow:hidden}
+.chat .top{background:var(--teal);color:#fff;padding:15px;font-family:"Yeseva One";font-weight:400;text-align:center;font-size:1.15rem}
+.chat .body{padding:15px}
+.msg{max-width:85%;margin-bottom:9px;padding:11px 14px;font-size:.92rem;line-height:1.45;border-radius:13px}
+.msg.l{background:var(--tealbg);border-bottom-left-radius:3px}
+.msg.r{background:var(--coral);color:#fff;margin-left:auto;border-bottom-right-radius:3px}
+.msg b{font-weight:800;text-decoration:underline;text-underline-offset:2px}
+.msg .who{display:block;font-family:"Space Mono";font-size:.64rem;text-transform:uppercase;letter-spacing:.04em;opacity:.7;font-weight:700;margin-bottom:2px}
+.read{background:var(--paper);border:2px solid var(--line);border-top:6px solid var(--sun);border-radius:14px;padding:20px 18px}
+.read h3{font-family:"Yeseva One";font-weight:400;font-size:1.5rem;margin-bottom:10px;color:var(--coral2)}
+.read p{font-size:1rem;line-height:1.74}.read b{font-weight:700;color:var(--teal2)}
+.read .ru{margin-top:14px;padding-top:13px;border-top:2px dashed var(--line);font-size:.92rem;color:var(--soft);line-height:1.62}
+.read .ru b{color:var(--soft);font-weight:700}
+.tgl{margin-top:13px;background:var(--coral);color:#fff;border:none;padding:11px 24px;border-radius:8px;font-family:"Space Mono";font-weight:700;cursor:pointer}
+.quiz{background:var(--paper);border:2px solid var(--line);border-radius:14px;padding:20px 18px}
+.qp{height:8px;background:var(--line);border-radius:999px;overflow:hidden;margin-bottom:16px}.qp i{display:block;height:100%;background:linear-gradient(90deg,var(--teal),var(--coral));width:0;transition:.4s}
+.qt{font-family:"Yeseva One";font-weight:400;font-size:1.3rem;margin-bottom:13px;line-height:1.22;color:var(--coral2)}
+.opt{display:block;width:100%;text-align:left;background:var(--bg);border:2px solid var(--line);padding:12px 15px;margin-bottom:8px;border-radius:11px;font-family:inherit;font-size:.95rem;font-weight:700;color:var(--ink);cursor:pointer}
+.opt.ok{background:var(--tealbg);border-color:var(--teal);color:var(--teal2)}
+.opt.no{background:var(--coralbg);border-color:var(--coral);color:var(--coral2)}
+.exp{font-size:.86rem;color:var(--soft);margin-top:2px;padding:12px 14px;background:var(--sunbg);border-radius:8px;display:none}.exp.show{display:block}
+.qf{display:flex;justify-content:space-between;align-items:center;margin-top:13px;gap:10px}.qs{font-family:"Yeseva One";font-weight:400;font-size:1.3rem;color:var(--coral2)}
+.qn{background:var(--coral);color:#fff;border:none;padding:11px 26px;border-radius:8px;font-family:"Space Mono";font-weight:700;cursor:pointer}.qn:disabled{opacity:.3}
+.qr{text-align:center;padding:14px}.qr .big{font-family:"Yeseva One";font-weight:400;font-size:3.2rem;color:var(--teal2)}
+footer{margin-top:46px;padding:18px 0;text-align:center;font-family:"Yeseva One";font-weight:400;font-size:1.1rem;color:var(--soft)}
+</style><style>[data-cut]{display:none!important}footer{display:none!important}img.fe{display:inline-block;width:1em;height:1em;vertical-align:-.12em}html,body{overflow-x:clip}h1,h2,h3{overflow-wrap:anywhere}:lang(de){-webkit-hyphens:auto;hyphens:auto;hyphenate-limit-chars:12 4 4}@media (max-width:640px){:is(nav,header):is(.sticky,.fixed) :is(.text-xl,.text-lg,.text-2xl).font-bold{font-size:1rem;line-height:1.2;white-space:nowrap}:is(nav,header):is(.sticky,.fixed) .tracking-widest{display:none}}@media (max-width:640px){nav{flex-wrap:wrap;overflow-x:visible!important}}</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute"><defs>
+<symbol id="ic-plane" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"><path d="M21 16v-2l-8-5V3.5a1.5 1.5 0 0 0-3 0V9l-8 5v2l8-2.5V19l-2 1.5V22l3.5-1 3.5 1v-1.5L11 19v-5.5L21 16Z"/></g></symbol>
+<symbol id="ic-suitcase" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"><rect x="3" y="7" width="18" height="13" rx="2"/><path d="M8 7V5a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2M9 11v5M15 11v5"/></g></symbol>
+<symbol id="ic-passport" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"><rect x="5" y="3" width="14" height="18" rx="2"/><circle cx="12" cy="10" r="3"/><path d="M9 17h6"/></g></symbol>
+<symbol id="ic-map" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"><path d="M9 4L3 6v14l6-2 6 2 6-2V4l-6 2-6-2ZM9 4v14M15 6v14"/></g></symbol>
+<symbol id="ic-pin" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"><path d="M12 21s7-6 7-11a7 7 0 0 0-14 0c0 5 7 11 7 11Z"/><circle cx="12" cy="10" r="2.5"/></g></symbol>
+<symbol id="ic-hotel" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"><path d="M3 21V5h11v16M14 10h7v11M7 8h3M7 12h3M7 16h3M17 14h1M17 17h1"/></g></symbol>
+<symbol id="ic-beach" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="7" cy="6" r="3"/><path d="M7 9v12M3 21h18M7 13l5-2M11 11a4 4 0 0 1 6 3"/></g></symbol>
+<symbol id="ic-camera" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"><path d="M3 7h4l2-2h6l2 2h4v12H3V7Z"/><circle cx="12" cy="13" r="3.5"/></g></symbol>
+<symbol id="ic-ticket" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"><path d="M3 8a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2 2 2 0 0 0 0 4 2 2 0 0 1-2 2H5a2 2 0 0 1-2-2 2 2 0 0 0 0-4ZM15 6v12"/></g></symbol>
+<symbol id="ic-train" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"><rect x="5" y="3" width="14" height="13" rx="2"/><path d="M5 10h14M9 16l-2 5M15 16l2 5M9 7h6"/><circle cx="9" cy="13" r=".6"/><circle cx="15" cy="13" r=".6"/></g></symbol>
+<symbol id="ic-globe" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 3 2.5 15 0 18M12 3c-2.5 3-2.5 15 0 18"/></g></symbol>
+<symbol id="ic-sun" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2M5 5l1.5 1.5M17.5 17.5L19 19M19 5l-1.5 1.5M6.5 17.5L5 19"/></g></symbol>
+<symbol id="ic-compass" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M15.5 8.5l-2 5-5 2 2-5 5-2Z"/></g></symbol>
+<symbol id="ic-money" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"><rect x="2" y="6" width="20" height="12" rx="2"/><circle cx="12" cy="12" r="2.5"/><path d="M6 9v6M18 9v6"/></g></symbol>
+<symbol id="ic-bed" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"><path d="M3 18V9h13a4 4 0 0 1 4 4v5M3 14h17M3 18v2M20 18v2"/><circle cx="7" cy="11" r="1.4"/></g></symbol>
+<symbol id="ic-tour" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 21V7l7-4 7 4v14M5 21h14M9 21v-5h6v5M12 3v4"/></g></symbol>
+<symbol id="ic-book" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"><path d="M4 5a2 2 0 0 1 2-2h12v16H6a2 2 0 0 0-2 2V5Z"/><path d="M8 7h7"/></g></symbol>
+<symbol id="ic-clock" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></g></symbol>
+<symbol id="ic-walk" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="13" cy="4" r="1.6"/><path d="M11 8l3-1 2 4 3 1M11 8l-1 5 3 2 1 5M10 13l-3 1-1 4"/></g></symbol>
+<symbol id="ic-stack" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"><path d="M12 3l9 5-9 5-9-5 9-5ZM3 13l9 5 9-5M3 17l9 5 9-5"/></g></symbol>
+<symbol id="ic-doc" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"><path d="M6 3h8l4 4v14H6V3ZM14 3v4h4"/></g></symbol>
+<symbol id="ic-swap" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 8h13l-3-3M20 16H7l3 3"/></g></symbol>
+<symbol id="ic-talk" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"><path d="M4 5h16v11H8l-4 4V5Z"/><path d="M8 9h8M8 12h5"/></g></symbol>
+</defs></svg>
+
+<div class="wrap">
+<nav><a href="#w">Wörter</a><a href="#s">Sätze</a><a href="#c">Chat</a><a href="#t">Text</a><a href="#b">Prüfung</a><a href="#q">Quiz</a></nav>
+<header>
+<div class="ticket">
+<div class="strip"></div>
+<div class="body">
+<div class="stamp"><span>Thema<br>25<br>★</span></div>
+<span class="kick"><svg><use href="#ic-plane"/></svg>Wortschatz · Thema 25</span>
+<h1><span class="a">Reisen</span> &amp;<br><span class="b">Tourismus</span></h1>
+<div class="sub">Travel and tourism: booking, vacations, trips</div>
+<div class="route"><span class="pt">ABF</span><span class="ln"><svg><use href="#ic-plane"/></svg></span><span class="pt">ZIEL</span></div>
+</div>
+</div>
+<div class="tags"><span class="tag on">B1</span><span class="tag on">B2</span><span class="tag on">C1</span><span class="tag">45 Wörter</span><span class="tag">22 Wendungen</span><span class="tag t">+ Prüfung</span></div>
+</header>
+<p class="intro">Travel and tourism is a favorite topic in the speaking part: planning, types of vacation, the pros and cons of mass tourism. <b>45 words + 22 phrases</b>, a dialogue, a text with translation, and an expanded <b>Prüfungs-Booster</b>: Redemittel, word formation, collocations, pairs, and grammar (Perfekt for telling people about a trip).</p>
+<div class="leg"><span><i class="sw" style="background:var(--der)"></i><span class="art der">der</span></span><span><i class="sw" style="background:var(--die)"></i><span class="art die">die</span></span><span><i class="sw" style="background:var(--das)"></i><span class="art das">das</span></span></div>
+
+<section id="w"><div class="sh"><span class="n">1</span><h2>Wortschatz</h2><span class="ln"></span></div><p class="ssub">45 words by level, B1 → C1</p><div id="vocab"></div></section>
+<section id="s"><div class="sh"><span class="n">2</span><h2>Sätze &amp; Wendungen</h2><span class="ln"></span></div><p class="ssub">22 phrases about travel</p><div id="phr"></div></section>
+
+<section id="c"><div class="sh"><span class="n">3</span><h2>Chat-Dialog</h2><span class="ln"></span></div><p class="ssub">Hanna and Yusuf on their vacation plans</p>
+<div class="chat"><div class="top">Hanna &amp; Yusuf · Urlaubsplanung</div><div class="body">
+<div class="msg l"><span class="who">Hanna</span>Ich habe endlich meinen <b>Urlaub</b> gebucht! Drei Wochen <b>Rundreise</b> durch Portugal. 😍</div>
+<div class="msg r"><span class="who">Yusuf</span>Wie schön! Hast du auch schon die <b>Unterkunft</b> reserviert? In der <b>Hauptsaison</b> wird alles schnell teuer.</div>
+<div class="msg l"><span class="who">Hanna</span>Ja, eine kleine <b>Ferienwohnung</b> am Meer. Den <b>Flug</b> habe ich zum Glück günstig erwischt.</div>
+<div class="msg r"><span class="who">Yusuf</span>Stark! Ich bin letztes Jahr durch Asien <b>gereist</b> – als <b>Rucksacktourist</b>. Das war ein echtes Abenteuer.</div>
+<div class="msg l"><span class="who">Hanna</span>Klingt toll. Ich mag lieber etwas Komfort. <b>Pauschalreisen</b> sind aber auch nicht so mein Ding.</div>
+<div class="msg r"><span class="who">Yusuf</span>Verstehe. Hauptsache, man <b>erkundet</b> Land und Leute richtig und bleibt nicht nur am Strand liegen.</div>
+<div class="msg l"><span class="who">Hanna</span>Genau! Ich will die <b>Sehenswürdigkeiten</b> besichtigen und die lokale Küche probieren.</div>
+<div class="msg r"><span class="who">Yusuf</span>Perfekt geplant. Dann gute Reise – und schick mir viele Fotos! 📸✈️</div>
+</div></div></section>
+
+<section id="t"><div class="sh"><span class="n">4</span><h2>Lesetext</h2><span class="ln"></span></div><p class="ssub">Tourism, pros and cons: a B2–C1 text + translation</p>
+<div class="read"><h3>Reisen – Segen und Belastung</h3>
+<p>Noch nie haben so viele Menschen die Welt bereist wie heute. <b>Reisen</b> ist erschwinglich geworden: Ein <b>Flug</b> ans andere Ende der Welt kostet oft weniger als eine Bahnfahrt im eigenen Land. Der <b>Tourismus</b> bringt vielen Regionen Arbeitsplätze und Wohlstand. Wer fremde Länder <b>bereist</b>, lernt andere Kulturen kennen, erweitert seinen Horizont und sammelt unvergessliche <b>Erfahrungen</b>. Doch der <b>Massentourismus</b> hat auch eine Kehrseite. Beliebte <b>Reiseziele</b> sind oft überlaufen, die Mieten steigen, und die <b>Umwelt</b> leidet unter dem hohen CO₂-Ausstoß der <b>Flüge</b>. In manchen Städten wehren sich die Einwohner inzwischen gegen die Touristenmassen. Deshalb wird <b>nachhaltiges Reisen</b> immer wichtiger: weniger fliegen, länger bleiben, regionale <b>Unterkünfte</b> wählen und die <b>Sehenswürdigkeiten</b> mit Respekt besuchen. So bleibt das Reisen auch in Zukunft das, was es im besten Fall ist – eine Bereicherung für beide Seiten.</p>
+<button class="tgl" onclick="this.nextElementSibling.style.display='block';this.style.display='none'">Translation ↓</button>
+<div class="ru" style="display:none">Never before have so many people traveled the world as today. <b>Travel</b> has become affordable: a <b>flight</b> to the other end of the world often costs less than a train ride in your own country. <b>Tourism</b> brings jobs and prosperity to many regions. If you <b>travel</b> through foreign countries, you get to know other cultures, broaden your horizons, and collect unforgettable <b>experiences</b>. But <b>mass tourism</b> has a downside, too. Popular <b>destinations</b> are often overcrowded, rents are rising, and the <b>environment</b> suffers from the high CO₂ emissions of <b>flights</b>. In some cities, residents are now pushing back against the crowds of tourists. That's why <b>sustainable travel</b> matters more and more: fly less, stay longer, choose local <b>lodging</b>, and visit the <b>sights</b> with respect. That way, travel will remain what it is at its best: enriching for both sides.</div>
+</div></section>
+
+<section id="b"><div class="sh"><span class="n">5</span><h2>Prüfungs-Booster</h2><span class="ln"></span></div><p class="ssub">Redemittel, word formation, collocations, and pairs</p>
+<div class="booster">
+<div class="bh"><svg><use href="#ic-talk"/></svg>Redemittel · Sprechen &amp; Schreiben</div>
+<div id="red"></div>
+<div class="bh tl"><svg><use href="#ic-stack"/></svg>Wortbildung · roots and derivatives</div>
+<div class="wb" id="wb"></div>
+<div class="bh co"><svg><use href="#ic-clock"/></svg>Mini-Grammatik · Perfekt (talking about a trip)</div>
+<div class="gram">
+<p>In conversation, you talk about trips in <b>Perfekt</b>: <span class="o">haben/sein</span> + Partizip II. Verbs of movement and change of state take <span class="o">sein</span>.</p>
+<div class="ex">Ich <b>habe</b> ein Hotel <b>gebucht</b>. · Wir <b>sind</b> nach Rom <b>geflogen</b>. · Sie <b>ist</b> drei Wochen <b>gereist</b>.</div>
+<p>Partizip II: regular → <span class="o">ge-…-t</span> (gebucht, gereist), strong → <span class="o">ge-…-en</span> (geflogen, gefahren). No ge- with an inseparable prefix: <u>be<b>sichtigt</b>, ver<b>reist</b>, erkundet</u>.</p>
+</div>
+<div class="bh tl"><svg><use href="#ic-doc"/></svg>Kollokationen · “word + word”</div>
+<div class="gram">
+<p><b>eine Reise</b> buchen / unternehmen · <b>ein Hotel</b> reservieren · <b>den Koffer</b> packen · <b>in Urlaub</b> fahren · <b>Sehenswürdigkeiten</b> besichtigen · <b>Land und Leute</b> kennenlernen · <b>einen Ausflug</b> machen · <b>die Reise</b> antreten · <b>auf Reisen</b> sein.</p>
+</div>
+<div class="bh"><svg><use href="#ic-swap"/></svg>Synonyme &amp; Gegenteile</div>
+<div id="pairs"></div>
+</div></section>
+
+<section id="q"><div class="sh"><span class="n">6</span><h2>Quiz</h2><span class="ln"></span></div><p class="ssub">8 questions, level B2–C1, with answers</p>
+<div class="quiz"><div class="qp"><i id="qbar"></i></div><div id="qbody"><div class="qt" id="qt"></div><div id="qo"></div><div class="exp" id="qe"></div></div>
+<div class="qf"><span class="qs" id="qs">0 / 8</span><button class="qn" id="qn" disabled>Weiter ›</button></div></div></section>
+
+<footer>Wortschatz · Reisen &amp; Tourismus · B1–C1</footer>
+</div>
+
+<script>
+const vocab=[
+{lvl:1,ic:'suitcase',art:'die',w:'Reise',tr:'RY-zuh',ru:'trip',ex:'Die Reise war wunderbar.'},
+{lvl:1,ic:'sun',art:'der',w:'Urlaub',tr:'OOR-lowp',ru:'vacation',ex:'Ich fahre im Sommer in Urlaub.'},
+{lvl:1,ic:'plane',art:'der',w:'Flug',tr:'flook',ru:'flight',ex:'Der Flug dauert drei Stunden.'},
+{lvl:1,ic:'hotel',art:'das',w:'Hotel',tr:'hoh-TEL',ru:'hotel',ex:'Das Hotel liegt am Strand.'},
+{lvl:1,ic:'suitcase',art:'der',w:'Koffer',tr:'KOF-ah',ru:'suitcase',ex:'Mein Koffer ist zu schwer.'},
+{lvl:1,ic:'ticket',art:'das',w:'Ticket',tr:'TIK-et',ru:'ticket',ex:'Ich habe das Ticket online gekauft.'},
+{lvl:1,ic:'map',art:'die',w:'Karte',tr:'KAR-tuh',ru:'map',ex:'Wir schauen auf die Karte.'},
+{lvl:1,ic:'beach',art:'der',w:'Strand',tr:'shtrahnt',ru:'beach',ex:'Der Strand ist sehr sauber.'},
+{lvl:1,ic:'camera',art:'',w:'fotografieren',tr:'foh-toh-grah-FEE-ren',ru:'to take photos',ex:'Ich fotografiere gern auf Reisen.'},
+{lvl:1,ic:'suitcase',art:'',w:'packen',tr:'PAHK-en',ru:'to pack',ex:'Ich packe meinen Koffer.'},
+{lvl:1,ic:'pin',art:'',w:'besuchen',tr:'buh-ZOO-khen',ru:'to visit',ex:'Wir besuchen viele Städte.'},
+{lvl:1,ic:'plane',art:'',w:'fliegen',tr:'FLEE-gen',ru:'to fly',ex:'Wir fliegen nach Spanien.'},
+{lvl:1,ic:'train',art:'',w:'reisen',tr:'RY-zen',ru:'to travel',ex:'Ich reise sehr gern.'},
+{lvl:1,ic:'bed',art:'',w:'übernachten',tr:'ü-bah-NAHKH-ten',ru:'to stay overnight',ex:'Wir übernachten in einem Hostel.'},
+{lvl:1,ic:'sun',art:'die',w:'Sonne',tr:'ZON-uh',ru:'sun',ex:'Im Urlaub genießen wir die Sonne.'},
+{lvl:1,ic:'money',art:'',w:'buchen',tr:'BOO-khen',ru:'to book',ex:'Ich buche den Flug heute.'},
+{lvl:1,ic:'tour',art:'die',w:'Stadt',tr:'shtaht',ru:'city',ex:'Die Stadt ist sehr alt.'},
+{lvl:1,ic:'walk',art:'der',w:'Ausflug',tr:'OWS-flook',ru:'day trip, outing',ex:'Wir machen einen Ausflug ans Meer.'},
+{lvl:1,ic:'map',art:'',w:'ankommen',tr:'AHN-kom-en',ru:'to arrive',ex:'Wir kommen um acht Uhr an.'},
+{lvl:1,ic:'plane',art:'',w:'abfliegen',tr:'AHP-flee-gen',ru:'to depart (by plane)',ex:'Das Flugzeug fliegt früh ab.'},
+{lvl:2,ic:'globe',art:'der',w:'Tourismus',tr:'too-RISS-mooss',ru:'tourism',ex:'Der Tourismus boomt in der Region.'},
+{lvl:2,ic:'pin',art:'das',w:'Reiseziel',tr:'RY-zuh-tseel',ru:'destination',ex:'Italien ist ein beliebtes Reiseziel.'},
+{lvl:2,ic:'bed',art:'die',w:'Unterkunft',tr:'OON-tah-koonft',ru:'lodging, accommodations',ex:'Die Unterkunft war sehr gemütlich.'},
+{lvl:2,ic:'hotel',art:'die',w:'Ferienwohnung',tr:'FAIR-ee-en-voh-noong',ru:'vacation rental',ex:'Wir mieten eine Ferienwohnung.'},
+{lvl:2,ic:'tour',art:'die',w:'Sehenswürdigkeit',tr:'ZAY-ens-vür-dikh-kite',ru:'sight, attraction',ex:'Die Stadt hat viele Sehenswürdigkeiten.'},
+{lvl:2,ic:'compass',art:'die',w:'Rundreise',tr:'ROONT-ry-zuh',ru:'tour (around a region)',ex:'Eine Rundreise zeigt das ganze Land.'},
+{lvl:2,ic:'suitcase',art:'die',w:'Pauschalreise',tr:'pow-SHAHL-ry-zuh',ru:'package tour',ex:'Eine Pauschalreise ist bequem.'},
+{lvl:2,ic:'money',art:'',w:'reservieren',tr:'ray-zer-VEE-ren',ru:'to reserve',ex:'Ich reserviere einen Tisch.'},
+{lvl:2,ic:'pin',art:'',w:'besichtigen',tr:'buh-ZIKH-ti-gen',ru:'to tour, to see (a sight)',ex:'Wir besichtigen das Schloss.'},
+{lvl:2,ic:'compass',art:'',w:'erkunden',tr:'er-KOON-den',ru:'to explore',ex:'Wir erkunden die Altstadt.'},
+{lvl:2,ic:'sun',art:'die',w:'Hauptsaison',tr:'HOWPT-zeh-zong',ru:'peak season',ex:'In der Hauptsaison ist es teuer.'},
+{lvl:2,ic:'walk',art:'',w:'verreisen',tr:'fer-RY-zen',ru:'to go away (on a trip)',ex:'Wir verreisen jedes Jahr.'},
+{lvl:2,ic:'book',art:'der',w:'Reiseführer',tr:'RY-zuh-fü-rah',ru:'guidebook / tour guide',ex:'Der Reiseführer ist sehr nützlich.'},
+{lvl:2,ic:'globe',art:'die',w:'Erfahrung',tr:'er-FAH-roong',ru:'experience',ex:'Reisen bringt viele Erfahrungen.'},
+{lvl:2,ic:'suitcase',art:'der',w:'Rucksacktourist',tr:'ROOK-zahk-too-rist',ru:'backpacker',ex:'Als Rucksacktourist reist man günstig.'},
+{lvl:3,ic:'globe',art:'der',w:'Massentourismus',tr:'MAHS-en-too-riss-mooss',ru:'mass tourism',ex:'Massentourismus belastet die Umwelt.'},
+{lvl:3,ic:'compass',art:'',w:'nachhaltig',tr:'NAHKH-hahl-tikh',ru:'sustainable',ex:'Nachhaltiges Reisen liegt im Trend.'},
+{lvl:3,ic:'pin',art:'das',w:'Fernweh',tr:'FAIRN-vay',ru:'wanderlust',ex:'Mich packt das Fernweh.'},
+{lvl:3,ic:'tour',art:'die',w:'Besichtigung',tr:'buh-ZIKH-ti-goong',ru:'visit, viewing',ex:'Die Besichtigung dauert zwei Stunden.'},
+{lvl:3,ic:'walk',art:'',w:'überlaufen',tr:'ü-bah-LOW-fen',ru:'overcrowded',ex:'Der Ort ist im Sommer überlaufen.'},
+{lvl:3,ic:'globe',art:'die',w:'Reiselust',tr:'RY-zuh-loost',ru:'love of travel',ex:'Ihre Reiselust ist grenzenlos.'},
+{lvl:3,ic:'money',art:'',w:'erschwinglich',tr:'er-SHVING-likh',ru:'affordable',ex:'Flüge sind erschwinglich geworden.'},
+{lvl:3,ic:'pin',art:'der',w:'Geheimtipp',tr:'guh-HIME-tip',ru:'hidden gem',ex:'Dieser Strand ist ein echter Geheimtipp.'},
+{lvl:3,ic:'compass',art:'die',w:'Bereicherung',tr:'buh-RY-khuh-roong',ru:'enrichment',ex:'Reisen ist eine echte Bereicherung.'},
+{lvl:3,ic:'globe',art:'',w:'weitläufig',tr:'VITE-loy-fikh',ru:'extensive, sprawling',ex:'Das Gelände ist sehr weitläufig.'}
+];
+const phrases=[
+{de:'in Urlaub fahren',tr:'in OOR-lowp FAH-ren',ru:'to go on vacation'},
+{de:'eine Reise buchen',tr:'EYE-nuh RY-zuh BOO-khen',ru:'to book a trip'},
+{de:'ein Hotel reservieren',tr:'',ru:'to reserve a hotel'},
+{de:'den Koffer packen',tr:'dayn KOF-ah PAHK-en',ru:'to pack your suitcase'},
+{de:'Sehenswürdigkeiten besichtigen',tr:'',ru:'to see the sights'},
+{de:'einen Ausflug machen',tr:'',ru:'to go on a day trip'},
+{de:'Land und Leute kennenlernen',tr:'',ru:'to get to know the country and its people'},
+{de:'die Reise antreten',tr:'dee RY-zuh AHN-tray-ten',ru:'to set off on a trip'},
+{de:'auf Reisen sein',tr:'owf RY-zen zine',ru:'to be traveling'},
+{de:'eine Pauschalreise buchen',tr:'',ru:'to book a package vacation'},
+{de:'die Koffer auspacken',tr:'',ru:'to unpack the suitcases'},
+{de:'ein Zimmer mit Meerblick',tr:'',ru:'a room with an ocean view'},
+{de:'sich von etwas erholen',tr:'',ru:'to recover from something'},
+{de:'die Seele baumeln lassen',tr:'',ru:'to let your mind drift and relax'},
+{de:'unterwegs sein',tr:'oon-tah-VAYKS zine',ru:'to be on the road'},
+{de:'die lokale Küche probieren',tr:'',ru:'to try the local cuisine'},
+{de:'einen Tapetenwechsel brauchen',tr:'',ru:'to need a change of scenery'},
+{de:'Fotos schießen',tr:'FOH-tohs SHEE-sen',ru:'to snap photos'},
+{de:'das Fernweh stillen',tr:'',ru:'to satisfy your wanderlust'},
+{de:'günstig wegkommen',tr:'',ru:'to get off cheaply'},
+{de:'die Aussicht genießen',tr:'',ru:'to enjoy the view'},
+{de:'neue Eindrücke sammeln',tr:'',ru:'to gather new impressions'}
+];
+const redemittel=[
+{de:'Am liebsten reise ich nach …, weil …',ru:'My favorite place to travel to is …, because …'},
+{de:'Reisen bedeutet für mich vor allem …',ru:'For me, travel mainly means …'},
+{de:'Ein großer Vorteil des Tourismus ist, dass …',ru:'One big advantage of tourism is that …'},
+{de:'Ein Nachteil des Massentourismus besteht darin, dass …',ru:'One downside of mass tourism is that …'},
+{de:'Einerseits schafft Tourismus Arbeitsplätze, andererseits …',ru:'On the one hand, tourism creates jobs, on the other hand …'},
+{de:'Im Vergleich zu früher ist Reisen heute viel erschwinglicher.',ru:'Compared to the past, travel is much more affordable today.'},
+{de:'Man sollte möglichst nachhaltig reisen.',ru:'We should travel as sustainably as possible.'},
+{de:'Meiner Meinung nach erweitert Reisen den Horizont.',ru:'In my opinion, travel broadens your horizons.'},
+{de:'Wenn ich die Wahl hätte, würde ich …',ru:'If I had the choice, I would …'},
+{de:'Letztlich ist Reisen eine Bereicherung für beide Seiten.',ru:'In the end, travel enriches both sides.'}
+];
+const wordbuild=[
+{root:'reisen (to travel)',d:'die <b>Reise</b> · der <b>Reise</b>nde · ver<b>reisen</b> · der <b>Reise</b>führer · das <b>Reise</b>ziel · die <b>Reise</b>lust'},
+{root:'der Urlaub (vacation)',d:'der <b>Urlaub</b>er · die <b>Urlaubs</b>reise · der <b>Urlaubs</b>ort · die <b>Urlaubs</b>zeit · das <b>Urlaubs</b>foto'},
+{root:'fahren (to go, to drive)',d:'die <b>Fahrt</b> · der <b>Fahr</b>gast · die Ab<b>fahrt</b> · die An<b>fahrt</b> · die Rück<b>fahrt</b> · das <b>Fahr</b>zeug'},
+{root:'der Tourismus',d:'der <b>Tourist</b> · <b>tourist</b>isch · die <b>Touristen</b>information · der Massen<b>tourismus</b>'},
+{root:'sehen (to see)',d:'die <b>Sehens</b>würdigkeit · die An<b>sicht</b> · die Aus<b>sicht</b> · die Be<b>sichtig</b>ung · be<b>sichtig</b>en'}
+];
+const pairs=[
+{a:'die Abfahrt',b:'die Ankunft',t:'opp',ru:'departure / arrival'},
+{a:'abfliegen',b:'landen',t:'opp',ru:'to take off / to land'},
+{a:'die Reise',b:'der Trip',t:'syn',ru:'journey / trip'},
+{a:'die Unterkunft',b:'die Bleibe',t:'syn',ru:'lodging / place to stay'},
+{a:'günstig',b:'teuer',t:'opp',ru:'inexpensive / expensive'},
+{a:'der Urlaub',b:'die Ferien',t:'syn',ru:'vacation / school break'},
+{a:'die Hinreise',b:'die Rückreise',t:'opp',ru:'trip there / trip back'},
+{a:'einheimisch',b:'fremd',t:'opp',ru:'local / foreign'},
+{a:'die Reise',b:'die Fahrt',t:'syn',ru:'journey / ride'}
+];
+const quiz=[
+{q:'Perfekt: “I booked a hotel”:',o:['Ich habe ein Hotel gebucht','Ich bin ein Hotel gebucht','Ich habe ein Hotel buchen'],a:0,ex:'buchen takes haben; Partizip II = gebucht.'},
+{q:'Perfekt with movement: “We flew to Rome”:',o:['Wir haben nach Rom geflogen','Wir sind nach Rom geflogen','Wir sind nach Rom gefliegt'],a:1,ex:'fliegen (movement) → sein + geflogen (a strong verb).'},
+{q:'“She traveled for three weeks”:',o:['Sie hat drei Wochen gereist','Sie ist drei Wochen gereist','Sie ist drei Wochen reisen'],a:1,ex:'reisen (movement) → sein + gereist.'},
+{q:'The article of “Unterkunft”:',o:['der','die','das'],a:1,ex:'die Unterkunft (lodging, accommodations).'},
+{q:'The opposite of “die Abfahrt”:',o:['die Ankunft','die Rückfahrt','die Reise'],a:0,ex:'Abfahrt (departure) ↔ Ankunft (arrival).'},
+{q:'“To see the sights”:',o:['Sehenswürdigkeiten besichtigen','Sehenswürdigkeiten packen','Sehenswürdigkeiten buchen'],a:0,ex:'Sehenswürdigkeiten besichtigen: a fixed collocation.'},
+{q:'The Partizip II of “besichtigen”:',o:['gebesichtigt','besichtigt','besichtigen'],a:1,ex:'Verbs with the prefix be- form their Partizip II without ge-: besichtigt.'},
+{q:'“Fernweh” means:',o:['fear of heights','a longing for faraway places','travel fatigue'],a:1,ex:'Fernweh is a yearning to travel, the opposite of Heimweh.'}
+];
+const vc=document.getElementById('vocab');let cur=0;
+vocab.forEach(v=>{if(v.lvl!==cur){cur=v.lvl;const h=document.createElement('div');h.className='lvl l'+cur;h.textContent=cur===1?'B1 · Grundwortschatz':cur===2?'B2 · Aufbauwortschatz':'C1 · Oberstufe';vc.appendChild(h);}
+const a=v.art?'<span class="art '+v.art+'">'+v.art+'</span> ':'';
+const d=document.createElement('div');d.className='w l'+v.lvl;d.innerHTML='<div class="ic"><svg><use href="#ic-'+v.ic+'"/></svg></div><div class="b"><div class="t">'+a+v.w+'</div><div class="tr">'+v.tr+'</div><div class="ru">'+v.ru+'</div><div class="ex">'+v.ex+'</div></div>';vc.appendChild(d);});
+const pc=document.getElementById('phr');phrases.forEach(p=>{const d=document.createElement('div');d.className='p';d.innerHTML='<div class="de">'+p.de+'</div>'+(p.tr?'<div class="tr">['+p.tr+']</div>':'')+'<div class="ru">'+p.ru+'</div>';pc.appendChild(d);});
+const rc=document.getElementById('red');redemittel.forEach(r=>{const d=document.createElement('div');d.className='red';d.innerHTML='<div class="de">'+r.de+'</div><div class="ru">'+r.ru+'</div>';rc.appendChild(d);});
+const wbc=document.getElementById('wb');wordbuild.forEach(w=>{const d=document.createElement('div');d.className='wbi';d.innerHTML='<div class="root">'+w.root+'</div><div class="deriv">'+w.d+'</div>';wbc.appendChild(d);});
+const prc=document.getElementById('pairs');pairs.forEach(p=>{const d=document.createElement('div');d.className='pair';d.innerHTML='<span class="l">'+p.a+'</span><span class="sym">'+(p.t==='opp'?'≠':'=')+'</span><span class="r">'+p.b+'</span><span class="pru">'+p.ru+'</span>';prc.appendChild(d);});
+let qi=0,sc=0,ans=false;const qt=document.getElementById('qt'),qo=document.getElementById('qo'),qe=document.getElementById('qe'),qbar=document.getElementById('qbar'),qs=document.getElementById('qs'),qn=document.getElementById('qn'),qbody=document.getElementById('qbody');
+function rq(){ans=false;qn.disabled=true;qe.className='exp';const it=quiz[qi];qt.textContent=(qi+1)+'. '+it.q;qo.innerHTML='';qbar.style.width=(qi/quiz.length*100)+'%';it.o.forEach((o,i)=>{const b=document.createElement('button');b.className='opt';b.textContent=o;b.onclick=()=>pick(i,b,it);qo.appendChild(b);});}
+function pick(i,b,it){if(ans)return;ans=true;[...qo.children].forEach((x,j)=>{x.disabled=true;if(j===it.a)x.classList.add('ok');});if(i!==it.a)b.classList.add('no');if(i===it.a)sc++;qs.textContent=sc+' / '+quiz.length;qe.textContent='✔ '+it.ex;qe.className='exp show';qn.disabled=false;}
+qn.onclick=()=>{if(qi<quiz.length-1){qi++;rq();}else{qbar.style.width='100%';const p=Math.round(sc/quiz.length*100);qbody.innerHTML='<div class="qr"><div class="big">'+sc+' / '+quiz.length+'</div><p>'+(p>=80?'Ausgezeichnet!':p>=50?'Gut gemacht!':'Weiter üben!')+' ('+p+'%)</p></div>';qn.textContent='Neu';qn.onclick=()=>location.reload();}};
+rq();
+</script>
+</body></html>

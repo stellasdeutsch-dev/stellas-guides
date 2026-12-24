@@ -1,0 +1,852 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<script src="conf.js"></script>
+<script src="../app-kit/shim.min.js"></script>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Stellas Deutsch 2026 | Ein, eine, ein</title>
+    <link href="../app-kit/fonts/fa702beb03.css" rel="stylesheet">
+    <style>
+        :root {
+            --primary: #6366f1;
+            --primary-dark: #4f46e5;
+            --accent: #ec4899;
+            --bg: #f8fafc;
+            --surface: #ffffff;
+            --text-main: #1e293b;
+            --text-secondary: #64748b;
+            --success: #10b981;
+            --error: #ef4444;
+            --radius: 16px;
+            --shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05);
+            --glass: rgba(255, 255, 255, 0.7);
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: var(--bg);
+            color: var(--text-main);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        /* --- Animations --- */
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        @keyframes float {
+            0% { transform: translateY(0px); }
+            50% { transform: translateY(-10px); }
+            100% { transform: translateY(0px); }
+        }
+
+        @keyframes popIn {
+            0% { transform: scale(0.9); opacity: 0; }
+            100% { transform: scale(1); opacity: 1; }
+        }
+
+        .animate-on-scroll {
+            opacity: 0;
+            transition: opacity 0.6s ease-out, transform 0.6s ease-out;
+        }
+
+        .visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* --- Layout --- */
+        .container {
+            max-width: 1000px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        /* --- Header --- */
+        header {
+            background: rgba(255, 255, 255, 0.8);
+            backdrop-filter: blur(12px);
+            position: fixed;
+            width: 100%;
+            top: 0;
+            z-index: 100;
+            border-bottom: 1px solid rgba(0,0,0,0.05);
+            padding: 15px 0;
+        }
+
+        .nav-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-weight: 800;
+            font-size: 1.5rem;
+            color: var(--primary);
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .logo span {
+            background: linear-gradient(135deg, var(--primary), var(--accent));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        /* --- Hero Section --- */
+        .hero {
+            margin-top: 100px;
+            padding: 80px 0;
+            text-align: center;
+            position: relative;
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: -50px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 600px;
+            height: 600px;
+            background: radial-gradient(circle, rgba(99,102,241,0.15) 0%, rgba(248,250,252,0) 70%);
+            z-index: -1;
+        }
+
+        .hero h1 {
+            font-size: 3.5rem;
+            margin-bottom: 20px;
+            letter-spacing: -1px;
+            line-height: 1.2;
+        }
+
+        .hero p {
+            font-size: 1.25rem;
+            color: var(--text-secondary);
+            max-width: 600px;
+            margin: 0 auto 40px;
+        }
+
+        .badge {
+            display: inline-block;
+            padding: 8px 16px;
+            background: #e0e7ff;
+            color: var(--primary);
+            border-radius: 50px;
+            font-weight: 600;
+            font-size: 0.9rem;
+            margin-bottom: 20px;
+            animation: float 3s ease-in-out infinite;
+        }
+
+        /* --- Cards & Content --- */
+        .card {
+            background: var(--surface);
+            border-radius: var(--radius);
+            padding: 30px;
+            box-shadow: var(--shadow);
+            margin-bottom: 30px;
+            transition: transform 0.3s ease;
+            border: 1px solid rgba(0,0,0,0.03);
+        }
+
+        .card:hover {
+            transform: translateY(-5px);
+        }
+
+        .card h2 {
+            font-size: 1.8rem;
+            margin-bottom: 20px;
+            color: var(--text-main);
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .example-box {
+            background: #f1f5f9;
+            border-left: 4px solid var(--primary);
+            padding: 15px 20px;
+            border-radius: 0 8px 8px 0;
+            margin: 15px 0;
+        }
+
+        .german-text {
+            font-weight: 600;
+            color: var(--primary-dark);
+            font-size: 1.1rem;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            transition: color 0.2s;
+        }
+        
+        .german-text:hover {
+            color: var(--accent);
+        }
+
+        .german-text svg {
+            width: 16px;
+            height: 16px;
+            opacity: 0.6;
+        }
+
+        .translation {
+            display: block;
+            color: var(--text-secondary);
+            font-size: 0.95rem;
+            margin-top: 4px;
+        }
+
+        /* --- Grammar Table --- */
+        .table-container {
+            overflow-x: auto;
+            border-radius: var(--radius);
+            box-shadow: var(--shadow);
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            background: var(--surface);
+        }
+
+        th, td {
+            padding: 16px;
+            text-align: left;
+            border-bottom: 1px solid #e2e8f0;
+        }
+
+        th {
+            background: #f8fafc;
+            color: var(--text-secondary);
+            font-weight: 600;
+            text-transform: uppercase;
+            font-size: 0.85rem;
+            letter-spacing: 0.05em;
+        }
+
+        tr:last-child td {
+            border-bottom: none;
+        }
+
+        td {
+            font-weight: 500;
+        }
+
+        .highlight-cell {
+            color: var(--accent);
+            font-weight: 700;
+            background: rgba(236, 72, 153, 0.05);
+        }
+
+        /* --- Use Cases Grid --- */
+        .grid-cases {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 20px;
+            margin-top: 20px;
+        }
+
+        .case-item {
+            background: var(--surface);
+            padding: 25px;
+            border-radius: var(--radius);
+            border: 1px solid #e2e8f0;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .case-number {
+            position: absolute;
+            top: -10px;
+            right: -10px;
+            font-size: 4rem;
+            font-weight: 900;
+            color: #f1f5f9;
+            z-index: 0;
+        }
+
+        .case-content {
+            position: relative;
+            z-index: 1;
+        }
+
+        /* --- Interactive Exercises --- */
+        .exercise-section {
+            background: linear-gradient(135deg, #1e1e24 0%, #2a2a35 100%);
+            color: white;
+            padding: 60px 0;
+            margin-top: 60px;
+            border-radius: var(--radius);
+        }
+
+        .exercise-container {
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .exercise-card {
+            background: rgba(255,255,255,0.1);
+            backdrop-filter: blur(10px);
+            padding: 30px;
+            border-radius: var(--radius);
+            margin-bottom: 30px;
+            border: 1px solid rgba(255,255,255,0.1);
+        }
+
+        .options-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));
+            gap: 15px;
+            margin-top: 20px;
+        }
+
+        .option-btn {
+            background: rgba(255,255,255,0.05);
+            border: 2px solid rgba(255,255,255,0.2);
+            color: white;
+            padding: 15px;
+            border-radius: 12px;
+            cursor: pointer;
+            font-size: 1rem;
+            transition: all 0.2s;
+            text-align: center;
+        }
+
+        .option-btn:hover {
+            background: rgba(255,255,255,0.15);
+            transform: translateY(-2px);
+        }
+
+        .option-btn.selected {
+            border-color: var(--primary);
+            background: rgba(99, 102, 241, 0.2);
+        }
+
+        .option-btn.correct {
+            border-color: var(--success);
+            background: rgba(16, 185, 129, 0.2);
+        }
+
+        .option-btn.wrong {
+            border-color: var(--error);
+            background: rgba(239, 68, 68, 0.2);
+        }
+
+        .feedback {
+            margin-top: 15px;
+            padding: 15px;
+            border-radius: 8px;
+            display: none;
+            animation: popIn 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        }
+
+        .feedback.success { background: rgba(16, 185, 129, 0.2); border: 1px solid var(--success); }
+        .feedback.error { background: rgba(239, 68, 68, 0.2); border: 1px solid var(--error); }
+
+        .input-field {
+            background: transparent;
+            border: none;
+            border-bottom: 2px solid rgba(255,255,255,0.5);
+            color: white;
+            font-size: 1.1rem;
+            padding: 5px;
+            width: 100px;
+            text-align: center;
+            outline: none;
+        }
+        
+        .input-field:focus {
+            border-color: var(--accent);
+        }
+
+        .check-btn {
+            background: var(--primary);
+            color: white;
+            border: none;
+            padding: 10px 25px;
+            border-radius: 50px;
+            font-weight: 600;
+            cursor: pointer;
+            margin-top: 20px;
+            transition: background 0.3s;
+        }
+
+        .check-btn:hover {
+            background: var(--primary-dark);
+        }
+
+        /* --- Footer --- */
+        footer {
+            text-align: center;
+            padding: 40px 0;
+            color: var(--text-secondary);
+            font-size: 0.9rem;
+        }
+
+        /* --- Confetti --- */
+        #confetti-canvas {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 999;
+        }
+
+        /* --- Icons --- */
+        .icon {
+            width: 24px;
+            height: 24px;
+            fill: none;
+            stroke: currentColor;
+            stroke-width: 2;
+            stroke-linecap: round;
+            stroke-linejoin: round;
+        }
+
+        @media (max-width: 768px) {
+            .hero h1 { font-size: 2.5rem; }
+            .grid-cases { grid-template-columns: 1fr; }
+        }
+    </style>
+<style>[data-cut]{display:none!important}footer{display:none!important}img.fe{display:inline-block;width:1em;height:1em;vertical-align:-.12em}html,body{overflow-x:clip}h1,h2,h3{overflow-wrap:anywhere}:lang(de){-webkit-hyphens:auto;hyphens:auto;hyphenate-limit-chars:12 4 4}@media (max-width:640px){:is(nav,header):is(.sticky,.fixed) :is(.text-xl,.text-lg,.text-2xl).font-bold{font-size:1rem;line-height:1.2;white-space:nowrap}:is(nav,header):is(.sticky,.fixed) .tracking-widest{display:none}}</style>
+</head>
+<body>
+
+    <canvas id="confetti-canvas"></canvas>
+
+    <header>
+        <div class="container nav-content">
+            <div class="logo">
+                <svg class="icon" viewBox="0 0 24 24" style="color: var(--accent);">
+                    <polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"></polygon>
+                </svg>
+                <span>Stellas Deutsch 2026</span>
+            </div>
+            <div style="font-size: 0.9rem; font-weight: 600; color: var(--text-main);">
+                A1-A2 Intensiv
+            </div>
+        </div>
+    </header>
+
+    <main class="container">
+        
+        <!-- Hero Section -->
+        <section class="hero animate-on-scroll">
+            <div class="badge">Grammatik Guide</div>
+            <h1>Ein, eine, ein:<br>Нейтральный старт</h1>
+            <p>Если ты думал, что после der, die, das ты покорил вершины, то вот тебе новый челлендж – неопределённый артикль. Давай разберемся, как не потеряться в правилах.</p>
+        </section>
+
+        <!-- Definition Section -->
+        <section class="card animate-on-scroll">
+            <h2>
+                <svg class="icon" viewBox="0 0 24 24" style="color: var(--primary);">
+                    <circle cx="12" cy="12" r="10"></circle>
+                    <line x1="12" y1="16" x2="12" y2="12"></line>
+                    <line x1="12" y1="8" x2="12.01" y2="8"></line>
+                </svg>
+                Что это такое?
+            </h2>
+            <p style="margin-bottom: 15px;">Неопределённый артикль нужен, когда мы:</p>
+            <ul style="list-style: none; padding-left: 0;">
+                <li style="margin-bottom: 15px; display: flex; align-items: start; gap: 10px;">
+                    <div style="min-width: 6px; height: 6px; background: var(--accent); border-radius: 50%; margin-top: 10px;"></div>
+                    <div>
+                        <strong>Говорим о чем-то впервые:</strong><br>
+                        <span class="german-text" onclick="speak('Da steht ein Hund')">Da steht ein Hund. <svg class="icon" viewBox="0 0 24 24"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon></svg></span>
+                        <span class="translation">– Там стоит собака (какая-то, не знакомая).</span>
+                    </div>
+                </li>
+                <li style="margin-bottom: 15px; display: flex; align-items: start; gap: 10px;">
+                    <div style="min-width: 6px; height: 6px; background: var(--accent); border-radius: 50%; margin-top: 10px;"></div>
+                    <div>
+                        <strong>Упоминаем что-то неопределённое:</strong><br>
+                        <span class="german-text" onclick="speak('Wir warten auf eine Nachricht')">Wir warten auf eine Nachricht. <svg class="icon" viewBox="0 0 24 24"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon></svg></span>
+                        <span class="translation">– Мы ждём какого-то сообщения.</span>
+                    </div>
+                </li>
+            </ul>
+            
+            <div class="example-box">
+                <strong>Сравни:</strong><br>
+                1. <span class="german-text" onclick="speak('Ich filme ein Video')">Ich filme ein Video.</span> (Впервые упомянуто)<br>
+                2. <span class="german-text" onclick="speak('Das Video ist interessant')">Das Video ist interessant.</span> (Уже известно)
+            </div>
+        </section>
+
+        <!-- Grammar Table -->
+        <section class="card animate-on-scroll">
+            <h2>
+                <svg class="icon" viewBox="0 0 24 24" style="color: var(--primary);">
+                    <rect x="3" y="3" width="18" height="18" rx="2" ry="2"></rect>
+                    <line x1="3" y1="9" x2="21" y2="9"></line>
+                    <line x1="9" y1="21" x2="9" y2="9"></line>
+                </svg>
+                Формы по падежам
+            </h2>
+            <p style="margin-bottom: 20px; color: var(--text-secondary);">Обрати внимание на окончания. Masculine Akkusativ изменяется!</p>
+            
+            <div class="table-container">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Падеж</th>
+                            <th>Мужской (m)</th>
+                            <th>Средний (n)</th>
+                            <th>Женский (f)</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td><strong>Nominativ</strong></td>
+                            <td>ein</td>
+                            <td>ein</td>
+                            <td>eine</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Akkusativ</strong></td>
+                            <td class="highlight-cell">einen ⚠️</td>
+                            <td>ein</td>
+                            <td>eine</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Dativ</strong></td>
+                            <td>einem</td>
+                            <td>einem</td>
+                            <td>einer</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Genitiv</strong></td>
+                            <td>eines</td>
+                            <td>eines</td>
+                            <td>einer</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+            <div style="margin-top: 15px; padding: 10px; background: #fff1f2; color: #be123c; border-radius: 8px; font-size: 0.9rem; text-align: center;">
+                🙃 <strong>Важно:</strong> У множественного числа нет неопределённого артикля!
+            </div>
+        </section>
+
+        <!-- Usage Scenarios -->
+        <section class="animate-on-scroll">
+            <h2 style="margin-bottom: 20px;">🕵️‍♂️ Когда использовать?</h2>
+            <div class="grid-cases">
+                <!-- Case 1 -->
+                <div class="case-item">
+                    <div class="case-number">1</div>
+                    <div class="case-content">
+                        <h3>Впервые упоминаем</h3>
+                        <p style="font-size: 0.9rem; color: var(--text-secondary); margin-bottom: 10px;">Предмет появляется в речи первый раз.</p>
+                        <span class="german-text" onclick="speak('Ich habe eine Idee!')">Ich habe eine Idee! <svg class="icon" viewBox="0 0 24 24"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon></svg></span>
+                        <div class="translation">У меня идея!</div>
+                    </div>
+                </div>
+
+                <!-- Case 2 -->
+                <div class="case-item">
+                    <div class="case-number">2</div>
+                    <div class="case-content">
+                        <h3>В значении “один”</h3>
+                        <p style="font-size: 0.9rem; color: var(--text-secondary); margin-bottom: 10px;">Когда важно числовое значение.</p>
+                        <span class="german-text" onclick="speak('Es lebte einmal ein König.')">Es lebte einmal ein König. <svg class="icon" viewBox="0 0 24 24"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon></svg></span>
+                        <div class="translation">Жил-был король (один).</div>
+                    </div>
+                </div>
+
+                <!-- Case 3 -->
+                <div class="case-item">
+                    <div class="case-number">3</div>
+                    <div class="case-content">
+                        <h3>Конструкции</h3>
+                        <p style="font-size: 0.9rem; color: var(--text-secondary); margin-bottom: 10px;">После <em>es gibt, haben, brauchen</em>.</p>
+                        <span class="german-text" onclick="speak('Ich habe ein Problem.')">Ich habe ein Problem. <svg class="icon" viewBox="0 0 24 24"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon></svg></span>
+                        <div class="translation">У меня проблема.</div>
+                    </div>
+                </div>
+
+                <!-- Case 4 -->
+                <div class="case-item">
+                    <div class="case-number">4</div>
+                    <div class="case-content">
+                        <h3>Сравнение (wie)</h3>
+                        <p style="font-size: 0.9rem; color: var(--text-secondary); margin-bottom: 10px;">Подчеркиваем образность.</p>
+                        <span class="german-text" onclick="speak('Er ist stark wie ein Löwe.')">Er ist stark wie ein Löwe. <svg class="icon" viewBox="0 0 24 24"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon></svg></span>
+                        <div class="translation">Он силён как лев.</div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Interactive Exercises -->
+        <section class="exercise-section animate-on-scroll">
+            <div class="container exercise-container">
+                <h2 style="text-align: center; margin-bottom: 40px; font-size: 2.5rem;">
+                    Praxiszeit <span style="font-size: 1.5rem;">⚡</span>
+                </h2>
+
+                <!-- Exercise 1: Select -->
+                <div class="exercise-card" id="ex1">
+                    <h3>1. Выбери правильный вариант</h3>
+                    <p style="margin-bottom: 15px; opacity: 0.8;">Закончи предложение: "Там стоит собака." (Hund - masc, Nominativ)</p>
+                    
+                    <div style="font-size: 1.4rem; font-weight: 600; margin-bottom: 20px;">
+                        Da steht <span id="ex1-blank" style="border-bottom: 2px solid var(--accent); padding: 0 10px;">___</span> Hund.
+                    </div>
+
+                    <div class="options-grid">
+                        <div class="option-btn" onclick="checkEx1('ein', this)">ein</div>
+                        <div class="option-btn" onclick="checkEx1('eine', this)">eine</div>
+                        <div class="option-btn" onclick="checkEx1('einen', this)">einen</div>
+                    </div>
+
+                    <div id="ex1-feedback" class="feedback"></div>
+                </div>
+
+                <!-- Exercise 2: Input -->
+                <div class="exercise-card" id="ex2">
+                    <h3>2. Впиши артикль</h3>
+                    <p style="margin-bottom: 15px; opacity: 0.8;">"У меня есть идея!" (Idee - fem, Akkusativ)</p>
+                    
+                    <div style="font-size: 1.4rem; font-weight: 600; margin-bottom: 20px;">
+                        Ich habe <input type="text" class="input-field" id="ex2-input" placeholder="..."> Idee!
+                    </div>
+
+                    <button class="check-btn" onclick="checkEx2()">Überprüfen</button>
+                    <div id="ex2-feedback" class="feedback"></div>
+                </div>
+
+                <!-- Exercise 3: Logic -->
+                <div class="exercise-card" id="ex3">
+                    <h3>3. Логика падежей</h3>
+                    <p style="margin-bottom: 15px; opacity: 0.8;">Выберите правильную форму для Akkusativ Masculine (кого? что?).</p>
+                    <p class="german-text" style="color:white; margin-bottom:10px;">Ich sehe ___ Mann.</p>
+
+                    <div class="options-grid">
+                        <div class="option-btn" onclick="checkEx3('ein', this)">ein</div>
+                        <div class="option-btn" onclick="checkEx3('einen', this)">einen</div>
+                        <div class="option-btn" onclick="checkEx3('einem', this)">einem</div>
+                    </div>
+
+                    <div id="ex3-feedback" class="feedback"></div>
+                </div>
+
+            </div>
+        </section>
+
+        <!-- Tips Section -->
+        <section class="card animate-on-scroll" style="margin-top: 40px;">
+            <h2>🎯 Советы по запоминанию</h2>
+            <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 30px; margin-top: 20px;">
+                <div>
+                    <h4 style="color: var(--primary);">Говори вслух</h4>
+                    <p style="color: var(--text-secondary);">Повторяй цепочки, чтобы привыкнуть к ритму:</p>
+                    <div style="background: #f1f5f9; padding: 15px; border-radius: 8px; margin-top: 10px; font-weight: 600;">
+                        <span class="german-text" onclick="speak('ein Hund, einen Hund, einem Hund, eines Hundes')">
+                            ein Hund → einen Hund → einem Hund... <svg class="icon" viewBox="0 0 24 24"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon></svg>
+                        </span>
+                    </div>
+                </div>
+                <div>
+                    <h4 style="color: var(--primary);">Визуализируй</h4>
+                    <p style="color: var(--text-secondary);">Представь абсурдную ситуацию:</p>
+                    <div style="background: #f1f5f9; padding: 15px; border-radius: 8px; margin-top: 10px;">
+                        <em>Представь, что <strong style="color: var(--accent);">eine Banane</strong> (одна конкретная) спасает тебя от голода на необитаемом острове.</em>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <footer>
+        <div class="container">
+            <p>Stellas Deutsch 2026 &copy; All rights reserved.</p>
+            <p style="opacity: 0.6; margin-top: 5px;">Created with ❤️ for German learners</p>
+        </div>
+    </footer>
+
+    <script>
+        // --- Text to Speech Setup ---
+        const synth = window.speechSynthesis;
+
+        function speak(text) {
+            if (synth.speaking) {
+                console.error('speechSynthesis.speaking');
+                return;
+            }
+            const utterThis = new SpeechSynthesisUtterance(text);
+            utterThis.lang = 'de-DE';
+            utterThis.rate = 0.9;
+            
+            // Try to select a German voice
+            const voices = synth.getVoices();
+            const germanVoice = voices.find(voice => voice.lang.includes('de'));
+            if (germanVoice) {
+                utterThis.voice = germanVoice;
+            }
+
+            synth.speak(utterThis);
+        }
+
+        // Preload voices
+        window.speechSynthesis.onvoiceschanged = function() {
+            window.speechSynthesis.getVoices();
+        };
+
+        // --- Confetti Effect ---
+        const canvas = document.getElementById('confetti-canvas');
+        const ctx = canvas.getContext('2d');
+        canvas.width = window.innerWidth;
+        canvas.height = window.innerHeight;
+
+        let particles = [];
+
+        function createConfetti() {
+            for (let i = 0; i < 100; i++) {
+                particles.push({
+                    x: Math.random() * canvas.width,
+                    y: Math.random() * canvas.height - canvas.height,
+                    color: `hsl(${Math.random() * 360}, 100%, 50%)`,
+                    size: Math.random() * 5 + 2,
+                    speed: Math.random() * 3 + 2,
+                    angle: Math.random() * 6.28
+                });
+            }
+        }
+
+        function updateConfetti() {
+            ctx.clearRect(0, 0, canvas.width, canvas.height);
+            particles.forEach((p, index) => {
+                p.y += p.speed;
+                p.x += Math.sin(p.angle);
+                ctx.fillStyle = p.color;
+                ctx.fillRect(p.x, p.y, p.size, p.size);
+
+                if (p.y > canvas.height) particles.splice(index, 1);
+            });
+            if (particles.length > 0) requestAnimationFrame(updateConfetti);
+        }
+
+        function triggerConfetti() {
+            createConfetti();
+            updateConfetti();
+        }
+
+        // --- Exercise Logic ---
+
+        // Helper to reset styles
+        function resetOptions(containerId) {
+            const container = document.getElementById(containerId);
+            const buttons = container.querySelectorAll('.option-btn');
+            buttons.forEach(btn => {
+                btn.classList.remove('selected', 'correct', 'wrong');
+            });
+        }
+
+        // Exercise 1
+        function checkEx1(answer, btnElement) {
+            resetOptions('ex1');
+            const feedback = document.getElementById('ex1-feedback');
+            const blank = document.getElementById('ex1-blank');
+            
+            btnElement.classList.add('selected');
+
+            if (answer === 'ein') {
+                btnElement.classList.add('correct');
+                blank.textContent = 'ein';
+                blank.style.color = 'var(--success)';
+                feedback.innerHTML = "<strong>Правильно!</strong> <em>Hund</em> – мужской род, Nominativ (кто? что?). Форма артикля – <strong>ein</strong>.";
+                feedback.className = "feedback success";
+                feedback.style.display = "block";
+                triggerConfetti();
+            } else {
+                btnElement.classList.add('wrong');
+                feedback.innerHTML = "<strong>Неверно.</strong> <em>Hund</em> – это мужской род. В предложении это подлежащее (Nominativ). Вспомни таблицу: Nominativ Maskulinum = ein.";
+                feedback.className = "feedback error";
+                feedback.style.display = "block";
+            }
+        }
+
+        // Exercise 2
+        function checkEx2() {
+            const input = document.getElementById('ex2-input');
+            const feedback = document.getElementById('ex2-feedback');
+            const val = input.value.trim().toLowerCase();
+
+            if (val === 'eine') {
+                feedback.innerHTML = "<strong>Супер!</strong> <em>Idee</em> – женский род. Глагол <em>haben</em> требует Akkusativ. Для женского рода Nominativ и Akkusativ совпадают -> <strong>eine</strong>.";
+                feedback.className = "feedback success";
+                feedback.style.display = "block";
+                triggerConfetti();
+            } else {
+                feedback.innerHTML = "<strong>Попробуй еще раз.</strong> Слово <em>Idee</em> женского рода (die Idee). Глагол <em>haben</em> всегда управляет Akkusativ. Какая форма у женского рода в Akkusativ?";
+                feedback.className = "feedback error";
+                feedback.style.display = "block";
+            }
+        }
+
+        // Exercise 3
+        function checkEx3(answer, btnElement) {
+            resetOptions('ex3');
+            const feedback = document.getElementById('ex3-feedback');
+
+            btnElement.classList.add('selected');
+
+            if (answer === 'einen') {
+                btnElement.classList.add('correct');
+                feedback.innerHTML = "<strong>Гениально!</strong> Это самое важное исключение. Мужской род в Akkusativ меняет <em>ein</em> на <strong>einen</strong>. (Я вижу кого? Мужчину).";
+                feedback.className = "feedback success";
+                feedback.style.display = "block";
+                triggerConfetti();
+            } else if (answer === 'ein') {
+                btnElement.classList.add('wrong');
+                feedback.innerHTML = "<strong>Ошибка.</strong> <em>Ein</em> используется в Nominativ. Но здесь действие переходит на объект (Я вижу...), значит нужен Akkusativ.";
+                feedback.className = "feedback error";
+                feedback.style.display = "block";
+            } else {
+                btnElement.classList.add('wrong');
+                feedback.innerHTML = "<strong>Нет.</strong> <em>Einem</em> – это Dativ (кому? чему?). Здесь нужен Akkusativ (кого? что?).";
+                feedback.className = "feedback error";
+                feedback.style.display = "block";
+            }
+        }
+
+        // --- Intersection Observer for Scroll Animations ---
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('visible');
+                }
+            });
+        }, { threshold: 0.1 });
+
+        document.querySelectorAll('.animate-on-scroll').forEach((el) => {
+            observer.observe(el);
+        });
+
+        // Resize canvas on window resize
+        window.addEventListener('resize', () => {
+            canvas.width = window.innerWidth;
+            canvas.height = window.innerHeight;
+        });
+    </script>
+</body>
+</html>

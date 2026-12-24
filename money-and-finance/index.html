@@ -1,0 +1,331 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<script src="conf.js"></script>
+<script src="../app-kit/shim.min.js"></script>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Geld & Finanzen · B2–C1</title>
+<link href="../app-kit/fonts/ab634d2e77.css" rel="stylesheet">
+<style>
+:root{--bg:#0c1a17;--bg2:#10231e;--paper:#13322a;--card:#16382f;--ink:#eaf4f0;--soft:#8fb3a8;--line:#234d42;
+--emer:#1fae7e;--emer2:#16c98a;--gold:#e6b94e;--gold2:#f0cf7a;--sky:#4fb0d8;--rose:#e07a8a;
+--emerbg:#16463a;--goldbg:#3a3320;--skybg:#15384a;
+--der:#4fb0d8;--die:#e07a8a;--das:#16c98a;}
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:"Manrope",sans-serif;color:var(--ink);line-height:1.55;-webkit-font-smoothing:antialiased;padding-bottom:40px;background:var(--bg);
+background-image:radial-gradient(circle at 85% -5%,rgba(31,174,126,.12),transparent 45%),radial-gradient(circle at 0% 8%,rgba(230,185,78,.08),transparent 38%)}
+.wrap{max-width:580px;margin:0 auto;padding:0 16px}
+nav{position:sticky;top:0;z-index:5;background:rgba(12,26,23,.92);backdrop-filter:blur(10px);margin:0 -16px;padding:11px 16px;display:flex;gap:7px;overflow-x:auto;scrollbar-width:none;border-bottom:1px solid var(--line)}
+nav::-webkit-scrollbar{display:none}
+nav a{flex:0 0 auto;font-family:"Space Mono";font-size:12px;font-weight:700;text-decoration:none;color:var(--emer2);background:var(--paper);padding:6px 12px;border-radius:8px;white-space:nowrap;border:1px solid var(--line)}
+nav a:active{background:var(--emer);color:#06140f}
+header{padding:30px 0 0}
+.acct{background:linear-gradient(135deg,#14463a,#0e2b24);border:1px solid var(--line);border-radius:18px;padding:22px 20px;position:relative;overflow:hidden;box-shadow:0 10px 30px rgba(0,0,0,.3)}
+.acct::after{content:"";position:absolute;right:-40px;top:-40px;width:140px;height:140px;border-radius:50%;background:radial-gradient(circle,rgba(230,185,78,.25),transparent 70%)}
+.kick{display:inline-flex;align-items:center;gap:7px;font-family:"Space Mono";font-size:11px;letter-spacing:.08em;text-transform:uppercase;font-weight:700;color:var(--gold);margin-bottom:10px}
+.kick svg{width:14px;height:14px}
+h1{font-family:"Space Grotesk";font-weight:700;font-size:clamp(2.1rem,9.5vw,3.1rem);line-height:1.02;letter-spacing:-.02em}
+h1 .a{color:#fff}h1 .b{color:var(--emer2)}
+.sub{font-size:.98rem;color:var(--soft);margin-top:7px}
+.bal{margin-top:18px;display:flex;align-items:flex-end;gap:10px}
+.bal .lab{font-family:"Space Mono";font-size:10px;letter-spacing:.1em;text-transform:uppercase;color:var(--soft)}
+.bal .num{font-family:"Space Mono";font-weight:700;font-size:1.5rem;color:var(--gold2)}
+.tags{display:flex;flex-wrap:wrap;gap:6px;margin-top:18px}
+.tag{font-family:"Space Mono";font-size:11px;font-weight:700;padding:6px 11px;border-radius:8px;background:var(--paper);color:var(--soft);border:1px solid var(--line)}
+.tag.on{background:var(--emerbg);color:var(--emer2);border-color:var(--emer)}
+.tag.t{background:var(--gold);color:#1a1505;border-color:var(--gold)}
+.intro{font-size:.96rem;color:var(--soft);margin:18px 0;background:var(--paper);border:1px solid var(--line);border-left:4px solid var(--gold);border-radius:10px;padding:14px 16px}
+.intro b{color:var(--ink)}
+.leg{display:flex;flex-wrap:wrap;gap:14px;margin:14px 0;padding:13px 16px;background:var(--paper);border:1px solid var(--line);border-radius:10px}
+.leg span{display:flex;align-items:center;gap:6px;font-size:.84rem;font-weight:700}
+.sw{width:13px;height:13px;border-radius:4px}
+.art{font-weight:700;font-family:"Space Mono"}.art.der{color:var(--der)}.art.die{color:var(--die)}.art.das{color:var(--das)}
+.sh{display:flex;align-items:center;gap:11px;margin:46px 0 6px}
+.sh .n{flex:0 0 auto;width:42px;height:42px;border-radius:11px;background:var(--emer);color:#06140f;display:grid;place-items:center;font-family:"Space Grotesk";font-weight:700;font-size:1.3rem}
+.sh h2{font-family:"Space Grotesk";font-size:1.5rem;font-weight:700;letter-spacing:-.01em;line-height:1.04}
+.sh .ln{flex:1;height:1px;background:var(--line)}
+.ssub{color:var(--soft);font-size:.9rem;margin-bottom:14px}
+.lvl{margin:24px 0 9px;font-family:"Space Mono";font-weight:700;font-size:.72rem;letter-spacing:.05em;text-transform:uppercase;color:#06140f;background:var(--sky);padding:6px 12px;border-radius:8px;display:inline-block}
+.lvl.l2{background:var(--gold)}.lvl.l3{background:var(--emer2)}
+.w{display:flex;gap:13px;align-items:flex-start;background:var(--card);border:1px solid var(--line);border-radius:13px;padding:13px 15px;margin-bottom:8px}
+.w .ic{flex:0 0 44px;width:44px;height:44px;border-radius:11px;display:grid;place-items:center;background:var(--skybg);color:var(--sky)}
+.w.l2 .ic{background:var(--goldbg);color:var(--gold2)}
+.w.l3 .ic{background:var(--emerbg);color:var(--emer2)}
+.w .ic svg{width:24px;height:24px}
+.w .t{font-size:1.08rem;font-weight:700;line-height:1.16}
+.w .tr{font-family:"Space Mono";font-size:.74rem;color:var(--sky);font-weight:400;margin-top:3px}.w .tr::before{content:"["}.w .tr::after{content:"]"}
+.w.l2 .tr{color:var(--gold2)}.w.l3 .tr{color:var(--emer2)}
+.w .ru{font-size:.93rem;font-weight:600;margin-top:1px}
+.w .ex{font-size:.85rem;color:var(--soft);font-style:italic;margin-top:5px}
+.p{background:var(--card);border:1px solid var(--line);border-radius:11px;padding:12px 15px;margin-bottom:7px;border-left:4px solid var(--gold)}
+.p .de{font-weight:700;font-size:1rem}
+.p .tr{font-family:"Space Mono";font-size:.73rem;color:var(--gold2);font-weight:400;margin-top:2px}
+.p .ru{font-size:.87rem;color:var(--soft);margin-top:1px}
+.booster{background:#081310;color:#cfe4dc;border-radius:16px;padding:22px 18px;margin-top:6px;border:1px solid var(--line);border-top:4px solid var(--gold)}
+.booster .bh{font-family:"Space Grotesk";font-weight:700;font-size:.92rem;letter-spacing:.01em;color:var(--gold);margin:24px 0 12px;display:flex;align-items:center;gap:8px}
+.booster .bh:first-child{margin-top:0}
+.booster .bh svg{width:18px;height:18px}
+.booster .bh.sk{color:var(--sky)}.booster .bh.em{color:var(--emer2)}
+.red{background:rgba(255,255,255,.04);border-left:3px solid var(--gold);padding:10px 13px;margin-bottom:7px;border-radius:0 8px 8px 0}
+.red .de{font-weight:600;font-size:.98rem;color:#fff}
+.red .ru{font-size:.85rem;color:var(--soft);margin-top:1px}
+.gram{background:var(--card);color:var(--ink);padding:15px 16px;border-radius:11px}
+.gram p{font-size:.91rem;line-height:1.58;margin-bottom:6px}
+.gram .ex{font-family:"Space Mono";font-size:.84rem;background:var(--skybg);padding:9px 12px;margin:7px 0;border-radius:8px;line-height:1.5}
+.gram b{color:var(--emer2)}.gram .o{color:var(--gold2);font-weight:700}.gram u{color:var(--gold2);text-decoration:none;font-weight:700}
+.wb{display:grid;gap:7px;margin-top:4px}
+.wbi{background:var(--card);color:var(--ink);padding:11px 14px;border-radius:11px;border:1px solid var(--line)}
+.wbi .root{font-family:"Space Grotesk";font-weight:700;font-size:.96rem;color:var(--emer2)}
+.wbi .deriv{font-size:.86rem;color:var(--soft);margin-top:3px;line-height:1.55}
+.wbi .deriv b{color:var(--ink);font-weight:700}
+.pair{display:flex;align-items:center;gap:8px;padding:9px 0;border-bottom:1px solid rgba(255,255,255,.08);font-size:.93rem}
+.pair .l,.pair .r{font-weight:600;color:#fff}
+.pair .sym{font-family:"Space Mono";font-weight:700;color:var(--gold);width:18px;text-align:center;flex:0 0 18px}
+.pair .pru{margin-left:auto;font-size:.79rem;color:var(--soft);text-align:right}
+.chat{background:var(--paper);border:1px solid var(--line);border-radius:16px;overflow:hidden}
+.chat .top{background:#081310;color:var(--gold);padding:14px;font-family:"Space Grotesk";font-weight:700;text-align:center;font-size:.96rem;border-bottom:1px solid var(--line)}
+.chat .body{padding:15px}
+.msg{max-width:85%;margin-bottom:9px;padding:11px 14px;font-size:.92rem;line-height:1.45;border-radius:13px}
+.msg.l{background:var(--card);border-bottom-left-radius:3px}
+.msg.r{background:var(--emer);color:#06140f;margin-left:auto;border-bottom-right-radius:3px}
+.msg.r b{color:#06140f}
+.msg b{font-weight:800;text-decoration:underline;text-underline-offset:2px}
+.msg .who{display:block;font-family:"Space Mono";font-size:.64rem;text-transform:uppercase;letter-spacing:.04em;opacity:.65;font-weight:700;margin-bottom:2px}
+.read{background:var(--paper);border:1px solid var(--line);border-top:4px solid var(--gold);border-radius:16px;padding:20px 18px}
+.read h3{font-family:"Space Grotesk";font-weight:700;font-size:1.3rem;margin-bottom:10px;color:var(--emer2)}
+.read p{font-size:1rem;line-height:1.74}.read b{font-weight:700;color:var(--gold2)}
+.read .ru{margin-top:14px;padding-top:13px;border-top:1px dashed var(--line);font-size:.92rem;color:var(--soft);line-height:1.62}
+.read .ru b{color:var(--soft);font-weight:700}
+.tgl{margin-top:13px;background:var(--emer);color:#06140f;border:none;padding:11px 22px;border-radius:9px;font-family:"Space Mono";font-weight:700;cursor:pointer}
+.quiz{background:var(--paper);border:1px solid var(--line);border-radius:16px;padding:20px 18px}
+.qp{height:7px;background:var(--line);border-radius:999px;overflow:hidden;margin-bottom:16px}.qp i{display:block;height:100%;background:linear-gradient(90deg,var(--emer),var(--gold));width:0;transition:.4s}
+.qt{font-family:"Space Grotesk";font-size:1.12rem;font-weight:700;margin-bottom:13px;line-height:1.3}
+.opt{display:block;width:100%;text-align:left;background:var(--card);border:1px solid var(--line);padding:12px 15px;margin-bottom:8px;border-radius:10px;font-family:inherit;font-size:.95rem;font-weight:600;color:var(--ink);cursor:pointer}
+.opt.ok{background:var(--emerbg);border-color:var(--emer);color:var(--emer2)}
+.opt.no{background:#3d1f24;border-color:var(--rose);color:var(--rose)}
+.exp{font-size:.86rem;color:var(--soft);margin-top:2px;padding:12px 14px;background:var(--goldbg);border-radius:8px;display:none}.exp.show{display:block}
+.qf{display:flex;justify-content:space-between;align-items:center;margin-top:13px;gap:10px}.qs{font-family:"Space Mono";font-weight:700;font-size:.95rem;color:var(--gold2)}
+.qn{background:var(--emer);color:#06140f;border:none;padding:11px 24px;border-radius:9px;font-family:"Space Mono";font-weight:700;cursor:pointer}.qn:disabled{opacity:.3}
+.qr{text-align:center;padding:14px}.qr .big{font-family:"Space Mono";font-size:2.6rem;font-weight:700;color:var(--gold2)}
+footer{margin-top:46px;padding:18px 0;text-align:center;font-family:"Space Mono";font-weight:400;font-size:.8rem;color:var(--soft);border-top:1px solid var(--line)}
+</style><style>[data-cut]{display:none!important}footer{display:none!important}img.fe{display:inline-block;width:1em;height:1em;vertical-align:-.12em}html,body{overflow-x:clip}h1,h2,h3{overflow-wrap:anywhere}:lang(de){-webkit-hyphens:auto;hyphens:auto;hyphenate-limit-chars:12 4 4}@media (max-width:640px){:is(nav,header):is(.sticky,.fixed) :is(.text-xl,.text-lg,.text-2xl).font-bold{font-size:1rem;line-height:1.2;white-space:nowrap}:is(nav,header):is(.sticky,.fixed) .tracking-widest{display:none}}@media (max-width:640px){nav{flex-wrap:wrap;overflow-x:visible!important}}</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute"><defs>
+<symbol id="ic-money" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"><rect x="2" y="6" width="20" height="12" rx="2"/><circle cx="12" cy="12" r="3"/><path d="M6 9v6M18 9v6"/></g></symbol>
+<symbol id="ic-coins" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"><ellipse cx="12" cy="6" rx="7" ry="3"/><path d="M5 6v5c0 1.7 3 3 7 3s7-1.3 7-3V6M5 11v5c0 1.7 3 3 7 3s7-1.3 7-3v-5"/></g></symbol>
+<symbol id="ic-card" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 10h18M7 15h4"/></g></symbol>
+<symbol id="ic-bank" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"><path d="M3 9l9-5 9 5M5 9v8M9 9v8M15 9v8M19 9v8M3 20h18"/></g></symbol>
+<symbol id="ic-piggy" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"><path d="M3 12a6 6 0 0 1 6-6h4a6 6 0 0 1 6 6c0 2-1 3-1 3v3h-3v-2H9v2H6v-3a6 6 0 0 1-3-3ZM21 11h1M13 6V4M8 11h.01"/></g></symbol>
+<symbol id="ic-wallet" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"><path d="M3 7a2 2 0 0 1 2-2h12v4M3 7v10a2 2 0 0 0 2 2h14a1 1 0 0 0 1-1v-3M3 7h16a1 1 0 0 1 1 1v3M17 13h.01"/></g></symbol>
+<symbol id="ic-up" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 17l6-6 4 4 6-7M16 8h4v4"/></g></symbol>
+<symbol id="ic-down" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7l6 6 4-4 6 7M16 16h4v-4"/></g></symbol>
+<symbol id="ic-pct" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="M19 5L5 19"/><circle cx="7.5" cy="7.5" r="2.5"/><circle cx="16.5" cy="16.5" r="2.5"/></g></symbol>
+<symbol id="ic-doc" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"><path d="M6 3h8l4 4v14H6V3ZM14 3v4h4M9 12h6M9 16h4"/></g></symbol>
+<symbol id="ic-chart" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20V4M4 20h16M8 16v-4M12 16V8M16 16v-6"/></g></symbol>
+<symbol id="ic-safe" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="2"/><circle cx="12" cy="12" r="4"/><path d="M12 12h3M7 20v1M17 20v1"/></g></symbol>
+<symbol id="ic-hand" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"><path d="M3 11l4-1 5 3 5-3 4 1-2 6-3 1-4-2-4 2-3-1-2-6Z"/></g></symbol>
+<symbol id="ic-bag" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"><path d="M8 3l-2 4M16 3l2 4M5 7h14l-1 13H6L5 7ZM9 11v4M15 11v4"/></g></symbol>
+<symbol id="ic-clock" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></g></symbol>
+<symbol id="ic-scale" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v18M6 7h12M6 7l-3 6h6l-3-6ZM18 7l-3 6h6l-3-6ZM8 21h8"/></g></symbol>
+<symbol id="ic-tax" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"><path d="M6 3h12v18l-3-2-3 2-3-2-3 2V3ZM9 8h6M9 12h6"/></g></symbol>
+<symbol id="ic-globe" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 3 2.5 15 0 18M12 3c-2.5 3-2.5 15 0 18"/></g></symbol>
+<symbol id="ic-crypto" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M9 8h4a2 2 0 0 1 0 4H9h4a2 2 0 0 1 0 4H9M10 6v12"/></g></symbol>
+<symbol id="ic-stack" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"><path d="M12 3l9 5-9 5-9-5 9-5ZM3 13l9 5 9-5M3 17l9 5 9-5"/></g></symbol>
+<symbol id="ic-swap" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 8h13l-3-3M20 16H7l3 3"/></g></symbol>
+<symbol id="ic-talk" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"><path d="M4 5h16v11H8l-4 4V5Z"/><path d="M8 9h8M8 12h5"/></g></symbol>
+</defs></svg>
+
+<div class="wrap">
+<nav><a href="#w">Wörter</a><a href="#s">Sätze</a><a href="#c">Chat</a><a href="#t">Text</a><a href="#b">Prüfung</a><a href="#q">Quiz</a></nav>
+<header>
+<div class="acct">
+<span class="kick"><svg><use href="#ic-money"/></svg>Wortschatz · Thema 15</span>
+<h1><span class="a">Geld</span> &amp; <span class="b">Finanzen</span></h1>
+<div class="sub">Деньги и финансы – бюджет, банк, сбережения, кредиты</div>
+<div class="bal"><div><div class="lab">Wortschatz-Konto</div><div class="num">45 + 22 €</div></div></div>
+</div>
+<div class="tags"><span class="tag on">B1</span><span class="tag on">B2</span><span class="tag on">C1</span><span class="tag">45 Wörter</span><span class="tag">22 Wendungen</span><span class="tag t">+ Prüfung</span></div>
+</header>
+<p class="intro">Деньги – практичная и дискуссионная тема: бюджет, сбережения, кредиты, инфляция, безналичная оплата. <b>45 слов + 22 выражения</b>, диалог, текст с переводом и расширенный <b>Prüfungs-Booster</b>: Redemittel, словообразование, коллокации, пары и грамматика (Genitiv).</p>
+<div class="leg"><span><i class="sw" style="background:var(--der)"></i><span class="art der">der</span></span><span><i class="sw" style="background:var(--die)"></i><span class="art die">die</span></span><span><i class="sw" style="background:var(--das)"></i><span class="art das">das</span></span></div>
+
+<section id="w"><div class="sh"><span class="n">1</span><h2>Wortschatz</h2><span class="ln"></span></div><p class="ssub">45 слов по уровням B1 → C1</p><div id="vocab"></div></section>
+<section id="s"><div class="sh"><span class="n">2</span><h2>Sätze &amp; Wendungen</h2><span class="ln"></span></div><p class="ssub">22 выражения о деньгах и финансах</p><div id="phr"></div></section>
+
+<section id="c"><div class="sh"><span class="n">3</span><h2>Chat-Dialog</h2><span class="ln"></span></div><p class="ssub">Лео и Ким о бюджете и накоплениях</p>
+<div class="chat"><div class="top">Leo &amp; Kim · Über Geld reden</div><div class="body">
+<div class="msg l"><span class="who">Leo</span>Ich komme mit meinem <b>Gehalt</b> kaum über die Runden. Am Monatsende ist mein <b>Konto</b> leer.</div>
+<div class="msg r"><span class="who">Kim</span>Vielleicht solltest du ein <b>Haushaltsbuch</b> führen. So siehst du genau deine <b>Ausgaben</b>.</div>
+<div class="msg l"><span class="who">Leo</span>Stimmt. Die <b>Miete</b> frisst die Hälfte, und der Rest geht für <b>Lebensmittel</b> und <b>Rechnungen</b> drauf.</div>
+<div class="msg r"><span class="who">Kim</span>Trotzdem solltest du jeden Monat etwas <b>sparen</b> – ein kleiner <b>Notgroschen</b> ist wichtig.</div>
+<div class="msg l"><span class="who">Leo</span>Ich weiß. Aber bei der aktuellen <b>Inflation</b> wird alles teurer. Sparen fällt schwer.</div>
+<div class="msg r"><span class="who">Kim</span>Verstehe. Hast du schon mal über ein <b>Sparkonto</b> oder ein <b>Tagesgeld</b> nachgedacht? Wegen der <b>Zinsen</b>.</div>
+<div class="msg l"><span class="who">Leo</span>Gute Idee. Aber bloß keinen <b>Kredit</b> aufnehmen – <b>Schulden</b> will ich auf keinen Fall.</div>
+<div class="msg r"><span class="who">Kim</span>Sehr vernünftig. Erst ein <b>Budget</b> aufstellen, dann sparen. Du kriegst das hin! 💰</div>
+</div></div></section>
+
+<section id="t"><div class="sh"><span class="n">4</span><h2>Lesetext</h2><span class="ln"></span></div><p class="ssub">Грамотное обращение с деньгами – текст уровня B2–C1 + перевод</p>
+<div class="read"><h3>Der kluge Umgang mit Geld</h3>
+<p>Der bewusste <b>Umgang</b> mit <b>Geld</b> will gelernt sein. Wer den Überblick über seine <b>Finanzen</b> behalten möchte, sollte ein <b>Budget</b> aufstellen und seine <b>Einnahmen</b> und <b>Ausgaben</b> regelmäßig vergleichen. Ein Teil des <b>Einkommens</b> sollte idealerweise auf ein <b>Sparkonto</b> fließen, denn ein finanzielles Polster gibt Sicherheit. Wegen der steigenden <b>Inflation</b> verliert das Geld jedoch an Wert, weshalb viele nach <b>Anlagemöglichkeiten</b> suchen. Trotz des Risikos investieren manche in <b>Aktien</b> oder <b>Fonds</b>, in der Hoffnung auf eine bessere <b>Rendite</b> als bei den niedrigen <b>Zinsen</b> der Bank. Beim Bezahlen setzt sich das <b>bargeldlose</b> Zahlen immer stärker durch: Viele nutzen <b>Kreditkarte</b> oder Smartphone statt <b>Bargeld</b>. Wichtig ist, nicht über die eigenen <b>Verhältnisse</b> zu leben und sich nicht leichtfertig zu <b>verschulden</b>. Denn wer seine Ausgaben im Griff hat, lebt am Ende deutlich entspannter.</p>
+<button class="tgl" onclick="this.nextElementSibling.style.display='block';this.style.display='none'">Перевод ↓</button>
+<div class="ru" style="display:none">Осознанному <b>обращению</b> с <b>деньгами</b> нужно учиться. Кто хочет сохранять контроль над своими <b>финансами</b>, должен составить <b>бюджет</b> и регулярно сравнивать <b>доходы</b> и <b>расходы</b>. Часть <b>дохода</b> в идеале должна поступать на <b>сберегательный счёт</b>, ведь финансовая подушка даёт уверенность. Однако из-за растущей <b>инфляции</b> деньги теряют в стоимости, поэтому многие ищут <b>варианты вложения</b>. Несмотря на риск, некоторые инвестируют в <b>акции</b> или <b>фонды</b> в надежде на лучшую <b>доходность</b>, чем низкие <b>проценты</b> в банке. В оплате всё сильнее утверждается <b>безналичный</b> расчёт: многие используют <b>кредитную карту</b> или смартфон вместо <b>наличных</b>. Важно не жить не по <b>средствам</b> и не влезать легкомысленно в <b>долги</b>. Ведь кто держит расходы под контролем, в итоге живёт заметно спокойнее.</div>
+</div></section>
+
+<section id="b"><div class="sh"><span class="n">5</span><h2>Prüfungs-Booster</h2><span class="ln"></span></div><p class="ssub">Redemittel, словообразование, коллокации и пары</p>
+<div class="booster">
+<div class="bh"><svg><use href="#ic-talk"/></svg>Redemittel · Sprechen &amp; Schreiben</div>
+<div id="red"></div>
+<div class="bh sk"><svg><use href="#ic-stack"/></svg>Wortbildung · корни и производные</div>
+<div class="wb" id="wb"></div>
+<div class="bh em"><svg><use href="#ic-doc"/></svg>Mini-Grammatik · Genitiv (родительный)</div>
+<div class="gram">
+<p><b>Genitiv</b> выражает принадлежность и идёт после ряда предлогов. Артикли: <span class="o">des/eines</span> (m/n, +<b>-s/-es</b> у сущ.), <span class="o">der/einer</span> (f, Pl).</p>
+<div class="ex">der Wert <b>des Geldes</b> · die Höhe <b>der Miete</b> · das Risiko <b>einer Anlage</b></div>
+<p>Предлоги с Genitiv: <span class="o">wegen, trotz, während, aufgrund, statt</span>.</p>
+<div class="ex"><b>wegen der</b> Inflation · <b>trotz des</b> Risikos · <b>während des</b> Monats · <b>aufgrund der</b> Zinsen</div>
+</div>
+<div class="bh em"><svg><use href="#ic-chart"/></svg>Kollokationen · “слово + слово”</div>
+<div class="gram">
+<p><b>Geld</b> verdienen / ausgeben / sparen · <b>ein Konto</b> eröffnen ↔ auflösen · <b>einen Kredit</b> aufnehmen / abbezahlen · <b>Schulden</b> machen / tilgen · <b>ein Budget</b> aufstellen · <b>Geld</b> anlegen / überweisen · <b>die Rechnung</b> begleichen · <b>über die Runden</b> kommen.</p>
+</div>
+<div class="bh"><svg><use href="#ic-swap"/></svg>Synonyme &amp; Gegenteile</div>
+<div id="pairs"></div>
+</div></section>
+
+<section id="q"><div class="sh"><span class="n">6</span><h2>Quiz</h2><span class="ln"></span></div><p class="ssub">8 вопросов – уровень B2–C1 – с ответами</p>
+<div class="quiz"><div class="qp"><i id="qbar"></i></div><div id="qbody"><div class="qt" id="qt"></div><div id="qo"></div><div class="exp" id="qe"></div></div>
+<div class="qf"><span class="qs" id="qs">0 / 8</span><button class="qn" id="qn" disabled>Weiter ›</button></div></div></section>
+
+<footer>Wortschatz · Geld &amp; Finanzen · B1–C1</footer>
+</div>
+
+<script>
+const vocab=[
+{lvl:1,ic:'money',art:'das',w:'Geld',tr:'гельт',ru:'деньги',ex:'Ich habe nicht viel Geld dabei.'},
+{lvl:1,ic:'coins',art:'das',w:'Bargeld',tr:'бАргельт',ru:'наличные',ex:'Zahlen Sie bar oder mit Karte?'},
+{lvl:1,ic:'card',art:'die',w:'Karte',tr:'кАрте',ru:'карта',ex:'Ich zahle mit Karte.'},
+{lvl:1,ic:'bank',art:'die',w:'Bank',tr:'банк',ru:'банк',ex:'Die Bank hat bis 16 Uhr geöffnet.'},
+{lvl:1,ic:'wallet',art:'das',w:'Konto',tr:'кОнто',ru:'счёт',ex:'Mein Konto ist überzogen.'},
+{lvl:1,ic:'up',art:'',w:'verdienen',tr:'фердИнен',ru:'зарабатывать',ex:'Sie verdient gut.'},
+{lvl:1,ic:'bag',art:'',w:'ausgeben',tr:'Аусгебен',ru:'тратить',ex:'Ich gebe zu viel Geld aus.'},
+{lvl:1,ic:'piggy',art:'',w:'sparen',tr:'шпАрен',ru:'копить, экономить',ex:'Wir sparen für den Urlaub.'},
+{lvl:1,ic:'money',art:'',w:'kosten',tr:'кОстен',ru:'стоить',ex:'Wie viel kostet das?'},
+{lvl:1,ic:'money',art:'',w:'bezahlen',tr:'бецАлен',ru:'платить',ex:'Ich bezahle die Rechnung.'},
+{lvl:1,ic:'doc',art:'die',w:'Rechnung',tr:'рЭхнунг',ru:'счёт (к оплате)',ex:'Die Rechnung ist hoch.'},
+{lvl:1,ic:'wallet',art:'die',w:'Miete',tr:'мИте',ru:'аренда',ex:'Die Miete steigt jedes Jahr.'},
+{lvl:1,ic:'down',art:'',w:'teuer',tr:'тОйер',ru:'дорогой',ex:'Das Auto ist zu teuer.'},
+{lvl:1,ic:'up',art:'',w:'billig',tr:'бИллих',ru:'дешёвый',ex:'Im Angebot ist es billig.'},
+{lvl:1,ic:'coins',art:'',w:'wechseln',tr:'вЭксельн',ru:'менять, разменивать',ex:'Kannst du mir Geld wechseln?'},
+{lvl:1,ic:'bag',art:'der',w:'Preis',tr:'прайс',ru:'цена',ex:'Der Preis ist gestiegen.'},
+{lvl:1,ic:'wallet',art:'der',w:'Geldbeutel',tr:'гЕльтбойтель',ru:'кошелёк',ex:'Mein Geldbeutel ist leer.'},
+{lvl:1,ic:'money',art:'',w:'leihen',tr:'лАйен',ru:'давать/брать взаймы',ex:'Kannst du mir 20 Euro leihen?'},
+{lvl:1,ic:'bag',art:'',w:'kaufen',tr:'кАуфен',ru:'покупать',ex:'Ich kaufe ein neues Handy.'},
+{lvl:1,ic:'piggy',art:'das',w:'Sparschwein',tr:'шпАршвайн',ru:'копилка',ex:'Das Kind füllt sein Sparschwein.'},
+{lvl:2,ic:'up',art:'das',w:'Einkommen',tr:'Айнкоммен',ru:'доход',ex:'Das Einkommen reicht gerade so.'},
+{lvl:2,ic:'up',art:'die',w:'Einnahme',tr:'Айннаме',ru:'поступление, доход',ex:'Die Einnahmen decken die Kosten.'},
+{lvl:2,ic:'down',art:'die',w:'Ausgabe',tr:'Аусгабе',ru:'расход',ex:'Die Ausgaben sind zu hoch.'},
+{lvl:2,ic:'chart',art:'das',w:'Budget',tr:'бюджЭ',ru:'бюджет',ex:'Wir halten unser Budget ein.'},
+{lvl:2,ic:'card',art:'die',w:'Kreditkarte',tr:'кредИткарте',ru:'кредитная карта',ex:'Ich zahle mit Kreditkarte.'},
+{lvl:2,ic:'money',art:'der',w:'Kredit',tr:'кредИт',ru:'кредит',ex:'Er nimmt einen Kredit auf.'},
+{lvl:2,ic:'down',art:'die',w:'Schulden',tr:'шУльден',ru:'долги',ex:'Sie hat keine Schulden.'},
+{lvl:2,ic:'pct',art:'der',w:'Zins',tr:'цинс',ru:'процент (по вкладу)',ex:'Die Zinsen sind sehr niedrig.'},
+{lvl:2,ic:'piggy',art:'das',w:'Sparkonto',tr:'шпАрконто',ru:'сберегательный счёт',ex:'Ich lege Geld aufs Sparkonto.'},
+{lvl:2,ic:'swap',art:'',w:'überweisen',tr:'юбервАйзен',ru:'переводить (деньги)',ex:'Ich überweise dir das Geld.'},
+{lvl:2,ic:'doc',art:'das',w:'Haushaltsbuch',tr:'хАусхальтсбух',ru:'учёт расходов',ex:'Ein Haushaltsbuch hilft beim Sparen.'},
+{lvl:2,ic:'scale',art:'',w:'sich leisten',tr:'зих лАйстен',ru:'позволить себе',ex:'Das kann ich mir nicht leisten.'},
+{lvl:2,ic:'tax',art:'die',w:'Steuer',tr:'штОйер',ru:'налог',ex:'Die Steuern sind hoch.'},
+{lvl:2,ic:'bag',art:'',w:'sich verschulden',tr:'',ru:'влезать в долги',ex:'Viele verschulden sich beim Hauskauf.'},
+{lvl:2,ic:'wallet',art:'',w:'überziehen',tr:'юберцИен',ru:'уйти в минус',ex:'Ich habe mein Konto überzogen.'},
+{lvl:3,ic:'globe',art:'die',w:'Inflation',tr:'инфляцьОн',ru:'инфляция',ex:'Die Inflation frisst die Ersparnisse.'},
+{lvl:3,ic:'chart',art:'die',w:'Aktie',tr:'Акцие',ru:'акция',ex:'Er investiert in Aktien.'},
+{lvl:3,ic:'up',art:'die',w:'Rendite',tr:'рендИте',ru:'доходность',ex:'Die Rendite war besser als erwartet.'},
+{lvl:3,ic:'safe',art:'',w:'investieren',tr:'инвестИрен',ru:'инвестировать',ex:'Sie investiert in Immobilien.'},
+{lvl:3,ic:'safe',art:'',w:'anlegen',tr:'Анлеген',ru:'вкладывать (деньги)',ex:'Wie soll ich mein Geld anlegen?'},
+{lvl:3,ic:'safe',art:'die',w:'Anlage',tr:'Анлаге',ru:'вложение, инвестиция',ex:'Diese Anlage ist sicher.'},
+{lvl:3,ic:'scale',art:'',w:'bargeldlos',tr:'бАргельтлос',ru:'безналичный',ex:'Bargeldloses Zahlen ist bequem.'},
+{lvl:3,ic:'down',art:'',w:'verschwenden',tr:'фершвЭнден',ru:'транжирить',ex:'Verschwende dein Geld nicht.'},
+{lvl:3,ic:'piggy',art:'die',w:'Ersparnisse',tr:'эршпАрнисе',ru:'сбережения',ex:'Seine Ersparnisse sind aufgebraucht.'},
+{lvl:3,ic:'crypto',art:'die',w:'Kryptowährung',tr:'крИптовэрунг',ru:'криптовалюта',ex:'Kryptowährungen sind sehr riskant.'},
+{lvl:3,ic:'wallet',art:'die',w:'Verhältnisse',tr:'ферхЭльтнисе',ru:'(материальные) средства',ex:'Man soll nicht über seine Verhältnisse leben.'}
+];
+const phrases=[
+{de:'Geld verdienen / ausgeben',tr:'',ru:'зарабатывать / тратить деньги'},
+{de:'Geld sparen',tr:'гельт шпАрен',ru:'копить деньги'},
+{de:'ein Konto eröffnen',tr:'айн кОнто эрЁфнен',ru:'открыть счёт'},
+{de:'ein Konto auflösen',tr:'',ru:'закрыть счёт'},
+{de:'einen Kredit aufnehmen',tr:'',ru:'взять кредит'},
+{de:'einen Kredit abbezahlen',tr:'',ru:'выплатить кредит'},
+{de:'Schulden machen',tr:'шУльден мАхен',ru:'влезать в долги'},
+{de:'Schulden tilgen',tr:'шУльден тИльген',ru:'погашать долги'},
+{de:'die Rechnung begleichen',tr:'',ru:'оплатить счёт'},
+{de:'Geld überweisen',tr:'гельт юбервАйзен',ru:'перевести деньги'},
+{de:'Geld anlegen / investieren',tr:'',ru:'вкладывать / инвестировать'},
+{de:'ein Budget aufstellen',tr:'',ru:'составить бюджет'},
+{de:'über die Runden kommen',tr:'',ru:'сводить концы с концами'},
+{de:'über seine Verhältnisse leben',tr:'',ru:'жить не по средствам'},
+{de:'sich etwas leisten können',tr:'',ru:'мочь себе позволить'},
+{de:'das Konto überziehen',tr:'',ru:'уйти в минус по счёту'},
+{de:'auf etwas sparen',tr:'ауф Этвас шпАрен',ru:'копить на что-то'},
+{de:'pleite sein',tr:'плАйте зайн',ru:'быть на мели'},
+{de:'die Kosten decken',tr:'ди кОстен дЭкен',ru:'покрывать расходы'},
+{de:'Geld zur Seite legen',tr:'',ru:'откладывать деньги'},
+{de:'an Wert verlieren',tr:'ан вэрт ферлИрен',ru:'терять в стоимости'},
+{de:'einen Notgroschen haben',tr:'',ru:'иметь заначку'}
+];
+const redemittel=[
+{de:'Was den Umgang mit Geld angeht, …',ru:'Что касается обращения с деньгами, …'},
+{de:'Mir ist es wichtig, jeden Monat etwas zu sparen.',ru:'Для меня важно каждый месяц что-то откладывать.'},
+{de:'Ein Vorteil des bargeldlosen Zahlens ist, dass …',ru:'Плюс безналичной оплаты в том, что …'},
+{de:'Aufgrund der Inflation wird alles teurer.',ru:'Из-за инфляции всё дорожает.'},
+{de:'Einerseits ist Sparen sinnvoll, andererseits …',ru:'С одной стороны копить разумно, с другой …'},
+{de:'Ich bin der Meinung, dass man Schulden vermeiden sollte.',ru:'Я считаю, что долгов стоит избегать.'},
+{de:'Trotz des Risikos kann sich eine Anlage lohnen.',ru:'Несмотря на риск, вложение может окупиться.'},
+{de:'Im Vergleich zu früher zahlen wir seltener bar.',ru:'По сравнению с прошлым мы реже платим наличными.'},
+{de:'Es lohnt sich, ein Haushaltsbuch zu führen.',ru:'Стоит вести учёт расходов.'},
+{de:'Letztlich lebt man entspannter, wenn man spart.',ru:'В итоге живёшь спокойнее, если копишь.'}
+];
+const wordbuild=[
+{root:'das Geld (деньги)',d:'der <b>Geld</b>beutel · die <b>Geld</b>börse · <b>geld</b>los · die <b>Geld</b>strafe · das Bar<b>geld</b>'},
+{root:'sparen (копить)',d:'die <b>Spar</b>kasse · das <b>Spar</b>konto · der <b>Spar</b>er · die Er<b>sparnis</b> · <b>spar</b>sam'},
+{root:'zahlen (платить)',d:'die <b>Zahlung</b> · be<b>zahlen</b> · ein<b>zahlen</b> · aus<b>zahlen</b> · das <b>Zahl</b>ungsmittel'},
+{root:'rechnen (считать)',d:'die <b>Rechnung</b> · der <b>Rechn</b>er · be<b>rechnen</b> · die Be<b>rechnung</b> · das Aus<b>rechnen</b>'},
+{root:'kaufen (покупать)',d:'der <b>Käuf</b>er · der Ein<b>kauf</b> · die <b>Kauf</b>kraft · ver<b>kaufen</b> · der Ver<b>käuf</b>er'}
+];
+const pairs=[
+{a:'die Einnahme',b:'die Ausgabe',t:'opp',ru:'доход / расход'},
+{a:'sparen',b:'verschwenden',t:'opp',ru:'копить / транжирить'},
+{a:'teuer',b:'billig',t:'opp',ru:'дорогой / дешёвый'},
+{a:'das Bargeld',b:'bargeldlos',t:'opp',ru:'наличные / безналичный'},
+{a:'der Kredit',b:'das Darlehen',t:'syn',ru:'кредит / заём'},
+{a:'reich',b:'arm',t:'opp',ru:'богатый / бедный'},
+{a:'das Gehalt',b:'das Einkommen',t:'syn',ru:'оклад / доход'},
+{a:'einzahlen',b:'abheben',t:'opp',ru:'вносить / снимать'},
+{a:'der Gewinn',b:'der Verlust',t:'opp',ru:'прибыль / убыток'}
+];
+const quiz=[
+{q:'“Стоимость денег” в Genitiv –',o:['der Wert des Geldes','der Wert dem Geld','der Wert das Geld'],a:0,ex:'Genitiv ср./м. рода: des Geldes (артикль des + -es у существительного).'},
+{q:'“Из-за инфляции” –',o:['wegen die Inflation','wegen der Inflation','wegen das Inflation'],a:1,ex:'wegen + Genitiv; Inflation – женский род → der Inflation.'},
+{q:'“Несмотря на риск” –',o:['trotz des Risikos','trotz dem Risiko','trotz das Risiko'],a:0,ex:'trotz + Genitiv: trotz des Risikos.'},
+{q:'Артикль слова „Konto“ –',o:['der','die','das'],a:2,ex:'das Konto (мн. ч. die Konten).'},
+{q:'Противоположность „einzahlen“ –',o:['abheben','überweisen','sparen'],a:0,ex:'einzahlen (вносить) ↔ abheben (снимать).'},
+{q:'“Взять кредит” –',o:['einen Kredit aufnehmen','einen Kredit machen','einen Kredit geben'],a:0,ex:'einen Kredit aufnehmen – устойчивая коллокация.'},
+{q:'“Сводить концы с концами” –',o:['über die Runden kommen','über das Geld kommen','über die Kosten gehen'],a:0,ex:'über die Runden kommen – идиома “справляться финансово”.'},
+{q:'„Rendite“ означает –',o:['долг','доходность вложения','налог'],a:1,ex:'die Rendite – доход/прибыльность инвестиции.'}
+];
+const vc=document.getElementById('vocab');let cur=0;
+vocab.forEach(v=>{if(v.lvl!==cur){cur=v.lvl;const h=document.createElement('div');h.className='lvl l'+cur;h.textContent=cur===1?'B1 · Grundwortschatz':cur===2?'B2 · Aufbauwortschatz':'C1 · Oberstufe';vc.appendChild(h);}
+const a=v.art?'<span class="art '+v.art+'">'+v.art+'</span> ':'';
+const d=document.createElement('div');d.className='w l'+v.lvl;d.innerHTML='<div class="ic"><svg><use href="#ic-'+v.ic+'"/></svg></div><div class="b"><div class="t">'+a+v.w+'</div><div class="tr">'+v.tr+'</div><div class="ru">'+v.ru+'</div><div class="ex">'+v.ex+'</div></div>';vc.appendChild(d);});
+const pc=document.getElementById('phr');phrases.forEach(p=>{const d=document.createElement('div');d.className='p';d.innerHTML='<div class="de">'+p.de+'</div>'+(p.tr?'<div class="tr">['+p.tr+']</div>':'')+'<div class="ru">'+p.ru+'</div>';pc.appendChild(d);});
+const rc=document.getElementById('red');redemittel.forEach(r=>{const d=document.createElement('div');d.className='red';d.innerHTML='<div class="de">'+r.de+'</div><div class="ru">'+r.ru+'</div>';rc.appendChild(d);});
+const wbc=document.getElementById('wb');wordbuild.forEach(w=>{const d=document.createElement('div');d.className='wbi';d.innerHTML='<div class="root">'+w.root+'</div><div class="deriv">'+w.d+'</div>';wbc.appendChild(d);});
+const prc=document.getElementById('pairs');pairs.forEach(p=>{const d=document.createElement('div');d.className='pair';d.innerHTML='<span class="l">'+p.a+'</span><span class="sym">'+(p.t==='opp'?'≠':'=')+'</span><span class="r">'+p.b+'</span><span class="pru">'+p.ru+'</span>';prc.appendChild(d);});
+let qi=0,sc=0,ans=false;const qt=document.getElementById('qt'),qo=document.getElementById('qo'),qe=document.getElementById('qe'),qbar=document.getElementById('qbar'),qs=document.getElementById('qs'),qn=document.getElementById('qn'),qbody=document.getElementById('qbody');
+function rq(){ans=false;qn.disabled=true;qe.className='exp';const it=quiz[qi];qt.textContent=(qi+1)+'. '+it.q;qo.innerHTML='';qbar.style.width=(qi/quiz.length*100)+'%';it.o.forEach((o,i)=>{const b=document.createElement('button');b.className='opt';b.textContent=o;b.onclick=()=>pick(i,b,it);qo.appendChild(b);});}
+function pick(i,b,it){if(ans)return;ans=true;[...qo.children].forEach((x,j)=>{x.disabled=true;if(j===it.a)x.classList.add('ok');});if(i!==it.a)b.classList.add('no');if(i===it.a)sc++;qs.textContent=sc+' / '+quiz.length;qe.textContent='✔ '+it.ex;qe.className='exp show';qn.disabled=false;}
+qn.onclick=()=>{if(qi<quiz.length-1){qi++;rq();}else{qbar.style.width='100%';const p=Math.round(sc/quiz.length*100);qbody.innerHTML='<div class="qr"><div class="big">'+sc+' / '+quiz.length+'</div><p>'+(p>=80?'Ausgezeichnet!':p>=50?'Gut gemacht!':'Weiter üben!')+' ('+p+'%)</p></div>';qn.textContent='Neu';qn.onclick=()=>location.reload();}};
+rq();
+</script>
+</body></html>

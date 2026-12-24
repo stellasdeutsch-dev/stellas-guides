@@ -1,0 +1,724 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<script src="conf.js"></script>
+<script src="../app-kit/shim.min.js"></script>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Stellas Deutsch 2026 | Das Passiv</title>
+    <!-- Подключение иконок -->
+    <link rel="stylesheet" href="../app-kit/fa/css/all.min.css">
+    
+    <style>
+        /* --- APPLE GLASS UI & CORE STYLES --- */
+        :root {
+            --glass-bg: rgba(255, 255, 255, 0.65);
+            --glass-border: rgba(255, 255, 255, 0.4);
+            --glass-shadow: 0 8px 32px 0 rgba(31, 38, 135, 0.15);
+            --blur: blur(20px);
+            --primary: #007AFF; /* Apple Blue */
+            --secondary: #5E5CE6; /* Apple Indigo */
+            --success: #34C759;
+            --error: #FF3B30;
+            --text-dark: #1D1D1F;
+            --text-light: #86868B;
+            --radius-l: 24px;
+            --radius-m: 16px;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+            background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+            margin: 0;
+            padding: 0;
+            color: var(--text-dark);
+            overflow-x: hidden;
+            line-height: 1.6;
+        }
+
+        /* Живой фон (Mesh Gradient Animation) */
+        .ambient-bg {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100vw;
+            height: 100vh;
+            z-index: -1;
+            background: 
+                radial-gradient(circle at 15% 50%, rgba(0, 122, 255, 0.15), transparent 25%),
+                radial-gradient(circle at 85% 30%, rgba(94, 92, 230, 0.15), transparent 25%);
+            filter: blur(60px);
+            animation: moveBg 10s infinite alternate;
+        }
+
+        @keyframes moveBg {
+            0% { transform: scale(1); }
+            100% { transform: scale(1.1); }
+        }
+
+        /* Container */
+        .container {
+            max-width: 900px;
+            margin: 0 auto;
+            padding: 40px 20px;
+        }
+
+        /* Typography */
+        h1, h2, h3 {
+            font-weight: 700;
+            letter-spacing: -0.02em;
+            margin-bottom: 0.5em;
+        }
+
+        h1 { font-size: 3.5rem; background: linear-gradient(135deg, var(--primary), var(--secondary)); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
+        h2 { font-size: 2rem; margin-top: 2rem; }
+        p { font-size: 1.1rem; color: #333; margin-bottom: 1.5rem; }
+
+        /* Glass Cards */
+        .glass-card {
+            background: var(--glass-bg);
+            backdrop-filter: var(--blur);
+            -webkit-backdrop-filter: var(--blur);
+            border: 1px solid var(--glass-border);
+            border-radius: var(--radius-l);
+            padding: 30px;
+            margin-bottom: 30px;
+            box-shadow: var(--glass-shadow);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            opacity: 0; /* Для анимации появления */
+            transform: translateY(20px);
+        }
+
+        .glass-card.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .glass-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 12px 40px 0 rgba(31, 38, 135, 0.2);
+        }
+
+        /* Audio Button */
+        .audio-btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 32px;
+            height: 32px;
+            background: rgba(0, 122, 255, 0.1);
+            color: var(--primary);
+            border-radius: 50%;
+            border: none;
+            cursor: pointer;
+            margin-left: 8px;
+            transition: all 0.2s;
+        }
+
+        .audio-btn:hover {
+            background: var(--primary);
+            color: white;
+            transform: scale(1.1);
+        }
+
+        /* Tables */
+        .glass-table {
+            width: 100%;
+            border-collapse: separate;
+            border-spacing: 0;
+            margin: 20px 0;
+        }
+
+        .glass-table th, .glass-table td {
+            padding: 15px;
+            text-align: left;
+            border-bottom: 1px solid rgba(0,0,0,0.05);
+        }
+
+        .glass-table th {
+            color: var(--text-light);
+            font-weight: 600;
+            text-transform: uppercase;
+            font-size: 0.85rem;
+        }
+
+        .glass-table tr:last-child td {
+            border-bottom: none;
+        }
+
+        /* Compare Grid */
+        .compare-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+        }
+
+        @media (max-width: 768px) {
+            .compare-grid { grid-template-columns: 1fr; }
+            h1 { font-size: 2.5rem; }
+        }
+
+        /* Badges & Highlights */
+        .badge {
+            display: inline-block;
+            padding: 4px 12px;
+            border-radius: 100px;
+            font-size: 0.85rem;
+            font-weight: 600;
+            background: rgba(0, 0, 0, 0.05);
+            margin-right: 8px;
+        }
+
+        .highlight {
+            color: var(--primary);
+            font-weight: 600;
+        }
+
+        /* --- EXERCISES STYLES --- */
+        .quiz-container {
+            margin-top: 20px;
+        }
+
+        .quiz-option {
+            display: block;
+            width: 100%;
+            padding: 15px;
+            margin-bottom: 10px;
+            background: rgba(255,255,255, 0.5);
+            border: 2px solid transparent;
+            border-radius: var(--radius-m);
+            text-align: left;
+            cursor: pointer;
+            font-size: 1rem;
+            transition: all 0.2s;
+        }
+
+        .quiz-option:hover {
+            background: rgba(255,255,255, 0.8);
+            border-color: var(--primary);
+        }
+
+        .quiz-option.selected {
+            background: var(--primary);
+            color: white;
+        }
+
+        .quiz-option.correct {
+            background: var(--success);
+            color: white;
+            border-color: var(--success);
+        }
+
+        .quiz-option.wrong {
+            background: var(--error);
+            color: white;
+            border-color: var(--error);
+        }
+
+        .check-btn {
+            background: var(--primary);
+            color: white;
+            border: none;
+            padding: 12px 30px;
+            border-radius: 100px;
+            font-size: 1rem;
+            font-weight: 600;
+            cursor: pointer;
+            margin-top: 15px;
+            transition: transform 0.2s;
+        }
+
+        .check-btn:hover {
+            transform: scale(1.05);
+            box-shadow: 0 4px 15px rgba(0, 122, 255, 0.4);
+        }
+
+        .feedback {
+            margin-top: 15px;
+            padding: 15px;
+            border-radius: var(--radius-m);
+            font-size: 0.95rem;
+            display: none;
+            animation: fadeIn 0.3s ease;
+        }
+
+        .feedback.success {
+            background: rgba(52, 199, 89, 0.15);
+            color: #1e7e34;
+            border: 1px solid rgba(52, 199, 89, 0.3);
+        }
+
+        .feedback.error {
+            background: rgba(255, 59, 48, 0.15);
+            color: #c92a2a;
+            border: 1px solid rgba(255, 59, 48, 0.3);
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(5px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* Inputs for Gap Fill */
+        .gap-input {
+            border: none;
+            border-bottom: 2px solid var(--text-light);
+            background: transparent;
+            width: 100px;
+            text-align: center;
+            font-size: 1.1rem;
+            color: var(--primary);
+            font-weight: bold;
+            padding: 5px;
+            transition: border-color 0.3s;
+        }
+        .gap-input:focus {
+            outline: none;
+            border-color: var(--primary);
+        }
+
+        .icon-header {
+            font-size: 2rem;
+            margin-bottom: 15px;
+            background: white;
+            width: 60px;
+            height: 60px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 50%;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+        }
+
+    </style>
+<style>[data-cut]{display:none!important}footer{display:none!important}img.fe{display:inline-block;width:1em;height:1em;vertical-align:-.12em}html,body{overflow-x:clip}h1,h2,h3{overflow-wrap:anywhere}:lang(de){-webkit-hyphens:auto;hyphens:auto;hyphenate-limit-chars:12 4 4}@media (max-width:640px){:is(nav,header):is(.sticky,.fixed) :is(.text-xl,.text-lg,.text-2xl).font-bold{font-size:1rem;line-height:1.2;white-space:nowrap}:is(nav,header):is(.sticky,.fixed) .tracking-widest{display:none}}</style>
+</head>
+<body>
+
+    <div class="ambient-bg"></div>
+
+    <div class="container">
+        <!-- HEADER -->
+        <header style="text-align: center; margin-bottom: 60px; margin-top: 40px;">
+            <div style="font-weight: 800; text-transform: uppercase; color: var(--text-light); letter-spacing: 2px; margin-bottom: 10px;">Stellas Deutsch 2026</div>
+            <h1>Das Passiv</h1>
+            <p style="font-size: 1.4rem; color: var(--text-light);">"Ты думал, ты действуешь, а тебя уже давно действуют."</p>
+        </header>
+
+        <!-- INTRO -->
+        <section class="glass-card scroll-animate">
+            <div class="icon-header" style="color: var(--secondary);">
+                <i class="fa-solid fa-ghost"></i>
+            </div>
+            <h2>Что вообще такое Passiv?</h2>
+            <p>
+                Когда тебе важно не <b>кто</b> делает, а <b>что</b> делается.
+                Ты не строишь дом – дом строится. Ты не крадешь тачку – тачка крадется.
+            </p>
+            <p>
+                Именно так немцы выносят действующего на мороз и ставят на пьедестал объект действия. 
+                Добро пожаловать в мир пассивного залога.
+            </p>
+        </section>
+
+        <!-- ACTIVE VS PASSIVE -->
+        <section class="glass-card scroll-animate">
+            <div class="icon-header" style="color: var(--primary);">
+                <i class="fa-solid fa-scale-balanced"></i>
+            </div>
+            <h2>Старт с простого: Aktiv vs Passiv</h2>
+            <div class="compare-grid">
+                <div>
+                    <h3 style="color: var(--text-light);">Aktiv</h3>
+                    <div style="background: rgba(255,255,255,0.4); padding: 15px; border-radius: 12px; margin-bottom: 10px;">
+                        <strong>Andreas isst den Kuchen.</strong>
+                        <button class="audio-btn" onclick="speak('Andreas isst den Kuchen')"><i class="fa-solid fa-volume-high"></i></button>
+                        <br><small>Андреас ест пирог.</small>
+                    </div>
+                    <div style="background: rgba(255,255,255,0.4); padding: 15px; border-radius: 12px; margin-bottom: 10px;">
+                        <strong>Man baut das Haus.</strong>
+                        <button class="audio-btn" onclick="speak('Man baut das Haus')"><i class="fa-solid fa-volume-high"></i></button>
+                        <br><small>Строят дом.</small>
+                    </div>
+                    <div style="background: rgba(255,255,255,0.4); padding: 15px; border-radius: 12px;">
+                        <strong>Der Dieb stiehlt den Wagen.</strong>
+                        <button class="audio-btn" onclick="speak('Der Dieb stiehlt den Wagen')"><i class="fa-solid fa-volume-high"></i></button>
+                        <br><small>Вор крадет машину.</small>
+                    </div>
+                </div>
+                <div>
+                    <h3 style="color: var(--primary);">Passiv</h3>
+                    <div style="background: rgba(255,255,255,0.8); padding: 15px; border-radius: 12px; margin-bottom: 10px; border-left: 4px solid var(--primary);">
+                        <strong>Der Kuchen wird gegessen.</strong>
+                        <button class="audio-btn" onclick="speak('Der Kuchen wird gegessen')"><i class="fa-solid fa-volume-high"></i></button>
+                        <br><small>Пирог едят.</small>
+                    </div>
+                    <div style="background: rgba(255,255,255,0.8); padding: 15px; border-radius: 12px; margin-bottom: 10px; border-left: 4px solid var(--primary);">
+                        <strong>Das Haus wird gebaut.</strong>
+                        <button class="audio-btn" onclick="speak('Das Haus wird gebaut')"><i class="fa-solid fa-volume-high"></i></button>
+                        <br><small>Дом строится.</small>
+                    </div>
+                    <div style="background: rgba(255,255,255,0.8); padding: 15px; border-radius: 12px; border-left: 4px solid var(--primary);">
+                        <strong>Der Wagen wird gestohlen.</strong>
+                        <button class="audio-btn" onclick="speak('Der Wagen wird gestohlen')"><i class="fa-solid fa-volume-high"></i></button>
+                        <br><small>Машину крадут.</small>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- FORMULA -->
+        <section class="glass-card scroll-animate" style="background: linear-gradient(135deg, rgba(255,255,255,0.8), rgba(230,240,255,0.8));">
+            <div class="icon-header" style="color: var(--text-dark);">
+                <i class="fa-solid fa-flask"></i>
+            </div>
+            <h2>Формула на салфетке</h2>
+            <ul style="list-style: none; padding: 0;">
+                <li style="margin-bottom: 15px; font-size: 1.1rem;"><i class="fa-solid fa-check-circle" style="color: var(--success); margin-right: 10px;"></i> Активный объект становится <strong>подлежащим</strong>.</li>
+                <li style="margin-bottom: 15px; font-size: 1.1rem;"><i class="fa-solid fa-check-circle" style="color: var(--success); margin-right: 10px;"></i> Глагол <strong>werden</strong> (изменяется по временам).</li>
+                <li style="margin-bottom: 15px; font-size: 1.1rem;"><i class="fa-solid fa-check-circle" style="color: var(--success); margin-right: 10px;"></i> Смысловой глагол в <strong>Partizip II</strong> (в самый конец).</li>
+                <li style="margin-bottom: 15px; font-size: 1.1rem;"><i class="fa-solid fa-check-circle" style="color: var(--success); margin-right: 10px;"></i> Исполнитель? Через <strong>von</strong> или <strong>durch</strong> (если очень нужен).</li>
+            </ul>
+        </section>
+
+        <!-- VORGANG VS ZUSTAND -->
+        <section class="glass-card scroll-animate">
+            <div class="icon-header" style="color: #FF9500;">
+                <i class="fa-solid fa-bolt"></i>
+            </div>
+            <h2>Werden-Passiv vs Sein-Passiv</h2>
+            <div class="compare-grid">
+                <div>
+                    <h3>🔄 Vorgangspassiv (Процесс)</h3>
+                    <p style="font-size: 0.9rem; color: var(--text-light);">Что-то делается прямо сейчас или регулярно.</p>
+                    <div class="badge">werden + Partizip II</div>
+                    <p style="margin-top: 10px;">
+                        <strong>Das Fenster wird geöffnet.</strong>
+                        <button class="audio-btn" onclick="speak('Das Fenster wird geöffnet')"><i class="fa-solid fa-volume-high"></i></button>
+                        <br>Окно открывается (кто-то его толкает).
+                    </p>
+                </div>
+                <div>
+                    <h3>🧊 Zustandspassiv (Результат)</h3>
+                    <p style="font-size: 0.9rem; color: var(--text-light);">Уже сделано, состояние зафиксировано.</p>
+                    <div class="badge">sein + Partizip II</div>
+                    <p style="margin-top: 10px;">
+                        <strong>Das Fenster ist geöffnet.</strong>
+                        <button class="audio-btn" onclick="speak('Das Fenster ist geöffnet')"><i class="fa-solid fa-volume-high"></i></button>
+                        <br>Окно открыто (стоит открытым).
+                    </p>
+                </div>
+            </div>
+        </section>
+
+        <!-- TENSES TABLE -->
+        <section class="glass-card scroll-animate">
+            <div class="icon-header" style="color: var(--secondary);">
+                <i class="fa-solid fa-table"></i>
+            </div>
+            <h2>Таблица, которую стоит выучить</h2>
+            <p>Спряжение werden для Vorgangspassiv на примере: <em>Der Wagen... (stehlen)</em></p>
+            <div style="overflow-x: auto;">
+                <table class="glass-table">
+                    <thead>
+                        <tr>
+                            <th>Время</th>
+                            <th>Beispiel</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>Präsens</td>
+                            <td>Der Wagen <strong>wird</strong> gestohlen.</td>
+                        </tr>
+                        <tr>
+                            <td>Präteritum</td>
+                            <td>Der Wagen <strong>wurde</strong> gestohlen.</td>
+                        </tr>
+                        <tr>
+                            <td>Perfekt</td>
+                            <td>Der Wagen <strong>ist</strong> gestohlen <strong>worden</strong>.</td>
+                        </tr>
+                        <tr>
+                            <td>Plusquamperfekt</td>
+                            <td>Der Wagen <strong>war</strong> gestohlen <strong>worden</strong>.</td>
+                        </tr>
+                        <tr>
+                            <td>Futur I</td>
+                            <td>Der Wagen <strong>wird</strong> gestohlen <strong>werden</strong>.</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+            <p style="margin-top: 15px; font-size: 0.9rem; color: var(--error);">
+                <i class="fa-solid fa-triangle-exclamation"></i> <strong>Важно:</strong> В Perfekt используется просто <strong>worden</strong>, а не "geworden"!
+            </p>
+        </section>
+
+        <!-- EXERCISE 1: GAP FILL -->
+        <section class="glass-card scroll-animate" style="border-left: 5px solid var(--secondary);">
+            <h2>👨‍💻 Тренажер №1: Почувствуй время</h2>
+            <p>Вставь правильную форму вспомогательного глагола <strong>werden</strong> или <strong>sein</strong> в зависимости от контекста и времени.</p>
+            
+            <div class="quiz-container" id="ex1">
+                <!-- Question 1 -->
+                <div style="margin-bottom: 20px;">
+                    <p>1. (Präteritum) Das Haus <input type="text" class="gap-input" id="ex1-q1"> 1990 gebaut.</p>
+                    <p id="ex1-fb1" class="feedback"></p>
+                </div>
+                <!-- Question 2 -->
+                <div style="margin-bottom: 20px;">
+                    <p>2. (Perfekt) Der Kuchen ist schnell gegessen <input type="text" class="gap-input" id="ex1-q2">.</p>
+                    <p id="ex1-fb2" class="feedback"></p>
+                </div>
+                <!-- Question 3 -->
+                <div style="margin-bottom: 20px;">
+                    <p>3. (Präsens) Die Post <input type="text" class="gap-input" id="ex1-q3"> jeden Tag geliefert.</p>
+                    <p id="ex1-fb3" class="feedback"></p>
+                </div>
+
+                <button class="check-btn" onclick="checkEx1()">Проверить ответы</button>
+            </div>
+        </section>
+
+        <!-- MODALS & ALTERNATIVES -->
+        <section class="glass-card scroll-animate">
+            <div class="icon-header" style="color: #AF52DE;">
+                <i class="fa-solid fa-layer-group"></i>
+            </div>
+            <h2>Passiv + Модальные глаголы = Мощь</h2>
+            <div style="background: rgba(255,255,255,0.5); padding: 20px; border-radius: 16px;">
+                <p>Формула: <strong>Modal + Partizip II + werden</strong></p>
+                <ul class="fa-ul">
+                    <li><span class="fa-li"><i class="fa-solid fa-angle-right"></i></span>Das <strong>kann</strong> gemacht <strong>werden</strong>. (Это можно сделать)</li>
+                    <li><span class="fa-li"><i class="fa-solid fa-angle-right"></i></span>Es <strong>darf</strong> nicht gegessen <strong>werden</strong>. (Это нельзя есть)</li>
+                    <li><span class="fa-li"><i class="fa-solid fa-angle-right"></i></span>Ich <strong>will</strong> gefragt <strong>werden</strong>. (Я хочу, чтобы меня спросили)</li>
+                </ul>
+            </div>
+
+            <h2 style="margin-top: 40px;">Альтернативы (Как говорят местные)</h2>
+            <div class="compare-grid">
+                <div style="background: white; padding: 20px; border-radius: 16px; box-shadow: 0 4px 10px rgba(0,0,0,0.05);">
+                    <h3 style="color: var(--primary);">Man</h3>
+                    <p><em>Man sagt...</em> (Говорят...)</p>
+                    <p>Универсальная замена, когда неважно кто.</p>
+                </div>
+                <div style="background: white; padding: 20px; border-radius: 16px; box-shadow: 0 4px 10px rgba(0,0,0,0.05);">
+                    <h3 style="color: var(--primary);">Bekommen / Kriegen</h3>
+                    <p><em>Ich bekomme das Buch geschenkt.</em></p>
+                    <p>Когда ты получаешь действие ("Мне подарили").</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- VON VS DURCH -->
+        <section class="glass-card scroll-animate">
+            <div class="icon-header" style="color: var(--error);">
+                <i class="fa-solid fa-user-ninja"></i>
+            </div>
+            <h2>🧬 Von vs Durch: Кого винить?</h2>
+            <div class="compare-grid">
+                <div>
+                    <h3 style="color: var(--primary);">Von (+ Dativ)</h3>
+                    <p>Автор действия: Человек, Животное, Силы природы.</p>
+                    <p><em>Vom Lehrer geprüft.</em></p>
+                </div>
+                <div>
+                    <h3 style="color: var(--secondary);">Durch (+ Akkusativ)</h3>
+                    <p>Инструмент, средство, причина.</p>
+                    <p><em>Durch einen Unfall zerstört.</em></p>
+                </div>
+            </div>
+        </section>
+
+        <!-- EXERCISE 2: VON OR DURCH -->
+        <section class="glass-card scroll-animate" style="border-left: 5px solid var(--primary);">
+            <h2>🕵️‍♀️ Тренажер №2: Агент 007</h2>
+            <p>Выбери правильный предлог: <strong>von</strong> или <strong>durch</strong>?</p>
+            
+            <div class="quiz-container">
+                <p>1. Der Patient wird ______ dem Arzt untersucht.</p>
+                <div class="quiz-options-group" id="ex2-q1-options">
+                    <button class="quiz-option" onclick="checkEx2(this, 'von', 'q1')">von (Доктор - это человек, активный деятель)</button>
+                    <button class="quiz-option" onclick="checkEx2(this, 'durch', 'q1')">durch (Доктор - это средство?)</button>
+                </div>
+                <div id="ex2-fb-q1" class="feedback"></div>
+
+                <hr style="border: 0; border-top: 1px solid rgba(0,0,0,0.1); margin: 20px 0;">
+
+                <p>2. Die Stadt wurde ______ ein Erdbeben zerstört.</p>
+                <div class="quiz-options-group" id="ex2-q2-options">
+                    <button class="quiz-option" onclick="checkEx2(this, 'von', 'q2')">von (Землетрясение - это личность?)</button>
+                    <button class="quiz-option" onclick="checkEx2(this, 'durch', 'q2')">durch (Землетрясение - это причина/посредник)</button>
+                </div>
+                <div id="ex2-fb-q2" class="feedback"></div>
+            </div>
+        </section>
+
+        <!-- EXERCISE 3: LOGIC CHECK -->
+        <section class="glass-card scroll-animate" style="border-left: 5px solid #FF9500;">
+            <h2>🧠 Тренажер №3: Логика Пассива</h2>
+            <p>Выбери правильный перевод фразы: <strong>"Эту работу нужно сделать."</strong></p>
+            
+            <div class="quiz-container">
+                <div class="quiz-options-group" id="ex3-options">
+                    <button class="quiz-option" onclick="checkEx3(this, false, '1')">
+                        Diese Arbeit muss gemacht worden.
+                    </button>
+                    <button class="quiz-option" onclick="checkEx3(this, true, '2')">
+                        Diese Arbeit muss gemacht werden.
+                    </button>
+                    <button class="quiz-option" onclick="checkEx3(this, false, '3')">
+                        Diese Arbeit muss machen.
+                    </button>
+                </div>
+                <div id="ex3-fb" class="feedback"></div>
+            </div>
+        </section>
+
+        <!-- FOOTER -->
+        <footer style="text-align: center; margin-top: 50px; color: var(--text-light); padding-bottom: 40px;">
+            <p style="font-size: 0.9rem;">Stellas Deutsch 2026. Made for learning.</p>
+            <i class="fa-solid fa-heart" style="color: var(--error);"></i>
+        </footer>
+    </div>
+
+    <script>
+        // --- 1. ANIMATION ON SCROLL ---
+        const observerOptions = {
+            threshold: 0.1
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('visible');
+                    observer.unobserve(entry.target); // Animate only once
+                }
+            });
+        }, observerOptions);
+
+        document.querySelectorAll('.scroll-animate').forEach(el => {
+            observer.observe(el);
+        });
+
+        // --- 2. TEXT TO SPEECH ---
+        function speak(text) {
+            if ('speechSynthesis' in window) {
+                const utterance = new SpeechSynthesisUtterance(text);
+                utterance.lang = 'de-DE'; // German
+                utterance.rate = 0.9; // Slightly slower
+                window.speechSynthesis.speak(utterance);
+            } else {
+                alert("Ваш браузер не поддерживает озвучку.");
+            }
+        }
+
+        // --- 3. EXERCISE LOGIC ---
+
+        // Exercise 1: Gap Fill
+        function checkEx1() {
+            // Answers
+            const a1 = document.getElementById('ex1-q1').value.trim().toLowerCase();
+            const a2 = document.getElementById('ex1-q2').value.trim().toLowerCase();
+            const a3 = document.getElementById('ex1-q3').value.trim().toLowerCase();
+
+            // Feedback Elements
+            const fb1 = document.getElementById('ex1-fb1');
+            const fb2 = document.getElementById('ex1-fb2');
+            const fb3 = document.getElementById('ex1-fb3');
+
+            // Logic Q1 (wurde)
+            if (a1 === 'wurde') {
+                fb1.innerHTML = '<i class="fa-solid fa-check"></i> Правильно! Präteritum от werden.';
+                fb1.className = 'feedback success';
+            } else {
+                fb1.innerHTML = '<i class="fa-solid fa-xmark"></i> Ошибка. Это Präteritum (1990 год). Правильный ответ: <b>wurde</b>.';
+                fb1.className = 'feedback error';
+            }
+            fb1.style.display = 'block';
+
+            // Logic Q2 (worden)
+            if (a2 === 'worden') {
+                fb2.innerHTML = '<i class="fa-solid fa-check"></i> Верно! В Perfekt Passiv используем worden, а не geworden.';
+                fb2.className = 'feedback success';
+            } else {
+                fb2.innerHTML = '<i class="fa-solid fa-xmark"></i> Ошибка. Вспоминай правило: Perfekt Passiv = sein + Partizip II + <b>worden</b>.';
+                fb2.className = 'feedback error';
+            }
+            fb2.style.display = 'block';
+
+            // Logic Q3 (wird)
+            if (a3 === 'wird') {
+                fb3.innerHTML = '<i class="fa-solid fa-check"></i> Супер! Präsens для ед. числа.';
+                fb3.className = 'feedback success';
+            } else {
+                fb3.innerHTML = '<i class="fa-solid fa-xmark"></i> Неверно. Это настоящее время (jeden Tag). Правильный ответ: <b>wird</b>.';
+                fb3.className = 'feedback error';
+            }
+            fb3.style.display = 'block';
+        }
+
+        // Exercise 2: Multiple Choice (Von/Durch)
+        function checkEx2(btn, answer, questionId) {
+            const parent = document.getElementById(`ex2-${questionId}-options`);
+            const buttons = parent.getElementsByClassName('quiz-option');
+            const feedback = document.getElementById(`ex2-fb-${questionId}`);
+
+            // Reset buttons
+            for (let b of buttons) {
+                b.classList.remove('selected', 'correct', 'wrong');
+                b.disabled = true; // Disable after choice
+            }
+
+            if (questionId === 'q1') {
+                // Correct: von
+                if (answer === 'von') {
+                    btn.classList.add('correct');
+                    feedback.innerHTML = "<b>Верно!</b> Врач (Arzt) – это живой человек, инициатор действия, поэтому используем <b>von</b>.";
+                    feedback.className = 'feedback success';
+                } else {
+                    btn.classList.add('wrong');
+                    feedback.innerHTML = "<b>Мимо.</b> Врач – это не инструмент, а человек. Нужно использовать <b>von</b>.";
+                    feedback.className = 'feedback error';
+                }
+            } else if (questionId === 'q2') {
+                // Correct: durch
+                if (answer === 'durch') {
+                    btn.classList.add('correct');
+                    feedback.innerHTML = "<b>Точно!</b> Землетрясение здесь причина, а “ein Erdbeben” стоит в Akkusativ, поэтому <b>durch</b>. С von было бы “von einem Erdbeben”.";
+                    feedback.className = 'feedback success';
+                } else {
+                    btn.classList.add('wrong');
+                    feedback.innerHTML = "<b>Не-а.</b> После von нужен Dativ: “von einem Erdbeben”. Здесь “ein Erdbeben”, Akkusativ, и это причина разрушения. Правильно: <b>durch</b>.";
+                    feedback.className = 'feedback error';
+                }
+            }
+            feedback.style.display = 'block';
+        }
+
+        // Exercise 3: Logic
+        function checkEx3(btn, isCorrect, id) {
+            const parent = document.getElementById('ex3-options');
+            const buttons = parent.getElementsByClassName('quiz-option');
+            const feedback = document.getElementById('ex3-fb');
+
+            for (let b of buttons) {
+                b.disabled = true;
+                if (b === btn) {
+                    if (isCorrect) {
+                        b.classList.add('correct');
+                        feedback.innerHTML = "<b>Блестяще!</b><br>Формула: Modal (muss) + Partizip II (gemacht) + werden. Инфинитив Passiv сохраняется в конце.";
+                        feedback.className = 'feedback success';
+                    } else {
+                        b.classList.add('wrong');
+                        feedback.innerHTML = "<b>Ошибка.</b><br>Правильная формула: Modal + Partizip II + werden. <br>'Worden' – это для Perfekt. 'Machen' – это Актив.";
+                        feedback.className = 'feedback error';
+                    }
+                }
+            }
+            feedback.style.display = 'block';
+        }
+    </script>
+</body>
+</html>

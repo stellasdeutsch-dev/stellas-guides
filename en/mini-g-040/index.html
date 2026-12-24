@@ -1,0 +1,622 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+<script src="conf.js"></script>
+<script src="../app-kit/shim.min.js"></script>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Stellas Deutsch 2026 | Liquid Vision</title>
+    <style>
+        :root {
+            /* --- Light Theme Variables (Default) --- */
+            --bg-color: #f5f5f7;
+            --glass-bg: rgba(255, 255, 255, 0.65);
+            --glass-border: rgba(255, 255, 255, 0.8);
+            --glass-shine: linear-gradient(125deg, rgba(255,255,255,0.7) 0%, transparent 40%, transparent 60%, rgba(255,255,255,0.3) 100%);
+            --text-primary: #1d1d1f;
+            --text-secondary: #86868b;
+            --accent: #007aff;
+            --card-shadow: 0 10px 40px -10px rgba(0, 0, 0, 0.1);
+            --orb-opacity: 0.6;
+            --input-bg: rgba(255, 255, 255, 0.6);
+            --input-focus-bg: #ffffff;
+            --pill-bg: rgba(255, 255, 255, 0.6);
+            --pill-hover: #ffffff;
+        }
+
+        [data-theme="dark"] {
+            /* --- Dark Theme Variables --- */
+            --bg-color: #050505;
+            --glass-bg: rgba(20, 20, 25, 0.65);
+            --glass-border: rgba(255, 255, 255, 0.15);
+            --glass-shine: linear-gradient(125deg, rgba(255,255,255,0.15) 0%, transparent 40%, transparent 60%, rgba(255,255,255,0.05) 100%);
+            --text-primary: #f5f5f7;
+            --text-secondary: #a1a1a6;
+            --accent: #0a84ff;
+            --card-shadow: 0 20px 50px -10px rgba(0, 0, 0, 0.5);
+            --orb-opacity: 0.4;
+            --input-bg: rgba(0, 0, 0, 0.3);
+            --input-focus-bg: rgba(40, 40, 40, 0.8);
+            --pill-bg: rgba(255, 255, 255, 0.1);
+            --pill-hover: rgba(255, 255, 255, 0.2);
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            transition: background-color 0.6s cubic-bezier(0.32, 0, 0.67, 0), color 0.6s ease, border-color 0.6s ease, box-shadow 0.6s ease;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-primary);
+            line-height: 1.6;
+            min-height: 100vh;
+            overflow-x: hidden;
+            perspective: 1000px;
+        }
+
+        /* --- Liquid Ambient Background --- */
+        .ambient-bg {
+            position: fixed;
+            top: 0; left: 0; width: 100%; height: 100%;
+            z-index: -1;
+            overflow: hidden;
+            pointer-events: none;
+        }
+
+        .orb {
+            position: absolute;
+            border-radius: 50%;
+            filter: blur(90px);
+            opacity: var(--orb-opacity);
+            animation: floatOrb 25s infinite ease-in-out;
+            transition: opacity 1s ease;
+        }
+        
+        /* Gradient colors also adapt slightly via blend modes or just stay vibrant */
+        .orb-1 { top: -10%; left: -10%; width: 60vh; height: 60vh; background: #ff9a9e; animation-delay: 0s; }
+        .orb-2 { bottom: -20%; right: -10%; width: 70vh; height: 70vh; background: #a18cd1; animation-delay: -5s; }
+        .orb-3 { top: 40%; left: 30%; width: 40vh; height: 40vh; background: #fbc2eb; animation-delay: -10s; }
+
+        @keyframes floatOrb {
+            0%, 100% { transform: translate(0, 0) scale(1); }
+            33% { transform: translate(30px, -50px) scale(1.1); }
+            66% { transform: translate(-20px, 20px) scale(0.95); }
+        }
+
+        /* --- Theme Toggle (Liquid Button) --- */
+        .theme-toggle {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            z-index: 100;
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            background: var(--glass-bg);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            border: 1px solid var(--glass-border);
+            box-shadow: 0 8px 32px 0 rgba(31, 38, 135, 0.15);
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: transform 0.4s cubic-bezier(0.34, 1.56, 0.64, 1);
+            overflow: hidden;
+        }
+
+        .theme-toggle:hover {
+            transform: scale(1.1) rotate(10deg);
+        }
+
+        .theme-toggle svg {
+            width: 24px;
+            height: 24px;
+            fill: var(--text-primary);
+            transition: transform 0.6s cubic-bezier(0.68, -0.6, 0.32, 1.6);
+        }
+
+        /* --- Main Layout --- */
+        .container {
+            max-width: 900px;
+            margin: 0 auto;
+            padding: 100px 20px 100px;
+            position: relative;
+            z-index: 1;
+        }
+
+        /* --- Liquid Glass Cards --- */
+        .card-wrapper {
+            perspective: 2000px;
+            margin-bottom: 50px;
+        }
+
+        .glass-card {
+            background: var(--glass-bg);
+            backdrop-filter: blur(50px) saturate(180%);
+            -webkit-backdrop-filter: blur(50px) saturate(180%);
+            border: 1px solid var(--glass-border);
+            border-radius: 36px;
+            padding: 50px;
+            box-shadow: var(--card-shadow);
+            transform-style: preserve-3d;
+            transform: rotateX(0) rotateY(0);
+            transition: transform 0.1s ease-out, background-color 0.6s ease, border-color 0.6s ease;
+            position: relative;
+        }
+        
+        /* Premium Shine Effect */
+        .glass-card::after {
+            content: '';
+            position: absolute;
+            top: 0; left: 0; right: 0; bottom: 0;
+            background: var(--glass-shine);
+            z-index: 1;
+            pointer-events: none;
+            border-radius: 36px;
+        }
+
+        .fade-in-section {
+            opacity: 0;
+            transform: translateY(40px) scale(0.95);
+            transition: opacity 0.8s cubic-bezier(0.16, 1, 0.3, 1), transform 0.8s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+        .fade-in-section.is-visible {
+            opacity: 1;
+            transform: translateY(0) scale(1);
+        }
+
+        /* --- Typography --- */
+        h1 {
+            font-size: 4.5rem;
+            font-weight: 800;
+            text-align: center;
+            margin-bottom: 10px;
+            background: linear-gradient(135deg, var(--text-primary) 0%, var(--text-secondary) 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            letter-spacing: -0.04em;
+        }
+
+        h2 {
+            font-size: 2.2rem;
+            font-weight: 700;
+            margin-bottom: 24px;
+            letter-spacing: -0.02em;
+            color: var(--text-primary);
+        }
+        
+        h3 {
+            font-size: 1.4rem;
+            font-weight: 600;
+            margin: 30px 0 15px;
+            color: var(--text-primary);
+            opacity: 0.9;
+        }
+
+        p {
+            font-size: 1.15rem;
+            margin-bottom: 20px;
+            color: var(--text-primary);
+            opacity: 0.85;
+        }
+
+        .subtitle {
+            text-align: center;
+            font-size: 1.4rem;
+            color: var(--text-secondary);
+            margin-bottom: 70px;
+        }
+
+        /* --- Interactive Elements --- */
+        .audio-pill {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 8px 16px;
+            background: var(--pill-bg);
+            border-radius: 20px;
+            font-weight: 600;
+            color: var(--accent);
+            cursor: pointer;
+            border: 1px solid rgba(255,255,255,0.1);
+            transition: all 0.3s ease;
+            position: relative;
+            z-index: 2;
+        }
+
+        .audio-pill:hover {
+            transform: scale(1.04);
+            background: var(--pill-hover);
+            box-shadow: 0 0 20px rgba(0, 122, 255, 0.3);
+        }
+
+        /* --- Tables --- */
+        .table-wrap {
+            border-radius: 24px;
+            overflow: hidden;
+            background: var(--pill-bg);
+            border: 1px solid var(--glass-border);
+            margin: 20px 0;
+        }
+        table { width: 100%; border-collapse: collapse; }
+        th, td { padding: 18px; text-align: left; border-bottom: 1px solid rgba(128,128,128,0.1); color: var(--text-primary); }
+        th { background: rgba(128,128,128,0.05); font-size: 0.8rem; text-transform: uppercase; color: var(--text-secondary); }
+        tr:last-child td { border-bottom: none; }
+
+        /* --- Inputs & Buttons --- */
+        input[type="text"] {
+            width: 100%;
+            padding: 18px 22px;
+            border-radius: 20px;
+            border: 1px solid transparent;
+            background: var(--input-bg);
+            color: var(--text-primary);
+            font-size: 1.1rem;
+            margin-bottom: 15px;
+            backdrop-filter: blur(10px);
+        }
+        input[type="text"]:focus {
+            outline: none;
+            background: var(--input-focus-bg);
+            box-shadow: 0 0 0 4px rgba(0, 122, 255, 0.2);
+        }
+
+        .btn-primary {
+            background: var(--accent);
+            color: white;
+            border: none;
+            padding: 16px 32px;
+            border-radius: 30px;
+            font-size: 1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: transform 0.2s, box-shadow 0.2s;
+            position: relative;
+            z-index: 2;
+        }
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 30px rgba(0, 122, 255, 0.4);
+        }
+
+        .option-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 15px;
+            margin-bottom: 20px;
+            z-index: 2;
+            position: relative;
+        }
+
+        .option-card {
+            padding: 20px;
+            background: var(--pill-bg);
+            border: 2px solid transparent;
+            border-radius: 20px;
+            cursor: pointer;
+            text-align: center;
+            font-weight: 500;
+            color: var(--text-primary);
+            transition: all 0.3s;
+        }
+        
+        .option-card:hover {
+            background: var(--pill-hover);
+            transform: translateY(-3px);
+        }
+
+        .option-card.selected {
+            background: var(--pill-hover);
+            border-color: var(--accent);
+            color: var(--accent);
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+        }
+
+        /* Feedback */
+        .feedback {
+            margin-top: 20px;
+            padding: 20px;
+            border-radius: 20px;
+            font-size: 1rem;
+            display: none;
+            position: relative;
+            z-index: 2;
+        }
+        .feedback.show { display: block; animation: popIn 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.275); }
+        .feedback.success { background: rgba(52, 199, 89, 0.15); color: #34c759; border: 1px solid rgba(52, 199, 89, 0.2); }
+        .feedback.error { background: rgba(255, 59, 48, 0.15); color: #ff3b30; border: 1px solid rgba(255, 59, 48, 0.2); }
+
+        @keyframes popIn {
+            0% { opacity: 0; transform: scale(0.8); }
+            100% { opacity: 1; transform: scale(1); }
+        }
+
+        footer {
+            text-align: center;
+            padding: 50px;
+            color: var(--text-secondary);
+            font-size: 0.9rem;
+        }
+
+        @media (max-width: 768px) {
+            h1 { font-size: 3rem; }
+            .glass-card { padding: 30px; }
+            .option-grid { grid-template-columns: 1fr; }
+        }
+    </style>
+<style>[data-cut]{display:none!important}footer{display:none!important}img.fe{display:inline-block;width:1em;height:1em;vertical-align:-.12em}html,body{overflow-x:clip}h1,h2,h3{overflow-wrap:anywhere}:lang(de){-webkit-hyphens:auto;hyphens:auto;hyphenate-limit-chars:12 4 4}@media (max-width:640px){:is(nav,header):is(.sticky,.fixed) :is(.text-xl,.text-lg,.text-2xl).font-bold{font-size:1rem;line-height:1.2;white-space:nowrap}:is(nav,header):is(.sticky,.fixed) .tracking-widest{display:none}}</style>
+</head>
+<body>
+
+    <!-- Ambient Liquid Background -->
+    <div class="ambient-bg">
+        <div class="orb orb-1"></div>
+        <div class="orb orb-2"></div>
+        <div class="orb orb-3"></div>
+    </div>
+
+    <!-- Theme Toggle -->
+    <button class="theme-toggle" onclick="toggleTheme()" aria-label="Toggle Theme">
+        <!-- Sun Icon -->
+        <svg id="icon-sun" viewBox="0 0 24 24" style="display: block;">
+            <path d="M12 7c-2.76 0-5 2.24-5 5s2.24 5 5 5 5-2.24 5-5-2.24-5-5-5zM2 13h2c.55 0 1-.45 1-1s-.45-1-1-1H2c-.55 0-1 .45-1 1s.45 1 1 1zm18 0h2c.55 0 1-.45 1-1s-.45-1-1-1h-2c-.55 0-1 .45-1 1s.45 1 1 1zM11 2v2c0 .55.45 1 1 1s1-.45 1-1V2c0-.55-.45-1-1-1s-1 .45-1 1zm0 18v2c0 .55.45 1 1 1s1-.45 1-1v-2c0-.55-.45-1-1-1s-1 .45-1 1zM5.99 4.58c-.39-.39-1.03-.39-1.41 0-.39.39-.39 1.03 0 1.41l1.06 1.06c.39.39 1.03.39 1.41 0s.39-1.03 0-1.41L5.99 4.58zm12.37 12.37c-.39-.39-1.03-.39-1.41 0-.39.39-.39 1.03 0 1.41l1.06 1.06c.39.39 1.03.39 1.41 0 .39-.39.39-1.03 0-1.41l-1.06-1.06zm1.06-10.96c.39-.39.39-1.03 0-1.41-.39-.39-1.03-.39-1.41 0l-1.06 1.06c-.39.39-.39 1.03 0 1.41s1.03.39 1.41 0l1.06-1.06zM7.05 18.36c.39-.39.39-1.03 0-1.41-.39-.39-1.03-.39-1.41 0l-1.06 1.06c-.39.39-.39 1.03 0 1.41s1.03.39 1.41 0l1.06-1.06z"></path>
+        </svg>
+        <!-- Moon Icon -->
+        <svg id="icon-moon" viewBox="0 0 24 24" style="display: none;">
+            <path d="M12 3c-4.97 0-9 4.03-9 9s4.03 9 9 9 9-4.03 9-9c0-.46-.04-.92-.1-1.36-.98 1.37-2.58 2.26-4.4 2.26-3.03 0-5.5-2.47-5.5-5.5 0-1.82.89-3.42 2.26-4.4-.44-.06-.9-.1-1.36-.1z"></path>
+        </svg>
+    </button>
+
+    <div class="container">
+        
+        <!-- Header -->
+        <div class="fade-in-section">
+            <h1>Stellas Deutsch</h1>
+            <p class="subtitle">Interactive guide 2026. A living design.</p>
+        </div>
+
+        <!-- Card 1: Präsens -->
+        <div class="card-wrapper fade-in-section">
+            <div class="glass-card tilt-card">
+                <h2>🚀 1. Präsens: the present</h2>
+                <p>One present tense for both “I go” and “I'm going.” Say <span class="audio-pill" onclick="speak('Ich gehe')">Ich gehe <span class="audio-icon">🔊</span></span> and everyone gets it. It predicts the future too:</p>
+                <p><span class="audio-pill" onclick="speak('Morgen gehe ich ins Kino')">Morgen gehe ich ins Kino <span class="audio-icon">🔊</span></span></p>
+                
+                <h3>Conjugation (machen):</h3>
+                <div class="table-wrap">
+                    <table>
+                        <tr><td>ich</td><td><span class="audio-pill" onclick="speak('mache')">mache 🔊</span></td></tr>
+                        <tr><td>du</td><td><span class="audio-pill" onclick="speak('machst')">machst 🔊</span></td></tr>
+                        <tr><td>er/sie/es</td><td><span class="audio-pill" onclick="speak('macht')">macht 🔊</span></td></tr>
+                        <tr><td>wir/sie/Sie</td><td><span class="audio-pill" onclick="speak('machen')">machen 🔊</span></td></tr>
+                        <tr><td>ihr</td><td><span class="audio-pill" onclick="speak('macht')">macht 🔊</span></td></tr>
+                    </table>
+                </div>
+
+                <h3>💡 Exercise: connection check</h3>
+                <p>Fill in the right form of <b>lernen</b> for <b>du</b>:</p>
+                <div class="input-group">
+                    <input type="text" id="ex1-input" placeholder="Your answer...">
+                </div>
+                <button class="btn-primary" onclick="checkEx1()">Check</button>
+                <div id="ex1-feed" class="feedback"></div>
+            </div>
+        </div>
+
+        <!-- Card 2: Präteritum -->
+        <div class="card-wrapper fade-in-section">
+            <div class="glass-card tilt-card">
+                <h2>📜 2. Präteritum</h2>
+                <p>The storybook past. Writers and newspapers adore it:</p>
+                <p><span class="audio-pill" onclick="speak('Er ging in die Schule')">Er ging in die Schule <span class="audio-icon">🔊</span></span></p>
+                <p>In speech we mostly use it for <b>haben</b>, <b>sein</b>, and modal verbs:</p>
+                <p><span class="audio-pill" onclick="speak('Ich war müde')">Ich war müde <span class="audio-icon">🔊</span></span></p>
+            </div>
+        </div>
+
+        <!-- Card 3: Perfekt -->
+        <div class="card-wrapper fade-in-section">
+            <div class="glass-card tilt-card">
+                <h2>👑 3. Perfekt</h2>
+                <p>The king of conversation. To sound human, use Perfekt. The formula:</p>
+                <p style="font-size: 1.2rem; font-weight: 600; color: var(--accent);">Haben/Sein + Partizip II</p>
+                <p>Example: <span class="audio-pill" onclick="speak('Ich habe meine Hausaufgaben gemacht')">Ich habe meine Hausaufgaben gemacht <span class="audio-icon">🔊</span></span></p>
+
+                <h3>💡 Exercise: at the café</h3>
+                <p>You're telling a friend: “I bought a pizza.” Which one do you pick?</p>
+                <div class="option-grid">
+                    <div class="option-card" onclick="selectEx2(0, this)">Präteritum (Ich kaufte...)</div>
+                    <div class="option-card" onclick="selectEx2(1, this)">Perfekt (Ich habe... gekauft)</div>
+                </div>
+                <button class="btn-primary" onclick="checkEx2()">Check answer</button>
+                <div id="ex2-feed" class="feedback"></div>
+            </div>
+        </div>
+
+        <!-- Card 4: Plusquamperfekt -->
+        <div class="card-wrapper fade-in-section">
+            <div class="glass-card tilt-card">
+                <h2>⏳ 4. Plusquamperfekt</h2>
+                <p>The past before the past. For stories with flashbacks. The auxiliary verb goes into Präteritum:</p>
+                <p><span class="audio-pill" onclick="speak('Ich hatte das Frühstück gemacht, bevor ich ging')">Ich hatte das Frühstück gemacht... <span class="audio-icon">🔊</span></span></p>
+            </div>
+        </div>
+
+        <!-- Card 5: Futur I -->
+        <div class="card-wrapper fade-in-section">
+            <div class="glass-card tilt-card">
+                <h2>🔮 5. Futur I</h2>
+                <p>A look into the future with the verb <b>werden</b>:</p>
+                <p><span class="audio-pill" onclick="speak('Ich werde morgen arbeiten')">Ich werde morgen arbeiten <span class="audio-icon">🔊</span></span></p>
+                <p>Or a weather forecast: <span class="audio-pill" onclick="speak('Es wird vielleicht regnen')">Es wird vielleicht regnen <span class="audio-icon">🔊</span></span></p>
+
+                <h3>💡 Exercise: builder</h3>
+                <p>Fill in the gaps for Futur I:</p>
+                <div class="input-group">
+                    <input type="text" id="ex3-verb" placeholder="Auxiliary verb..." style="margin-bottom: 10px;">
+                    <input type="text" id="ex3-form" placeholder="Its form for “du” (you)...">
+                </div>
+                <button class="btn-primary" onclick="checkEx3()">Build the future</button>
+                <div id="ex3-feed" class="feedback"></div>
+            </div>
+        </div>
+
+        <!-- Summary -->
+        <div class="card-wrapper fade-in-section">
+            <div class="glass-card tilt-card">
+                <h2>📊 Summary</h2>
+                <div class="table-wrap">
+                    <table>
+                        <thead>
+                            <tr><th>Person</th><th>Präsens</th><th>Präteritum</th><th>Perfekt</th></tr>
+                        </thead>
+                        <tbody>
+                            <tr><td>ich</td><td>mache</td><td>machte</td><td>habe gemacht</td></tr>
+                            <tr><td>du</td><td>machst</td><td>machtest</td><td>hast gemacht</td></tr>
+                            <tr><td>er</td><td>macht</td><td>machte</td><td>hat gemacht</td></tr>
+                        </tbody>
+                    </table>
+                </div>
+                <p style="text-align: center; margin-top: 20px; font-weight: 500;">
+                    Toss your fears like clothes you never wear, and off you go!
+                </p>
+            </div>
+        </div>
+
+        <footer>
+            © 2026 Stellas Deutsch | Liquid Edition
+        </footer>
+
+    </div>
+
+    <script>
+        // --- 1. Audio Engine ---
+        function speak(text) {
+            if ('speechSynthesis' in window) {
+                window.speechSynthesis.cancel();
+                const utterance = new SpeechSynthesisUtterance(text);
+                utterance.lang = 'de-DE';
+                utterance.rate = 0.9;
+                window.speechSynthesis.speak(utterance);
+            } else {
+                alert('Audio not supported.');
+            }
+        }
+
+        // --- 2. Theme Toggle Logic ---
+        function toggleTheme() {
+            const html = document.documentElement;
+            const currentTheme = html.getAttribute('data-theme');
+            const newTheme = currentTheme === 'light' ? 'dark' : 'light';
+            
+            html.setAttribute('data-theme', newTheme);
+            updateIcon(newTheme);
+        }
+
+        function updateIcon(theme) {
+            const sun = document.getElementById('icon-sun');
+            const moon = document.getElementById('icon-moon');
+            
+            if (theme === 'dark') {
+                sun.style.display = 'none';
+                moon.style.display = 'block';
+            } else {
+                sun.style.display = 'block';
+                moon.style.display = 'none';
+            }
+        }
+
+        // --- 3. 3D Tilt Effect ---
+        document.querySelectorAll('.glass-card').forEach(card => {
+            card.addEventListener('mousemove', handleMouseMove);
+            card.addEventListener('mouseleave', handleMouseLeave);
+        });
+
+        function handleMouseMove(e) {
+            const card = e.currentTarget;
+            const rect = card.getBoundingClientRect();
+            const x = e.clientX - rect.left;
+            const y = e.clientY - rect.top;
+            const centerX = rect.width / 2;
+            const centerY = rect.height / 2;
+            
+            // Reduced tilt for elegance
+            const rotateX = ((y - centerY) / centerY) * -2; 
+            const rotateY = ((x - centerX) / centerX) * 2;
+
+            card.style.transform = `perspective(1000px) rotateX(${rotateX}deg) rotateY(${rotateY}deg) scale3d(1.005, 1.005, 1.005)`;
+        }
+
+        function handleMouseLeave(e) {
+            e.currentTarget.style.transform = 'perspective(1000px) rotateX(0) rotateY(0) scale3d(1, 1, 1)';
+        }
+
+        // --- 4. Scroll Reveal ---
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('is-visible');
+                    observer.unobserve(entry.target);
+                }
+            });
+        }, { threshold: 0.1 });
+
+        document.querySelectorAll('.fade-in-section').forEach(section => {
+            observer.observe(section);
+        });
+
+        // --- 5. Exercises ---
+        function checkEx1() {
+            const val = document.getElementById('ex1-input').value.trim().toLowerCase();
+            const feed = document.getElementById('ex1-feed');
+            if (val === 'lernst') {
+                feed.innerHTML = "✨ Correct! The ending is <b>-st</b>.";
+                feed.className = "feedback success show";
+            } else {
+                feed.innerHTML = "❌ Not quite. The right form is <b>lernst</b>.";
+                feed.className = "feedback error show";
+            }
+        }
+
+        let ex2Selected = -1;
+        function selectEx2(index, el) {
+            ex2Selected = index;
+            document.querySelectorAll('.option-card').forEach(c => c.classList.remove('selected'));
+            el.classList.add('selected');
+        }
+
+        function checkEx2() {
+            const feed = document.getElementById('ex2-feed');
+            if (ex2Selected === -1) {
+                alert("Pick an answer!"); return;
+            }
+            if (ex2Selected === 1) {
+                feed.innerHTML = "✨ Exactly! Perfekt is perfect for conversation, even where English says “I bought.”";
+                feed.className = "feedback success show";
+            } else {
+                feed.innerHTML = "❌ Too formal for a café.";
+                feed.className = "feedback error show";
+            }
+        }
+
+        function checkEx3() {
+            const v1 = document.getElementById('ex3-verb').value.trim().toLowerCase();
+            const v2 = document.getElementById('ex3-form').value.trim().toLowerCase();
+            const feed = document.getElementById('ex3-feed');
+            if (v1 === 'werden' && v2 === 'wirst') {
+                feed.innerHTML = "✨ Wunderbar! You're ready.";
+                feed.className = "feedback success show";
+            } else {
+                feed.innerHTML = "❌ Hint: the verb is <b>werden</b>, and with du it's <b>wirst</b>.";
+                feed.className = "feedback error show";
+            }
+        }
+    </script>
+</body>
+</html>
+

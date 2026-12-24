@@ -1,0 +1,338 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<script src="conf.js"></script>
+<script src="../app-kit/shim.min.js"></script>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Energie & Ressourcen · B2–C1</title>
+<link href="../app-kit/fonts/9c5a3d4eea.css" rel="stylesheet">
+<style>
+:root{--bg:#0d1016;--bg2:#12161f;--paper:#161b26;--card:#1a212e;--ink:#e9edf4;--soft:#8a94a6;--line:#27303f;
+--volt:#ffd23f;--volt2:#ffe07a;--cyan:#35d6c4;--cyan2:#6ee7da;--green:#5fcf6a;--green2:#86dd8f;--orange:#ff8a3c;
+--voltbg:#3a3110;--cyanbg:#0f3835;--greenbg:#16361a;
+--der:#35d6c4;--die:#ff8a3c;--das:#5fcf6a;}
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:"Inter",sans-serif;color:var(--ink);line-height:1.55;-webkit-font-smoothing:antialiased;padding-bottom:40px;background:var(--bg);
+background-image:linear-gradient(rgba(255,210,63,.045) 1px,transparent 1px),linear-gradient(90deg,rgba(255,210,63,.045) 1px,transparent 1px);background-size:24px 24px}
+.wrap{max-width:580px;margin:0 auto;padding:0 16px}
+nav{position:sticky;top:0;z-index:5;background:rgba(13,16,22,.92);backdrop-filter:blur(11px);margin:0 -16px;padding:11px 16px;display:flex;gap:7px;overflow-x:auto;scrollbar-width:none;border-bottom:1px solid var(--volt)}
+nav::-webkit-scrollbar{display:none}
+nav a{flex:0 0 auto;font-family:"Space Mono";font-size:12px;font-weight:700;text-decoration:none;color:var(--volt);background:var(--paper);padding:6px 12px;border-radius:4px;white-space:nowrap;border:1px solid var(--line)}
+nav a:active{background:var(--volt);color:#1a1606}
+header{padding:30px 0 0}
+.panel{background:linear-gradient(160deg,#1a212e,#11151d);border:1px solid var(--volt);border-radius:14px;padding:22px 20px;position:relative;overflow:hidden;box-shadow:0 0 40px rgba(255,210,63,.1)}
+.panel::before{content:"";position:absolute;top:0;left:0;right:0;height:3px;background:linear-gradient(90deg,var(--volt),var(--cyan),var(--green),var(--orange));}
+.kick{display:inline-flex;align-items:center;gap:7px;font-family:"Space Mono";font-size:11px;letter-spacing:.06em;text-transform:uppercase;font-weight:700;color:var(--cyan);margin-bottom:10px}
+.kick svg{width:14px;height:14px}
+h1{font-family:"Space Grotesk";font-weight:700;font-size:clamp(2.3rem,11vw,3.6rem);line-height:.98;letter-spacing:-.02em}
+h1 .a{color:#fff}h1 .b{color:var(--volt)}
+.sub{font-size:1rem;color:var(--soft);margin-top:8px;font-weight:500}
+.gauge{margin-top:18px;display:flex;gap:10px;flex-wrap:wrap}
+.gauge span{display:inline-flex;align-items:center;gap:6px;font-family:"Space Mono";font-size:11px;font-weight:700;color:var(--volt2);background:var(--voltbg);padding:6px 12px;border-radius:6px;border:1px solid rgba(255,210,63,.3)}
+.gauge span svg{width:14px;height:14px}
+.gauge span.c{color:var(--cyan2);background:var(--cyanbg);border-color:rgba(53,214,196,.3)}
+.gauge span.g{color:var(--green2);background:var(--greenbg);border-color:rgba(95,207,106,.3)}
+.tags{display:flex;flex-wrap:wrap;gap:6px;margin-top:18px}
+.tag{font-family:"Space Mono";font-size:11px;font-weight:700;padding:6px 11px;border-radius:6px;background:var(--paper);color:var(--soft);border:1px solid var(--line)}
+.tag.on{background:var(--voltbg);color:var(--volt2);border-color:var(--volt)}
+.tag.t{background:var(--orange);color:#1a0f06;border-color:var(--orange)}
+.intro{font-size:.97rem;color:var(--soft);margin:18px 0;background:var(--paper);border:1px solid var(--line);border-left:4px solid var(--volt);border-radius:10px;padding:14px 16px}
+.intro b{color:var(--ink)}
+.leg{display:flex;flex-wrap:wrap;gap:14px;margin:14px 0;padding:13px 16px;background:var(--paper);border:1px solid var(--line);border-radius:10px}
+.leg span{display:flex;align-items:center;gap:6px;font-size:.84rem;font-weight:700}
+.sw{width:13px;height:13px;border-radius:50%}
+.art{font-weight:800;font-family:"Space Mono"}.art.der{color:var(--der)}.art.die{color:var(--die)}.art.das{color:var(--das)}
+.sh{display:flex;align-items:center;gap:11px;margin:46px 0 6px}
+.sh .n{flex:0 0 auto;width:42px;height:42px;border-radius:9px;background:var(--volt);color:#1a1606;display:grid;place-items:center;font-family:"Space Grotesk";font-weight:700;font-size:1.4rem}
+.sh h2{font-family:"Space Grotesk";font-size:1.55rem;font-weight:700;letter-spacing:-.01em;line-height:1.04}
+.sh .ln{flex:1;height:1px;background:var(--volt);opacity:.4}
+.ssub{color:var(--soft);font-size:.9rem;margin-bottom:14px;font-family:"Space Mono"}
+.lvl{margin:24px 0 9px;font-family:"Space Mono";font-weight:700;font-size:.72rem;letter-spacing:.04em;text-transform:uppercase;color:#06241f;background:var(--cyan);padding:6px 12px;border-radius:6px;display:inline-block}
+.lvl.l2{background:var(--orange);color:#1a0f06}.lvl.l3{background:var(--volt);color:#1a1606}
+.w{display:flex;gap:13px;align-items:flex-start;background:var(--card);border:1px solid var(--line);border-radius:11px;padding:13px 15px;margin-bottom:8px}
+.w .ic{flex:0 0 46px;width:46px;height:46px;border-radius:10px;display:grid;place-items:center;background:var(--cyanbg);color:var(--cyan2);border:1px solid var(--cyan)}
+.w.l2 .ic{background:#3a2414;color:var(--orange);border-color:var(--orange)}
+.w.l3 .ic{background:var(--voltbg);color:var(--volt2);border-color:var(--volt)}
+.w .ic svg{width:25px;height:25px}
+.w .t{font-size:1.09rem;font-weight:800;line-height:1.16}
+.w .tr{font-family:"Space Mono";font-size:.74rem;color:var(--cyan2);font-weight:400;margin-top:3px}.w .tr::before{content:"["}.w .tr::after{content:"]"}
+.w.l2 .tr{color:var(--orange)}.w.l3 .tr{color:var(--volt2)}
+.w .ru{font-size:.93rem;font-weight:700;margin-top:1px}
+.w .ex{font-size:.86rem;color:var(--soft);font-style:italic;margin-top:5px}
+.p{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:12px 15px;margin-bottom:7px;border-left:4px solid var(--volt)}
+.p .de{font-weight:800;font-size:1.01rem}
+.p .tr{font-family:"Space Mono";font-size:.73rem;color:var(--volt2);font-weight:400;margin-top:2px}
+.p .ru{font-size:.87rem;color:var(--soft);margin-top:1px}
+.booster{background:#080a0f;color:#d2d8e2;border-radius:13px;padding:22px 18px;margin-top:6px;border:1px solid var(--line);border-top:4px solid var(--orange)}
+.booster .bh{font-family:"Space Grotesk";font-weight:700;font-size:1.05rem;color:var(--orange);margin:24px 0 12px;display:flex;align-items:center;gap:9px}
+.booster .bh:first-child{margin-top:0}
+.booster .bh svg{width:19px;height:19px}
+.booster .bh.cy{color:var(--cyan2)}.booster .bh.vo{color:var(--volt2)}
+.red{background:rgba(255,255,255,.04);border-left:3px solid var(--volt);padding:10px 13px;margin-bottom:7px;border-radius:0 8px 8px 0}
+.red .de{font-weight:600;font-size:.98rem;color:#fff}
+.red .ru{font-size:.85rem;color:var(--soft);margin-top:1px}
+.gram{background:var(--card);color:var(--ink);padding:15px 16px;border-radius:10px}
+.gram p{font-size:.91rem;line-height:1.58;margin-bottom:6px}
+.gram .ex{font-family:"Space Mono";font-size:.83rem;background:var(--cyanbg);padding:9px 12px;margin:7px 0;border-radius:8px;line-height:1.5}
+.gram b{color:var(--cyan2)}.gram .o{color:var(--volt2);font-weight:700}.gram u{color:var(--volt2);text-decoration:none;font-weight:700}
+.wb{display:grid;gap:7px;margin-top:4px}
+.wbi{background:var(--card);color:var(--ink);padding:11px 14px;border-radius:10px;border:1px solid var(--line)}
+.wbi .root{font-family:"Space Grotesk";font-weight:700;font-size:.98rem;color:var(--volt2)}
+.wbi .deriv{font-size:.86rem;color:var(--soft);margin-top:3px;line-height:1.55}
+.wbi .deriv b{color:var(--ink);font-weight:700}
+.pair{display:flex;align-items:center;gap:8px;padding:9px 0;border-bottom:1px solid rgba(255,255,255,.08);font-size:.93rem}
+.pair .l,.pair .r{font-weight:600;color:#fff}
+.pair .sym{font-family:"Space Mono";font-weight:700;color:var(--volt2);width:18px;text-align:center;flex:0 0 18px}
+.pair .pru{margin-left:auto;font-size:.79rem;color:var(--soft);text-align:right}
+.chat{background:var(--paper);border:1px solid var(--line);border-radius:13px;overflow:hidden}
+.chat .top{background:linear-gradient(90deg,var(--volt),var(--orange));color:#1a1206;padding:14px;font-family:"Space Grotesk";font-weight:700;text-align:center;font-size:1.05rem}
+.chat .body{padding:15px}
+.msg{max-width:85%;margin-bottom:9px;padding:11px 14px;font-size:.92rem;line-height:1.45;border-radius:11px}
+.msg.l{background:var(--card);border-bottom-left-radius:3px}
+.msg.r{background:var(--voltbg);color:var(--ink);margin-left:auto;border-bottom-right-radius:3px;border:1px solid var(--volt)}
+.msg b{font-weight:800;text-decoration:underline;text-underline-offset:2px;color:var(--volt2)}
+.msg.l b{color:var(--cyan2)}
+.msg .who{display:block;font-family:"Space Mono";font-size:.64rem;text-transform:uppercase;letter-spacing:.04em;opacity:.7;font-weight:700;margin-bottom:2px}
+.read{background:var(--paper);border:1px solid var(--line);border-top:4px solid var(--orange);border-radius:13px;padding:20px 18px}
+.read h3{font-family:"Space Grotesk";font-weight:700;font-size:1.45rem;margin-bottom:10px;color:var(--volt)}
+.read p{font-size:1rem;line-height:1.74}.read b{font-weight:700;color:var(--cyan2)}
+.read .ru{margin-top:14px;padding-top:13px;border-top:1px dashed var(--line);font-size:.92rem;color:var(--soft);line-height:1.62}
+.read .ru b{color:var(--soft);font-weight:700}
+.tgl{margin-top:13px;background:var(--volt);color:#1a1606;border:none;padding:11px 24px;border-radius:7px;font-family:"Space Mono";font-weight:700;cursor:pointer}
+.quiz{background:var(--paper);border:1px solid var(--line);border-radius:13px;padding:20px 18px}
+.qp{height:8px;background:var(--line);border-radius:999px;overflow:hidden;margin-bottom:16px}.qp i{display:block;height:100%;background:linear-gradient(90deg,var(--volt),var(--orange));width:0;transition:.4s}
+.qt{font-family:"Space Grotesk";font-size:1.25rem;font-weight:700;margin-bottom:13px;line-height:1.25}
+.opt{display:block;width:100%;text-align:left;background:var(--card);border:1px solid var(--line);padding:12px 15px;margin-bottom:8px;border-radius:10px;font-family:inherit;font-size:.95rem;font-weight:700;color:var(--ink);cursor:pointer}
+.opt.ok{background:var(--greenbg);border-color:var(--green);color:var(--green2)}
+.opt.no{background:#3a2414;border-color:var(--orange);color:var(--orange)}
+.exp{font-size:.86rem;color:var(--soft);margin-top:2px;padding:12px 14px;background:var(--cyanbg);border-radius:8px;display:none}.exp.show{display:block}
+.qf{display:flex;justify-content:space-between;align-items:center;margin-top:13px;gap:10px}.qs{font-family:"Space Mono";font-weight:700;font-size:.95rem;color:var(--volt2)}
+.qn{background:var(--volt);color:#1a1606;border:none;padding:11px 24px;border-radius:7px;font-family:"Space Mono";font-weight:700;cursor:pointer}.qn:disabled{opacity:.3}
+.qr{text-align:center;padding:14px}.qr .big{font-family:"Space Grotesk";font-size:2.9rem;font-weight:700;color:var(--volt)}
+footer{margin-top:46px;padding:18px 0;text-align:center;font-family:"Space Mono";font-weight:400;font-size:.8rem;color:var(--soft);border-top:1px solid var(--volt)}
+</style><style>[data-cut]{display:none!important}footer{display:none!important}img.fe{display:inline-block;width:1em;height:1em;vertical-align:-.12em}html,body{overflow-x:clip}h1,h2,h3{overflow-wrap:anywhere}:lang(de){-webkit-hyphens:auto;hyphens:auto;hyphenate-limit-chars:12 4 4}@media (max-width:640px){:is(nav,header):is(.sticky,.fixed) :is(.text-xl,.text-lg,.text-2xl).font-bold{font-size:1rem;line-height:1.2;white-space:nowrap}:is(nav,header):is(.sticky,.fixed) .tracking-widest{display:none}}@media (max-width:640px){nav{flex-wrap:wrap;overflow-x:visible!important}}</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute"><defs>
+<symbol id="ic-bolt" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"><path d="M13 2L4 14h6l-1 8 9-12h-6l1-8Z"/></g></symbol>
+<symbol id="ic-plug" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M9 2v6M15 2v6M6 8h12v3a6 6 0 0 1-12 0V8ZM12 17v5"/></g></symbol>
+<symbol id="ic-battery" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"><rect x="3" y="8" width="16" height="8" rx="1"/><path d="M21 11v2M7 11v2M11 11v2"/></g></symbol>
+<symbol id="ic-solar" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"><path d="M4 14h16l-2-8H6l-2 8ZM12 6v8M8 6l-1 8M16 6l1 8M4 14l-1 4h18l-1-4M12 18v3"/></g></symbol>
+<symbol id="ic-wind" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 12v10M12 12l-7-3M12 12l7-3M12 12l0-9M5 9l3 4M19 9l-3 4M12 3l-1 5"/></g></symbol>
+<symbol id="ic-water" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"><path d="M12 3c4 5 6 8 6 11a6 6 0 0 1-12 0c0-3 2-6 6-11Z"/></g></symbol>
+<symbol id="ic-atom" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="12" cy="12" r="1.5"/><ellipse cx="12" cy="12" rx="9" ry="4"/><ellipse cx="12" cy="12" rx="9" ry="4" transform="rotate(60 12 12)"/><ellipse cx="12" cy="12" rx="9" ry="4" transform="rotate(120 12 12)"/></g></symbol>
+<symbol id="ic-fire" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"><path d="M12 3c1 4-3 5-3 9a3 3 0 0 0 6 0c0-2-1-3-1-3 2 1 3 3 3 5a6 6 0 0 1-12 0c0-5 5-7 7-11Z"/></g></symbol>
+<symbol id="ic-oil" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"><path d="M6 21V8l6-5 6 5v13H6ZM10 21v-5h4v5"/></g></symbol>
+<symbol id="ic-coal" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"><path d="M5 18l3-7 4-2 5 4 2 5H5ZM8 11l4 3M12 9l5 4"/></g></symbol>
+<symbol id="ic-grid" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2l-3 4h6l-3-4ZM9 6v4M15 6v4M9 10H4l2 8M15 10h5l-2 8M9 10l-1 8M15 10l1 8M6 18h12"/></g></symbol>
+<symbol id="ic-power" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="M12 4v8M7 7a7 7 0 1 0 10 0"/></g></symbol>
+<symbol id="ic-factory" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"><path d="M3 21V10l5 3V10l5 3V8l8 4v9H3ZM7 17h2M13 17h2"/></g></symbol>
+<symbol id="ic-bulb" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18h6M10 21h4M12 3a6 6 0 0 1 4 10.5c-.7.7-1 1.3-1 2.5H9c0-1.2-.3-1.8-1-2.5A6 6 0 0 1 12 3Z"/></g></symbol>
+<symbol id="ic-gauge" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 18a8 8 0 1 1 16 0M12 18l4-5"/></g></symbol>
+<symbol id="ic-leaf" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 21c0-9 5-14 14-14 0 9-5 14-14 14ZM5 21c2-6 5-9 10-11"/></g></symbol>
+<symbol id="ic-globe" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 3 2.5 15 0 18M12 3c-2.5 3-2.5 15 0 18"/></g></symbol>
+<symbol id="ic-down" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7l6 6 4-4 6 7M16 16h4v-4"/></g></symbol>
+<symbol id="ic-up" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 17l6-6 4 4 6-7M16 8h4v4"/></g></symbol>
+<symbol id="ic-save" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v6M9 6l3-3 3 3M5 13a7 7 0 0 0 14 0M5 13v6h14v-6"/></g></symbol>
+<symbol id="ic-warn" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4l9 16H3L12 4ZM12 10v4M12 17h.01"/></g></symbol>
+<symbol id="ic-recycle" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12a8 8 0 0 1 14-5M20 12a8 8 0 0 1-14 5M17 4v3h-3M7 20v-3h3"/></g></symbol>
+<symbol id="ic-stack" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"><path d="M12 3l9 5-9 5-9-5 9-5ZM3 13l9 5 9-5M3 17l9 5 9-5"/></g></symbol>
+<symbol id="ic-doc" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"><path d="M6 3h8l4 4v14H6V3ZM14 3v4h4"/></g></symbol>
+<symbol id="ic-swap" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 8h13l-3-3M20 16H7l3 3"/></g></symbol>
+<symbol id="ic-talk" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"><path d="M4 5h16v11H8l-4 4V5Z"/><path d="M8 9h8M8 12h5"/></g></symbol>
+<symbol id="ic-clock" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></g></symbol>
+</defs></svg>
+
+<div class="wrap">
+<nav><a href="#w">Wörter</a><a href="#s">Sätze</a><a href="#c">Chat</a><a href="#t">Text</a><a href="#b">Prüfung</a><a href="#q">Quiz</a></nav>
+<header>
+<div class="panel">
+<span class="kick"><svg><use href="#ic-bolt"/></svg>Wortschatz · Thema 23</span>
+<h1><span class="a">Energie</span> &amp;<br><span class="b">Ressourcen</span></h1>
+<div class="sub">Energy and resources: sources, power plants, energy transition</div>
+<div class="gauge"><span><svg><use href="#ic-solar"/></svg>Solar</span><span class="c"><svg><use href="#ic-wind"/></svg>Wind</span><span class="g"><svg><use href="#ic-recycle"/></svg>Erneuerbar</span></div>
+</div>
+<div class="tags"><span class="tag on">B1</span><span class="tag on">B2</span><span class="tag on">C1</span><span class="tag">45 Wörter</span><span class="tag">22 Wendungen</span><span class="tag t">+ Prüfung</span></div>
+</header>
+<p class="intro">Energy and resources is an important topic for making an argument: renewables vs. fossil fuels, nuclear power, the energy transition, saving energy. <b>45 words + 22 phrases</b>, a dialogue, a text with translation, and an expanded <b>Prüfungs-Booster</b>: Redemittel, word formation, collocations, pairs, and grammar (Passiv, also with modal verbs).</p>
+<div class="leg"><span><i class="sw" style="background:var(--der)"></i><span class="art der">der</span></span><span><i class="sw" style="background:var(--die)"></i><span class="art die">die</span></span><span><i class="sw" style="background:var(--das)"></i><span class="art das">das</span></span></div>
+
+<section id="w"><div class="sh"><span class="n">1</span><h2>Wortschatz</h2><span class="ln"></span></div><p class="ssub">45 Wörter · B1 → C1</p><div id="vocab"></div></section>
+<section id="s"><div class="sh"><span class="n">2</span><h2>Sätze &amp; Wendungen</h2><span class="ln"></span></div><p class="ssub">22 phrases about energy</p><div id="phr"></div></section>
+
+<section id="c"><div class="sh"><span class="n">3</span><h2>Chat-Dialog</h2><span class="ln"></span></div><p class="ssub">Nora and Tim on the energy transition</p>
+<div class="chat"><div class="top">Nora &amp; Tim · Energiewende</div><div class="body">
+<div class="msg l"><span class="who">Nora</span>Bei uns wurde gerade eine <b>Solaranlage</b> auf dem Dach installiert. Jetzt erzeugen wir eigenen <b>Strom</b>!</div>
+<div class="msg r"><span class="who">Tim</span>Stark! <b>Erneuerbare Energien</b> sind die Zukunft. <b>Fossile Brennstoffe</b> werden ohnehin bald knapp.</div>
+<div class="msg l"><span class="who">Nora</span>Genau. Und sie müssen ersetzt werden, weil sie das Klima belasten. Die <b>Energiewende</b> ist überfällig.</div>
+<div class="msg r"><span class="who">Tim</span>Stimmt. Bei uns wird viel über <b>Windkraft</b> und <b>Wasserkraft</b> diskutiert. <b>Atomkraft</b> finde ich heikel.</div>
+<div class="msg l"><span class="who">Nora</span>Verstehe ich. Wichtig ist auch, <b>Energie zu sparen</b> – der <b>Verbrauch</b> ist einfach zu hoch.</div>
+<div class="msg r"><span class="who">Tim</span>Auf jeden Fall. Energie, die nicht verbraucht wird, muss auch nicht erzeugt werden.</div>
+<div class="msg l"><span class="who">Nora</span>Schön gesagt! Mehr <b>Energieeffizienz</b> und weniger Verschwendung – das spart auch Geld.</div>
+<div class="msg r"><span class="who">Tim</span>Definitiv. Pack ich an: Erstmal werden alle Lampen gegen LEDs getauscht. 💡⚡</div>
+</div></div></section>
+
+<section id="t"><div class="sh"><span class="n">4</span><h2>Lesetext</h2><span class="ln"></span></div><p class="ssub">The energy transition: a B2–C1 text + translation</p>
+<div class="read"><h3>Die Energie der Zukunft</h3>
+<p>Unser Wohlstand hängt entscheidend von <b>Energie</b> ab. Noch immer wird ein großer Teil des weltweiten <b>Stroms</b> aus <b>fossilen Brennstoffen</b> wie <b>Kohle</b>, <b>Erdöl</b> und <b>Erdgas</b> gewonnen. Diese <b>Rohstoffe</b> sind jedoch begrenzt und werden eines Tages aufgebraucht sein. Außerdem werden bei ihrer Verbrennung große Mengen <b>CO₂</b> freigesetzt, was den Klimawandel beschleunigt. Deshalb muss unsere <b>Energieversorgung</b> grundlegend umgebaut werden. Im Rahmen der <b>Energiewende</b> sollen fossile durch <b>erneuerbare Energien</b> ersetzt werden. <b>Sonnenenergie</b>, <b>Windkraft</b> und <b>Wasserkraft</b> gelten als sauber und nahezu unerschöpflich. Damit der grüne Strom auch dann zur Verfügung steht, wenn die Sonne nicht scheint, müssen leistungsfähige <b>Speicher</b> entwickelt werden. Ebenso wichtig ist es, <b>Energie zu sparen</b> und die <b>Energieeffizienz</b> zu erhöhen. Letztlich kann die Versorgung nur dann nachhaltig gesichert werden, wenn <b>Ressourcen</b> geschont und neue Technologien konsequent gefördert werden.</p>
+<button class="tgl" onclick="this.nextElementSibling.style.display='block';this.style.display='none'">Translation ↓</button>
+<div class="ru" style="display:none">Our prosperity depends heavily on <b>energy</b>. A large share of the world's <b>electricity</b> still comes from <b>fossil fuels</b> like <b>coal</b>, <b>oil</b>, and <b>natural gas</b>. But these <b>raw materials</b> are limited and will be used up one day. Besides, burning them releases large amounts of <b>CO₂</b>, which speeds up climate change. That's why our <b>energy supply</b> has to be rebuilt from the ground up. As part of the <b>energy transition</b>, fossil fuels are to be replaced by <b>renewables</b>. <b>Solar energy</b>, <b>wind power</b>, and <b>hydropower</b> are considered clean and practically inexhaustible. For green electricity to be available even when the sun isn't shining, powerful <b>storage systems</b> have to be developed. It's just as important to <b>save energy</b> and to increase <b>energy efficiency</b>. In the end, a sustainable supply can only be secured if <b>resources</b> are conserved and new technologies are consistently supported.</div>
+</div></section>
+
+<section id="b"><div class="sh"><span class="n">5</span><h2>Prüfungs-Booster</h2><span class="ln"></span></div><p class="ssub">Redemittel, word formation, collocations, and pairs</p>
+<div class="booster">
+<div class="bh"><svg><use href="#ic-talk"/></svg>Redemittel · Sprechen &amp; Schreiben</div>
+<div id="red"></div>
+<div class="bh cy"><svg><use href="#ic-stack"/></svg>Wortbildung · roots and derivatives</div>
+<div class="wb" id="wb"></div>
+<div class="bh vo"><svg><use href="#ic-clock"/></svg>Mini-Grammatik · Passiv (the passive)</div>
+<div class="gram">
+<p><b>Vorgangspassiv</b> = <span class="o">werden</span> + Partizip II. The focus is on the action, who does it doesn't matter.</p>
+<div class="ex">Strom <b>wird</b> aus Kohle <b>erzeugt</b>. · Eine Anlage <b>wurde</b> installiert. · Speicher <b>werden entwickelt</b>.</div>
+<p>Passiv with a modal verb: <span class="o">Modalverb + Partizip II + werden</span> (Infinitiv at the end).</p>
+<div class="ex">Die Versorgung <b>muss</b> umgebaut <b>werden</b>. · Ressourcen <b>sollten</b> geschont <b>werden</b>.</div>
+<p>Who does it (optional): <span class="o">von</span> + Dativ. <u>Der Strom wird <b>von</b> Windrädern erzeugt.</u></p>
+</div>
+<div class="bh cy"><svg><use href="#ic-doc"/></svg>Kollokationen · “word + word”</div>
+<div class="gram">
+<p><b>Strom / Energie</b> erzeugen ↔ verbrauchen · <b>Energie</b> sparen · <b>Ressourcen</b> schonen · <b>fossile Brennstoffe</b> verbrennen · <b>eine Anlage</b> installieren / betreiben · <b>auf erneuerbare Energien</b> umsteigen · <b>die Versorgung</b> sichern · <b>Energie</b> speichern · <b>die Effizienz</b> steigern.</p>
+</div>
+<div class="bh"><svg><use href="#ic-swap"/></svg>Synonyme &amp; Gegenteile</div>
+<div id="pairs"></div>
+</div></section>
+
+<section id="q"><div class="sh"><span class="n">6</span><h2>Quiz</h2><span class="ln"></span></div><p class="ssub">8 questions, level B2–C1, with answers</p>
+<div class="quiz"><div class="qp"><i id="qbar"></i></div><div id="qbody"><div class="qt" id="qt"></div><div id="qo"></div><div class="exp" id="qe"></div></div>
+<div class="qf"><span class="qs" id="qs">0 / 8</span><button class="qn" id="qn" disabled>Weiter ›</button></div></div></section>
+
+<footer>Wortschatz · Energie &amp; Ressourcen · B1–C1</footer>
+</div>
+
+<script>
+const vocab=[
+{lvl:1,ic:'bolt',art:'die',w:'Energie',tr:'eh-nair-GEE',ru:'energy',ex:'Wir brauchen viel Energie.'},
+{lvl:1,ic:'plug',art:'der',w:'Strom',tr:'shtrohm',ru:'electricity',ex:'Der Strom ist ausgefallen.'},
+{lvl:1,ic:'fire',art:'das',w:'Gas',tr:'gahs',ru:'gas',ex:'Wir heizen mit Gas.'},
+{lvl:1,ic:'oil',art:'das',w:'Öl',tr:'öl',ru:'oil',ex:'Öl wird immer teurer.'},
+{lvl:1,ic:'coal',art:'die',w:'Kohle',tr:'KOH-luh',ru:'coal',ex:'Kohle ist ein fossiler Brennstoff.'},
+{lvl:1,ic:'sun',art:'die',w:'Sonne',tr:'ZON-uh',ru:'sun',ex:'Die Sonne liefert Energie.'},
+{lvl:1,ic:'wind',art:'der',w:'Wind',tr:'vint',ru:'wind',ex:'Der Wind treibt die Windräder an.'},
+{lvl:1,ic:'water',art:'das',w:'Wasser',tr:'VAHS-ah',ru:'water',ex:'Wasserkraft nutzt fließendes Wasser.'},
+{lvl:1,ic:'bulb',art:'das',w:'Licht',tr:'likht',ru:'light',ex:'Mach bitte das Licht aus.'},
+{lvl:1,ic:'fire',art:'die',w:'Wärme',tr:'VAIR-muh',ru:'warmth, heat',ex:'Die Heizung gibt Wärme ab.'},
+{lvl:1,ic:'save',art:'',w:'sparen',tr:'SHPAH-ren',ru:'to save',ex:'Wir müssen Energie sparen.'},
+{lvl:1,ic:'gauge',art:'',w:'verbrauchen',tr:'fer-BROW-khen',ru:'to consume',ex:'Das Gerät verbraucht viel Strom.'},
+{lvl:1,ic:'bolt',art:'',w:'erzeugen',tr:'er-TSOY-gen',ru:'to generate',ex:'Die Anlage erzeugt Strom.'},
+{lvl:1,ic:'power',art:'',w:'einschalten',tr:'EYEN-shahl-ten',ru:'to turn on',ex:'Schalte das Gerät ein.'},
+{lvl:1,ic:'power',art:'',w:'ausschalten',tr:'OWS-shahl-ten',ru:'to turn off',ex:'Schalte das Licht aus.'},
+{lvl:1,ic:'battery',art:'die',w:'Batterie',tr:'bah-tuh-REE',ru:'battery',ex:'Die Batterie ist leer.'},
+{lvl:1,ic:'bulb',art:'',w:'hell',tr:'hel',ru:'bright',ex:'Die LED ist sehr hell.'},
+{lvl:1,ic:'factory',art:'das',w:'Kraftwerk',tr:'KRAHFT-vairk',ru:'power plant',ex:'Das Kraftwerk liefert Strom.'},
+{lvl:1,ic:'leaf',art:'',w:'sauber',tr:'ZOW-bah',ru:'clean',ex:'Solarstrom ist saubere Energie.'},
+{lvl:1,ic:'gauge',art:'',w:'teuer',tr:'TOY-ah',ru:'expensive',ex:'Energie ist teuer geworden.'},
+{lvl:2,ic:'recycle',art:'',w:'erneuerbar',tr:'er-NOY-ah-bar',ru:'renewable',ex:'Erneuerbare Energien wachsen schnell.'},
+{lvl:2,ic:'coal',art:'',w:'fossil',tr:'fos-EEL',ru:'fossil',ex:'Fossile Brennstoffe sind begrenzt.'},
+{lvl:2,ic:'solar',art:'die',w:'Solaranlage',tr:'zoh-LAR-ahn-lah-guh',ru:'solar power system',ex:'Die Solaranlage liefert viel Strom.'},
+{lvl:2,ic:'wind',art:'die',w:'Windkraft',tr:'VINT-krahft',ru:'wind power',ex:'Windkraft ist umweltfreundlich.'},
+{lvl:2,ic:'water',art:'die',w:'Wasserkraft',tr:'VAHS-ah-krahft',ru:'hydropower',ex:'Wasserkraft nutzt Flüsse und Stauseen.'},
+{lvl:2,ic:'atom',art:'die',w:'Atomkraft',tr:'ah-TOHM-krahft',ru:'nuclear power',ex:'Atomkraft ist umstritten.'},
+{lvl:2,ic:'fire',art:'der',w:'Brennstoff',tr:'BREN-shtof',ru:'fuel',ex:'Holz ist ein nachwachsender Brennstoff.'},
+{lvl:2,ic:'gauge',art:'der',w:'Verbrauch',tr:'fer-BROWKH',ru:'consumption',ex:'Der Verbrauch muss gesenkt werden.'},
+{lvl:2,ic:'globe',art:'die',w:'Versorgung',tr:'fer-ZOR-goong',ru:'supply',ex:'Die Versorgung mit Strom ist sicher.'},
+{lvl:2,ic:'battery',art:'der',w:'Speicher',tr:'SHPY-khah',ru:'storage system',ex:'Der Speicher hält Strom für die Nacht.'},
+{lvl:2,ic:'down',art:'',w:'reduzieren',tr:'ray-doo-TSEE-ren',ru:'to reduce',ex:'Wir wollen den Verbrauch reduzieren.'},
+{lvl:2,ic:'recycle',art:'',w:'ersetzen',tr:'er-ZET-sen',ru:'to replace',ex:'Fossile Energie wird ersetzt.'},
+{lvl:2,ic:'solar',art:'die',w:'Sonnenenergie',tr:'ZON-en-eh-nair-gee',ru:'solar energy',ex:'Sonnenenergie ist unerschöpflich.'},
+{lvl:2,ic:'plug',art:'das',w:'Stromnetz',tr:'SHTROHM-nets',ru:'power grid',ex:'Das Stromnetz muss ausgebaut werden.'},
+{lvl:2,ic:'gauge',art:'',w:'effizient',tr:'ef-ee-TSYENT',ru:'efficient',ex:'Moderne Geräte sind sehr effizient.'},
+{lvl:3,ic:'recycle',art:'die',w:'Energiewende',tr:'eh-nair-GEE-ven-duh',ru:'energy transition',ex:'Die Energiewende ist beschlossen.'},
+{lvl:3,ic:'leaf',art:'die',w:'Ressource',tr:'res-OOR-suh',ru:'resource',ex:'Ressourcen müssen geschont werden.'},
+{lvl:3,ic:'leaf',art:'der',w:'Rohstoff',tr:'ROH-shtof',ru:'raw material',ex:'Seltene Rohstoffe werden knapp.'},
+{lvl:3,ic:'gauge',art:'die',w:'Energieeffizienz',tr:'eh-nair-GEE-ef-ee-tsyents',ru:'energy efficiency',ex:'Energieeffizienz spart Kosten.'},
+{lvl:3,ic:'warn',art:'die',w:'Energieverschwendung',tr:'',ru:'energy waste',ex:'Energieverschwendung muss aufhören.'},
+{lvl:3,ic:'globe',art:'die',w:'Energiequelle',tr:'eh-nair-GEE-kvel-uh',ru:'energy source',ex:'Wind ist eine saubere Energiequelle.'},
+{lvl:3,ic:'leaf',art:'',w:'nachhaltig',tr:'NAHKH-hahl-tikh',ru:'sustainable',ex:'Eine nachhaltige Versorgung ist das Ziel.'},
+{lvl:3,ic:'warn',art:'',w:'knapp',tr:'knahp',ru:'scarce',ex:'Fossile Rohstoffe werden knapp.'},
+{lvl:3,ic:'leaf',art:'die',w:'Klimaneutralität',tr:'KLEE-mah-noy-trah-lee-tayt',ru:'climate neutrality',ex:'Bis 2045 soll Klimaneutralität erreicht werden.'},
+{lvl:3,ic:'bolt',art:'',w:'unerschöpflich',tr:'oon-er-SHÖPF-likh',ru:'inexhaustible',ex:'Sonnenenergie ist nahezu unerschöpflich.'}
+];
+const phrases=[
+{de:'Strom erzeugen',tr:'shtrohm er-TSOY-gen',ru:'to generate electricity'},
+{de:'Energie verbrauchen',tr:'',ru:'to consume energy'},
+{de:'Energie sparen',tr:'eh-nair-GEE SHPAH-ren',ru:'to save energy'},
+{de:'Ressourcen schonen',tr:'',ru:'to conserve resources'},
+{de:'auf erneuerbare Energien umsteigen',tr:'',ru:'to switch to renewables'},
+{de:'fossile Brennstoffe verbrennen',tr:'',ru:'to burn fossil fuels'},
+{de:'eine Solaranlage installieren',tr:'',ru:'to install a solar power system'},
+{de:'die Energiewende vorantreiben',tr:'',ru:'to push the energy transition forward'},
+{de:'die Versorgung sichern',tr:'',ru:'to secure the supply'},
+{de:'Energie speichern',tr:'eh-nair-GEE SHPY-khern',ru:'to store energy'},
+{de:'den Verbrauch senken',tr:'',ru:'to lower consumption'},
+{de:'die Effizienz steigern',tr:'',ru:'to increase efficiency'},
+{de:'aus Kohle gewinnen',tr:'ows KOH-luh guh-VIN-en',ru:'to produce from coal'},
+{de:'Strom ins Netz einspeisen',tr:'',ru:'to feed electricity into the grid'},
+{de:'klimaneutral werden',tr:'',ru:'to become climate-neutral'},
+{de:'Energie aus Sonne und Wind',tr:'',ru:'energy from the sun and wind'},
+{de:'Rohstoffe importieren',tr:'',ru:'to import raw materials'},
+{de:'den CO₂-Ausstoß verringern',tr:'',ru:'to cut CO₂ emissions'},
+{de:'ein Kraftwerk abschalten',tr:'',ru:'to shut down a power plant'},
+{de:'unabhängig von Importen sein',tr:'',ru:'to be independent of imports'},
+{de:'Strom aus der Steckdose',tr:'',ru:'electricity from the outlet'},
+{de:'die Stromrechnung senken',tr:'',ru:'to lower the electric bill'}
+];
+const redemittel=[
+{de:'Erneuerbare Energien sind meiner Meinung nach unverzichtbar, weil …',ru:'In my opinion, renewables are indispensable because …'},
+{de:'Ein großer Vorteil der Solarenergie ist, dass …',ru:'A big advantage of solar energy is that …'},
+{de:'Ein Nachteil der Atomkraft besteht darin, dass …',ru:'One disadvantage of nuclear power is that …'},
+{de:'Einerseits ist Kohle billig, andererseits schadet sie dem Klima.',ru:'On the one hand coal is cheap, on the other hand it harms the climate.'},
+{de:'Es ist höchste Zeit, auf erneuerbare Energien umzusteigen.',ru:'It\'s high time to switch to renewables.'},
+{de:'Nicht nur die Industrie, sondern auch jeder Haushalt muss Energie sparen.',ru:'Not only industry but also every household has to save energy.'},
+{de:'Man sollte den Energieverbrauch deutlich senken.',ru:'We should cut energy consumption significantly.'},
+{de:'Im Vergleich zu fossilen sind erneuerbare Quellen sauberer.',ru:'Compared to fossil sources, renewable ones are cleaner.'},
+{de:'Wenn wir Ressourcen schonen, …',ru:'If we conserve resources, …'},
+{de:'Letztlich geht es um eine sichere und nachhaltige Versorgung.',ru:'In the end, it\'s about a secure and sustainable supply.'}
+];
+const wordbuild=[
+{root:'die Energie (energy)',d:'die <b>Energie</b>wende · die <b>Energie</b>quelle · <b>energie</b>effizient · der <b>Energie</b>verbrauch · <b>energie</b>sparend'},
+{root:'der Strom (electricity)',d:'das <b>Strom</b>netz · die <b>Strom</b>rechnung · der <b>Strom</b>verbrauch · der Öko<b>strom</b> · der <b>Strom</b>ausfall'},
+{root:'die Kraft (power, strength)',d:'das <b>Kraft</b>werk · die Wasser<b>kraft</b> · die Wind<b>kraft</b> · der <b>Kraft</b>stoff · die Atom<b>kraft</b>'},
+{root:'verbrauchen (to consume)',d:'der <b>Verbrauch</b> · der <b>Verbrauch</b>er · der Strom<b>verbrauch</b> · der <b>Verbrauch</b>swert'},
+{root:'erzeugen (to generate)',d:'der <b>Erzeug</b>er · die <b>Erzeug</b>ung · die Strom<b>erzeugung</b> · das <b>Erzeug</b>nis'}
+];
+const pairs=[
+{a:'erzeugen',b:'verbrauchen',t:'opp',ru:'to generate / to consume'},
+{a:'erneuerbar',b:'fossil',t:'opp',ru:'renewable / fossil'},
+{a:'einschalten',b:'ausschalten',t:'opp',ru:'to turn on / to turn off'},
+{a:'der Strom',b:'die Elektrizität',t:'syn',ru:'power / electricity'},
+{a:'sauber',b:'schmutzig',t:'opp',ru:'clean / dirty'},
+{a:'der Brennstoff',b:'der Kraftstoff',t:'syn',ru:'fuel / motor fuel'},
+{a:'sparen',b:'verschwenden',t:'opp',ru:'to save / to waste'},
+{a:'die Energiequelle',b:'die Energieform',t:'syn',ru:'source / form of energy'},
+{a:'unerschöpflich',b:'begrenzt',t:'opp',ru:'inexhaustible / limited'}
+];
+const quiz=[
+{q:'Passiv: “Electricity is generated from coal”:',o:['Strom wird aus Kohle erzeugt','Strom ist aus Kohle erzeugt','Strom wird aus Kohle erzeugen'],a:0,ex:'Vorgangspassiv = werden + Partizip II (erzeugt).'},
+{q:'Passiv in the past: “A system was installed”:',o:['Eine Anlage wird installiert','Eine Anlage wurde installiert','Eine Anlage hat installiert'],a:1,ex:'Präteritum Passiv: wurde + Partizip II.'},
+{q:'Passiv with a modal verb: “The supply has to be rebuilt”:',o:['Die Versorgung muss umgebaut werden','Die Versorgung muss umbauen werden','Die Versorgung wird umbauen müssen'],a:0,ex:'Modalverb + Partizip II + werden (Infinitiv at the end).'},
+{q:'The article of “Kraftwerk”:',o:['der','die','das'],a:2,ex:'das Kraftwerk (power plant).'},
+{q:'The opposite of “erneuerbar”:',o:['fossil','sauber','effizient'],a:0,ex:'erneuerbar (renewable) ↔ fossil (fossil).'},
+{q:'“To conserve resources”:',o:['Ressourcen schonen','Ressourcen erzeugen','Ressourcen einschalten'],a:0,ex:'Ressourcen schonen: a fixed collocation.'},
+{q:'In the passive, the preposition for who does it is:',o:['von','mit','für'],a:0,ex:'von + Dativ: …wird von Windrädern erzeugt.'},
+{q:'“unerschöpflich” means:',o:['expensive','inexhaustible','dirty'],a:1,ex:'unerschöpflich: something that can\'t run out.'}
+];
+const vc=document.getElementById('vocab');let cur=0;
+vocab.forEach(v=>{if(v.lvl!==cur){cur=v.lvl;const h=document.createElement('div');h.className='lvl l'+cur;h.textContent=cur===1?'B1 · Grundwortschatz':cur===2?'B2 · Aufbauwortschatz':'C1 · Oberstufe';vc.appendChild(h);}
+const a=v.art?'<span class="art '+v.art+'">'+v.art+'</span> ':'';
+const d=document.createElement('div');d.className='w l'+v.lvl;d.innerHTML='<div class="ic"><svg><use href="#ic-'+v.ic+'"/></svg></div><div class="b"><div class="t">'+a+v.w+'</div><div class="tr">'+v.tr+'</div><div class="ru">'+v.ru+'</div><div class="ex">'+v.ex+'</div></div>';vc.appendChild(d);});
+const pc=document.getElementById('phr');phrases.forEach(p=>{const d=document.createElement('div');d.className='p';d.innerHTML='<div class="de">'+p.de+'</div>'+(p.tr?'<div class="tr">['+p.tr+']</div>':'')+'<div class="ru">'+p.ru+'</div>';pc.appendChild(d);});
+const rc=document.getElementById('red');redemittel.forEach(r=>{const d=document.createElement('div');d.className='red';d.innerHTML='<div class="de">'+r.de+'</div><div class="ru">'+r.ru+'</div>';rc.appendChild(d);});
+const wbc=document.getElementById('wb');wordbuild.forEach(w=>{const d=document.createElement('div');d.className='wbi';d.innerHTML='<div class="root">'+w.root+'</div><div class="deriv">'+w.d+'</div>';wbc.appendChild(d);});
+const prc=document.getElementById('pairs');pairs.forEach(p=>{const d=document.createElement('div');d.className='pair';d.innerHTML='<span class="l">'+p.a+'</span><span class="sym">'+(p.t==='opp'?'≠':'=')+'</span><span class="r">'+p.b+'</span><span class="pru">'+p.ru+'</span>';prc.appendChild(d);});
+let qi=0,sc=0,ans=false;const qt=document.getElementById('qt'),qo=document.getElementById('qo'),qe=document.getElementById('qe'),qbar=document.getElementById('qbar'),qs=document.getElementById('qs'),qn=document.getElementById('qn'),qbody=document.getElementById('qbody');
+function rq(){ans=false;qn.disabled=true;qe.className='exp';const it=quiz[qi];qt.textContent=(qi+1)+'. '+it.q;qo.innerHTML='';qbar.style.width=(qi/quiz.length*100)+'%';it.o.forEach((o,i)=>{const b=document.createElement('button');b.className='opt';b.textContent=o;b.onclick=()=>pick(i,b,it);qo.appendChild(b);});}
+function pick(i,b,it){if(ans)return;ans=true;[...qo.children].forEach((x,j)=>{x.disabled=true;if(j===it.a)x.classList.add('ok');});if(i!==it.a)b.classList.add('no');if(i===it.a)sc++;qs.textContent=sc+' / '+quiz.length;qe.textContent='✔ '+it.ex;qe.className='exp show';qn.disabled=false;}
+qn.onclick=()=>{if(qi<quiz.length-1){qi++;rq();}else{qbar.style.width='100%';const p=Math.round(sc/quiz.length*100);qbody.innerHTML='<div class="qr"><div class="big">'+sc+' / '+quiz.length+'</div><p>'+(p>=80?'Ausgezeichnet!':p>=50?'Gut gemacht!':'Weiter üben!')+' ('+p+'%)</p></div>';qn.textContent='Neu';qn.onclick=()=>location.reload();}};
+rq();
+</script>
+</body></html>

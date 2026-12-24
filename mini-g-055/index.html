@@ -1,0 +1,627 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<script src="conf.js"></script>
+<script src="../app-kit/shim.min.js"></script>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Stellas Deutsch 2026: Adjektive</title>
+    <style>
+        :root {
+            --glass-bg: rgba(255, 255, 255, 0.65);
+            --glass-border: rgba(255, 255, 255, 0.5);
+            --glass-shadow: 0 8px 32px 0 rgba(31, 38, 135, 0.15);
+            --primary-color: #007AFF; /* Apple Blue */
+            --text-color: #1d1d1f;
+            --secondary-text: #86868b;
+            --success-color: #34C759;
+            --error-color: #FF3B30;
+            --radius: 24px;
+        }
+
+        /* --- Global & Background --- */
+        body {
+            margin: 0;
+            padding: 0;
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+            color: var(--text-color);
+            background: #f0f2f5;
+            overflow-x: hidden;
+            min-height: 100vh;
+        }
+
+        /* Animated Mesh Gradient Background */
+        .background-blobs {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -1;
+            background: radial-gradient(circle at 15% 50%, rgba(255, 228, 132, 0.8), transparent 50%),
+                        radial-gradient(circle at 85% 30%, rgba(255, 126, 179, 0.8), transparent 50%),
+                        radial-gradient(circle at 50% 80%, rgba(130, 204, 255, 0.8), transparent 50%);
+            filter: blur(60px);
+            animation: moveBlobs 20s infinite alternate;
+        }
+
+        @keyframes moveBlobs {
+            0% { transform: scale(1); }
+            100% { transform: scale(1.1); }
+        }
+
+        /* --- Layout --- */
+        .container {
+            max-width: 900px;
+            margin: 0 auto;
+            padding: 40px 20px;
+        }
+
+        header {
+            text-align: center;
+            margin-bottom: 60px;
+            position: relative;
+        }
+
+        h1 {
+            font-size: 3rem;
+            font-weight: 800;
+            margin: 0;
+            background: linear-gradient(135deg, #1d1d1f 0%, #434344 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            letter-spacing: -1px;
+        }
+
+        p.subtitle {
+            font-size: 1.2rem;
+            color: var(--secondary-text);
+            margin-top: 10px;
+        }
+
+        h2 {
+            font-size: 1.8rem;
+            margin-bottom: 20px;
+            color: var(--text-color);
+        }
+
+        h3 {
+            font-size: 1.3rem;
+            margin-top: 30px;
+            margin-bottom: 15px;
+        }
+
+        /* --- Glass Cards --- */
+        .glass-card {
+            background: var(--glass-bg);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            border: 1px solid var(--glass-border);
+            border-radius: var(--radius);
+            box-shadow: var(--glass-shadow);
+            padding: 40px;
+            margin-bottom: 40px;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .glass-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 12px 40px 0 rgba(31, 38, 135, 0.2);
+        }
+
+        /* --- Elements --- */
+        .german-word {
+            font-weight: 600;
+            color: var(--primary-color);
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            padding: 2px 8px;
+            border-radius: 8px;
+            transition: background 0.2s;
+        }
+
+        .german-word:hover {
+            background: rgba(0, 122, 255, 0.1);
+        }
+
+        .speak-btn {
+            background: none;
+            border: none;
+            cursor: pointer;
+            font-size: 1rem;
+            margin-left: 5px;
+            opacity: 0.6;
+            transition: opacity 0.2s, transform 0.2s;
+        }
+
+        .speak-btn:hover {
+            opacity: 1;
+            transform: scale(1.2);
+        }
+
+        ul {
+            list-style: none;
+            padding: 0;
+        }
+
+        li {
+            margin-bottom: 10px;
+            padding-left: 20px;
+            position: relative;
+        }
+
+        li::before {
+            content: "•";
+            color: var(--primary-color);
+            font-weight: bold;
+            position: absolute;
+            left: 0;
+        }
+
+        /* --- Tables --- */
+        .table-wrapper {
+            overflow-x: auto;
+            border-radius: 12px;
+            margin: 20px 0;
+            border: 1px solid rgba(0,0,0,0.05);
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            background: rgba(255, 255, 255, 0.4);
+            min-width: 600px;
+        }
+
+        th, td {
+            padding: 12px 16px;
+            text-align: left;
+            border-bottom: 1px solid rgba(0, 0, 0, 0.05);
+        }
+
+        th {
+            background: rgba(0, 122, 255, 0.1);
+            font-weight: 600;
+            color: var(--primary-color);
+        }
+
+        tr:last-child td {
+            border-bottom: none;
+        }
+
+        /* --- Interactive Exercises --- */
+        .quiz-container {
+            margin-top: 20px;
+        }
+
+        .question-block {
+            background: rgba(255,255,255,0.5);
+            border-radius: 16px;
+            padding: 20px;
+            margin-bottom: 20px;
+            border: 1px solid rgba(255,255,255,0.8);
+        }
+
+        .options-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));
+            gap: 10px;
+            margin-top: 15px;
+        }
+
+        .option-btn {
+            padding: 12px;
+            background: #fff;
+            border: 1px solid #d1d1d6;
+            border-radius: 12px;
+            font-size: 1rem;
+            cursor: pointer;
+            transition: all 0.2s;
+            text-align: center;
+        }
+
+        .option-btn:hover {
+            border-color: var(--primary-color);
+            color: var(--primary-color);
+        }
+
+        .option-btn.selected {
+            background: var(--primary-color);
+            color: white;
+            border-color: var(--primary-color);
+        }
+
+        .check-btn {
+            background: var(--primary-color);
+            color: white;
+            border: none;
+            padding: 12px 30px;
+            border-radius: 50px;
+            font-size: 1rem;
+            font-weight: 600;
+            cursor: pointer;
+            margin-top: 10px;
+            transition: transform 0.2s, box-shadow 0.2s;
+            display: block;
+            width: 100%;
+        }
+
+        .check-btn:hover {
+            transform: scale(1.02);
+            box-shadow: 0 5px 15px rgba(0, 122, 255, 0.3);
+        }
+
+        .feedback {
+            margin-top: 15px;
+            padding: 15px;
+            border-radius: 12px;
+            display: none;
+            font-size: 0.95rem;
+            line-height: 1.5;
+        }
+
+        .feedback.correct {
+            display: block;
+            background: rgba(52, 199, 89, 0.1);
+            border: 1px solid var(--success-color);
+            color: #1e5e2e;
+        }
+
+        .feedback.incorrect {
+            display: block;
+            background: rgba(255, 59, 48, 0.1);
+            border: 1px solid var(--error-color);
+            color: #8a1e18;
+        }
+
+        /* Input type exercise */
+        .input-exercise {
+            display: flex;
+            gap: 10px;
+            align-items: center;
+            flex-wrap: wrap;
+        }
+
+        .input-box {
+            border: 1px solid #d1d1d6;
+            border-radius: 8px;
+            padding: 8px 12px;
+            font-size: 1rem;
+            width: 120px;
+            background: white;
+        }
+
+        /* --- Footer --- */
+        footer {
+            text-align: center;
+            padding: 40px;
+            color: var(--secondary-text);
+            font-size: 0.9rem;
+        }
+
+        /* Icons */
+        .icon-box {
+            width: 50px;
+            height: 50px;
+            background: white;
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 20px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.05);
+            font-size: 24px;
+        }
+
+        @media (max-width: 600px) {
+            h1 { font-size: 2.2rem; }
+            .glass-card { padding: 25px; }
+        }
+    </style>
+<style>[data-cut]{display:none!important}footer{display:none!important}img.fe{display:inline-block;width:1em;height:1em;vertical-align:-.12em}html,body{overflow-x:clip}h1,h2,h3{overflow-wrap:anywhere}:lang(de){-webkit-hyphens:auto;hyphens:auto;hyphenate-limit-chars:12 4 4}@media (max-width:640px){:is(nav,header):is(.sticky,.fixed) :is(.text-xl,.text-lg,.text-2xl).font-bold{font-size:1rem;line-height:1.2;white-space:nowrap}:is(nav,header):is(.sticky,.fixed) .tracking-widest{display:none}}</style>
+</head>
+<body>
+
+    <div class="background-blobs"></div>
+
+    <div class="container">
+        <header>
+            <div style="font-size: 60px; margin-bottom: 10px;">✨</div>
+            <h1>Stellas Deutsch 2026</h1>
+            <p class="subtitle">Искусство описания мира</p>
+        </header>
+
+        <!-- Введение -->
+        <div class="glass-card" id="intro">
+            <div class="icon-box">🏡</div>
+            <h2>Магия Прилагательных</h2>
+            <p>Окно, дом, комната – звучит суховато. А если добавить деталей? 
+                <span class="german-word" onclick="speak('Großes Fenster')">Großes Fenster<button class="speak-btn">🔊</button></span>, 
+                <span class="german-word" onclick="speak('Altes Haus')">Altes Haus<button class="speak-btn">🔊</button></span>, 
+                <span class="german-word" onclick="speak('Helles Zimmer')">Helles Zimmer<button class="speak-btn">🔊</button></span> – уже живее!
+            </p>
+            <p><strong>Прилагательное (Adjektiv)</strong> описывает предмет или лицо и отвечает на вопрос <em>wie? (какой? какая? какое?)</em>.</p>
+        </div>
+
+        <!-- Виды -->
+        <div class="glass-card">
+            <div class="icon-box">🎨</div>
+            <h2>Виды прилагательных</h2>
+            
+            <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 20px;">
+                <div>
+                    <h3>1. Качественные</h3>
+                    <p style="font-size: 0.9em; opacity: 0.8;">Могут меняться (степени сравнения).</p>
+                    <ul>
+                        <li>Цвет: <span class="german-word" onclick="speak('weiß')">weiß</span></li>
+                        <li>Размер: <span class="german-word" onclick="speak('riesig')">riesig</span></li>
+                        <li>Температура: <span class="german-word" onclick="speak('kalt')">kalt</span></li>
+                        <li>Характер: <span class="german-word" onclick="speak('freundlich')">freundlich</span></li>
+                    </ul>
+                </div>
+                <div>
+                    <h3>2. Относительные</h3>
+                    <p style="font-size: 0.9em; opacity: 0.8;">Не имеют степеней сравнения, указывают на отношение.</p>
+                    <ul>
+                        <li>Материал: <span class="german-word" onclick="speak('golden')">golden</span></li>
+                        <li>География: <span class="german-word" onclick="speak('afrikanisch')">afrikanisch</span></li>
+                        <li>Время: <span class="german-word" onclick="speak('heutig')">heutig</span></li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+
+        <!-- Употребление и Склонение -->
+        <div class="glass-card">
+            <div class="icon-box">⚙️</div>
+            <h2>Как использовать?</h2>
+            
+            <h3>Атрибутивное vs. Предикативное</h3>
+            <p>🔹 <strong>Предикативное</strong> (после глагола <em>sein, werden, bleiben</em>) – <span style="color:var(--error-color)">НЕ меняется</span>.</p>
+            <p style="background: rgba(255,255,255,0.5); padding: 10px; border-radius: 8px;">
+                Der Kaffee ist <span class="german-word" onclick="speak('kalt')">kalt</span>.
+            </p>
+
+            <p>🔹 <strong>Атрибутивное</strong> (перед существительным) – <span style="color:var(--success-color)">Меняет окончание</span>.</p>
+            <p style="background: rgba(255,255,255,0.5); padding: 10px; border-radius: 8px;">
+                Das ist <span class="german-word" onclick="speak('kalter Kaffee')">kalt<strong>er</strong> Kaffee</span>.
+            </p>
+
+            <hr style="border: 0; border-top: 1px solid rgba(0,0,0,0.1); margin: 30px 0;">
+
+            <h3>Таблицы склонений</h3>
+            <p>Нажми на тип склонения, чтобы увидеть таблицу:</p>
+
+            <div style="display: flex; gap: 10px; margin-bottom: 15px;">
+                <button class="option-btn" onclick="showTable('strong')">Сильное (Без артикля)</button>
+                <button class="option-btn" onclick="showTable('weak')">Слабое (Der/Die/Das)</button>
+                <button class="option-btn" onclick="showTable('mixed')">Смешанное (Ein/Eine)</button>
+            </div>
+
+            <!-- Таблица 1: Сильное -->
+            <div id="table-strong" class="table-wrapper">
+                <table>
+                    <caption>Сильное склонение (как определенный артикль)</caption>
+                    <tr><th>Падеж</th><th>Maskulinum</th><th>Femininum</th><th>Neutrum</th><th>Plural</th></tr>
+                    <tr><td>Nom</td><td>kalt<b>er</b></td><td>kalt<b>e</b></td><td>kalt<b>es</b></td><td>kalt<b>e</b></td></tr>
+                    <tr><td>Gen</td><td>kalt<b>en</b></td><td>kalt<b>er</b></td><td>kalt<b>en</b></td><td>kalt<b>er</b></td></tr>
+                    <tr><td>Dat</td><td>kalt<b>em</b></td><td>kalt<b>er</b></td><td>kalt<b>em</b></td><td>kalt<b>en</b></td></tr>
+                    <tr><td>Akk</td><td>kalt<b>en</b></td><td>kalt<b>e</b></td><td>kalt<b>es</b></td><td>kalt<b>e</b></td></tr>
+                </table>
+            </div>
+
+            <!-- Таблица 2: Слабое -->
+            <div id="table-weak" class="table-wrapper" style="display:none;">
+                <table>
+                    <caption>Слабое склонение (после der, die, das, dieser...)</caption>
+                    <tr><th>Падеж</th><th>Maskulinum</th><th>Femininum</th><th>Neutrum</th><th>Plural</th></tr>
+                    <tr><td>Nom</td><td>neu<b>e</b></td><td>neu<b>e</b></td><td>neu<b>e</b></td><td>neu<b>en</b></td></tr>
+                    <tr><td>Gen</td><td>neu<b>en</b></td><td>neu<b>en</b></td><td>neu<b>en</b></td><td>neu<b>en</b></td></tr>
+                    <tr><td>Dat</td><td>neu<b>en</b></td><td>neu<b>en</b></td><td>neu<b>en</b></td><td>neu<b>en</b></td></tr>
+                    <tr><td>Akk</td><td>neu<b>en</b></td><td>neu<b>e</b></td><td>neu<b>e</b></td><td>neu<b>en</b></td></tr>
+                </table>
+            </div>
+
+             <!-- Таблица 3: Смешанное -->
+             <div id="table-mixed" class="table-wrapper" style="display:none;">
+                <table>
+                    <caption>Смешанное склонение (после ein, kein, mein...)</caption>
+                    <tr><th>Падеж</th><th>Maskulinum</th><th>Femininum</th><th>Neutrum</th><th>Plural</th></tr>
+                    <tr><td>Nom</td><td>alt<b>er</b></td><td>alt<b>e</b></td><td>alt<b>es</b></td><td>alt<b>en</b></td></tr>
+                    <tr><td>Gen</td><td>alt<b>en</b></td><td>alt<b>en</b></td><td>alt<b>en</b></td><td>alt<b>en</b></td></tr>
+                    <tr><td>Dat</td><td>alt<b>en</b></td><td>alt<b>en</b></td><td>alt<b>en</b></td><td>alt<b>en</b></td></tr>
+                    <tr><td>Akk</td><td>alt<b>en</b></td><td>alt<b>e</b></td><td>alt<b>es</b></td><td>alt<b>en</b></td></tr>
+                </table>
+            </div>
+            
+            <p style="font-size: 0.9rem; opacity: 0.7; margin-top: 10px;">⚠ <strong>Исключения:</strong> rosa, lila, prima и слова типа "Berliner" не склоняются.</p>
+        </div>
+
+        <!-- Степени сравнения -->
+        <div class="glass-card">
+            <div class="icon-box">📈</div>
+            <h2>Степени сравнения</h2>
+            <p>schön (красивый) → schön<strong>er</strong> (красивее) → am schön<strong>sten</strong> (самый красивый).</p>
+            
+            <h3>Исключения (надо выучить!)</h3>
+            <div class="table-wrapper">
+                <table>
+                    <tr><th>Позитив</th><th>Компаратив</th><th>Суперлатив</th></tr>
+                    <tr><td>gut</td><td>besser</td><td>am besten</td></tr>
+                    <tr><td>viel</td><td>mehr</td><td>am meisten</td></tr>
+                    <tr><td>gern</td><td>lieber</td><td>am liebsten</td></tr>
+                    <tr><td>hoch</td><td>höher</td><td>am höchsten</td></tr>
+                    <tr><td>nah</td><td>näher</td><td>am nächsten</td></tr>
+                </table>
+            </div>
+        </div>
+
+        <!-- УПРАЖНЕНИЯ -->
+        <div class="glass-card">
+            <div class="icon-box">🧠</div>
+            <h2 style="color: var(--primary-color);">Praxiszeit! (Твои задания)</h2>
+            <p>Я подготовила для тебя новые интерактивные задачи. Проверь себя.</p>
+
+            <!-- Упражнение 1 -->
+            <div class="question-block" id="ex1">
+                <h3>Aufgabe 1: Атрибутивное или Предикативное?</h3>
+                <p>Выберите правильную форму прилагательного для предложения.</p>
+                <p><strong>"Der Kaffee schmeckt mir nicht. Er ist zu _____."</strong></p>
+                
+                <div class="options-grid">
+                    <button class="option-btn" onclick="checkEx1(this, 'kalter')">kalter</button>
+                    <button class="option-btn" onclick="checkEx1(this, 'kalt')">kalt</button>
+                    <button class="option-btn" onclick="checkEx1(this, 'kalten')">kalten</button>
+                </div>
+                <div class="feedback" id="feedback1"></div>
+            </div>
+
+            <!-- Упражнение 2 -->
+            <div class="question-block" id="ex2">
+                <h3>Aufgabe 2: Логика окончаний</h3>
+                <p>У нас есть словосочетание: <em>"Ein ___ (schön) Tag"</em>.</p>
+                <p>Какой это тип склонения и какое будет окончание?</p>
+                
+                <div class="options-grid" style="grid-template-columns: 1fr;">
+                    <button class="option-btn" onclick="checkEx2(this, 1)">Слабое склонение (-e), потому что есть "Ein"</button>
+                    <button class="option-btn" onclick="checkEx2(this, 2)">Сильное склонение (-er), потому что "Ein" не показывает род</button>
+                    <button class="option-btn" onclick="checkEx2(this, 3)">Смешанное склонение (-er), так как "Ein" - неопред. артикль, а Tag - мужской род</button>
+                </div>
+                <div class="feedback" id="feedback2"></div>
+            </div>
+
+            <!-- Упражнение 3 -->
+            <div class="question-block" id="ex3">
+                <h3>Aufgabe 3: Исключения в степенях сравнения</h3>
+                <p>Впишите пропущенную форму (Superlativ) для слова <strong>gern</strong>.</p>
+                <p><em>Ich spiele Tennis, aber ich spiele Fußball __________.</em> (охотнее всего)</p>
+                
+                <div class="input-exercise">
+                    <span>am</span>
+                    <input type="text" class="input-box" id="inputEx3" placeholder="...">
+                </div>
+                <button class="check-btn" onclick="checkEx3()">Проверить</button>
+                <div class="feedback" id="feedback3"></div>
+            </div>
+
+        </div>
+
+        <footer>
+            <p>Stellas Deutsch 2026 © Created with ❤️ for learning.</p>
+        </footer>
+    </div>
+
+    <script>
+        // --- TTS Functionality ---
+        function speak(text) {
+            if ('speechSynthesis' in window) {
+                const utterance = new SpeechSynthesisUtterance(text);
+                utterance.lang = 'de-DE';
+                utterance.rate = 0.9;
+                
+                // Try to find a German voice
+                const voices = window.speechSynthesis.getVoices();
+                const germanVoice = voices.find(voice => voice.lang.includes('de'));
+                if (germanVoice) utterance.voice = germanVoice;
+
+                window.speechSynthesis.speak(utterance);
+            } else {
+                alert("Ваш браузер не поддерживает озвучку.");
+            }
+        }
+
+        // --- Table Switcher ---
+        function showTable(type) {
+            document.getElementById('table-strong').style.display = 'none';
+            document.getElementById('table-weak').style.display = 'none';
+            document.getElementById('table-mixed').style.display = 'none';
+            
+            document.getElementById('table-' + type).style.display = 'block';
+        }
+
+        // --- Interactive Exercises Logic ---
+
+        // Exercise 1 Logic
+        function checkEx1(btn, answer) {
+            const feedback = document.getElementById('feedback1');
+            // Reset buttons
+            const buttons = btn.parentElement.children;
+            for (let b of buttons) b.classList.remove('selected');
+            btn.classList.add('selected');
+
+            if (answer === 'kalt') {
+                feedback.className = 'feedback correct';
+                feedback.innerHTML = "<strong>Правильно!</strong> Здесь предикативное употребление (после глагола <em>ist</em>). Прилагательное стоит в конце и не склоняется.";
+                speak('Er ist zu kalt');
+            } else {
+                feedback.className = 'feedback incorrect';
+                feedback.innerHTML = "<strong>Ошибка.</strong> Вы выбрали склоняемую форму. Но здесь прилагательное стоит после глагола <em>sein (ist)</em> и не стоит перед существительным. Это предикативное употребление – окончание не нужно.";
+            }
+        }
+
+        // Exercise 2 Logic
+        function checkEx2(btn, index) {
+            const feedback = document.getElementById('feedback2');
+            const buttons = btn.parentElement.children;
+            for (let b of buttons) b.classList.remove('selected');
+            btn.classList.add('selected');
+
+            if (index === 3) {
+                feedback.className = 'feedback correct';
+                feedback.innerHTML = "<strong>Genau! (Точно!)</strong> После неопределенного артикля (ein) используем Смешанное склонение. Артикль 'ein' для мужского рода не имеет окончания, поэтому маркер рода (er) переходит на прилагательное: <em>Ein schöner Tag</em>.";
+                speak('Ein schöner Tag');
+            } else if (index === 1) {
+                feedback.className = 'feedback incorrect';
+                feedback.innerHTML = "<strong>Не совсем.</strong> Слабое склонение используется после определенных артиклей (der/die/das). У нас же 'ein'.";
+            } else {
+                feedback.className = 'feedback incorrect';
+                feedback.innerHTML = "<strong>Нет.</strong> Сильное склонение используется, когда артикля вообще нет (например, 'Schöner Tag'). Здесь артикль есть, но он неопределенный.";
+            }
+        }
+
+        // Exercise 3 Logic
+        function checkEx3() {
+            const input = document.getElementById('inputEx3');
+            const feedback = document.getElementById('feedback3');
+            const val = input.value.trim().toLowerCase();
+
+            if (val === 'liebsten') {
+                feedback.className = 'feedback correct';
+                feedback.innerHTML = "<strong>Wunderbar!</strong> 'Gern' – это исключение. Gern -> lieber -> am liebsten.";
+                speak('am liebsten');
+            } else {
+                feedback.className = 'feedback incorrect';
+                feedback.innerHTML = "<strong>Попробуй еще раз.</strong> Вспомни таблицу исключений. Степени сравнения для 'gern': gern -> lieber -> am ...?";
+            }
+        }
+
+        // Preload voices
+        window.speechSynthesis.getVoices();
+        
+        // 3D Tilt Effect for cards
+        document.querySelectorAll('.glass-card').forEach(card => {
+            card.addEventListener('mousemove', (e) => {
+                const rect = card.getBoundingClientRect();
+                const x = e.clientX - rect.left;
+                const y = e.clientY - rect.top;
+                
+                const xPct = x / rect.width;
+                const yPct = y / rect.height;
+                
+                const rotateX = (0.5 - yPct) * 5; // max rotation deg
+                const rotateY = (xPct - 0.5) * 5;
+
+                card.style.transform = `perspective(1000px) rotateX(${rotateX}deg) rotateY(${rotateY}deg) translateY(-5px)`;
+            });
+
+            card.addEventListener('mouseleave', () => {
+                card.style.transform = 'none';
+            });
+        });
+
+    </script>
+</body>
+</html>

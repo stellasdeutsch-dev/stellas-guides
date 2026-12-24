@@ -1,0 +1,337 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<script src="conf.js"></script>
+<script src="../app-kit/shim.min.js"></script>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Digitalisierung & Technik · B2–C1</title>
+<link href="../app-kit/fonts/d93e468705.css" rel="stylesheet">
+<style>
+:root{--bg:#0a0f12;--bg2:#0e1519;--paper:#111b20;--card:#142128;--ink:#dff3f0;--soft:#7fa0a0;--line:#1f3640;
+--cyan:#22d3ee;--cyan2:#5ce0f5;--lime:#9be15d;--lime2:#b6ec84;--orange:#ff8a3c;--violet:#a78bfa;
+--cyanbg:#0f3742;--limebg:#23391a;--violetbg:#2a2447;
+--der:#22d3ee;--die:#ff8a3c;--das:#9be15d;}
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:"Inter",sans-serif;color:var(--ink);line-height:1.55;-webkit-font-smoothing:antialiased;padding-bottom:40px;background:var(--bg);
+background-image:linear-gradient(rgba(34,211,238,.05) 1px,transparent 1px),linear-gradient(90deg,rgba(34,211,238,.05) 1px,transparent 1px);background-size:26px 26px}
+.wrap{max-width:580px;margin:0 auto;padding:0 16px}
+nav{position:sticky;top:0;z-index:5;background:rgba(10,15,18,.92);backdrop-filter:blur(11px);margin:0 -16px;padding:11px 16px;display:flex;gap:7px;overflow-x:auto;scrollbar-width:none;border-bottom:1px solid var(--cyan)}
+nav::-webkit-scrollbar{display:none}
+nav a{flex:0 0 auto;font-family:"JetBrains Mono";font-size:12px;font-weight:500;text-decoration:none;color:var(--cyan2);background:var(--paper);padding:6px 12px;border-radius:4px;white-space:nowrap;border:1px solid var(--line)}
+nav a:active{background:var(--cyan);color:#06141a}
+header{padding:30px 0 0}
+.term{background:var(--paper);border:1px solid var(--cyan);border-radius:12px;overflow:hidden;box-shadow:0 0 40px rgba(34,211,238,.12)}
+.term .bar{background:#0c171c;padding:9px 14px;display:flex;align-items:center;gap:7px;border-bottom:1px solid var(--line)}
+.term .bar i{width:11px;height:11px;border-radius:50%;display:block}
+.term .bar .t{margin-left:8px;font-family:"JetBrains Mono";font-size:11px;color:var(--soft)}
+.term .body{padding:22px 20px;position:relative}
+.kick{display:inline-flex;align-items:center;gap:7px;font-family:"JetBrains Mono";font-size:11px;letter-spacing:.05em;font-weight:500;color:var(--lime);margin-bottom:10px}
+.kick::before{content:"$ "}
+.kick svg{width:13px;height:13px}
+h1{font-family:"Rajdhani";font-weight:700;font-size:clamp(2.2rem,10vw,3.4rem);line-height:.98;letter-spacing:.01em;text-transform:uppercase}
+h1 .a{color:#fff}h1 .b{color:var(--cyan)}
+.sub{font-size:.98rem;color:var(--soft);margin-top:7px}
+.cmd{margin-top:16px;font-family:"JetBrains Mono";font-size:.82rem;color:var(--lime2)}
+.cmd .c{color:var(--cyan2)}.cmd .blink{color:var(--cyan)}
+.tags{display:flex;flex-wrap:wrap;gap:6px;margin-top:18px}
+.tag{font-family:"JetBrains Mono";font-size:11px;font-weight:500;padding:6px 11px;border-radius:4px;background:var(--paper);color:var(--soft);border:1px solid var(--line)}
+.tag.on{background:var(--cyanbg);color:var(--cyan2);border-color:var(--cyan)}
+.tag.t{background:var(--orange);color:#1a0f06;border-color:var(--orange)}
+.intro{font-size:.96rem;color:var(--soft);margin:18px 0;background:var(--paper);border:1px solid var(--line);border-left:4px solid var(--cyan);border-radius:8px;padding:14px 16px}
+.intro b{color:var(--ink)}
+.leg{display:flex;flex-wrap:wrap;gap:14px;margin:14px 0;padding:13px 16px;background:var(--paper);border:1px solid var(--line);border-radius:8px}
+.leg span{display:flex;align-items:center;gap:6px;font-size:.84rem;font-weight:600}
+.sw{width:13px;height:13px;border-radius:2px}
+.art{font-weight:700;font-family:"JetBrains Mono"}.art.der{color:var(--der)}.art.die{color:var(--die)}.art.das{color:var(--das)}
+.sh{display:flex;align-items:center;gap:11px;margin:46px 0 6px}
+.sh .n{flex:0 0 auto;width:42px;height:42px;border-radius:8px;background:var(--cyan);color:#06141a;display:grid;place-items:center;font-family:"Rajdhani";font-weight:700;font-size:1.5rem}
+.sh h2{font-family:"Rajdhani";font-size:1.6rem;font-weight:700;text-transform:uppercase;letter-spacing:.01em;line-height:1.04}
+.sh .ln{flex:1;height:1px;background:var(--cyan);opacity:.4}
+.ssub{color:var(--soft);font-size:.9rem;margin-bottom:14px;font-family:"JetBrains Mono"}
+.lvl{margin:24px 0 9px;font-family:"JetBrains Mono";font-weight:500;font-size:.72rem;letter-spacing:.03em;color:#06141a;background:var(--cyan);padding:6px 12px;border-radius:4px;display:inline-block}
+.lvl.l2{background:var(--orange);color:#1a0f06}.lvl.l3{background:var(--lime);color:#0f1a06}
+.w{display:flex;gap:13px;align-items:flex-start;background:var(--card);border:1px solid var(--line);border-radius:10px;padding:13px 15px;margin-bottom:8px}
+.w .ic{flex:0 0 44px;width:44px;height:44px;border-radius:8px;display:grid;place-items:center;background:var(--cyanbg);color:var(--cyan2);border:1px solid var(--cyan)}
+.w.l2 .ic{background:#3a2414;color:var(--orange);border-color:var(--orange)}
+.w.l3 .ic{background:var(--limebg);color:var(--lime2);border-color:var(--lime)}
+.w .ic svg{width:24px;height:24px}
+.w .t{font-size:1.08rem;font-weight:700;line-height:1.16}
+.w .tr{font-family:"JetBrains Mono";font-size:.74rem;color:var(--cyan2);font-weight:400;margin-top:3px}.w .tr::before{content:"["}.w .tr::after{content:"]"}
+.w.l2 .tr{color:var(--orange)}.w.l3 .tr{color:var(--lime2)}
+.w .ru{font-size:.93rem;font-weight:600;margin-top:1px}
+.w .ex{font-size:.85rem;color:var(--soft);font-style:italic;margin-top:5px}
+.p{background:var(--card);border:1px solid var(--line);border-radius:9px;padding:12px 15px;margin-bottom:7px;border-left:4px solid var(--cyan)}
+.p .de{font-weight:700;font-size:1rem}
+.p .tr{font-family:"JetBrains Mono";font-size:.73rem;color:var(--cyan2);font-weight:400;margin-top:2px}
+.p .ru{font-size:.87rem;color:var(--soft);margin-top:1px}
+.booster{background:#070d10;color:#cfe8e4;border-radius:12px;padding:22px 18px;margin-top:6px;border:1px solid var(--line);border-top:4px solid var(--orange)}
+.booster .bh{font-family:"Rajdhani";font-weight:700;font-size:1rem;text-transform:uppercase;letter-spacing:.02em;color:var(--orange);margin:24px 0 12px;display:flex;align-items:center;gap:8px}
+.booster .bh:first-child{margin-top:0}
+.booster .bh svg{width:18px;height:18px}
+.booster .bh.cy{color:var(--cyan2)}.booster .bh.li{color:var(--lime2)}
+.red{background:rgba(255,255,255,.04);border-left:3px solid var(--cyan);padding:10px 13px;margin-bottom:7px;border-radius:0 6px 6px 0}
+.red .de{font-weight:600;font-size:.98rem;color:#fff}
+.red .ru{font-size:.85rem;color:var(--soft);margin-top:1px}
+.gram{background:var(--card);color:var(--ink);padding:15px 16px;border-radius:9px}
+.gram p{font-size:.91rem;line-height:1.58;margin-bottom:6px}
+.gram .ex{font-family:"JetBrains Mono";font-size:.83rem;background:var(--cyanbg);padding:9px 12px;margin:7px 0;border-radius:6px;line-height:1.5}
+.gram b{color:var(--cyan2)}.gram .o{color:var(--orange);font-weight:700}.gram u{color:var(--orange);text-decoration:none;font-weight:700}
+.wb{display:grid;gap:7px;margin-top:4px}
+.wbi{background:var(--card);color:var(--ink);padding:11px 14px;border-radius:9px;border:1px solid var(--line)}
+.wbi .root{font-family:"Rajdhani";font-weight:700;font-size:1.02rem;color:var(--cyan2)}
+.wbi .deriv{font-size:.86rem;color:var(--soft);margin-top:3px;line-height:1.55}
+.wbi .deriv b{color:var(--ink);font-weight:700}
+.pair{display:flex;align-items:center;gap:8px;padding:9px 0;border-bottom:1px solid rgba(255,255,255,.08);font-size:.93rem}
+.pair .l,.pair .r{font-weight:600;color:#fff}
+.pair .sym{font-family:"JetBrains Mono";font-weight:700;color:var(--orange);width:18px;text-align:center;flex:0 0 18px}
+.pair .pru{margin-left:auto;font-size:.79rem;color:var(--soft);text-align:right}
+.chat{background:var(--paper);border:1px solid var(--line);border-radius:12px;overflow:hidden}
+.chat .top{background:#0c171c;color:var(--cyan);padding:14px;font-family:"Rajdhani";font-weight:700;text-transform:uppercase;letter-spacing:.02em;text-align:center;font-size:1.05rem;border-bottom:1px solid var(--cyan)}
+.chat .body{padding:15px}
+.msg{max-width:85%;margin-bottom:9px;padding:11px 14px;font-size:.92rem;line-height:1.45;border-radius:10px}
+.msg.l{background:var(--card);border-bottom-left-radius:3px}
+.msg.r{background:var(--cyanbg);color:var(--ink);margin-left:auto;border-bottom-right-radius:3px;border:1px solid var(--cyan)}
+.msg b{font-weight:700;text-decoration:underline;text-underline-offset:2px;color:var(--cyan2)}
+.msg.l b{color:var(--lime2)}
+.msg .who{display:block;font-family:"JetBrains Mono";font-size:.64rem;text-transform:uppercase;letter-spacing:.04em;opacity:.7;font-weight:500;margin-bottom:2px}
+.read{background:var(--paper);border:1px solid var(--line);border-top:4px solid var(--orange);border-radius:12px;padding:20px 18px}
+.read h3{font-family:"Rajdhani";font-weight:700;font-size:1.45rem;text-transform:uppercase;margin-bottom:10px;color:var(--cyan)}
+.read p{font-size:1rem;line-height:1.74}.read b{font-weight:700;color:var(--cyan2)}
+.read .ru{margin-top:14px;padding-top:13px;border-top:1px dashed var(--line);font-size:.92rem;color:var(--soft);line-height:1.62}
+.read .ru b{color:var(--soft);font-weight:700}
+.tgl{margin-top:13px;background:var(--cyan);color:#06141a;border:none;padding:11px 22px;border-radius:6px;font-family:"JetBrains Mono";font-weight:700;cursor:pointer}
+.quiz{background:var(--paper);border:1px solid var(--line);border-radius:12px;padding:20px 18px}
+.qp{height:7px;background:var(--line);border-radius:999px;overflow:hidden;margin-bottom:16px}.qp i{display:block;height:100%;background:linear-gradient(90deg,var(--cyan),var(--lime));width:0;transition:.4s}
+.qt{font-family:"Rajdhani";font-size:1.25rem;font-weight:700;margin-bottom:13px;line-height:1.25}
+.opt{display:block;width:100%;text-align:left;background:var(--card);border:1px solid var(--line);padding:12px 15px;margin-bottom:8px;border-radius:8px;font-family:inherit;font-size:.95rem;font-weight:600;color:var(--ink);cursor:pointer}
+.opt.ok{background:var(--limebg);border-color:var(--lime);color:var(--lime2)}
+.opt.no{background:#3a2414;border-color:var(--orange);color:var(--orange)}
+.exp{font-size:.86rem;color:var(--soft);margin-top:2px;padding:12px 14px;background:var(--cyanbg);border-radius:6px;display:none}.exp.show{display:block}
+.qf{display:flex;justify-content:space-between;align-items:center;margin-top:13px;gap:10px}.qs{font-family:"JetBrains Mono";font-weight:700;font-size:.95rem;color:var(--orange)}
+.qn{background:var(--cyan);color:#06141a;border:none;padding:11px 24px;border-radius:6px;font-family:"JetBrains Mono";font-weight:700;cursor:pointer}.qn:disabled{opacity:.3}
+.qr{text-align:center;padding:14px}.qr .big{font-family:"Rajdhani";font-size:3rem;font-weight:700;color:var(--cyan)}
+footer{margin-top:46px;padding:18px 0;text-align:center;font-family:"JetBrains Mono";font-weight:400;font-size:.8rem;color:var(--soft);border-top:1px solid var(--cyan)}
+</style><style>[data-cut]{display:none!important}footer{display:none!important}img.fe{display:inline-block;width:1em;height:1em;vertical-align:-.12em}html,body{overflow-x:clip}h1,h2,h3{overflow-wrap:anywhere}:lang(de){-webkit-hyphens:auto;hyphens:auto;hyphenate-limit-chars:12 4 4}@media (max-width:640px){:is(nav,header):is(.sticky,.fixed) :is(.text-xl,.text-lg,.text-2xl).font-bold{font-size:1rem;line-height:1.2;white-space:nowrap}:is(nav,header):is(.sticky,.fixed) .tracking-widest{display:none}}@media (max-width:640px){nav{flex-wrap:wrap;overflow-x:visible!important}}</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute"><defs>
+<symbol id="ic-chip" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"><rect x="7" y="7" width="10" height="10" rx="1"/><path d="M10 7V4M14 7V4M10 20v-3M14 20v-3M7 10H4M7 14H4M20 10h-3M20 14h-3"/></g></symbol>
+<symbol id="ic-cpu" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"><rect x="5" y="5" width="14" height="14" rx="2"/><rect x="9" y="9" width="6" height="6"/><path d="M9 2v3M15 2v3M9 19v3M15 19v3M2 9h3M2 15h3M19 9h3M19 15h3"/></g></symbol>
+<symbol id="ic-robot" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"><rect x="5" y="8" width="14" height="11" rx="2"/><path d="M12 8V5M9 13h.01M15 13h.01M9 16h6M4 12h1M19 12h1"/><circle cx="12" cy="4" r="1"/></g></symbol>
+<symbol id="ic-code" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M8 8l-4 4 4 4M16 8l4 4-4 4M13 6l-2 12"/></g></symbol>
+<symbol id="ic-cloud" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"><path d="M7 18a4 4 0 0 1 0-8 5 5 0 0 1 9.6-1.5A3.5 3.5 0 0 1 18 18H7Z"/></g></symbol>
+<symbol id="ic-data" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"><ellipse cx="12" cy="6" rx="7" ry="3"/><path d="M5 6v12c0 1.7 3 3 7 3s7-1.3 7-3V6M5 12c0 1.7 3 3 7 3s7-1.3 7-3"/></g></symbol>
+<symbol id="ic-net" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 3 2.5 15 0 18M12 3c-2.5 3-2.5 15 0 18"/></g></symbol>
+<symbol id="ic-screen" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M8 20h8M12 16v4"/></g></symbol>
+<symbol id="ic-phone" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"><rect x="7" y="3" width="10" height="18" rx="2"/><path d="M11 18h2"/></g></symbol>
+<symbol id="ic-gear" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M5 5l2 2M17 17l2 2M19 5l-2 2M7 17l-2 2"/></g></symbol>
+<symbol id="ic-tool" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M14 6l4 4-8 8-4 1 1-4 8-8a2 2 0 0 1 3 3"/></g></symbol>
+<symbol id="ic-power" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="M12 4v8M7 7a7 7 0 1 0 10 0"/></g></symbol>
+<symbol id="ic-bug" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"><rect x="8" y="8" width="8" height="11" rx="4"/><path d="M9 5l2 3M15 5l-2 3M4 11h4M16 11h4M4 16h4M16 16h4M12 8v11"/></g></symbol>
+<symbol id="ic-shield" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"><path d="M12 3l8 3v6c0 5-4 8-8 9-4-1-8-4-8-9V6l8-3Z"/><path d="M9 12l2 2 4-4"/></g></symbol>
+<symbol id="ic-auto" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12a8 8 0 0 1 14-5M20 12a8 8 0 0 1-14 5M17 4v3h-3M7 20v-3h3"/></g></symbol>
+<symbol id="ic-link" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M9 12h6M10 8h-2a4 4 0 0 0 0 8h2M14 8h2a4 4 0 0 1 0 8h-2"/></g></symbol>
+<symbol id="ic-eye" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"><path d="M2 12s4-7 10-7 10 7 10 7-4 7-10 7-10-7-10-7Z"/><circle cx="12" cy="12" r="3"/></g></symbol>
+<symbol id="ic-3d" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"><path d="M12 3l8 4.5v9L12 21l-8-4.5v-9L12 3ZM12 3v18M4 7.5l8 4.5 8-4.5"/></g></symbol>
+<symbol id="ic-battery" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"><rect x="3" y="8" width="16" height="8" rx="1"/><path d="M21 11v2M7 11v2M11 11v2"/></g></symbol>
+<symbol id="ic-stack" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"><path d="M12 3l9 5-9 5-9-5 9-5ZM3 13l9 5 9-5M3 17l9 5 9-5"/></g></symbol>
+<symbol id="ic-doc" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"><path d="M6 3h8l4 4v14H6V3ZM14 3v4h4"/></g></symbol>
+<symbol id="ic-swap" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 8h13l-3-3M20 16H7l3 3"/></g></symbol>
+<symbol id="ic-chat" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"><path d="M4 5h16v11H8l-4 4V5Z"/><path d="M8 9h8M8 12h5"/></g></symbol>
+<symbol id="ic-clock" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></g></symbol>
+</defs></svg>
+
+<div class="wrap">
+<nav><a href="#w">Wörter</a><a href="#s">Sätze</a><a href="#c">Chat</a><a href="#t">Text</a><a href="#b">Prüfung</a><a href="#q">Quiz</a></nav>
+<header>
+<div class="term">
+<div class="bar"><i style="background:#ff5f57"></i><i style="background:#febc2e"></i><i style="background:#28c840"></i><span class="t">~/wortschatz/thema_17</span></div>
+<div class="body">
+<span class="kick"><svg><use href="#ic-chip"/></svg>load thema 17</span>
+<h1><span class="a">Digital.</span><br><span class="b">&amp; Technik</span></h1>
+<div class="sub">Digitalization and technology: devices, AI, automation</div>
+<div class="cmd"><span class="c">&gt;</span> 45 Wörter + 22 Wendungen <span class="blink">█</span></div>
+</div>
+</div>
+<div class="tags"><span class="tag on">B1</span><span class="tag on">B2</span><span class="tag on">C1</span><span class="tag">45 Wörter</span><span class="tag">22 Wendungen</span><span class="tag t">+ Prüfung</span></div>
+</header>
+<p class="intro">Technology is a very current topic for essays and discussions: AI, automation, a society going digital, pros and risks. <b>45 words + 22 phrases</b>, a dialogue, a text with translation, and an expanded <b>Prüfungs-Booster</b>: Redemittel, word formation, collocations, pairs, and grammar (Konjunktiv II for unreal situations).</p>
+<div class="leg"><span><i class="sw" style="background:var(--der)"></i><span class="art der">der</span></span><span><i class="sw" style="background:var(--die)"></i><span class="art die">die</span></span><span><i class="sw" style="background:var(--das)"></i><span class="art das">das</span></span></div>
+
+<section id="w"><div class="sh"><span class="n">1</span><h2>Wortschatz</h2><span class="ln"></span></div><p class="ssub">45 Wörter · B1 → C1</p><div id="vocab"></div></section>
+<section id="s"><div class="sh"><span class="n">2</span><h2>Sätze &amp; Wendungen</h2><span class="ln"></span></div><p class="ssub">22 phrases about technology</p><div id="phr"></div></section>
+
+<section id="c"><div class="sh"><span class="n">3</span><h2>Chat-Dialog</h2><span class="ln"></span></div><p class="ssub">Ria and Finn on artificial intelligence</p>
+<div class="chat"><div class="top">Ria &amp; Finn · KI im Alltag</div><div class="body">
+<div class="msg l"><span class="who">Ria</span>Hast du gesehen, was die neue <b>künstliche Intelligenz</b> alles kann? Sie schreibt komplette Texte!</div>
+<div class="msg r"><span class="who">Finn</span>Wahnsinn. Die <b>Digitalisierung</b> geht so schnell. Bald übernehmen <b>Algorithmen</b> noch mehr <b>Aufgaben</b>.</div>
+<div class="msg l"><span class="who">Ria</span>Einerseits praktisch, andererseits beängstigend. Viele <b>Arbeitsplätze</b> könnten durch <b>Automatisierung</b> wegfallen.</div>
+<div class="msg r"><span class="who">Finn</span>Stimmt. Aber es entstehen auch neue Berufe. Man muss eben <b>digitale Kompetenzen</b> entwickeln.</div>
+<div class="msg l"><span class="who">Ria</span>Genau. Wenn ich programmieren <b>könnte</b>, <b>hätte</b> ich bessere Chancen. Ich sollte das mal lernen.</div>
+<div class="msg r"><span class="who">Finn</span>Würde ich auch empfehlen. Aber denk an den <b>Datenschutz</b> – diese Systeme sammeln enorme <b>Datenmengen</b>.</div>
+<div class="msg l"><span class="who">Ria</span>Klar, das ist die Kehrseite. Trotzdem will ich nicht auf mein <b>Smart Home</b> verzichten 😄</div>
+<div class="msg r"><span class="who">Finn</span>Verstehe ich. Technik ist eben Fluch und Segen zugleich. Wichtig ist, sie sinnvoll zu <b>nutzen</b>.</div>
+</div></div></section>
+
+<section id="t"><div class="sh"><span class="n">4</span><h2>Lesetext</h2><span class="ln"></span></div><p class="ssub">The digitalization of the world: a B2–C1 text + translation</p>
+<div class="read"><h3>Die digitale Revolution</h3>
+<p>Die <b>Digitalisierung</b> verändert nahezu jeden Lebensbereich. Moderne <b>Geräte</b> sind heute miteinander <b>vernetzt</b>, und immer mehr Prozesse laufen <b>automatisch</b> ab. Besonders die <b>künstliche Intelligenz</b> macht rasante Fortschritte: Sie kann Texte schreiben, Bilder erzeugen und riesige <b>Datenmengen</b> in Sekunden auswerten. Dadurch steigt die <b>Effizienz</b> enorm, doch zugleich wächst die Sorge um <b>Arbeitsplätze</b>, die durch <b>Automatisierung</b> überflüssig werden könnten. Hätten wir vor zwanzig Jahren gewusst, wie schnell sich die <b>Technik</b> entwickelt, wären wir wohl überrascht gewesen. Neben den Chancen gibt es auch Risiken: Der <b>Datenschutz</b> wird immer wichtiger, denn vernetzte <b>Systeme</b> sind anfällig für <b>Hackerangriffe</b>. Außerdem entsteht eine <b>digitale Kluft</b> zwischen denen, die mit der Technik umgehen können, und denen, die abgehängt werden. Entscheidend ist deshalb, <b>digitale Kompetenzen</b> zu fördern. Nur so lässt sich die Technik <b>verantwortungsvoll</b> und zum Wohle aller einsetzen.</p>
+<button class="tgl" onclick="this.nextElementSibling.style.display='block';this.style.display='none'">Translation ↓</button>
+<div class="ru" style="display:none"><b>Digitalization</b> is changing almost every area of life. Modern <b>devices</b> are <b>connected</b> to one another today, and more and more processes run <b>automatically</b>. <b>Artificial intelligence</b> in particular is making rapid progress: it can write texts, create images, and analyze huge <b>amounts of data</b> in seconds. This sends <b>efficiency</b> way up, but at the same time there's growing worry about <b>jobs</b> that <b>automation</b> could make unnecessary. If we had known twenty years ago how fast <b>technology</b> would develop, we would probably have been surprised. Along with the opportunities there are risks: <b>data protection</b> matters more and more, because connected <b>systems</b> are vulnerable to <b>hacker attacks</b>. There's also a <b>digital divide</b> opening up between those who can handle technology and those who get left behind. That's why it's crucial to build <b>digital skills</b>. Only then can technology be used <b>responsibly</b> and for everyone's benefit.</div>
+</div></section>
+
+<section id="b"><div class="sh"><span class="n">5</span><h2>Prüfungs-Booster</h2><span class="ln"></span></div><p class="ssub">Redemittel, word formation, collocations, and pairs</p>
+<div class="booster">
+<div class="bh"><svg><use href="#ic-chat"/></svg>Redemittel · Sprechen &amp; Schreiben</div>
+<div id="red"></div>
+<div class="bh cy"><svg><use href="#ic-stack"/></svg>Wortbildung · roots and derivatives</div>
+<div class="wb" id="wb"></div>
+<div class="bh li"><svg><use href="#ic-clock"/></svg>Mini-Grammatik · Konjunktiv II (unreal)</div>
+<div class="gram">
+<p>For hypotheses and unreal conditions, use <b>Konjunktiv II</b>. Common forms: <span class="o">wäre, hätte, könnte, würde</span> + Infinitiv.</p>
+<div class="ex">Wenn ich programmieren <b>könnte</b>, <b>hätte</b> ich bessere Chancen. · Ohne Technik <b>wäre</b> alles langsamer.</div>
+<p>Unreal past: <span class="o">hätte/wäre</span> + Partizip II. <u><b>Hätten</b> wir das <b>gewusst</b>, <b>wären</b> wir überrascht <b>gewesen</b>.</u></p>
+</div>
+<div class="bh cy"><svg><use href="#ic-doc"/></svg>Kollokationen · “word + word”</div>
+<div class="gram">
+<p><b>Geräte</b> vernetzen · <b>Daten</b> auswerten / speichern · <b>Aufgaben</b> automatisieren · <b>Fortschritte</b> machen · <b>digitale Kompetenzen</b> entwickeln · <b>ein System</b> aktualisieren · <b>Technik</b> einsetzen / nutzen · <b>einen Prozess</b> optimieren · <b>auf etwas</b> verzichten.</p>
+</div>
+<div class="bh"><svg><use href="#ic-swap"/></svg>Synonyme &amp; Gegenteile</div>
+<div id="pairs"></div>
+</div></section>
+
+<section id="q"><div class="sh"><span class="n">6</span><h2>Quiz</h2><span class="ln"></span></div><p class="ssub">8 questions, level B2–C1, with answers</p>
+<div class="quiz"><div class="qp"><i id="qbar"></i></div><div id="qbody"><div class="qt" id="qt"></div><div id="qo"></div><div class="exp" id="qe"></div></div>
+<div class="qf"><span class="qs" id="qs">0 / 8</span><button class="qn" id="qn" disabled>Weiter ›</button></div></div></section>
+
+<footer>Wortschatz · Digitalisierung &amp; Technik · B1–C1</footer>
+</div>
+
+<script>
+const vocab=[
+{lvl:1,ic:'screen',art:'die',w:'Technik',tr:'TEKH-nik',ru:'technology',ex:'Die moderne Technik ist faszinierend.'},
+{lvl:1,ic:'phone',art:'das',w:'Handy',tr:'HEN-dee',ru:'cell phone',ex:'Mein Handy ist fast leer.'},
+{lvl:1,ic:'screen',art:'der',w:'Computer',tr:'kom-PYOO-tah',ru:'computer',ex:'Der Computer ist abgestürzt.'},
+{lvl:1,ic:'screen',art:'der',w:'Bildschirm',tr:'BILT-shirm',ru:'screen',ex:'Der Bildschirm ist kaputt.'},
+{lvl:1,ic:'chip',art:'das',w:'Gerät',tr:'guh-RAYT',ru:'device',ex:'Das Gerät funktioniert nicht.'},
+{lvl:1,ic:'power',art:'',w:'einschalten',tr:'EYEN-shahl-ten',ru:'to turn on',ex:'Schalte den PC ein.'},
+{lvl:1,ic:'power',art:'',w:'ausschalten',tr:'OWS-shahl-ten',ru:'to turn off',ex:'Schalte das Gerät aus.'},
+{lvl:1,ic:'tool',art:'',w:'funktionieren',tr:'foonk-tsyoh-NEE-ren',ru:'to work (of a device)',ex:'Das WLAN funktioniert nicht.'},
+{lvl:1,ic:'gear',art:'',w:'benutzen',tr:'buh-NOOT-sen',ru:'to use',ex:'Ich benutze die App täglich.'},
+{lvl:1,ic:'tool',art:'',w:'reparieren',tr:'ray-pah-REE-ren',ru:'to repair',ex:'Kannst du das reparieren?'},
+{lvl:1,ic:'auto',art:'',w:'aktualisieren',tr:'ahk-too-ah-lee-ZEE-ren',ru:'to update',ex:'Du musst die Software aktualisieren.'},
+{lvl:1,ic:'battery',art:'der',w:'Akku',tr:'AH-koo',ru:'battery',ex:'Der Akku hält nur kurz.'},
+{lvl:1,ic:'data',art:'die',w:'Datei',tr:'dah-TY',ru:'file',ex:'Speichere die Datei.'},
+{lvl:1,ic:'gear',art:'',w:'speichern',tr:'SHPY-khern',ru:'to save',ex:'Hast du das Dokument gespeichert?'},
+{lvl:1,ic:'code',art:'das',w:'Programm',tr:'proh-GRAHM',ru:'program',ex:'Das Programm öffnet sich nicht.'},
+{lvl:1,ic:'screen',art:'',w:'digital',tr:'dee-gee-TAHL',ru:'digital',ex:'Alles ist heute digital.'},
+{lvl:1,ic:'net',art:'',w:'modern',tr:'moh-DAIRN',ru:'modern',ex:'Das ist sehr moderne Technik.'},
+{lvl:1,ic:'tool',art:'',w:'installieren',tr:'in-stah-LEE-ren',ru:'to install',ex:'Ich installiere die App.'},
+{lvl:1,ic:'link',art:'',w:'verbinden',tr:'fer-BIN-den',ru:'to connect',ex:'Verbinde das Kabel mit dem PC.'},
+{lvl:1,ic:'gear',art:'die',w:'Software',tr:'SOFT-vair',ru:'software',ex:'Die Software ist veraltet.'},
+{lvl:2,ic:'net',art:'die',w:'Digitalisierung',tr:'dee-gee-tah-lee-ZEE-roong',ru:'digitalization',ex:'Die Digitalisierung schreitet voran.'},
+{lvl:2,ic:'robot',art:'die',w:'künstliche Intelligenz',tr:'',ru:'artificial intelligence',ex:'Künstliche Intelligenz lernt selbstständig.'},
+{lvl:2,ic:'auto',art:'die',w:'Automatisierung',tr:'ow-toh-mah-tee-ZEE-roong',ru:'automation',ex:'Die Automatisierung spart Kosten.'},
+{lvl:2,ic:'cpu',art:'der',w:'Algorithmus',tr:'ahl-goh-RIT-moos',ru:'algorithm',ex:'Der Algorithmus trifft Entscheidungen.'},
+{lvl:2,ic:'data',art:'die',w:'Datenmenge',tr:'DAH-ten-meng-uh',ru:'amount of data',ex:'Riesige Datenmengen werden verarbeitet.'},
+{lvl:2,ic:'cloud',art:'die',w:'Cloud',tr:'klowt',ru:'cloud',ex:'Ich speichere alles in der Cloud.'},
+{lvl:2,ic:'link',art:'',w:'vernetzen',tr:'fer-NET-sen',ru:'to link into a network',ex:'Alle Geräte sind vernetzt.'},
+{lvl:2,ic:'screen',art:'das',w:'Smart Home',tr:'smart hohm',ru:'smart home',ex:'Mein Smart Home steuert das Licht.'},
+{lvl:2,ic:'code',art:'',w:'programmieren',tr:'proh-grah-MEE-ren',ru:'to program',ex:'Sie lernt programmieren.'},
+{lvl:2,ic:'gear',art:'die',w:'Anwendung',tr:'AHN-ven-doong',ru:'application',ex:'Die Anwendung ist benutzerfreundlich.'},
+{lvl:2,ic:'gear',art:'die',w:'Funktion',tr:'foonk-TSYOHN',ru:'function',ex:'Diese Funktion ist neu.'},
+{lvl:2,ic:'shield',art:'der',w:'Datenschutz',tr:'DAH-ten-shoots',ru:'data protection',ex:'Der Datenschutz hat hohe Priorität.'},
+{lvl:2,ic:'eye',art:'',w:'auswerten',tr:'OWS-vair-ten',ru:'to analyze (data)',ex:'Die KI wertet die Daten aus.'},
+{lvl:2,ic:'gear',art:'',w:'steuern',tr:'SHTOY-ern',ru:'to control',ex:'Man kann das per App steuern.'},
+{lvl:2,ic:'auto',art:'',w:'ersetzen',tr:'er-ZET-sen',ru:'to replace',ex:'Maschinen ersetzen manche Jobs.'},
+{lvl:3,ic:'auto',art:'die',w:'Effizienz',tr:'ef-ee-TSYENTS',ru:'efficiency',ex:'Die Effizienz steigt deutlich.'},
+{lvl:3,ic:'cpu',art:'der',w:'Fortschritt',tr:'FORT-shrit',ru:'progress',ex:'Der technische Fortschritt ist rasant.'},
+{lvl:3,ic:'shield',art:'der',w:'Hackerangriff',tr:'HEK-ah-ahn-grif',ru:'hacker attack',ex:'Ein Hackerangriff legte die Systeme lahm.'},
+{lvl:3,ic:'net',art:'die',w:'digitale Kluft',tr:'',ru:'digital divide',ex:'Die digitale Kluft wächst.'},
+{lvl:3,ic:'robot',art:'',w:'autonom',tr:'ow-toh-NOHM',ru:'autonomous',ex:'Autonome Autos sind in der Erprobung.'},
+{lvl:3,ic:'cpu',art:'die',w:'Rechenleistung',tr:'REKH-en-lys-toong',ru:'computing power',ex:'Die Rechenleistung verdoppelt sich.'},
+{lvl:3,ic:'gear',art:'',w:'optimieren',tr:'op-tee-MEE-ren',ru:'to optimize',ex:'Wir optimieren den Prozess.'},
+{lvl:3,ic:'eye',art:'die',w:'Überwachung',tr:'ü-bah-VAH-khoong',ru:'surveillance',ex:'Digitale Überwachung ist umstritten.'},
+{lvl:3,ic:'net',art:'die',w:'Vernetzung',tr:'fer-NET-soong',ru:'networking (of devices)',ex:'Die Vernetzung der Geräte nimmt zu.'},
+{lvl:3,ic:'3d',art:'',w:'Fluch und Segen',tr:'',ru:'a blessing and a curse',ex:'Technik ist Fluch und Segen zugleich.'}
+];
+const phrases=[
+{de:'ein Gerät einschalten / ausschalten',tr:'',ru:'to turn a device on / off'},
+{de:'eine App installieren',tr:'',ru:'to install an app'},
+{de:'die Software aktualisieren',tr:'',ru:'to update the software'},
+{de:'Daten speichern',tr:'DAH-ten SHPY-khern',ru:'to save data'},
+{de:'Daten auswerten',tr:'DAH-ten OWS-vair-ten',ru:'to analyze data'},
+{de:'Geräte vernetzen',tr:'guh-RAY-tuh fer-NET-sen',ru:'to connect devices'},
+{de:'Aufgaben automatisieren',tr:'',ru:'to automate tasks'},
+{de:'digitale Kompetenzen entwickeln',tr:'',ru:'to develop digital skills'},
+{de:'einen Prozess optimieren',tr:'',ru:'to optimize a process'},
+{de:'Fortschritte machen',tr:'FORT-shrit-uh MAH-khen',ru:'to make progress'},
+{de:'mit der Zeit gehen',tr:'mit dair tsite GAY-en',ru:'to move with the times'},
+{de:'auf etwas verzichten',tr:'owf ET-vahs fer-TSIKH-ten',ru:'to do without something'},
+{de:'Technik sinnvoll einsetzen',tr:'',ru:'to put technology to good use'},
+{de:'den Datenschutz gewährleisten',tr:'',ru:'to guarantee data protection'},
+{de:'Arbeitsplätze ersetzen',tr:'',ru:'to replace jobs'},
+{de:'per App steuern',tr:'pair ep SHTOY-ern',ru:'to control by app'},
+{de:'in die Cloud hochladen',tr:'',ru:'to upload to the cloud'},
+{de:'ein System hacken',tr:'eyen züs-TAYM HEK-en',ru:'to hack a system'},
+{de:'künstliche Intelligenz einsetzen',tr:'',ru:'to use AI'},
+{de:'rasante Fortschritte machen',tr:'',ru:'to make rapid progress'},
+{de:'die Effizienz steigern',tr:'',ru:'to increase efficiency'},
+{de:'Schritt halten mit',tr:'shrit HAHL-ten mit',ru:'to keep up with'}
+];
+const redemittel=[
+{de:'Die Digitalisierung bringt sowohl Chancen als auch Risiken.',ru:'Digitalization brings both opportunities and risks.'},
+{de:'Ein großer Vorteil der KI ist, dass …',ru:'A big advantage of AI is that …'},
+{de:'Problematisch finde ich, dass Maschinen …',ru:'What I find problematic is that machines …'},
+{de:'Einerseits steigt die Effizienz, andererseits …',ru:'On the one hand efficiency is rising, on the other hand …'},
+{de:'Meiner Meinung nach sollte man Technik verantwortungsvoll nutzen.',ru:'In my opinion, technology should be used responsibly.'},
+{de:'Im Vergleich zu früher läuft heute vieles automatisch.',ru:'Compared to the past, a lot of things run automatically today.'},
+{de:'Es besteht die Gefahr, dass Arbeitsplätze wegfallen.',ru:'There is a danger that jobs will disappear.'},
+{de:'Man darf den Datenschutz nicht vernachlässigen.',ru:'Data protection must not be neglected.'},
+{de:'Wenn wir digitale Kompetenzen fördern, …',ru:'If we promote digital skills, …'},
+{de:'Letztlich kommt es darauf an, wie wir die Technik einsetzen.',ru:'In the end, it all depends on how we use technology.'}
+];
+const wordbuild=[
+{root:'digital (digital)',d:'die <b>Digital</b>isierung · <b>digital</b>isieren · das <b>Digital</b>e · die <b>Digital</b>kamera'},
+{root:'die Technik (technology)',d:'der <b>Techn</b>iker · <b>techn</b>isch · die <b>Techn</b>ologie · <b>techno</b>logisch · die Bio<b>technik</b>'},
+{root:'rechnen (to calculate)',d:'der <b>Rechn</b>er · die <b>Rechen</b>leistung · das <b>Rechen</b>zentrum · be<b>rechnen</b>'},
+{root:'die Daten (data)',d:'die <b>Daten</b>menge · der <b>Daten</b>schutz · die <b>Daten</b>bank · das <b>Daten</b>volumen'},
+{root:'programmieren',d:'das <b>Programm</b> · der <b>Programmier</b>er · die <b>Programmier</b>ung · die <b>Programmier</b>sprache'}
+];
+const pairs=[
+{a:'einschalten',b:'ausschalten',t:'opp',ru:'to turn on / to turn off'},
+{a:'digital',b:'analog',t:'opp',ru:'digital / analog'},
+{a:'die Software',b:'die Hardware',t:'opp',ru:'software / hardware'},
+{a:'das Gerät',b:'die Maschine',t:'syn',ru:'device / machine'},
+{a:'modern',b:'veraltet',t:'opp',ru:'modern / outdated'},
+{a:'benutzen',b:'verwenden',t:'syn',ru:'to use'},
+{a:'online',b:'offline',t:'opp',ru:'online / offline'},
+{a:'die Funktion',b:'die Anwendung',t:'syn',ru:'function / application'},
+{a:'manuell',b:'automatisch',t:'opp',ru:'manual / automatic'}
+];
+const quiz=[
+{q:'“If I could program, I would have better chances”:',o:['Wenn ich programmieren könnte, hätte ich bessere Chancen','Wenn ich programmieren kann, habe ich bessere Chancen','Wenn ich programmieren würde können, hätte ich Chancen'],a:0,ex:'Konjunktiv II: könnte + hätte for an unreal condition.'},
+{q:'Unreal past: “If we had known …”:',o:['Wenn wir gewusst hätten','Wenn wir gewusst haben','Wenn wir wussten'],a:0,ex:'Konjunktiv II in the past: hätten + Partizip II (gewusst).'},
+{q:'The article of “Gerät”:',o:['der','die','das'],a:2,ex:'das Gerät (device).'},
+{q:'The opposite of “Software”:',o:['Hardware','Cloud','App'],a:0,ex:'Software (programs) ↔ Hardware (physical parts).'},
+{q:'“To analyze data”:',o:['Daten auswerten','Daten ausschalten','Daten verbinden'],a:0,ex:'Daten auswerten: a fixed collocation.'},
+{q:'“autonom” means:',o:['outdated','independent','slow'],a:1,ex:'autonom: working without a human in control.'},
+{q:'Konjunktiv II of “haben”:',o:['hätte','habe','hatte'],a:0,ex:'haben → hätte (Ich hätte gern…).'},
+{q:'“digitale Kluft” is:',o:['internet speed','digital divide','amount of data'],a:1,ex:'digitale Kluft: unequal access to technology and skills.'}
+];
+const vc=document.getElementById('vocab');let cur=0;
+vocab.forEach(v=>{if(v.lvl!==cur){cur=v.lvl;const h=document.createElement('div');h.className='lvl l'+cur;h.textContent=cur===1?'B1 · Grundwortschatz':cur===2?'B2 · Aufbauwortschatz':'C1 · Oberstufe';vc.appendChild(h);}
+const a=v.art?'<span class="art '+v.art+'">'+v.art+'</span> ':'';
+const d=document.createElement('div');d.className='w l'+v.lvl;d.innerHTML='<div class="ic"><svg><use href="#ic-'+v.ic+'"/></svg></div><div class="b"><div class="t">'+a+v.w+'</div><div class="tr">'+v.tr+'</div><div class="ru">'+v.ru+'</div><div class="ex">'+v.ex+'</div></div>';vc.appendChild(d);});
+const pc=document.getElementById('phr');phrases.forEach(p=>{const d=document.createElement('div');d.className='p';d.innerHTML='<div class="de">'+p.de+'</div>'+(p.tr?'<div class="tr">['+p.tr+']</div>':'')+'<div class="ru">'+p.ru+'</div>';pc.appendChild(d);});
+const rc=document.getElementById('red');redemittel.forEach(r=>{const d=document.createElement('div');d.className='red';d.innerHTML='<div class="de">'+r.de+'</div><div class="ru">'+r.ru+'</div>';rc.appendChild(d);});
+const wbc=document.getElementById('wb');wordbuild.forEach(w=>{const d=document.createElement('div');d.className='wbi';d.innerHTML='<div class="root">'+w.root+'</div><div class="deriv">'+w.d+'</div>';wbc.appendChild(d);});
+const prc=document.getElementById('pairs');pairs.forEach(p=>{const d=document.createElement('div');d.className='pair';d.innerHTML='<span class="l">'+p.a+'</span><span class="sym">'+(p.t==='opp'?'≠':'=')+'</span><span class="r">'+p.b+'</span><span class="pru">'+p.ru+'</span>';prc.appendChild(d);});
+let qi=0,sc=0,ans=false;const qt=document.getElementById('qt'),qo=document.getElementById('qo'),qe=document.getElementById('qe'),qbar=document.getElementById('qbar'),qs=document.getElementById('qs'),qn=document.getElementById('qn'),qbody=document.getElementById('qbody');
+function rq(){ans=false;qn.disabled=true;qe.className='exp';const it=quiz[qi];qt.textContent=(qi+1)+'. '+it.q;qo.innerHTML='';qbar.style.width=(qi/quiz.length*100)+'%';it.o.forEach((o,i)=>{const b=document.createElement('button');b.className='opt';b.textContent=o;b.onclick=()=>pick(i,b,it);qo.appendChild(b);});}
+function pick(i,b,it){if(ans)return;ans=true;[...qo.children].forEach((x,j)=>{x.disabled=true;if(j===it.a)x.classList.add('ok');});if(i!==it.a)b.classList.add('no');if(i===it.a)sc++;qs.textContent=sc+' / '+quiz.length;qe.textContent='✔ '+it.ex;qe.className='exp show';qn.disabled=false;}
+qn.onclick=()=>{if(qi<quiz.length-1){qi++;rq();}else{qbar.style.width='100%';const p=Math.round(sc/quiz.length*100);qbody.innerHTML='<div class="qr"><div class="big">'+sc+' / '+quiz.length+'</div><p>'+(p>=80?'Ausgezeichnet!':p>=50?'Gut gemacht!':'Weiter üben!')+' ('+p+'%)</p></div>';qn.textContent='Neu';qn.onclick=()=>location.reload();}};
+rq();
+</script>
+</body></html>

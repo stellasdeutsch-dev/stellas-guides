@@ -1,0 +1,613 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<script src="conf.js"></script>
+<script src="../app-kit/shim.min.js"></script>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Stellas Deutsch 2026 | Dativ Präpositionen</title>
+    <!-- Подключаем иконки -->
+    <link href="../app-kit/fa/css/all.min.css" rel="stylesheet">
+    <style>
+        :root {
+            --glass-bg: rgba(255, 255, 255, 0.65);
+            --glass-border: rgba(255, 255, 255, 0.5);
+            --glass-shadow: 0 8px 32px 0 rgba(31, 38, 135, 0.15);
+            --accent-color: #007AFF; /* Apple Blue */
+            --text-main: #1d1d1f;
+            --text-secondary: #86868b;
+            --success: #34c759;
+            --error: #ff3b30;
+            --bg-gradient: radial-gradient(circle at 50% 10%, #ebf4ff, #e3e8ff, #f2f2f7);
+        }
+
+        body {
+            margin: 0;
+            padding: 0;
+            font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+            background: var(--bg-gradient);
+            background-attachment: fixed;
+            color: var(--text-main);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        /* Анимированный фон (blob) */
+        .background-blobs {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -1;
+            overflow: hidden;
+            pointer-events: none;
+        }
+
+        .blob {
+            position: absolute;
+            filter: blur(80px);
+            opacity: 0.6;
+            animation: float 20s infinite ease-in-out;
+        }
+
+        .blob-1 { top: -10%; left: -10%; width: 50vw; height: 50vw; background: #c4dffa; animation-delay: 0s; }
+        .blob-2 { bottom: -10%; right: -10%; width: 40vw; height: 40vw; background: #e0c3fc; animation-delay: -5s; }
+        .blob-3 { top: 40%; left: 40%; width: 30vw; height: 30vw; background: #d4fcff; animation-delay: -10s; }
+
+        @keyframes float {
+            0% { transform: translate(0, 0) scale(1); }
+            33% { transform: translate(30px, -50px) scale(1.1); }
+            66% { transform: translate(-20px, 20px) scale(0.9); }
+            100% { transform: translate(0, 0) scale(1); }
+        }
+
+        /* Контейнер */
+        .container {
+            max-width: 900px;
+            margin: 0 auto;
+            padding: 40px 20px;
+        }
+
+        /* Стекломорфизм (Glass Cards) */
+        .glass-card {
+            background: var(--glass-bg);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            border: 1px solid var(--glass-border);
+            border-radius: 24px;
+            padding: 30px;
+            margin-bottom: 30px;
+            box-shadow: var(--glass-shadow);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        .glass-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 12px 40px 0 rgba(31, 38, 135, 0.2);
+            background: rgba(255, 255, 255, 0.75);
+        }
+
+        /* Заголовки */
+        h1 {
+            font-size: 3rem;
+            font-weight: 700;
+            background: linear-gradient(135deg, #007AFF, #5856d6);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            margin-bottom: 10px;
+            text-align: center;
+            letter-spacing: -0.02em;
+        }
+
+        h2 {
+            font-size: 1.8rem;
+            margin-bottom: 20px;
+            color: #1d1d1f;
+        }
+
+        h3 {
+            color: var(--accent-color);
+            margin-top: 0;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .subtitle {
+            text-align: center;
+            color: var(--text-secondary);
+            font-size: 1.2rem;
+            margin-bottom: 50px;
+        }
+
+        /* Мнемоника */
+        .mnemonic-box {
+            background: linear-gradient(135deg, rgba(0,122,255,0.1), rgba(88,86,214,0.1));
+            border-radius: 20px;
+            padding: 20px;
+            text-align: center;
+            border: 1px solid rgba(0,122,255,0.2);
+        }
+
+        .mnemonic-text {
+            font-size: 1.5rem;
+            font-weight: 600;
+            color: #333;
+            margin: 0;
+        }
+
+        /* Список предлогов (Grid) */
+        .preposition-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 20px;
+        }
+
+        .prep-item {
+            /* Внутренние стили карточки предлога */
+        }
+
+        .german-text {
+            font-weight: 600;
+            color: #1d1d1f;
+            display: block;
+            margin-bottom: 4px;
+        }
+
+        .translation {
+            color: var(--text-secondary);
+            font-style: italic;
+            font-size: 0.9rem;
+        }
+
+        /* Кнопка озвучки */
+        .audio-btn {
+            background: rgba(0, 122, 255, 0.1);
+            border: none;
+            border-radius: 50%;
+            width: 32px;
+            height: 32px;
+            cursor: pointer;
+            color: var(--accent-color);
+            margin-left: 10px;
+            transition: all 0.2s;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .audio-btn:hover {
+            background: var(--accent-color);
+            color: white;
+            transform: scale(1.1);
+        }
+
+        /* Упражнения */
+        .exercise-area {
+            margin-top: 20px;
+        }
+
+        .question-box {
+            margin-bottom: 25px;
+            padding-bottom: 20px;
+            border-bottom: 1px solid rgba(0,0,0,0.05);
+        }
+
+        .question-box:last-child {
+            border-bottom: none;
+        }
+
+        .options-container {
+            display: flex;
+            gap: 10px;
+            flex-wrap: wrap;
+            margin-top: 15px;
+        }
+
+        .option-btn {
+            padding: 10px 20px;
+            border-radius: 12px;
+            border: 1px solid var(--glass-border);
+            background: rgba(255,255,255,0.5);
+            cursor: pointer;
+            font-size: 1rem;
+            transition: all 0.2s;
+        }
+
+        .option-btn:hover {
+            background: #fff;
+            transform: translateY(-2px);
+        }
+
+        .option-btn.selected {
+            background: var(--accent-color);
+            color: white;
+            border-color: var(--accent-color);
+        }
+
+        .input-fill {
+            padding: 8px 12px;
+            border-radius: 8px;
+            border: 1px solid #ccc;
+            font-size: 1rem;
+            width: 150px;
+            background: rgba(255,255,255,0.8);
+        }
+
+        .feedback {
+            margin-top: 15px;
+            padding: 15px;
+            border-radius: 12px;
+            font-size: 0.95rem;
+            display: none;
+            animation: fadeIn 0.4s ease;
+        }
+
+        .feedback.success {
+            background: rgba(52, 199, 89, 0.15);
+            color: #0b4f18;
+            border: 1px solid rgba(52, 199, 89, 0.3);
+        }
+
+        .feedback.error {
+            background: rgba(255, 59, 48, 0.15);
+            color: #690a05;
+            border: 1px solid rgba(255, 59, 48, 0.3);
+        }
+
+        .check-btn {
+            background: var(--accent-color);
+            color: white;
+            border: none;
+            padding: 12px 24px;
+            border-radius: 20px;
+            font-size: 1rem;
+            cursor: pointer;
+            margin-top: 15px;
+            transition: all 0.3s;
+            box-shadow: 0 4px 12px rgba(0, 122, 255, 0.3);
+        }
+
+        .check-btn:hover {
+            background: #0062cc;
+            transform: scale(1.02);
+        }
+
+        /* Highlight classes */
+        .highlight {
+            background: linear-gradient(120deg, #f6d365 0%, #fda085 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            font-weight: bold;
+        }
+        
+        /* Список примеров */
+        ul.examples {
+            list-style: none;
+            padding: 0;
+        }
+        ul.examples li {
+            margin-bottom: 12px;
+            padding-left: 10px;
+            border-left: 3px solid var(--accent-color);
+        }
+
+        /* Анимации */
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .fade-in {
+            animation: fadeIn 0.6s ease forwards;
+        }
+
+        @media (max-width: 600px) {
+            h1 { font-size: 2.2rem; }
+            .glass-card { padding: 20px; }
+        }
+    </style>
+<style>[data-cut]{display:none!important}footer{display:none!important}img.fe{display:inline-block;width:1em;height:1em;vertical-align:-.12em}html,body{overflow-x:clip}h1,h2,h3{overflow-wrap:anywhere}:lang(de){-webkit-hyphens:auto;hyphens:auto;hyphenate-limit-chars:12 4 4}@media (max-width:640px){:is(nav,header):is(.sticky,.fixed) :is(.text-xl,.text-lg,.text-2xl).font-bold{font-size:1rem;line-height:1.2;white-space:nowrap}:is(nav,header):is(.sticky,.fixed) .tracking-widest{display:none}}</style>
+</head>
+<body>
+
+    <!-- Фоновые элементы -->
+    <div class="background-blobs">
+        <div class="blob blob-1"></div>
+        <div class="blob blob-2"></div>
+        <div class="blob blob-3"></div>
+    </div>
+
+    <div class="container">
+        <!-- Шапка -->
+        <header class="fade-in">
+            <h1>Stellas Deutsch 2026</h1>
+            <p class="subtitle">Interactive German course | Dativ Präpositionen</p>
+        </header>
+
+        <!-- Введение -->
+        <section class="glass-card fade-in" style="animation-delay: 0.1s;">
+            <h2><i class="fa-solid fa-book-open" style="color: var(--accent-color);"></i> The basics</h2>
+            <p>German has a group of prepositions that need the dative case (Dativ). They express all kinds of relations: space, time and meaning.</p>
+            
+            <div class="mnemonic-box">
+                <p style="margin-bottom: 5px; font-size: 0.9rem; text-transform: uppercase; color: #666; letter-spacing: 1px;">Learn the rhyme:</p>
+                <p class="mnemonic-text">"Mit, nach, aus, zu, von, bei: always Dativ, don't ask why!"</p>
+            </div>
+            
+            <p style="margin-top: 20px;">
+                <strong>Important rules:</strong>
+                <ul style="color: var(--text-secondary);">
+                    <li>After them it's <strong>always</strong> Dativ.</li>
+                    <li>No need to ask a question: the case is fixed.</li>
+                    <li>Plural: nouns add the ending <strong>-(e)n</strong>.</li>
+                </ul>
+            </p>
+        </section>
+
+        <!-- Сетка предлогов 1 -->
+        <div class="preposition-grid">
+            
+            <!-- Mit -->
+            <div class="glass-card fade-in" style="animation-delay: 0.2s;">
+                <h3><i class="fa-solid fa-user-group"></i> 1. MIT</h3>
+                <ul class="examples">
+                    <li>
+                        <span class="german-text">Jeden Sonntag gehe ich mit meinen Eltern in die Kirche. <button class="audio-btn" onclick="speak('Jeden Sonntag gehe ich mit meinen Eltern in die Kirche')"><i class="fa-solid fa-volume-high"></i></button></span> <span class="translation">Every Sunday I go to church with my parents.</span>
+                    </li>
+                    <li>
+                        <span class="german-text">Er öffnete die Tür mit einem Schlüssel. <button class="audio-btn" onclick="speak('Er öffnete die Tür mit einem Schlüssel')"><i class="fa-solid fa-volume-high"></i></button></span> <span class="translation">He opened the door with a key (instrument).</span>
+                    </li>
+                    <li>
+                        <span class="german-text">Ich fahre jeden Tag mit dem Bus. <button class="audio-btn" onclick="speak('Ich fahre jeden Tag mit dem Bus')"><i class="fa-solid fa-volume-high"></i></button></span> <span class="translation">I take the bus every day.</span>
+                    </li>
+                </ul>
+            </div>
+
+            <!-- Nach -->
+            <div class="glass-card fade-in" style="animation-delay: 0.3s;">
+                <h3><i class="fa-solid fa-location-arrow"></i> 2. NACH</h3>
+                <ul class="examples">
+                    <li>
+                        <span class="german-text">Wir fahren nach Deutschland. <button class="audio-btn" onclick="speak('Wir fahren nach Deutschland')"><i class="fa-solid fa-volume-high"></i></button></span> <span class="translation">We're going to Germany (cities/neuter countries).</span>
+                    </li>
+                    <li>
+                        <span class="german-text">Es ist fünf Minuten nach zwölf. <button class="audio-btn" onclick="speak('Es ist fünf Minuten nach zwölf')"><i class="fa-solid fa-volume-high"></i></button></span> <span class="translation">It's five past twelve (time).</span>
+                    </li>
+                    <li>
+                        <strong>Fixed:</strong> nach Hause <span class="translation">(home)</span>
+                    </li>
+                </ul>
+            </div>
+
+            <!-- Aus -->
+            <div class="glass-card fade-in" style="animation-delay: 0.4s;">
+                <h3><i class="fa-solid fa-box-open"></i> 3. AUS</h3>
+                <ul class="examples">
+                    <li>
+                        <span class="german-text">Er ging aus dem Haus. <button class="audio-btn" onclick="speak('Er ging aus dem Haus')"><i class="fa-solid fa-volume-high"></i></button></span> <span class="translation">He went out of the house.</span>
+                    </li>
+                    <li>
+                        <span class="german-text">Mein Ehering ist aus Gold. <button class="audio-btn" onclick="speak('Mein Ehering ist aus Gold')"><i class="fa-solid fa-volume-high"></i></button></span> <span class="translation">My wedding ring is made of gold (material).</span>
+                    </li>
+                    <li>
+                        <span class="german-text">Wir kommen aus Russland. <button class="audio-btn" onclick="speak('Wir kommen aus Russland')"><i class="fa-solid fa-volume-high"></i></button></span> <span class="translation">We come from Russia (origin).</span>
+                    </li>
+                </ul>
+            </div>
+
+            <!-- Zu -->
+            <div class="glass-card fade-in" style="animation-delay: 0.5s;">
+                <h3><i class="fa-solid fa-person-walking"></i> 4. ZU</h3>
+                <p style="font-size: 0.9rem; color: #666;">Contractions: zu + dem = <strong>zum</strong>, zu + der = <strong>zur</strong></p>
+                <ul class="examples">
+                    <li>
+                        <span class="german-text">Ich fahre morgen zu meiner Oma. <button class="audio-btn" onclick="speak('Ich fahre morgen zu meiner Oma')"><i class="fa-solid fa-volume-high"></i></button></span> <span class="translation">I'm going to my grandma's tomorrow.</span>
+                    </li>
+                    <li>
+                        <span class="german-text">Zum Lernen brauche ich dieses Buch. <button class="audio-btn" onclick="speak('Zum Lernen brauche ich dieses Buch')"><i class="fa-solid fa-volume-high"></i></button></span> <span class="translation">I need this book for studying (purpose).</span>
+                    </li>
+                    <li>
+                        <strong>Fixed:</strong> zu Hause (at home), zu Fuß (on foot).
+                    </li>
+                </ul>
+            </div>
+
+             <!-- Von -->
+             <div class="glass-card fade-in" style="animation-delay: 0.6s;">
+                <h3><i class="fa-solid fa-arrow-right-from-bracket"></i> 5. VON</h3>
+                <p style="font-size: 0.9rem; color: #666;">Contraction: von + dem = <strong>vom</strong></p>
+                <ul class="examples">
+                    <li>
+                        <span class="german-text">Ich bin gerade vom Bahnhof gekommen. <button class="audio-btn" onclick="speak('Ich bin gerade vom Bahnhof gekommen')"><i class="fa-solid fa-volume-high"></i></button></span> <span class="translation">I've just come from the train station.</span>
+                    </li>
+                    <li>
+                        <span class="german-text">Ich mag Bücher von diesem Autor. <button class="audio-btn" onclick="speak('Ich mag Bücher von diesem Autor')"><i class="fa-solid fa-volume-high"></i></button></span> <span class="translation">I like books by this author (whose they are).</span>
+                    </li>
+                </ul>
+            </div>
+
+            <!-- Bei -->
+            <div class="glass-card fade-in" style="animation-delay: 0.7s;">
+                <h3><i class="fa-solid fa-location-dot"></i> 6. BEI</h3>
+                <p style="font-size: 0.9rem; color: #666;">Contraction: bei + dem = <strong>beim</strong></p>
+                <ul class="examples">
+                    <li>
+                        <span class="german-text">Ich war beim Arzt. <button class="audio-btn" onclick="speak('Ich war beim Arzt')"><i class="fa-solid fa-volume-high"></i></button></span> <span class="translation">I was at the doctor's.</span>
+                    </li>
+                    <li>
+                        <span class="german-text">Hanau liegt bei Frankfurt. <button class="audio-btn" onclick="speak('Hanau liegt bei Frankfurt')"><i class="fa-solid fa-volume-high"></i></button></span> <span class="translation">Hanau is near Frankfurt.</span>
+                    </li>
+                </ul>
+            </div>
+
+        </div>
+
+        <!-- Дополнительные предлоги -->
+        <div class="glass-card fade-in" style="margin-top: 30px;">
+            <h3><i class="fa-solid fa-layer-group"></i> The extra group</h3>
+            <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 20px;">
+                <div>
+                    <strong>Ab (from, starting: future):</strong><br> <span class="german-text" style="font-size:0.9rem">Ab morgen beginne ich Sport.</span>
+                </div>
+                <div>
+                    <strong>Seit (since: past):</strong><br> <span class="german-text" style="font-size:0.9rem">Seit 1990 wohne ich hier.</span>
+                </div>
+                <div>
+                    <strong>Außer (except):</strong><br> <span class="german-text" style="font-size:0.9rem">Alle außer ihm.</span>
+                </div>
+                <div>
+                    <strong>Gegenüber (across from):</strong><br> <span class="german-text" style="font-size:0.9rem">Dem Haus gegenüber.</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- ИНТЕРАКТИВНЫЙ БЛОК УПРАЖНЕНИЙ -->
+        <section class="glass-card" style="border: 2px solid rgba(0, 122, 255, 0.3);">
+            <h2 style="text-align: center;"><i class="fa-solid fa-puzzle-piece" style="color: var(--accent-color);"></i> Practice</h2>
+            <p style="text-align: center; margin-bottom: 30px;">Test yourself. Pick the right answer and the page will explain the result.</p>
+
+            <!-- Упражнение 1: Множественный выбор (Логика/Контекст) -->
+            <div class="question-box" id="ex1">
+                <h4>1. The logic of movement</h4>
+                <p>You're planning to visit your grandma. Which preposition do you use?</p>
+                <p class="german-text">"Ich fahre morgen ______ meiner Oma."</p>
+                
+                <div class="options-container">
+                    <button class="option-btn" onclick="checkEx1('nach', this)">nach</button>
+                    <button class="option-btn" onclick="checkEx1('zu', this)">zu</button>
+                    <button class="option-btn" onclick="checkEx1('bei', this)">bei</button>
+                </div>
+                <div class="feedback" id="feedback-ex1"></div>
+            </div>
+
+            <!-- Упражнение 2: Ввод слова (Различие во времени) -->
+            <div class="question-box" id="ex2">
+                <h4>2. Time frames</h4>
+                <p>You've lived in Berlin since 2015 and you <strong>still</strong> live there. Fill in the right preposition (seit or ab).</p>
+                <p class="german-text">"______ 2015 wohne ich in Berlin."</p>
+                
+                <div style="margin-top: 15px;">
+                    <input type="text" id="input-ex2" class="input-fill" placeholder="Your answer...">
+                    <button class="check-btn" onclick="checkEx2()">Check</button>
+                </div>
+                <div class="feedback" id="feedback-ex2"></div>
+            </div>
+
+            <!-- Упражнение 3: Ситуация (Инструмент) -->
+            <div class="question-box" id="ex3">
+                <h4>3. The instrument</h4>
+                <p>You open the door with a key. What's the right way to say it?</p>
+                
+                <div class="options-container" style="flex-direction: column; align-items: flex-start;">
+                    <button class="option-btn" style="width: 100%; text-align: left;" onclick="checkEx3(1, this)">A) Er öffnete die Tür <strong>von</strong> einem Schlüssel.</button>
+                    <button class="option-btn" style="width: 100%; text-align: left;" onclick="checkEx3(2, this)">B) Er öffnete die Tür <strong>aus</strong> einem Schlüssel.</button>
+                    <button class="option-btn" style="width: 100%; text-align: left;" onclick="checkEx3(3, this)">C) Er öffnete die Tür <strong>mit</strong> einem Schlüssel.</button>
+                </div>
+                <div class="feedback" id="feedback-ex3"></div>
+            </div>
+
+        </section>
+
+    </div>
+
+    <script>
+        // Функция озвучки
+        function speak(text) {
+            if ('speechSynthesis' in window) {
+                const utterance = new SpeechSynthesisUtterance(text);
+                utterance.lang = 'de-DE';
+                utterance.rate = 0.9; // Немного медленнее для обучения
+                window.speechSynthesis.speak(utterance);
+            } else {
+                alert('Your browser doesn\'t support audio.');
+            }
+        }
+
+        // Упражнение 1: Zu vs Nach
+        function checkEx1(answer, btn) {
+            // Сброс стилей кнопок
+            const container = btn.parentElement;
+            const buttons = container.getElementsByClassName('option-btn');
+            for(let b of buttons) b.classList.remove('selected');
+            btn.classList.add('selected');
+
+            const feedback = document.getElementById('feedback-ex1');
+            feedback.style.display = 'block';
+            feedback.className = 'feedback'; // сброс классов
+
+            if (answer === 'zu') {
+                feedback.innerHTML = "<strong>Correct! <i class='fa-solid fa-check'></i></strong><br>We use <em>zu</em> when we're heading <strong>to a person</strong> (zu meiner Oma) or to a specific place. <em>Nach</em> is for cities and countries. English says “to” for both.";
+                feedback.classList.add('success');
+                triggerConfetti(btn);
+            } else if (answer === 'nach') {
+                feedback.innerHTML = "<strong>Wrong.</strong><br>The preposition <em>nach</em> is for geographical directions (cities, countries without an article, points of the compass). If we're going <strong>to a person</strong>, we need <em>zu</em>.";
+                feedback.classList.add('error');
+            } else {
+                feedback.innerHTML = "<strong>Wrong.</strong><br>The preposition <em>bei</em> means 'at someone's place' (you're already there), not movement 'to someone'.";
+                feedback.classList.add('error');
+            }
+        }
+
+        // Упражнение 2: Seit vs Ab
+        function checkEx2() {
+            const input = document.getElementById('input-ex2');
+            const val = input.value.trim().toLowerCase();
+            const feedback = document.getElementById('feedback-ex2');
+            
+            feedback.style.display = 'block';
+            feedback.className = 'feedback';
+
+            if (val === 'seit') {
+                feedback.innerHTML = "<strong>Great! <i class='fa-solid fa-check'></i></strong><br>You used <em>Seit</em> because the action started in the past and <strong>is still going on</strong>. <em>Ab</em> is only for the future.";
+                feedback.classList.add('success');
+                triggerConfetti(input);
+            } else if (val === 'ab') {
+                feedback.innerHTML = "<strong>Wrong.</strong><br><em>Ab</em> marks a starting point in the <strong>future</strong> (for example: Ab morgen - from tomorrow on). If the action started in the past (2015) and is still going on, you need <em>Seit</em>.";
+                feedback.classList.add('error');
+            } else {
+                feedback.innerHTML = "<strong>Wrong.</strong><br>The correct answer is <em>Seit</em>. Try to remember: Seit = Past -> Present.";
+                feedback.classList.add('error');
+            }
+        }
+
+        // Упражнение 3: Инструмент (Mit)
+        function checkEx3(option, btn) {
+            const feedback = document.getElementById('feedback-ex3');
+            const container = btn.parentElement;
+            const buttons = container.getElementsByClassName('option-btn');
+            for(let b of buttons) b.classList.remove('selected');
+            btn.classList.add('selected');
+
+            feedback.style.display = 'block';
+            feedback.className = 'feedback';
+
+            if (option === 3) {
+                feedback.innerHTML = "<strong>Wunderbar! <i class='fa-solid fa-check'></i></strong><br>The preposition <em>mit</em> names the means or tool you use to do something (just like English: with a key).";
+                feedback.classList.add('success');
+                triggerConfetti(btn);
+            } else if (option === 1) {
+                feedback.innerHTML = "<strong>No.</strong> <em>Von</em> usually shows who something belongs to (an author) or the starting point 'from where'. It doesn't work for tools.";
+                feedback.classList.add('error');
+            } else {
+                feedback.innerHTML = "<strong>No.</strong> <em>Aus</em> means 'out of' (from inside something or made of a material). You don't open a door 'out of a key'.";
+                feedback.classList.add('error');
+            }
+        }
+
+        // Эффект конфетти (мини-анимация при успехе)
+        function triggerConfetti(element) {
+            // Простая визуальная обратная связь через анимацию элемента
+            element.animate([
+                { transform: 'scale(1)' },
+                { transform: 'scale(1.1)' },
+                { transform: 'scale(1)' }
+            ], {
+                duration: 300,
+                easing: 'ease-out'
+            });
+        }
+    </script>
+</body>
+</html>

@@ -1,0 +1,688 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<script src="conf.js"></script>
+<script src="../app-kit/shim.min.js"></script>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Stellas Deutsch 2026 | Futur II</title>
+    <style>
+        :root {
+            --glass-bg: rgba(255, 255, 255, 0.65);
+            --glass-border: rgba(255, 255, 255, 0.5);
+            --glass-shadow: 0 8px 32px 0 rgba(31, 38, 135, 0.15);
+            --primary-accent: #007AFF; /* Apple Blue */
+            --success: #34C759;
+            --error: #FF3B30;
+            --text-main: #1D1D1F;
+            --text-secondary: #86868B;
+            --blur-strength: 20px;
+        }
+
+        body {
+            margin: 0;
+            padding: 0;
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+            background: #fbfbfd;
+            color: var(--text-main);
+            overflow-x: hidden;
+            min-height: 100vh;
+        }
+
+        /* Анимированный фон (Lava Lamps) */
+        .background-blobs {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -1;
+            overflow: hidden;
+            background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+        }
+
+        .blob {
+            position: absolute;
+            filter: blur(80px);
+            opacity: 0.6;
+            animation: float 20s infinite alternate;
+        }
+
+        .blob-1 {
+            top: -10%;
+            left: -10%;
+            width: 500px;
+            height: 500px;
+            background: #ff9a9e;
+            animation-delay: 0s;
+        }
+
+        .blob-2 {
+            bottom: -10%;
+            right: -10%;
+            width: 600px;
+            height: 600px;
+            background: #a18cd1;
+            animation-delay: -5s;
+        }
+
+        .blob-3 {
+            top: 40%;
+            left: 40%;
+            width: 400px;
+            height: 400px;
+            background: #fad0c4;
+            animation-delay: -10s;
+        }
+
+        @keyframes float {
+            0% { transform: translate(0, 0) scale(1); }
+            100% { transform: translate(30px, 50px) scale(1.1); }
+        }
+
+        /* Контейнер */
+        .container {
+            max-width: 900px;
+            margin: 0 auto;
+            padding: 40px 20px;
+        }
+
+        /* Стеклянные карточки */
+        .glass-card {
+            background: var(--glass-bg);
+            backdrop-filter: blur(var(--blur-strength));
+            -webkit-backdrop-filter: blur(var(--blur-strength));
+            border: 1px solid var(--glass-border);
+            border-radius: 24px;
+            padding: 30px;
+            margin-bottom: 30px;
+            box-shadow: var(--glass-shadow);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        .glass-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 12px 40px 0 rgba(31, 38, 135, 0.2);
+        }
+
+        /* Типографика */
+        h1 {
+            font-size: 3rem;
+            font-weight: 700;
+            letter-spacing: -0.02em;
+            margin-bottom: 10px;
+            background: linear-gradient(45deg, #007AFF, #5856D6);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        h2 {
+            font-size: 1.8rem;
+            font-weight: 600;
+            margin-bottom: 20px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        p {
+            line-height: 1.6;
+            color: #333;
+            font-size: 1.1rem;
+            margin-bottom: 15px;
+        }
+
+        .subtitle {
+            font-size: 1.2rem;
+            color: var(--text-secondary);
+            margin-bottom: 40px;
+            font-weight: 500;
+        }
+
+        /* Интерактивные элементы */
+        .formula-box {
+            display: flex;
+            gap: 10px;
+            flex-wrap: wrap;
+            justify-content: center;
+            margin: 30px 0;
+        }
+
+        .formula-item {
+            background: rgba(255, 255, 255, 0.8);
+            padding: 15px 25px;
+            border-radius: 16px;
+            font-weight: 600;
+            color: var(--primary-accent);
+            box-shadow: 0 4px 10px rgba(0,0,0,0.05);
+            border: 1px solid rgba(0,122,255,0.1);
+            position: relative;
+        }
+
+        .formula-item span {
+            display: block;
+            font-size: 0.8rem;
+            color: var(--text-secondary);
+            font-weight: 400;
+            margin-bottom: 5px;
+        }
+
+        /* Примеры и аудио */
+        .example-row {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            background: rgba(255,255,255,0.4);
+            padding: 15px;
+            border-radius: 12px;
+            margin-bottom: 10px;
+            border-left: 4px solid var(--primary-accent);
+        }
+
+        .audio-btn {
+            background: white;
+            border: none;
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+            transition: transform 0.2s;
+            color: var(--primary-accent);
+        }
+
+        .audio-btn:hover {
+            transform: scale(1.1);
+        }
+
+        .audio-btn:active {
+            transform: scale(0.95);
+        }
+
+        /* Таблица Haben vs Sein */
+        .comparison-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+            margin-top: 20px;
+        }
+
+        .comparison-card {
+            background: rgba(255,255,255,0.5);
+            padding: 20px;
+            border-radius: 16px;
+            border: 1px solid rgba(255,255,255,0.3);
+        }
+
+        .tag {
+            display: inline-block;
+            padding: 4px 12px;
+            border-radius: 20px;
+            font-size: 0.9rem;
+            font-weight: 600;
+            margin-bottom: 10px;
+        }
+
+        .tag-haben { background: #E3F2FD; color: #1565C0; }
+        .tag-sein { background: #FFF3E0; color: #EF6C00; }
+
+        /* УПРАЖНЕНИЯ */
+        .exercise-area {
+            margin-top: 20px;
+        }
+
+        .option-btn {
+            display: block;
+            width: 100%;
+            text-align: left;
+            padding: 15px;
+            margin-bottom: 10px;
+            background: rgba(255,255,255,0.6);
+            border: 1px solid rgba(0,0,0,0.05);
+            border-radius: 12px;
+            font-size: 1rem;
+            cursor: pointer;
+            transition: all 0.2s;
+            position: relative;
+        }
+
+        .option-btn:hover {
+            background: white;
+            transform: translateX(5px);
+        }
+
+        .option-btn.selected {
+            border: 2px solid var(--primary-accent);
+            background: white;
+        }
+
+        .option-btn.correct {
+            border-color: var(--success);
+            background: rgba(52, 199, 89, 0.1);
+            color: #1e7e34;
+        }
+
+        .option-btn.wrong {
+            border-color: var(--error);
+            background: rgba(255, 59, 48, 0.1);
+            color: #c92a2a;
+        }
+
+        .feedback-box {
+            display: none;
+            margin-top: 15px;
+            padding: 15px;
+            border-radius: 12px;
+            font-size: 0.95rem;
+            animation: slideDown 0.3s ease-out;
+        }
+
+        .feedback-box.show {
+            display: block;
+        }
+
+        .feedback-box.correct {
+            background: rgba(52, 199, 89, 0.15);
+            color: #0b4f1c;
+            border: 1px solid var(--success);
+        }
+
+        .feedback-box.wrong {
+            background: rgba(255, 59, 48, 0.15);
+            color: #691410;
+            border: 1px solid var(--error);
+        }
+
+        /* Drag and Drop (Sortable) */
+        .sortable-container {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            min-height: 60px;
+            padding: 15px;
+            background: rgba(0,0,0,0.03);
+            border-radius: 16px;
+            border: 2px dashed rgba(0,0,0,0.1);
+            margin-bottom: 20px;
+        }
+
+        .word-pill {
+            padding: 10px 20px;
+            background: white;
+            border-radius: 30px;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+            cursor: grab;
+            user-select: none;
+            font-weight: 500;
+        }
+        
+        .word-pill:active {
+            cursor: grabbing;
+        }
+
+        .check-btn {
+            background: var(--primary-accent);
+            color: white;
+            border: none;
+            padding: 12px 30px;
+            border-radius: 30px;
+            font-size: 1rem;
+            font-weight: 600;
+            cursor: pointer;
+            box-shadow: 0 4px 15px rgba(0, 122, 255, 0.4);
+            transition: transform 0.2s, box-shadow 0.2s;
+            margin-top: 10px;
+        }
+
+        .check-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(0, 122, 255, 0.5);
+        }
+
+        /* Иконки */
+        .icon {
+            width: 24px;
+            height: 24px;
+            stroke-width: 2;
+            stroke: currentColor;
+            fill: none;
+        }
+
+        @keyframes slideDown {
+            from { opacity: 0; transform: translateY(-10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        @media (max-width: 768px) {
+            .comparison-grid { grid-template-columns: 1fr; }
+            h1 { font-size: 2.2rem; }
+            .container { padding: 20px 15px; }
+        }
+    </style>
+<style>[data-cut]{display:none!important}footer{display:none!important}img.fe{display:inline-block;width:1em;height:1em;vertical-align:-.12em}html,body{overflow-x:clip}h1,h2,h3{overflow-wrap:anywhere}:lang(de){-webkit-hyphens:auto;hyphens:auto;hyphenate-limit-chars:12 4 4}@media (max-width:640px){:is(nav,header):is(.sticky,.fixed) :is(.text-xl,.text-lg,.text-2xl).font-bold{font-size:1rem;line-height:1.2;white-space:nowrap}:is(nav,header):is(.sticky,.fixed) .tracking-widest{display:none}}</style>
+</head>
+<body>
+
+    <!-- Фоновые элементы -->
+    <div class="background-blobs">
+        <div class="blob blob-1"></div>
+        <div class="blob blob-2"></div>
+        <div class="blob blob-3"></div>
+    </div>
+
+    <div class="container">
+        
+        <!-- Хедер -->
+        <header style="text-align: center; margin-bottom: 50px;">
+            <div style="font-size: 0.9rem; font-weight: 700; text-transform: uppercase; letter-spacing: 2px; color: var(--primary-accent); margin-bottom: 10px;">Stellas Online Kurse</div>
+            <h1>Futur II</h1>
+            <div class="subtitle">Будущее, которое уже завершится ⏳</div>
+        </header>
+
+        <!-- Введение -->
+        <div class="glass-card">
+            <h2>
+                <svg class="icon" viewBox="0 0 24 24"><path d="M12 2v20M2 12h20M12 2a10 10 0 0 1 10 10M2 12a10 10 0 0 0 10 10"/></svg>
+                Что это такое?
+            </h2>
+            <p>
+                Представьте, что вы хотите сказать: <strong>“К лету я уже выучу немецкий”</strong>. Это действие, которое произойдет в будущем и <em>завершится</em> к определенному моменту.
+            </p>
+            <p>
+                Futur II (совершенное будущее) используется именно для таких ситуаций: подчеркнуть результат к дедлайну.
+            </p>
+            
+            <div class="example-row">
+                <div>
+                    <strong>Ich werde Deutsch bis zum Sommer gelernt haben.</strong><br>
+                    <small style="color: #666">К лету я (уже) выучу немецкий.</small>
+                </div>
+                <button class="audio-btn" onclick="speak('Ich werde Deutsch bis zum Sommer gelernt haben')">
+                    <svg class="icon" style="width: 18px; height: 18px;" viewBox="0 0 24 24"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon><path d="M19.07 4.93a10 10 0 0 1 0 14.14M15.54 8.46a5 5 0 0 1 0 7.07"></path></svg>
+                </button>
+            </div>
+        </div>
+
+        <!-- Формула -->
+        <div class="glass-card">
+            <h2>
+                <svg class="icon" viewBox="0 0 24 24"><path d="M4 22h14a2 2 0 0 0 2-2V7.5L14.5 2H6a2 2 0 0 0-2 2v4"/><polyline points="14 2 14 8 20 8"/><path d="M3 15h6M3 18h6"/></svg>
+                Конструктор Futur II
+            </h2>
+            <p>Для построения нам понадобятся три элемента. Обратите внимание на порядок слов – это “золотое правило” немецкого синтаксиса.</p>
+            
+            <div class="formula-box">
+                <div class="formula-item">
+                    <span>Подлежащее</span>
+                    Subjekt
+                </div>
+                <div class="formula-item" style="border-color: var(--primary-accent);">
+                    <span>2-я позиция</span>
+                    werden
+                </div>
+                <div class="formula-item" style="background: transparent; border: none; box-shadow: none;">
+                    ...
+                </div>
+                <div class="formula-item">
+                    <span>Предпоследнее</span>
+                    Partizip II
+                </div>
+                <div class="formula-item" style="border-color: #FF9500;">
+                    <span>В конце</span>
+                    haben / sein
+                </div>
+            </div>
+
+            <div class="example-row">
+                <div>
+                    Der Junge <strong>wird</strong> die Aufgabe <strong>gemacht haben</strong>.
+                </div>
+                <button class="audio-btn" onclick="speak('Der Junge wird die Aufgabe gemacht haben')">
+                    <svg class="icon" style="width: 18px; height: 18px;" viewBox="0 0 24 24"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon><path d="M19.07 4.93a10 10 0 0 1 0 14.14M15.54 8.46a5 5 0 0 1 0 7.07"></path></svg>
+                </button>
+            </div>
+        </div>
+
+        <!-- Haben vs Sein -->
+        <div class="glass-card">
+            <h2>
+                <svg class="icon" viewBox="0 0 24 24"><path d="M8 3v3a2 2 0 0 1-2 2H3m18 0h-3a2 2 0 0 1-2-2V3m0 18v-3a2 2 0 0 1 2-2h3M3 16h3a2 2 0 0 1 2 2v3"/></svg>
+                Haben или Sein?
+            </h2>
+            <p>Вспомогательный глагол в конце (инфинитив) выбирается так же, как и в прошедшем времени Perfekt.</p>
+
+            <div class="comparison-grid">
+                <div class="comparison-card">
+                    <span class="tag tag-haben">Haben</span>
+                    <p style="font-size: 0.95rem;">Используется с переходными (требуют Akkusativ) и возвратными глаголами.</p>
+                    <div style="margin-top: 15px; border-top: 1px solid rgba(0,0,0,0.1); padding-top: 10px; font-size: 0.9rem;">
+                        <em>... eingekauft haben</em><br>
+                        <em>... gemacht haben</em>
+                    </div>
+                </div>
+
+                <div class="comparison-card">
+                    <span class="tag tag-sein">Sein</span>
+                    <p style="font-size: 0.95rem;">Используется для движения (ехать, идти), изменения состояния (расти, засыпать).</p>
+                    <div style="margin-top: 15px; border-top: 1px solid rgba(0,0,0,0.1); padding-top: 10px; font-size: 0.9rem;">
+                        <em>... umgezogen sein</em><br>
+                        <em>... angekommen sein</em>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Интерактивные упражнения -->
+        <h2 style="justify-content: center; margin-top: 50px; margin-bottom: 30px;">
+            <svg class="icon" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="m9 12 2 2 4-4"/></svg>
+            Практика (Übungen)
+        </h2>
+
+        <!-- Упражнение 1: Тест -->
+        <div class="glass-card" id="ex1">
+            <h3 style="margin-top: 0;">1. Выберите правильный вспомогательный глагол</h3>
+            <p>Peter _________ nach Berlin gefahren sein.</p>
+            
+            <div class="exercise-area">
+                <button class="option-btn" onclick="checkEx1(this, 'wird')">wird</button>
+                <button class="option-btn" onclick="checkEx1(this, 'hat')">hat</button>
+                <button class="option-btn" onclick="checkEx1(this, 'ist')">ist</button>
+            </div>
+
+            <div class="feedback-box" id="feedback-ex1"></div>
+        </div>
+
+        <!-- Упражнение 2: Выбор окончания -->
+        <div class="glass-card" id="ex2">
+            <h3 style="margin-top: 0;">2. Завершите предложение</h3>
+            <p>Bis morgen werden wir das Projekt ________________.</p>
+            
+            <div class="exercise-area">
+                <button class="option-btn" onclick="checkEx2(this, 'beendet haben')">beendet haben (завершить - переходный)</button>
+                <button class="option-btn" onclick="checkEx2(this, 'beendet sein')">beendet sein (завершить - движение)</button>
+            </div>
+
+            <div class="feedback-box" id="feedback-ex2"></div>
+        </div>
+
+        <!-- Упражнение 3: Конструктор предложений -->
+        <div class="glass-card" id="ex3">
+            <h3 style="margin-top: 0;">3. Соберите предложение (Порядок слов)</h3>
+            <p style="margin-bottom: 20px;">Кликните на слова в правильном порядке, чтобы составить Futur II.</p>
+            
+            <div class="sortable-container" id="word-bank">
+                <!-- Слова генерируются JS -->
+            </div>
+
+            <div style="min-height: 50px; border-bottom: 2px solid var(--primary-accent); margin-bottom: 20px; padding: 10px; font-size: 1.2rem; font-weight: 500;" id="sentence-output">
+                Ваш ответ: <span style="color: #999">...</span>
+            </div>
+
+            <button class="check-btn" onclick="checkEx3()">Проверить ответ</button>
+            <div class="feedback-box" id="feedback-ex3"></div>
+        </div>
+
+    </div>
+
+    <script>
+        // --- TEXT TO SPEECH ---
+        function speak(text) {
+            const utterance = new SpeechSynthesisUtterance(text);
+            utterance.lang = 'de-DE';
+            utterance.rate = 0.9;
+            
+            // Пытаемся найти немецкий голос
+            const voices = window.speechSynthesis.getVoices();
+            const germanVoice = voices.find(voice => voice.lang.includes('de'));
+            if (germanVoice) utterance.voice = germanVoice;
+
+            window.speechSynthesis.speak(utterance);
+        }
+
+        // Загрузка голосов (для некоторых браузеров нужно событие)
+        window.speechSynthesis.onvoiceschanged = () => {
+            console.log("Voices loaded");
+        };
+
+        // --- УПРАЖНЕНИЕ 1: Логика ---
+        function checkEx1(btn, answer) {
+            const parent = document.getElementById('ex1');
+            const btns = parent.querySelectorAll('.option-btn');
+            const feedback = document.getElementById('feedback-ex1');
+            
+            // Сброс стилей
+            btns.forEach(b => {
+                b.classList.remove('selected', 'correct', 'wrong');
+            });
+            btn.classList.add('selected');
+
+            feedback.classList.remove('correct', 'wrong', 'show');
+
+            if (answer === 'wird') {
+                btn.classList.add('correct');
+                feedback.innerHTML = "<strong>Верно!</strong><br>В Futur II на втором месте всегда стоит глагол <em>werden</em>. В данном случае 'Peter' - это 'er' (он), поэтому форма 'wird'. <br><em>Peter wird nach Berlin gefahren sein.</em>";
+                feedback.classList.add('correct', 'show');
+                speak("Peter wird nach Berlin gefahren sein");
+            } else {
+                btn.classList.add('wrong');
+                feedback.innerHTML = "<strong>Неверно.</strong><br>Вы выбрали форму прошедшего времени (Perfekt) или настоящее. В Futur II на втором месте всегда стоит <em>werden</em>, а <em>haben/sein</em> уходят в самый конец предложения.";
+                feedback.classList.add('wrong', 'show');
+            }
+        }
+
+        // --- УПРАЖНЕНИЕ 2: Логика ---
+        function checkEx2(btn, answer) {
+            const parent = document.getElementById('ex2');
+            const btns = parent.querySelectorAll('.option-btn');
+            const feedback = document.getElementById('feedback-ex2');
+            
+            btns.forEach(b => {
+                b.classList.remove('selected', 'correct', 'wrong');
+            });
+            btn.classList.add('selected');
+
+            feedback.classList.remove('correct', 'wrong', 'show');
+
+            if (answer === 'beendet haben') {
+                btn.classList.add('correct');
+                feedback.innerHTML = "<strong>Richtig! (Правильно!)</strong><br>Глагол <em>beenden</em> (заканчивать) – переходный (заканчивать что? - проект). Переходные глаголы требуют вспомогательный глагол <em>haben</em> в конце.";
+                feedback.classList.add('correct', 'show');
+                speak("Bis morgen werden wir das Projekt beendet haben");
+            } else {
+                btn.classList.add('wrong');
+                feedback.innerHTML = "<strong>Falsch (Неверно).</strong><br><em>Sein</em> используется для движения или смены состояния. Завершение проекта – это активное действие над объектом, поэтому нужен <em>haben</em>.";
+                feedback.classList.add('wrong', 'show');
+            }
+        }
+
+        // --- УПРАЖНЕНИЕ 3: Конструктор ---
+        // Правильная фраза: "Sie wird wahrscheinlich schon vor 18 Uhr angekommen sein"
+        const correctOrder = ["Sie", "wird", "wahrscheinlich", "schon", "angekommen", "sein"];
+        const shuffledWords = ["sein", "wird", "angekommen", "Sie", "wahrscheinlich", "schon"]; // shuffled manually for start
+        
+        let userSequence = [];
+        const wordBank = document.getElementById('word-bank');
+        const outputDisplay = document.querySelector('#sentence-output span');
+
+        function renderWords() {
+            wordBank.innerHTML = '';
+            shuffledWords.forEach((word, index) => {
+                if (!userSequence.includes(word)) {
+                    const el = document.createElement('div');
+                    el.className = 'word-pill';
+                    el.innerText = word;
+                    el.onclick = () => addToSentence(word);
+                    wordBank.appendChild(el);
+                }
+            });
+        }
+
+        function addToSentence(word) {
+            userSequence.push(word);
+            updateOutput();
+            renderWords();
+        }
+
+        function resetSentence() {
+            userSequence = [];
+            updateOutput();
+            renderWords();
+            document.getElementById('feedback-ex3').classList.remove('show');
+        }
+
+        function updateOutput() {
+            if (userSequence.length === 0) {
+                outputDisplay.innerHTML = '<span style="color: #999">Нажмите на слова выше...</span> <button onclick="resetSentence()" style="font-size: 0.8rem; margin-left: 10px; border:none; background:none; color: red; cursor:pointer;">Сброс</button>';
+                return;
+            }
+            
+            let html = userSequence.join(' ');
+            html += ' <button onclick="resetSentence()" style="font-size: 0.8rem; margin-left: 10px; border:1px solid #ddd; padding: 2px 8px; border-radius: 4px; cursor:pointer;">Сброс ↺</button>';
+            outputDisplay.innerHTML = html;
+        }
+
+        function checkEx3() {
+            const feedback = document.getElementById('feedback-ex3');
+            feedback.classList.remove('correct', 'wrong', 'show');
+
+            // Проверка (упрощенная, проверяем только финальный порядок основных блоков, игнорируем пунктуацию)
+            // Идеал: Sie wird wahrscheinlich schon angekommen sein
+            // Вариации порядка слов в немецком возможны, но здесь мы учим стандартный порядок.
+            
+            // Собираем строку юзера
+            const userStr = userSequence.join(' ');
+            const correctStr = "Sie wird wahrscheinlich schon angekommen sein";
+
+            // Проверка позиции глаголов
+            const secondPos = userSequence[1];
+            const lastPos = userSequence[userSequence.length - 1];
+            const preLastPos = userSequence[userSequence.length - 2];
+
+            if (userStr === correctStr) {
+                feedback.innerHTML = "<strong>Wunderbar!</strong><br>Идеальный порядок слов:<br>1. <em>Sie</em> (Субъект)<br>2. <em>wird</em> (Werden)<br>3. Второстепенные члены<br>4. <em>angekommen</em> (Partizip II)<br>5. <em>sein</em> (Инфинитив движения).";
+                feedback.classList.add('correct', 'show');
+                speak(correctStr);
+            } else if (secondPos !== 'wird') {
+                feedback.innerHTML = "<strong>Ошибка порядка слов.</strong><br>В главном предложении спрягаемая часть (wird) должна стоять строго на <strong>втором</strong> месте.";
+                feedback.classList.add('wrong', 'show');
+            } else if (lastPos !== 'sein') {
+                 feedback.innerHTML = "<strong>Ошибка порядка слов.</strong><br>В Futur II инфинитив (haben или sein) должен стоять в самом конце предложения.";
+                feedback.classList.add('wrong', 'show');
+            } else if (preLastPos !== 'angekommen') {
+                 feedback.innerHTML = "<strong>Почти верно.</strong><br>Partizip II (angekommen) должен стоять перед самым последним глаголом.";
+                feedback.classList.add('wrong', 'show');
+            } else {
+                 feedback.innerHTML = "<strong>Не совсем точно.</strong><br>В немецком порядок второстепенных членов важен. Попробуйте: Sie wird [наречия] angekommen sein.";
+                feedback.classList.add('wrong', 'show');
+            }
+        }
+
+        // Инициализация
+        renderWords();
+
+    </script>
+</body>
+</html>

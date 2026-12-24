@@ -1,0 +1,335 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<script src="conf.js"></script>
+<script src="../app-kit/shim.min.js"></script>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Migration & Integration · B2–C1</title>
+<link href="../app-kit/fonts/847b05e98b.css" rel="stylesheet">
+<style>
+:root{--bg:#eef2f2;--paper:#fbfdfc;--ink:#1f2a2c;--soft:#566164;--line:#d8e2e0;
+--ocean:#2c7a8c;--ocean2:#1d5a69;--amber:#e0954a;--amber2:#bd7530;--leaf:#4a9b6e;--plum:#7a5a8a;
+--oceanbg:#d3e6ea;--amberbg:#f6e6d2;--leafbg:#d9ebe0;
+--der:#2c7a8c;--die:#e0954a;--das:#4a9b6e;}
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:"Mulish",sans-serif;color:var(--ink);line-height:1.55;-webkit-font-smoothing:antialiased;padding-bottom:40px;background:var(--bg);
+background-image:radial-gradient(circle at 88% -5%,rgba(44,122,140,.12),transparent 42%),radial-gradient(circle at 4% 12%,rgba(224,149,74,.1),transparent 40%)}
+.wrap{max-width:580px;margin:0 auto;padding:0 16px}
+nav{position:sticky;top:0;z-index:5;background:rgba(238,242,242,.95);backdrop-filter:blur(9px);margin:0 -16px;padding:11px 16px;display:flex;gap:7px;overflow-x:auto;scrollbar-width:none;border-bottom:2px solid var(--ocean)}
+nav::-webkit-scrollbar{display:none}
+nav a{flex:0 0 auto;font-family:"Space Mono";font-size:12px;font-weight:700;text-decoration:none;color:#fff;background:var(--ocean);padding:6px 12px;border-radius:5px;white-space:nowrap}
+nav a:active{background:var(--ocean2)}
+header{padding:30px 0 0}
+.report{background:var(--paper);border:2px solid var(--ocean);border-radius:16px;padding:24px 20px;position:relative;overflow:hidden;box-shadow:0 12px 30px rgba(44,122,140,.12)}
+.report .flow{position:absolute;top:0;right:0;width:130px;height:100%;opacity:.12;pointer-events:none}
+.kick{display:inline-flex;align-items:center;gap:7px;font-family:"Space Mono";font-size:11px;letter-spacing:.08em;text-transform:uppercase;font-weight:700;color:var(--amber2);margin-bottom:8px}
+.kick svg{width:14px;height:14px}
+h1{font-family:"Sora";font-weight:800;font-size:clamp(2.2rem,10.5vw,3.5rem);line-height:.98;letter-spacing:-.02em}
+h1 .a{color:var(--ocean2)}h1 .b{color:var(--amber2)}
+.sub{font-size:1.02rem;color:var(--soft);margin-top:8px;font-weight:500}
+.stats{margin-top:18px;display:flex;gap:8px;flex-wrap:wrap}
+.stats span{display:inline-flex;align-items:center;gap:6px;font-family:"Space Mono";font-size:11px;font-weight:700;padding:6px 12px;border-radius:5px;background:var(--oceanbg);color:var(--ocean2)}
+.stats span svg{width:14px;height:14px}
+.stats span.a{background:var(--amberbg);color:var(--amber2)}
+.stats span.l{background:var(--leafbg);color:var(--leaf)}
+.tags{display:flex;flex-wrap:wrap;gap:6px;margin-top:18px}
+.tag{font-family:"Space Mono";font-size:11px;font-weight:700;padding:6px 11px;border-radius:5px;background:var(--paper);color:var(--soft);border:2px solid var(--line)}
+.tag.on{background:var(--ocean);color:#fff;border-color:var(--ocean)}
+.tag.t{background:var(--amber);color:#fff;border-color:var(--amber)}
+.intro{font-size:.97rem;color:var(--soft);margin:18px 0;background:var(--paper);border:2px solid var(--line);border-left:6px solid var(--amber);border-radius:10px;padding:14px 16px}
+.intro b{color:var(--ink)}
+.leg{display:flex;flex-wrap:wrap;gap:14px;margin:14px 0;padding:13px 16px;background:var(--paper);border:2px solid var(--line);border-radius:10px}
+.leg span{display:flex;align-items:center;gap:6px;font-size:.84rem;font-weight:700}
+.sw{width:13px;height:13px;border-radius:50%}
+.art{font-weight:800;font-family:"Space Mono"}.art.der{color:var(--der)}.art.die{color:var(--die)}.art.das{color:var(--das)}
+.sh{display:flex;align-items:center;gap:11px;margin:46px 0 6px}
+.sh .n{flex:0 0 auto;width:42px;height:42px;border-radius:11px;background:var(--ocean);color:#fff;display:grid;place-items:center;font-family:"Sora";font-weight:800;font-size:1.3rem}
+.sh h2{font-family:"Sora";font-weight:800;font-size:1.55rem;letter-spacing:-.01em;line-height:1.04}
+.sh .ln{flex:1;height:2px;background:var(--ocean);opacity:.3;border-radius:2px}
+.ssub{color:var(--soft);font-size:.9rem;margin-bottom:14px}
+.lvl{margin:24px 0 9px;font-family:"Space Mono";font-weight:700;font-size:.72rem;letter-spacing:.04em;text-transform:uppercase;color:#fff;background:var(--der);padding:6px 12px;border-radius:5px;display:inline-block}
+.lvl.l2{background:var(--amber2)}.lvl.l3{background:var(--ocean2)}
+.w{display:flex;gap:13px;align-items:flex-start;background:var(--paper);border:2px solid var(--line);border-radius:13px;padding:13px 15px;margin-bottom:8px}
+.w .ic{flex:0 0 46px;width:46px;height:46px;border-radius:12px;display:grid;place-items:center;background:var(--oceanbg);color:var(--ocean2)}
+.w.l2 .ic{background:var(--amberbg);color:var(--amber2)}
+.w.l3 .ic{background:var(--leafbg);color:var(--leaf)}
+.w .ic svg{width:25px;height:25px}
+.w .t{font-size:1.09rem;font-weight:800;line-height:1.16}
+.w .tr{font-family:"Space Mono";font-size:.74rem;color:var(--ocean2);font-weight:400;margin-top:3px}.w .tr::before{content:"["}.w .tr::after{content:"]"}
+.w.l2 .tr{color:var(--amber2)}.w.l3 .tr{color:var(--leaf)}
+.w .ru{font-size:.93rem;font-weight:700;margin-top:1px}
+.w .ex{font-size:.86rem;color:var(--soft);font-style:italic;margin-top:5px}
+.p{background:var(--paper);border:2px solid var(--line);border-radius:11px;padding:12px 15px;margin-bottom:7px;border-left:6px solid var(--amber)}
+.p .de{font-weight:800;font-size:1.01rem}
+.p .tr{font-family:"Space Mono";font-size:.73rem;color:var(--amber2);font-weight:400;margin-top:2px}
+.p .ru{font-size:.87rem;color:var(--soft);margin-top:1px}
+.booster{background:var(--ocean2);color:#dceaed;border-radius:14px;padding:22px 18px;margin-top:6px}
+.booster .bh{font-family:"Sora";font-weight:700;font-size:1.05rem;color:#f0c08a;margin:24px 0 12px;display:flex;align-items:center;gap:9px}
+.booster .bh:first-child{margin-top:0}
+.booster .bh svg{width:19px;height:19px}
+.booster .bh.le{color:#9ad6b4}.booster .bh.am{color:#f0c08a}
+.red{background:rgba(255,255,255,.07);border-left:3px solid var(--amber);padding:10px 13px;margin-bottom:7px;border-radius:0 8px 8px 0}
+.red .de{font-weight:600;font-size:.98rem;color:#fff}
+.red .ru{font-size:.85rem;color:#a4bdc1;margin-top:1px}
+.gram{background:var(--paper);color:var(--ink);padding:15px 16px;border-radius:11px}
+.gram p{font-size:.91rem;line-height:1.58;margin-bottom:6px}
+.gram .ex{font-family:"Space Mono";font-size:.83rem;background:var(--oceanbg);padding:9px 12px;margin:7px 0;border-radius:8px;line-height:1.5}
+.gram b{color:var(--ocean2)}.gram .o{color:var(--amber2);font-weight:700}.gram u{color:var(--amber2);text-decoration:none;font-weight:700}
+.wb{display:grid;gap:7px;margin-top:4px}
+.wbi{background:var(--paper);color:var(--ink);padding:11px 14px;border-radius:11px;border:2px solid var(--line)}
+.wbi .root{font-family:"Sora";font-weight:700;font-size:.98rem;color:var(--ocean2)}
+.wbi .deriv{font-size:.86rem;color:var(--soft);margin-top:3px;line-height:1.55}
+.wbi .deriv b{color:var(--ink);font-weight:800}
+.pair{display:flex;align-items:center;gap:8px;padding:9px 0;border-bottom:1px solid rgba(255,255,255,.14);font-size:.93rem}
+.pair .l,.pair .r{font-weight:600;color:#fff}
+.pair .sym{font-family:"Space Mono";font-weight:700;color:var(--amber);width:18px;text-align:center;flex:0 0 18px}
+.pair .pru{margin-left:auto;font-size:.79rem;color:#a4bdc1;text-align:right}
+.chat{background:var(--paper);border:2px solid var(--line);border-radius:14px;overflow:hidden}
+.chat .top{background:var(--ocean);color:#fff;padding:15px;font-family:"Sora";font-weight:700;text-align:center;font-size:1.05rem}
+.chat .body{padding:15px}
+.msg{max-width:85%;margin-bottom:9px;padding:11px 14px;font-size:.92rem;line-height:1.45;border-radius:13px}
+.msg.l{background:var(--oceanbg);border-bottom-left-radius:3px}
+.msg.r{background:var(--amber);color:#fff;margin-left:auto;border-bottom-right-radius:3px}
+.msg b{font-weight:800;text-decoration:underline;text-underline-offset:2px}
+.msg .who{display:block;font-family:"Space Mono";font-size:.64rem;text-transform:uppercase;letter-spacing:.04em;opacity:.7;font-weight:700;margin-bottom:2px}
+.read{background:var(--paper);border:2px solid var(--line);border-top:6px solid var(--amber);border-radius:14px;padding:20px 18px}
+.read h3{font-family:"Sora";font-weight:800;font-size:1.45rem;margin-bottom:10px;color:var(--ocean2)}
+.read p{font-size:1rem;line-height:1.74}.read b{font-weight:700;color:var(--amber2)}
+.read .ru{margin-top:14px;padding-top:13px;border-top:2px dashed var(--line);font-size:.92rem;color:var(--soft);line-height:1.62}
+.read .ru b{color:var(--soft);font-weight:700}
+.tgl{margin-top:13px;background:var(--ocean);color:#fff;border:none;padding:11px 24px;border-radius:8px;font-family:"Space Mono";font-weight:700;cursor:pointer}
+.quiz{background:var(--paper);border:2px solid var(--line);border-radius:14px;padding:20px 18px}
+.qp{height:8px;background:var(--line);border-radius:999px;overflow:hidden;margin-bottom:16px}.qp i{display:block;height:100%;background:linear-gradient(90deg,var(--ocean),var(--amber));width:0;transition:.4s}
+.qt{font-family:"Sora";font-weight:700;font-size:1.25rem;margin-bottom:13px;line-height:1.25;color:var(--ocean2)}
+.opt{display:block;width:100%;text-align:left;background:var(--bg);border:2px solid var(--line);padding:12px 15px;margin-bottom:8px;border-radius:11px;font-family:inherit;font-size:.95rem;font-weight:700;color:var(--ink);cursor:pointer}
+.opt.ok{background:var(--leafbg);border-color:var(--leaf);color:var(--leaf)}
+.opt.no{background:var(--amberbg);border-color:var(--amber);color:var(--amber2)}
+.exp{font-size:.86rem;color:var(--soft);margin-top:2px;padding:12px 14px;background:var(--oceanbg);border-radius:8px;display:none}.exp.show{display:block}
+.qf{display:flex;justify-content:space-between;align-items:center;margin-top:13px;gap:10px}.qs{font-family:"Sora";font-weight:700;font-size:1.05rem;color:var(--amber2)}
+.qn{background:var(--ocean);color:#fff;border:none;padding:11px 26px;border-radius:8px;font-family:"Space Mono";font-weight:700;cursor:pointer}.qn:disabled{opacity:.3}
+.qr{text-align:center;padding:14px}.qr .big{font-family:"Sora";font-weight:800;font-size:3rem;color:var(--ocean2)}
+footer{margin-top:46px;padding:18px 0;text-align:center;font-family:"Sora";font-weight:700;font-size:1rem;color:var(--soft)}
+</style><style>[data-cut]{display:none!important}footer{display:none!important}img.fe{display:inline-block;width:1em;height:1em;vertical-align:-.12em}html,body{overflow-x:clip}h1,h2,h3{overflow-wrap:anywhere}:lang(de){-webkit-hyphens:auto;hyphens:auto;hyphenate-limit-chars:12 4 4}@media (max-width:640px){:is(nav,header):is(.sticky,.fixed) :is(.text-xl,.text-lg,.text-2xl).font-bold{font-size:1rem;line-height:1.2;white-space:nowrap}:is(nav,header):is(.sticky,.fixed) .tracking-widest{display:none}}@media (max-width:640px){nav{flex-wrap:wrap;overflow-x:visible!important}}</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute"><defs>
+<symbol id="ic-flow" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7h12l-3-3M3 7l3 3M21 17H9l3 3M21 17l-3-3"/></g></symbol>
+<symbol id="ic-people" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"><circle cx="12" cy="8" r="3"/><path d="M6 20a6 6 0 0 1 12 0"/><circle cx="5" cy="9" r="1.5"/><circle cx="19" cy="9" r="1.5"/></g></symbol>
+<symbol id="ic-home" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"><path d="M4 11l8-7 8 7M6 10v10h12V10M10 20v-5h4v5"/></g></symbol>
+<symbol id="ic-globe" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 3 2.5 15 0 18M12 3c-2.5 3-2.5 15 0 18"/></g></symbol>
+<symbol id="ic-passport" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"><rect x="5" y="3" width="14" height="18" rx="2"/><circle cx="12" cy="10" r="3"/><path d="M9 17h6"/></g></symbol>
+<symbol id="ic-border" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v18M8 6l8 3-8 3M16 15l-8 3"/></g></symbol>
+<symbol id="ic-lang" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3 5h9M7 3v2c0 4-2 7-5 8M5 9c0 3 3 5 7 5M14 21l4-9 4 9M15.5 17h5"/></g></symbol>
+<symbol id="ic-work" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"><rect x="3" y="7" width="18" height="13" rx="2"/><path d="M8 7V5a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/></g></symbol>
+<symbol id="ic-hand" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11l4-3 5 3 5-3 4 3M7 8v6M17 8v6M9 14l2 2 2-2 2 2"/></g></symbol>
+<symbol id="ic-heart" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"><path d="M12 20s-7-4.5-9-9a4.5 4.5 0 0 1 9-2 4.5 4.5 0 0 1 9 2c-2 4.5-9 9-9 9Z"/></g></symbol>
+<symbol id="ic-doc2" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"><path d="M6 3h8l4 4v14H6V3ZM14 3v4h4M9 12h6M9 16h4"/></g></symbol>
+<symbol id="ic-shield" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"><path d="M12 3l8 3v6c0 5-4 8-8 9-4-1-8-4-8-9V6l8-3Z"/><path d="M9 12l2 2 4-4"/></g></symbol>
+<symbol id="ic-school" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"><path d="M12 4L2 9l10 5 10-5-10-5ZM6 11v5c0 1.5 3 3 6 3s6-1.5 6-3v-5"/></g></symbol>
+<symbol id="ic-bridge" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3 8v10M21 8v10M3 13c4 0 6-4 9-4s5 4 9 4M7 13v5M17 13v5M12 9v9"/></g></symbol>
+<symbol id="ic-suitcase" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"><rect x="3" y="7" width="18" height="13" rx="2"/><path d="M8 7V5a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2M12 11v5"/></g></symbol>
+<symbol id="ic-flag" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 21V4h12l-2 4 2 4H5"/></g></symbol>
+<symbol id="ic-balance" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v18M6 7h12M6 7l-3 6h6l-3-6ZM18 7l-3 6h6l-3-6ZM8 21h8"/></g></symbol>
+<symbol id="ic-warn" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4l9 16H3L12 4ZM12 10v4M12 17h.01"/></g></symbol>
+<symbol id="ic-key" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="8" cy="8" r="4"/><path d="M11 11l9 9M17 17l2-2M14 14l2-2"/></g></symbol>
+<symbol id="ic-star" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"><path d="M12 3l2.5 6 6.5.5-5 4 1.5 6.5L12 17l-5.5 3 1.5-6.5-5-4 6.5-.5L12 3Z"/></g></symbol>
+<symbol id="ic-stack" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"><path d="M12 3l9 5-9 5-9-5 9-5ZM3 13l9 5 9-5M3 17l9 5 9-5"/></g></symbol>
+<symbol id="ic-doc" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"><path d="M6 3h8l4 4v14H6V3ZM14 3v4h4"/></g></symbol>
+<symbol id="ic-swap" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 8h13l-3-3M20 16H7l3 3"/></g></symbol>
+<symbol id="ic-talk" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"><path d="M4 5h16v11H8l-4 4V5Z"/><path d="M8 9h8M8 12h5"/></g></symbol>
+<symbol id="ic-clock" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></g></symbol>
+</defs></svg>
+
+<div class="wrap">
+<nav><a href="#w">Wörter</a><a href="#s">Sätze</a><a href="#c">Chat</a><a href="#t">Text</a><a href="#b">Prüfung</a><a href="#q">Quiz</a></nav>
+<header>
+<div class="report">
+<svg class="flow"><use href="#ic-flow"/></svg>
+<span class="kick"><svg><use href="#ic-flow"/></svg>Wortschatz · Thema 27</span>
+<h1><span class="a">Migration</span> &amp;<br><span class="b">Integration</span></h1>
+<div class="sub">Миграция и интеграция – переезд, общество, язык, шансы</div>
+<div class="stats"><span><svg><use href="#ic-people"/></svg>Migration</span><span class="a"><svg><use href="#ic-home"/></svg>Ankommen</span><span class="l"><svg><use href="#ic-bridge"/></svg>Teilhabe</span></div>
+</div>
+<div class="tags"><span class="tag on">B1</span><span class="tag on">B2</span><span class="tag on">C1</span><span class="tag">45 Wörter</span><span class="tag">22 Wendungen</span><span class="tag t">+ Prüfung</span></div>
+</header>
+<p class="intro">Миграция и интеграция – серьёзная тема для аргументации: причины переезда, шансы и трудности, роль языка и образования. <b>45 слов + 22 выражения</b>, диалог, текст с переводом и расширенный <b>Prüfungs-Booster</b>: Redemittel, словообразование, коллокации, пары и грамматика (причина и уступка: weil, obwohl, trotzdem).</p>
+<div class="leg"><span><i class="sw" style="background:var(--der)"></i><span class="art der">der</span></span><span><i class="sw" style="background:var(--die)"></i><span class="art die">die</span></span><span><i class="sw" style="background:var(--das)"></i><span class="art das">das</span></span></div>
+
+<section id="w"><div class="sh"><span class="n">1</span><h2>Wortschatz</h2><span class="ln"></span></div><p class="ssub">45 слов по уровням B1 → C1</p><div id="vocab"></div></section>
+<section id="s"><div class="sh"><span class="n">2</span><h2>Sätze &amp; Wendungen</h2><span class="ln"></span></div><p class="ssub">22 выражения о миграции и интеграции</p><div id="phr"></div></section>
+
+<section id="c"><div class="sh"><span class="n">3</span><h2>Chat-Dialog</h2><span class="ln"></span></div><p class="ssub">Амира и Лукас о начале жизни на новом месте</p>
+<div class="chat"><div class="top">Amira &amp; Lukas · Neuanfang</div><div class="body">
+<div class="msg l"><span class="who">Amira</span>Vor zwei Jahren bin ich nach Deutschland <b>ausgewandert</b>. Am Anfang war die <b>Integration</b> nicht leicht.</div>
+<div class="msg r"><span class="who">Lukas</span>Das kann ich mir vorstellen. Was war für dich die größte <b>Herausforderung</b>?</div>
+<div class="msg l"><span class="who">Amira</span>Ganz klar die <b>Sprache</b>. Obwohl ich einen <b>Sprachkurs</b> gemacht habe, war der Alltag erst schwer.</div>
+<div class="msg r"><span class="who">Lukas</span>Verständlich. Sprache ist eben der Schlüssel. Wie lief es mit der <b>Anerkennung</b> deines Abschlusses?</div>
+<div class="msg l"><span class="who">Amira</span>Kompliziert! Trotzdem habe ich nicht aufgegeben und schließlich eine <b>Arbeitsstelle</b> gefunden.</div>
+<div class="msg r"><span class="who">Lukas</span>Stark! Fühlst du dich inzwischen <b>heimisch</b>, oder vermisst du deine alte <b>Heimat</b> noch sehr?</div>
+<div class="msg l"><span class="who">Amira</span>Beides. Ich bin gut <b>angekommen</b>, aber ein Teil von mir bleibt mit der alten Heimat <b>verbunden</b>.</div>
+<div class="msg r"><span class="who">Lukas</span>Das ist verständlich. Schön, dass du dir hier ein neues Leben aufgebaut hast! 🤝</div>
+</div></div></section>
+
+<section id="t"><div class="sh"><span class="n">4</span><h2>Lesetext</h2><span class="ln"></span></div><p class="ssub">Миграция и интеграция – текст уровня B2–C1 + перевод</p>
+<div class="read"><h3>Ankommen in einer neuen Heimat</h3>
+<p>Seit jeher verlassen Menschen ihre <b>Heimat</b>, um anderswo ein besseres Leben zu suchen. Die Gründe für <b>Migration</b> sind vielfältig: Manche fliehen vor Krieg und Verfolgung, andere <b>wandern aus</b>, weil sie bessere <b>Arbeitsmöglichkeiten</b> oder eine Ausbildung suchen. Für die <b>Einwanderer</b> beginnt damit ein schwieriger Neuanfang. Die wichtigste Voraussetzung für eine gelungene <b>Integration</b> ist die <b>Sprache</b>. Wer die Landessprache beherrscht, findet leichter eine <b>Arbeitsstelle</b>, knüpft Kontakte und kann am gesellschaftlichen Leben <b>teilnehmen</b>. Doch der Weg ist oft steinig: bürokratische Hürden, die <b>Anerkennung</b> ausländischer Abschlüsse und manchmal auch <b>Vorurteile</b> erschweren das <b>Einleben</b>. Obwohl viele Migrantinnen und Migranten hoch motiviert sind, stoßen sie auf Hindernisse. Eine offene <b>Gesellschaft</b> profitiert jedoch enorm von der <b>Vielfalt</b>: Zuwanderung bringt neue Ideen, Arbeitskräfte und kulturelle Bereicherung. Gelingt die Integration auf beiden Seiten, entsteht ein <b>Zusammenleben</b>, von dem am Ende alle profitieren.</p>
+<button class="tgl" onclick="this.nextElementSibling.style.display='block';this.style.display='none'">Перевод ↓</button>
+<div class="ru" style="display:none">Испокон веков люди покидают <b>родину</b>, чтобы искать лучшую жизнь в другом месте. Причины <b>миграции</b> разнообразны: одни бегут от войны и преследований, другие <b>эмигрируют</b>, потому что ищут лучшие <b>возможности работы</b> или образование. Для <b>иммигрантов</b> начинается трудное новое начало. Важнейшее условие удачной <b>интеграции</b> – <b>язык</b>. Кто владеет языком страны, легче находит <b>работу</b>, заводит контакты и может <b>участвовать</b> в общественной жизни. Но путь часто тернист: бюрократические препятствия, <b>признание</b> иностранных дипломов, а иногда и <b>предрассудки</b> затрудняют <b>освоение</b>. Хотя многие мигранты сильно мотивированы, они наталкиваются на препятствия. Однако открытое <b>общество</b> огромно выигрывает от <b>многообразия</b>: иммиграция приносит новые идеи, рабочую силу и культурное обогащение. Если интеграция удаётся с обеих сторон, возникает <b>совместная жизнь</b>, от которой в итоге выигрывают все.</div>
+</div></section>
+
+<section id="b"><div class="sh"><span class="n">5</span><h2>Prüfungs-Booster</h2><span class="ln"></span></div><p class="ssub">Redemittel, словообразование, коллокации и пары</p>
+<div class="booster">
+<div class="bh"><svg><use href="#ic-talk"/></svg>Redemittel · Sprechen &amp; Schreiben</div>
+<div id="red"></div>
+<div class="bh le"><svg><use href="#ic-stack"/></svg>Wortbildung · корни и производные</div>
+<div class="wb" id="wb"></div>
+<div class="bh am"><svg><use href="#ic-clock"/></svg>Mini-Grammatik · причина и уступка</div>
+<div class="gram">
+<p><b>Причина</b> – союз <span class="o">weil</span> (глагол в конец) или <span class="o">denn</span> (порядок как в гл. предложении).</p>
+<div class="ex">Sie wandert aus, <b>weil</b> sie Arbeit <b>sucht</b>. · Sie wandert aus, <b>denn</b> sie <b>sucht</b> Arbeit.</div>
+<p><b>Уступка</b> (“хотя”) – <span class="o">obwohl</span> (глагол в конец). В гл. предложении уступку выражает наречие <span class="o">trotzdem</span> (инверсия), предлог – <span class="o">trotz</span> + Genitiv.</p>
+<div class="ex"><b>Obwohl</b> sie einen Kurs <b>machte</b>, war es schwer. · Es war schwer, <b>trotzdem</b> <u>gab</u> sie nicht auf. · <b>trotz</b> der Hürden</div>
+</div>
+<div class="bh le"><svg><use href="#ic-doc"/></svg>Kollokationen · “слово + слово”</div>
+<div class="gram">
+<p><b>die Heimat</b> verlassen · <b>nach Deutschland</b> auswandern · <b>einen Antrag</b> stellen · <b>einen Sprachkurs</b> besuchen · <b>am Leben</b> teilnehmen · <b>Kontakte</b> knüpfen · <b>einen Abschluss</b> anerkennen lassen · <b>sich</b> einleben · <b>Fuß fassen</b>.</p>
+</div>
+<div class="bh"><svg><use href="#ic-swap"/></svg>Synonyme &amp; Gegenteile</div>
+<div id="pairs"></div>
+</div></section>
+
+<section id="q"><div class="sh"><span class="n">6</span><h2>Quiz</h2><span class="ln"></span></div><p class="ssub">8 вопросов – уровень B2–C1 – с ответами</p>
+<div class="quiz"><div class="qp"><i id="qbar"></i></div><div id="qbody"><div class="qt" id="qt"></div><div id="qo"></div><div class="exp" id="qe"></div></div>
+<div class="qf"><span class="qs" id="qs">0 / 8</span><button class="qn" id="qn" disabled>Weiter ›</button></div></div></section>
+
+<footer>Wortschatz · Migration &amp; Integration · B1–C1</footer>
+</div>
+
+<script>
+const vocab=[
+{lvl:1,ic:'home',art:'die',w:'Heimat',tr:'хАймат',ru:'родина',ex:'Er vermisst seine Heimat.'},
+{lvl:1,ic:'people',art:'der',w:'Ausländer',tr:'Ауслендер',ru:'иностранец',ex:'Viele Ausländer leben in der Stadt.'},
+{lvl:1,ic:'lang',art:'die',w:'Sprache',tr:'шпрАхе',ru:'язык',ex:'Die Sprache ist der Schlüssel.'},
+{lvl:1,ic:'globe',art:'das',w:'Ausland',tr:'Аусланд',ru:'заграница',ex:'Sie arbeitet im Ausland.'},
+{lvl:1,ic:'work',art:'die',w:'Arbeit',tr:'Арбайт',ru:'работа',ex:'Er sucht Arbeit in Deutschland.'},
+{lvl:1,ic:'home',art:'',w:'wohnen',tr:'вОнен',ru:'жить, проживать',ex:'Sie wohnt seit einem Jahr hier.'},
+{lvl:1,ic:'lang',art:'',w:'lernen',tr:'лЕрнен',ru:'учить',ex:'Ich lerne jeden Tag Deutsch.'},
+{lvl:1,ic:'people',art:'der',w:'Mensch',tr:'менш',ru:'человек',ex:'Jeder Mensch sucht ein gutes Leben.'},
+{lvl:1,ic:'border',art:'die',w:'Grenze',tr:'грЭнце',ru:'граница',ex:'Sie überquerten die Grenze.'},
+{lvl:1,ic:'home',art:'',w:'ankommen',tr:'Анкоммен',ru:'прибывать',ex:'Sie sind gut angekommen.'},
+{lvl:1,ic:'people',art:'',w:'leben',tr:'лЕбен',ru:'жить',ex:'Wir leben friedlich zusammen.'},
+{lvl:1,ic:'school',art:'die',w:'Schule',tr:'шУле',ru:'школа',ex:'Die Kinder gehen hier zur Schule.'},
+{lvl:1,ic:'work',art:'der',w:'Job',tr:'джоб',ru:'работа (разг.)',ex:'Er hat einen neuen Job gefunden.'},
+{lvl:1,ic:'globe',art:'',w:'fremd',tr:'фремд',ru:'чужой',ex:'Alles war anfangs fremd.'},
+{lvl:1,ic:'home',art:'',w:'umziehen',tr:'Умцихен',ru:'переезжать',ex:'Wir ziehen in eine neue Stadt um.'},
+{lvl:1,ic:'lang',art:'der',w:'Kurs',tr:'курс',ru:'курс',ex:'Ich besuche einen Deutschkurs.'},
+{lvl:1,ic:'people',art:'die',w:'Familie',tr:'фамИлье',ru:'семья',ex:'Seine Familie lebt im Ausland.'},
+{lvl:1,ic:'heart',art:'',w:'helfen',tr:'хЭльфен',ru:'помогать',ex:'Nachbarn helfen den Neuankömmlingen.'},
+{lvl:1,ic:'passport',art:'der',w:'Pass',tr:'пас',ru:'паспорт',ex:'Zeigen Sie bitte Ihren Pass.'},
+{lvl:1,ic:'home',art:'',w:'zurückkehren',tr:'цурЮккерен',ru:'возвращаться',ex:'Manche kehren später zurück.'},
+{lvl:2,ic:'flow',art:'die',w:'Migration',tr:'миграцьОн',ru:'миграция',ex:'Migration gibt es seit jeher.'},
+{lvl:2,ic:'bridge',art:'die',w:'Integration',tr:'интеграцьОн',ru:'интеграция',ex:'Integration braucht Zeit.'},
+{lvl:2,ic:'people',art:'der',w:'Einwanderer',tr:'Айнвандерер',ru:'иммигрант',ex:'Die Einwanderer lernen die Sprache.'},
+{lvl:2,ic:'suitcase',art:'',w:'auswandern',tr:'Аусвандерн',ru:'эмигрировать',ex:'Sie sind nach Kanada ausgewandert.'},
+{lvl:2,ic:'suitcase',art:'',w:'einwandern',tr:'Айнвандерн',ru:'иммигрировать',ex:'Viele wandern aus dem Süden ein.'},
+{lvl:2,ic:'lang',art:'der',w:'Sprachkurs',tr:'шпрАхкурс',ru:'языковой курс',ex:'Der Sprachkurs hat mir sehr geholfen.'},
+{lvl:2,ic:'doc2',art:'die',w:'Aufenthaltserlaubnis',tr:'',ru:'вид на жительство',ex:'Er bekam eine Aufenthaltserlaubnis.'},
+{lvl:2,ic:'warn',art:'das',w:'Vorurteil',tr:'фОруртайль',ru:'предрассудок',ex:'Vorurteile erschweren die Integration.'},
+{lvl:2,ic:'people',art:'die',w:'Gesellschaft',tr:'гезЭльшафт',ru:'общество',ex:'Eine offene Gesellschaft ist tolerant.'},
+{lvl:2,ic:'home',art:'',w:'heimisch',tr:'хАймиш',ru:'свой, как дома',ex:'Inzwischen fühle ich mich heimisch.'},
+{lvl:2,ic:'hand',art:'',w:'teilnehmen',tr:'тАйльнемен',ru:'участвовать',ex:'Sie nimmt am Leben der Stadt teil.'},
+{lvl:2,ic:'doc2',art:'die',w:'Anerkennung',tr:'Анеркеннунг',ru:'признание (диплома)',ex:'Die Anerkennung dauerte Monate.'},
+{lvl:2,ic:'flag',art:'die',w:'Staatsangehörigkeit',tr:'штАтсангехёрихкайт',ru:'гражданство',ex:'Sie hat die deutsche Staatsangehörigkeit.'},
+{lvl:2,ic:'people',art:'der',w:'Migrant',tr:'мигрАнт',ru:'мигрант',ex:'Der Migrant lernt schnell Deutsch.'},
+{lvl:2,ic:'shield',art:'',w:'verbunden',tr:'фербУнден',ru:'связанный',ex:'Sie bleibt der Heimat verbunden.'},
+{lvl:3,ic:'shield',art:'der',w:'Flüchtling',tr:'флЮхтлинг',ru:'беженец',ex:'Der Flüchtling sucht Schutz.'},
+{lvl:3,ic:'flow',art:'die',w:'Zuwanderung',tr:'цУвандерунг',ru:'иммиграция (приток)',ex:'Die Zuwanderung stärkt die Wirtschaft.'},
+{lvl:3,ic:'star',art:'die',w:'Herausforderung',tr:'херАусфордерунг',ru:'вызов',ex:'Integration ist eine Herausforderung.'},
+{lvl:3,ic:'bridge',art:'die',w:'Teilhabe',tr:'тАйльхабе',ru:'участие, вовлечённость',ex:'Soziale Teilhabe ist wichtig.'},
+{lvl:3,ic:'globe',art:'die',w:'Vielfalt',tr:'фИльфальт',ru:'многообразие',ex:'Vielfalt bereichert die Gesellschaft.'},
+{lvl:3,ic:'home',art:'',w:'einleben',tr:'Айнлебен',ru:'осваиваться',ex:'Es dauert, bis man sich einlebt.'},
+{lvl:3,ic:'key',art:'',w:'integrieren',tr:'интегрИрен',ru:'интегрировать(ся)',ex:'Sie hat sich gut integriert.'},
+{lvl:3,ic:'balance',art:'die',w:'Chancengleichheit',tr:'шАнсенгляйхайт',ru:'равенство возможностей',ex:'Chancengleichheit ist das Ziel.'},
+{lvl:3,ic:'warn',art:'die',w:'Diskriminierung',tr:'дискриминИрунг',ru:'дискриминация',ex:'Diskriminierung muss bekämpft werden.'},
+{lvl:3,ic:'home',art:'',w:'Fuß fassen',tr:'фус фАссен',ru:'обустроиться',ex:'Im neuen Land Fuß zu fassen, braucht Zeit.'}
+];
+const phrases=[
+{de:'die Heimat verlassen',tr:'',ru:'покидать родину'},
+{de:'nach Deutschland auswandern',tr:'',ru:'эмигрировать в Германию'},
+{de:'einen Sprachkurs besuchen',tr:'',ru:'посещать языковой курс'},
+{de:'einen Antrag stellen',tr:'Айнен Антраг штЭллен',ru:'подавать заявление'},
+{de:'am gesellschaftlichen Leben teilnehmen',tr:'',ru:'участвовать в жизни общества'},
+{de:'Kontakte knüpfen',tr:'контАкте кнЮпфен',ru:'заводить контакты'},
+{de:'einen Abschluss anerkennen lassen',tr:'',ru:'подтверждать диплом'},
+{de:'sich einleben',tr:'зих Айнлебен',ru:'осваиваться'},
+{de:'Fuß fassen',tr:'фус фАссен',ru:'закрепиться, обустроиться'},
+{de:'sich heimisch fühlen',tr:'',ru:'чувствовать себя как дома'},
+{de:'eine neue Existenz aufbauen',tr:'',ru:'строить новую жизнь'},
+{de:'die Sprache beherrschen',tr:'',ru:'владеть языком'},
+{de:'Vorurteile abbauen',tr:'',ru:'преодолевать предрассудки'},
+{de:'Schutz suchen',tr:'шуц зУхен',ru:'искать защиту'},
+{de:'sich integrieren',tr:'зих интегрИрен',ru:'интегрироваться'},
+{de:'eine Arbeitserlaubnis bekommen',tr:'',ru:'получать разрешение на работу'},
+{de:'die alte Heimat vermissen',tr:'',ru:'скучать по старой родине'},
+{de:'auf Hindernisse stoßen',tr:'',ru:'наталкиваться на препятствия'},
+{de:'die Staatsangehörigkeit erwerben',tr:'',ru:'получать гражданство'},
+{de:'ein neues Leben beginnen',tr:'',ru:'начинать новую жизнь'},
+{de:'zur Gesellschaft beitragen',tr:'',ru:'вносить вклад в общество'},
+{de:'einander auf Augenhöhe begegnen',tr:'',ru:'общаться на равных'}
+];
+const redemittel=[
+{de:'Die Gründe für Migration sind vielfältig, zum Beispiel …',ru:'Причины миграции разнообразны, например …'},
+{de:'Der wichtigste Faktor für gelungene Integration ist …',ru:'Важнейший фактор удачной интеграции – …'},
+{de:'Ein großes Problem für Einwanderer ist oft …',ru:'Большая проблема для иммигрантов часто – …'},
+{de:'Einerseits bereichert Zuwanderung, andererseits gibt es Konflikte.',ru:'С одной стороны иммиграция обогащает, с другой бывают конфликты.'},
+{de:'Man sollte Vorurteile abbauen und offen aufeinander zugehen.',ru:'Стоит избавляться от предрассудков и идти навстречу друг другу.'},
+{de:'Meiner Meinung nach profitiert eine offene Gesellschaft von Vielfalt.',ru:'На мой взгляд, открытое общество выигрывает от многообразия.'},
+{de:'Integration ist keine Einbahnstraße, sondern …',ru:'Интеграция – не улица с односторонним движением, а …'},
+{de:'Im Vergleich zu früher ist Migration heute ein globales Phänomen.',ru:'По сравнению с прошлым миграция сегодня – глобальное явление.'},
+{de:'Es ist wichtig, dass beide Seiten aufeinander zugehen.',ru:'Важно, чтобы обе стороны шли навстречу.'},
+{de:'Letztlich gelingt Integration nur durch Sprache und Teilhabe.',ru:'В итоге интеграция удаётся лишь через язык и вовлечённость.'}
+];
+const wordbuild=[
+{root:'wandern (странствовать)',d:'die Aus<b>wanderung</b> · die Ein<b>wanderung</b> · der Aus<b>wanderer</b> · die Zu<b>wanderung</b> · der Ein<b>wanderer</b>'},
+{root:'die Heimat (родина)',d:'<b>heimisch</b> · das <b>Heimat</b>land · <b>heimat</b>los · das <b>Heim</b>weh · die <b>Heimat</b>stadt'},
+{root:'integrieren',d:'die <b>Integration</b> · <b>integrativ</b> · der <b>Integration</b>skurs · die Des<b>integration</b>'},
+{root:'die Fremde (чужбина)',d:'der <b>Fremd</b>e · <b>fremd</b> · die <b>Fremd</b>sprache · die <b>Fremd</b>enfeindlichkeit · <b>fremd</b>artig'},
+{root:'der Bürger (гражданин)',d:'die <b>Bürger</b>schaft · die Staats<b>bürger</b>schaft · <b>bürger</b>lich · der Mit<b>bürger</b> · das <b>Bürger</b>recht'}
+];
+const pairs=[
+{a:'auswandern',b:'einwandern',t:'opp',ru:'эмигрировать / иммигрировать'},
+{a:'die Heimat',b:'die Fremde',t:'opp',ru:'родина / чужбина'},
+{a:'der Migrant',b:'der Zuwanderer',t:'syn',ru:'мигрант / приезжий'},
+{a:'die Integration',b:'die Ausgrenzung',t:'opp',ru:'интеграция / исключение'},
+{a:'fremd',b:'vertraut',t:'opp',ru:'чужой / привычный'},
+{a:'die Herkunft',b:'die Abstammung',t:'syn',ru:'происхождение'},
+{a:'die Vielfalt',b:'die Einheitlichkeit',t:'opp',ru:'многообразие / однородность'},
+{a:'die Toleranz',b:'die Ablehnung',t:'opp',ru:'терпимость / неприятие'},
+{a:'die Teilhabe',b:'die Teilnahme',t:'syn',ru:'вовлечённость / участие'}
+];
+const quiz=[
+{q:'Причина с „weil“: “Она эмигрирует, потому что ищет работу” –',o:['…, weil sie sucht Arbeit','…, weil sie Arbeit sucht','…, weil sucht sie Arbeit'],a:1,ex:'После weil глагол уходит в конец: …weil sie Arbeit sucht.'},
+{q:'“denn” (причина): порядок слов –',o:['…, denn sie sucht Arbeit','…, denn sie Arbeit sucht','…, denn Arbeit sie sucht'],a:0,ex:'denn – сочинительный союз, обычный порядок слов.'},
+{q:'Уступка: “Хотя она прошла курс, было трудно” –',o:['Obwohl sie einen Kurs machte, war es schwer','Obwohl sie machte einen Kurs, war es schwer','Trotz sie einen Kurs machte'],a:0,ex:'obwohl – глагол в конец придаточного.'},
+{q:'“Тем не менее она не сдалась” –',o:['trotzdem sie gab nicht auf','trotzdem gab sie nicht auf','trotzdem sie nicht aufgab'],a:1,ex:'trotzdem в начале → инверсия: trotzdem gab sie…'},
+{q:'Артикль слова „Vorurteil“ –',o:['der','die','das'],a:2,ex:'das Vorurteil (предрассудок).'},
+{q:'Противоположность „auswandern“ –',o:['einwandern','umziehen','ankommen'],a:0,ex:'auswandern (уезжать) ↔ einwandern (въезжать).'},
+{q:'“Подавать заявление” –',o:['einen Antrag stellen','einen Antrag machen','einen Antrag geben'],a:0,ex:'einen Antrag stellen – устойчивая коллокация.'},
+{q:'„Teilhabe“ означает –',o:['разделение','вовлечённость, участие','граница'],a:1,ex:'Teilhabe – участие в общественной жизни.'}
+];
+const vc=document.getElementById('vocab');let cur=0;
+vocab.forEach(v=>{if(v.lvl!==cur){cur=v.lvl;const h=document.createElement('div');h.className='lvl l'+cur;h.textContent=cur===1?'B1 · Grundwortschatz':cur===2?'B2 · Aufbauwortschatz':'C1 · Oberstufe';vc.appendChild(h);}
+const a=v.art?'<span class="art '+v.art+'">'+v.art+'</span> ':'';
+const d=document.createElement('div');d.className='w l'+v.lvl;d.innerHTML='<div class="ic"><svg><use href="#ic-'+v.ic+'"/></svg></div><div class="b"><div class="t">'+a+v.w+'</div><div class="tr">'+v.tr+'</div><div class="ru">'+v.ru+'</div><div class="ex">'+v.ex+'</div></div>';vc.appendChild(d);});
+const pc=document.getElementById('phr');phrases.forEach(p=>{const d=document.createElement('div');d.className='p';d.innerHTML='<div class="de">'+p.de+'</div>'+(p.tr?'<div class="tr">['+p.tr+']</div>':'')+'<div class="ru">'+p.ru+'</div>';pc.appendChild(d);});
+const rc=document.getElementById('red');redemittel.forEach(r=>{const d=document.createElement('div');d.className='red';d.innerHTML='<div class="de">'+r.de+'</div><div class="ru">'+r.ru+'</div>';rc.appendChild(d);});
+const wbc=document.getElementById('wb');wordbuild.forEach(w=>{const d=document.createElement('div');d.className='wbi';d.innerHTML='<div class="root">'+w.root+'</div><div class="deriv">'+w.d+'</div>';wbc.appendChild(d);});
+const prc=document.getElementById('pairs');pairs.forEach(p=>{const d=document.createElement('div');d.className='pair';d.innerHTML='<span class="l">'+p.a+'</span><span class="sym">'+(p.t==='opp'?'≠':'=')+'</span><span class="r">'+p.b+'</span><span class="pru">'+p.ru+'</span>';prc.appendChild(d);});
+let qi=0,sc=0,ans=false;const qt=document.getElementById('qt'),qo=document.getElementById('qo'),qe=document.getElementById('qe'),qbar=document.getElementById('qbar'),qs=document.getElementById('qs'),qn=document.getElementById('qn'),qbody=document.getElementById('qbody');
+function rq(){ans=false;qn.disabled=true;qe.className='exp';const it=quiz[qi];qt.textContent=(qi+1)+'. '+it.q;qo.innerHTML='';qbar.style.width=(qi/quiz.length*100)+'%';it.o.forEach((o,i)=>{const b=document.createElement('button');b.className='opt';b.textContent=o;b.onclick=()=>pick(i,b,it);qo.appendChild(b);});}
+function pick(i,b,it){if(ans)return;ans=true;[...qo.children].forEach((x,j)=>{x.disabled=true;if(j===it.a)x.classList.add('ok');});if(i!==it.a)b.classList.add('no');if(i===it.a)sc++;qs.textContent=sc+' / '+quiz.length;qe.textContent='✔ '+it.ex;qe.className='exp show';qn.disabled=false;}
+qn.onclick=()=>{if(qi<quiz.length-1){qi++;rq();}else{qbar.style.width='100%';const p=Math.round(sc/quiz.length*100);qbody.innerHTML='<div class="qr"><div class="big">'+sc+' / '+quiz.length+'</div><p>'+(p>=80?'Ausgezeichnet!':p>=50?'Gut gemacht!':'Weiter üben!')+' ('+p+'%)</p></div>';qn.textContent='Neu';qn.onclick=()=>location.reload();}};
+rq();
+</script>
+</body></html>

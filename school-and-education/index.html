@@ -1,0 +1,323 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<script src="conf.js"></script>
+<script src="../app-kit/shim.min.js"></script>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Schule & Bildung · B2–C1</title>
+<link href="../app-kit/fonts/4ff554a5d8.css" rel="stylesheet">
+<style>
+:root{--bg:#f5f1e6;--paper:#fffdf6;--ink:#2a2a26;--soft:#6c6a5e;--line:#e2dcc8;
+--board:#2f5d50;--board2:#234740;--chalk:#f4f1e8;--red:#c44536;--red2:#9e3328;--blue:#3a6ea5;--blue2:#2b537c;--amber:#d99a2b;--amber2:#a8741a;
+--redbg:#f7e2dd;--bluebg:#dfeaf4;--amberbg:#f7ecd2;
+--der:#3a6ea5;--die:#c44536;--das:#2f5d50;}
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:"Nunito",sans-serif;color:var(--ink);line-height:1.55;-webkit-font-smoothing:antialiased;padding-bottom:40px;background:var(--bg);
+background-image:repeating-linear-gradient(transparent,transparent 31px,#d9e3ee 31px,#d9e3ee 32px);background-attachment:local}
+.wrap{max-width:580px;margin:0 auto;padding:0 16px;position:relative}
+.wrap::before{content:"";position:absolute;left:42px;top:0;bottom:0;width:2px;background:#e8a7a0;opacity:.5}
+nav{position:sticky;top:0;z-index:5;background:rgba(245,241,230,.94);backdrop-filter:blur(9px);margin:0 -16px;padding:10px 16px;display:flex;gap:7px;overflow-x:auto;scrollbar-width:none;border-bottom:2px solid var(--board)}
+nav::-webkit-scrollbar{display:none}
+nav a{flex:0 0 auto;font-size:13px;font-weight:800;text-decoration:none;color:var(--chalk);background:var(--board);padding:6px 13px;border-radius:6px;white-space:nowrap;box-shadow:1px 1px 0 var(--board2)}
+nav a:active{transform:translate(1px,1px);box-shadow:none}
+header{padding:32px 0 18px}
+.kick{display:inline-flex;align-items:center;gap:8px;font-size:11px;letter-spacing:.13em;text-transform:uppercase;font-weight:800;color:var(--chalk);background:var(--board);padding:6px 13px;border-radius:6px}
+h1{font-family:"Caveat",cursive;font-weight:700;font-size:clamp(3rem,15vw,5rem);line-height:.9;margin:14px 0 6px}
+h1 .a{color:var(--board)}h1 .b{color:var(--red)}
+.sub{font-size:1.05rem;color:var(--soft);font-weight:600}
+.tags{display:flex;flex-wrap:wrap;gap:7px;margin-top:18px}
+.tag{font-size:12px;font-weight:800;padding:6px 12px;border-radius:6px;background:var(--paper);color:var(--soft);border:2px solid var(--line)}
+.tag.on{background:var(--board);color:var(--chalk);border-color:var(--board)}
+.tag.t{background:var(--red);color:#fff;border-color:var(--red)}
+.rule{height:0;border-top:3px dashed var(--board);margin:20px 0;opacity:.6}
+.intro{font-size:.98rem;color:var(--soft);margin:16px 0;background:var(--paper);border:2px solid var(--line);border-left:6px solid var(--amber);border-radius:10px;padding:14px 16px}
+.intro b{color:var(--ink)}
+.leg{display:flex;flex-wrap:wrap;gap:14px;margin:14px 0;padding:13px 16px;background:var(--paper);border:2px solid var(--line);border-radius:10px}
+.leg span{display:flex;align-items:center;gap:6px;font-size:.84rem;font-weight:800}
+.sw{width:13px;height:13px;border-radius:3px}
+.art{font-weight:800}.art.der{color:var(--der)}.art.die{color:var(--die)}.art.das{color:var(--das)}
+.sh{display:flex;align-items:center;gap:11px;margin:46px 0 6px}
+.sh .n{flex:0 0 auto;width:42px;height:42px;border-radius:8px;background:var(--board);color:var(--amber);display:grid;place-items:center;font-family:"Caveat";font-weight:700;font-size:1.6rem;box-shadow:2px 2px 0 var(--board2)}
+.sh h2{font-family:"Caveat",cursive;font-size:2rem;font-weight:700;line-height:.95}
+.sh .ln{flex:1;height:3px;background:var(--board);opacity:.4;border-radius:2px}
+.ssub{color:var(--soft);font-size:.9rem;margin-bottom:14px;font-weight:600}
+.lvl{margin:24px 0 9px;font-weight:800;font-size:.74rem;letter-spacing:.06em;text-transform:uppercase;color:#fff;background:var(--blue);padding:6px 13px;border-radius:6px;display:inline-block}
+.lvl.l2{background:var(--red)}.lvl.l3{background:var(--board)}
+.w{display:flex;gap:13px;align-items:flex-start;background:var(--paper);border:2px solid var(--line);border-radius:12px;padding:13px 15px;margin-bottom:9px;box-shadow:2px 2px 0 rgba(47,93,80,.08)}
+.w .ic{flex:0 0 46px;width:46px;height:46px;border-radius:10px;display:grid;place-items:center;background:var(--bluebg);color:var(--blue2);border:2px solid var(--blue)}
+.w.l2 .ic{background:var(--redbg);color:var(--red2);border-color:var(--red)}
+.w.l3 .ic{background:#dde9e4;color:var(--board2);border-color:var(--board)}
+.w .ic svg{width:25px;height:25px}
+.w .t{font-size:1.08rem;font-weight:800;line-height:1.18}
+.w .tr{font-size:.79rem;color:var(--blue2);font-weight:700;margin-top:3px}.w .tr::before{content:"["}.w .tr::after{content:"]"}
+.w.l2 .tr{color:var(--red2)}.w.l3 .tr{color:var(--board2)}
+.w .ru{font-size:.93rem;font-weight:700;margin-top:1px}
+.w .ex{font-size:.86rem;color:var(--soft);font-style:italic;margin-top:5px;font-weight:500}
+.p{background:var(--paper);border:2px solid var(--line);border-radius:10px;padding:12px 15px;margin-bottom:8px;border-left:6px solid var(--amber)}
+.p .de{font-weight:800;font-size:1rem}
+.p .tr{font-size:.77rem;color:var(--amber2);font-weight:700;margin-top:2px}
+.p .ru{font-size:.87rem;color:var(--soft);margin-top:1px;font-weight:600}
+.booster{background:var(--board);color:var(--chalk);border-radius:14px;padding:20px 16px;margin-top:6px;border:3px solid var(--board2);box-shadow:inset 0 0 0 2px rgba(255,255,255,.06)}
+.booster .bh{font-family:"Caveat";font-weight:700;font-size:1.3rem;color:var(--amber);margin:22px 0 11px;display:flex;align-items:center;gap:8px}
+.booster .bh:first-child{margin-top:0}
+.booster .bh svg{width:20px;height:20px}
+.booster .bh.bl{color:#9ec3e6}.booster .bh.rd{color:#e8a79e}
+.red{background:rgba(255,255,255,.06);border-left:3px solid var(--amber);padding:9px 12px;margin-bottom:7px;border-radius:0 9px 9px 0}
+.red .de{font-weight:700;font-size:.97rem;color:#fff}
+.red .ru{font-size:.84rem;color:#bccdc6;margin-top:1px}
+.gram{background:var(--paper);color:var(--ink);padding:14px 15px;border-radius:10px}
+.gram p{font-size:.9rem;line-height:1.55;margin-bottom:6px}
+.gram .ex{font-weight:600;font-size:.92rem;background:var(--bluebg);padding:8px 11px;margin:7px 0;border-radius:8px}
+.gram b{color:var(--blue2)}.gram .o{color:var(--red2);font-weight:800}.gram u{color:var(--red2);text-decoration:none;font-weight:800}
+.wb{display:grid;gap:7px;margin-top:4px}
+.wbi{background:var(--paper);color:var(--ink);padding:10px 13px;border-radius:9px;border:2px solid var(--line)}
+.wbi .root{font-weight:800;font-size:.96rem;color:var(--blue2)}
+.wbi .deriv{font-size:.85rem;color:var(--soft);margin-top:3px;line-height:1.5;font-weight:500}
+.wbi .deriv b{color:var(--ink);font-weight:800}
+.pair{display:flex;align-items:center;gap:8px;padding:8px 0;border-bottom:1px solid rgba(255,255,255,.12);font-size:.92rem}
+.pair .l,.pair .r{font-weight:700;color:#fff}
+.pair .sym{font-weight:800;color:var(--amber);width:18px;text-align:center;flex:0 0 18px}
+.pair .pru{margin-left:auto;font-size:.78rem;color:#bccdc6;text-align:right}
+.chat{background:var(--paper);border:2px solid var(--line);border-radius:14px;overflow:hidden}
+.chat .top{background:var(--board);color:var(--chalk);padding:14px;font-family:"Caveat";font-weight:700;font-size:1.4rem;text-align:center}
+.chat .body{padding:14px}
+.msg{max-width:85%;margin-bottom:9px;padding:10px 14px;font-size:.92rem;line-height:1.42;border-radius:14px;font-weight:600}
+.msg.l{background:var(--bluebg);border-bottom-left-radius:4px}
+.msg.r{background:var(--red);color:#fff;margin-left:auto;border-bottom-right-radius:4px}
+.msg b{font-weight:800;text-decoration:underline;text-underline-offset:2px}
+.msg .who{display:block;font-size:.66rem;text-transform:uppercase;letter-spacing:.05em;opacity:.7;font-weight:800;margin-bottom:2px}
+.read{background:var(--paper);border:2px solid var(--line);border-top:6px solid var(--amber);border-radius:12px;padding:18px 16px}
+.read h3{font-family:"Caveat";font-weight:700;font-size:1.7rem;margin-bottom:9px;color:var(--board)}
+.read p{font-size:1rem;line-height:1.72;font-weight:500}.read b{font-weight:800;color:var(--blue2)}
+.read .ru{margin-top:14px;padding-top:13px;border-top:2px dashed var(--line);font-size:.92rem;color:var(--soft);line-height:1.6;font-weight:500}
+.read .ru b{color:var(--soft);font-weight:800}
+.tgl{margin-top:12px;background:var(--board);color:var(--chalk);border:none;padding:11px 22px;border-radius:8px;font-family:inherit;font-weight:800;cursor:pointer;box-shadow:2px 2px 0 var(--board2)}
+.quiz{background:var(--paper);border:2px solid var(--line);border-radius:12px;padding:18px 16px}
+.qp{height:9px;background:var(--line);border-radius:999px;overflow:hidden;margin-bottom:16px}.qp i{display:block;height:100%;background:linear-gradient(90deg,var(--board),var(--amber),var(--red));width:0;transition:.4s}
+.qt{font-family:"Caveat";font-size:1.5rem;font-weight:700;margin-bottom:13px;line-height:1.15;color:var(--board)}
+.opt{display:block;width:100%;text-align:left;background:var(--bg);border:2px solid var(--line);padding:12px 15px;margin-bottom:8px;border-radius:10px;font-family:inherit;font-size:.95rem;font-weight:700;color:var(--ink);cursor:pointer}
+.opt.ok{background:#dde9e4;border-color:var(--board);color:var(--board2)}
+.opt.no{background:var(--redbg);border-color:var(--red);color:var(--red2)}
+.exp{font-size:.85rem;color:var(--soft);margin-top:2px;padding:11px 13px;background:var(--amberbg);border-radius:9px;display:none;font-weight:600}.exp.show{display:block}
+.qf{display:flex;justify-content:space-between;align-items:center;margin-top:13px;gap:10px}.qs{font-family:"Caveat";font-weight:700;font-size:1.4rem;color:var(--red2)}
+.qn{background:var(--board);color:var(--chalk);border:none;padding:11px 24px;border-radius:8px;font-family:inherit;font-weight:800;cursor:pointer;box-shadow:2px 2px 0 var(--board2)}.qn:disabled{opacity:.3;box-shadow:none}
+.qr{text-align:center;padding:12px}.qr .big{font-family:"Caveat";font-size:3.5rem;font-weight:700;color:var(--board)}
+footer{margin-top:46px;padding:18px 0;text-align:center;font-family:"Caveat";font-weight:700;font-size:1.3rem;color:var(--soft)}
+</style><style>[data-cut]{display:none!important}footer{display:none!important}img.fe{display:inline-block;width:1em;height:1em;vertical-align:-.12em}html,body{overflow-x:clip}h1,h2,h3{overflow-wrap:anywhere}:lang(de){-webkit-hyphens:auto;hyphens:auto;hyphenate-limit-chars:12 4 4}@media (max-width:640px){:is(nav,header):is(.sticky,.fixed) :is(.text-xl,.text-lg,.text-2xl).font-bold{font-size:1rem;line-height:1.2;white-space:nowrap}:is(nav,header):is(.sticky,.fixed) .tracking-widest{display:none}}@media (max-width:640px){nav{flex-wrap:wrap;overflow-x:visible!important}}</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute"><defs>
+<symbol id="ic-school" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"><path d="M12 3l9 5-9 5-9-5 9-5ZM6 10v5c0 1.7 2.7 3 6 3s6-1.3 6-3v-5M21 8v5"/></g></symbol>
+<symbol id="ic-book" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"><path d="M4 5a2 2 0 0 1 2-2h6v16H6a2 2 0 0 0-2 2V5ZM20 5a2 2 0 0 0-2-2h-6v16h6a2 2 0 0 1 2 2V5Z"/></g></symbol>
+<symbol id="ic-pencil" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M15 4l5 5L8 21l-5 1 1-5L15 4ZM13 6l5 5"/></g></symbol>
+<symbol id="ic-board" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"><rect x="3" y="4" width="18" height="13" rx="1"/><path d="M9 21l3-4 3 4M7 8h7M7 12h5"/></g></symbol>
+<symbol id="ic-teacher" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"><circle cx="9" cy="7" r="3"/><path d="M3 20a6 6 0 0 1 12 0M16 5h5v9h-5M18 8h.01"/></g></symbol>
+<symbol id="ic-class" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"><circle cx="7" cy="8" r="2"/><circle cx="17" cy="8" r="2"/><circle cx="12" cy="7" r="2"/><path d="M3 19v-2a3 3 0 0 1 3-3M21 19v-2a3 3 0 0 0-3-3M9 19v-2a3 3 0 0 1 6 0v2"/></g></symbol>
+<symbol id="ic-grade" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"><path d="M12 3l2.5 5 5.5.8-4 3.9 1 5.5L12 16l-5 2.7 1-5.5-4-3.9 5.5-.8L12 3Z"/></g></symbol>
+<symbol id="ic-test" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"><path d="M6 3h12v18H6V3ZM9 8l1.5 1.5L13 7M9 14l1.5 1.5L13 13M15 8h.01M15 14h.01"/></g></symbol>
+<symbol id="ic-bag" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"><path d="M6 8h12v12H6V8ZM9 8V6a3 3 0 0 1 6 0v2M9 12h6"/></g></symbol>
+<symbol id="ic-clock" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></g></symbol>
+<symbol id="ic-calc" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"><rect x="5" y="3" width="14" height="18" rx="1"/><path d="M8 7h8M8 11h.01M12 11h.01M16 11h.01M8 15h.01M12 15h.01M16 15v4M8 19h4"/></g></symbol>
+<symbol id="ic-globe" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 3 2.5 15 0 18M12 3c-2.5 3-2.5 15 0 18"/></g></symbol>
+<symbol id="ic-bulb" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18h6M10 21h4M12 3a6 6 0 0 1 4 10.5c-.7.7-1 1.3-1 2.5H9c0-1.2-.3-1.8-1-2.5A6 6 0 0 1 12 3Z"/></g></symbol>
+<symbol id="ic-cap" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"><path d="M12 4l10 5-10 5L2 9l10-5ZM6 11v5c0 1.5 2.7 3 6 3s6-1.5 6-3v-5"/></g></symbol>
+<symbol id="ic-read" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"><path d="M3 5c3-1 6-1 9 1 3-2 6-2 9-1v13c-3-1-6-1-9 1-3-2-6-2-9-1V5ZM12 6v13"/></g></symbol>
+<symbol id="ic-write" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20h4L19 9l-4-4L4 16v4ZM13 6l4 4"/></g></symbol>
+<symbol id="ic-group" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"><circle cx="12" cy="8" r="3"/><path d="M6 19a6 6 0 0 1 12 0"/><circle cx="5" cy="9" r="1.5"/><circle cx="19" cy="9" r="1.5"/></g></symbol>
+<symbol id="ic-cert" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"><rect x="4" y="3" width="16" height="13" rx="1"/><path d="M8 7h8M8 10h5"/><circle cx="12" cy="18" r="3"/><path d="M10 20l-1 3 3-1.5L15 23l-1-3"/></g></symbol>
+<symbol id="ic-fail" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M9 9l6 6M15 9l-6 6"/></g></symbol>
+<symbol id="ic-talk" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"><path d="M4 5h16v11H8l-4 4V5Z"/><path d="M8 9h8M8 12h5"/></g></symbol>
+<symbol id="ic-stack" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"><path d="M12 3l9 5-9 5-9-5 9-5ZM3 13l9 5 9-5M3 17l9 5 9-5"/></g></symbol>
+<symbol id="ic-doc" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"><path d="M6 3h8l4 4v14H6V3ZM14 3v4h4"/></g></symbol>
+<symbol id="ic-swap" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 8h13l-3-3M20 16H7l3 3"/></g></symbol>
+</defs></svg>
+
+<div class="wrap">
+<nav><a href="#w">Wörter</a><a href="#s">Sätze</a><a href="#c">Chat</a><a href="#t">Text</a><a href="#b">Prüfung</a><a href="#q">Quiz</a></nav>
+<header>
+<span class="kick"><svg width="13" height="13"><use href="#ic-school"/></svg>Wortschatz · Thema 11</span>
+<h1><span class="a">Schule</span> &amp;<br><span class="b">Bildung</span></h1>
+<div class="sub">Школа и образование – уроки, оценки, экзамены, система</div>
+<div class="tags"><span class="tag on">B1</span><span class="tag on">B2</span><span class="tag on">C1</span><span class="tag">45 Wörter</span><span class="tag">22 Wendungen</span><span class="tag t">+ Prüfung</span></div>
+</header>
+<div class="rule"></div>
+<p class="intro">Образование – частая тема для рассказа о себе и для дискуссии (система, реформы, равенство шансов). <b>45 слов + 22 выражения</b>, диалог, текст с переводом и расширенный <b>Prüfungs-Booster</b>: Redemittel, словообразование (<b>Wortbildung</b>), коллокации, пары слов и грамматика (Perfekt для рассказа о прошлом).</p>
+<div class="leg"><span><i class="sw" style="background:var(--der)"></i><span class="art der">der</span></span><span><i class="sw" style="background:var(--die)"></i><span class="art die">die</span></span><span><i class="sw" style="background:var(--das)"></i><span class="art das">das</span></span></div>
+
+<section id="w"><div class="sh"><span class="n">1</span><h2>Wortschatz</h2><span class="ln"></span></div><p class="ssub">45 слов по уровням B1 → C1</p><div id="vocab"></div></section>
+<section id="s"><div class="sh"><span class="n">2</span><h2>Sätze &amp; Wendungen</h2><span class="ln"></span></div><p class="ssub">22 выражения о школе и учёбе</p><div id="phr"></div></section>
+
+<section id="c"><div class="sh"><span class="n">3</span><h2>Chat-Dialog</h2><span class="ln"></span></div><p class="ssub">Лара и Бен перед контрольной по математике</p>
+<div class="chat"><div class="top">Lara &amp; Ben · Vor der Klassenarbeit</div><div class="body">
+<div class="msg l"><span class="who">Lara</span>Morgen schreiben wir die <b>Klassenarbeit</b> in Mathe. Hast du schon den ganzen <b>Stoff</b> wiederholt?</div>
+<div class="msg r"><span class="who">Ben</span>Fast. Die <b>Gleichungen</b> sitzen, aber die Geometrie fällt mir schwer. Ich muss noch <b>pauken</b>.</div>
+<div class="msg l"><span class="who">Lara</span>Sollen wir zusammen <b>lernen</b>? Erklären hilft mir, den <b>Stoff</b> besser zu <b>verstehen</b>.</div>
+<div class="msg r"><span class="who">Ben</span>Gute Idee. Letztes Mal habe ich eine schlechte <b>Note</b> bekommen, weil ich nicht <b>aufgepasst</b> habe.</div>
+<div class="msg l"><span class="who">Lara</span>Mach dir keinen Stress. Hauptsache, du <b>bestehst</b>. Eine Vier ist immer noch besser als <b>durchfallen</b>.</div>
+<div class="msg r"><span class="who">Ben</span>Stimmt. Die <b>Lehrerin</b> sagt auch, dass <b>Mitarbeit</b> im Unterricht in die Note zählt.</div>
+<div class="msg l"><span class="who">Lara</span>Genau. Also <b>Hausaufgaben</b> machen, üben – und morgen konzentriert bleiben. Wir schaffen das!</div>
+<div class="msg r"><span class="who">Ben</span>Danke, dass du mich <b>motivierst</b>. Treffen wir uns um vier in der <b>Bibliothek</b>? 📚</div>
+</div></div></section>
+
+<section id="t"><div class="sh"><span class="n">4</span><h2>Lesetext</h2><span class="ln"></span></div><p class="ssub">Моя школьная пора – текст уровня B2–C1 + перевод</p>
+<div class="read"><h3>Meine Schulzeit</h3>
+<p>An meine <b>Schulzeit</b> denke ich gern zurück. Nach der <b>Grundschule</b> habe ich das <b>Gymnasium</b> besucht und dort viele Jahre die <b>Schulbank</b> gedrückt. Manche <b>Fächer</b> wie Mathe und Physik fielen mir schwer, in Sprachen dagegen war ich richtig gut. Vor jeder <b>Prüfung</b> musste ich viel <b>pauken</b>, denn gute <b>Noten</b> waren mir wichtig. Besonders geprägt haben mich engagierte <b>Lehrkräfte</b>, die uns nicht nur Wissen <b>vermittelt</b>, sondern auch zum <b>selbstständigen</b> Denken angeregt haben. Natürlich gab es auch Druck: Der <b>Leistungsdruck</b> war manchmal hoch, und nicht alle hatten die gleichen <b>Bildungschancen</b>. Trotzdem bin ich überzeugt, dass <b>Bildung</b> der Schlüssel zu einem selbstbestimmten Leben ist. Schließlich habe ich mein <b>Abitur</b> bestanden und damit die <b>Hochschulreife</b> erworben – eine wichtige Voraussetzung für mein <b>Studium</b>.</p>
+<button class="tgl" onclick="this.nextElementSibling.style.display='block';this.style.display='none'">Перевод ↓</button>
+<div class="ru" style="display:none">О своих <b>школьных годах</b> я вспоминаю с удовольствием. После <b>начальной школы</b> я ходила в <b>гимназию</b> и много лет “<b>протирала штаны за партой</b>”. Некоторые <b>предметы</b>, как математика и физика, давались мне трудно, зато в языках я была действительно сильна. Перед каждым <b>экзаменом</b> приходилось много <b>зубрить</b>, ведь хорошие <b>оценки</b> были для меня важны. Особенно повлияли на меня увлечённые <b>учителя</b>, которые не только <b>передавали</b> знания, но и побуждали к <b>самостоятельному</b> мышлению. Конечно, был и стресс: <b>давление результата</b> порой было высоким, и не у всех были равные <b>образовательные шансы</b>. И всё же я убеждена, что <b>образование</b> – ключ к самостоятельной жизни. В итоге я сдала <b>выпускные экзамены (Abitur)</b> и получила <b>право поступления в вуз</b> – важное условие для моей <b>учёбы</b>.</div>
+</div></section>
+
+<section id="b"><div class="sh"><span class="n">5</span><h2>Prüfungs-Booster</h2><span class="ln"></span></div><p class="ssub">Redemittel, словообразование, коллокации и пары</p>
+<div class="booster">
+<div class="bh"><svg><use href="#ic-talk"/></svg>Redemittel · Sprechen &amp; Schreiben</div>
+<div id="red"></div>
+<div class="bh bl"><svg><use href="#ic-stack"/></svg>Wortbildung · корни и производные</div>
+<div class="wb" id="wb"></div>
+<div class="bh rd"><svg><use href="#ic-clock"/></svg>Mini-Grammatik · Perfekt (рассказ о прошлом)</div>
+<div class="gram">
+<p>В разговоре о прошлом используют <b>Perfekt</b>: <span class="o">haben/sein</span> + Partizip II. Большинство глаголов с <b>haben</b>; движение/изменение состояния – с <b>sein</b>.</p>
+<div class="ex">Ich <b>habe</b> viel <b>gelernt</b> und <b>habe</b> das Abitur <b>bestanden</b>. · Nach der Schule <b>bin</b> ich zur Uni <b>gegangen</b>.</div>
+<p>Partizip II: ge-…-t (слабые: <u>gelernt</u>), ge-…-en (сильные: <u>geschrieben</u>); без ge- у глаголов на -ieren (<u>studiert</u>) и с неотделяемой приставкой (<u>bestanden, verstanden</u>).</p>
+</div>
+<div class="bh rd"><svg><use href="#ic-doc"/></svg>Kollokationen · “слово + слово”</div>
+<div class="gram">
+<p><b>eine Prüfung</b> ablegen / bestehen ↔ durchfallen · <b>eine Note</b> bekommen · <b>Hausaufgaben</b> machen · <b>den Unterricht</b> besuchen · <b>am Unterricht</b> teilnehmen · <b>Wissen</b> vermitteln / erwerben · <b>das Abitur</b> machen · <b>eine Klasse</b> wiederholen · <b>Druck</b> ausüben (auf + Akk.).</p>
+</div>
+<div class="bh"><svg><use href="#ic-swap"/></svg>Synonyme &amp; Gegenteile</div>
+<div id="pairs"></div>
+</div></section>
+
+<section id="q"><div class="sh"><span class="n">6</span><h2>Quiz</h2><span class="ln"></span></div><p class="ssub">8 вопросов – уровень B2–C1 – с ответами</p>
+<div class="quiz"><div class="qp"><i id="qbar"></i></div><div id="qbody"><div class="qt" id="qt"></div><div id="qo"></div><div class="exp" id="qe"></div></div>
+<div class="qf"><span class="qs" id="qs">0 / 8</span><button class="qn" id="qn" disabled>Weiter ›</button></div></div></section>
+
+<footer>Wortschatz · Schule &amp; Bildung · B1–C1</footer>
+</div>
+
+<script>
+const vocab=[
+{lvl:1,ic:'school',art:'die',w:'Schule',tr:'шУле',ru:'школа',ex:'Die Schule beginnt um acht Uhr.'},
+{lvl:1,ic:'teacher',art:'der',w:'Lehrer',tr:'лЭрер',ru:'учитель',ex:'Der Lehrer erklärt die Aufgabe.'},
+{lvl:1,ic:'group',art:'der',w:'Schüler',tr:'шЮлер',ru:'ученик',ex:'Die Schüler hören aufmerksam zu.'},
+{lvl:1,ic:'class',art:'die',w:'Klasse',tr:'клАссе',ru:'класс',ex:'In meiner Klasse sind 25 Kinder.'},
+{lvl:1,ic:'book',art:'das',w:'Fach',tr:'фах',ru:'предмет',ex:'Mein Lieblingsfach ist Biologie.'},
+{lvl:1,ic:'board',art:'der',w:'Unterricht',tr:'Унтеррихт',ru:'урок, занятие',ex:'Der Unterricht fällt heute aus.'},
+{lvl:1,ic:'grade',art:'die',w:'Note',tr:'нОте',ru:'оценка',ex:'Ich habe eine gute Note bekommen.'},
+{lvl:1,ic:'test',art:'die',w:'Prüfung',tr:'прЮфунг',ru:'экзамен',ex:'Die Prüfung war ziemlich schwer.'},
+{lvl:1,ic:'write',art:'die',w:'Hausaufgabe',tr:'хАусауфгабе',ru:'домашнее задание',ex:'Mach zuerst deine Hausaufgaben.'},
+{lvl:1,ic:'bag',art:'die',w:'Tafel',tr:'тАфель',ru:'доска',ex:'Der Lehrer schreibt an die Tafel.'},
+{lvl:1,ic:'pencil',art:'der',w:'Stift',tr:'штифт',ru:'ручка, карандаш',ex:'Hast du einen Stift dabei?'},
+{lvl:1,ic:'read',art:'',w:'lernen',tr:'лЭрнен',ru:'учить(ся)',ex:'Ich lerne jeden Tag Deutsch.'},
+{lvl:1,ic:'bulb',art:'',w:'verstehen',tr:'фэрштЭен',ru:'понимать',ex:'Ich verstehe die Aufgabe nicht.'},
+{lvl:1,ic:'write',art:'',w:'üben',tr:'Юбен',ru:'упражняться',ex:'Du musst mehr üben.'},
+{lvl:1,ic:'class',art:'',w:'fragen',tr:'фрАген',ru:'спрашивать',ex:'Frag den Lehrer, wenn du etwas nicht weißt.'},
+{lvl:1,ic:'read',art:'',w:'lesen',tr:'лЕзен',ru:'читать',ex:'Wir lesen einen Text im Unterricht.'},
+{lvl:1,ic:'globe',art:'die',w:'Pause',tr:'пАузе',ru:'перемена',ex:'In der Pause spielen wir draußen.'},
+{lvl:1,ic:'clock',art:'der',w:'Stundenplan',tr:'штУнденплан',ru:'расписание',ex:'Der Stundenplan hängt an der Wand.'},
+{lvl:1,ic:'school',art:'',w:'besuchen',tr:'безУхен',ru:'посещать',ex:'Ich besuche das Gymnasium.'},
+{lvl:1,ic:'calc',art:'die',w:'Mathematik',tr:'математИк',ru:'математика',ex:'Mathematik mag ich nicht so gern.'},
+{lvl:2,ic:'cap',art:'das',w:'Gymnasium',tr:'гимнАзиум',ru:'гимназия',ex:'Das Gymnasium dauert acht Jahre.'},
+{lvl:2,ic:'school',art:'die',w:'Grundschule',tr:'грУндшуле',ru:'начальная школа',ex:'Die Grundschule umfasst vier Klassen.'},
+{lvl:2,ic:'cert',art:'das',w:'Abitur',tr:'абитУр',ru:'аттестат зрелости',ex:'Sie hat ihr Abitur mit 1,2 gemacht.'},
+{lvl:2,ic:'cert',art:'das',w:'Zeugnis',tr:'цОйгнис',ru:'табель, свидетельство',ex:'Das Zeugnis gibt es am Schuljahresende.'},
+{lvl:2,ic:'test',art:'die',w:'Klassenarbeit',tr:'клАссенарбайт',ru:'контрольная работа',ex:'Die Klassenarbeit zählt doppelt.'},
+{lvl:2,ic:'book',art:'der',w:'Stoff',tr:'штоф',ru:'учебный материал',ex:'Wir müssen den ganzen Stoff wiederholen.'},
+{lvl:2,ic:'class',art:'die',w:'Mitarbeit',tr:'мИтарбайт',ru:'работа на уроке',ex:'Die mündliche Mitarbeit zählt zur Note.'},
+{lvl:2,ic:'grade',art:'',w:'bestehen',tr:'бештЭен',ru:'сдать (экзамен)',ex:'Ich hoffe, ich bestehe die Prüfung.'},
+{lvl:2,ic:'fail',art:'',w:'durchfallen',tr:'дУрхфаллен',ru:'провалиться',ex:'Er ist durch die Prüfung gefallen.'},
+{lvl:2,ic:'read',art:'',w:'pauken',tr:'пАукен',ru:'зубрить',ex:'Vor der Prüfung muss ich pauken.'},
+{lvl:2,ic:'teacher',art:'die',w:'Lehrkraft',tr:'лЭркрафт',ru:'преподаватель (нейтр.)',ex:'Die Lehrkräfte sind gut ausgebildet.'},
+{lvl:2,ic:'bulb',art:'',w:'vermitteln',tr:'фэрмИттельн',ru:'передавать (знания)',ex:'Gute Lehrer vermitteln auch Werte.'},
+{lvl:2,ic:'group',art:'',w:'motivieren',tr:'мотивИрен',ru:'мотивировать',ex:'Lob kann Schüler motivieren.'},
+{lvl:2,ic:'book',art:'die',w:'Bibliothek',tr:'библиотЭк',ru:'библиотека',ex:'Ich lerne gern in der Bibliothek.'},
+{lvl:2,ic:'bulb',art:'',w:'selbstständig',tr:'зЭльбстштендих',ru:'самостоятельный',ex:'Schüler sollen selbstständig arbeiten.'},
+{lvl:3,ic:'cap',art:'die',w:'Bildung',tr:'бИльдунг',ru:'образование',ex:'Bildung ist der Schlüssel zum Erfolg.'},
+{lvl:3,ic:'globe',art:'das',w:'Bildungssystem',tr:'бИльдунгсзюстем',ru:'система образования',ex:'Das Bildungssystem wird oft reformiert.'},
+{lvl:3,ic:'grade',art:'der',w:'Leistungsdruck',tr:'лАйстунгсдрук',ru:'давление успеваемости',ex:'Der Leistungsdruck steigt ständig.'},
+{lvl:3,ic:'group',art:'die',w:'Bildungschance',tr:'бИльдунгсшансе',ru:'образовательный шанс',ex:'Nicht alle haben gleiche Bildungschancen.'},
+{lvl:3,ic:'cert',art:'die',w:'Hochschulreife',tr:'хОхшульрайфе',ru:'право поступления в вуз',ex:'Mit dem Abitur erwirbt man die Hochschulreife.'},
+{lvl:3,ic:'bulb',art:'die',w:'Kompetenz',tr:'компетЭнц',ru:'компетенция',ex:'Soziale Kompetenz ist heute gefragt.'},
+{lvl:3,ic:'read',art:'',w:'fördern',tr:'фЁрдерн',ru:'поддерживать, развивать',ex:'Begabte Schüler sollte man fördern.'},
+{lvl:3,ic:'bulb',art:'das',w:'lebenslange Lernen',tr:'',ru:'обучение в течение жизни',ex:'Lebenslanges Lernen wird immer wichtiger.'},
+{lvl:3,ic:'globe',art:'die',w:'Chancengleichheit',tr:'шАнсенгляйххайт',ru:'равенство возможностей',ex:'Chancengleichheit ist ein Bildungsziel.'},
+{lvl:3,ic:'cap',art:'die',w:'Allgemeinbildung',tr:'альгемАйнбильдунг',ru:'общая эрудиция',ex:'Eine breite Allgemeinbildung schadet nie.'}
+];
+const phrases=[
+{de:'zur Schule gehen',tr:'цур шУле гЕен',ru:'ходить в школу'},
+{de:'die Schulbank drücken',tr:'ди шУльбанк дрЮкен',ru:'учиться, “протирать штаны”'},
+{de:'eine Prüfung ablegen',tr:'Айне прЮфунг Аплеген',ru:'сдавать экзамен'},
+{de:'eine Prüfung bestehen',tr:'Айне прЮфунг бештЭен',ru:'сдать экзамен'},
+{de:'durch eine Prüfung fallen',tr:'',ru:'провалить экзамен'},
+{de:'eine gute Note bekommen',tr:'',ru:'получить хорошую оценку'},
+{de:'Hausaufgaben machen',tr:'хАусауфгабен мАхен',ru:'делать домашку'},
+{de:'am Unterricht teilnehmen',tr:'',ru:'участвовать в занятии'},
+{de:'im Unterricht aufpassen',tr:'',ru:'быть внимательным на уроке'},
+{de:'den Stoff wiederholen',tr:'дэн штоф видерхОлен',ru:'повторять материал'},
+{de:'Wissen vermitteln',tr:'вИссен фэрмИттельн',ru:'передавать знания'},
+{de:'Wissen erwerben',tr:'вИссен эрвЭрбен',ru:'приобретать знания'},
+{de:'das Abitur machen',tr:'дас абитУр мАхен',ru:'получать аттестат'},
+{de:'eine Klasse wiederholen',tr:'',ru:'оставаться на второй год'},
+{de:'gute Leistungen erbringen',tr:'',ru:'показывать хорошие результаты'},
+{de:'unter Leistungsdruck stehen',tr:'',ru:'быть под давлением успеваемости'},
+{de:'Schüler fördern',tr:'шЮлер фЁрдерн',ru:'развивать учеников'},
+{de:'sich auf eine Prüfung vorbereiten',tr:'',ru:'готовиться к экзамену'},
+{de:'eine Sprache beherrschen',tr:'',ru:'владеть языком'},
+{de:'Fortschritte machen',tr:'фОртшритте мАхен',ru:'делать успехи'},
+{de:'die Schule abbrechen',tr:'ди шУле Апбрехен',ru:'бросить школу'},
+{de:'einen Abschluss erwerben',tr:'',ru:'получить диплом/аттестат'}
+];
+const redemittel=[
+{de:'In meiner Schulzeit war mein Lieblingsfach …',ru:'В школьные годы мой любимый предмет был …'},
+{de:'Mir fiel … leicht, während … mir schwerfiel.',ru:'Мне легко давалось …, тогда как … было трудно.'},
+{de:'Ein großer Vorteil unseres Bildungssystems ist, dass …',ru:'Большой плюс нашей системы образования в том, что …'},
+{de:'Ich bin der Meinung, dass der Leistungsdruck zu hoch ist.',ru:'Я считаю, что давление успеваемости слишком высокое.'},
+{de:'Man sollte mehr Wert auf selbstständiges Denken legen.',ru:'Стоит больше ценить самостоятельное мышление.'},
+{de:'Auf der einen Seite … , auf der anderen Seite …',ru:'С одной стороны … , с другой стороны …'},
+{de:'Bildung ist meiner Ansicht nach der Schlüssel zu …',ru:'Образование, на мой взгляд, – ключ к …'},
+{de:'Es ist wichtig, allen die gleichen Chancen zu geben.',ru:'Важно дать всем равные шансы.'},
+{de:'Im Vergleich zu früher hat sich die Schule stark verändert.',ru:'По сравнению с прошлым школа сильно изменилась.'},
+{de:'Letztlich kommt es darauf an, wie motiviert man ist.',ru:'В итоге всё зависит от того, насколько ты мотивирован.'}
+];
+const wordbuild=[
+{root:'lernen (учить)',d:'der <b>Lern</b>stoff · <b>lern</b>bereit · das Er<b>lern</b>en · der/die <b>Lern</b>ende · die <b>Lern</b>methode'},
+{root:'die Bildung (образование)',d:'das <b>Bildungs</b>system · die <b>Bildungs</b>chance · die Aus<b>bildung</b> · die Weiter<b>bildung</b> · <b>bildungs</b>fern'},
+{root:'lehren (преподавать)',d:'der <b>Lehr</b>er · die <b>Lehr</b>kraft · der <b>Lehr</b>plan · das <b>Lehr</b>buch · die <b>Lehr</b>e'},
+{root:'prüfen (проверять)',d:'die <b>Prüf</b>ung · der <b>Prüf</b>ling · der <b>Prüf</b>er · über<b>prüf</b>en · die Über<b>prüf</b>ung'},
+{root:'wissen (знать)',d:'das <b>Wissen</b> · die <b>Wissen</b>schaft · <b>wissens</b>wert · der/die <b>Wissen</b>de · der <b>Wissens</b>durst'}
+];
+const pairs=[
+{a:'bestehen',b:'durchfallen',t:'opp',ru:'сдать / провалить'},
+{a:'der Lehrer',b:'der Schüler',t:'opp',ru:'учитель / ученик'},
+{a:'leicht',b:'schwer',t:'opp',ru:'лёгкий / трудный'},
+{a:'die Note',b:'die Zensur',t:'syn',ru:'оценка'},
+{a:'fleißig',b:'faul',t:'opp',ru:'старательный / ленивый'},
+{a:'das Fach',b:'das Unterrichtsfach',t:'syn',ru:'предмет'},
+{a:'mündlich',b:'schriftlich',t:'opp',ru:'устный / письменный'},
+{a:'begabt',b:'unbegabt',t:'opp',ru:'способный / неспособный'},
+{a:'lernen',b:'pauken',t:'syn',ru:'учить / зубрить'}
+];
+const quiz=[
+{q:'“Я сдала экзамен” (Perfekt) –',o:['Ich habe die Prüfung bestanden','Ich bin die Prüfung bestanden','Ich habe die Prüfung bestehen'],a:0,ex:'bestehen с haben + Partizip II “bestanden” (без ge-, неотдел. приставка be-).'},
+{q:'“После школы я пошла в вуз” –',o:['ich habe gegangen','ich bin gegangen','ich war gegangen'],a:1,ex:'gehen – движение → Perfekt с sein: ich bin gegangen.'},
+{q:'Артикль слова „Abitur“ –',o:['der','die','das'],a:2,ex:'das Abitur – средний род.'},
+{q:'Противоположность „bestehen“ –',o:['durchfallen','ablegen','wiederholen'],a:0,ex:'durchfallen – провалить экзамен (антоним bestehen).'},
+{q:'Partizip II глагола „studieren“ –',o:['gestudiert','studiert','studieren'],a:1,ex:'Глаголы на -ieren образуют Partizip II без ge-: studiert.'},
+{q:'„Wissen ___“ – передавать знания –',o:['vermitteln','vermeiden','verlieren'],a:0,ex:'Wissen vermitteln – устойчивая коллокация “передавать знания”.'},
+{q:'Слово „Lehrkraft“ – это –',o:['учебник','преподаватель (нейтр.)','оценка'],a:1,ex:'die Lehrkraft – гендерно-нейтральное обозначение учителя.'},
+{q:'„Chancengleichheit“ означает –',o:['давление','равенство возможностей','расписание'],a:1,ex:'Chancengleichheit = gleiche Chancen für alle.'}
+];
+const vc=document.getElementById('vocab');let cur=0;
+vocab.forEach(v=>{if(v.lvl!==cur){cur=v.lvl;const h=document.createElement('div');h.className='lvl l'+cur;h.textContent=cur===1?'B1 · Grundwortschatz':cur===2?'B2 · Aufbauwortschatz':'C1 · Oberstufe';vc.appendChild(h);}
+const a=v.art?'<span class="art '+v.art+'">'+v.art+'</span> ':'';
+const d=document.createElement('div');d.className='w l'+v.lvl;d.innerHTML='<div class="ic"><svg><use href="#ic-'+v.ic+'"/></svg></div><div class="b"><div class="t">'+a+v.w+'</div><div class="tr">'+v.tr+'</div><div class="ru">'+v.ru+'</div><div class="ex">'+v.ex+'</div></div>';vc.appendChild(d);});
+const pc=document.getElementById('phr');phrases.forEach(p=>{const d=document.createElement('div');d.className='p';d.innerHTML='<div class="de">'+p.de+'</div>'+(p.tr?'<div class="tr">['+p.tr+']</div>':'')+'<div class="ru">'+p.ru+'</div>';pc.appendChild(d);});
+const rc=document.getElementById('red');redemittel.forEach(r=>{const d=document.createElement('div');d.className='red';d.innerHTML='<div class="de">'+r.de+'</div><div class="ru">'+r.ru+'</div>';rc.appendChild(d);});
+const wbc=document.getElementById('wb');wordbuild.forEach(w=>{const d=document.createElement('div');d.className='wbi';d.innerHTML='<div class="root">'+w.root+'</div><div class="deriv">'+w.d+'</div>';wbc.appendChild(d);});
+const prc=document.getElementById('pairs');pairs.forEach(p=>{const d=document.createElement('div');d.className='pair';d.innerHTML='<span class="l">'+p.a+'</span><span class="sym">'+(p.t==='opp'?'≠':'=')+'</span><span class="r">'+p.b+'</span><span class="pru">'+p.ru+'</span>';prc.appendChild(d);});
+let qi=0,sc=0,ans=false;const qt=document.getElementById('qt'),qo=document.getElementById('qo'),qe=document.getElementById('qe'),qbar=document.getElementById('qbar'),qs=document.getElementById('qs'),qn=document.getElementById('qn'),qbody=document.getElementById('qbody');
+function rq(){ans=false;qn.disabled=true;qe.className='exp';const it=quiz[qi];qt.textContent=(qi+1)+'. '+it.q;qo.innerHTML='';qbar.style.width=(qi/quiz.length*100)+'%';it.o.forEach((o,i)=>{const b=document.createElement('button');b.className='opt';b.textContent=o;b.onclick=()=>pick(i,b,it);qo.appendChild(b);});}
+function pick(i,b,it){if(ans)return;ans=true;[...qo.children].forEach((x,j)=>{x.disabled=true;if(j===it.a)x.classList.add('ok');});if(i!==it.a)b.classList.add('no');if(i===it.a)sc++;qs.textContent=sc+' / '+quiz.length;qe.textContent='✔ '+it.ex;qe.className='exp show';qn.disabled=false;}
+qn.onclick=()=>{if(qi<quiz.length-1){qi++;rq();}else{qbar.style.width='100%';const p=Math.round(sc/quiz.length*100);qbody.innerHTML='<div class="qr"><div class="big">'+sc+' / '+quiz.length+'</div><p>'+(p>=80?'Ausgezeichnet!':p>=50?'Gut gemacht!':'Weiter üben!')+' ('+p+'%)</p></div>';qn.textContent='Neu';qn.onclick=()=>location.reload();}};
+rq();
+</script>
+</body></html>

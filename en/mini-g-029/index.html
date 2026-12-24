@@ -1,0 +1,836 @@
+<!DOCTYPE html><html lang="en"><head>
+<script src="conf.js"></script>
+<script src="../app-kit/shim.min.js"></script>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>German modal verbs - Stellas</title>
+    <link href="../app-kit/fonts/2832c0ff63.css" rel="stylesheet">
+    <link rel="stylesheet" href="../app-kit/fa/css/all.min.css">
+    <style>
+/* 
+    APPLE LIQUID GLASS THEME 
+    - Dark Mode Base
+    - Glassmorphism (Backdrop Blur)
+    - Mesh Gradients
+    - Inter Font (San Francisco Proxy)
+*/
+
+:root {
+    --glass-bg: rgba(255, 255, 255, 0.05);
+    --glass-border: rgba(255, 255, 255, 0.1);
+    --glass-highlight: rgba(255, 255, 255, 0.2);
+    --text-primary: #ffffff;
+    --text-secondary: rgba(255, 255, 255, 0.7);
+    --accent-blue: #2997ff;
+    --accent-purple: #bf5af2;
+    --accent-green: #30d158;
+    --danger: #ff453a;
+}
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    background-color: #000;
+    /* Static animated background effect */
+    background: radial-gradient(circle at 10% 20%, rgb(31, 23, 56) 0%, rgb(0, 0, 0) 90%);
+    font-family: 'Inter', sans-serif;
+    color: var(--text-primary);
+    margin: 0;
+    padding: 20px 0;
+    display: grid;
+    place-items: center;
+    gap: 40px;
+    min-height: 100vh;
+}
+
+/* Floating Orb Animations for "Liquid" feel */
+.orb {
+    position: absolute;
+    border-radius: 50%;
+    filter: blur(80px);
+    z-index: 0;
+    animation: float 10s infinite ease-in-out;
+    opacity: 0.6;
+}
+
+.orb-1 {
+    width: 400px;
+    height: 400px;
+    background: var(--accent-blue);
+    top: -100px;
+    left: -100px;
+    animation-delay: 0s;
+}
+
+.orb-2 {
+    width: 300px;
+    height: 300px;
+    background: var(--accent-purple);
+    bottom: -50px;
+    right: -50px;
+    animation-delay: -5s;
+}
+
+@keyframes float {
+    0% { transform: translate(0, 0); }
+    50% { transform: translate(30px, 50px); }
+    100% { transform: translate(0, 0); }
+}
+
+.slide-container {
+    width: 1280px;
+    height: 720px;
+    position: relative;
+    overflow: hidden;
+    border-radius: 24px;
+    /* The Glass Container */
+    background: rgba(20, 20, 20, 0.6);
+    backdrop-filter: blur(40px);
+    -webkit-backdrop-filter: blur(40px);
+    border: 1px solid var(--glass-border);
+    box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.5);
+    display: flex;
+    flex-direction: column;
+    padding: 60px;
+}
+
+/* Typography */
+h1, h2, h3 {
+    font-weight: 600;
+    margin: 0;
+    letter-spacing: -0.02em;
+}
+
+h1 { font-size: 72px; background: linear-gradient(135deg, #fff 0%, #a5b4fc 100%); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
+h2 { font-size: 48px; margin-bottom: 40px; }
+h3 { font-size: 28px; color: var(--text-primary); margin-bottom: 10px; }
+p, li, td, th { font-size: 20px; line-height: 1.6; color: var(--text-secondary); }
+
+/* UI Elements */
+.glass-card {
+    background: var(--glass-bg);
+    border: 1px solid var(--glass-border);
+    border-radius: 16px;
+    padding: 30px;
+    transition: transform 0.3s ease, background 0.3s ease;
+}
+
+.glass-card:hover {
+    background: var(--glass-highlight);
+    transform: translateY(-5px);
+}
+
+.btn-audio {
+    background: rgba(255,255,255,0.1);
+    border: none;
+    border-radius: 50%;
+    width: 32px;
+    height: 32px;
+    color: var(--accent-blue);
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    margin-left: 10px;
+    transition: all 0.2s;
+}
+
+.btn-audio:hover {
+    background: var(--accent-blue);
+    color: white;
+    transform: scale(1.1);
+}
+
+.tag {
+    display: inline-block;
+    padding: 4px 12px;
+    border-radius: 100px;
+    font-size: 14px;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    margin-bottom: 10px;
+}
+
+.tag.blue { background: rgba(41, 151, 255, 0.2); color: var(--accent-blue); border: 1px solid rgba(41, 151, 255, 0.3); }
+.tag.purple { background: rgba(191, 90, 242, 0.2); color: var(--accent-purple); border: 1px solid rgba(191, 90, 242, 0.3); }
+.tag.green { background: rgba(48, 209, 88, 0.2); color: var(--accent-green); border: 1px solid rgba(48, 209, 88, 0.3); }
+
+/* Layout Utilities */
+.content-area {
+    flex-grow: 1;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+}
+
+.grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 40px; }
+.grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 30px; }
+.grid-4 { display: grid; grid-template-columns: repeat(4, 1fr); gap: 20px; }
+
+/* Specific Slide Styles */
+.title-slide { text-align: center; align-items: center; justify-content: center; }
+.title-slide img { width: 100%; height: 100%; object-fit: cover; position: absolute; top:0; left:0; z-index: -1; opacity: 0.4; mix-blend-mode: screen; }
+
+/* Table Styles */
+table { width: 100%; border-collapse: separate; border-spacing: 0 10px; }
+th { text-align: left; color: var(--text-secondary); font-weight: 500; padding: 15px; }
+td { background: var(--glass-bg); padding: 20px; color: white; border-top: 1px solid var(--glass-border); border-bottom: 1px solid var(--glass-border); }
+td:first-child { border-top-left-radius: 12px; border-bottom-left-radius: 12px; border-left: 1px solid var(--glass-border); font-weight: 600; color: var(--accent-blue); }
+td:last-child { border-top-right-radius: 12px; border-bottom-right-radius: 12px; border-right: 1px solid var(--glass-border); }
+
+/* Exercise Styles */
+.exercise-option {
+    display: flex;
+    align-items: center;
+    background: var(--glass-bg);
+    padding: 20px;
+    border-radius: 12px;
+    border: 1px solid var(--glass-border);
+    margin-bottom: 15px;
+    cursor: pointer;
+    transition: all 0.2s;
+}
+.exercise-option:hover { background: var(--glass-highlight); border-color: var(--accent-blue); }
+.exercise-option.correct { border-color: var(--accent-green); background: rgba(48, 209, 88, 0.1); }
+.exercise-option .circle {
+    width: 24px; height: 24px; border-radius: 50%; border: 2px solid var(--text-secondary); margin-right: 15px;
+}
+.exercise-option:hover .circle { border-color: var(--accent-blue); }
+
+.german-word { font-weight: 600; color: #fff; }
+
+</style>
+<style>
+  :where(.slide-attributions) {
+    padding: 60px;
+  }
+  .attribution-list {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+  }
+  .attribution-list__item {
+    align-items: center;
+    border-bottom: 1px solid #757575;
+    display: grid;
+    gap: 25px;
+    grid-template-columns: 90px 1fr;
+    padding: 15px 0;
+    margin: 0 !important;
+  }
+  .attribution-list__item::before {
+    display: none;
+  }
+  .attribution-list__item::after {
+    display: none;
+  }
+  .attribution-list__item:last-child {
+    border-bottom: none;
+  }
+  .attribution-list__item .attribution__thumbnail {
+    height: 50px;
+    width: 90px;
+  }
+  .attribution__thumbnail .attribution__thumbnail__image {
+    border-radius: 8px;
+    height: 100%;
+    object-fit: cover;
+    width: 100%;
+  }
+  .attribution__details {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+  }
+  .attribution__details .attribution__raw-url {
+    color: inherit;
+    font-size: 13px;
+    margin: 0;
+    word-break: break-all;
+  }
+  .attribution__details .attribution__title {
+    color: inherit;
+    font-size: 16px;
+    margin: 0;
+  }
+  .attribution__details .attribution__title > .attribution__link {
+    color: #4f46e5;
+    text-decoration: none;
+  }
+</style><style>
+  /* The container that fills available space. It's the positioning context. */
+  #slideshow-holder {
+      position: relative;
+      flex-grow: 1; /* Replaces flex-grow Tailwind class for clarity */
+      width: 100%;
+      padding: 1rem; /* Replaces p-4 Tailwind class */
+  }
+
+  /* The element that is scaled and centered. */
+  #slideshow-wrapper {
+      width: 1280px;
+      height: 720px;
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform-origin: center;
+      transform: translate(-50%, -50%) scale(var(--scale-factor, 1));
+      transition: transform 0.3s ease-in-out;
+      /* Visual styles moved here from the holder */
+      border-radius: 0.5rem;
+      box-shadow: 0 25px 50px -12px rgb(0 0 0 / 0.25);
+      overflow: hidden;
+  }
+
+  /* Update slide container styles */
+  .slide-container {
+        width: 100%;
+        height: 100%;
+        overflow: hidden;
+        position: absolute;
+        top: 0;
+        left: 0;
+        opacity: 0;
+        pointer-events: none;
+        transition: opacity 0.5s ease-in-out;
+    }
+
+  /* Make the active slide visible */
+  .slide-container.active {
+      opacity: 1;
+      pointer-events: auto;
+  }
+</style><link rel="stylesheet" href="app.css"></head>
+<body class="bg-gray-100 dark:bg-gray-900 flex flex-col h-screen transition-colors duration-300">
+
+<!-- SLIDE 1: Title Slide -->
+
+
+<!-- SLIDE 2: Concept Overview -->
+
+
+<!-- SLIDE 3: The 7 Verbs List -->
+
+
+<!-- SLIDE 4: Grammar Rules Intro -->
+
+
+<!-- SLIDE 5: Conjugation Table 1 (Dürfen & Können) -->
+
+
+<!-- SLIDE 6: Conjugation Table 2 (Müssen, Sollen, Wollen) -->
+
+
+<!-- SLIDE 7: Sentence Structure -->
+
+
+<!-- SLIDE 8: Wollen vs Möchten -->
+
+
+<!-- SLIDE 9: Exercise 1 -->
+
+
+<!-- SLIDE 10: Exercise 2 -->
+
+
+<!-- SLIDE 11: Summary -->
+
+
+<!-- SLIDE 12: Q&A -->
+
+
+
+
+<button id="theme-toggle" class="absolute top-4 right-4 bg-white/50 dark:bg-gray-800/50 backdrop-blur-sm p-2 rounded-full shadow-md text-gray-700 dark:text-gray-300 hover:text-black dark:hover:text-white transition-all duration-300 z-20 border-none leading-[0] cursor-pointer">
+    <svg id="theme-toggle-dark-icon" class="w-5 h-5 hidden" fill="currentColor" viewBox="0 0 20 20"><path d="M17.293 13.293A8 8 0 016.707 2.707a8.001 8.001 0 1010.586 10.586z"></path></svg>
+    <svg id="theme-toggle-light-icon" class="w-5 h-5 hidden" fill="currentColor" viewBox="0 -960 960 960"><path d="M480-280q-83 0-141.5-58.5T280-480q0-83 58.5-141.5T480-680q83 0 141.5 58.5T680-480q0 83-58.5 141.5T480-280ZM200-440H40v-80h160v80Zm720 0H760v-80h160v80ZM440-760v-160h80v160h-80Zm0 720v-160h80v160h-80ZM256-650l-101-97 57-59 96 100-52 56Zm492 496-97-101 53-55 101 97-57 59Zm-98-550 97-101 59 57-100 96-56-52ZM154-212l101-97 55 53-97 101-59-57Z"></path></svg>
+</button>
+
+<div id="nav-controls" class="relative flex-shrink-0 w-full flex justify-center items-center p-4">
+    <span id="slide-counter" class="absolute left-4 top-1/2 -translate-y-1/2 text-sm font-medium text-gray-600 dark:text-gray-400 font-sans"></span>
+    <div class="flex items-center space-x-2">
+        <button id="prev-slide" class="bg-white dark:bg-gray-800 hover:bg-gray-100 dark:hover:bg-gray-700 text-gray-700 dark:text-gray-300 p-2 rounded-md transition-colors duration-300 disabled:opacity-50 disabled:cursor-not-allowed shadow-md border-none leading-[0] cursor-pointer">
+            <svg class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M15 19l-7-7 7-7"></path></svg>
+        </button>
+        <button id="next-slide" class="bg-white dark:bg-gray-800 hover:bg-gray-100 dark:hover:bg-gray-700 text-gray-700 dark:text-gray-300 p-2 rounded-md transition-colors duration-300 disabled:opacity-50 disabled:cursor-not-allowed shadow-md border-none leading-[0] cursor-pointer">
+            <svg class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7"></path></svg>
+        </button>
+    </div>
+</div>
+
+<div id="slideshow-holder"><div id="slideshow-wrapper"><div class="slide-container title-slide" id="slide1">
+    <div class="orb orb-1"></div>
+    <div class="orb orb-2"></div>
+    <div style="z-index: 2; position: relative;">
+        <div class="tag blue">Stellas Online Courses</div>
+        <h1>Deutsche<br>Modalverben</h1>
+        <p style="font-size: 24px; margin-top: 20px; opacity: 0.8;">Interactive guide (version 2.0)</p>
+        <div style="margin-top: 40px;">
+            <i class="fa-solid fa-circle-play" style="font-size: 64px; color: rgba(255,255,255,0.8); cursor: pointer; backdrop-filter: blur(10px);"></i>
+        </div>
+    </div>
+    <img alt="Abstract Fluid Glass" src="img/93a7312499.webp">
+</div><div class="slide-container" id="slide2">
+    <div class="orb orb-1" style="top: -200px; left: 50%;"></div>
+    <h2 class="slide-title">What are modal verbs?</h2>
+    <div class="content-area">
+        <div class="grid-2">
+            <div class="glass-card">
+                <i class="fa-solid fa-shapes" style="font-size: 40px; color: var(--accent-purple); margin-bottom: 20px;"></i>
+                <h3>Your attitude to the action</h3>
+                <p>They don't describe the action itself. They show how you relate to it: a wish, an ability, a duty or a permission.</p>
+            </div>
+            <div class="glass-card">
+                <i class="fa-solid fa-layer-group" style="font-size: 40px; color: var(--accent-blue); margin-bottom: 20px;"></i>
+                <h3>The Magnificent Seven</h3>
+                <p>German has just <b>7</b> main modal verbs. Learn them and you can say complex things in simple words.</p>
+            </div>
+        </div>
+    </div>
+</div><div class="slide-container" id="slide3">
+    <h2 class="slide-title">7 verbs</h2>
+    <div class="content-area">
+        <div class="grid-4" style="gap: 15px;">
+            <div class="glass-card" style="text-align: center;">
+                <div class="tag blue">Permission</div>
+                <h3>Dürfen</h3>
+                <p>May (be allowed to)</p>
+            </div>
+            <div class="glass-card" style="text-align: center;">
+                <div class="tag blue">Ability</div>
+                <h3>Können</h3>
+                <p>Can / be able to</p>
+            </div>
+            <div class="glass-card" style="text-align: center;">
+                <div class="tag purple">Obligation</div>
+                <h3>Müssen</h3>
+                <p>Must / have to</p>
+            </div>
+            <div class="glass-card" style="text-align: center;">
+                <div class="tag purple">Order</div>
+                <h3>Sollen</h3>
+                <p>Be supposed to</p>
+            </div>
+        </div>
+        <div class="grid-3" style="margin-top: 20px;">
+            <div class="glass-card" style="text-align: center;">
+                <div class="tag green">Desire</div>
+                <h3>Wollen</h3>
+                <p>Want (firmly)</p>
+            </div>
+             <div class="glass-card" style="text-align: center;">
+                <div class="tag green">Politeness</div>
+                <h3>Möchten</h3>
+                <p>Would like</p>
+            </div>
+             <div class="glass-card" style="text-align: center;">
+                <div class="tag green">Liking</div>
+                <h3>Mögen</h3>
+                <p>Like</p>
+            </div>
+        </div>
+    </div>
+</div><div class="slide-container title-slide" id="slide4">
+    <div style="z-index: 2;">
+        <div class="tag purple">Grammar</div>
+        <h2 style="font-size: 60px; margin-bottom: 20px;">Golden rules</h2>
+        <p style="max-width: 600px; margin: 0 auto;">Modal verbs don't conjugate like regular ones. Remember these features.</p>
+    </div>
+    <div class="orb orb-2" style="width: 600px; height: 600px; opacity: 0.3;"></div>
+</div><div class="slide-container" id="slide5">
+    <h2 class="slide-title">Ability and permission</h2>
+    <div class="content-area">
+        <div class="glass-card">
+            <table>
+                <thead>
+                    <tr>
+                        <th>Person</th>
+                        <th>Dürfen (may) <button class="btn-audio"><i class="fa-solid fa-volume-high"></i></button></th>
+                        <th>Können (can) <button class="btn-audio"><i class="fa-solid fa-volume-high"></i></button></th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>ich</td>
+                        <td>darf <span class="tag blue" style="font-size: 10px; margin:0; padding: 2px 6px;">stem</span></td>
+                        <td>kann <span class="tag blue" style="font-size: 10px; margin:0; padding: 2px 6px;">stem</span></td>
+                    </tr>
+                    <tr>
+                        <td>du</td>
+                        <td>darfst</td>
+                        <td>kannst</td>
+                    </tr>
+                    <tr>
+                        <td>er/sie/es</td>
+                        <td>darf <span class="tag blue" style="font-size: 10px; margin:0; padding: 2px 6px;">= ich</span></td>
+                        <td>kann <span class="tag blue" style="font-size: 10px; margin:0; padding: 2px 6px;">= ich</span></td>
+                    </tr>
+                    <tr>
+                        <td>wir</td>
+                        <td>dürfen</td>
+                        <td>können</td>
+                    </tr>
+                    <tr>
+                        <td>ihr</td>
+                        <td>dürft</td>
+                        <td>könnt</td>
+                    </tr>
+                    <tr>
+                        <td>Sie/sie</td>
+                        <td>dürfen</td>
+                        <td>können</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+        <p style="margin-top: 15px; font-size: 16px; opacity: 0.6;"><i class="fa-solid fa-info-circle"></i> Notice how the stem vowel changes in the singular.</p>
+    </div>
+</div><div class="slide-container" id="slide6">
+    <h2 class="slide-title">Duty and desire</h2>
+    <div class="content-area">
+         <div class="glass-card">
+            <table>
+                <thead>
+                    <tr>
+                        <th>Person</th>
+                        <th>Müssen</th>
+                        <th>Sollen</th>
+                        <th>Wollen</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>ich</td>
+                        <td style="color: var(--accent-purple);">muss</td>
+                        <td style="color: var(--accent-purple);">soll</td>
+                        <td style="color: var(--accent-green);">will</td>
+                    </tr>
+                    <tr>
+                        <td>er/sie/es</td>
+                        <td style="color: var(--accent-purple);">muss</td>
+                        <td style="color: var(--accent-purple);">soll</td>
+                        <td style="color: var(--accent-green);">will</td>
+                    </tr>
+                    <tr>
+                        <td>wir</td>
+                        <td>müssen</td>
+                        <td>sollen</td>
+                        <td>wollen</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+        <div class="grid-2" style="margin-top: 30px;">
+             <div class="glass-card" style="padding: 15px;">
+                <h4 style="margin: 0 0 5px 0; color: var(--accent-green);">Möchten (would like)</h4>
+                <p style="font-size: 16px; margin: 0;">ich möchte, du möchtest, er möchte...</p>
+             </div>
+             <div class="glass-card" style="padding: 15px;">
+                <h4 style="margin: 0 0 5px 0; color: var(--accent-green);">Mögen (to like)</h4>
+                <p style="font-size: 16px; margin: 0;">ich mag, du magst, er mag...</p>
+             </div>
+        </div>
+    </div>
+</div><div class="slide-container bleed-image-layout" id="slide7">
+    <div class="content-container">
+        <h2 class="slide-title">Word order</h2>
+        <div class="content-area">
+            <div class="glass-card" style="border-left: 4px solid var(--accent-blue);">
+                <h3 style="color: var(--accent-blue);">The golden rule</h3>
+                <p>The modal verb takes <b>2nd place</b> and is conjugated.</p>
+                <p>The main verb goes to the very <b>end</b> as an infinitive.</p>
+            </div>
+            <div style="margin-top: 30px;">
+                <p style="font-family: monospace; font-size: 24px; background: rgba(0,0,0,0.3); padding: 15px; border-radius: 8px;">
+                    Ich <span style="color: var(--accent-blue);">muss</span> heute viel <span style="color: var(--accent-green);">arbeiten</span>.
+                </p>
+                <p style="font-size: 16px; margin-top: 10px;">I have to work a lot today.</p>
+            </div>
+        </div>
+    </div>
+    <div class="image-container">
+        <img class="bleed-image-side" alt="Abstract Structure" src="data:image/gif;base64,R0lGODlhAQABAAAAACw=">
+    </div>
+</div><div class="slide-container" id="slide8">
+    <h2 class="slide-title">What's the difference?</h2>
+    <div class="content-area">
+        <div class="two-column tiled">
+            <div class="glass-card" style="background: rgba(48, 209, 88, 0.05);">
+                <h3 style="color: var(--accent-green);">Wollen</h3>
+                <p style="font-size: 18px; margin-bottom: 20px;">&#34;I want it!&#34; (Blunt)</p>
+                <hr style="border: 0; border-top: 1px solid var(--glass-border); margin: 20px 0;">
+                <p class="german-word">Ich will ein Auto kaufen.</p>
+                <p>I want to buy a car.</p>
+                <button class="btn-audio" style="margin-top: 10px;"><i class="fa-solid fa-volume-high"></i></button>
+            </div>
+            <div class="glass-card" style="background: rgba(41, 151, 255, 0.05);">
+                <h3 style="color: var(--accent-blue);">Möchten</h3>
+                <p style="font-size: 18px; margin-bottom: 20px;">&#34;I'd like...&#34; (Polite)</p>
+                <hr style="border: 0; border-top: 1px solid var(--glass-border); margin: 20px 0;">
+                <p class="german-word">Ich möchte ein Auto kaufen.</p>
+                <p>I'd like to buy a car.</p>
+                <button class="btn-audio" style="margin-top: 10px;"><i class="fa-solid fa-volume-high"></i></button>
+            </div>
+        </div>
+    </div>
+</div><div class="slide-container" id="slide9">
+    <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 40px;">
+        <h2 class="slide-title" style="margin: 0;">Exercise 1</h2>
+        <div class="tag purple">Fill in the word</div>
+    </div>
+    
+    <div class="content-area">
+        <div class="glass-card" style="text-align: center; margin-bottom: 40px;">
+            <p style="font-size: 32px; font-weight: 500;">
+                Ich ______ ins Kino gehen.
+            </p>
+            <p style="opacity: 0.6;">(Permission)</p>
+        </div>
+
+        <div class="grid-2">
+            <div class="exercise-option">
+                <div class="circle"></div>
+                <span class="german-word">muss</span>
+            </div>
+            <div class="exercise-option correct">
+                <div class="circle"><i class="fa-solid fa-check" style="font-size: 14px; display: block; margin: 3px auto;"></i></div>
+                <span class="german-word">darf</span>
+            </div>
+            <div class="exercise-option">
+                <div class="circle"></div>
+                <span class="german-word">kann</span>
+            </div>
+            <div class="exercise-option">
+                <div class="circle"></div>
+                <span class="german-word">will</span>
+            </div>
+        </div>
+    </div>
+</div><div class="slide-container" id="slide10">
+    <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 40px;">
+        <h2 class="slide-title" style="margin: 0;">Exercise 2</h2>
+        <div class="tag blue">Translation</div>
+    </div>
+    
+    <div class="content-area">
+        <div class="glass-card" style="text-align: center; margin-bottom: 40px;">
+            <p style="font-size: 32px; font-weight: 500;">
+                Paul knows how to play the guitar.
+            </p>
+        </div>
+
+        <div class="exercise-option">
+            <div class="circle"></div>
+            <span class="german-word">Paul muss Gitarre spielen.</span>
+        </div>
+        <div class="exercise-option correct">
+            <div class="circle"><i class="fa-solid fa-check" style="font-size: 14px; display: block; margin: 3px auto;"></i></div>
+            <span class="german-word">Paul kann Gitarre spielen.</span>
+        </div>
+        <div class="exercise-option">
+            <div class="circle"></div>
+            <span class="german-word">Paul darf Gitarre spielen.</span>
+        </div>
+    </div>
+</div><div class="slide-container bleed-image-layout" id="slide11">
+    <div class="content-container">
+        <h2 class="slide-title">Lesson summary</h2>
+        <div class="content-area">
+            <ul style="list-style: none; padding: 0;">
+                <li style="margin-bottom: 20px; display: flex; align-items: center;">
+                    <i class="fa-solid fa-check-circle" style="color: var(--accent-green); margin-right: 15px;"></i> German has 7 modal verbs.
+                </li>
+                <li style="margin-bottom: 20px; display: flex; align-items: center;">
+                    <i class="fa-solid fa-check-circle" style="color: var(--accent-green); margin-right: 15px;"></i> The 1st and 3rd person singular are the same (ich = er), like I can, he can.
+                </li>
+                <li style="margin-bottom: 20px; display: flex; align-items: center;">
+                    <i class="fa-solid fa-check-circle" style="color: var(--accent-green); margin-right: 15px;"></i> The stem vowel changes in the singular (except sollen).
+                </li>
+                 <li style="margin-bottom: 20px; display: flex; align-items: center;">
+                    <i class="fa-solid fa-check-circle" style="color: var(--accent-green); margin-right: 15px;"></i> The main verb goes at the end of the sentence (Infinitiv).
+                </li>
+            </ul>
+        </div>
+    </div>
+    <div class="image-container">
+        <img class="bleed-image-side" alt="Workspace Aesthetic" src="img/4ec21e3d69.webp">
+    </div>
+</div><div class="slide-container" id="slide12">
+    <div class="qa-layout">
+        <div class="orb orb-1" style="width: 200px; height: 200px; top: 20%; left: 40%;"></div>
+        <h2 style="font-size: 80px; margin-bottom: 20px; background: linear-gradient(135deg, #fff 0%, #a5b4fc 100%); -webkit-background-clip: text; -webkit-text-fill-color: transparent;">Fragen?</h2>
+        <p style="font-size: 24px;">Thanks for your attention!</p>
+        <div data-cut="1" class="contact-info">
+            <div class="glass-card" style="display: inline-block; padding: 15px 30px; margin-top: 40px;">
+                stellas.com | @stellas_deutsch
+            </div>
+        </div>
+    </div>
+</div></div></div><script>
+/**
+ * Fetches an image blob using a method that attempts to bypass CORS issues
+ * by adding 'alr=yes' to the URL and following redirects.
+ */
+async function fetchFifeImageBlobUsingAlr(urlString) {
+  if (urlString.startsWith('blob:') || urlString.startsWith('data:')) {
+      throw new Error('Input URL is already a blob or data URL.');
+  }
+  let url = new URL(urlString, window.location.href);
+  url.searchParams.set('alr', 'yes');
+  for (let i = 0; i < 5; i++) {
+      const response = await fetch(url.toString(), { credentials: 'include' });
+      if (!response.ok) throw new Error(`Fetch received not OK response: ${response.status}`);
+      if (!response.headers.get('content-type')?.startsWith('text/plain')) {
+          const blob = await response.blob();
+          if (blob.size > 0 && blob.type.startsWith('image/')) return blob;
+          // This will now correctly throw an error for non-image types like fonts.
+          else throw new Error('Fetched blob is not a valid image.');
+      }
+      url = new URL(await response.text());
+  }
+  throw new Error('Exceeded maximum number of redirects.');
+}
+
+async function updateImageSourcesUsingAlr() {
+  // Get all img elements on the page.
+  const allImages = Array.from(document.querySelectorAll('img'));
+
+  // Use Promise.all to handle all updates concurrently for better performance.
+  await Promise.all(allImages.map(async (img) => {
+    // Only proceed if the img tag has a valid 'src' attribute with a
+    // googleusercontent URL.
+    if (img.src && img.src.includes('googleusercontent')) {
+      try {
+        const blob = await fetchFifeImageBlobUsingAlr(img.src);
+        // Create a new URL from the Blob and set it as the image's source.
+        img.src = URL.createObjectURL(blob);
+      } catch (error) {
+        // Do nothing.
+      }
+    }
+  }));
+}
+
+async function updateBackgroundImagesUsingAlr() {
+  // Find all elements with a googleusercontent background image.
+  const elementsToProcess = document.querySelectorAll('[style*="googleusercontent"]');
+  const urlRegex = /url\((['"]?)(https?:\/\/.*?googleusercontent.*?)\1\)/;
+
+  if (elementsToProcess.length > 0) {
+
+      const promises = Array.from(elementsToProcess).map(element => {
+          return new Promise(async (resolve) => {
+              const style = element.style.backgroundImage;
+              const match = style.match(urlRegex);
+
+              if (match && match[2]) {
+                  const originalUrl = match[2];
+                  try {
+                      const blob = await fetchFifeImageBlobUsingAlr(originalUrl);
+                      const blobUrl = URL.createObjectURL(blob);
+
+                      // Directly update the element's style property.
+                      const newBackgroundImage = style.replace(originalUrl, blobUrl);
+                      element.style.backgroundImage = newBackgroundImage;
+                  } catch (error) {
+                      // Do nothing.
+                  }
+              }
+              resolve();
+          });
+      });
+
+      // Wait for all images to be processed.
+      await Promise.all(promises);
+  }
+}
+
+document.addEventListener('DOMContentLoaded', async function() {
+    await Promise.all([
+      updateImageSourcesUsingAlr(),
+      updateBackgroundImagesUsingAlr()
+    ]);
+    initializeSlideshowUI();
+});
+
+// --- SLIDESHOW LOGIC ---
+function initializeSlideshowUI() {
+    const slides = document.querySelectorAll('.slide-container');
+    const prevButton = document.getElementById('prev-slide');
+    const nextButton = document.getElementById('next-slide');
+    const slideCounter = document.getElementById('slide-counter');
+    let currentSlide = 0;
+
+    function updateUI() {
+        slides.forEach((slide, index) => {
+            slide.classList.toggle('active', index === currentSlide);
+        });
+        prevButton.disabled = currentSlide === 0;
+        nextButton.disabled = currentSlide === slides.length - 1;
+        slideCounter.textContent = `Slide ${currentSlide + 1} of ${slides.length}`;
+    }
+
+    function showNextSlide() {
+        if (currentSlide < slides.length - 1) {
+            currentSlide++;
+            updateUI();
+        }
+    }
+
+    function showPrevSlide() {
+        if (currentSlide > 0) {
+            currentSlide--;
+            updateUI();
+        }
+    }
+
+    nextButton.addEventListener('click', showNextSlide);
+    prevButton.addEventListener('click', showPrevSlide);
+    document.addEventListener('keydown', (e) => {
+        if (e.key === 'ArrowRight') showNextSlide();
+        else if (e.key === 'ArrowLeft') showPrevSlide();
+    });
+
+    const themeToggleBtn = document.getElementById('theme-toggle');
+    const darkIcon = document.getElementById('theme-toggle-dark-icon');
+    const lightIcon = document.getElementById('theme-toggle-light-icon');
+    const htmlEl = document.documentElement;
+
+    function setTheme(isDark) {
+        htmlEl.classList.toggle('dark', isDark);
+        darkIcon.classList.toggle('hidden', isDark);
+        lightIcon.classList.toggle('hidden', !isDark);
+        localStorage.setItem('color-theme', isDark ? 'dark' : 'light');
+    }
+    const isDarkMode = localStorage.getItem('color-theme') === 'dark' || (!('color-theme' in localStorage) && window.matchMedia('(prefers-color-scheme: dark)').matches);
+    setTheme(isDarkMode);
+    themeToggleBtn.addEventListener('click', () => setTheme(!htmlEl.classList.contains('dark')));
+
+    function updateScale() {
+        const baseWidth = 1280;
+        const baseHeight = 720;
+        const slideshowWrapper = document.getElementById('slideshow-wrapper');
+        const slideshowHolder = document.getElementById('slideshow-holder');
+
+        // The available space is the dimensions of the holder div.
+        const availableWidth = slideshowHolder.clientWidth;
+        const availableHeight = slideshowHolder.clientHeight;
+
+        // Calculate the scale ratio based on both width and height
+        const scaleX = availableWidth / baseWidth;
+        const scaleY = availableHeight / baseHeight;
+
+        // Use the smaller of the two ratios to ensure it fits
+        const finalScale = Math.min(scaleX, scaleY);
+
+        slideshowWrapper.style.setProperty('--scale-factor', finalScale);
+    }
+
+    updateUI();
+    updateScale();
+    window.addEventListener('resize', updateScale);
+}
+</script></body></html>

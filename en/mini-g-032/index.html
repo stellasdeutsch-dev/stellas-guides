@@ -1,0 +1,530 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<script src="conf.js"></script>
+<script src="../app-kit/shim.min.js"></script>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Stellas Deutsch 2026 | Guide</title>
+    <style>
+        :root {
+            --glass-bg: rgba(255, 255, 255, 0.15);
+            --glass-border: rgba(255, 255, 255, 0.2);
+            --glass-shadow: 0 8px 32px 0 rgba(31, 38, 135, 0.37);
+            --accent-color: #007AFF; /* Apple Blue */
+            --text-main: #ffffff;
+            --text-secondary: #e0e0e0;
+            --success: #34c759;
+            --error: #ff3b30;
+        }
+
+        body {
+            margin: 0;
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+            background: linear-gradient(135deg, #1a1a2e, #16213e, #0f3460);
+            background-size: 400% 400%;
+            animation: gradientBG 15s ease infinite;
+            color: var(--text-main);
+            min-height: 100vh;
+            overflow-x: hidden;
+        }
+
+        @keyframes gradientBG {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+
+        /* Floating Blobs for Glass Effect */
+        .blob {
+            position: absolute;
+            filter: blur(80px);
+            z-index: -1;
+            opacity: 0.6;
+            animation: float 10s infinite alternate;
+        }
+        .blob-1 { top: 10%; left: 10%; width: 300px; height: 300px; background: #ff2a6d; border-radius: 40% 60% 70% 30%; }
+        .blob-2 { bottom: 20%; right: 10%; width: 350px; height: 350px; background: #05d5ff; border-radius: 60% 40% 30% 70%; }
+        .blob-3 { top: 40%; left: 40%; width: 250px; height: 250px; background: #d605ff; border-radius: 30% 70% 70% 30%; }
+
+        @keyframes float {
+            0% { transform: translate(0, 0) rotate(0deg); }
+            100% { transform: translate(30px, 50px) rotate(20deg); }
+        }
+
+        /* Container */
+        .container {
+            max-width: 900px;
+            margin: 0 auto;
+            padding: 40px 20px;
+        }
+
+        /* Typography */
+        h1 {
+            font-size: 3.5rem;
+            font-weight: 800;
+            text-align: center;
+            margin-bottom: 10px;
+            background: linear-gradient(to right, #fff, #b3cdd1);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            letter-spacing: -1px;
+        }
+
+        h2 {
+            font-size: 2rem;
+            margin-top: 40px;
+            margin-bottom: 20px;
+            border-bottom: 1px solid var(--glass-border);
+            padding-bottom: 10px;
+        }
+
+        .subtitle {
+            text-align: center;
+            font-size: 1.2rem;
+            color: var(--text-secondary);
+            margin-bottom: 50px;
+        }
+
+        /* Glass Cards */
+        .glass-card {
+            background: var(--glass-bg);
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+            border-radius: 20px;
+            border: 1px solid var(--glass-border);
+            box-shadow: var(--glass-shadow);
+            padding: 30px;
+            margin-bottom: 30px;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        .glass-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 12px 40px 0 rgba(31, 38, 135, 0.45);
+            background: rgba(255, 255, 255, 0.2);
+        }
+
+        /* Grid Layouts */
+        .grid-2 {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+        }
+        
+        .grid-3 {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 20px;
+        }
+
+        @media (max-width: 768px) {
+            .grid-2 { grid-template-columns: 1fr; }
+        }
+
+        /* Chips */
+        .chip-container {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+        
+        .chip {
+            background: rgba(255,255,255,0.1);
+            padding: 8px 16px;
+            border-radius: 50px;
+            font-size: 0.9rem;
+            border: 1px solid var(--glass-border);
+        }
+
+        /* Table Style */
+        .glass-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 15px;
+        }
+        
+        .glass-table th {
+            text-align: left;
+            padding: 12px;
+            border-bottom: 2px solid rgba(255,255,255,0.3);
+            color: #fff;
+        }
+        
+        .glass-table td {
+            padding: 12px;
+            border-bottom: 1px solid rgba(255,255,255,0.1);
+            color: var(--text-secondary);
+        }
+
+        /* Audio Button */
+        .audio-btn {
+            background: none;
+            border: none;
+            cursor: pointer;
+            color: var(--accent-color);
+            margin-left: 8px;
+            font-size: 1.1rem;
+            transition: transform 0.2s;
+        }
+        
+        .audio-btn:hover {
+            transform: scale(1.2);
+            color: #fff;
+        }
+
+        /* Interactive Quiz Section */
+        .quiz-container {
+            margin-top: 50px;
+        }
+
+        .quiz-question {
+            font-size: 1.3rem;
+            margin-bottom: 20px;
+            font-weight: 600;
+        }
+
+        .quiz-options {
+            display: grid;
+            gap: 10px;
+        }
+
+        .quiz-btn {
+            background: rgba(255,255,255,0.1);
+            border: 1px solid var(--glass-border);
+            padding: 15px;
+            border-radius: 12px;
+            color: white;
+            font-size: 1rem;
+            cursor: pointer;
+            transition: all 0.3s;
+            text-align: left;
+        }
+
+        .quiz-btn:hover {
+            background: rgba(255,255,255,0.25);
+        }
+
+        .quiz-btn.correct {
+            background: rgba(52, 199, 89, 0.4);
+            border-color: var(--success);
+        }
+
+        .quiz-btn.wrong {
+            background: rgba(255, 59, 48, 0.4);
+            border-color: var(--error);
+        }
+
+        .feedback {
+            margin-top: 15px;
+            padding: 15px;
+            border-radius: 10px;
+            display: none;
+            animation: fadeIn 0.5s;
+        }
+        
+        .feedback.success {
+            background: rgba(52, 199, 89, 0.2);
+            border: 1px solid var(--success);
+        }
+        
+        .feedback.error {
+            background: rgba(255, 59, 48, 0.2);
+            border: 1px solid var(--error);
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(-10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* Special Emphasis */
+        .emphasis {
+            color: #ffd700;
+            font-weight: bold;
+        }
+
+        .nav-dots {
+            display: flex;
+            justify-content: center;
+            gap: 10px;
+            margin-top: 20px;
+        }
+        
+        .dot {
+            width: 10px;
+            height: 10px;
+            border-radius: 50%;
+            background: rgba(255,255,255,0.3);
+            cursor: pointer;
+        }
+        
+        .dot.active {
+            background: var(--accent-color);
+            transform: scale(1.2);
+        }
+
+    </style>
+<style>[data-cut]{display:none!important}footer{display:none!important}img.fe{display:inline-block;width:1em;height:1em;vertical-align:-.12em}html,body{overflow-x:clip}h1,h2,h3{overflow-wrap:anywhere}:lang(de){-webkit-hyphens:auto;hyphens:auto;hyphenate-limit-chars:12 4 4}@media (max-width:640px){:is(nav,header):is(.sticky,.fixed) :is(.text-xl,.text-lg,.text-2xl).font-bold{font-size:1rem;line-height:1.2;white-space:nowrap}:is(nav,header):is(.sticky,.fixed) .tracking-widest{display:none}}</style>
+</head>
+<body>
+
+    <!-- Animated Background Elements -->
+    <div class="blob blob-1"></div>
+    <div class="blob blob-2"></div>
+    <div class="blob blob-3"></div>
+
+    <div class="container">
+        <header>
+            <h1>Stellas Deutsch 2026</h1>
+            <p class="subtitle">How to stop being afraid of German prepositions once and for all.</p>
+        </header>
+
+        <!-- Intro Section -->
+        <div class="glass-card">
+            <h3>What is a preposition? 🤔</h3>
+            <p>It's a short little helper that ties the words in a sentence together. It goes before a noun and shows place, time, cause, or manner.</p>
+            <div class="chip-container" style="margin-top: 15px;">
+                <span class="chip">📍 Place</span> <span class="chip">⏰ Time</span> <span class="chip">❓ Cause</span> <span class="chip">🛠️ Manner</span> <span class="chip">⚖️ Cases</span>
+            </div>
+        </div>
+
+        <!-- Prepositions of Place -->
+        <div class="glass-card">
+            <h2>📍 Prepositions of place (Wechselpräpositionen)</h2>
+            <p>The trickiest group. They answer the questions <b>Wo?</b> (Where?) and <b>Wohin?</b> (Where to?).</p>
+            <div class="grid-2">
+                <div style="background: rgba(255,255,255,0.05); padding: 15px; border-radius: 10px;">
+                    <h4 style="margin:0 0 10px 0; color: #5ac8fa;">Wohin? (Where to?) ➔ Akkusativ</h4>
+                    <p style="font-size: 0.9em;">Direction, movement.</p>
+                </div>
+                <div style="background: rgba(255,255,255,0.05); padding: 15px; border-radius: 10px;">
+                    <h4 style="margin:0 0 10px 0; color: #ffcc00;">Wo? (Where?) ➔ Dativ</h4>
+                    <p style="font-size: 0.9em;">Location, no movement.</p>
+                </div>
+            </div>
+
+            <table class="glass-table">
+                <thead>
+                    <tr>
+                        <th>Preposition</th>
+                        <th>Example</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td><b>in</b> (in)</td>
+                        <td>Das Fahrrad steht <b>in der</b> Garage. <button class="audio-btn" onclick="speak('Das Fahrrad steht in der Garage')">🔊</button></td>
+                    </tr>
+                    <tr>
+                        <td><b>an</b> (at, on a wall)</td>
+                        <td>Ich hänge das Bild <b>an die</b> Wand. <button class="audio-btn" onclick="speak('Ich hänge das Bild an die Wand')">🔊</button></td>
+                    </tr>
+                    <tr>
+                        <td><b>auf</b> (on top of)</td>
+                        <td>Ich sitze <b>auf dem</b> Stuhl. <button class="audio-btn" onclick="speak('Ich sitze auf dem Stuhl')">🔊</button></td>
+                    </tr>
+                     <tr>
+                        <td><b>nach</b> (to a city or country, always Dativ)</td>
+                        <td>Ich fahre <b>nach</b> Deutschland. <button class="audio-btn" onclick="speak('Ich fahre nach Deutschland')">🔊</button></td>
+                    </tr>
+                </tbody>
+            </table>
+            <p style="margin-top:15px; font-size: 0.9em; opacity: 0.8;">Others: <i>hinter, über, unter, neben, vor, zwischen</i>.</p>
+        </div>
+
+        <!-- Prepositions of Time -->
+        <div class="glass-card">
+            <h2>⏰ Prepositions of time</h2>
+            <div class="grid-3">
+                <div>
+                    <h4 class="emphasis">Genitiv</h4>
+                    <ul style="list-style: none; padding: 0; font-size: 0.9rem;">
+                        <li><b>während</b> (during)</li>
+                        <li><b>innerhalb</b> (within)</li>
+                        <li><b>außerhalb</b> (outside of)</li>
+                    </ul>
+                </div>
+                <div>
+                    <h4 class="emphasis">Dativ</h4>
+                    <ul style="list-style: none; padding: 0; font-size: 0.9rem;">
+                        <li><b>seit</b> (since)</li>
+                        <li><b>nach</b> (after)</li>
+                        <li><b>in</b> (in, for the future)</li>
+                    </ul>
+                </div>
+                <div>
+                    <h4 class="emphasis">Akkusativ</h4>
+                    <ul style="list-style: none; padding: 0; font-size: 0.9rem;">
+                        <li><b>bis</b> (until)</li>
+                        <li><b>um</b> (at 12:00)</li>
+                        <li><b>für</b> (for a period)</li>
+                    </ul>
+                </div>
+            </div>
+            <p style="margin-top: 10px; border-left: 3px solid var(--accent-color); padding-left: 10px;">
+                <i>Example:</i> <b>Seit</b> gestern. <button class="audio-btn" onclick="speak('Seit gestern')">🔊</button> | <b>In</b> zwei Wochen. <button class="audio-btn" onclick="speak('In zwei Wochen')">🔊</button>
+            </p>
+        </div>
+
+        <!-- Logic & Mnemonics -->
+        <div class="grid-2">
+            <div class="glass-card">
+                <h3>🧠 Contractions (fusion)</h3>
+                <p>Germans like to save time, just like you do with “don't” and “I'm”. Memorize these combos:</p>
+                <div class="chip-container">
+                    <span class="chip">an + das = <b>ans</b></span>
+                    <span class="chip">in + das = <b>ins</b></span>
+                    <span class="chip">in + dem = <b>im</b></span>
+                    <span class="chip">zu + dem = <b>zum</b></span>
+                    <span class="chip">zu + der = <b>zur</b></span>
+                    <span class="chip">bei + dem = <b>beim</b></span>
+                    <span class="chip">von + dem = <b>vom</b></span>
+                </div>
+                <div style="margin-top: 15px;">
+                    Ich gehe <b>ans</b> Meer. <button class="audio-btn" onclick="speak('Ich gehe ans Meer')">🔊</button>
+                </div>
+            </div>
+
+            <div class="glass-card">
+                <h3>🎶 Memory tricks</h3>
+                <p><b>Dativ (hum it to the “Blue Danube”):</b><br>mit, nach, aus, zu, von, bei</p>
+                <hr style="border: 0; border-top: 1px solid rgba(255,255,255,0.2);">
+                <p><b>Akkusativ (spells DOGFUB):</b><br>bis, durch, gegen, ohne, um, für</p>
+            </div>
+        </div>
+
+        <!-- INTERACTIVE TRAINER SECTION -->
+        <div class="glass-card" style="border: 2px solid var(--accent-color); background: rgba(0, 122, 255, 0.1);">
+            <h2 style="margin-top: 0; text-align: center;">🎮 Trainer: test yourself</h2>
+            <p style="text-align: center; margin-bottom: 30px;">Put the theory to work. Pick the correct option.</p>
+
+            <div id="quiz-wrapper">
+                <!-- Question 1 -->
+                <div class="quiz-step active" id="q1">
+                    <div class="quiz-question">1. You're putting the book ON the table (an action). Which preposition and case?</div>
+                    <div class="quiz-question" style="font-size: 1rem; color: #ccc;">"Ich lege das Buch ___ Tisch."</div>
+                    <div class="quiz-options">
+                        <button class="quiz-btn" onclick="checkAnswer('q1', 'correct', 'Correct! The verb legen (to lay, to put) means movement (Wohin?), so we use Akkusativ: auf den Tisch.')">auf den (Akk)</button>
+                        <button class="quiz-btn" onclick="checkAnswer('q1', 'wrong', 'Wrong. Auf dem is Dativ (where is it lying?). But here we are doing something with the book (where to?).')">auf dem (Dat)</button>
+                        <button class="quiz-btn" onclick="checkAnswer('q1', 'wrong', 'No, an is for vertical surfaces (onto a wall), and a table is horizontal.')">an den (Akk)</button>
+                    </div>
+                    <div id="feedback-q1" class="feedback"></div>
+                </div>
+
+                <!-- Question 2 -->
+                <div class="quiz-step" id="q2" style="display: none;">
+                    <div class="quiz-question">2. The situation: you're late BECAUSE OF the rain. Which preposition of cause do you pick?</div>
+                    <div class="quiz-question" style="font-size: 1rem; color: #ccc;">"___ des Regens komme ich zu spät."</div>
+                    <div class="quiz-options">
+                        <button class="quiz-btn" onclick="checkAnswer('q2', 'wrong', 'Trotz means “despite”. That would say the opposite.')">Trotz (Gen)</button>
+                        <button class="quiz-btn" onclick="checkAnswer('q2', 'correct', 'Excellent! Wegen takes Genitiv (des Regens) and means “because of”.')">Wegen (Gen)</button>
+                        <button class="quiz-btn" onclick="checkAnswer('q2', 'wrong', 'Für means “for”, and it takes Akkusativ. But here we have the genitive (des).')">Für (Akk)</button>
+                    </div>
+                    <div id="feedback-q2" class="feedback"></div>
+                </div>
+
+                <!-- Question 3 -->
+                <div class="quiz-step" id="q3" style="display: none;">
+                    <div class="quiz-question">3. You're going to see Grandma (a person). Which preposition?</div>
+                    <div class="quiz-question" style="font-size: 1rem; color: #ccc;">"Ich fahre ___ Oma."</div>
+                    <div class="quiz-options">
+                        <button class="quiz-btn" onclick="checkAnswer('q3', 'wrong', 'Nach is for cities and countries (nach Berlin), not for people.')">nach</button>
+                        <button class="quiz-btn" onclick="checkAnswer('q3', 'wrong', 'In is for going inside a place. You cannot go inside Grandma (usually).')">in</button>
+                        <button class="quiz-btn" onclick="checkAnswer('q3', 'correct', 'Super! When we go TO a person or to a place we call by name, we use zu. Zu + Dat.')">zu</button>
+                    </div>
+                    <div id="feedback-q3" class="feedback"></div>
+                </div>
+
+                <div class="nav-dots">
+                    <div class="dot active" onclick="switchQuestion(1)"></div>
+                    <div class="dot" onclick="switchQuestion(2)"></div>
+                    <div class="dot" onclick="switchQuestion(3)"></div>
+                </div>
+            </div>
+        </div>
+
+        <footer>
+            <p style="text-align: center; opacity: 0.5; font-size: 0.8rem; margin-top: 50px;">
+                Stellas Deutsch 2026. Design inspired by Apple Vision OS.
+            </p>
+        </footer>
+
+    </div>
+
+    <script>
+        // --- TTS Logic ---
+        function speak(text) {
+            if ('speechSynthesis' in window) {
+                // Cancel any ongoing speech
+                window.speechSynthesis.cancel();
+
+                const utterance = new SpeechSynthesisUtterance(text);
+                utterance.lang = 'de-DE'; // German
+                utterance.rate = 0.9;     // Slightly slower for learners
+                
+                // Try to find a good German voice
+                const voices = window.speechSynthesis.getVoices();
+                const germanVoice = voices.find(voice => voice.lang.includes('de'));
+                if (germanVoice) {
+                    utterance.voice = germanVoice;
+                }
+
+                window.speechSynthesis.speak(utterance);
+            } else {
+                alert("Your browser doesn't support audio 😔");
+            }
+        }
+
+        // --- Quiz Logic ---
+        function checkAnswer(questionId, status, message) {
+            const feedbackEl = document.getElementById(`feedback-${questionId}`);
+            const buttons = document.querySelectorAll(`#${questionId} .quiz-btn`);
+            
+            // Disable all buttons in this question
+            buttons.forEach(btn => btn.disabled = true);
+
+            // Find correct logic to highlight button clicked
+            const clickedBtn = event.target;
+
+            if (status === 'correct') {
+                clickedBtn.classList.add('correct');
+                feedbackEl.className = 'feedback success';
+                feedbackEl.innerHTML = `<strong>Richtig! 🎉</strong> <br>${message}`;
+                speak('Das ist richtig!');
+                
+                // Auto switch after delay if not last question
+                setTimeout(() => {
+                   const currentNum = parseInt(questionId.replace('q',''));
+                   if(currentNum < 3) switchQuestion(currentNum + 1);
+                }, 2500);
+
+            } else {
+                clickedBtn.classList.add('wrong');
+                feedbackEl.className = 'feedback error';
+                feedbackEl.innerHTML = `<strong>Leider falsch 😕</strong> <br>${message}`;
+                
+                // Highlight the correct one blindly just to help learning? 
+                // Let's keep it strict but helpful via text.
+            }
+            
+            feedbackEl.style.display = 'block';
+        }
+
+        function switchQuestion(num) {
+            // Hide all
+            document.querySelectorAll('.quiz-step').forEach(el => el.style.display = 'none');
+            document.querySelectorAll('.dot').forEach(el => el.classList.remove('active'));
+
+            // Show target
+            document.getElementById(`q${num}`).style.display = 'block';
+            document.querySelectorAll('.dot')[num-1].classList.add('active');
+        }
+
+        // Initialize voices on load (Chrome fix)
+        window.speechSynthesis.onvoiceschanged = function() {
+            window.speechSynthesis.getVoices();
+        };
+    </script>
+</body>
+</html>

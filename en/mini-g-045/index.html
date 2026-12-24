@@ -1,0 +1,627 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<script src="conf.js"></script>
+<script src="../app-kit/shim.min.js"></script>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Stellas Deutsch 2026 | Futur I</title>
+    <style>
+        :root {
+            --bg-color: #f4f7f9;
+            --surface-color: #ffffff;
+            --primary-color: #007aff; /* One UI Blue */
+            --accent-color: #6c5ce7;
+            --text-main: #252525;
+            --text-secondary: #747474;
+            --danger-color: #ff4d4d;
+            --success-color: #00d284;
+            --border-radius: 26px; /* Super rounded One UI style */
+            --btn-radius: 50px;
+            --shadow-soft: 0 4px 20px rgba(0, 0, 0, 0.03);
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Roboto', -apple-system, BlinkMacSystemFont, sans-serif;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        body {
+            background-color: var(--bg-color);
+            color: var(--text-main);
+            line-height: 1.6;
+            padding-bottom: 80px;
+        }
+
+        /* One UI Header Area */
+        .header-area {
+            padding: 60px 20px 30px;
+            background: transparent;
+            text-align: center;
+        }
+
+        .subtitle {
+            font-size: 0.9rem;
+            text-transform: uppercase;
+            letter-spacing: 1.5px;
+            color: var(--text-secondary);
+            font-weight: 700;
+            margin-bottom: 10px;
+            display: inline-block;
+            background: rgba(0, 122, 255, 0.1);
+            padding: 6px 16px;
+            border-radius: 20px;
+        }
+
+        h1 {
+            font-size: 3.2rem;
+            font-weight: 800;
+            color: var(--text-main);
+            margin-bottom: 10px;
+            letter-spacing: -1px;
+        }
+
+        .header-desc {
+            font-size: 1.2rem;
+            color: var(--text-secondary);
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        /* Container */
+        .container {
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 0 16px;
+        }
+
+        /* Cards (One UI Blocks) */
+        .ui-card {
+            background: var(--surface-color);
+            border-radius: var(--border-radius);
+            padding: 32px;
+            margin-bottom: 24px;
+            box-shadow: var(--shadow-soft);
+            border: 1px solid rgba(0,0,0,0.02);
+            transition: transform 0.2s ease;
+        }
+        
+        /* Typography inside cards */
+        h2 {
+            font-size: 1.75rem;
+            font-weight: 700;
+            margin-bottom: 24px;
+            color: var(--text-main);
+        }
+
+        h3 {
+            font-size: 1.3rem;
+            font-weight: 600;
+            margin-top: 24px;
+            margin-bottom: 12px;
+            color: var(--text-main);
+        }
+
+        p {
+            font-size: 1.1rem;
+            margin-bottom: 16px;
+            color: #4a4a4a;
+        }
+
+        /* Lists with custom bullets */
+        ul {
+            list-style: none;
+            padding-left: 0;
+        }
+        
+        ul li {
+            position: relative;
+            padding-left: 30px;
+            margin-bottom: 12px;
+            font-size: 1.1rem;
+        }
+
+        ul li::before {
+            content: '';
+            position: absolute;
+            left: 0;
+            top: 10px;
+            width: 8px;
+            height: 8px;
+            background: var(--primary-color);
+            border-radius: 50%;
+        }
+
+        /* Example Boxes */
+        .example-block {
+            background: #f8f9fa;
+            border-radius: 20px;
+            padding: 20px;
+            margin: 16px 0;
+            position: relative;
+        }
+
+        .german-text {
+            font-size: 1.2rem;
+            font-weight: 600;
+            color: var(--text-main);
+            display: block;
+            margin-bottom: 4px;
+        }
+
+        .translation {
+            font-size: 0.95rem;
+            color: var(--text-secondary);
+        }
+
+        /* Audio Button - Minimal Circle */
+        .audio-btn {
+            background: var(--primary-color);
+            color: white;
+            border: none;
+            width: 32px;
+            height: 32px;
+            border-radius: 50%;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            margin-left: 10px;
+            vertical-align: middle;
+            box-shadow: 0 4px 10px rgba(0, 122, 255, 0.3);
+            transition: transform 0.2s;
+        }
+        .audio-btn:active { transform: scale(0.9); }
+        .audio-btn svg { width: 14px; height: 14px; fill: currentColor; }
+
+        /* Markers chips */
+        .chip-container {
+            display: flex;
+            gap: 10px;
+            flex-wrap: wrap;
+            margin-bottom: 20px;
+        }
+
+        .chip {
+            background: #eef1f5;
+            color: var(--text-main);
+            padding: 8px 16px;
+            border-radius: 50px;
+            font-weight: 600;
+            font-size: 0.95rem;
+        }
+
+        /* Formula Box */
+        .formula-box {
+            background: linear-gradient(135deg, #007aff, #00c6ff);
+            color: white;
+            padding: 24px;
+            border-radius: 24px;
+            text-align: center;
+            font-weight: 700;
+            font-size: 1.1rem;
+            margin: 20px 0;
+            box-shadow: 0 8px 20px rgba(0, 122, 255, 0.25);
+        }
+        .formula-box p { color: white; margin: 0; }
+
+        /* Modern Table */
+        .table-wrapper {
+            overflow-x: auto;
+            border-radius: 20px;
+            border: 1px solid #eee;
+        }
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            min-width: 300px;
+        }
+        th, td {
+            padding: 16px 20px;
+            text-align: left;
+            border-bottom: 1px solid #f0f0f0;
+        }
+        th {
+            background: #f8f9fa;
+            color: var(--text-secondary);
+            font-size: 0.85rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+        td { font-weight: 500; }
+        tr:last-child td { border-bottom: none; }
+
+        /* Alert/Trap Card */
+        .trap-card {
+            background: #fff5f5;
+            border: 1px solid #ffecec;
+        }
+        .trap-header {
+            color: var(--danger-color);
+            font-weight: 700;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-size: 1.4rem;
+            margin-bottom: 16px;
+        }
+
+        /* Inputs & Interactive Elements */
+        input[type="text"] {
+            background: #f0f2f5;
+            border: 2px solid transparent;
+            padding: 12px 20px;
+            border-radius: 12px;
+            font-size: 1rem;
+            outline: none;
+            width: 140px;
+            transition: all 0.2s;
+            text-align: center;
+            font-weight: 600;
+            color: var(--primary-color);
+        }
+        input[type="text"]:focus {
+            background: white;
+            border-color: var(--primary-color);
+            width: 160px;
+        }
+        input[type="text"]::placeholder { color: #ccc; font-weight: 400; }
+
+        /* Big Buttons (One UI Style) */
+        .action-btn {
+            background: var(--text-main);
+            color: white;
+            border: none;
+            padding: 16px 32px;
+            border-radius: 50px;
+            font-size: 1rem;
+            font-weight: 600;
+            width: 100%;
+            cursor: pointer;
+            margin-top: 16px;
+            transition: transform 0.1s;
+        }
+        .action-btn:active { transform: scale(0.98); opacity: 0.9; }
+        .action-btn.secondary {
+            background: transparent;
+            border: 2px solid #ddd;
+            color: var(--text-secondary);
+        }
+
+        /* Option Grid */
+        .options-grid {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+        .option-btn {
+            background: #f8f9fa;
+            border: 2px solid transparent;
+            padding: 16px 20px;
+            border-radius: 18px;
+            text-align: left;
+            font-size: 1rem;
+            cursor: pointer;
+            transition: all 0.2s;
+            font-weight: 500;
+        }
+        .option-btn.selected {
+            background: white;
+            border-color: var(--primary-color);
+            color: var(--primary-color);
+            box-shadow: 0 4px 12px rgba(0, 122, 255, 0.15);
+        }
+
+        /* Drag & Drop / Word Bank */
+        .word-bank {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            padding: 10px;
+            background: #f0f2f5;
+            border-radius: 16px;
+            min-height: 60px;
+        }
+        .sentence-area {
+            min-height: 60px;
+            border: 2px dashed #d1d5db;
+            border-radius: 16px;
+            padding: 10px;
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            margin-bottom: 16px;
+            align-items: center;
+        }
+        .word-pill {
+            background: white;
+            padding: 10px 20px;
+            border-radius: 50px;
+            font-weight: 600;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.05);
+            cursor: pointer;
+            user-select: none;
+        }
+        .word-pill:active { transform: scale(0.95); }
+
+        /* Feedback */
+        .feedback {
+            margin-top: 16px;
+            padding: 16px;
+            border-radius: 16px;
+            display: none;
+            animation: slideUp 0.3s ease;
+        }
+        .feedback.success {
+            background: #e8fbf3;
+            color: #0c8a52;
+        }
+        .feedback.error {
+            background: #ffebeb;
+            color: #d63031;
+        }
+        @keyframes slideUp {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* Icons */
+        .icon { font-size: 1.5rem; margin-right: 10px; vertical-align: middle; }
+
+        @media (max-width: 600px) {
+            h1 { font-size: 2.5rem; }
+            .ui-card { padding: 24px 20px; border-radius: 22px; }
+            .header-area { padding-top: 40px; }
+        }
+    </style>
+<style>[data-cut]{display:none!important}footer{display:none!important}img.fe{display:inline-block;width:1em;height:1em;vertical-align:-.12em}html,body{overflow-x:clip}h1,h2,h3{overflow-wrap:anywhere}:lang(de){-webkit-hyphens:auto;hyphens:auto;hyphenate-limit-chars:12 4 4}@media (max-width:640px){:is(nav,header):is(.sticky,.fixed) :is(.text-xl,.text-lg,.text-2xl).font-bold{font-size:1rem;line-height:1.2;white-space:nowrap}:is(nav,header):is(.sticky,.fixed) .tracking-widest{display:none}}</style>
+</head>
+<body>
+
+    <div class="header-area">
+        <div class="subtitle">Stellas Deutsch 2026</div>
+        <h1>Futur I</h1>
+        <p class="header-desc">The future tense that's simple and clear! 🚀</p>
+    </div>
+
+    <div class="container">
+        
+        <!-- Intro Card -->
+        <div class="ui-card">
+            <h2>🤔 What is Futur I?</h2>
+            <p>Oddly enough, <b>Futur I</b> is the easiest tense in German. You don't always need it to talk about the future: more often it expresses a guess or adds a formal tone.</p>
+        </div>
+
+        <!-- Usage -->
+        <div class="ui-card">
+            <h2>1. When do you use it?</h2>
+            <ul>
+                <li><b>A guess:</b> you're expressing probability (vielleicht, wohl).</li>
+                <li><b>Uncertainty:</b> the event isn't guaranteed.</li>
+                <li><b>Formality:</b> describing official plans.</li>
+            </ul>
+
+            <h3>Signal words</h3>
+            <div class="chip-container">
+                <span class="chip">wohl (I guess)</span> <span class="chip">vielleicht (maybe)</span> <span class="chip">wahrscheinlich (probably)</span>
+            </div>
+
+            <div class="example-block">
+                <span class="german-text">
+                    Ich werde im Mai nach Mallorca fliegen.
+                    <button class="audio-btn" onclick="speak('Ich werde im Mai nach Mallorca fliegen.')">
+                        <svg viewBox="0 0 24 24"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3c0-1.77-1.02-3.29-2.5-4.03v8.05c1.48-.73 2.5-2.25 2.5-4.02zM14 3.23v2.06c2.89.86 5 3.54 5 6.71s-2.11 5.85-5 6.71v2.06c4.01-.91 7-4.49 7-8.77s-2.99-7.86-7-8.77z"/></svg>
+                    </button>
+                </span> <span class="translation">I'm going to fly to Mallorca in May.</span>
+            </div>
+        </div>
+
+        <!-- Formation -->
+        <div class="ui-card">
+            <h2>2. How to build it (Die Bildung)</h2>
+            <div class="formula-box">
+                <p>Subject + werden + … + Infinitiv</p>
+            </div>
+            <p>1. The verb <b>werden</b> (in the present tense) goes in <b>second position</b>.</p>
+            <p>2. The main verb, as an <b>infinitive</b>, goes to the very <b>end</b>.</p>
+            
+            <div class="example-block">
+                <span class="german-text">
+                    Sie <span style="color:var(--primary-color)">wird</span> vielleicht morgen <span style="color:var(--primary-color)">arbeiten</span>.
+                    <button class="audio-btn" onclick="speak('Sie wird vielleicht morgen arbeiten.')">
+                         <svg viewBox="0 0 24 24"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3c0-1.77-1.02-3.29-2.5-4.03v8.05c1.48-.73 2.5-2.25 2.5-4.02zM14 3.23v2.06c2.89.86 5 3.54 5 6.71s-2.11 5.85-5 6.71v2.06c4.01-.91 7-4.49 7-8.77s-2.99-7.86-7-8.77z"/></svg>
+                    </button>
+                </span> <span class="translation">Maybe she'll work tomorrow.</span>
+            </div>
+        </div>
+
+        <!-- Conjugation -->
+        <div class="ui-card">
+            <h2>3. Conjugating werden</h2>
+            <div class="table-wrapper">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Person</th>
+                            <th>Form</th>
+                            <th></th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr><td>ich</td><td><b>werde</b></td><td onclick="speak('ich werde')">🔊</td></tr>
+                        <tr><td>du</td><td><b>wirst</b></td><td onclick="speak('du wirst')">🔊</td></tr>
+                        <tr><td>er/sie/es</td><td><b>wird</b></td><td onclick="speak('er wird')">🔊</td></tr>
+                        <tr><td>wir</td><td><b>werden</b></td><td onclick="speak('wir werden')">🔊</td></tr>
+                        <tr><td>ihr</td><td><b>werdet</b></td><td onclick="speak('ihr werdet')">🔊</td></tr>
+                        <tr><td>sie/Sie</td><td><b>werden</b></td><td onclick="speak('sie werden')">🔊</td></tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+
+        <!-- Trap -->
+        <div class="ui-card trap-card">
+            <div class="trap-header">⚠️ Careful: a trap!</div>
+            <p>On its own, <b>werden</b> means “to become”, not “will”. Forget the main verb at the end and you're in the present tense!</p>
+            
+            <div style="display: grid; gap: 10px; margin-top: 15px;">
+                <div class="example-block" style="background: white; border: 1px solid #ffcccc;">
+                    <span class="german-text">Ich werde alt.</span> <span class="translation">I'm getting old (now).</span>
+                </div>
+                <div class="example-block" style="background: white; border: 1px solid #ccffe6;">
+                    <span class="german-text">Ich werde alt <b>werden</b>.</span> <span class="translation">I <b>will</b> get old (in the future).</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- Exercises -->
+        <h2 style="text-align: center; margin: 40px 0 20px;">Practice 🧩</h2>
+
+        <!-- Ex 1 -->
+        <div class="ui-card">
+            <h3>Exercise 1: fill in the form</h3>
+            <p>Type the right form of <i>werden</i>.</p>
+            <div style="font-size: 1.2rem; margin: 20px 0; font-weight: 500;">
+                Ihr <input type="text" id="ex1-input" placeholder="?"> nächstes Jahr umziehen.
+            </div>
+            <button class="action-btn" onclick="checkEx1()">Check answer</button>
+            <div id="ex1-feedback" class="feedback"></div>
+        </div>
+
+        <!-- Ex 2 -->
+        <div class="ui-card">
+            <h3>Exercise 2: builder</h3>
+            <p>Put the sentence together: <i>“She will probably visit Grandma.”</i></p>
+            
+            <div id="ex2-builder" class="sentence-area"></div>
+            
+            <div id="ex2-bank" class="word-bank">
+                <span class="word-pill" onclick="moveWord(this)">wahrscheinlich</span>
+                <span class="word-pill" onclick="moveWord(this)">besuchen</span>
+                <span class="word-pill" onclick="moveWord(this)">wird</span>
+                <span class="word-pill" onclick="moveWord(this)">Sie</span>
+                <span class="word-pill" onclick="moveWord(this)">Oma</span>
+            </div>
+
+            <div style="display: flex; gap: 10px;">
+                <button class="action-btn" onclick="checkEx2()">Done</button>
+                <button class="action-btn secondary" onclick="resetEx2()">Reset</button>
+            </div>
+            <div id="ex2-feedback" class="feedback"></div>
+        </div>
+
+        <!-- Ex 3 -->
+        <div class="ui-card">
+            <h3>Exercise 3: find the odd one out</h3>
+            <p>Which one is <b>NOT</b> Futur I?</p>
+            <div class="options-grid">
+                <div class="option-btn" onclick="selectOption(1)">A) Wir werden bald ankommen.</div>
+                <div class="option-btn" onclick="selectOption(2)">B) Er wird schnell rot.</div>
+                <div class="option-btn" onclick="selectOption(3)">C) Du wirst es schaffen.</div>
+            </div>
+            <input type="hidden" id="ex3-selected">
+            <button class="action-btn" onclick="checkEx3()">Check</button>
+            <div id="ex3-feedback" class="feedback"></div>
+        </div>
+
+        <div style="text-align: center; color: var(--text-secondary); padding: 20px; font-size: 0.9rem;">
+            Stellas Deutsch 2026
+        </div>
+
+    </div>
+
+    <script>
+        // --- TTS ---
+        function speak(text) {
+            if ('speechSynthesis' in window) {
+                // Cancel existing speech
+                window.speechSynthesis.cancel();
+                const utterance = new SpeechSynthesisUtterance(text);
+                utterance.lang = 'de-DE';
+                utterance.rate = 0.9;
+                window.speechSynthesis.speak(utterance);
+            }
+        }
+
+        // --- Ex 1 ---
+        function checkEx1() {
+            const val = document.getElementById('ex1-input').value.trim().toLowerCase();
+            const fb = document.getElementById('ex1-feedback');
+            fb.style.display = 'block';
+            
+            if (val === 'werdet') {
+                fb.className = 'feedback success';
+                fb.innerHTML = '<b>Correct!</b> The form for “ihr” (you all) is werdet.';
+                speak('Ihr werdet nächstes Jahr umziehen');
+            } else {
+                fb.className = 'feedback error';
+                fb.innerHTML = '<b>Not quite.</b> “Ihr” (you all, plural) needs the form <b>werdet</b>.';
+            }
+        }
+
+        // --- Ex 2 ---
+        const correctOrder = ["Sie", "wird", "wahrscheinlich", "Oma", "besuchen"];
+        
+        function moveWord(el) {
+            const builder = document.getElementById('ex2-builder');
+            const bank = document.getElementById('ex2-bank');
+            if (el.parentElement === bank) builder.appendChild(el);
+            else bank.appendChild(el);
+        }
+
+        function resetEx2() {
+            const builder = document.getElementById('ex2-builder');
+            const bank = document.getElementById('ex2-bank');
+            Array.from(builder.children).forEach(c => bank.appendChild(c));
+            document.getElementById('ex2-feedback').style.display = 'none';
+        }
+
+        function checkEx2() {
+            const builder = document.getElementById('ex2-builder');
+            const current = Array.from(builder.children).map(c => c.innerText);
+            const fb = document.getElementById('ex2-feedback');
+            fb.style.display = 'block';
+
+            if (JSON.stringify(current) === JSON.stringify(correctOrder)) {
+                fb.className = 'feedback success';
+                fb.innerHTML = '<b>Super!</b> Perfect order: subject -> wird -> ... -> infinitive.';
+                speak("Sie wird wahrscheinlich Oma besuchen");
+            } else {
+                fb.className = 'feedback error';
+                fb.innerHTML = '<b>Not quite.</b> Remember: “wird” in second position, “besuchen” at the end.';
+            }
+        }
+
+        // --- Ex 3 ---
+        function selectOption(n) {
+            document.querySelectorAll('.option-btn').forEach((b, i) => {
+                b.classList.toggle('selected', i + 1 === n);
+            });
+            document.getElementById('ex3-selected').value = n;
+        }
+
+        function checkEx3() {
+            const val = document.getElementById('ex3-selected').value;
+            const fb = document.getElementById('ex3-feedback');
+            fb.style.display = 'block';
+
+            if (!val) {
+                fb.innerHTML = 'Pick an answer!';
+                return;
+            }
+
+            if (val == 2) {
+                fb.className = 'feedback success';
+                fb.innerHTML = '<b>Correct!</b> “Er wird rot” is the present tense (“he\'s turning red”). There\'s no infinitive at the end.';
+            } else {
+                fb.className = 'feedback error';
+                fb.innerHTML = '<b>Missed.</b> This sentence is in Futur I (it has werden + infinitive).';
+            }
+        }
+    </script>
+</body>
+</html>
+

@@ -1,0 +1,335 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<script src="conf.js"></script>
+<script src="../app-kit/shim.min.js"></script>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Wetter & Jahreszeiten · B2–C1</title>
+<link href="../app-kit/fonts/bc10b47340.css" rel="stylesheet">
+<style>
+:root{--bg:#eef4f8;--paper:#ffffff;--ink:#1e2733;--soft:#5d6b73;--line:#dde7ee;
+--spring:#46b27d;--spring2:#2f8f60;--summer:#efa52e;--summer2:#cf8418;--autumn:#d9743a;--autumn2:#b5571f;--winter:#5a8fc0;--winter2:#3d6e9c;--sky:#3aa0d8;
+--springbg:#daf0e4;--summerbg:#fbeccf;--autumnbg:#f6e0d2;--winterbg:#dceaf6;
+--der:#3aa0d8;--die:#d9743a;--das:#46b27d;}
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:"Karla",sans-serif;color:var(--ink);line-height:1.55;-webkit-font-smoothing:antialiased;padding-bottom:40px;background:var(--bg);
+background-image:radial-gradient(circle at 90% -4%,rgba(58,160,216,.14),transparent 42%),radial-gradient(circle at 2% 10%,rgba(239,165,46,.12),transparent 40%)}
+.wrap{max-width:580px;margin:0 auto;padding:0 16px}
+nav{position:sticky;top:0;z-index:5;background:rgba(238,244,248,.95);backdrop-filter:blur(9px);margin:0 -16px;padding:11px 16px;display:flex;gap:7px;overflow-x:auto;scrollbar-width:none;border-bottom:2px solid var(--sky)}
+nav::-webkit-scrollbar{display:none}
+nav a{flex:0 0 auto;font-family:"Space Mono";font-size:12px;font-weight:700;text-decoration:none;color:#fff;background:var(--sky);padding:6px 12px;border-radius:999px;white-space:nowrap}
+nav a:active{background:var(--winter2)}
+header{padding:30px 0 0}
+.app{background:linear-gradient(110deg,var(--spring) 0%,var(--summer) 38%,var(--autumn) 68%,var(--winter) 100%);border-radius:24px;padding:24px 22px;color:#fff;position:relative;overflow:hidden;box-shadow:0 16px 36px rgba(58,143,192,.22)}
+.app::after{content:"";position:absolute;top:-30px;right:-20px;width:120px;height:120px;border-radius:50%;background:rgba(255,255,255,.16)}
+.app::before{content:"";position:absolute;top:14px;right:40px;width:54px;height:54px;border-radius:50%;background:rgba(255,255,255,.22)}
+.kick{position:relative;display:inline-flex;align-items:center;gap:7px;font-family:"Space Mono";font-size:11px;letter-spacing:.06em;text-transform:uppercase;font-weight:700;background:rgba(255,255,255,.25);padding:6px 13px;border-radius:999px;margin-bottom:12px}
+.kick svg{width:14px;height:14px}
+h1{position:relative;font-family:"Baloo 2";font-weight:800;font-size:clamp(2.4rem,11vw,3.7rem);line-height:1;letter-spacing:-.01em;text-shadow:0 2px 12px rgba(0,0,0,.12)}
+.sub{position:relative;font-size:1.02rem;color:rgba(255,255,255,.96);margin-top:6px;font-weight:600}
+.seasons{position:relative;margin-top:18px;display:flex;gap:7px;flex-wrap:wrap}
+.seasons span{display:inline-flex;align-items:center;gap:6px;font-family:"Space Mono";font-size:11px;font-weight:700;padding:6px 12px;border-radius:999px;background:rgba(255,255,255,.22);color:#fff}
+.seasons span svg{width:15px;height:15px}
+.tags{display:flex;flex-wrap:wrap;gap:6px;margin-top:18px}
+.tag{font-family:"Space Mono";font-size:11px;font-weight:700;padding:6px 11px;border-radius:999px;background:var(--paper);color:var(--soft);border:2px solid var(--line)}
+.tag.on{background:var(--sky);color:#fff;border-color:var(--sky)}
+.tag.t{background:var(--autumn);color:#fff;border-color:var(--autumn)}
+.intro{font-size:.97rem;color:var(--soft);margin:18px 0;background:var(--paper);border:2px solid var(--line);border-left:6px solid var(--summer);border-radius:14px;padding:14px 16px}
+.intro b{color:var(--ink)}
+.leg{display:flex;flex-wrap:wrap;gap:14px;margin:14px 0;padding:13px 16px;background:var(--paper);border:2px solid var(--line);border-radius:14px}
+.leg span{display:flex;align-items:center;gap:6px;font-size:.84rem;font-weight:700}
+.sw{width:13px;height:13px;border-radius:50%}
+.art{font-weight:800;font-family:"Space Mono"}.art.der{color:var(--der)}.art.die{color:var(--die)}.art.das{color:var(--das)}
+.sh{display:flex;align-items:center;gap:11px;margin:46px 0 6px}
+.sh .n{flex:0 0 auto;width:44px;height:44px;border-radius:14px;background:linear-gradient(135deg,var(--sky),var(--spring));color:#fff;display:grid;place-items:center;font-family:"Baloo 2";font-weight:800;font-size:1.4rem}
+.sh h2{font-family:"Baloo 2";font-weight:700;font-size:1.6rem;letter-spacing:-.01em;line-height:1.04}
+.sh .ln{flex:1;height:3px;background:linear-gradient(90deg,var(--spring),var(--autumn));opacity:.4;border-radius:2px}
+.ssub{color:var(--soft);font-size:.9rem;margin-bottom:14px}
+.lvl{margin:24px 0 9px;font-family:"Space Mono";font-weight:700;font-size:.72rem;letter-spacing:.04em;text-transform:uppercase;color:#fff;background:var(--der);padding:6px 12px;border-radius:999px;display:inline-block}
+.lvl.l2{background:var(--autumn2)}.lvl.l3{background:var(--winter2)}
+.w{display:flex;gap:13px;align-items:flex-start;background:var(--paper);border:2px solid var(--line);border-radius:16px;padding:13px 15px;margin-bottom:8px}
+.w .ic{flex:0 0 46px;width:46px;height:46px;border-radius:50%;display:grid;place-items:center;background:var(--winterbg);color:var(--winter2)}
+.w.l2 .ic{background:var(--autumnbg);color:var(--autumn2)}
+.w.l3 .ic{background:var(--springbg);color:var(--spring2)}
+.w .ic svg{width:25px;height:25px}
+.w .t{font-size:1.09rem;font-weight:800;line-height:1.16}
+.w .tr{font-family:"Space Mono";font-size:.74rem;color:var(--winter2);font-weight:400;margin-top:3px}.w .tr::before{content:"["}.w .tr::after{content:"]"}
+.w.l2 .tr{color:var(--autumn2)}.w.l3 .tr{color:var(--spring2)}
+.w .ru{font-size:.93rem;font-weight:700;margin-top:1px}
+.w .ex{font-size:.86rem;color:var(--soft);font-style:italic;margin-top:5px}
+.p{background:var(--paper);border:2px solid var(--line);border-radius:13px;padding:12px 15px;margin-bottom:7px;border-left:6px solid var(--summer)}
+.p .de{font-weight:800;font-size:1.01rem}
+.p .tr{font-family:"Space Mono";font-size:.73rem;color:var(--autumn2);font-weight:400;margin-top:2px}
+.p .ru{font-size:.87rem;color:var(--soft);margin-top:1px}
+.booster{background:#1c2542;color:#dde6f2;border-radius:18px;padding:22px 18px;margin-top:6px}
+.booster .bh{font-family:"Baloo 2";font-weight:700;font-size:1.1rem;color:#f0c878;margin:24px 0 12px;display:flex;align-items:center;gap:9px}
+.booster .bh:first-child{margin-top:0}
+.booster .bh svg{width:20px;height:20px}
+.booster .bh.sp{color:#8ad6ab}.booster .bh.wi{color:#9ec6e8}
+.red{background:rgba(255,255,255,.06);border-left:3px solid #f0c878;padding:10px 13px;margin-bottom:7px;border-radius:0 10px 10px 0}
+.red .de{font-weight:600;font-size:.98rem;color:#fff}
+.red .ru{font-size:.85rem;color:#aab8cf;margin-top:1px}
+.gram{background:var(--paper);color:var(--ink);padding:15px 16px;border-radius:13px}
+.gram p{font-size:.91rem;line-height:1.58;margin-bottom:6px}
+.gram .ex{font-family:"Space Mono";font-size:.83rem;background:var(--winterbg);padding:9px 12px;margin:7px 0;border-radius:10px;line-height:1.5}
+.gram b{color:var(--winter2)}.gram .o{color:var(--autumn2);font-weight:700}.gram u{color:var(--autumn2);text-decoration:none;font-weight:700}
+.wb{display:grid;gap:7px;margin-top:4px}
+.wbi{background:var(--paper);color:var(--ink);padding:11px 14px;border-radius:13px;border:2px solid var(--line)}
+.wbi .root{font-family:"Baloo 2";font-weight:700;font-size:1rem;color:var(--winter2)}
+.wbi .deriv{font-size:.86rem;color:var(--soft);margin-top:3px;line-height:1.55}
+.wbi .deriv b{color:var(--ink);font-weight:800}
+.pair{display:flex;align-items:center;gap:8px;padding:9px 0;border-bottom:1px solid rgba(255,255,255,.13);font-size:.93rem}
+.pair .l,.pair .r{font-weight:600;color:#fff}
+.pair .sym{font-family:"Space Mono";font-weight:700;color:#f0c878;width:18px;text-align:center;flex:0 0 18px}
+.pair .pru{margin-left:auto;font-size:.79rem;color:#aab8cf;text-align:right}
+.chat{background:var(--paper);border:2px solid var(--line);border-radius:18px;overflow:hidden}
+.chat .top{background:linear-gradient(110deg,var(--sky),var(--spring));color:#fff;padding:15px;font-family:"Baloo 2";font-weight:700;text-align:center;font-size:1.1rem}
+.chat .body{padding:15px}
+.msg{max-width:85%;margin-bottom:9px;padding:11px 14px;font-size:.92rem;line-height:1.45;border-radius:16px}
+.msg.l{background:var(--winterbg);border-bottom-left-radius:4px}
+.msg.r{background:var(--sky);color:#fff;margin-left:auto;border-bottom-right-radius:4px}
+.msg b{font-weight:800;text-decoration:underline;text-underline-offset:2px}
+.msg .who{display:block;font-family:"Space Mono";font-size:.64rem;text-transform:uppercase;letter-spacing:.04em;opacity:.7;font-weight:700;margin-bottom:2px}
+.read{background:var(--paper);border:2px solid var(--line);border-top:6px solid var(--summer);border-radius:18px;padding:20px 18px}
+.read h3{font-family:"Baloo 2";font-weight:700;font-size:1.5rem;margin-bottom:10px;color:var(--winter2)}
+.read p{font-size:1rem;line-height:1.74}.read b{font-weight:700;color:var(--autumn2)}
+.read .ru{margin-top:14px;padding-top:13px;border-top:2px dashed var(--line);font-size:.92rem;color:var(--soft);line-height:1.62}
+.read .ru b{color:var(--soft);font-weight:700}
+.tgl{margin-top:13px;background:var(--sky);color:#fff;border:none;padding:11px 24px;border-radius:999px;font-family:"Space Mono";font-weight:700;cursor:pointer}
+.quiz{background:var(--paper);border:2px solid var(--line);border-radius:18px;padding:20px 18px}
+.qp{height:9px;background:var(--line);border-radius:999px;overflow:hidden;margin-bottom:16px}.qp i{display:block;height:100%;background:linear-gradient(90deg,var(--spring),var(--summer),var(--autumn),var(--winter));width:0;transition:.4s}
+.qt{font-family:"Baloo 2";font-weight:700;font-size:1.3rem;margin-bottom:13px;line-height:1.22;color:var(--winter2)}
+.opt{display:block;width:100%;text-align:left;background:var(--bg);border:2px solid var(--line);padding:12px 15px;margin-bottom:8px;border-radius:13px;font-family:inherit;font-size:.95rem;font-weight:700;color:var(--ink);cursor:pointer}
+.opt.ok{background:var(--springbg);border-color:var(--spring);color:var(--spring2)}
+.opt.no{background:var(--autumnbg);border-color:var(--autumn);color:var(--autumn2)}
+.exp{font-size:.86rem;color:var(--soft);margin-top:2px;padding:12px 14px;background:var(--summerbg);border-radius:10px;display:none}.exp.show{display:block}
+.qf{display:flex;justify-content:space-between;align-items:center;margin-top:13px;gap:10px}.qs{font-family:"Baloo 2";font-weight:700;font-size:1.2rem;color:var(--autumn2)}
+.qn{background:var(--sky);color:#fff;border:none;padding:11px 26px;border-radius:999px;font-family:"Space Mono";font-weight:700;cursor:pointer}.qn:disabled{opacity:.3}
+.qr{text-align:center;padding:14px}.qr .big{font-family:"Baloo 2";font-weight:800;font-size:3.2rem;color:var(--sky)}
+footer{margin-top:46px;padding:18px 0;text-align:center;font-family:"Baloo 2";font-weight:700;font-size:1.1rem;color:var(--soft)}
+</style><style>[data-cut]{display:none!important}footer{display:none!important}img.fe{display:inline-block;width:1em;height:1em;vertical-align:-.12em}html,body{overflow-x:clip}h1,h2,h3{overflow-wrap:anywhere}:lang(de){-webkit-hyphens:auto;hyphens:auto;hyphenate-limit-chars:12 4 4}@media (max-width:640px){:is(nav,header):is(.sticky,.fixed) :is(.text-xl,.text-lg,.text-2xl).font-bold{font-size:1rem;line-height:1.2;white-space:nowrap}:is(nav,header):is(.sticky,.fixed) .tracking-widest{display:none}}@media (max-width:640px){nav{flex-wrap:wrap;overflow-x:visible!important}}</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute"><defs>
+<symbol id="ic-sun" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2M5 5l1.5 1.5M17.5 17.5L19 19M19 5l-1.5 1.5M6.5 17.5L5 19"/></g></symbol>
+<symbol id="ic-cloud" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"><path d="M7 18a4 4 0 0 1 0-8 5 5 0 0 1 9.6-1.5A3.5 3.5 0 0 1 18 18H7Z"/></g></symbol>
+<symbol id="ic-rain" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M7 14a4 4 0 0 1 0-8 5 5 0 0 1 9.6-1.5A3.5 3.5 0 0 1 18 14H7Z"/><path d="M8 18l-1 2M12 18l-1 2M16 18l-1 2"/></g></symbol>
+<symbol id="ic-snow" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M7 13a4 4 0 0 1 0-8 5 5 0 0 1 9.6-1.5A3.5 3.5 0 0 1 18 13H7Z"/><path d="M9 18h.01M12 20h.01M15 18h.01M12 17h.01"/></g></symbol>
+<symbol id="ic-wind" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="M3 8h11a2.5 2.5 0 1 0-2.5-2.5M3 12h15a2.5 2.5 0 1 1-2.5 2.5M3 16h9a2 2 0 1 1-2 2"/></g></symbol>
+<symbol id="ic-cloudsun" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M8 6V4M4.5 7.5L3 6M12.5 7.5L14 6M5 11a3 3 0 0 1 5.8-1M7 19a3.5 3.5 0 0 1 0-7 4 4 0 0 1 7.7-1A3 3 0 0 1 18 19H7Z"/></g></symbol>
+<symbol id="ic-thermo" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13V5a2 2 0 0 1 4 0v8a4 4 0 1 1-4 0Z"/><path d="M12 13V9"/></g></symbol>
+<symbol id="ic-flower" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"><circle cx="12" cy="9" r="2.2"/><path d="M12 6.8c0-2.2-2-3.3-2-3.3s-1.2 2 0 3.3M12 6.8c0-2.2 2-3.3 2-3.3s1.2 2 0 3.3M9.8 9c-2.2 0-3.3-2-3.3-2s2-1.2 3.3 0M14.2 9c2.2 0 3.3-2 3.3-2s-2-1.2-3.3 0M12 11.2V21"/></g></symbol>
+<symbol id="ic-leaf" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 21c0-9 5-14 14-14 0 9-5 14-14 14ZM5 21c2-6 5-9 10-11"/></g></symbol>
+<symbol id="ic-flake" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2v20M4 7l16 10M20 7L4 17M12 6l-2.5-2.5M12 6l2.5-2.5M12 18l-2.5 2.5M12 18l2.5 2.5M6 9.5L3 9M6 9.5L5 12M18 14.5l3 .5M18 14.5l1-2.5"/></g></symbol>
+<symbol id="ic-storm" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M7 12a4 4 0 0 1 0-8 5 5 0 0 1 9.6-1.5A3.5 3.5 0 0 1 18 12M13 12l-3 4h4l-3 5"/></g></symbol>
+<symbol id="ic-fog" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="M5 9a4 4 0 0 1 7.6-1.5A3.2 3.2 0 0 1 18 9M4 13h16M6 16h13M5 19h11"/></g></symbol>
+<symbol id="ic-hot" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="8" cy="13" r="4"/><path d="M8 9V3M8 13h.01M16 4v8M16 4l-2 2M16 4l2 2M14 16h4M13 19h6"/></g></symbol>
+<symbol id="ic-cold" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2v20M6 6l12 12M18 6L6 18M9 4l3 2 3-2M9 20l3-2 3 2M4 9l2 3-2 3M20 9l-2 3 2 3"/></g></symbol>
+<symbol id="ic-drop" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"><path d="M12 3c4 5 6 8 6 11a6 6 0 0 1-12 0c0-3 2-6 6-11Z"/></g></symbol>
+<symbol id="ic-gauge" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 18a8 8 0 1 1 16 0M12 18l4-5M8 18h.01"/></g></symbol>
+<symbol id="ic-hail" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M7 13a4 4 0 0 1 0-8 5 5 0 0 1 9.6-1.5A3.5 3.5 0 0 1 18 13H7Z"/><circle cx="9" cy="19" r=".8"/><circle cx="13" cy="20" r=".8"/><circle cx="16" cy="18" r=".8"/></g></symbol>
+<symbol id="ic-ice" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3 18c2 0 2-1.5 4.5-1.5S10 18 12 18s2-1.5 4.5-1.5S19 18 21 18M5 14l3-3 3 2 3-3 3 2"/></g></symbol>
+<symbol id="ic-drizzle" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M7 13a4 4 0 0 1 0-8 5 5 0 0 1 9.6-1.5A3.5 3.5 0 0 1 18 13H7Z"/><path d="M9 17v1M12 18v1M15 17v1"/></g></symbol>
+<symbol id="ic-rainbow" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="M3 18a9 9 0 0 1 18 0M6 18a6 6 0 0 1 12 0M9 18a3 3 0 0 1 6 0"/></g></symbol>
+<symbol id="ic-calendar" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 9h18M8 3v4M16 3v4"/></g></symbol>
+<symbol id="ic-umbrella" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v2M3 12a9 9 0 0 1 18 0H3ZM12 12v7a2 2 0 0 0 4 0"/></g></symbol>
+<symbol id="ic-moon" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"><path d="M20 14a8 8 0 1 1-9-11 6.5 6.5 0 0 0 9 11Z"/></g></symbol>
+<symbol id="ic-stack" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"><path d="M12 3l9 5-9 5-9-5 9-5ZM3 13l9 5 9-5M3 17l9 5 9-5"/></g></symbol>
+<symbol id="ic-doc" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"><path d="M6 3h8l4 4v14H6V3ZM14 3v4h4"/></g></symbol>
+<symbol id="ic-swap" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 8h13l-3-3M20 16H7l3 3"/></g></symbol>
+<symbol id="ic-talk" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"><path d="M4 5h16v11H8l-4 4V5Z"/><path d="M8 9h8M8 12h5"/></g></symbol>
+<symbol id="ic-clock" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></g></symbol>
+</defs></svg>
+
+<div class="wrap">
+<nav><a href="#w">Wörter</a><a href="#s">Sätze</a><a href="#c">Chat</a><a href="#t">Text</a><a href="#b">Prüfung</a><a href="#q">Quiz</a></nav>
+<header>
+<div class="app">
+<span class="kick"><svg><use href="#ic-cloudsun"/></svg>Wortschatz · Thema 28</span>
+<h1>Wetter &amp;<br>Jahreszeiten</h1>
+<div class="sub">Погода и времена года – осадки, прогноз, климат</div>
+<div class="seasons"><span><svg><use href="#ic-flower"/></svg>Frühling</span><span><svg><use href="#ic-sun"/></svg>Sommer</span><span><svg><use href="#ic-leaf"/></svg>Herbst</span><span><svg><use href="#ic-flake"/></svg>Winter</span></div>
+</div>
+<div class="tags"><span class="tag on">B1</span><span class="tag on">B2</span><span class="tag on">C1</span><span class="tag">45 Wörter</span><span class="tag">22 Wendungen</span><span class="tag t">+ Prüfung</span></div>
+</header>
+<p class="intro">Погода и времена года – частая тема для small talk и описаний: осадки, прогноз, сезоны, климатические зоны. <b>45 слов + 22 выражения</b>, диалог, текст с переводом и расширенный <b>Prüfungs-Booster</b>: Redemittel, словообразование, коллокации, пары и грамматика (безличные глаголы и “es”: es regnet, es ist kalt).</p>
+<div class="leg"><span><i class="sw" style="background:var(--der)"></i><span class="art der">der</span></span><span><i class="sw" style="background:var(--die)"></i><span class="art die">die</span></span><span><i class="sw" style="background:var(--das)"></i><span class="art das">das</span></span></div>
+
+<section id="w"><div class="sh"><span class="n">1</span><h2>Wortschatz</h2><span class="ln"></span></div><p class="ssub">45 слов по уровням B1 → C1</p><div id="vocab"></div></section>
+<section id="s"><div class="sh"><span class="n">2</span><h2>Sätze &amp; Wendungen</h2><span class="ln"></span></div><p class="ssub">22 выражения о погоде</p><div id="phr"></div></section>
+
+<section id="c"><div class="sh"><span class="n">3</span><h2>Chat-Dialog</h2><span class="ln"></span></div><p class="ssub">Тео и Лена о прогнозе на выходные</p>
+<div class="chat"><div class="top">Theo &amp; Lena · Wochenend-Wetter</div><div class="body">
+<div class="msg l"><span class="who">Theo</span>Hast du die <b>Wettervorhersage</b> für das Wochenende gesehen? Es soll richtig schön werden!</div>
+<div class="msg r"><span class="who">Lena</span>Echt? Heute ist es noch so <b>bewölkt</b> und kühl. Heute Morgen hat es sogar geregnet.</div>
+<div class="msg l"><span class="who">Theo</span>Ja, aber ab Samstag <b>scheint</b> die <b>Sonne</b>. Die <b>Temperaturen</b> steigen auf 25 <b>Grad</b>!</div>
+<div class="msg r"><span class="who">Lena</span>Herrlich! Endlich richtiges <b>Sommerwetter</b>. Dann können wir ans Wasser fahren. ☀️</div>
+<div class="msg l"><span class="who">Theo</span>Genau. Nur am Sonntagabend soll ein <b>Gewitter</b> aufziehen – mit Blitz und Donner.</div>
+<div class="msg r"><span class="who">Lena</span>Macht nichts. Im <b>Sommer</b> sind solche <b>Schauer</b> ja oft nur kurz. Danach ist die Luft frisch.</div>
+<div class="msg l"><span class="who">Theo</span>Stimmt. Hauptsache, es bleibt <b>mild</b> und nicht so <b>schwül</b> wie letzte Woche.</div>
+<div class="msg r"><span class="who">Lena</span>Auf jeden Fall! Ich freue mich. Vergiss bloß die Sonnencreme nicht! 😎</div>
+</div></div></section>
+
+<section id="t"><div class="sh"><span class="n">4</span><h2>Lesetext</h2><span class="ln"></span></div><p class="ssub">Четыре времени года – текст уровня B2–C1 + перевод</p>
+<div class="read"><h3>Die vier Jahreszeiten</h3>
+<p>In Mitteleuropa erleben wir vier deutlich verschiedene <b>Jahreszeiten</b>. Im <b>Frühling</b> erwacht die Natur: Es wird <b>milder</b>, die Tage werden länger, und nach dem ersten warmen <b>Regen</b> beginnt alles zu blühen. Der <b>Sommer</b> bringt <b>Hitze</b> und lange, <b>sonnige</b> Tage. Allerdings kann es bei <b>schwüler</b> Luft auch heftige <b>Gewitter</b> mit <b>Hagel</b> geben. Im <b>Herbst</b> wird das <b>Wetter</b> dann zunehmend <b>wechselhaft</b>: Es ist oft <b>neblig</b>, <b>windig</b> und <b>regnerisch</b>, und die <b>Temperaturen</b> sinken spürbar. Schließlich folgt der <b>Winter</b> mit <b>Frost</b>, <b>Kälte</b> und manchmal <b>Schnee</b>. Bei <b>Glätte</b> auf den Straßen wird das Autofahren gefährlich. Welches Wetter uns konkret erwartet, verrät die <b>Wettervorhersage</b>: Ein <b>Hochdruckgebiet</b> bringt meist stabiles, sonniges Wetter, während ein <b>Tiefdruckgebiet</b> Wolken und <b>Niederschlag</b> mit sich bringt. So unterschiedlich die <b>Jahreszeiten</b> auch sind – jede hat ihren eigenen Reiz.</p>
+<button class="tgl" onclick="this.nextElementSibling.style.display='block';this.style.display='none'">Перевод ↓</button>
+<div class="ru" style="display:none">В Центральной Европе мы переживаем четыре отчётливо разных <b>времени года</b>. <b>Весной</b> природа просыпается: становится <b>мягче</b>, дни удлиняются, и после первого тёплого <b>дождя</b> всё начинает цвести. <b>Лето</b> приносит <b>жару</b> и долгие <b>солнечные</b> дни. Однако при <b>душном</b> воздухе могут случаться сильные <b>грозы</b> с <b>градом</b>. <b>Осенью</b> погода становится всё более <b>переменчивой</b>: часто <b>туманно</b>, <b>ветрено</b> и <b>дождливо</b>, а <b>температура</b> заметно падает. Наконец, наступает <b>зима</b> с <b>морозом</b>, <b>холодом</b> и иногда <b>снегом</b>. При <b>гололедице</b> на дорогах вождение становится опасным. Какая именно погода нас ждёт, подскажет <b>прогноз погоды</b>: <b>антициклон</b> приносит обычно устойчивую, солнечную погоду, тогда как <b>циклон</b> несёт облака и <b>осадки</b>. Какими бы разными ни были <b>времена года</b> – у каждого своя прелесть.</div>
+</div></section>
+
+<section id="b"><div class="sh"><span class="n">5</span><h2>Prüfungs-Booster</h2><span class="ln"></span></div><p class="ssub">Redemittel, словообразование, коллокации и пары</p>
+<div class="booster">
+<div class="bh"><svg><use href="#ic-talk"/></svg>Redemittel · Sprechen &amp; Schreiben</div>
+<div id="red"></div>
+<div class="bh sp"><svg><use href="#ic-stack"/></svg>Wortbildung · корни и производные</div>
+<div class="wb" id="wb"></div>
+<div class="bh wi"><svg><use href="#ic-clock"/></svg>Mini-Grammatik · безличное “es” (Wetterverben)</div>
+<div class="gram">
+<p>Погодные глаголы – <b>безличные</b>: подлежащее всегда <span class="o">es</span> (без реального деятеля).</p>
+<div class="ex"><b>Es</b> regnet. · <b>Es</b> schneit. · <b>Es</b> donnert und blitzt. · <b>Es</b> friert. · <b>Es</b> ist kalt / warm / neblig.</div>
+<p>“es” нельзя опускать, но при инверсии оно встаёт после глагола: <u>Heute <b>regnet es</b>.</u> · <u>Morgen <b>wird es</b> kalt.</u> (прогноз – Futur с werden).</p>
+<div class="ex">Frage: Wie ist das Wetter? – <b>Es</b> ist sonnig. · <b>Es</b> gibt ein Gewitter. · <b>Es</b> sind 20 Grad.</div>
+</div>
+<div class="bh sp"><svg><use href="#ic-doc"/></svg>Kollokationen · “слово + слово”</div>
+<div class="gram">
+<p><b>die Sonne</b> scheint · <b>der Regen</b> fällt · <b>ein Gewitter</b> zieht auf · <b>die Temperatur</b> steigt / sinkt · <b>der Wind</b> weht · <b>der Schnee</b> fällt / schmilzt · <b>bei</b> Regen / Frost / Glätte · <b>die Vorhersage</b> stimmt · <b>das Wetter</b> schlägt um.</p>
+</div>
+<div class="bh"><svg><use href="#ic-swap"/></svg>Synonyme &amp; Gegenteile</div>
+<div id="pairs"></div>
+</div></section>
+
+<section id="q"><div class="sh"><span class="n">6</span><h2>Quiz</h2><span class="ln"></span></div><p class="ssub">8 вопросов – уровень B2–C1 – с ответами</p>
+<div class="quiz"><div class="qp"><i id="qbar"></i></div><div id="qbody"><div class="qt" id="qt"></div><div id="qo"></div><div class="exp" id="qe"></div></div>
+<div class="qf"><span class="qs" id="qs">0 / 8</span><button class="qn" id="qn" disabled>Weiter ›</button></div></div></section>
+
+<footer>Wortschatz · Wetter &amp; Jahreszeiten · B1–C1</footer>
+</div>
+
+<script>
+const vocab=[
+{lvl:1,ic:'cloudsun',art:'das',w:'Wetter',tr:'вЭттер',ru:'погода',ex:'Wie ist das Wetter heute?'},
+{lvl:1,ic:'sun',art:'die',w:'Sonne',tr:'зОнне',ru:'солнце',ex:'Die Sonne scheint hell.'},
+{lvl:1,ic:'rain',art:'der',w:'Regen',tr:'рЭген',ru:'дождь',ex:'Der Regen hört nicht auf.'},
+{lvl:1,ic:'snow',art:'der',w:'Schnee',tr:'шнЭе',ru:'снег',ex:'Im Winter liegt viel Schnee.'},
+{lvl:1,ic:'wind',art:'der',w:'Wind',tr:'винд',ru:'ветер',ex:'Der Wind ist heute stark.'},
+{lvl:1,ic:'cloud',art:'die',w:'Wolke',tr:'вОльке',ru:'облако',ex:'Eine dunkle Wolke zieht auf.'},
+{lvl:1,ic:'cloudsun',art:'der',w:'Himmel',tr:'хИммель',ru:'небо',ex:'Der Himmel ist blau.'},
+{lvl:1,ic:'thermo',art:'die',w:'Temperatur',tr:'температУр',ru:'температура',ex:'Die Temperatur liegt bei 20 Grad.'},
+{lvl:1,ic:'thermo',art:'der',w:'Grad',tr:'град',ru:'градус',ex:'Heute sind es 15 Grad.'},
+{lvl:1,ic:'calendar',art:'die',w:'Jahreszeit',tr:'йАресцайт',ru:'время года',ex:'Welche Jahreszeit magst du?'},
+{lvl:1,ic:'flower',art:'der',w:'Frühling',tr:'фрЮлинг',ru:'весна',ex:'Im Frühling blühen die Blumen.'},
+{lvl:1,ic:'sun',art:'der',w:'Sommer',tr:'зОммер',ru:'лето',ex:'Der Sommer ist heiß.'},
+{lvl:1,ic:'leaf',art:'der',w:'Herbst',tr:'хербст',ru:'осень',ex:'Im Herbst fallen die Blätter.'},
+{lvl:1,ic:'flake',art:'der',w:'Winter',tr:'вИнтер',ru:'зима',ex:'Der Winter ist kalt.'},
+{lvl:1,ic:'hot',art:'',w:'warm',tr:'варм',ru:'тёплый',ex:'Heute ist es schön warm.'},
+{lvl:1,ic:'cold',art:'',w:'kalt',tr:'кальт',ru:'холодный',ex:'Im Januar ist es sehr kalt.'},
+{lvl:1,ic:'hot',art:'',w:'heiß',tr:'хайс',ru:'жаркий',ex:'Im Sommer ist es oft heiß.'},
+{lvl:1,ic:'rain',art:'',w:'regnen',tr:'рЭгнен',ru:'идти (о дожде)',ex:'Es regnet seit Stunden.'},
+{lvl:1,ic:'snow',art:'',w:'schneien',tr:'шнАйен',ru:'идти (о снеге)',ex:'Heute Nacht hat es geschneit.'},
+{lvl:1,ic:'sun',art:'',w:'scheinen',tr:'шАйнен',ru:'светить',ex:'Die Sonne scheint den ganzen Tag.'},
+{lvl:2,ic:'sun',art:'',w:'sonnig',tr:'зОних',ru:'солнечный',ex:'Es wird ein sonniger Tag.'},
+{lvl:2,ic:'rain',art:'',w:'regnerisch',tr:'рЭгнериш',ru:'дождливый',ex:'Das Wetter ist trüb und regnerisch.'},
+{lvl:2,ic:'cloud',art:'',w:'bewölkt',tr:'бевЁлькт',ru:'облачный',ex:'Der Himmel ist stark bewölkt.'},
+{lvl:2,ic:'wind',art:'',w:'windig',tr:'вИндих',ru:'ветреный',ex:'An der Küste ist es sehr windig.'},
+{lvl:2,ic:'fog',art:'',w:'neblig',tr:'нЭблих',ru:'туманный',ex:'Am Morgen war es neblig.'},
+{lvl:2,ic:'fog',art:'der',w:'Nebel',tr:'нЭбель',ru:'туман',ex:'Der Nebel ist sehr dicht.'},
+{lvl:2,ic:'storm',art:'das',w:'Gewitter',tr:'гевИттер',ru:'гроза',ex:'Ein Gewitter zieht auf.'},
+{lvl:2,ic:'storm',art:'der',w:'Sturm',tr:'штурм',ru:'буря, шторм',ex:'Der Sturm hat Bäume umgeworfen.'},
+{lvl:2,ic:'drizzle',art:'der',w:'Schauer',tr:'шАуэр',ru:'кратковременный ливень',ex:'Es gibt einzelne Schauer.'},
+{lvl:2,ic:'flake',art:'der',w:'Frost',tr:'фрост',ru:'мороз',ex:'In der Nacht gab es Frost.'},
+{lvl:2,ic:'hot',art:'die',w:'Hitze',tr:'хИтце',ru:'жара',ex:'Die Hitze ist kaum auszuhalten.'},
+{lvl:2,ic:'cold',art:'die',w:'Kälte',tr:'кЭльте',ru:'холод',ex:'Die Kälte kriecht in die Knochen.'},
+{lvl:2,ic:'umbrella',art:'die',w:'Wettervorhersage',tr:'вЭттерфоргерзаге',ru:'прогноз погоды',ex:'Die Wettervorhersage verspricht Sonne.'},
+{lvl:2,ic:'cloudsun',art:'',w:'mild',tr:'мильд',ru:'мягкий (о погоде)',ex:'Der Winter war dieses Jahr mild.'},
+{lvl:2,ic:'cloud',art:'',w:'wechselhaft',tr:'вЭксельхафт',ru:'переменчивый',ex:'Im April ist das Wetter wechselhaft.'},
+{lvl:3,ic:'rain',art:'der',w:'Niederschlag',tr:'нИдершлаг',ru:'осадки',ex:'Es wird kaum Niederschlag erwartet.'},
+{lvl:3,ic:'drop',art:'die',w:'Luftfeuchtigkeit',tr:'лУфтфойхтихкайт',ru:'влажность воздуха',ex:'Die Luftfeuchtigkeit ist sehr hoch.'},
+{lvl:3,ic:'gauge',art:'das',w:'Hochdruckgebiet',tr:'хОхдрукгебит',ru:'антициклон',ex:'Ein Hochdruckgebiet bringt schönes Wetter.'},
+{lvl:3,ic:'gauge',art:'das',w:'Tiefdruckgebiet',tr:'тИфдрукгебит',ru:'циклон',ex:'Das Tiefdruckgebiet bringt Regen.'},
+{lvl:3,ic:'hail',art:'der',w:'Hagel',tr:'хАгель',ru:'град',ex:'Der Hagel beschädigte die Autos.'},
+{lvl:3,ic:'ice',art:'die',w:'Glätte',tr:'глЭтте',ru:'гололедица',ex:'Bei Glätte ist Vorsicht geboten.'},
+{lvl:3,ic:'hot',art:'',w:'schwül',tr:'швюль',ru:'душный, знойный',ex:'Vor dem Gewitter ist es schwül.'},
+{lvl:3,ic:'flake',art:'',w:'frostig',tr:'фрОстих',ru:'морозный',ex:'Ein frostiger Morgen erwartet uns.'},
+{lvl:3,ic:'cloud',art:'die',w:'Bewölkung',tr:'бевЁлькунг',ru:'облачность',ex:'Die Bewölkung nimmt zu.'},
+{lvl:3,ic:'drizzle',art:'der',w:'Nieselregen',tr:'нИзельреген',ru:'морось',ex:'Ein feiner Nieselregen setzte ein.'}
+];
+const phrases=[
+{de:'Wie ist das Wetter?',tr:'ви ист дас вЭттер',ru:'какая погода?'},
+{de:'die Sonne scheint',tr:'ди зОнне шайнт',ru:'солнце светит'},
+{de:'es regnet in Strömen',tr:'эс рЭгнет ин штрЁмен',ru:'льёт как из ведра'},
+{de:'ein Gewitter zieht auf',tr:'',ru:'надвигается гроза'},
+{de:'die Temperatur steigt',tr:'',ru:'температура растёт'},
+{de:'die Temperatur sinkt',tr:'',ru:'температура падает'},
+{de:'der Wind weht stark',tr:'дэр винд вэт штарк',ru:'дует сильный ветер'},
+{de:'es ist bewölkt',tr:'эс ист бевЁлькт',ru:'облачно'},
+{de:'es friert',tr:'эс фрирт',ru:'подмораживает'},
+{de:'das Wetter schlägt um',tr:'',ru:'погода меняется'},
+{de:'bei schönem Wetter',tr:'бай шЁнем вЭттер',ru:'в хорошую погоду'},
+{de:'bei Regen und Wind',tr:'',ru:'в дождь и ветер'},
+{de:'die Sonne geht auf',tr:'ди зОнне гейт ауф',ru:'солнце восходит'},
+{de:'die Sonne geht unter',tr:'',ru:'солнце заходит'},
+{de:'es wird langsam wärmer',tr:'',ru:'постепенно теплеет'},
+{de:'einen Regenschirm mitnehmen',tr:'',ru:'взять зонт'},
+{de:'in der Sonne liegen',tr:'ин дэр зОнне лИген',ru:'лежать на солнце'},
+{de:'es herrscht dichter Nebel',tr:'',ru:'стоит густой туман'},
+{de:'die Vorhersage stimmt',tr:'',ru:'прогноз сбывается'},
+{de:'der Schnee schmilzt',tr:'дэр шнэ шмильцт',ru:'снег тает'},
+{de:'bei jedem Wetter',tr:'бай йЕдем вЭттер',ru:'в любую погоду'},
+{de:'es klart wieder auf',tr:'эс кларт вИдер ауф',ru:'снова проясняется'}
+];
+const redemittel=[
+{de:'Heute ist es … (sonnig / regnerisch / bewölkt).',ru:'Сегодня … (солнечно / дождливо / облачно).'},
+{de:'Die Wettervorhersage sagt für morgen … voraus.',ru:'Прогноз обещает на завтра …'},
+{de:'Im Vergleich zu gestern ist es heute deutlich …',ru:'По сравнению со вчера сегодня заметно …'},
+{de:'Am liebsten mag ich den … (Frühling / Sommer …), weil …',ru:'Больше всего я люблю … (весну / лето …), потому что …'},
+{de:'Bei diesem Wetter sollte man …',ru:'В такую погоду стоит …'},
+{de:'Einerseits mag ich den Sommer, andererseits ist die Hitze …',ru:'С одной стороны я люблю лето, с другой жара …'},
+{de:'Es sieht so aus, als ob es gleich regnen würde.',ru:'Похоже, что сейчас пойдёт дождь.'},
+{de:'Das Wetter wird zunehmend wechselhaft.',ru:'Погода становится всё более переменчивой.'},
+{de:'Bei uns ist das Klima eher … (mild / rau / feucht).',ru:'У нас климат скорее … (мягкий / суровый / влажный).'},
+{de:'Letztlich hat jede Jahreszeit ihren eigenen Reiz.',ru:'В итоге у каждого сезона своя прелесть.'}
+];
+const wordbuild=[
+{root:'das Wetter (погода)',d:'die <b>Wetter</b>vorhersage · der <b>Wetter</b>bericht · das Un<b>wetter</b> · die <b>Wetter</b>lage · <b>wetter</b>fest'},
+{root:'der Regen (дождь)',d:'der <b>Regen</b>schirm · <b>regn</b>erisch · der <b>Regen</b>bogen · der <b>Regen</b>mantel · der <b>Regen</b>schauer'},
+{root:'die Sonne (солнце)',d:'<b>sonnig</b> · der <b>Sonnen</b>schein · der <b>Sonnen</b>aufgang · der <b>Sonnen</b>untergang · die <b>Sonnen</b>creme'},
+{root:'der Schnee (снег)',d:'<b>schnei</b>en · der <b>Schnee</b>mann · die <b>Schnee</b>flocke · der <b>Schnee</b>sturm · <b>schnee</b>bedeckt'},
+{root:'der Winter (зима)',d:'<b>winter</b>lich · der <b>Winter</b>schlaf · die <b>Winter</b>reifen · <b>über</b><b>winter</b>n · der <b>Winter</b>einbruch'}
+];
+const pairs=[
+{a:'warm',b:'kalt',t:'opp',ru:'тёплый / холодный'},
+{a:'die Hitze',b:'die Kälte',t:'opp',ru:'жара / холод'},
+{a:'sonnig',b:'bewölkt',t:'opp',ru:'солнечный / облачный'},
+{a:'der Sommer',b:'der Winter',t:'opp',ru:'лето / зима'},
+{a:'steigen',b:'sinken',t:'opp',ru:'расти / падать'},
+{a:'der Schauer',b:'der Niederschlag',t:'syn',ru:'ливень / осадки'},
+{a:'feucht',b:'trocken',t:'opp',ru:'влажный / сухой'},
+{a:'mild',b:'rau',t:'opp',ru:'мягкий / суровый'},
+{a:'die Vorhersage',b:'die Prognose',t:'syn',ru:'прогноз'}
+];
+const quiz=[
+{q:'Безличный глагол: “Идёт дождь” –',o:['Das regnet','Es regnet','Er regnet'],a:1,ex:'Погодные глаголы безличны: подлежащее – es. Es regnet.'},
+{q:'“Сегодня идёт снег” (с инверсией) –',o:['Heute es schneit','Heute schneit es','Heute schneit'],a:1,ex:'После Heute – инверсия, но es сохраняется: Heute schneit es.'},
+{q:'Прогноз (Futur): “Завтра будет холодно” –',o:['Morgen es wird kalt','Morgen wird es kalt','Morgen wird kalt'],a:1,ex:'werden + es: Morgen wird es kalt.'},
+{q:'Артикль слова „Gewitter“ –',o:['der','die','das'],a:2,ex:'das Gewitter (гроза).'},
+{q:'Противоположность „die Hitze“ –',o:['die Kälte','der Frost','der Nebel'],a:0,ex:'die Hitze (жара) ↔ die Kälte (холод).'},
+{q:'“Надвигается гроза” –',o:['ein Gewitter zieht auf','ein Gewitter fällt','ein Gewitter scheint'],a:0,ex:'ein Gewitter zieht auf – устойчивая коллокация.'},
+{q:'„schwül“ означает –',o:['морозный','душный, знойный','ветреный'],a:1,ex:'schwül – жаркий и влажный (перед грозой).'},
+{q:'„Hochdruckgebiet“ обычно приносит –',o:['ясную, стабильную погоду','дождь и облака','снегопад'],a:0,ex:'Антициклон (высокое давление) → стабильная, солнечная погода.'}
+];
+const vc=document.getElementById('vocab');let cur=0;
+vocab.forEach(v=>{if(v.lvl!==cur){cur=v.lvl;const h=document.createElement('div');h.className='lvl l'+cur;h.textContent=cur===1?'B1 · Grundwortschatz':cur===2?'B2 · Aufbauwortschatz':'C1 · Oberstufe';vc.appendChild(h);}
+const a=v.art?'<span class="art '+v.art+'">'+v.art+'</span> ':'';
+const d=document.createElement('div');d.className='w l'+v.lvl;d.innerHTML='<div class="ic"><svg><use href="#ic-'+v.ic+'"/></svg></div><div class="b"><div class="t">'+a+v.w+'</div><div class="tr">'+v.tr+'</div><div class="ru">'+v.ru+'</div><div class="ex">'+v.ex+'</div></div>';vc.appendChild(d);});
+const pc=document.getElementById('phr');phrases.forEach(p=>{const d=document.createElement('div');d.className='p';d.innerHTML='<div class="de">'+p.de+'</div>'+(p.tr?'<div class="tr">['+p.tr+']</div>':'')+'<div class="ru">'+p.ru+'</div>';pc.appendChild(d);});
+const rc=document.getElementById('red');redemittel.forEach(r=>{const d=document.createElement('div');d.className='red';d.innerHTML='<div class="de">'+r.de+'</div><div class="ru">'+r.ru+'</div>';rc.appendChild(d);});
+const wbc=document.getElementById('wb');wordbuild.forEach(w=>{const d=document.createElement('div');d.className='wbi';d.innerHTML='<div class="root">'+w.root+'</div><div class="deriv">'+w.d+'</div>';wbc.appendChild(d);});
+const prc=document.getElementById('pairs');pairs.forEach(p=>{const d=document.createElement('div');d.className='pair';d.innerHTML='<span class="l">'+p.a+'</span><span class="sym">'+(p.t==='opp'?'≠':'=')+'</span><span class="r">'+p.b+'</span><span class="pru">'+p.ru+'</span>';prc.appendChild(d);});
+let qi=0,sc=0,ans=false;const qt=document.getElementById('qt'),qo=document.getElementById('qo'),qe=document.getElementById('qe'),qbar=document.getElementById('qbar'),qs=document.getElementById('qs'),qn=document.getElementById('qn'),qbody=document.getElementById('qbody');
+function rq(){ans=false;qn.disabled=true;qe.className='exp';const it=quiz[qi];qt.textContent=(qi+1)+'. '+it.q;qo.innerHTML='';qbar.style.width=(qi/quiz.length*100)+'%';it.o.forEach((o,i)=>{const b=document.createElement('button');b.className='opt';b.textContent=o;b.onclick=()=>pick(i,b,it);qo.appendChild(b);});}
+function pick(i,b,it){if(ans)return;ans=true;[...qo.children].forEach((x,j)=>{x.disabled=true;if(j===it.a)x.classList.add('ok');});if(i!==it.a)b.classList.add('no');if(i===it.a)sc++;qs.textContent=sc+' / '+quiz.length;qe.textContent='✔ '+it.ex;qe.className='exp show';qn.disabled=false;}
+qn.onclick=()=>{if(qi<quiz.length-1){qi++;rq();}else{qbar.style.width='100%';const p=Math.round(sc/quiz.length*100);qbody.innerHTML='<div class="qr"><div class="big">'+sc+' / '+quiz.length+'</div><p>'+(p>=80?'Ausgezeichnet!':p>=50?'Gut gemacht!':'Weiter üben!')+' ('+p+'%)</p></div>';qn.textContent='Neu';qn.onclick=()=>location.reload();}};
+rq();
+</script>
+</body></html>

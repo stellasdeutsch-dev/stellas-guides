@@ -1,0 +1,332 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<script src="conf.js"></script>
+<script src="../app-kit/shim.min.js"></script>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Nachrichten & Presse · B2–C1</title>
+<link href="../app-kit/fonts/ffe7e31496.css" rel="stylesheet">
+<style>
+:root{--bg:#f3efe6;--paper:#fbf9f3;--ink:#1a1814;--soft:#5a554c;--line:#cfc7b6;--rule:#1a1814;
+--red:#a8261c;--red2:#7f1a12;--sepia:#6b5d44;--blue:#2a4a6b;
+--redbg:#f0ddd9;--bluebg:#dde6ef;--sepiabg:#ece4d2;
+--der:#2a4a6b;--die:#a8261c;--das:#3f6b3a;}
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:"Source Serif 4",Georgia,serif;color:var(--ink);line-height:1.55;-webkit-font-smoothing:antialiased;padding-bottom:40px;background:var(--bg)}
+.wrap{max-width:580px;margin:0 auto;padding:0 16px;background:var(--paper);box-shadow:0 0 30px rgba(0,0,0,.06)}
+nav{position:sticky;top:0;z-index:5;background:var(--ink);margin:0 -16px;padding:9px 16px;display:flex;gap:0;overflow-x:auto;scrollbar-width:none}
+nav::-webkit-scrollbar{display:none}
+nav a{flex:0 0 auto;font-family:"Oswald";font-size:12px;font-weight:500;letter-spacing:.08em;text-transform:uppercase;text-decoration:none;color:#e8e3d6;padding:5px 13px;white-space:nowrap;border-right:1px solid rgba(255,255,255,.18)}
+nav a:active{color:#fff;background:var(--red)}
+header{padding:18px 0 0;text-align:center}
+.dateline{display:flex;justify-content:space-between;align-items:center;font-family:"Oswald";font-size:10px;letter-spacing:.1em;text-transform:uppercase;color:var(--soft);border-bottom:1px solid var(--rule);padding-bottom:6px}
+.masthead{border-bottom:3px double var(--rule);padding:14px 0 12px;margin-bottom:3px}
+.masthead .kick{font-family:"Oswald";font-size:11px;letter-spacing:.3em;text-transform:uppercase;color:var(--red);font-weight:600}
+h1{font-family:"Playfair Display";font-weight:900;font-size:clamp(2.6rem,13vw,4.4rem);line-height:.92;letter-spacing:-.02em;margin:6px 0 4px}
+.masthead .ed{font-family:"Oswald";font-size:10px;letter-spacing:.16em;text-transform:uppercase;color:var(--soft);margin-top:8px;border-top:1px solid var(--line);padding-top:7px}
+.sub{font-family:"Source Serif 4";font-style:italic;font-size:1.06rem;color:var(--soft);margin-top:12px}
+.tags{display:flex;flex-wrap:wrap;gap:6px;margin-top:14px;justify-content:center}
+.tag{font-family:"Oswald";font-size:11px;font-weight:500;letter-spacing:.05em;text-transform:uppercase;padding:5px 11px;background:var(--paper);color:var(--soft);border:1px solid var(--rule)}
+.tag.on{background:var(--ink);color:var(--paper);border-color:var(--ink)}
+.tag.t{background:var(--red);color:#fff;border-color:var(--red)}
+.intro{font-size:.98rem;color:var(--soft);margin:16px 0;padding:14px 0;border-top:1px solid var(--rule);border-bottom:1px solid var(--rule);column-count:1}
+.intro::first-letter{font-family:"Playfair Display";font-size:3.2rem;font-weight:800;float:left;line-height:.8;margin:4px 8px 0 0;color:var(--red)}
+.intro b{color:var(--ink);font-weight:700}
+.leg{display:flex;flex-wrap:wrap;gap:14px;margin:14px 0;padding:11px 14px;background:var(--sepiabg);border:1px solid var(--line);justify-content:center}
+.leg span{display:flex;align-items:center;gap:6px;font-size:.84rem;font-weight:600}
+.sw{width:13px;height:13px}
+.art{font-weight:700;font-family:"Oswald"}.art.der{color:var(--der)}.art.die{color:var(--die)}.art.das{color:var(--das)}
+.sh{display:flex;align-items:center;gap:11px;margin:44px 0 4px;border-bottom:3px double var(--rule);padding-bottom:6px}
+.sh .n{flex:0 0 auto;width:38px;height:38px;background:var(--ink);color:var(--paper);display:grid;place-items:center;font-family:"Playfair Display";font-weight:800;font-size:1.2rem}
+.sh h2{font-family:"Playfair Display";font-size:1.7rem;font-weight:800;letter-spacing:-.01em;line-height:1}
+.ssub{color:var(--soft);font-size:.88rem;margin:7px 0 14px;font-style:italic}
+.lvl{margin:24px 0 9px;font-family:"Oswald";font-weight:600;font-size:.74rem;letter-spacing:.1em;text-transform:uppercase;color:var(--paper);background:var(--blue);padding:5px 13px;display:inline-block}
+.lvl.l2{background:var(--red)}.lvl.l3{background:var(--sepia)}
+.w{display:flex;gap:13px;align-items:flex-start;background:var(--paper);border-bottom:1px solid var(--line);padding:13px 4px;margin-bottom:0}
+.w .ic{flex:0 0 42px;width:42px;height:42px;display:grid;place-items:center;background:var(--bluebg);color:var(--blue);border:1px solid var(--der)}
+.w.l2 .ic{background:var(--redbg);color:var(--red2);border-color:var(--red)}
+.w.l3 .ic{background:var(--sepiabg);color:var(--sepia);border-color:var(--sepia)}
+.w .ic svg{width:23px;height:23px}
+.w .t{font-family:"Playfair Display";font-size:1.12rem;font-weight:700;line-height:1.14}
+.w .tr{font-family:"Oswald";font-size:.73rem;color:var(--blue);font-weight:400;letter-spacing:.02em;margin-top:3px}.w .tr::before{content:"["}.w .tr::after{content:"]"}
+.w.l2 .tr{color:var(--red2)}.w.l3 .tr{color:var(--sepia)}
+.w .ru{font-size:.93rem;font-weight:600;margin-top:1px}
+.w .ex{font-size:.87rem;color:var(--soft);font-style:italic;margin-top:5px}
+.p{background:var(--paper);border-left:3px solid var(--ink);padding:10px 14px;margin-bottom:7px;background:var(--sepiabg)}
+.p .de{font-family:"Playfair Display";font-weight:700;font-size:1.02rem}
+.p .tr{font-family:"Oswald";font-size:.72rem;color:var(--red2);font-weight:400;margin-top:2px;letter-spacing:.02em}
+.p .ru{font-size:.88rem;color:var(--soft);margin-top:1px}
+.booster{background:var(--ink);color:#e3ddd0;padding:22px 18px;margin-top:6px;border-top:4px solid var(--red)}
+.booster .bh{font-family:"Oswald";font-weight:600;font-size:.9rem;letter-spacing:.08em;text-transform:uppercase;color:#e8b4ae;margin:24px 0 12px;display:flex;align-items:center;gap:9px}
+.booster .bh:first-child{margin-top:0}
+.booster .bh svg{width:18px;height:18px}
+.booster .bh.bl{color:#9db8d2}.booster .bh.se{color:#cbb98f}
+.red-i{background:rgba(255,255,255,.06);border-left:3px solid var(--red);padding:10px 13px;margin-bottom:7px}
+.red-i .de{font-weight:600;font-size:.99rem;color:#fff;font-family:"Source Serif 4"}
+.red-i .ru{font-size:.85rem;color:#bdb7a8;margin-top:1px;font-style:italic}
+.gram{background:var(--paper);color:var(--ink);padding:15px 16px}
+.gram p{font-size:.92rem;line-height:1.6;margin-bottom:6px}
+.gram .ex{font-size:.93rem;background:var(--bluebg);padding:9px 12px;margin:7px 0;font-style:italic}
+.gram b{color:var(--blue);font-style:normal;font-weight:700}.gram .o{color:var(--red2);font-weight:700}.gram u{color:var(--red2);text-decoration:none;font-weight:700}
+.wb{display:grid;gap:7px;margin-top:4px}
+.wbi{background:var(--paper);color:var(--ink);padding:11px 14px;border:1px solid var(--line)}
+.wbi .root{font-family:"Playfair Display";font-weight:700;font-size:1rem;color:var(--blue)}
+.wbi .deriv{font-size:.86rem;color:var(--soft);margin-top:3px;line-height:1.55}
+.wbi .deriv b{color:var(--ink);font-weight:700}
+.pair{display:flex;align-items:center;gap:8px;padding:9px 0;border-bottom:1px solid rgba(255,255,255,.14);font-size:.93rem}
+.pair .l,.pair .r{font-weight:600;color:#fff}
+.pair .sym{font-family:"Oswald";font-weight:600;color:#e8b4ae;width:18px;text-align:center;flex:0 0 18px}
+.pair .pru{margin-left:auto;font-size:.79rem;color:#bdb7a8;text-align:right;font-style:italic}
+.chat{background:var(--paper);border:1px solid var(--rule)}
+.chat .top{background:var(--ink);color:var(--paper);padding:13px;font-family:"Oswald";font-weight:500;letter-spacing:.12em;text-transform:uppercase;text-align:center;font-size:.86rem}
+.chat .body{padding:15px}
+.msg{max-width:86%;margin-bottom:9px;padding:10px 14px;font-size:.93rem;line-height:1.48}
+.msg.l{background:var(--sepiabg);border:1px solid var(--line)}
+.msg.r{background:var(--ink);color:#f1ece0;margin-left:auto}
+.msg b{font-weight:700;text-decoration:underline;text-underline-offset:2px}
+.msg .who{display:block;font-family:"Oswald";font-size:.64rem;text-transform:uppercase;letter-spacing:.08em;opacity:.7;font-weight:500;margin-bottom:2px}
+.read{background:var(--paper);border-top:3px double var(--rule);border-bottom:3px double var(--rule);padding:20px 4px}
+.read h3{font-family:"Playfair Display";font-weight:800;font-size:1.6rem;margin-bottom:4px;line-height:1.05;text-align:center}
+.read .byline{font-family:"Oswald";font-size:.7rem;letter-spacing:.1em;text-transform:uppercase;color:var(--soft);text-align:center;margin-bottom:12px;border-bottom:1px solid var(--line);padding-bottom:10px}
+.read p{font-size:1rem;line-height:1.72;text-align:justify;hyphens:auto}
+.read p::first-letter{font-family:"Playfair Display";font-size:3rem;font-weight:800;float:left;line-height:.78;margin:4px 8px 0 0;color:var(--ink)}
+.read b{font-weight:700;color:var(--red2)}
+.read .ru{margin-top:14px;padding-top:13px;border-top:1px dashed var(--line);font-size:.92rem;color:var(--soft);line-height:1.62;text-align:left}
+.read .ru::first-letter{font-size:1rem;float:none;margin:0;font-family:"Source Serif 4";font-weight:400;color:var(--soft)}
+.read .ru b{color:var(--soft);font-weight:700}
+.tgl{margin-top:13px;background:var(--ink);color:var(--paper);border:none;padding:11px 24px;font-family:"Oswald";font-weight:500;letter-spacing:.08em;text-transform:uppercase;font-size:.82rem;cursor:pointer}
+.quiz{background:var(--paper);border:1px solid var(--rule);padding:20px 16px}
+.qp{height:5px;background:var(--line);overflow:hidden;margin-bottom:16px}.qp i{display:block;height:100%;background:var(--red);width:0;transition:.4s}
+.qt{font-family:"Playfair Display";font-size:1.25rem;font-weight:700;margin-bottom:13px;line-height:1.25}
+.opt{display:block;width:100%;text-align:left;background:var(--bg);border:1px solid var(--rule);padding:12px 15px;margin-bottom:8px;font-family:"Source Serif 4";font-size:.96rem;font-weight:600;color:var(--ink);cursor:pointer}
+.opt.ok{background:var(--bluebg);border-color:var(--blue);color:var(--blue)}
+.opt.no{background:var(--redbg);border-color:var(--red);color:var(--red2)}
+.exp{font-size:.86rem;color:var(--soft);margin-top:2px;padding:12px 14px;background:var(--sepiabg);display:none;font-style:italic}.exp.show{display:block}
+.qf{display:flex;justify-content:space-between;align-items:center;margin-top:13px;gap:10px}.qs{font-family:"Oswald";font-weight:600;font-size:.95rem;color:var(--red2);letter-spacing:.05em}
+.qn{background:var(--ink);color:var(--paper);border:none;padding:11px 24px;font-family:"Oswald";font-weight:500;letter-spacing:.08em;text-transform:uppercase;font-size:.82rem;cursor:pointer}.qn:disabled{opacity:.3}
+.qr{text-align:center;padding:14px}.qr .big{font-family:"Playfair Display";font-size:3rem;font-weight:800}
+footer{margin-top:40px;padding:18px 0;text-align:center;font-family:"Oswald";font-weight:400;letter-spacing:.1em;text-transform:uppercase;font-size:.78rem;color:var(--soft);border-top:3px double var(--rule)}
+</style><style>[data-cut]{display:none!important}footer{display:none!important}img.fe{display:inline-block;width:1em;height:1em;vertical-align:-.12em}html,body{overflow-x:clip}h1,h2,h3{overflow-wrap:anywhere}:lang(de){-webkit-hyphens:auto;hyphens:auto;hyphenate-limit-chars:12 4 4}@media (max-width:640px){:is(nav,header):is(.sticky,.fixed) :is(.text-xl,.text-lg,.text-2xl).font-bold{font-size:1rem;line-height:1.2;white-space:nowrap}:is(nav,header):is(.sticky,.fixed) .tracking-widest{display:none}}@media (max-width:640px){nav{flex-wrap:wrap;overflow-x:visible!important}}</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute"><defs>
+<symbol id="ic-news" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"><path d="M4 5h12v14H5a1 1 0 0 1-1-1V5ZM16 8h3v9a2 2 0 0 1-2 2M7 8h6M7 11h6M7 14h4"/></g></symbol>
+<symbol id="ic-paper" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="1"/><path d="M7 8h6M7 11h6M7 14h4M16 8h1M16 12h1"/></g></symbol>
+<symbol id="ic-head" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"><path d="M4 6h16M4 10h10M4 14h16M4 18h7"/></g></symbol>
+<symbol id="ic-pen" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M15 4l5 5L8 21l-5 1 1-5L15 4ZM13 6l5 5"/></g></symbol>
+<symbol id="ic-mic" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M6 11a6 6 0 0 0 12 0M12 17v4M9 21h6"/></g></symbol>
+<symbol id="ic-cam" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"><path d="M3 7h4l2-2h6l2 2h4v12H3V7Z"/><circle cx="12" cy="13" r="3.5"/></g></symbol>
+<symbol id="ic-tv" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"><rect x="3" y="7" width="18" height="12" rx="1"/><path d="M8 3l4 4 4-4"/></g></symbol>
+<symbol id="ic-radio" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"><rect x="3" y="8" width="18" height="11" rx="1"/><circle cx="8" cy="13.5" r="2.5"/><path d="M14 11h4M14 14h4M16 4l2 4"/></g></symbol>
+<symbol id="ic-globe" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 3 2.5 15 0 18M12 3c-2.5 3-2.5 15 0 18"/></g></symbol>
+<symbol id="ic-search" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><circle cx="10" cy="10" r="6"/><path d="M14.5 14.5L20 20"/></g></symbol>
+<symbol id="ic-eye" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"><path d="M2 12s4-7 10-7 10 7 10 7-4 7-10 7-10-7-10-7Z"/><circle cx="12" cy="12" r="3"/></g></symbol>
+<symbol id="ic-quote" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"><path d="M6 7h4v4c0 3-2 5-4 5M14 7h4v4c0 3-2 5-4 5"/></g></symbol>
+<symbol id="ic-warn" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4l9 16H3L12 4ZM12 10v4M12 17h.01"/></g></symbol>
+<symbol id="ic-balance" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v18M6 7h12M6 7l-3 6h6l-3-6ZM18 7l-3 6h6l-3-6ZM8 21h8"/></g></symbol>
+<symbol id="ic-free" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"><path d="M12 3l8 3v6c0 5-4 8-8 9-4-1-8-4-8-9V6l8-3Z"/><path d="M9 12l2 2 4-4"/></g></symbol>
+<symbol id="ic-fire" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"><path d="M12 3c1 4-3 5-3 9a3 3 0 0 0 6 0c0-2-1-3-1-3 2 1 3 3 3 5a6 6 0 0 1-12 0c0-5 5-7 7-11Z"/></g></symbol>
+<symbol id="ic-clock" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></g></symbol>
+<symbol id="ic-board" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"><rect x="3" y="4" width="18" height="14" rx="1"/><path d="M7 8h10M7 12h6M9 21h6"/></g></symbol>
+<symbol id="ic-doc" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"><path d="M6 3h8l4 4v14H6V3ZM14 3v4h4"/></g></symbol>
+<symbol id="ic-flag" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 21V4h12l-2 4 2 4H5"/></g></symbol>
+<symbol id="ic-talk" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"><path d="M4 5h16v11H8l-4 4V5Z"/><path d="M8 9h8M8 12h5"/></g></symbol>
+<symbol id="ic-stack" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"><path d="M12 3l9 5-9 5-9-5 9-5ZM3 13l9 5 9-5M3 17l9 5 9-5"/></g></symbol>
+<symbol id="ic-swap" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 8h13l-3-3M20 16H7l3 3"/></g></symbol>
+<symbol id="ic-megaphone" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"><path d="M3 11v2a1 1 0 0 0 1 1h2l4 4V6L6 10H4a1 1 0 0 0-1 1ZM14 8a5 5 0 0 1 0 8M10 14v4l3 1"/></g></symbol>
+</defs></svg>
+
+<div class="wrap">
+<nav><a href="#w">Wörter</a><a href="#s">Sätze</a><a href="#c">Interview</a><a href="#t">Leitartikel</a><a href="#b">Prüfung</a><a href="#q">Quiz</a></nav>
+<header>
+<div class="dateline"><span>Nr. 19 · B1–C1</span><span>Wortschatz-Edition</span><span>★★★★★</span></div>
+<div class="masthead">
+<div class="kick">Wortschatz · Thema 19</div>
+<h1>Nachrichten &amp; Presse</h1>
+<div class="ed">Новости и пресса · Журналистика · СМИ · свобода слова</div>
+</div>
+<div class="sub">Как делают новости: газета, репортаж, источники, объективность</div>
+<div class="tags"><span class="tag on">B1</span><span class="tag on">B2</span><span class="tag on">C1</span><span class="tag">45 Wörter</span><span class="tag">22 Wendungen</span><span class="tag t">+ Prüfung</span></div>
+</header>
+<p class="intro">Пресса и СМИ – частая тема для эссе и дискуссий: роль журналистики, качественные vs. бульварные издания, свобода печати, фейки. <b>45 слов + 22 выражения</b>, интервью, передовица с переводом и расширенный <b>Prüfungs-Booster</b>: Redemittel, словообразование, коллокации, пары и грамматика (Nominalstil и Partizipialattribute).</p>
+<div class="leg"><span><i class="sw" style="background:var(--der)"></i><span class="art der">der</span></span><span><i class="sw" style="background:var(--die)"></i><span class="art die">die</span></span><span><i class="sw" style="background:var(--das)"></i><span class="art das">das</span></span></div>
+
+<section id="w"><div class="sh"><span class="n">1</span><h2>Wortschatz</h2></div><p class="ssub">45 слов по уровням B1 → C1</p><div id="vocab"></div></section>
+<section id="s"><div class="sh"><span class="n">2</span><h2>Sätze &amp; Wendungen</h2></div><p class="ssub">22 выражения о новостях и прессе</p><div id="phr"></div></section>
+
+<section id="c"><div class="sh"><span class="n">3</span><h2>Interview</h2></div><p class="ssub">Интервью с журналисткой Кларой Венд</p>
+<div class="chat"><div class="top">Im Gespräch · Journalistin Klara Wend</div><div class="body">
+<div class="msg l"><span class="who">Redaktion</span>Frau Wend, was macht für Sie guten <b>Journalismus</b> aus?</div>
+<div class="msg r"><span class="who">Klara Wend</span>Vor allem gründliche <b>Recherche</b>. Jede <b>Meldung</b> muss durch mehrere <b>Quellen</b> bestätigt sein, bevor wir sie veröffentlichen.</div>
+<div class="msg l"><span class="who">Redaktion</span>Wie gehen Sie mit <b>Falschmeldungen</b> um, die online kursieren?</div>
+<div class="msg r"><span class="who">Klara Wend</span>Wir prüfen Fakten konsequent. <b>Seriöse</b> Medien dürfen niemals ungeprüfte <b>Gerüchte</b> verbreiten – das untergräbt die <b>Glaubwürdigkeit</b>.</div>
+<div class="msg l"><span class="who">Redaktion</span>Boulevard gegen Qualitätspresse – ein echter Gegensatz?</div>
+<div class="msg r"><span class="who">Klara Wend</span>Durchaus. Die <b>Boulevardpresse</b> setzt auf reißerische <b>Schlagzeilen</b>, während die <b>Qualitätspresse</b> auf Hintergrund und <b>Objektivität</b> achtet.</div>
+<div class="msg l"><span class="who">Redaktion</span>Wie wichtig ist die <b>Pressefreiheit</b>?</div>
+<div class="msg r"><span class="who">Klara Wend</span>Unverzichtbar. Ohne freie <b>Berichterstattung</b> und ohne Schutz vor <b>Zensur</b> gibt es keine funktionierende Demokratie. 📰</div>
+</div></div></section>
+
+<section id="t"><div class="sh"><span class="n">4</span><h2>Leitartikel</h2></div><p class="ssub">Передовица “Четвёртая власть” – уровень B2–C1 + перевод</p>
+<div class="read"><h3>Die vierte Gewalt</h3>
+<div class="byline">Kommentar · von der Redaktion</div>
+<p>Eine freie <b>Presse</b> gilt zu Recht als „vierte Gewalt“ im Staat. Ihre Aufgabe ist es, Mächtige zu kontrollieren, Missstände aufzudecken und die Öffentlichkeit objektiv zu <b>informieren</b>. Guter <b>Journalismus</b> beruht auf gründlicher <b>Recherche</b>, der Überprüfung mehrerer <b>Quellen</b> und einer klaren Trennung von <b>Nachricht</b> und <b>Meinung</b>. Doch die <b>Medienlandschaft</b> steht unter Druck. In den sozialen Netzwerken verbreiten sich <b>Falschmeldungen</b> in Windeseile, und reißerische <b>Schlagzeilen</b> erzielen mehr Klicks als sorgfältig recherchierte <b>Berichte</b>. Die wachsende Konkurrenz gefährdet die <b>Glaubwürdigkeit</b> der etablierten Medien. Hinzu kommt, dass in vielen Ländern die <b>Pressefreiheit</b> eingeschränkt wird: Journalistinnen und Journalisten werden bedroht, und die <b>Zensur</b> nimmt zu. Eine kritische, unabhängige <b>Berichterstattung</b> ist jedoch das Rückgrat jeder Demokratie. Wer sich umfassend <b>informiert</b>, verschiedene Quellen vergleicht und Schlagzeilen hinterfragt, schützt sich selbst – und stärkt zugleich eine freie Gesellschaft.</p>
+<button class="tgl" onclick="this.nextElementSibling.style.display='block';this.style.display='none'">Перевод ↓</button>
+<div class="ru" style="display:none">Свободная <b>пресса</b> по праву считается “четвёртой властью” в государстве. Её задача – контролировать власть имущих, вскрывать злоупотребления и объективно <b>информировать</b> общество. Хорошая <b>журналистика</b> опирается на тщательную <b>проверку фактов</b>, сверку нескольких <b>источников</b> и чёткое разделение <b>новости</b> и <b>мнения</b>. Но <b>медиаландшафт</b> под давлением. В соцсетях <b>фейковые сообщения</b> распространяются молниеносно, а кричащие <b>заголовки</b> набирают больше кликов, чем тщательно подготовленные <b>репортажи</b>. Растущая конкуренция ставит под угрозу <b>доверие</b> к традиционным СМИ. Вдобавок во многих странах <b>свобода прессы</b> ограничивается: журналистам угрожают, а <b>цензура</b> усиливается. Однако критическое, независимое <b>освещение событий</b> – это позвоночник любой демократии. Кто всесторонне <b>информируется</b>, сравнивает разные источники и подвергает заголовки сомнению, защищает себя – и одновременно укрепляет свободное общество.</div>
+</div></section>
+
+<section id="b"><div class="sh"><span class="n">5</span><h2>Prüfungs-Booster</h2></div><p class="ssub">Redemittel, словообразование, коллокации и пары</p>
+<div class="booster">
+<div class="bh"><svg><use href="#ic-talk"/></svg>Redemittel · Sprechen &amp; Schreiben</div>
+<div id="red"></div>
+<div class="bh bl"><svg><use href="#ic-stack"/></svg>Wortbildung · корни и производные</div>
+<div class="wb" id="wb"></div>
+<div class="bh se"><svg><use href="#ic-board"/></svg>Mini-Grammatik · Nominalstil &amp; Partizipien</div>
+<div class="gram">
+<p>Язык прессы любит <b>Nominalstil</b> – глаголы заменяются существительными. Это делает текст компактнее.</p>
+<div class="ex">Глагол: <u>Die Preise steigen.</u> → Номинально: <b>der Anstieg der Preise</b> · <u>Man veröffentlicht den Bericht.</u> → <b>die Veröffentlichung des Berichts</b></div>
+<p><b>Partizipialattribute</b> – причастие как определение перед существительным. Partizip I (<span class="o">-end</span>, активн./процесс) и Partizip II (пассив/результат).</p>
+<div class="ex">die <b>steigend<u>en</u></b> Klickzahlen (P I) · ein sorgfältig <b>recherchiert<u>er</u></b> Bericht (P II) · die <b>betroffen<u>en</u></b> Leser</div>
+</div>
+<div class="bh bl"><svg><use href="#ic-doc"/></svg>Kollokationen · “слово + слово”</div>
+<div class="gram">
+<p><b>eine Nachricht</b> melden / verbreiten · <b>einen Bericht</b> veröffentlichen · <b>eine Quelle</b> angeben / überprüfen · <b>Fakten</b> prüfen · <b>eine Schlagzeile</b> machen · <b>einen Artikel</b> verfassen · <b>ein Interview</b> führen · <b>die Pressefreiheit</b> einschränken · <b>im Fernsehen</b> übertragen.</p>
+</div>
+<div class="bh"><svg><use href="#ic-swap"/></svg>Synonyme &amp; Gegenteile</div>
+<div id="pairs"></div>
+</div></section>
+
+<section id="q"><div class="sh"><span class="n">6</span><h2>Quiz</h2></div><p class="ssub">8 вопросов – уровень B2–C1 – с ответами</p>
+<div class="quiz"><div class="qp"><i id="qbar"></i></div><div id="qbody"><div class="qt" id="qt"></div><div id="qo"></div><div class="exp" id="qe"></div></div>
+<div class="qf"><span class="qs" id="qs">0 / 8</span><button class="qn" id="qn" disabled>Weiter ›</button></div></div></section>
+
+<footer>– Wortschatz · Nachrichten &amp; Presse · B1–C1 –</footer>
+</div>
+
+<script>
+const vocab=[
+{lvl:1,ic:'news',art:'die',w:'Nachricht',tr:'нАхрихт',ru:'новость, известие',ex:'Die Nachricht hat mich überrascht.'},
+{lvl:1,ic:'paper',art:'die',w:'Zeitung',tr:'цАйтунг',ru:'газета',ex:'Ich lese jeden Morgen die Zeitung.'},
+{lvl:1,ic:'doc',art:'der',w:'Artikel',tr:'артИкель',ru:'статья',ex:'Der Artikel ist sehr interessant.'},
+{lvl:1,ic:'mic',art:'der',w:'Journalist',tr:'журналИст',ru:'журналист',ex:'Der Journalist stellt kritische Fragen.'},
+{lvl:1,ic:'tv',art:'das',w:'Fernsehen',tr:'фЭрнзеен',ru:'телевидение',ex:'Im Fernsehen kommen die Nachrichten.'},
+{lvl:1,ic:'radio',art:'das',w:'Radio',tr:'рАдио',ru:'радио',ex:'Ich höre Radio im Auto.'},
+{lvl:1,ic:'head',art:'die',w:'Schlagzeile',tr:'шлАгцайле',ru:'заголовок',ex:'Die Schlagzeile war reißerisch.'},
+{lvl:1,ic:'doc',art:'der',w:'Bericht',tr:'берИхт',ru:'сообщение, репортаж',ex:'Der Bericht war sehr ausführlich.'},
+{lvl:1,ic:'globe',art:'die',w:'Information',tr:'информацьОн',ru:'информация',ex:'Diese Information ist wichtig.'},
+{lvl:1,ic:'talk',art:'',w:'berichten',tr:'берИхтен',ru:'сообщать',ex:'Die Medien berichten darüber.'},
+{lvl:1,ic:'eye',art:'',w:'lesen',tr:'лЕзен',ru:'читать',ex:'Ich lese die Zeitung online.'},
+{lvl:1,ic:'megaphone',art:'',w:'melden',tr:'мЭльден',ru:'сообщать (офиц.)',ex:'Die Agentur meldet einen Unfall.'},
+{lvl:1,ic:'mic',art:'das',w:'Interview',tr:'Интервью',ru:'интервью',ex:'Das Interview dauerte eine Stunde.'},
+{lvl:1,ic:'search',art:'',w:'informieren',tr:'информИрен',ru:'информировать',ex:'Ich informiere mich täglich.'},
+{lvl:1,ic:'paper',art:'die',w:'Presse',tr:'прЭссе',ru:'пресса',ex:'Die Presse berichtet ausführlich.'},
+{lvl:1,ic:'globe',art:'die',w:'Medien',tr:'мЕдиен',ru:'СМИ, медиа',ex:'Die Medien spielen eine große Rolle.'},
+{lvl:1,ic:'cam',art:'das',w:'Foto',tr:'фОто',ru:'фото',ex:'Das Foto zeigt den Politiker.'},
+{lvl:1,ic:'doc',art:'die',w:'Zeitschrift',tr:'цАйтшрифт',ru:'журнал',ex:'Die Zeitschrift erscheint monatlich.'},
+{lvl:1,ic:'eye',art:'',w:'veröffentlichen',tr:'ферЁффентлихен',ru:'публиковать',ex:'Die Zeitung veröffentlicht den Bericht.'},
+{lvl:1,ic:'megaphone',art:'die',w:'Meldung',tr:'мЭльдунг',ru:'сообщение, сводка',ex:'Eine kurze Meldung im Radio.'},
+{lvl:2,ic:'mic',art:'der',w:'Journalismus',tr:'журналИсмус',ru:'журналистика',ex:'Guter Journalismus braucht Zeit.'},
+{lvl:2,ic:'search',art:'die',w:'Recherche',tr:'решЭрше',ru:'журналистский поиск',ex:'Die Recherche dauerte Wochen.'},
+{lvl:2,ic:'doc',art:'die',w:'Quelle',tr:'квЭлле',ru:'источник',ex:'Nenne immer deine Quelle.'},
+{lvl:2,ic:'board',art:'die',w:'Redaktion',tr:'редакцьОн',ru:'редакция',ex:'Die Redaktion tagt jeden Morgen.'},
+{lvl:2,ic:'doc',art:'die',w:'Reportage',tr:'репортАже',ru:'репортаж',ex:'Die Reportage gewann einen Preis.'},
+{lvl:2,ic:'doc',art:'der',w:'Leitartikel',tr:'лАйтартикель',ru:'передовица',ex:'Der Leitartikel kommentiert die Lage.'},
+{lvl:2,ic:'warn',art:'die',w:'Falschmeldung',tr:'фАльшмельдунг',ru:'фейковая новость',ex:'Das war eine reine Falschmeldung.'},
+{lvl:2,ic:'fire',art:'die',w:'Boulevardpresse',tr:'булевАрпрессе',ru:'бульварная пресса',ex:'Die Boulevardpresse übertreibt gern.'},
+{lvl:2,ic:'balance',art:'die',w:'Objektivität',tr:'объективитЭт',ru:'объективность',ex:'Objektivität ist oberstes Gebot.'},
+{lvl:2,ic:'warn',art:'das',w:'Gerücht',tr:'герЮхт',ru:'слух',ex:'Verbreite keine Gerüchte.'},
+{lvl:2,ic:'eye',art:'',w:'recherchieren',tr:'решершИрен',ru:'вести расследование',ex:'Sie recherchiert seit Monaten.'},
+{lvl:2,ic:'flag',art:'',w:'seriös',tr:'сериЁс',ru:'солидный, серьёзный',ex:'Das ist eine seriöse Zeitung.'},
+{lvl:2,ic:'megaphone',art:'',w:'verbreiten',tr:'фербрАйтен',ru:'распространять',ex:'Das Gerücht verbreitete sich schnell.'},
+{lvl:2,ic:'eye',art:'',w:'überprüfen',tr:'юберпрЮфен',ru:'проверять',ex:'Überprüfe die Fakten gründlich.'},
+{lvl:2,ic:'globe',art:'die',w:'Öffentlichkeit',tr:'Ёффентлихкайт',ru:'общественность',ex:'Die Öffentlichkeit wurde informiert.'},
+{lvl:3,ic:'free',art:'die',w:'Pressefreiheit',tr:'прЭссефрайхайт',ru:'свобода прессы',ex:'Die Pressefreiheit ist bedroht.'},
+{lvl:3,ic:'doc',art:'die',w:'Berichterstattung',tr:'берИхтерштаттунг',ru:'освещение событий',ex:'Die Berichterstattung war einseitig.'},
+{lvl:3,ic:'warn',art:'die',w:'Zensur',tr:'цензУр',ru:'цензура',ex:'In Diktaturen herrscht Zensur.'},
+{lvl:3,ic:'balance',art:'die',w:'Glaubwürdigkeit',tr:'глАубвюрдихкайт',ru:'достоверность, доверие',ex:'Die Glaubwürdigkeit leidet.'},
+{lvl:3,ic:'globe',art:'die',w:'Medienlandschaft',tr:'мЕдиенландшафт',ru:'медиаландшафт',ex:'Die Medienlandschaft verändert sich.'},
+{lvl:3,ic:'eye',art:'',w:'manipulieren',tr:'манипулИрен',ru:'манипулировать',ex:'Bilder können Meinungen manipulieren.'},
+{lvl:3,ic:'quote',art:'die',w:'Meinungsmache',tr:'мАйнунгсмахе',ru:'манипуляция мнением',ex:'Das ist gezielte Meinungsmache.'},
+{lvl:3,ic:'flag',art:'',w:'unabhängig',tr:'УнабхЭнгих',ru:'независимый',ex:'Eine unabhängige Presse ist wichtig.'},
+{lvl:3,ic:'balance',art:'',w:'einseitig',tr:'Айнзайтих',ru:'односторонний',ex:'Die Darstellung war einseitig.'},
+{lvl:3,ic:'doc',art:'die',w:'Pressemitteilung',tr:'прЭссемиттайлунг',ru:'пресс-релиз',ex:'Die Firma gab eine Pressemitteilung heraus.'}
+];
+const phrases=[
+{de:'eine Nachricht melden',tr:'',ru:'сообщать новость'},
+{de:'einen Bericht veröffentlichen',tr:'',ru:'публиковать репортаж'},
+{de:'einen Artikel verfassen',tr:'',ru:'писать статью'},
+{de:'eine Quelle angeben',tr:'Айне квЭлле Ангебен',ru:'указывать источник'},
+{de:'die Fakten überprüfen',tr:'',ru:'проверять факты'},
+{de:'Schlagzeilen machen',tr:'шлАгцайлен мАхен',ru:'попадать в заголовки'},
+{de:'ein Interview führen',tr:'айн Интервью фЮрен',ru:'брать интервью'},
+{de:'über etwas berichten',tr:'Юбер Этвас берИхтен',ru:'освещать что-либо'},
+{de:'auf dem Laufenden sein',tr:'',ru:'быть в курсе'},
+{de:'sich informieren',tr:'зих информИрен',ru:'узнавать информацию'},
+{de:'Gerüchte verbreiten',tr:'герЮхте фербрАйтен',ru:'распускать слухи'},
+{de:'die Pressefreiheit einschränken',tr:'',ru:'ограничивать свободу прессы'},
+{de:'in die Schlagzeilen geraten',tr:'',ru:'оказаться в новостях'},
+{de:'Nachricht und Meinung trennen',tr:'',ru:'разделять факт и мнение'},
+{de:'an die Öffentlichkeit gehen',tr:'',ru:'предать огласке'},
+{de:'einen Skandal aufdecken',tr:'',ru:'вскрыть скандал'},
+{de:'objektiv berichten',tr:'объектИф берИхтен',ru:'объективно сообщать'},
+{de:'aus zuverlässiger Quelle',tr:'',ru:'из надёжного источника'},
+{de:'im Fernsehen übertragen',tr:'',ru:'транслировать по ТВ'},
+{de:'die Wahrheit ans Licht bringen',tr:'',ru:'выявить правду'},
+{de:'eine Falschmeldung richtigstellen',tr:'',ru:'опровергнуть фейк'},
+{de:'die Lage kommentieren',tr:'ди лАге комментИрен',ru:'комментировать ситуацию'}
+];
+const redemittel=[
+{de:'Aus einem Bericht der … geht hervor, dass …',ru:'Из репортажа … следует, что …'},
+{de:'Wie die Zeitung meldet, …',ru:'Как сообщает газета, …'},
+{de:'Einem Vorteil der freien Presse steht … gegenüber.',ru:'Плюсу свободной прессы противостоит …'},
+{de:'Man sollte verschiedene Quellen miteinander vergleichen.',ru:'Стоит сравнивать разные источники.'},
+{de:'Meiner Meinung nach ist Pressefreiheit unverzichtbar.',ru:'На мой взгляд, свобода прессы незаменима.'},
+{de:'Einerseits informieren Medien, andererseits manipulieren sie.',ru:'С одной стороны СМИ информируют, с другой манипулируют.'},
+{de:'Es ist wichtig, Schlagzeilen kritisch zu hinterfragen.',ru:'Важно критически оценивать заголовки.'},
+{de:'Im Vergleich zur Boulevardpresse bietet die Qualitätspresse …',ru:'По сравнению с бульварной, качественная пресса даёт …'},
+{de:'Falschmeldungen können großen Schaden anrichten.',ru:'Фейки могут наносить большой вред.'},
+{de:'Letztlich trägt jeder Leser Verantwortung für …',ru:'В итоге каждый читатель отвечает за …'}
+];
+const wordbuild=[
+{root:'die Nachricht (новость)',d:'der <b>Nachrichten</b>sprecher · die <b>Nachrichten</b>agentur · <b>nachricht</b>lich · der <b>Nachrichten</b>dienst'},
+{root:'berichten (сообщать)',d:'der <b>Bericht</b> · die <b>Bericht</b>erstattung · der <b>Bericht</b>erstatter · der Augenzeugen<b>bericht</b>'},
+{root:'die Presse (пресса)',d:'die <b>Presse</b>freiheit · die <b>Presse</b>konferenz · die <b>Presse</b>mitteilung · der <b>Presse</b>ausweis'},
+{root:'drucken (печатать)',d:'der <b>Druck</b> · die <b>Druck</b>erei · der <b>Druck</b>er · der Buch<b>druck</b> · der Ab<b>druck</b>'},
+{root:'die Meinung (мнение)',d:'die <b>Meinungs</b>freiheit · die <b>Meinungs</b>mache · die <b>Meinungs</b>umfrage · die <b>Meinungs</b>vielfalt'}
+];
+const pairs=[
+{a:'die Nachricht',b:'die Meldung',t:'syn',ru:'новость / сводка'},
+{a:'seriös',b:'reißerisch',t:'opp',ru:'солидный / кричащий'},
+{a:'die Qualitätspresse',b:'die Boulevardpresse',t:'opp',ru:'качеств. / бульварная пресса'},
+{a:'objektiv',b:'einseitig',t:'opp',ru:'объективный / однобокий'},
+{a:'der Bericht',b:'die Reportage',t:'syn',ru:'сообщение / репортаж'},
+{a:'wahr',b:'gefälscht',t:'opp',ru:'правдивый / поддельный'},
+{a:'veröffentlichen',b:'verschweigen',t:'opp',ru:'публиковать / умалчивать'},
+{a:'die Zeitung',b:'das Blatt',t:'syn',ru:'газета (разг. “листок”)'},
+{a:'unabhängig',b:'zensiert',t:'opp',ru:'независимый / цензурированный'}
+];
+const quiz=[
+{q:'Nominalstil: “Die Preise steigen” в существительном –',o:['der Anstieg der Preise','die Preise steigend','das Steigen die Preise'],a:0,ex:'Глагол → существительное: der Anstieg + Genitiv der Preise.'},
+{q:'Partizip II как определение: “тщательно проверенный отчёт” –',o:['ein recherchierend Bericht','ein sorgfältig recherchierter Bericht','ein Bericht recherchiert'],a:1,ex:'Partizip II (recherchiert) + окончание -er как прилагательное.'},
+{q:'Partizip I: “растущие цифры кликов” –',o:['die gestiegenen Klickzahlen','die steigenden Klickzahlen','die steigen Klickzahlen'],a:1,ex:'Partizip I = Infinitiv + -d + окончание: steigend-en.'},
+{q:'Артикль слова „Quelle“ –',o:['der','die','das'],a:1,ex:'die Quelle (источник).'},
+{q:'Противоположность „objektiv“ –',o:['einseitig','seriös','aktuell'],a:0,ex:'objektiv (беспристрастно) ↔ einseitig (однобоко).'},
+{q:'“Проверять факты” –',o:['die Fakten überprüfen','die Fakten melden','die Fakten verbreiten'],a:0,ex:'die Fakten überprüfen – устойчивая коллокация.'},
+{q:'„Pressefreiheit einschränken“ означает –',o:['расширять свободу прессы','ограничивать свободу прессы','публиковать газету'],a:1,ex:'einschränken – ограничивать (антоним “гарантировать”).'},
+{q:'„Berichterstattung“ – это –',o:['пресс-релиз','освещение событий в СМИ','цензура'],a:1,ex:'die Berichterstattung – то, как СМИ освещают события.'}
+];
+const vc=document.getElementById('vocab');let cur=0;
+vocab.forEach(v=>{if(v.lvl!==cur){cur=v.lvl;const h=document.createElement('div');h.className='lvl l'+cur;h.textContent=cur===1?'B1 · Grundwortschatz':cur===2?'B2 · Aufbauwortschatz':'C1 · Oberstufe';vc.appendChild(h);}
+const a=v.art?'<span class="art '+v.art+'">'+v.art+'</span> ':'';
+const d=document.createElement('div');d.className='w l'+v.lvl;d.innerHTML='<div class="ic"><svg><use href="#ic-'+v.ic+'"/></svg></div><div class="b"><div class="t">'+a+v.w+'</div><div class="tr">'+v.tr+'</div><div class="ru">'+v.ru+'</div><div class="ex">'+v.ex+'</div></div>';vc.appendChild(d);});
+const pc=document.getElementById('phr');phrases.forEach(p=>{const d=document.createElement('div');d.className='p';d.innerHTML='<div class="de">'+p.de+'</div>'+(p.tr?'<div class="tr">['+p.tr+']</div>':'')+'<div class="ru">'+p.ru+'</div>';pc.appendChild(d);});
+const rc=document.getElementById('red');redemittel.forEach(r=>{const d=document.createElement('div');d.className='red-i';d.innerHTML='<div class="de">'+r.de+'</div><div class="ru">'+r.ru+'</div>';rc.appendChild(d);});
+const wbc=document.getElementById('wb');wordbuild.forEach(w=>{const d=document.createElement('div');d.className='wbi';d.innerHTML='<div class="root">'+w.root+'</div><div class="deriv">'+w.d+'</div>';wbc.appendChild(d);});
+const prc=document.getElementById('pairs');pairs.forEach(p=>{const d=document.createElement('div');d.className='pair';d.innerHTML='<span class="l">'+p.a+'</span><span class="sym">'+(p.t==='opp'?'≠':'=')+'</span><span class="r">'+p.b+'</span><span class="pru">'+p.ru+'</span>';prc.appendChild(d);});
+let qi=0,sc=0,ans=false;const qt=document.getElementById('qt'),qo=document.getElementById('qo'),qe=document.getElementById('qe'),qbar=document.getElementById('qbar'),qs=document.getElementById('qs'),qn=document.getElementById('qn'),qbody=document.getElementById('qbody');
+function rq(){ans=false;qn.disabled=true;qe.className='exp';const it=quiz[qi];qt.textContent=(qi+1)+'. '+it.q;qo.innerHTML='';qbar.style.width=(qi/quiz.length*100)+'%';it.o.forEach((o,i)=>{const b=document.createElement('button');b.className='opt';b.textContent=o;b.onclick=()=>pick(i,b,it);qo.appendChild(b);});}
+function pick(i,b,it){if(ans)return;ans=true;[...qo.children].forEach((x,j)=>{x.disabled=true;if(j===it.a)x.classList.add('ok');});if(i!==it.a)b.classList.add('no');if(i===it.a)sc++;qs.textContent=sc+' / '+quiz.length;qe.textContent='✔ '+it.ex;qe.className='exp show';qn.disabled=false;}
+qn.onclick=()=>{if(qi<quiz.length-1){qi++;rq();}else{qbar.style.width='100%';const p=Math.round(sc/quiz.length*100);qbody.innerHTML='<div class="qr"><div class="big">'+sc+' / '+quiz.length+'</div><p>'+(p>=80?'Ausgezeichnet!':p>=50?'Gut gemacht!':'Weiter üben!')+' ('+p+'%)</p></div>';qn.textContent='Neu';qn.onclick=()=>location.reload();}};
+rq();
+</script>
+</body></html>

@@ -1,0 +1,435 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<script src="conf.js"></script>
+<script src="../app-kit/shim.min.js"></script>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Stellas Deutsch 2026: Союзы в немецком</title>
+    <link rel="stylesheet" href="app.css">
+    <link href="../app-kit/fonts/fa702beb03.css" rel="stylesheet">
+    <style>
+        :root {
+            --glass: rgba(255, 255, 255, 0.15);
+            --glass-border: rgba(255, 255, 255, 0.3);
+            --accent: #6366f1;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background: linear-gradient(135deg, #0f172a 0%, #1e1b4b 100%);
+            color: white;
+            min-height: 100vh;
+            overflow-x: hidden;
+            position: relative;
+        }
+
+        /* Liquid Background Animation */
+        .liquid-bg {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -1;
+            filter: blur(80px);
+            opacity: 0.6;
+        }
+
+        .blob {
+            position: absolute;
+            width: 500px;
+            height: 500px;
+            background: var(--accent);
+            border-radius: 50%;
+            animation: move 20s infinite alternate;
+        }
+
+        .blob:nth-child(2) {
+            background: #ec4899;
+            width: 400px;
+            height: 400px;
+            animation-delay: -5s;
+            left: 50%;
+        }
+
+        @keyframes move {
+            from { transform: translate(-10%, -10%) rotate(0deg); }
+            to { transform: translate(20%, 20%) rotate(360deg); }
+        }
+
+        /* Liquid Glass Style */
+        .glass-card {
+            background: var(--glass);
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+            border: 1px solid var(--glass-border);
+            border-radius: 24px;
+            box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.37);
+            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        .glass-card:hover {
+            border-color: rgba(255, 255, 255, 0.5);
+            transform: translateY(-5px);
+            background: rgba(255, 255, 255, 0.2);
+        }
+
+        .aduso-badge {
+            display: inline-block;
+            padding: 4px 12px;
+            border-radius: 12px;
+            background: rgba(99, 102, 241, 0.3);
+            font-weight: bold;
+            color: #a5b4fc;
+            margin-right: 8px;
+        }
+
+        .play-btn {
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 32px;
+            height: 32px;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.2);
+            transition: all 0.2s;
+            margin-left: 10px;
+        }
+
+        .play-btn:hover {
+            background: var(--accent);
+            transform: scale(1.1);
+        }
+
+        .check-btn {
+            background: var(--accent);
+            padding: 12px 24px;
+            border-radius: 12px;
+            font-weight: bold;
+            transition: all 0.3s;
+        }
+
+        .check-btn:hover {
+            opacity: 0.9;
+            box-shadow: 0 0 20px rgba(99, 102, 241, 0.5);
+        }
+
+        input[type="text"] {
+            background: rgba(0,0,0,0.2);
+            border: 1px solid var(--glass-border);
+            border-radius: 8px;
+            padding: 8px 12px;
+            color: white;
+            outline: none;
+        }
+
+        .explanation {
+            display: none;
+            margin-top: 1rem;
+            padding: 1rem;
+            border-radius: 12px;
+            font-size: 0.9rem;
+            line-height: 1.5;
+            animation: slideIn 0.3s ease-out;
+        }
+
+        @keyframes slideIn {
+            from { opacity: 0; transform: translateY(-10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .table-glass {
+            width: 100%;
+            border-collapse: separate;
+            border-spacing: 0 8px;
+        }
+        .table-glass th { padding: 12px; text-align: left; color: #a5b4fc; }
+        .table-glass td { padding: 12px; background: rgba(255,255,255,0.05); }
+        .table-glass tr td:first-child { border-radius: 12px 0 0 12px; }
+        .table-glass tr td:last-child { border-radius: 0 12px 12px 0; }
+    </style>
+</head>
+<body class="p-4 md:p-8">
+
+    <div class="liquid-bg">
+        <div class="blob"></div>
+        <div class="blob"></div>
+    </div>
+
+    <div class="max-w-4xl mx-auto">
+        <!-- Header -->
+        <header class="text-center mb-16 animate-fade-in">
+            <div data-cut="1" class="inline-block px-4 py-1 glass-card rounded-full text-sm font-semibold mb-4 text-indigo-300">
+                ⭐ Stellas - онлайн курсы немецкого
+            </div>
+            <h1 class="text-5xl md:text-7xl font-extrabold mb-6 tracking-tight">
+                Stellas <span class="text-indigo-400">Deutsch</span> 2026
+            </h1>
+            <p class="text-xl text-gray-300 max-w-2xl mx-auto leading-relaxed">
+                Освой союзы (Konjunktionen) легко и красиво. Логика, порядок слов и магия грамматики в одном гайде.
+            </p>
+        </header>
+
+        <!-- Intro Section -->
+        <section class="glass-card p-8 mb-12">
+            <div class="flex items-center mb-6">
+                <svg xmlns="http://www.w3.org/2000/svg" class="h-8 w-8 text-indigo-400 mr-3" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
+                </svg>
+                <h2 class="text-2xl font-bold">Основы союзов</h2>
+            </div>
+            <p class="text-gray-200 mb-4">
+                Союзы связывают части предложений, указывая на логические связи. В немецком они делятся на две группы: 
+                <span class="text-indigo-300 font-bold">сочинительные</span> (не меняют порядок) и 
+                <span class="text-pink-300 font-bold">подчинительные</span> (глагол “улетает” в конец).
+            </p>
+        </section>
+
+        <!-- Section 1: ADUSO -->
+        <section class="mb-12">
+            <div class="flex items-center mb-6">
+                <div class="w-12 h-12 rounded-full bg-indigo-500 flex items-center justify-center mr-4 shadow-lg shadow-indigo-500/50">
+                    <span class="font-bold">1</span>
+                </div>
+                <h2 class="text-3xl font-bold">Сочинительные союзы (ADUSO)</h2>
+            </div>
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-6 mb-8">
+                <div class="glass-card p-6 border-l-4 border-indigo-500">
+                    <h3 class="text-xl font-bold mb-4 text-indigo-300">Прямой порядок слов</h3>
+                    <p class="text-sm text-gray-400 mb-4">Глагол остается на втором месте.</p>
+                    <div class="space-y-3">
+                        <div class="flex flex-wrap gap-2">
+                            <span class="aduso-badge">A</span> aber (но)
+                            <span class="aduso-badge">D</span> denn (так как)
+                            <span class="aduso-badge">U</span> und (и)
+                            <span class="aduso-badge">S</span> sondern (а)
+                            <span class="aduso-badge">O</span> oder (или)
+                        </div>
+                    </div>
+                </div>
+                <div class="glass-card p-6">
+                    <h3 class="text-xl font-bold mb-4">Примеры</h3>
+                    <ul class="space-y-4">
+                        <li class="flex items-start justify-between">
+                            <span>Es ist dunkel, <b>aber</b> wir machen kein Licht an.
+                                <br><small class="text-gray-400">Темно, но мы не включаем свет.</small>
+                            </span>
+                            <button class="play-btn" onclick="speak('Es ist dunkel, aber wir machen kein Licht an.')">🔊</button>
+                        </li>
+                        <li class="flex items-start justify-between">
+                            <span>Ich gehe nicht, <b>denn</b> ich bin krank.
+                                <br><small class="text-gray-400">Я не иду, так как я болен.</small>
+                            </span>
+                            <button class="play-btn" onclick="speak('Ich gehe nicht, denn ich bin krank.')">🔊</button>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+
+        <!-- Section 2: Subordinating -->
+        <section class="mb-12">
+            <div class="flex items-center mb-6">
+                <div class="w-12 h-12 rounded-full bg-pink-500 flex items-center justify-center mr-4 shadow-lg shadow-pink-500/50">
+                    <span class="font-bold">2</span>
+                </div>
+                <h2 class="text-3xl font-bold">Подчинительные союзы</h2>
+            </div>
+            <div class="glass-card p-8 bg-gradient-to-br from-white/10 to-transparent">
+                <h3 class="text-2xl font-bold mb-6 text-pink-300">Союз <span class="bg-pink-500/20 px-3 py-1 rounded italic">dass</span> (что)</h3>
+                <p class="mb-6">Этот союз отправляет изменяемую часть глагола в самый <span class="underline decoration-pink-500 font-bold">конец</span> придаточного предложения.</p>
+                
+                <div class="bg-black/20 p-6 rounded-xl border border-white/10 mb-6">
+                    <p class="italic text-lg">"Ich weiß, <b>dass</b> er heute aus London <b>kommt</b>."</p>
+                    <button class="mt-2 text-sm text-indigo-300 hover:underline" onclick="speak('Ich weiß, dass er heute aus London kommt.')">Прослушать фразу 🔊</button>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                    <div class="p-4 rounded-lg bg-white/5">
+                        <p class="text-sm font-bold text-gray-400 mb-2 uppercase">Обычное предложение</p>
+                        <p>Er <b>kommt</b> heute.</p>
+                    </div>
+                    <div class="p-4 rounded-lg bg-indigo-500/10 border border-indigo-500/20">
+                        <p class="text-sm font-bold text-indigo-300 mb-2 uppercase">С придаточным</p>
+                        <p>...dass er heute <b>kommt</b>.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Section 3: Cause and Effect -->
+        <section class="mb-12">
+            <div class="flex items-center mb-6">
+                <div class="w-12 h-12 rounded-full bg-emerald-500 flex items-center justify-center mr-4 shadow-lg shadow-emerald-500/50">
+                    <span class="font-bold">3</span>
+                </div>
+                <h2 class="text-3xl font-bold">Причина и Следствие</h2>
+            </div>
+            
+            <div class="glass-card overflow-hidden">
+                <table class="table-glass">
+                    <thead>
+                        <tr>
+                            <th>Союз</th>
+                            <th>Тип</th>
+                            <th>Порядок слов</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td class="font-bold">weil (потому что)</td>
+                            <td>Причина</td>
+                            <td class="text-pink-300 italic">Глагол в конец</td>
+                        </tr>
+                        <tr>
+                            <td class="font-bold">da (так как)</td>
+                            <td>Причина</td>
+                            <td class="text-pink-300 italic">Глагол в конец</td>
+                        </tr>
+                        <tr>
+                            <td class="font-bold">denn (так как)</td>
+                            <td>Причина</td>
+                            <td class="text-indigo-300">Глагол на 2-м месте</td>
+                        </tr>
+                        <tr>
+                            <td class="font-bold text-emerald-300">deshalb (поэтому)</td>
+                            <td>Следствие</td>
+                            <td class="text-indigo-300">Глагол на 2-м месте</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <div class="mt-8 grid grid-cols-1 md:grid-cols-2 gap-6">
+                <div class="glass-card p-6 hover:bg-emerald-500/10">
+                    <h4 class="font-bold mb-2">Причина (Warum?)</h4>
+                    <p class="text-sm text-gray-300 italic mb-2">Ich bleibe zu Hause, <b>weil</b> es <b>regnet</b>.</p>
+                    <p class="text-xs text-gray-500">Я остаюсь дома, потому что идет дождь.</p>
+                </div>
+                <div class="glass-card p-6 hover:bg-indigo-500/10">
+                    <h4 class="font-bold mb-2 text-indigo-300">Следствие (Что дальше?)</h4>
+                    <p class="text-sm text-gray-300 italic mb-2">Es regnet, <b>deshalb</b> <b>bleibe</b> ich zu Hause.</p>
+                    <p class="text-xs text-gray-500">Идет дождь, поэтому я остаюсь дома.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Interactive Exercises -->
+        <section class="mt-20">
+            <h2 class="text-4xl font-black mb-12 text-center">Тренажер Грамматики</h2>
+
+            <!-- Exercise 1 -->
+            <div class="glass-card p-8 mb-8" id="ex1">
+                <h3 class="text-xl font-bold mb-6 flex items-center">
+                    <span class="bg-indigo-500 text-white w-8 h-8 rounded-lg flex items-center justify-center mr-3 text-sm">1</span>
+                    Выберите правильный союз
+                </h3>
+                <p class="mb-4 italic">"Ich gehe heute nicht zur Party, _______ ich müde bin (причина)."</p>
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+                    <button onclick="checkEx1('aber')" class="p-4 glass-card hover:bg-white/10 text-center">aber</button>
+                    <button onclick="checkEx1('weil')" class="p-4 glass-card hover:bg-white/10 text-center">weil</button>
+                    <button onclick="checkEx1('deshalb')" class="p-4 glass-card hover:bg-white/10 text-center">deshalb</button>
+                </div>
+                <div id="ex1-feedback" class="explanation"></div>
+            </div>
+
+            <!-- Exercise 2 -->
+            <div class="glass-card p-8 mb-8" id="ex2">
+                <h3 class="text-xl font-bold mb-6 flex items-center">
+                    <span class="bg-indigo-500 text-white w-8 h-8 rounded-lg flex items-center justify-center mr-3 text-sm">2</span>
+                    Порядок слов: Впишите глагол
+                </h3>
+                <p class="mb-4">"Wir wissen, dass er heute nach Berlin <input type="text" id="ex2-input" placeholder="..." class="w-32 mx-2">." (глагол: kommen)</p>
+                <button onclick="checkEx2()" class="check-btn">Проверить</button>
+                <div id="ex2-feedback" class="explanation"></div>
+            </div>
+
+            <!-- Exercise 3 -->
+            <div class="glass-card p-8 mb-16" id="ex3">
+                <h3 class="text-xl font-bold mb-6 flex items-center">
+                    <span class="bg-indigo-500 text-white w-8 h-8 rounded-lg flex items-center justify-center mr-3 text-sm">3</span>
+                    Логическая связь
+                </h3>
+                <p class="mb-4 italic">"Der Film ist langweilig, _______ (поэтому) sehen wir ihn nicht."</p>
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                    <button onclick="checkEx3('weil')" class="p-4 glass-card text-center">weil</button>
+                    <button onclick="checkEx3('darum')" class="p-4 glass-card text-center">darum</button>
+                </div>
+                <div id="ex3-feedback" class="explanation"></div>
+            </div>
+        </section>
+
+        <!-- Footer -->
+        <footer class="text-center py-12 border-t border-white/10">
+            <p class="text-gray-500">© 2026 Stellas Deutsch. Все права защищены. <br> Сделано с любовью к немецкому языку.</p>
+        </footer>
+    </div>
+
+    <script>
+        // Text-to-Speech function
+        function speak(text) {
+            const utterance = new SpeechSynthesisUtterance(text);
+            utterance.lang = 'de-DE';
+            utterance.rate = 0.9;
+            window.speechSynthesis.speak(utterance);
+        }
+
+        // Exercise 1 Logic
+        function checkEx1(choice) {
+            const feedback = document.getElementById('ex1-feedback');
+            feedback.style.display = 'block';
+            if (choice === 'weil') {
+                feedback.className = 'explanation bg-emerald-500/20 text-emerald-200 border border-emerald-500/30';
+                feedback.innerHTML = '<b>Верно! ✨</b><br>Союз <i>weil</i> вводит причину. Глагол в такой конструкции должен стоять в конце (например: <i>weil ich müde bin</i>).';
+            } else {
+                feedback.className = 'explanation bg-red-500/20 text-red-200 border border-red-500/30';
+                feedback.innerHTML = '<b>Ошибочка.</b><br><i>Aber</i> значит "но", а <i>deshalb</i> – это "поэтому" (следствие). Нам же нужна причина ("потому что"), поэтому правильно – <b>weil</b>.';
+            }
+        }
+
+        // Exercise 2 Logic
+        function checkEx2() {
+            const val = document.getElementById('ex2-input').value.trim().toLowerCase();
+            const feedback = document.getElementById('ex2-feedback');
+            feedback.style.display = 'block';
+            if (val === 'kommt') {
+                feedback.className = 'explanation bg-emerald-500/20 text-emerald-200 border border-emerald-500/30';
+                feedback.innerHTML = '<b>Отлично! 🎯</b><br>В придаточном предложении с союзом <i>dass</i> глагол <b>kommt</b> уходит в самый конец.';
+            } else {
+                feedback.className = 'explanation bg-red-500/20 text-red-200 border border-red-500/30';
+                feedback.innerHTML = '<b>Почти...</b><br>Глагол <i>kommen</i> в 3-м лице ед. числа (er) – это <b>kommt</b>. И помни: союз <i>dass</i> заставляет его стоять в самом конце.';
+            }
+        }
+
+        // Exercise 3 Logic
+        function checkEx3(choice) {
+            const feedback = document.getElementById('ex3-feedback');
+            feedback.style.display = 'block';
+            if (choice === 'darum') {
+                feedback.className = 'explanation bg-emerald-500/20 text-emerald-200 border border-emerald-500/30';
+                feedback.innerHTML = '<b>Правильно! 🚀</b><br><i>Darum</i> указывает на следствие (поэтому). Обрати внимание на порядок слов: "darum <b>sehen</b> wir ihn nicht" – глагол сразу после союза.';
+            } else {
+                feedback.className = 'explanation bg-red-500/20 text-red-200 border border-red-500/30';
+                feedback.innerHTML = '<b>Нет, это не так.</b><br><i>Weil</i> вводит причину, а здесь нам нужно следствие ("фильм скучный, <b>поэтому</b>..."). Подходит <b>darum</b>.';
+            }
+        }
+
+        // Reveal animations on scroll
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('opacity-100');
+                    entry.target.classList.remove('translate-y-10');
+                }
+            });
+        });
+
+        document.querySelectorAll('section, .glass-card').forEach((el) => {
+            el.classList.add('transform', 'transition', 'duration-700', 'translate-y-10', 'opacity-0');
+            observer.observe(el);
+        });
+    </script>
+</body>
+</html>

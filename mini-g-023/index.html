@@ -1,0 +1,490 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<script src="conf.js"></script>
+<script src="../app-kit/shim.min.js"></script>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Stellas Deutsch 2026 - Ja/Nein-Fragen</title>
+    <link rel="stylesheet" href="app.css">
+    <link href="../app-kit/fonts/fa702beb03.css" rel="stylesheet">
+    <style>
+        :root {
+            --glass: rgba(255, 255, 255, 0.45);
+            --glass-border: rgba(255, 255, 255, 0.3);
+            --accent: #007AFF;
+            --bg-gradient: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background: var(--bg-gradient);
+            background-attachment: fixed;
+            min-height: 100vh;
+            color: #1d1d1f;
+            overflow-x: hidden;
+        }
+
+        .liquid-glass {
+            background: var(--glass);
+            backdrop-filter: blur(25px) saturate(180%);
+            -webkit-backdrop-filter: blur(25px) saturate(180%);
+            border: 1px solid var(--glass-border);
+            border-radius: 24px;
+            box-shadow: 0 8px 32px 0 rgba(31, 38, 135, 0.07);
+        }
+
+        .hero-title {
+            background: linear-gradient(180deg, #1d1d1f 0%, #434343 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .btn-liquid {
+            position: relative;
+            overflow: hidden;
+            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+            background: rgba(255, 255, 255, 0.7);
+            border: 1px solid rgba(255, 255, 255, 0.5);
+            backdrop-filter: blur(10px);
+        }
+
+        .btn-liquid:hover {
+            transform: translateY(-2px);
+            background: white;
+            box-shadow: 0 10px 20px rgba(0,0,0,0.05);
+        }
+
+        .check-btn {
+            background: var(--accent);
+            color: white;
+            box-shadow: 0 4px 15px rgba(0, 122, 255, 0.3);
+        }
+
+        .word-chip {
+            cursor: pointer;
+            transition: all 0.2s ease;
+            user-select: none;
+        }
+
+        .word-chip:active {
+            transform: scale(0.95);
+        }
+
+        .word-chip.selected {
+            opacity: 0.5;
+            pointer-events: none;
+        }
+
+        .feedback-area {
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.5s ease-out;
+        }
+
+        .feedback-area.visible {
+            max-height: 500px;
+        }
+
+        .speaker-icon {
+            cursor: pointer;
+            transition: transform 0.2s;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 32px;
+            height: 32px;
+            border-radius: 50%;
+            background: rgba(0, 122, 255, 0.1);
+            color: var(--accent);
+            margin-left: 8px;
+        }
+
+        .speaker-icon:hover {
+            transform: scale(1.1);
+            background: rgba(0, 122, 255, 0.2);
+        }
+
+        @keyframes float {
+            0% { transform: translateY(0px); }
+            50% { transform: translateY(-10px); }
+            100% { transform: translateY(0px); }
+        }
+
+        .float-animation {
+            animation: float 6s ease-in-out infinite;
+        }
+
+        .table-glass {
+            width: 100%;
+            border-collapse: separate;
+            border-spacing: 0 8px;
+        }
+
+        .table-glass td, .table-glass th {
+            padding: 16px;
+            background: rgba(255, 255, 255, 0.2);
+        }
+
+        .table-glass tr td:first-child { border-radius: 12px 0 0 12px; }
+        .table-glass tr td:last-child { border-radius: 0 12px 12px 0; }
+        
+        .loading-dots:after {
+            content: '.';
+            animation: dots 1.5s steps(5, end) infinite;
+        }
+
+        @keyframes dots {
+            0%, 20% { content: '.'; }
+            40% { content: '..'; }
+            60% { content: '...'; }
+            80%, 100% { content: ''; }
+        }
+    </style>
+</head>
+<body class="p-4 md:p-8">
+
+    <div class="max-w-4xl mx-auto">
+        <!-- Header -->
+        <header class="mb-12 text-center relative">
+            <div class="absolute -top-10 -left-10 w-32 h-32 bg-blue-200 rounded-full mix-blend-multiply filter blur-3xl opacity-30 animate-pulse"></div>
+            <div class="absolute -top-10 -right-10 w-32 h-32 bg-purple-200 rounded-full mix-blend-multiply filter blur-3xl opacity-30 animate-pulse delay-700"></div>
+            
+            <div class="liquid-glass inline-block px-6 py-2 mb-4">
+                <span class="text-sm font-semibold tracking-widest text-blue-600 uppercase">Stellas Deutsch 2026</span>
+            </div>
+            <h1 class="hero-title text-5xl md:text-7xl font-extrabold mb-4 tracking-tight">Ja/Nein-Fragen</h1>
+            <p class="text-gray-500 text-lg max-w-xl mx-auto">Освойте искусство задавать вопросы без лишних слов. Просто, эффективно, по-немецки.</p>
+        </header>
+
+        <!-- Theory Section -->
+        <section class="liquid-glass p-8 md:p-12 mb-12 relative overflow-hidden">
+            <div class="flex items-start mb-8">
+                <div class="w-12 h-12 bg-blue-500 rounded-2xl flex items-center justify-center text-white mr-4 shadow-lg shadow-blue-200">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z" /></svg>
+                </div>
+                <div>
+                    <h2 class="text-2xl font-bold mb-2">Что это такое?</h2>
+                    <p class="text-gray-600 leading-relaxed">Это вопросы, которые начинаются с <strong>глагола</strong>. В них нет вопросительных слов (W-Fragen). Ответ всегда простой: <em>Ja</em> (да), <em>Nein</em> (нет) или <em>Doch</em> (возражение на отрицание).</p>
+                </div>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                <div class="bg-white/40 p-6 rounded-3xl border border-white/50">
+                    <h3 class="font-bold text-blue-600 mb-4 flex items-center">
+                        <span class="mr-2">1️⃣</span> Базовая формула
+                    </h3>
+                    <div class="text-sm space-y-3">
+                        <p class="flex items-center justify-between p-3 bg-white/60 rounded-xl">
+                            <span><strong>Глагол</strong> + Подлежащее + ...?</span>
+                        </p>
+                        <p class="italic text-gray-500">Пример:</p>
+                        <div class="bg-white p-3 rounded-xl shadow-sm flex items-center justify-between">
+                            <span>Warst du gestern im Kino?</span>
+                            <button onclick="speak('Warst du gestern im Kino?')" class="speaker-icon">
+                                <svg width="16" height="16" fill="currentColor" viewBox="0 0 16 16"><path d="M11.536 14.01A8.473 8.473 0 0 0 14.026 8a8.473 8.473 0 0 0-2.49-6.01l-.708.707A7.476 7.476 0 0 1 13.025 8c0 2.071-.84 3.946-2.197 5.303l.708.707z"/><path d="M10.121 12.596A6.48 6.48 0 0 0 12.025 8a6.48 6.48 0 0 0-1.904-4.596l-.707.707A5.483 5.483 0 0 1 11.025 8a5.483 5.483 0 0 1-1.61 3.89l.706.706z"/><path d="M8.707 11.182A4.486 4.486 0 0 0 10.025 8a4.486 4.486 0 0 0-1.318-3.182L8 5.525A3.489 3.489 0 0 1 9.025 8 3.49 3.49 0 0 1 8 10.475l.707.707zM6.717 3.55A.5.5 0 0 1 7 4v8a.5.5 0 0 1-.812.39L3.825 10.5H1.5A.5.5 0 0 1 1 10V6a.5.5 0 0 1 .5-.5h2.325l2.363-1.89a.5.5 0 0 1 .529-.06z"/></svg>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="bg-white/40 p-6 rounded-3xl border border-white/50">
+                    <h3 class="font-bold text-blue-600 mb-4 flex items-center">
+                        <span class="mr-2">2️⃣</span> Отделяемые приставки
+                    </h3>
+                    <div class="text-sm space-y-3">
+                        <p class="p-3 bg-white/60 rounded-xl">Приставка улетает в самый <strong>конец</strong>!</p>
+                        <div class="bg-white p-3 rounded-xl shadow-sm flex items-center justify-between">
+                            <span>Rufst du mich später <b>an</b>?</span>
+                            <button onclick="speak('Rufst du mich später an?')" class="speaker-icon">
+                                <svg width="16" height="16" fill="currentColor" viewBox="0 0 16 16"><path d="M11.536 14.01A8.473 8.473 0 0 0 14.026 8a8.473 8.473 0 0 0-2.49-6.01l-.708.707A7.476 7.476 0 0 1 13.025 8c0 2.071-.84 3.946-2.197 5.303l.708.707z"/></svg>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Complex Forms -->
+        <section class="mb-12 grid grid-cols-1 md:grid-cols-3 gap-6">
+            <div class="liquid-glass p-6 text-center">
+                <div class="text-3xl mb-2">⚡</div>
+                <h4 class="font-bold mb-2">Сложные глаголы</h4>
+                <p class="text-xs text-gray-500">Вспомогательный глагол – первый, причастие – последнее.</p>
+                <div class="mt-4 p-2 bg-white/50 rounded-lg text-sm italic">Hast du den Film gesehen?</div>
+            </div>
+            <div class="liquid-glass p-6 text-center">
+                <div class="text-3xl mb-2">🛠️</div>
+                <h4 class="font-bold mb-2">Модальные глаголы</h4>
+                <p class="text-xs text-gray-500">Модальный глагол – первый, инфинитив – последний.</p>
+                <div class="mt-4 p-2 bg-white/50 rounded-lg text-sm italic">Kannst du mir helfen?</div>
+            </div>
+            <div class="liquid-glass p-6 text-center border-blue-200">
+                <div class="text-3xl mb-2">🚫</div>
+                <h4 class="font-bold mb-2">Отрицание</h4>
+                <p class="text-xs text-gray-500">Используем nicht или kein для скептических вопросов.</p>
+                <div class="mt-4 p-2 bg-white/50 rounded-lg text-sm italic">Hast du keinen Hunger?</div>
+            </div>
+        </section>
+
+        <!-- Interactive Playground -->
+        <section class="mb-12">
+            <h2 class="text-3xl font-black mb-8 text-center hero-title uppercase tracking-widest">Упражнения</h2>
+            
+            <!-- Exercise 1: Sentence Builder -->
+            <div id="ex1" class="liquid-glass p-8 mb-8">
+                <div class="flex items-center justify-between mb-6">
+                    <span class="px-4 py-1 bg-blue-500 text-white text-xs rounded-full">Упражнение 1</span>
+                    <span class="text-gray-400 text-sm">Собери вопрос</span>
+                </div>
+                <h3 class="text-xl font-bold mb-4">Вопрос: "Ты идешь завтра в кино?"</h3>
+                
+                <div id="word-pool" class="flex flex-wrap gap-3 mb-8 min-h-[50px] p-4 bg-white/30 rounded-2xl border border-dashed border-gray-300">
+                    <!-- Words will be injected here -->
+                </div>
+
+                <div id="answer-zone" class="flex flex-wrap gap-3 mb-8 min-h-[60px] p-4 bg-white/60 rounded-2xl border-2 border-blue-200 shadow-inner">
+                    <!-- Selected words -->
+                </div>
+
+                <div class="flex gap-4">
+                    <button onclick="checkEx1()" class="btn-liquid check-btn px-8 py-3 rounded-2xl font-bold flex-1">Проверить</button>
+                    <button onclick="resetEx1()" class="btn-liquid px-8 py-3 rounded-2xl font-bold text-gray-600">Сбросить</button>
+                </div>
+
+                <div id="ex1-feedback" class="feedback-area mt-6 p-6 rounded-2xl"></div>
+            </div>
+
+            <!-- Exercise 2: Modal Choice -->
+            <div class="liquid-glass p-8 mb-8">
+                <div class="flex items-center justify-between mb-6">
+                    <span class="px-4 py-1 bg-purple-500 text-white text-xs rounded-full">Упражнение 2</span>
+                    <span class="text-gray-400 text-sm">Порядок слов</span>
+                </div>
+                <h3 class="text-xl font-bold mb-6">Какой вариант грамматически верный?</h3>
+                
+                <div class="space-y-4">
+                    <label class="btn-liquid block p-4 rounded-2xl cursor-pointer hover:bg-white transition-all border border-transparent has-[:checked]:border-blue-400 has-[:checked]:bg-blue-50/50">
+                        <input type="radio" name="ex2" value="a" class="hidden">
+                        <div class="flex items-center">
+                            <span class="w-8 h-8 rounded-full border-2 border-gray-300 mr-4 flex items-center justify-center font-bold text-gray-400 peer-checked:border-blue-500">A</span>
+                            <span>Kannst du mir morgen helfen?</span>
+                        </div>
+                    </label>
+                    <label class="btn-liquid block p-4 rounded-2xl cursor-pointer hover:bg-white transition-all border border-transparent has-[:checked]:border-blue-400 has-[:checked]:bg-blue-50/50">
+                        <input type="radio" name="ex2" value="b" class="hidden">
+                        <div class="flex items-center">
+                            <span class="w-8 h-8 rounded-full border-2 border-gray-300 mr-4 flex items-center justify-center font-bold text-gray-400 peer-checked:border-blue-500">B</span>
+                            <span>Kannst du helfen mir morgen?</span>
+                        </div>
+                    </label>
+                    <label class="btn-liquid block p-4 rounded-2xl cursor-pointer hover:bg-white transition-all border border-transparent has-[:checked]:border-blue-400 has-[:checked]:bg-blue-50/50">
+                        <input type="radio" name="ex2" value="c" class="hidden">
+                        <div class="flex items-center">
+                            <span class="w-8 h-8 rounded-full border-2 border-gray-300 mr-4 flex items-center justify-center font-bold text-gray-400 peer-checked:border-blue-500">C</span>
+                            <span>Du kannst mir morgen helfen?</span>
+                        </div>
+                    </label>
+                </div>
+
+                <button onclick="checkEx2()" class="btn-liquid check-btn w-full py-4 mt-8 rounded-2xl font-bold">Проверить выбор</button>
+                <div id="ex2-feedback" class="feedback-area mt-6 p-6 rounded-2xl"></div>
+            </div>
+        </section>
+
+        <!-- Footer -->
+        <footer class="text-center pb-20 opacity-60">
+            <p>© 2026 Stellas Deutsch. Создано с любовью к немецкому языку.</p>
+        </footer>
+    </div>
+
+    <!-- Audio Feedback Element -->
+    <div id="audio-status" class="fixed bottom-4 right-4 liquid-glass px-4 py-2 hidden items-center space-x-2 text-xs font-medium">
+        <span class="w-2 h-2 bg-green-500 rounded-full animate-ping"></span>
+        <span class="loading-dots">Озвучивание</span>
+    </div>
+
+    <script>
+        // --- TEXT TO SPEECH LOGIC ---
+        const apiKey = ""; // Runtime provided
+
+        async function speak(text) {
+            const status = document.getElementById('audio-status');
+            status.classList.remove('hidden');
+            status.classList.add('flex');
+
+            try {
+                const response = await fetchWithRetry(`https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash-preview-tts:generateContent?key=${apiKey}`, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({
+                        contents: [{ parts: [{ text: `Say clearly in German: ${text}` }] }],
+                        generationConfig: {
+                            responseModalities: ["AUDIO"],
+                            speechConfig: {
+                                voiceConfig: {
+                                    prebuiltVoiceConfig: { voiceName: "Kore" }
+                                }
+                            }
+                        }
+                    })
+                });
+
+                const result = await response.json();
+                const pcmData = result.candidates[0].content.parts[0].inlineData.data;
+                const wavUrl = pcmToWav(pcmData, 24000); // Assuming 24kHz
+                const audio = new Audio(wavUrl);
+                audio.play();
+            } catch (error) {
+                console.error('TTS Error:', error);
+            } finally {
+                status.classList.add('hidden');
+                status.classList.remove('flex');
+            }
+        }
+
+        async function fetchWithRetry(url, options, retries = 5) {
+            let delay = 1000;
+            for (let i = 0; i < retries; i++) {
+                try {
+                    const response = await fetch(url, options);
+                    if (response.ok) return response;
+                } catch (e) {}
+                await new Promise(res => setTimeout(res, delay));
+                delay *= 2;
+            }
+            throw new Error('Failed after retries');
+        }
+
+        function pcmToWav(base64Pcm, sampleRate) {
+            const pcmBuffer = Uint8Array.from(atob(base64Pcm), c => c.charCodeAt(0)).buffer;
+            const wavHeader = new ArrayBuffer(44);
+            const view = new DataView(wavHeader);
+            
+            const writeString = (offset, string) => {
+                for (let i = 0; i < string.length; i++) {
+                    view.setUint8(offset + i, string.charCodeAt(i));
+                }
+            };
+
+            writeString(0, 'RIFF');
+            view.setUint32(4, 36 + pcmBuffer.byteLength, true);
+            writeString(8, 'WAVE');
+            writeString(12, 'fmt ');
+            view.setUint32(16, 16, true);
+            view.setUint16(20, 1, true); // PCM
+            view.setUint16(22, 1, true); // Mono
+            view.setUint32(24, sampleRate, true);
+            view.setUint32(28, sampleRate * 2, true);
+            view.setUint16(32, 2, true);
+            view.setUint16(34, 16, true);
+            writeString(36, 'data');
+            view.setUint32(40, pcmBuffer.byteLength, true);
+
+            const blob = new Blob([wavHeader, pcmBuffer], { type: 'audio/wav' });
+            return URL.createObjectURL(blob);
+        }
+
+        // --- EXERCISE 1 LOGIC ---
+        const words = ["Gehst", "du", "morgen", "ins", "Kino", "?"];
+        const correctSentence = "Gehst du morgen ins Kino ?";
+        let currentSelection = [];
+
+        function initEx1() {
+            const pool = document.getElementById('word-pool');
+            const shuffled = [...words].sort(() => Math.random() - 0.5);
+            pool.innerHTML = '';
+            shuffled.forEach(word => {
+                const btn = document.createElement('button');
+                btn.className = 'word-chip btn-liquid px-4 py-2 rounded-xl text-sm font-medium';
+                btn.innerText = word;
+                btn.onclick = () => selectWord(word, btn);
+                pool.appendChild(btn);
+            });
+        }
+
+        function selectWord(word, btn) {
+            currentSelection.push(word);
+            btn.classList.add('selected');
+            updateAnswerZone();
+        }
+
+        function updateAnswerZone() {
+            const zone = document.getElementById('answer-zone');
+            zone.innerHTML = '';
+            currentSelection.forEach((word, index) => {
+                const chip = document.createElement('span');
+                chip.className = 'px-3 py-1 bg-blue-100 text-blue-700 rounded-lg text-sm animate-in fade-in zoom-in duration-300';
+                chip.innerText = word;
+                zone.appendChild(chip);
+            });
+        }
+
+        function resetEx1() {
+            currentSelection = [];
+            document.querySelectorAll('.word-chip').forEach(b => b.classList.remove('selected'));
+            document.getElementById('ex1-feedback').classList.remove('visible');
+            updateAnswerZone();
+        }
+
+        function checkEx1() {
+            const feedback = document.getElementById('ex1-feedback');
+            const userStr = currentSelection.join(' ');
+            feedback.classList.add('visible');
+            
+            if (userStr === correctSentence) {
+                feedback.innerHTML = `
+                    <div class="bg-green-100 text-green-800 p-4 rounded-xl">
+                        <p class="font-bold">🎉 Великолепно!</p>
+                        <p class="text-sm mt-2">Ты правильно поставил глагол <b>Gehst</b> на первое место, а подлежащее <b>du</b> – на второе. Это классическая структура Ja/Nein-Fragen!</p>
+                    </div>`;
+                speak("Gehst du morgen ins Kino?");
+            } else {
+                feedback.innerHTML = `
+                    <div class="bg-red-100 text-red-800 p-4 rounded-xl">
+                        <p class="font-bold">Почти!</p>
+                        <p class="text-sm mt-2">Помни правило: Глагол (в личной форме) ВСЕГДА стоит на первом месте. Попробуй начать с "Gehst".</p>
+                    </div>`;
+            }
+        }
+
+        // --- EXERCISE 2 LOGIC ---
+        function checkEx2() {
+            const selected = document.querySelector('input[name="ex2"]:checked');
+            const feedback = document.getElementById('ex2-feedback');
+            feedback.classList.add('visible');
+
+            if (!selected) {
+                feedback.innerHTML = `<div class="bg-yellow-100 p-4 rounded-xl text-sm">Пожалуйста, выбери вариант!</div>`;
+                return;
+            }
+
+            if (selected.value === 'a') {
+                feedback.innerHTML = `
+                    <div class="bg-green-100 text-green-800 p-4 rounded-xl">
+                        <p class="font-bold">Правильно! ✅</p>
+                        <p class="text-sm mt-2">В предложениях с модальными глаголами (können) сам модальный глагол идет на 1-е место, а смысловой глагол (helfen) отправляется в инфинитиве в самый конец предложения.</p>
+                    </div>`;
+                speak("Kannst du mir morgen helfen?");
+            } else if (selected.value === 'b') {
+                feedback.innerHTML = `
+                    <div class="bg-red-100 text-red-800 p-4 rounded-xl">
+                        <p class="font-bold">Ошибка!</p>
+                        <p class="text-sm mt-2">Глагол <b>helfen</b> не может стоять в середине. В немецком языке "рамка": модальный глагол в начале, основной – в самом конце.</p>
+                    </div>`;
+            } else {
+                feedback.innerHTML = `
+                    <div class="bg-red-100 text-red-800 p-4 rounded-xl">
+                        <p class="font-bold">Это утверждение!</p>
+                        <p class="text-sm mt-2">Вариант "Du kannst..." – это повествовательное предложение. В вопросе без вопросительного слова глагол <b>обязан</b> выйти вперед.</p>
+                    </div>`;
+            }
+        }
+
+        // Initialize on load
+        window.onload = () => {
+            initEx1();
+        };
+    </script>
+</body>
+</html>

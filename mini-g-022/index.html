@@ -1,0 +1,427 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<script src="conf.js"></script>
+<script src="../app-kit/shim.min.js"></script>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Stellas Deutsch 2026 – Порядок слов</title>
+    <link rel="stylesheet" href="app.css">
+    <link href="../app-kit/fonts/fa702beb03.css" rel="stylesheet">
+    <style>
+        :root {
+            --glass: rgba(255, 255, 255, 0.45);
+            --glass-border: rgba(255, 255, 255, 0.7);
+            --accent: #0071e3;
+        }
+
+        body {
+            font-family: 'Inter', -apple-system, sans-serif;
+            background: #f5f5f7;
+            color: #1d1d1f;
+            overflow-x: hidden;
+            min-height: 100vh;
+        }
+
+        /* Жидкий фон */
+        .liquid-bg {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -1;
+            background: linear-gradient(120deg, #e0c3fc 0%, #8ec5fc 100%);
+            overflow: hidden;
+        }
+
+        .blob {
+            position: absolute;
+            width: 500px;
+            height: 500px;
+            background: rgba(255, 255, 255, 0.3);
+            filter: blur(80px);
+            border-radius: 50%;
+            animation: move 20s infinite alternate;
+        }
+
+        @keyframes move {
+            from { transform: translate(-10%, -10%) scale(1); }
+            to { transform: translate(50%, 50%) scale(1.5); }
+        }
+
+        /* Glassmorphism */
+        .glass-card {
+            background: var(--glass);
+            backdrop-filter: blur(20px) saturate(180%);
+            -webkit-backdrop-filter: blur(20px) saturate(180%);
+            border: 1px solid var(--glass-border);
+            border-radius: 24px;
+            box-shadow: 0 8px 32px 0 rgba(31, 38, 135, 0.07);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        .glass-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 12px 40px 0 rgba(31, 38, 135, 0.12);
+        }
+
+        .btn-primary {
+            background: var(--accent);
+            color: white;
+            padding: 12px 24px;
+            border-radius: 12px;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 15px rgba(0, 113, 227, 0.3);
+        }
+
+        .btn-primary:hover {
+            opacity: 0.9;
+            transform: scale(1.02);
+        }
+
+        .btn-speak {
+            background: rgba(0, 113, 227, 0.1);
+            border-radius: 50%;
+            width: 32px;
+            height: 32px;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            margin-left: 8px;
+            transition: background 0.2s;
+        }
+
+        .btn-speak:hover {
+            background: rgba(0, 113, 227, 0.2);
+        }
+
+        .grammar-table th {
+            @apply px-4 py-2 text-left text-sm font-semibold text-blue-800;
+        }
+
+        .grammar-table td {
+            @apply px-4 py-3 border-t border-white border-opacity-30;
+        }
+
+        .exercise-input {
+            background: rgba(255, 255, 255, 0.5);
+            border: 1px solid rgba(0, 0, 0, 0.1);
+            border-radius: 8px;
+            padding: 4px 12px;
+            outline: none;
+            transition: border-color 0.3s;
+        }
+
+        .exercise-input:focus {
+            border-color: var(--accent);
+        }
+
+        .fade-in {
+            animation: fadeIn 0.8s ease-out forwards;
+            opacity: 0;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .step-num {
+            background: var(--accent);
+            color: white;
+            width: 28px;
+            height: 28px;
+            border-radius: 50%;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+            font-size: 14px;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="liquid-bg">
+        <div class="blob" style="top: -10%; left: -10%;"></div>
+        <div class="blob" style="bottom: -10%; right: -10%; background: rgba(142, 197, 252, 0.4);"></div>
+    </div>
+
+    <header class="py-12 px-6 text-center fade-in">
+        <div class="inline-block px-4 py-1 mb-4 rounded-full bg-white bg-opacity-50 text-blue-600 font-semibold text-sm tracking-wide border border-white">
+            STELLAS DEUTSCH 2026
+        </div>
+        <h1 class="text-5xl md:text-6xl font-extrabold tracking-tight mb-4">
+            Порядок слов в вопросах
+        </h1>
+        <p class="text-xl text-gray-600 max-w-2xl mx-auto">
+            Освойте немецкую грамматику с помощью интерактивного гайда в стиле Liquid Glass.
+        </p>
+    </header>
+
+    <main class="max-w-4xl mx-auto px-6 pb-24 space-y-12">
+        
+        <!-- Introduction -->
+        <section class="glass-card p-8 fade-in" style="animation-delay: 0.1s;">
+            <div class="flex items-start gap-4">
+                <div class="p-3 bg-yellow-100 rounded-2xl">
+                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#d97706" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
+                </div>
+                <div>
+                    <h2 class="text-2xl font-bold mb-3">Основы</h2>
+                    <p class="leading-relaxed text-gray-700">
+                        Выучить порядок слов в вопросах на немецком – важный шаг. Разберём, как задавать вопросы, какие типы существуют и какие правила применяются. В немецком языке позиция глагола определяет всё!
+                    </p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Type 1: Ja/Nein -->
+        <section class="glass-card p-8 fade-in" style="animation-delay: 0.2s;">
+            <div class="flex items-center gap-3 mb-6">
+                <span class="step-num">1</span>
+                <h2 class="text-2xl font-bold">Общие вопросы (Ja/Nein-Fragen)</h2>
+            </div>
+            <p class="mb-4 text-gray-700">Вопросы без вопросительного слова. Ответить можно “да” или “нет”.</p>
+            
+            <div class="bg-white bg-opacity-30 rounded-xl p-4 mb-6 italic border-l-4 border-blue-500">
+                "Gehst du?" <span class="text-gray-500">– Ты идёшь?</span>
+                <button class="btn-speak" onclick="speak('Gehst du?')">
+                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon><path d="M19.07 4.93a10 10 0 0 1 0 14.14M15.54 8.46a5 5 0 0 1 0 7.07"></path></svg>
+                </button>
+            </div>
+
+            <div class="overflow-x-auto">
+                <table class="w-full grammar-table">
+                    <thead>
+                        <tr>
+                            <th>Сказуемое (V1)</th>
+                            <th>Подлежащее</th>
+                            <th>Остальное</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td class="font-bold text-blue-600">Gehst</td>
+                            <td>du?</td>
+                            <td>–</td>
+                        </tr>
+                        <tr>
+                            <td class="font-bold text-blue-600">Ist</td>
+                            <td>das</td>
+                            <td>ein Tisch?</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <div class="mt-6 p-4 bg-blue-50 bg-opacity-50 rounded-xl text-sm">
+                <strong>Важно:</strong> Если сказуемое состоит из двух частей, спрягаемая часть (V1) идет на 1 место, а неизменяемая (V2) – в самый конец.
+                <div class="mt-2">
+                    <em>Пример:</em> <strong>Kann</strong> ich heute <strong>arbeiten</strong>?
+                    <button class="btn-speak" onclick="speak('Kann ich heute arbeiten?')">
+                        <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon><path d="M19.07 4.93a10 10 0 0 1 0 14.14M15.54 8.46a5 5 0 0 1 0 7.07"></path></svg>
+                    </button>
+                </div>
+            </div>
+        </section>
+
+        <!-- Type 2: W-Fragen -->
+        <section class="glass-card p-8 fade-in" style="animation-delay: 0.3s;">
+            <div class="flex items-center gap-3 mb-6">
+                <span class="step-num">2</span>
+                <h2 class="text-2xl font-bold">Дополнительные вопросы (W-Fragen)</h2>
+            </div>
+            <p class="mb-4 text-gray-700">Начинаются с вопросительного слова (Wann, Warum, Wo и т.д.) и требуют развёрнутого ответа.</p>
+
+            <div class="overflow-x-auto">
+                <table class="w-full grammar-table">
+                    <thead>
+                        <tr>
+                            <th>W-слово</th>
+                            <th>Сказуемое</th>
+                            <th>Подлежащее</th>
+                            <th>Остальное</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td class="font-bold text-purple-600">Wann</td>
+                            <td class="text-blue-600">gehst</td>
+                            <td>du?</td>
+                            <td>–</td>
+                        </tr>
+                        <tr>
+                            <td class="font-bold text-purple-600">Warum</td>
+                            <td class="text-blue-600">ist</td>
+                            <td>dieser Tisch</td>
+                            <td>schön?</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </section>
+
+        <!-- Type 3: Alternativ & Combined -->
+        <section class="grid md:grid-cols-2 gap-6 fade-in" style="animation-delay: 0.4s;">
+            <div class="glass-card p-6">
+                <h3 class="text-xl font-bold mb-3 flex items-center gap-2">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M16 3h5v5M4 20L21 3M21 16v5h-5M15 15l6 6M4 4l5 5"/></svg>
+                    Альтернативные
+                </h3>
+                <p class="text-sm text-gray-600 mb-4">Вопросы с союзом <strong>oder</strong> ("или").</p>
+                <div class="text-sm space-y-2">
+                    <div class="p-2 bg-white bg-opacity-20 rounded">Gehst du spazieren <strong>oder</strong> nicht?</div>
+                    <div class="p-2 bg-white bg-opacity-20 rounded">Ist das ein Tisch <strong>oder</strong> ein Stuhl?</div>
+                </div>
+            </div>
+            <div class="glass-card p-6">
+                <h3 class="text-xl font-bold mb-3 flex items-center gap-2">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
+                    Комбинированные
+                </h3>
+                <p class="text-sm text-gray-600 mb-4">Сложные конструкции (косвенная речь).</p>
+                <div class="text-sm p-2 bg-blue-600 bg-opacity-10 rounded border border-blue-200">
+                    Könnten Sie bitte sagen, wie spät es <strong>ist</strong>?
+                    <p class="text-xs mt-1 text-gray-500">(Глагол уходит в конец во второй части)</p>
+                </div>
+            </div>
+        </section>
+
+        <hr class="border-white border-opacity-30">
+
+        <!-- INTERACTIVE EXERCISES -->
+        <section class="space-y-8">
+            <h2 class="text-3xl font-extrabold text-center mb-8">Практика (Übungen)</h2>
+
+            <!-- Exercise 1 -->
+            <div class="glass-card p-8" id="ex1">
+                <h3 class="text-xl font-bold mb-4">Упражнение 1: Выбери правильный порядок</h3>
+                <p class="text-gray-600 mb-6">Как правильно спросить: "Где ты живешь?"</p>
+                <div class="grid gap-3">
+                    <button class="option-btn p-4 rounded-xl border border-white bg-white bg-opacity-20 text-left hover:bg-white hover:bg-opacity-40 transition-all" onclick="checkEx1(0)">
+                        A) Wo du wohnst?
+                    </button>
+                    <button class="option-btn p-4 rounded-xl border border-white bg-white bg-opacity-20 text-left hover:bg-white hover:bg-opacity-40 transition-all" onclick="checkEx1(1)">
+                        B) Wo wohnst du?
+                    </button>
+                    <button class="option-btn p-4 rounded-xl border border-white bg-white bg-opacity-20 text-left hover:bg-white hover:bg-opacity-40 transition-all" onclick="checkEx1(2)">
+                        C) Wohnst du wo?
+                    </button>
+                </div>
+                <div id="feedback1" class="mt-6 hidden p-4 rounded-xl"></div>
+            </div>
+
+            <!-- Exercise 2 -->
+            <div class="glass-card p-8" id="ex2">
+                <h3 class="text-xl font-bold mb-4">Упражнение 2: Вставь глагол</h3>
+                <p class="text-gray-600 mb-6">Заполни пропуск в общем вопросе: "___ du heute Zeit?" (У тебя есть сегодня время?)</p>
+                <div class="flex items-center gap-4">
+                    <input type="text" id="inputEx2" class="exercise-input flex-1 py-3" placeholder="Введите слово...">
+                    <button class="btn-primary" onclick="checkEx2()">Проверить</button>
+                </div>
+                <div id="feedback2" class="mt-6 hidden p-4 rounded-xl"></div>
+            </div>
+
+            <!-- Exercise 3 -->
+            <div class="glass-card p-8" id="ex3">
+                <h3 class="text-xl font-bold mb-4">Упражнение 3: Порядок слов (V1/V2)</h3>
+                <p class="text-gray-600 mb-6">Собери вопрос из слов: <strong>(kann / ich / helfen / dir / ?)</strong></p>
+                <div class="flex flex-col gap-4">
+                    <input type="text" id="inputEx3" class="exercise-input py-3" placeholder="Напишите предложение целиком...">
+                    <button class="btn-primary w-full" onclick="checkEx3()">Проверить конструкцию</button>
+                </div>
+                <div id="feedback3" class="mt-6 hidden p-4 rounded-xl"></div>
+            </div>
+        </section>
+
+        <!-- Footer / CTA -->
+        <footer class="glass-card p-10 text-center space-y-6">
+            <h2 class="text-2xl font-bold">Хотите говорить без путаницы?</h2>
+            <p class="text-gray-600 max-w-lg mx-auto">
+                Запишитесь на курсы в <strong>Deutsch Online</strong>. Занятия с носителями и сертифицированными преподавателями помогут вам довести грамматику до автоматизма.
+            </p>
+            <button class="btn-primary text-lg px-12 py-4">Начать учиться сегодня 😊</button>
+            <div class="text-xs text-gray-400 mt-8">
+                © 2026 Stellas Deutsch. Все права защищены. Apple Liquid Glass Design System.
+            </div>
+        </footer>
+    </main>
+
+    <script>
+        // Speech Synthesis
+        function speak(text) {
+            if ('speechSynthesis' in window) {
+                const utterance = new SpeechSynthesisUtterance(text);
+                utterance.lang = 'de-DE';
+                utterance.rate = 0.9;
+                window.speechSynthesis.speak(utterance);
+            }
+        }
+
+        // Feedback Helper
+        function showFeedback(id, isCorrect, message) {
+            const el = document.getElementById('feedback' + id);
+            el.classList.remove('hidden', 'bg-green-100', 'bg-red-100', 'text-green-800', 'text-red-800');
+            el.classList.add(isCorrect ? 'bg-green-100' : 'bg-red-100');
+            el.classList.add(isCorrect ? 'text-green-800' : 'text-red-800');
+            el.innerHTML = `
+                <div class="flex items-start gap-3">
+                    <span class="text-xl">${isCorrect ? '✅' : '❌'}</span>
+                    <div>
+                        <p class="font-bold">${isCorrect ? 'Верно!' : 'Попробуйте еще раз'}</p>
+                        <p class="text-sm mt-1">${message}</p>
+                    </div>
+                </div>
+            `;
+            el.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+        }
+
+        // Exercise 1 Logic
+        function checkEx1(index) {
+            const buttons = document.querySelectorAll('#ex1 .option-btn');
+            buttons.forEach(b => b.classList.remove('ring-2', 'ring-blue-500'));
+            buttons[index].classList.add('ring-2', 'ring-blue-500');
+
+            if (index === 1) {
+                showFeedback(1, true, "В специальных вопросах (W-Fragen) вопросительное слово стоит на 1-м месте, а глагол – строго на 2-м. Вариант 'Wo wohnst du?' идеально следует этому правилу.");
+            } else if (index === 0) {
+                showFeedback(1, false, "Это типичная ошибка: в вопросе нельзя ставить подлежащее (du) перед глаголом. Глагол должен быть на втором месте после 'Wo'.");
+            } else {
+                showFeedback(1, false, "В немецком языке вопросительное слово 'Wo' всегда стремится в начало предложения в данном типе вопросов.");
+            }
+        }
+
+        // Exercise 2 Logic
+        function checkEx2() {
+            const val = document.getElementById('inputEx2').value.trim().toLowerCase();
+            if (val === 'hast') {
+                showFeedback(2, true, "Верно! 'Hast du heute Zeit?' – это общий вопрос (Ja/Nein-Frage). Глагол 'haben' в форме 'hast' стоит на первом месте, так как подлежащее – 'du'.");
+            } else {
+                showFeedback(2, false, "Нужна форма глагола 'haben' для местоимения 'du'. Правильный ответ: 'hast'. Помните: в общем вопросе глагол всегда на 1 месте.");
+            }
+        }
+
+        // Exercise 3 Logic
+        function checkEx3() {
+            const val = document.getElementById('inputEx3').value.trim().toLowerCase().replace(/[?!.]/g, '');
+            if (val === 'kann ich dir helfen') {
+                showFeedback(3, true, "Превосходно! Это общий вопрос с модальным глаголом. Спрягаемая часть 'kann' – на 1 месте, подлежащее 'ich' – на 2 месте, а основной глагол 'helfen' (инфинитив) уходит в самый конец.");
+            } else {
+                showFeedback(3, false, "Почти! Проверьте рамку: Модальный глагол (kann) должен быть на 1 месте, а смысловой (helfen) – в самом конце. Порядок: Глагол 1 -> Подлежащее -> Дополнения -> Глагол 2.");
+            }
+        }
+
+        // Simple parallax for blobs
+        window.addEventListener('scroll', () => {
+            const blobs = document.querySelectorAll('.blob');
+            const scrolled = window.pageYOffset;
+            blobs[0].style.transform = `translate(${scrolled * 0.1}px, ${scrolled * 0.1}px)`;
+            blobs[1].style.transform = `translate(-${scrolled * 0.1}px, -${scrolled * 0.1}px)`;
+        });
+    </script>
+</body>
+</html>

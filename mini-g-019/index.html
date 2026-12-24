@@ -1,0 +1,551 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<script src="conf.js"></script>
+<script src="../app-kit/shim.min.js"></script>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Stellas Deutsch 2026 – Интерактивный гайд</title>
+    <link rel="stylesheet" href="app.css">
+    <link href="../app-kit/fonts/6680acac46.css" rel="stylesheet">
+    <link rel="stylesheet" href="../app-kit/fa/css/all.min.css">
+    <style>
+        :root {
+            --google-blue: #1a73e8;
+            --google-red: #ea4335;
+            --google-yellow: #fbbc04;
+            --google-green: #34a853;
+            --surface: #ffffff;
+            --background: #f8f9fa;
+        }
+
+        body {
+            font-family: 'Roboto', sans-serif;
+            background-color: var(--background);
+            color: #3c4043;
+            scroll-behavior: smooth;
+        }
+
+        h1, h2, h3, .google-font {
+            font-family: 'Google Sans', sans-serif;
+        }
+
+        .card {
+            background: var(--surface);
+            border-radius: 16px;
+            box-shadow: 0 1px 3px rgba(0,0,0,0.12), 0 1px 2px rgba(0,0,0,0.24);
+            transition: all 0.3s cubic-bezier(.25,.8,.25,1);
+            border: 1px solid #e0e0e0;
+        }
+
+        .card:hover {
+            box-shadow: 0 10px 20px rgba(0,0,0,0.1), 0 6px 6px rgba(0,0,0,0.1);
+            transform: translateY(-2px);
+        }
+
+        .verb-highlight { color: var(--google-red); font-weight: 700; }
+        .subject-highlight { color: var(--google-blue); font-weight: 700; }
+        .object-highlight { color: var(--google-green); font-weight: 700; }
+
+        .btn-google {
+            background-color: var(--google-blue);
+            color: white;
+            padding: 10px 24px;
+            border-radius: 24px;
+            font-weight: 500;
+            transition: background 0.2s;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .btn-google:hover {
+            background-color: #1765cc;
+            box-shadow: 0 1px 3px rgba(60,64,67,0.3), 0 4px 8px 3px rgba(60,64,67,0.15);
+        }
+
+        .audio-btn {
+            cursor: pointer;
+            color: var(--google-blue);
+            transition: transform 0.2s;
+        }
+
+        .audio-btn:hover {
+            transform: scale(1.2);
+        }
+
+        .progress-bar {
+            position: fixed;
+            top: 0;
+            left: 0;
+            height: 4px;
+            background: var(--google-blue);
+            z-index: 1000;
+            transition: width 0.2s;
+        }
+
+        .drop-zone {
+            min-height: 50px;
+            border: 2px dashed #dadce0;
+            border-radius: 8px;
+            display: flex;
+            gap: 10px;
+            padding: 10px;
+            flex-wrap: wrap;
+            background: #fff;
+        }
+
+        .word-chip {
+            background: #e8f0fe;
+            color: #1967d2;
+            padding: 6px 16px;
+            border-radius: 16px;
+            cursor: grab;
+            user-select: none;
+            border: 1px solid #d2e3fc;
+            font-weight: 500;
+        }
+
+        .explanation-box {
+            display: none;
+            animation: fadeIn 0.4s ease-out forwards;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .floating-star {
+            animation: float 3s ease-in-out infinite;
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-10px); }
+        }
+    </style>
+</head>
+<body class="pb-20">
+
+    <div id="progress" class="progress-bar" style="width: 0%"></div>
+
+    <!-- Header -->
+    <header class="bg-white border-b sticky top-0 z-50 py-4">
+        <div class="container mx-auto px-4 flex justify-between items-center">
+            <div class="flex items-center gap-2">
+                <div class="w-10 h-10 bg-blue-600 rounded-lg flex items-center justify-center text-white font-bold text-xl">S</div>
+                <span class="text-xl font-medium google-font">Stellas Deutsch 2026</span>
+            </div>
+            <nav class="hidden md:flex gap-6 text-sm font-medium">
+                <a href="#basics" class="hover:text-blue-600 transition">База</a>
+                <a href="#complex" class="hover:text-blue-600 transition">Сложное</a>
+                <a href="#practice" class="hover:text-blue-600 transition text-blue-600">Практика</a>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="py-16 bg-white overflow-hidden">
+        <div class="container mx-auto px-4 flex flex-col md:flex-row items-center">
+            <div class="md:w-1/2 mb-10 md:mb-0">
+                <h1 class="text-5xl md:text-6xl font-bold mb-6 text-gray-900 leading-tight">
+                    Немецкий как родной. <br><span class="text-blue-600">Порядок слов.</span>
+                </h1>
+                <p class="text-xl text-gray-600 mb-8 max-w-lg leading-relaxed">
+                    Овладеть структурой немецкого языка реально, даже если кажется, что он звучит как язык далёкой галактики. Погнали разбираться!
+                </p>
+                <div class="flex gap-4">
+                    <a href="#basics" class="btn-google">Начать обучение <i class="fas fa-arrow-right"></i></a>
+                </div>
+            </div>
+            <div class="md:w-1/2 relative flex justify-center">
+                <div class="w-64 h-64 md:w-80 md:h-80 bg-blue-50 rounded-full flex items-center justify-center relative">
+                    <i class="fas fa-rocket text-blue-600 text-8xl floating-star"></i>
+                    <div class="absolute -top-4 -right-4 bg-white p-4 card rounded-2xl flex items-center gap-3">
+                        <div class="w-8 h-8 bg-green-100 text-green-600 rounded-full flex items-center justify-center">
+                            <i class="fas fa-check"></i>
+                        </div>
+                        <span class="text-sm font-medium">Структура ясна!</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Content Area -->
+    <main class="container mx-auto px-4 py-12 max-w-4xl">
+        
+        <div class="mb-12 text-center">
+            <div data-cut="1" class="inline-flex items-center gap-2 px-4 py-2 bg-yellow-50 text-yellow-700 rounded-full text-sm font-medium mb-4">
+                <i class="fas fa-star"></i> Stellas – онлайн курсы немецкого
+            </div>
+        </div>
+
+        <!-- 1. Basics -->
+        <section id="basics" class="mb-16 scroll-mt-24">
+            <div class="flex items-center gap-4 mb-8">
+                <span class="w-10 h-10 bg-blue-100 text-blue-600 rounded-full flex items-center justify-center font-bold">1</span>
+                <h2 class="text-3xl font-bold">Базовая структура: Прямые утверждения</h2>
+            </div>
+            <div class="card p-8 mb-6">
+                <p class="mb-6 text-lg">Как и в русском, у немцев есть свой привычный порядок: <br>
+                    <span class="subject-highlight">Субъект</span> – <span class="verb-highlight">Глагол</span> – <span class="object-highlight">Объект</span>.
+                </p>
+                <div class="grid md:grid-cols-2 gap-4">
+                    <div class="bg-gray-50 p-4 rounded-xl flex justify-between items-center">
+                        <div>
+                            <p class="font-medium text-lg"><span class="subject-highlight">Wir</span> <span class="verb-highlight">hören</span> <span class="object-highlight">sie</span>.</p>
+                            <p class="text-gray-500 text-sm">Мы слышим её.</p>
+                        </div>
+                        <i class="fas fa-volume-up audio-btn" onclick="speak('Wir hören sie')"></i>
+                    </div>
+                    <div class="bg-gray-50 p-4 rounded-xl flex justify-between items-center">
+                        <div>
+                            <p class="font-medium text-lg"><span class="subject-highlight">Ich</span> <span class="verb-highlight">esse</span> <span class="object-highlight">Brot</span>.</p>
+                            <p class="text-gray-500 text-sm">Я ем хлеб.</p>
+                        </div>
+                        <i class="fas fa-volume-up audio-btn" onclick="speak('Ich esse Brot')"></i>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 2 & 3. Dative/Accusative -->
+        <section class="mb-16">
+            <div class="flex items-center gap-4 mb-8">
+                <span class="w-10 h-10 bg-red-100 text-red-600 rounded-full flex items-center justify-center font-bold">2</span>
+                <h2 class="text-3xl font-bold">Косвенные объекты и Местоимения</h2>
+            </div>
+            <div class="grid md:grid-cols-2 gap-6">
+                <div class="card p-6 border-l-4 border-blue-500">
+                    <h3 class="font-bold mb-3 text-blue-800">Правило Dativ + Akkusativ</h3>
+                    <p class="text-sm mb-4">Если в предложении есть два существительных, сначала идет кому (Dativ), потом что (Akkusativ).</p>
+                    <div class="bg-gray-50 p-3 rounded-lg flex justify-between items-center">
+                        <p>Er gibt <span class="text-blue-600 font-bold">dem Gast</span> den <span class="text-green-600 font-bold">Kaffee</span>.</p>
+                        <i class="fas fa-volume-up audio-btn" onclick="speak('Er gibt dem Gast den Kaffee')"></i>
+                    </div>
+                </div>
+                <div class="card p-6 border-l-4 border-green-500">
+                    <h3 class="font-bold mb-3 text-green-800">Если есть Местоимения</h3>
+                    <p class="text-sm mb-4">Местоимение стоит раньше существительного, а из двух местоимений первым идёт Akkusativ.</p>
+                    <div class="bg-gray-50 p-3 rounded-lg flex justify-between items-center">
+                        <p>Er gibt <span class="text-green-600 font-bold">ihn</span> <span class="text-blue-600 font-bold">ihm</span>.</p>
+                        <i class="fas fa-volume-up audio-btn" onclick="speak('Er gibt ihn ihm')"></i>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 4. Negation -->
+        <section class="mb-16">
+            <div class="flex items-center gap-4 mb-8">
+                <span class="w-10 h-10 bg-yellow-100 text-yellow-600 rounded-full flex items-center justify-center font-bold">4</span>
+                <h2 class="text-3xl font-bold">Отрицание: nicht vs kein</h2>
+            </div>
+            <div class="card p-8 bg-gradient-to-br from-white to-gray-50">
+                <div class="overflow-x-auto">
+                    <table class="w-full text-left">
+                        <thead>
+                            <tr class="border-b">
+                                <th class="pb-4 font-bold text-gray-400">Тип</th>
+                                <th class="pb-4 font-bold text-gray-400">Где стоит / Что отрицает</th>
+                                <th class="pb-4 font-bold text-gray-400">Пример</th>
+                            </tr>
+                        </thead>
+                        <tbody class="text-lg">
+                            <tr class="border-b">
+                                <td class="py-4 font-bold text-red-500">nicht</td>
+                                <td class="py-4">После глагола (действия)</td>
+                                <td class="py-4 flex items-center justify-between">
+                                    <span>Ich laufe <b>nicht</b>.</span>
+                                    <i class="fas fa-volume-up audio-btn" onclick="speak('Ich laufe nicht')"></i>
+                                </td>
+                            </tr>
+                            <tr>
+                                <td class="py-4 font-bold text-blue-500">kein</td>
+                                <td class="py-4">Перед существительным</td>
+                                <td class="py-4 flex items-center justify-between">
+                                    <span>Er macht <b>kein</b> Essen.</span>
+                                    <i class="fas fa-volume-up audio-btn" onclick="speak('Er macht kein Essen')"></i>
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </section>
+
+        <!-- 5 & 6. Separable and Complex verbs -->
+        <section class="mb-16">
+            <div class="flex items-center gap-4 mb-8">
+                <span class="w-10 h-10 bg-green-100 text-green-600 rounded-full flex items-center justify-center font-bold">5</span>
+                <h2 class="text-3xl font-bold">Рамочная конструкция</h2>
+            </div>
+            <div class="grid gap-6">
+                <div class="card p-8 bg-blue-600 text-white">
+                    <h3 class="text-xl font-bold mb-4">Разделяемые приставки (Separable)</h3>
+                    <p class="opacity-90 mb-6">Приставка отрывается и летит в САМЫЙ конец предложения. Это как финишный флаг.</p>
+                    <div class="bg-white/10 p-4 rounded-xl flex justify-between items-center mb-4">
+                        <p class="text-lg">Ich <span class="underline">gebe</span> das Buch <span class="bg-yellow-400 text-black px-2 rounded">zurück</span>.</p>
+                        <i class="fas fa-volume-up audio-btn text-white" onclick="speak('Ich gebe das Buch zurück')"></i>
+                    </div>
+                </div>
+                
+                <div class="card p-8">
+                    <h3 class="text-xl font-bold mb-4">Вспомогательные глаголы (Werden / Modal)</h3>
+                    <p class="text-gray-600 mb-6">Глагол на 2-м месте, инфинитив в конце. Ничего лишнего.</p>
+                    <div class="bg-gray-100 p-4 rounded-xl flex justify-between items-center">
+                        <p class="text-lg">Ich <span class="text-red-600 font-bold">werde</span> einen Apfel <span class="text-red-600 font-bold">essen</span>.</p>
+                        <i class="fas fa-volume-up audio-btn" onclick="speak('Ich werde einen Apfel essen')"></i>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 7 & 8. Clauses and Questions -->
+        <section class="mb-16">
+            <div class="flex items-center gap-4 mb-8">
+                <span class="w-10 h-10 bg-purple-100 text-purple-600 rounded-full flex items-center justify-center font-bold">7</span>
+                <h2 class="text-3xl font-bold">Союзы и Вопросы</h2>
+            </div>
+            <div class="grid md:grid-cols-2 gap-8">
+                <div>
+                    <h3 class="font-bold text-xl mb-4">Порядок с "weil" / "wenn"</h3>
+                    <div class="card p-6 bg-red-50 border-none">
+                        <p class="text-sm mb-4">Подчинительный союз – это “катапульта”. Она выбрасывает глагол в конец!</p>
+                        <p class="text-lg font-medium italic">Ich tanze, <span class="text-red-600">weil</span> ich dich <span class="bg-red-600 text-white px-1">mag</span>.</p>
+                        <div class="mt-4 text-xs text-gray-500">*mag – спрягаемый глагол ушел в конец.</div>
+                    </div>
+                </div>
+                <div>
+                    <h3 class="font-bold text-xl mb-4">Вопросы (Fragen)</h3>
+                    <div class="space-y-4">
+                        <div class="bg-white p-4 card flex justify-between items-center">
+                            <span>Hast du Geschwister?</span>
+                            <i class="fas fa-volume-up audio-btn" onclick="speak('Hast du Geschwister')"></i>
+                        </div>
+                        <div class="bg-white p-4 card flex justify-between items-center">
+                            <span>Was singst du?</span>
+                            <i class="fas fa-volume-up audio-btn" onclick="speak('Was singst du')"></i>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <hr class="my-20 border-gray-200">
+
+        <!-- NEW EXERCISES SECTION -->
+        <section id="practice" class="scroll-mt-24">
+            <div class="text-center mb-12">
+                <h2 class="text-4xl font-bold mb-4">Интерактивная Лаборатория</h2>
+                <p class="text-gray-500">Проверь свои знания прямо здесь. Собери предложения правильно!</p>
+            </div>
+
+            <!-- Exercise 1 -->
+            <div class="mb-12">
+                <div class="card p-8">
+                    <h3 class="text-xl font-bold mb-2">Упражнение 1: Прямой порядок слов</h3>
+                    <p class="text-gray-600 mb-6">Собери предложение: "Я покупаю тебе эту книгу".</p>
+                    
+                    <div id="ex1-slots" class="drop-zone mb-6" ondrop="drop(event)" ondragover="allowDrop(event)"></div>
+                    
+                    <div id="ex1-words" class="flex flex-wrap gap-3 mb-8">
+                        <div class="word-chip" draggable="true" ondragstart="drag(event)" id="word1">Ich</div>
+                        <div class="word-chip" draggable="true" ondragstart="drag(event)" id="word2">kaufe</div>
+                        <div class="word-chip" draggable="true" ondragstart="drag(event)" id="word3">dir</div>
+                        <div class="word-chip" draggable="true" ondragstart="drag(event)" id="word4">das Buch</div>
+                    </div>
+
+                    <button onclick="checkEx1()" class="btn-google">Проверить</button>
+                    <button onclick="resetEx1()" class="ml-4 text-gray-500 hover:underline">Сбросить</button>
+
+                    <div id="ex1-feedback" class="explanation-box mt-6 p-6 rounded-xl"></div>
+                </div>
+            </div>
+
+            <!-- Exercise 2 -->
+            <div class="mb-12">
+                <div class="card p-8">
+                    <h3 class="text-xl font-bold mb-2">Упражнение 2: Придаточное предложение</h3>
+                    <p class="text-gray-600 mb-6">Выбери правильную форму: "Я иду домой, потому что я устала".</p>
+                    
+                    <div class="space-y-4">
+                        <label class="flex items-center gap-4 p-4 border rounded-xl cursor-pointer hover:bg-gray-50">
+                            <input type="radio" name="ex2" value="wrong1" class="w-5 h-5">
+                            <span>Ich gehe nach Hause, weil ich <b>bin</b> müde.</span>
+                        </label>
+                        <label class="flex items-center gap-4 p-4 border rounded-xl cursor-pointer hover:bg-gray-50">
+                            <input type="radio" name="ex2" value="correct" class="w-5 h-5">
+                            <span>Ich gehe nach Hause, weil ich müde <b>bin</b>.</span>
+                        </label>
+                        <label class="flex items-center gap-4 p-4 border rounded-xl cursor-pointer hover:bg-gray-50">
+                            <input type="radio" name="ex2" value="wrong2" class="w-5 h-5">
+                            <span data-o="порядок слов">Ich gehe nach Hause, weil <b>bin</b> ich müde.</span>
+                        </label>
+                    </div>
+
+                    <button onclick="checkEx2()" class="btn-google mt-6">Проверить</button>
+                    <div id="ex2-feedback" class="explanation-box mt-6 p-6 rounded-xl"></div>
+                </div>
+            </div>
+
+            <!-- Exercise 3 -->
+            <div class="mb-12">
+                <div class="card p-8 text-center">
+                    <h3 class="text-xl font-bold mb-4">Финальный вызов: Озвучка!</h3>
+                    <p class="mb-6">Нажми на кнопку и повтори за диктором. Затем выбери, что ты услышал.</p>
+                    
+                    <div class="flex justify-center mb-8">
+                        <div class="w-20 h-20 bg-blue-100 rounded-full flex items-center justify-center text-blue-600 cursor-pointer hover:bg-blue-200 transition" onclick="speak('Ich gebe dir das Buch zurück')">
+                            <i class="fas fa-play text-3xl"></i>
+                        </div>
+                    </div>
+
+                    <div class="grid md:grid-cols-2 gap-4 text-left">
+                        <button onclick="checkEx3(true)" class="p-4 border rounded-xl hover:border-blue-500">Ich gebe dir das Buch zurück</button>
+                        <button onclick="checkEx3(false)" class="p-4 border rounded-xl hover:border-blue-500">Ich zurück gebe dir das Buch</button>
+                    </div>
+                    <div id="ex3-feedback" class="explanation-box mt-6 p-6 rounded-xl text-left"></div>
+                </div>
+            </div>
+
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="bg-gray-900 text-white py-12">
+        <div class="container mx-auto px-4 text-center">
+            <h2 class="text-2xl font-bold mb-4">Stellas Deutsch 2026</h2>
+            <p class="text-gray-400 mb-8 max-w-md mx-auto">
+                Тщательно прорабатывайте порядок слов, и очень скоро вы будете строить фразы на немецком, как прирожденный житель Германии.
+            </p>
+            <div class="flex justify-center gap-6 text-2xl mb-8">
+                <i class="fab fa-instagram hover:text-pink-400 cursor-pointer"></i>
+                <i class="fab fa-telegram hover:text-blue-400 cursor-pointer"></i>
+                <i class="fab fa-youtube hover:text-red-500 cursor-pointer"></i>
+            </div>
+            <p class="text-xs text-gray-600 uppercase tracking-widest">© 2024–2026 Все права защищены</p>
+        </div>
+    </footer>
+
+    <script>
+        // Progress bar logic
+        window.onscroll = function() {
+            let winScroll = document.body.scrollTop || document.documentElement.scrollTop;
+            let height = document.documentElement.scrollHeight - document.documentElement.clientHeight;
+            let scrolled = (winScroll / height) * 100;
+            document.getElementById("progress").style.width = scrolled + "%";
+        };
+
+        // Text to Speech
+        function speak(text) {
+            if ('speechSynthesis' in window) {
+                const utterance = new SpeechSynthesisUtterance(text);
+                utterance.lang = 'de-DE';
+                utterance.rate = 0.9;
+                window.speechSynthesis.speak(utterance);
+            } else {
+                alert("Ваш браузер не поддерживает озвучку.");
+            }
+        }
+
+        // Exercise 1 Logic (Drag and Drop)
+        function allowDrop(ev) {
+            ev.preventDefault();
+        }
+
+        function drag(ev) {
+            ev.dataTransfer.setData("text", ev.target.id);
+        }
+
+        function drop(ev) {
+            ev.preventDefault();
+            const data = ev.dataTransfer.getData("text");
+            const nodeCopy = document.getElementById(data);
+            ev.target.appendChild(nodeCopy);
+        }
+
+        function resetEx1() {
+            const wordsContainer = document.getElementById('ex1-words');
+            const chips = document.querySelectorAll('.word-chip');
+            chips.forEach(chip => wordsContainer.appendChild(chip));
+            document.getElementById('ex1-feedback').style.display = 'none';
+        }
+
+        function checkEx1() {
+            const slots = document.getElementById('ex1-slots');
+            const order = Array.from(slots.children).map(child => child.innerText).join(' ');
+            const feedback = document.getElementById('ex1-feedback');
+            
+            feedback.style.display = 'block';
+            
+            if (order === "Ich kaufe dir das Buch") {
+                feedback.className = "explanation-box mt-6 p-6 rounded-xl bg-green-50 text-green-800 border-l-4 border-green-500";
+                feedback.innerHTML = `
+                    <div class="flex gap-4">
+                        <i class="fas fa-check-circle text-2xl"></i>
+                        <div>
+                            <p class="font-bold">Абсолютно верно!</p>
+                            <p class="text-sm">Методический разбор: Глагол "kaufe" стоит на 2-м месте. Сначала идет Dativ (dir – кому), затем Akkusativ (das Buch – что). Ты отлично усвоил базовое правило!</p>
+                        </div>
+                    </div>
+                `;
+            } else {
+                feedback.className = "explanation-box mt-6 p-6 rounded-xl bg-red-50 text-red-800 border-l-4 border-red-500";
+                feedback.innerHTML = `
+                    <div class="flex gap-4">
+                        <i class="fas fa-times-circle text-2xl"></i>
+                        <div>
+                            <p class="font-bold">Попробуй еще раз!</p>
+                            <p class="text-sm">Подсказка: В немецком глагол всегда на втором месте. Местоимение стоит раньше существительного, поэтому здесь порядок Dativ (кому) -> Akkusativ (что).</p>
+                        </div>
+                    </div>
+                `;
+            }
+        }
+
+        // Exercise 2 Logic
+        function checkEx2() {
+            const selected = document.querySelector('input[name="ex2"]:checked');
+            const feedback = document.getElementById('ex2-feedback');
+            feedback.style.display = 'block';
+
+            if (selected && selected.value === 'correct') {
+                feedback.className = "explanation-box mt-6 p-6 rounded-xl bg-green-50 text-green-800 border-l-4 border-green-500";
+                feedback.innerHTML = `
+                    <p class="font-bold">Браво!</p>
+                    <p class="text-sm">Объяснение: Союз <b>"weil"</b> является подчинительным. В немецком языке такие союзы “катапультируют” спрягаемую часть глагола (в данном случае "bin") в самый конец предложения. Это одно из самых важных правил синтаксиса!</p>
+                `;
+            } else {
+                feedback.className = "explanation-box mt-6 p-6 rounded-xl bg-red-50 text-red-800 border-l-4 border-red-500";
+                feedback.innerHTML = `
+                    <p class="font-bold">Ошибка в структуре.</p>
+                    <p class="text-sm">Запомни: Как только ты видишь <b>weil</b>, <b>wenn</b> или <b>dass</b> – глагол немедленно убегает в конец предложения. Не оставляй его в середине!</p>
+                `;
+            }
+        }
+
+        // Exercise 3 Logic
+        function checkEx3(isCorrect) {
+            const feedback = document.getElementById('ex3-feedback');
+            feedback.style.display = 'block';
+
+            if (isCorrect) {
+                feedback.className = "explanation-box mt-6 p-6 rounded-xl bg-blue-50 text-blue-800 border-l-4 border-blue-500";
+                feedback.innerHTML = `
+                    <p class="font-bold">Отличный слух!</p>
+                    <p class="text-sm">Ты услышал: "Ich gebe dir das Buch zurück". Здесь мы видим разделяемый глагол <b>zurückgeben</b>. Приставка <b>zurück-</b> ушла в конец, создав ту самую “рамочную конструкцию”, о которой мы говорили в 5-м пункте гайда.</p>
+                `;
+            } else {
+                feedback.className = "explanation-box mt-6 p-6 rounded-xl bg-orange-50 text-orange-800 border-l-4 border-orange-500";
+                feedback.innerHTML = `
+                    <p class="font-bold">Почти!</p>
+                    <p class="text-sm">В немецком языке приставка разделяемого глагола НИКОГДА не стоит перед глаголом в простом предложении. Она обязана быть в конце. Послушай еще раз и обрати внимание на последний слог.</p>
+                `;
+            }
+        }
+    </script>
+</body>
+</html>

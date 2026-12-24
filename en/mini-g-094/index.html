@@ -1,0 +1,414 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<script src="conf.js"></script>
+<script src="../app-kit/shim.min.js"></script>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Stellas Deutsch 2026 | Prepositions of time</title>
+    <link rel="stylesheet" href="app.css">
+    <link href="../app-kit/fonts/fa702beb03.css" rel="stylesheet">
+    <style>
+        :root {
+            --glass-bg: rgba(255, 255, 255, 0.45);
+            --glass-border: rgba(255, 255, 255, 0.3);
+            --accent-blue: #0071e3;
+            --liquid-gradient: linear-gradient(135deg, #e0eafc 0%, #cfdef3 100%);
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background: var(--liquid-gradient);
+            background-attachment: fixed;
+            color: #1d1d1f;
+            overflow-x: hidden;
+            scroll-behavior: smooth;
+        }
+
+        /* Apple Liquid Glass Effect */
+        .glass-card {
+            background: var(--glass-bg);
+            backdrop-filter: blur(20px) saturate(180%);
+            -webkit-backdrop-filter: blur(20px) saturate(180%);
+            border: 1px solid var(--glass-border);
+            border-radius: 24px;
+            box-shadow: 0 8px 32px 0 rgba(31, 38, 135, 0.07);
+            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        .glass-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 12px 40px 0 rgba(31, 38, 135, 0.12);
+            background: rgba(255, 255, 255, 0.55);
+        }
+
+        /* Animations */
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .animate-fade {
+            animation: fadeIn 0.8s ease forwards;
+        }
+
+        .reveal {
+            opacity: 0;
+            transition: all 0.8s ease-out;
+        }
+
+        .reveal.active {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: transparent;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: rgba(0, 0, 0, 0.1);
+            border-radius: 10px;
+        }
+
+        /* Speaker Button */
+        .speak-btn {
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 32px;
+            height: 32px;
+            border-radius: 50%;
+            background: rgba(0, 113, 227, 0.1);
+            color: var(--accent-blue);
+            transition: all 0.2s;
+            margin-left: 8px;
+        }
+
+        .speak-btn:hover {
+            background: var(--accent-blue);
+            color: white;
+            transform: scale(1.1);
+        }
+
+        /* Table Styling */
+        .custom-table {
+            width: 100%;
+            border-collapse: separate;
+            border-spacing: 0 8px;
+        }
+
+        .custom-table th {
+            padding: 16px;
+            text-align: left;
+            font-weight: 600;
+            color: #86868b;
+        }
+
+        .custom-table tr td {
+            padding: 16px;
+            background: rgba(255, 255, 255, 0.3);
+            transition: background 0.3s;
+        }
+
+        .custom-table tr td:first-child { border-radius: 12px 0 0 12px; font-weight: 700; color: var(--accent-blue); }
+        .custom-table tr td:last-child { border-radius: 0 12px 12px 0; }
+        .custom-table tr:hover td { background: rgba(255, 255, 255, 0.6); }
+
+        .tag-akk { background: #e3f2fd; color: #1976d2; padding: 4px 8px; border-radius: 6px; font-size: 0.8rem; }
+        .tag-dat { background: #f1f8e9; color: #388e3c; padding: 4px 8px; border-radius: 6px; font-size: 0.8rem; }
+        .tag-gen { background: #fff3e0; color: #f57c00; padding: 4px 8px; border-radius: 6px; font-size: 0.8rem; }
+
+        /* Quiz UI */
+        .quiz-option {
+            cursor: pointer;
+            padding: 16px;
+            border: 2px solid transparent;
+            background: rgba(255, 255, 255, 0.5);
+            border-radius: 16px;
+            transition: all 0.3s;
+        }
+
+        .quiz-option:hover {
+            border-color: var(--accent-blue);
+            background: white;
+        }
+
+        .quiz-option.correct {
+            border-color: #34c759;
+            background: rgba(52, 199, 89, 0.1);
+        }
+
+        .quiz-option.wrong {
+            border-color: #ff3b30;
+            background: rgba(255, 59, 48, 0.1);
+        }
+    </style>
+</head>
+<body class="p-4 md:p-8">
+
+    <!-- Header Section -->
+    <header class="max-w-6xl mx-auto mb-12 animate-fade">
+        <div class="flex flex-col md:flex-row justify-between items-center gap-6">
+            <div>
+                <h1 class="text-5xl md:text-7xl font-extrabold tracking-tight mb-2">
+                    Stellas <span class="text-blue-600">Deutsch</span> 2026
+                </h1>
+                <p class="text-xl text-gray-500 font-light">Temporale Präpositionen: interactive guide</p>
+            </div>
+            <div class="glass-card p-4 flex items-center gap-4">
+                <div class="w-12 h-12 rounded-full bg-blue-500 flex items-center justify-center text-white font-bold">SD</div>
+                <div>
+                    <p class="font-semibold">Stella</p>
+                    <p class="text-sm text-gray-500">Your personal mentor</p>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Intro Grid -->
+    <main class="max-w-6xl mx-auto space-y-12">
+        <section class="grid grid-cols-1 md:grid-cols-3 gap-6 animate-fade" style="animation-delay: 0.2s;">
+            <div class="glass-card p-8 col-span-1 md:col-span-2">
+                <h2 class="text-3xl font-bold mb-4">What are prepositions of time?</h2>
+                <p class="text-lg leading-relaxed text-gray-700">
+                    Prepositions of time (temporale Präpositionen) make it clear when something happens. They're the key to describing your life in German precisely.
+                </p>
+                <div class="mt-6 flex flex-wrap gap-3">
+                    <span class="px-4 py-2 bg-white rounded-full text-sm font-medium shadow-sm">Wann? (When?)</span> <span class="px-4 py-2 bg-white rounded-full text-sm font-medium shadow-sm">Wie lange? (How long?)</span> <span class="px-4 py-2 bg-white rounded-full text-sm font-medium shadow-sm">Seit wann? (Since when?)</span>
+                </div>
+            </div>
+            <div class="glass-card p-8 bg-blue-600 text-white border-none">
+                <h3 class="text-2xl font-bold mb-4 italic">Important!</h3>
+                <p class="opacity-90">Knowing prepositions of time isn't just grammar. It lets you set up meetings precisely, talk about the past and build the future.</p>
+                <div class="mt-8 text-4xl">🚀</div>
+            </div>
+        </section>
+
+        <!-- Main Table Section -->
+        <section class="reveal">
+            <h2 class="text-4xl font-bold mb-8 text-center">Grammar reference</h2>
+            <div class="glass-card overflow-x-auto p-4 md:p-8">
+                <table class="custom-table">
+                    <thead>
+                        <tr>
+                            <th>Preposition</th>
+                            <th>Question</th>
+                            <th>Case</th>
+                            <th>Example (click to listen)</th>
+                        </tr>
+                    </thead>
+                    <tbody id="preposition-table">
+                        <!-- Content via Script -->
+                    </tbody>
+                </table>
+            </div>
+        </section>
+
+        <!-- Case Summary -->
+        <section class="grid grid-cols-1 md:grid-cols-3 gap-6 reveal">
+            <div class="glass-card p-6 border-l-4 border-blue-500">
+                <h4 class="font-bold text-xl mb-2">Akkusativ</h4>
+                <p class="text-sm text-gray-600">For exact times, time spans ahead or approximate moments.</p>
+                <p class="mt-2 font-mono text-xs">um, gegen, für, über, bis</p>
+            </div>
+            <div class="glass-card p-6 border-l-4 border-green-500">
+                <h4 class="font-bold text-xl mb-2">Dativ</h4>
+                <p class="text-sm text-gray-600">For specific dates, days of the week and periods. The most common case.</p>
+                <p class="mt-2 font-mono text-xs">am, im, vor, nach, seit, bei</p>
+            </div>
+            <div class="glass-card p-6 border-l-4 border-orange-500">
+                <h4 class="font-bold text-xl mb-2">Genitiv</h4>
+                <p class="text-sm text-gray-600">Official style, business letters and formal contexts.</p>
+                <p class="mt-2 font-mono text-xs">während, außerhalb, innerhalb</p>
+            </div>
+        </section>
+
+        <!-- Interactive Exercises -->
+        <section id="practice" class="space-y-12 py-12 reveal">
+            <div class="text-center">
+                <h2 class="text-5xl font-extrabold mb-4">Interactive practice</h2>
+                <p class="text-gray-500">Test your knowledge in real time</p>
+            </div>
+
+            <!-- Quiz 1 -->
+            <div class="max-w-3xl mx-auto glass-card p-8">
+                <h3 class="text-2xl font-bold mb-6 flex items-center gap-2">
+                    <span class="w-8 h-8 rounded-full bg-blue-100 text-blue-600 flex items-center justify-center text-sm">1</span> Pick the preposition for an exact time
+                </h3>
+                <p class="text-xl mb-6">Ich gehe ___ 8:00 Uhr zur Arbeit.</p>
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-4" id="quiz-1">
+                    <div class="quiz-option" onclick="checkQuiz(1, 'am', this)">am</div>
+                    <div class="quiz-option" onclick="checkQuiz(1, 'um', this)">um</div>
+                    <div class="quiz-option" onclick="checkQuiz(1, 'im', this)">im</div>
+                    <div class="quiz-option" onclick="checkQuiz(1, 'gegen', this)">gegen</div>
+                </div>
+                <div id="feedback-1" class="mt-6 hidden p-4 rounded-xl text-sm leading-relaxed"></div>
+            </div>
+
+            <!-- Quiz 2 -->
+            <div class="max-w-3xl mx-auto glass-card p-8">
+                <h3 class="text-2xl font-bold mb-6 flex items-center gap-2">
+                    <span class="w-8 h-8 rounded-full bg-blue-100 text-blue-600 flex items-center justify-center text-sm">2</span> Work out the case
+                </h3>
+                <p class="text-xl mb-6">Which preposition <strong>always</strong> takes Akkusativ?</p>
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-4" id="quiz-2">
+                    <div class="quiz-option" onclick="checkQuiz(2, 'seit', this)">seit</div>
+                    <div class="quiz-option" onclick="checkQuiz(2, 'für', this)">für</div>
+                    <div class="quiz-option" onclick="checkQuiz(2, 'vor', this)">vor</div>
+                    <div class="quiz-option" onclick="checkQuiz(2, 'bei', this)">bei</div>
+                </div>
+                <div id="feedback-2" class="mt-6 hidden p-4 rounded-xl text-sm leading-relaxed"></div>
+            </div>
+
+            <!-- Quiz 3 -->
+            <div class="max-w-3xl mx-auto glass-card p-8">
+                <h3 class="text-2xl font-bold mb-6 flex items-center gap-2">
+                    <span class="w-8 h-8 rounded-full bg-blue-100 text-blue-600 flex items-center justify-center text-sm">3</span> Fill in the missing word
+                </h3>
+                <p class="text-xl mb-6">Wir haben ___ Sommer Urlaub.</p>
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-4" id="quiz-3">
+                    <div class="quiz-option" onclick="checkQuiz(3, 'am', this)">am</div>
+                    <div class="quiz-option" onclick="checkQuiz(3, 'um', this)">um</div>
+                    <div class="quiz-option" onclick="checkQuiz(3, 'im', this)">im</div>
+                    <div class="quiz-option" onclick="checkQuiz(3, 'seit', this)">seit</div>
+                </div>
+                <div id="feedback-3" class="mt-6 hidden p-4 rounded-xl text-sm leading-relaxed"></div>
+            </div>
+        </section>
+
+        <!-- Final Tips -->
+        <section class="glass-card p-12 text-center reveal">
+            <h2 class="text-3xl font-bold mb-6">Tips from Stella 🌟</h2>
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8 text-left">
+                <div class="space-y-3">
+                    <div class="text-blue-500 font-bold text-2xl">01</div>
+                    <p class="font-semibold">Work out the type of time</p>
+                    <p class="text-sm text-gray-600">An exact moment? Use um. A day or a date? Only am.</p>
+                </div>
+                <div class="space-y-3">
+                    <div class="text-blue-500 font-bold text-2xl">02</div>
+                    <p class="font-semibold">Watch the case</p>
+                    <p class="text-sm text-gray-600">Most prepositions of time work with Dativ. Remember the exceptions that take Akkusativ.</p>
+                </div>
+                <div class="space-y-3">
+                    <div class="text-blue-500 font-bold text-2xl">03</div>
+                    <p class="font-semibold">Practice more</p>
+                    <p class="text-sm text-gray-600">Make up sentences about your day with the prepositions you've learned.</p>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer class="max-w-6xl mx-auto py-12 text-center text-gray-500 text-sm">
+        <p>© 2026 Stellas Deutsch. All rights reserved. Made with ❤️ for people who love German.</p>
+    </footer>
+
+    <script>
+        // Data for the table
+        const data = [
+            { p: "für", q: "Für wie lange?", c: "akk", desc: "Time ahead, duration", ex: "Für 2 Wochen." },
+            { p: "gegen", q: "Wann?", c: "akk", desc: "Around, approximate time", ex: "Gegen 20 Uhr." },
+            { p: "um", q: "Wann?", c: "akk", desc: "Exact time (clock)", ex: "Um 6:00 Uhr." },
+            { p: "über", q: "Wann?", c: "akk", desc: "Over a whole period", ex: "Über das Wochenende." },
+            { p: "am", q: "Wann?", c: "dat", desc: "Day, date, time of day", ex: "Am 16. Juni." },
+            { p: "bei", q: "Wann?", c: "dat", desc: "At the same time", ex: "Bei Krankheit." },
+            { p: "bis", q: "Bis wann?", c: "akk", desc: "End point", ex: "Bis August." },
+            { p: "in", q: "Wann?", c: "dat", desc: "Month, season, period", ex: "Im September." },
+            { p: "nach", q: "Wann?", c: "dat", desc: "After an event", ex: "Nach dem Essen." },
+            { p: "seit", q: "Seit wann?", c: "dat", desc: "From the past until now", ex: "Seit gestern." },
+            { p: "vor", q: "Wann?", c: "dat", desc: "Before an event", ex: "Vor dem Frühstück." },
+            { p: "während", q: "Wann?", c: "gen", desc: "In the course of, during", ex: "Während der Arbeit." }
+        ];
+
+        // Populate Table
+        const tableBody = document.getElementById('preposition-table');
+        data.forEach(item => {
+            const tr = document.createElement('tr');
+            tr.innerHTML = `
+                <td>${item.p}</td>
+                <td class="text-sm text-gray-500">${item.q}</td>
+                <td><span class="tag-${item.c}">${item.c.toUpperCase()}</span></td>
+                <td>
+                    <div class="flex items-center justify-between">
+                        <span class="text-sm">${item.ex}</span>
+                        <button class="speak-btn" onclick="speak('${item.ex}')">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon><path d="M19.07 4.93a10 10 0 0 1 0 14.14M15.54 8.46a5 5 0 0 1 0 7.07"></path></svg>
+                        </button>
+                    </div>
+                    <div class="text-xs text-gray-400 mt-1">${item.desc}</div>
+                </td>
+            `;
+            tableBody.appendChild(tr);
+        });
+
+        // TTS Function
+        function speak(text) {
+            const utterance = new SpeechSynthesisUtterance(text);
+            utterance.lang = 'de-DE';
+            utterance.rate = 0.9;
+            window.speechSynthesis.speak(utterance);
+        }
+
+        // Quiz Logic
+        const explanations = {
+            1: {
+                correct: 'um',
+                text: "Correct! The preposition um gives the exact time on the clock (Um 8:00 Uhr)."
+            },
+            2: {
+                correct: 'für',
+                text: "Correct! The preposition für (for a certain period) always takes Akkusativ. The other prepositions on the list (seit, vor, bei) take Dativ."
+            },
+            3: {
+                correct: 'im',
+                text: "Super! With seasons (Sommer, Winter etc.) and months you always use im (short for in + dem, Dativ)."
+            }
+        };
+
+        function checkQuiz(quizId, answer, element) {
+            const quizContainer = document.getElementById(`quiz-${quizId}`);
+            const feedback = document.getElementById(`feedback-${quizId}`);
+            const options = quizContainer.querySelectorAll('.quiz-option');
+            const data = explanations[quizId];
+
+            options.forEach(opt => {
+                opt.classList.remove('correct', 'wrong');
+                opt.style.pointerEvents = 'none';
+            });
+
+            feedback.classList.remove('hidden', 'bg-green-100', 'bg-red-100', 'text-green-800', 'text-red-800');
+
+            if (answer === data.correct) {
+                element.classList.add('correct');
+                feedback.classList.add('bg-green-100', 'text-green-800');
+                feedback.innerHTML = `<strong>Richtig!</strong> ${data.text}`;
+            } else {
+                element.classList.add('wrong');
+                feedback.classList.add('bg-red-100', 'text-red-800');
+                feedback.innerHTML = `<strong>Falsch...</strong> The correct answer: ${data.correct}. ${data.text}`;
+            }
+        }
+
+        // Scroll Reveal Animation
+        function reveal() {
+            var reveals = document.querySelectorAll(".reveal");
+            for (var i = 0; i < reveals.length; i++) {
+                var windowHeight = window.innerHeight;
+                var elementTop = reveals[i].getBoundingClientRect().top;
+                var elementVisible = 150;
+                if (elementTop < windowHeight - elementVisible) {
+                    reveals[i].classList.add("active");
+                }
+            }
+        }
+
+        window.addEventListener("scroll", reveal);
+        window.onload = reveal;
+    </script>
+</body>
+</html>

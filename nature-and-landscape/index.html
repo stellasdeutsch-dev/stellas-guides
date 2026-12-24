@@ -1,0 +1,336 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<script src="conf.js"></script>
+<script src="../app-kit/shim.min.js"></script>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Natur & Landschaft · B2–C1</title>
+<link href="../app-kit/fonts/818e0932c7.css" rel="stylesheet">
+<style>
+:root{--bg:#eef0e8;--paper:#f9faf4;--ink:#2a2e26;--soft:#5e6555;--line:#d7dccb;
+--moss:#5a7d4f;--moss2:#436038;--stone:#7a7363;--stone2:#5b5547;--lake:#3d8298;--lake2:#2a6275;--terra:#c07a47;
+--mossbg:#dde7d4;--stonebg:#e6e2d6;--lakebg:#d6e8ed;
+--der:#3d8298;--die:#c07a47;--das:#5a7d4f;
+--soft:#5e6555;}
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:"Hanken Grotesk",sans-serif;color:var(--ink);line-height:1.55;-webkit-font-smoothing:antialiased;padding-bottom:40px;background:var(--bg);
+background-image:repeating-radial-gradient(circle at 30% 18%,transparent 0,transparent 26px,rgba(90,125,79,.07) 26px,rgba(90,125,79,.07) 27px),repeating-radial-gradient(circle at 78% 72%,transparent 0,transparent 30px,rgba(122,115,99,.06) 30px,rgba(122,115,99,.06) 31px)}
+.wrap{max-width:580px;margin:0 auto;padding:0 16px}
+nav{position:sticky;top:0;z-index:5;background:rgba(238,240,232,.95);backdrop-filter:blur(9px);margin:0 -16px;padding:11px 16px;display:flex;gap:7px;overflow-x:auto;scrollbar-width:none;border-bottom:2px solid var(--moss)}
+nav::-webkit-scrollbar{display:none}
+nav a{flex:0 0 auto;font-family:"Space Mono";font-size:12px;font-weight:700;text-decoration:none;color:var(--moss2);background:var(--paper);padding:6px 12px;border-radius:4px;white-space:nowrap;border:1px solid var(--line)}
+nav a:active{background:var(--moss);color:#fff}
+header{padding:30px 0 0}
+.map{background:var(--paper);border:2px solid var(--moss);border-radius:14px;padding:22px 20px;position:relative;overflow:hidden}
+.map::before{content:"";position:absolute;inset:0;background:repeating-radial-gradient(circle at 70% 30%,transparent 0,transparent 18px,rgba(90,125,79,.08) 18px,rgba(90,125,79,.08) 19px);pointer-events:none}
+.coord{position:relative;font-family:"Space Mono";font-size:10px;letter-spacing:.08em;color:var(--soft);display:flex;justify-content:space-between;margin-bottom:10px}
+.kick{position:relative;display:inline-flex;align-items:center;gap:7px;font-family:"Space Mono";font-size:11px;letter-spacing:.08em;text-transform:uppercase;font-weight:700;color:var(--terra);margin-bottom:8px}
+.kick svg{width:14px;height:14px}
+h1{position:relative;font-family:"Fraunces";font-weight:700;font-size:clamp(2.5rem,12vw,4rem);line-height:.96;letter-spacing:-.01em}
+h1 .a{color:var(--moss2)}h1 .b{color:var(--lake2)}
+.sub{position:relative;font-size:1.02rem;color:var(--soft);margin-top:8px;font-weight:500}
+.elev{position:relative;margin-top:16px;display:flex;gap:7px;flex-wrap:wrap}
+.elev span{display:inline-flex;align-items:center;gap:5px;font-family:"Space Mono";font-size:11px;font-weight:700;padding:5px 11px;border-radius:4px;background:var(--mossbg);color:var(--moss2)}
+.elev span svg{width:13px;height:13px}
+.tags{display:flex;flex-wrap:wrap;gap:6px;margin-top:18px}
+.tag{font-family:"Space Mono";font-size:11px;font-weight:700;padding:6px 11px;border-radius:4px;background:var(--paper);color:var(--soft);border:1px solid var(--line)}
+.tag.on{background:var(--moss);color:#fff;border-color:var(--moss)}
+.tag.t{background:var(--terra);color:#fff;border-color:var(--terra)}
+.intro{font-size:.97rem;color:var(--soft);margin:18px 0;background:var(--paper);border:2px solid var(--line);border-left:6px solid var(--terra);border-radius:10px;padding:14px 16px}
+.intro b{color:var(--ink)}
+.leg{display:flex;flex-wrap:wrap;gap:14px;margin:14px 0;padding:13px 16px;background:var(--paper);border:2px solid var(--line);border-radius:10px}
+.leg span{display:flex;align-items:center;gap:6px;font-size:.84rem;font-weight:700}
+.sw{width:13px;height:13px;border-radius:50%}
+.art{font-weight:800;font-family:"Space Mono"}.art.der{color:var(--der)}.art.die{color:var(--die)}.art.das{color:var(--das)}
+.sh{display:flex;align-items:center;gap:11px;margin:46px 0 6px}
+.sh .n{flex:0 0 auto;width:42px;height:42px;background:var(--moss);color:#fff;display:grid;place-items:center;font-family:"Fraunces";font-weight:700;font-size:1.3rem;clip-path:polygon(50% 0,100% 75%,0 75%);border-radius:0}
+.sh .nn{flex:0 0 auto;width:44px;height:44px;background:var(--moss);color:#fff;display:grid;place-items:center;font-family:"Fraunces";font-weight:700;font-size:1.3rem;border-radius:12px}
+.sh h2{font-family:"Fraunces";font-size:1.6rem;font-weight:700;letter-spacing:-.01em;line-height:1.02}
+.sh .ln{flex:1;height:2px;background:var(--moss);opacity:.35;border-radius:2px}
+.ssub{color:var(--soft);font-size:.9rem;margin-bottom:14px}
+.lvl{margin:24px 0 9px;font-family:"Space Mono";font-weight:700;font-size:.72rem;letter-spacing:.04em;text-transform:uppercase;color:#fff;background:var(--der);padding:6px 12px;border-radius:4px;display:inline-block}
+.lvl.l2{background:var(--terra)}.lvl.l3{background:var(--moss2)}
+.w{display:flex;gap:13px;align-items:flex-start;background:var(--paper);border:2px solid var(--line);border-radius:13px;padding:13px 15px;margin-bottom:8px}
+.w .ic{flex:0 0 46px;width:46px;height:46px;border-radius:12px;display:grid;place-items:center;background:var(--lakebg);color:var(--lake2)}
+.w.l2 .ic{background:#f1e0d0;color:var(--terra)}
+.w.l3 .ic{background:var(--mossbg);color:var(--moss2)}
+.w .ic svg{width:25px;height:25px}
+.w .t{font-size:1.09rem;font-weight:800;line-height:1.16}
+.w .tr{font-family:"Space Mono";font-size:.74rem;color:var(--lake2);font-weight:400;margin-top:3px}.w .tr::before{content:"["}.w .tr::after{content:"]"}
+.w.l2 .tr{color:var(--terra)}.w.l3 .tr{color:var(--moss2)}
+.w .ru{font-size:.93rem;font-weight:700;margin-top:1px}
+.w .ex{font-size:.86rem;color:var(--soft);font-style:italic;margin-top:5px}
+.p{background:var(--paper);border:2px solid var(--line);border-radius:11px;padding:12px 15px;margin-bottom:7px;border-left:6px solid var(--terra)}
+.p .de{font-weight:800;font-size:1.01rem}
+.p .tr{font-family:"Space Mono";font-size:.73rem;color:var(--terra);font-weight:400;margin-top:2px}
+.p .ru{font-size:.87rem;color:var(--soft);margin-top:1px}
+.booster{background:var(--moss2);color:#e3ecdd;border-radius:14px;padding:22px 18px;margin-top:6px}
+.booster .bh{font-family:"Fraunces";font-weight:700;font-size:1.1rem;color:#e8c4a0;margin:24px 0 12px;display:flex;align-items:center;gap:9px}
+.booster .bh:first-child{margin-top:0}
+.booster .bh svg{width:19px;height:19px}
+.booster .bh.lk{color:#9fcdd9}.booster .bh.te{color:#eab48f}
+.red{background:rgba(255,255,255,.08);border-left:3px solid #e8c4a0;padding:10px 13px;margin-bottom:7px;border-radius:0 8px 8px 0}
+.red .de{font-weight:600;font-size:.98rem;color:#fff}
+.red .ru{font-size:.85rem;color:#bccfb5;margin-top:1px}
+.gram{background:var(--paper);color:var(--ink);padding:15px 16px;border-radius:11px}
+.gram p{font-size:.91rem;line-height:1.58;margin-bottom:6px}
+.gram .ex{font-family:"Space Mono";font-size:.83rem;background:var(--lakebg);padding:9px 12px;margin:7px 0;border-radius:8px;line-height:1.5}
+.gram b{color:var(--lake2)}.gram .o{color:var(--terra);font-weight:700}.gram u{color:var(--terra);text-decoration:none;font-weight:700}
+.wb{display:grid;gap:7px;margin-top:4px}
+.wbi{background:var(--paper);color:var(--ink);padding:11px 14px;border-radius:11px;border:2px solid var(--line)}
+.wbi .root{font-family:"Fraunces";font-weight:700;font-size:.98rem;color:var(--moss2)}
+.wbi .deriv{font-size:.86rem;color:var(--soft);margin-top:3px;line-height:1.55}
+.wbi .deriv b{color:var(--ink);font-weight:700}
+.pair{display:flex;align-items:center;gap:8px;padding:9px 0;border-bottom:1px solid rgba(255,255,255,.14);font-size:.93rem}
+.pair .l,.pair .r{font-weight:600;color:#fff}
+.pair .sym{font-family:"Space Mono";font-weight:700;color:#e8c4a0;width:18px;text-align:center;flex:0 0 18px}
+.pair .pru{margin-left:auto;font-size:.79rem;color:#bccfb5;text-align:right}
+.chat{background:var(--paper);border:2px solid var(--line);border-radius:14px;overflow:hidden}
+.chat .top{background:var(--moss);color:#fff;padding:15px;font-family:"Fraunces";font-weight:700;text-align:center;font-size:1.1rem}
+.chat .body{padding:15px}
+.msg{max-width:85%;margin-bottom:9px;padding:11px 14px;font-size:.92rem;line-height:1.45;border-radius:13px}
+.msg.l{background:var(--lakebg);border-bottom-left-radius:3px}
+.msg.r{background:var(--moss);color:#fff;margin-left:auto;border-bottom-right-radius:3px}
+.msg b{font-weight:800;text-decoration:underline;text-underline-offset:2px}
+.msg .who{display:block;font-family:"Space Mono";font-size:.64rem;text-transform:uppercase;letter-spacing:.04em;opacity:.7;font-weight:700;margin-bottom:2px}
+.read{background:var(--paper);border:2px solid var(--line);border-top:6px solid var(--terra);border-radius:14px;padding:20px 18px}
+.read h3{font-family:"Fraunces";font-weight:700;font-size:1.5rem;margin-bottom:10px;color:var(--moss2)}
+.read p{font-size:1rem;line-height:1.76}.read b{font-weight:700;color:var(--lake2)}
+.read .ru{margin-top:14px;padding-top:13px;border-top:2px dashed var(--line);font-size:.92rem;color:var(--soft);line-height:1.62}
+.read .ru b{color:var(--soft);font-weight:700}
+.tgl{margin-top:13px;background:var(--moss);color:#fff;border:none;padding:11px 24px;border-radius:8px;font-family:"Space Mono";font-weight:700;cursor:pointer}
+.quiz{background:var(--paper);border:2px solid var(--line);border-radius:14px;padding:20px 18px}
+.qp{height:8px;background:var(--line);border-radius:999px;overflow:hidden;margin-bottom:16px}.qp i{display:block;height:100%;background:linear-gradient(90deg,var(--lake),var(--moss),var(--terra));width:0;transition:.4s}
+.qt{font-family:"Fraunces";font-size:1.3rem;font-weight:700;margin-bottom:13px;line-height:1.22;color:var(--moss2)}
+.opt{display:block;width:100%;text-align:left;background:var(--bg);border:2px solid var(--line);padding:12px 15px;margin-bottom:8px;border-radius:11px;font-family:inherit;font-size:.95rem;font-weight:700;color:var(--ink);cursor:pointer}
+.opt.ok{background:var(--mossbg);border-color:var(--moss);color:var(--moss2)}
+.opt.no{background:#f1e0d0;border-color:var(--terra);color:var(--terra)}
+.exp{font-size:.86rem;color:var(--soft);margin-top:2px;padding:12px 14px;background:var(--stonebg);border-radius:8px;display:none}.exp.show{display:block}
+.qf{display:flex;justify-content:space-between;align-items:center;margin-top:13px;gap:10px}.qs{font-family:"Space Mono";font-weight:700;font-size:.95rem;color:var(--terra)}
+.qn{background:var(--moss);color:#fff;border:none;padding:11px 24px;border-radius:8px;font-family:"Space Mono";font-weight:700;cursor:pointer}.qn:disabled{opacity:.3}
+.qr{text-align:center;padding:14px}.qr .big{font-family:"Fraunces";font-size:2.9rem;font-weight:700;color:var(--moss2)}
+footer{margin-top:46px;padding:18px 0;text-align:center;font-family:"Space Mono";font-weight:400;font-size:.8rem;color:var(--soft);border-top:2px solid var(--moss)}
+</style><style>[data-cut]{display:none!important}footer{display:none!important}img.fe{display:inline-block;width:1em;height:1em;vertical-align:-.12em}html,body{overflow-x:clip}h1,h2,h3{overflow-wrap:anywhere}:lang(de){-webkit-hyphens:auto;hyphens:auto;hyphenate-limit-chars:12 4 4}@media (max-width:640px){:is(nav,header):is(.sticky,.fixed) :is(.text-xl,.text-lg,.text-2xl).font-bold{font-size:1rem;line-height:1.2;white-space:nowrap}:is(nav,header):is(.sticky,.fixed) .tracking-widest{display:none}}@media (max-width:640px){nav{flex-wrap:wrap;overflow-x:visible!important}}</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute"><defs>
+<symbol id="ic-mountain" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"><path d="M3 20l6-12 4 7 2-3 6 8H3ZM9 8l2 3"/></g></symbol>
+<symbol id="ic-tree" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"><path d="M12 3l5 7h-3l4 6H6l4-6H7l5-7ZM12 16v5"/></g></symbol>
+<symbol id="ic-forest" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"><path d="M8 3l3 5H9l2.5 4H6l3-4H7l1-5ZM16 7l2.5 4H17l2 3h-5l2-3h-1.5L16 7ZM8 16v5M16 14v7"/></g></symbol>
+<symbol id="ic-river" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="M4 4c2 3-2 5 0 8s-2 5 0 8M12 4c2 3-2 5 0 8s-2 5 0 8M20 4c2 3-2 5 0 8s-2 5 0 8"/></g></symbol>
+<symbol id="ic-lake" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"><ellipse cx="12" cy="14" rx="9" ry="5"/><path d="M7 10l2-3M15 9l2-3"/></g></symbol>
+<symbol id="ic-sea" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="M3 9c2 0 2 1.5 4.5 1.5S10 9 12 9s2 1.5 4.5 1.5S19 9 21 9M3 14c2 0 2 1.5 4.5 1.5S10 14 12 14s2 1.5 4.5 1.5S19 14 21 14M3 19c2 0 2 1.5 4.5 1.5S10 19 12 19s2 1.5 4.5 1.5S19 19 21 19"/></g></symbol>
+<symbol id="ic-field" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3 20h18M5 20v-6M9 20v-8M13 20v-6M17 20v-8M5 14c0-2 1-3 1-3M13 14c0-2 1-3 1-3"/></g></symbol>
+<symbol id="ic-valley" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"><path d="M3 5l5 10 4-5 4 5 5-10M3 20h18"/></g></symbol>
+<symbol id="ic-sun" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2M5 5l1.5 1.5M17.5 17.5L19 19M19 5l-1.5 1.5M6.5 17.5L5 19"/></g></symbol>
+<symbol id="ic-flower" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"><circle cx="12" cy="9" r="2"/><path d="M12 7c0-2-2-3-2-3s-1 2 0 3M12 7c0-2 2-3 2-3s1 2 0 3M10 9c-2 0-3-2-3-2s2-1 3 0M14 9c2 0 3-2 3-2s-2-1-3 0M12 11v10"/></g></symbol>
+<symbol id="ic-rock" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"><path d="M5 20l3-9 5-2 6 5-2 6H5ZM8 11l5 3M13 9l6 5"/></g></symbol>
+<symbol id="ic-path" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M6 21c0-4 3-4 3-8s-3-4-3-8M14 3c2 2 4 2 4 6s-3 5-3 8 2 3 2 4"/></g></symbol>
+<symbol id="ic-island" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3 19h18M7 19c0-3 2-5 5-5s5 2 5 5M12 14V8M12 8c-2 0-3-2-3-2M12 8c2 0 3-2 3-2"/></g></symbol>
+<symbol id="ic-cave" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"><path d="M3 20a9 9 0 0 1 18 0M9 20c0-2 1-3 3-3s3 1 3 3"/></g></symbol>
+<symbol id="ic-coast" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3 14l5-2 4 1 4-3 5 2M3 18c2 0 2 1 4.5 1S10 18 12 18s2 1 4.5 1S19 18 21 18"/></g></symbol>
+<symbol id="ic-bird" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="M3 8c3 0 5 2 9 2s6-4 9-4c-2 5-5 9-9 9S5 12 3 8Z"/></g></symbol>
+<symbol id="ic-globe" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 3 2.5 15 0 18M12 3c-2.5 3-2.5 15 0 18"/></g></symbol>
+<symbol id="ic-leaf" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 21c0-9 5-14 14-14 0 9-5 14-14 14ZM5 21c2-6 5-9 10-11"/></g></symbol>
+<symbol id="ic-shield" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"><path d="M12 3l8 3v6c0 5-4 8-8 9-4-1-8-4-8-9V6l8-3Z"/><path d="M9 12l2 2 4-4"/></g></symbol>
+<symbol id="ic-view" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"><path d="M2 12s4-7 10-7 10 7 10 7-4 7-10 7-10-7-10-7Z"/><circle cx="12" cy="12" r="3"/></g></symbol>
+<symbol id="ic-stack" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"><path d="M12 3l9 5-9 5-9-5 9-5ZM3 13l9 5 9-5M3 17l9 5 9-5"/></g></symbol>
+<symbol id="ic-doc" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"><path d="M6 3h8l4 4v14H6V3ZM14 3v4h4"/></g></symbol>
+<symbol id="ic-swap" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 8h13l-3-3M20 16H7l3 3"/></g></symbol>
+<symbol id="ic-talk" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"><path d="M4 5h16v11H8l-4 4V5Z"/><path d="M8 9h8M8 12h5"/></g></symbol>
+<symbol id="ic-clock" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></g></symbol>
+</defs></svg>
+
+<div class="wrap">
+<nav><a href="#w">Wörter</a><a href="#s">Sätze</a><a href="#c">Chat</a><a href="#t">Text</a><a href="#b">Prüfung</a><a href="#q">Quiz</a></nav>
+<header>
+<div class="map">
+<div class="coord"><span>47°25′N</span><span>BLATT 22</span><span>11°50′O</span></div>
+<span class="kick"><svg><use href="#ic-mountain"/></svg>Wortschatz · Thema 22</span>
+<h1><span class="a">Natur</span> &amp;<br><span class="b">Landschaft</span></h1>
+<div class="sub">Природа и ландшафт – горы, реки, леса, побережья</div>
+<div class="elev"><span><svg><use href="#ic-mountain"/></svg>Gebirge</span><span><svg><use href="#ic-river"/></svg>Gewässer</span><span><svg><use href="#ic-forest"/></svg>Wald</span></div>
+</div>
+<div class="tags"><span class="tag on">B1</span><span class="tag on">B2</span><span class="tag on">C1</span><span class="tag">45 Wörter</span><span class="tag">22 Wendungen</span><span class="tag t">+ Prüfung</span></div>
+</header>
+<p class="intro">Природа и ландшафт – благодатная тема для описаний и рассказа о путешествиях. <b>45 слов + 22 выражения</b>, диалог, текст с переводом и расширенный <b>Prüfungs-Booster</b>: Redemittel, словообразование, коллокации, пары и грамматика (местные предлоги и Wechselpräpositionen).</p>
+<div class="leg"><span><i class="sw" style="background:var(--der)"></i><span class="art der">der</span></span><span><i class="sw" style="background:var(--die)"></i><span class="art die">die</span></span><span><i class="sw" style="background:var(--das)"></i><span class="art das">das</span></span></div>
+
+<section id="w"><div class="sh"><span class="nn">1</span><h2>Wortschatz</h2><span class="ln"></span></div><p class="ssub">45 слов по уровням B1 → C1</p><div id="vocab"></div></section>
+<section id="s"><div class="sh"><span class="nn">2</span><h2>Sätze &amp; Wendungen</h2><span class="ln"></span></div><p class="ssub">22 выражения о природе</p><div id="phr"></div></section>
+
+<section id="c"><div class="sh"><span class="nn">3</span><h2>Chat-Dialog</h2><span class="ln"></span></div><p class="ssub">Эмма и Пауль планируют поход в горы</p>
+<div class="chat"><div class="top">Emma &amp; Paul · Wandern in den Bergen</div><div class="body">
+<div class="msg l"><span class="who">Emma</span>Am Wochenende wandern wir in den <b>Alpen</b>! Die <b>Aussicht</b> vom <b>Gipfel</b> soll atemberaubend sein.</div>
+<div class="msg r"><span class="who">Paul</span>Super! Der <b>Wanderweg</b> führt durch ein wunderschönes <b>Tal</b> und an einem <b>See</b> vorbei.</div>
+<div class="msg l"><span class="who">Emma</span>Klingt traumhaft. Hoffentlich ist das <b>Wetter</b> gut – in den Bergen kann es schnell umschlagen.</div>
+<div class="msg r"><span class="who">Paul</span>Stimmt. Oben auf dem <b>Berg</b> ist es kälter. Wir sollten warme Kleidung in den Rucksack packen.</div>
+<div class="msg l"><span class="who">Emma</span>Mache ich. Ich freue mich so auf die unberührte <b>Natur</b> – Wald, <b>Wiesen</b> und frische <b>Luft</b>.</div>
+<div class="msg r"><span class="who">Paul</span>Ich auch. Solche <b>Landschaften</b> sind selten geworden. Wir müssen sie unbedingt <b>schützen</b>.</div>
+<div class="msg l"><span class="who">Emma</span>Auf jeden Fall. Wir hinterlassen keinen Müll und bleiben schön auf dem <b>Pfad</b>.</div>
+<div class="msg r"><span class="who">Paul</span>Genau so. Dann auf in die Berge – die <b>Gipfel</b> warten auf uns! ⛰️🥾</div>
+</div></div></section>
+
+<section id="t"><div class="sh"><span class="nn">4</span><h2>Lesetext</h2><span class="ln"></span></div><p class="ssub">Многообразие природы – текст уровня B2–C1 + перевод</p>
+<div class="read"><h3>Die Vielfalt der Landschaften</h3>
+<p>Unsere Erde besticht durch eine unglaubliche Vielfalt an <b>Landschaften</b>. Im Norden erstrecken sich weite <b>Ebenen</b> und flache <b>Küsten</b>, während sich im Süden mächtige <b>Gebirge</b> in den Himmel türmen. Zwischen den <b>Bergen</b> liegen grüne <b>Täler</b>, durch die klare <b>Flüsse</b> fließen. An ihren Ufern wachsen dichte <b>Wälder</b>, und auf den <b>Wiesen</b> blühen im Frühling unzählige <b>Blumen</b>. Wer auf einen <b>Gipfel</b> steigt, wird mit einer atemberaubenden <b>Aussicht</b> belohnt. Doch diese <b>Natur</b> ist verletzlich. Durch Bebauung, Tourismus und <b>Umweltverschmutzung</b> geraten viele <b>Ökosysteme</b> unter Druck. Seltene Tier- und Pflanzenarten verlieren ihren <b>Lebensraum</b>. Deshalb ist es wichtig, schützenswerte Gebiete als <b>Naturschutzgebiete</b> auszuweisen und die <b>Landschaft</b> zu bewahren. Denn die unberührte Natur ist nicht nur Erholungsraum für den Menschen, sondern auch die Lebensgrundlage zahlloser Lebewesen. Wir sollten sie achten und für kommende Generationen <b>erhalten</b>.</p>
+<button class="tgl" onclick="this.nextElementSibling.style.display='block';this.style.display='none'">Перевод ↓</button>
+<div class="ru" style="display:none">Наша Земля поражает невероятным разнообразием <b>ландшафтов</b>. На севере простираются широкие <b>равнины</b> и плоские <b>побережья</b>, тогда как на юге могучие <b>горы</b> вздымаются в небо. Между <b>горами</b> лежат зелёные <b>долины</b>, по которым текут прозрачные <b>реки</b>. На их берегах растут густые <b>леса</b>, а на <b>лугах</b> весной цветут бесчисленные <b>цветы</b>. Кто поднимется на <b>вершину</b>, будет вознаграждён захватывающим <b>видом</b>. Но эта <b>природа</b> уязвима. Из-за застройки, туризма и <b>загрязнения</b> многие <b>экосистемы</b> оказываются под давлением. Редкие виды животных и растений теряют свою <b>среду обитания</b>. Поэтому важно объявлять ценные территории <b>заповедниками</b> и сохранять <b>ландшафт</b>. Ведь нетронутая природа – не только пространство отдыха для человека, но и основа жизни бесчисленных существ. Мы должны уважать её и <b>сохранить</b> для будущих поколений.</div>
+</div></section>
+
+<section id="b"><div class="sh"><span class="nn">5</span><h2>Prüfungs-Booster</h2><span class="ln"></span></div><p class="ssub">Redemittel, словообразование, коллокации и пары</p>
+<div class="booster">
+<div class="bh"><svg><use href="#ic-talk"/></svg>Redemittel · Sprechen &amp; Schreiben</div>
+<div id="red"></div>
+<div class="bh lk"><svg><use href="#ic-stack"/></svg>Wortbildung · корни и производные</div>
+<div class="wb" id="wb"></div>
+<div class="bh te"><svg><use href="#ic-clock"/></svg>Mini-Grammatik · место: Wechselpräpositionen</div>
+<div class="gram">
+<p><b>Wechselpräpositionen</b> (in, an, auf, über, unter, vor, hinter, neben, zwischen): “где?” → <span class="o">Dativ</span>, “куда?” → <span class="o">Akkusativ</span>.</p>
+<div class="ex">Wo? Wir wandern <b>in den</b> Bergen (Dat.). · Wohin? Wir fahren <b>in die</b> Berge (Akk.).</div>
+<p>Покой/местоположение: <u>auf <b>dem</b> Gipfel, an <b>dem</b> See, im (= in dem) Wald</u>. Движение к цели: <u>auf <b>den</b> Gipfel, an <b>den</b> See, in <b>den</b> Wald.</u></p>
+</div>
+<div class="bh lk"><svg><use href="#ic-doc"/></svg>Kollokationen · “слово + слово”</div>
+<div class="gram">
+<p><b>einen Berg</b> besteigen · <b>auf einen Gipfel</b> steigen · <b>eine Wanderung</b> machen · <b>die Aussicht</b> genießen · <b>durch den Wald</b> wandern · <b>an einem Fluss</b> entlanggehen · <b>die Natur</b> erleben / schützen · <b>einen Lebensraum</b> bewahren · <b>die Landschaft</b> erhalten.</p>
+</div>
+<div class="bh"><svg><use href="#ic-swap"/></svg>Synonyme &amp; Gegenteile</div>
+<div id="pairs"></div>
+</div></section>
+
+<section id="q"><div class="sh"><span class="nn">6</span><h2>Quiz</h2><span class="ln"></span></div><p class="ssub">8 вопросов – уровень B2–C1 – с ответами</p>
+<div class="quiz"><div class="qp"><i id="qbar"></i></div><div id="qbody"><div class="qt" id="qt"></div><div id="qo"></div><div class="exp" id="qe"></div></div>
+<div class="qf"><span class="qs" id="qs">0 / 8</span><button class="qn" id="qn" disabled>Weiter ›</button></div></div></section>
+
+<footer>Wortschatz · Natur &amp; Landschaft · B1–C1</footer>
+</div>
+
+<script>
+const vocab=[
+{lvl:1,ic:'leaf',art:'die',w:'Natur',tr:'натУр',ru:'природа',ex:'Ich liebe die Natur.'},
+{lvl:1,ic:'mountain',art:'der',w:'Berg',tr:'берг',ru:'гора',ex:'Der Berg ist sehr hoch.'},
+{lvl:1,ic:'river',art:'der',w:'Fluss',tr:'флус',ru:'река',ex:'Der Fluss fließt durch die Stadt.'},
+{lvl:1,ic:'lake',art:'der',w:'See',tr:'зэ',ru:'озеро',ex:'Wir baden im See.'},
+{lvl:1,ic:'sea',art:'das',w:'Meer',tr:'мэр',ru:'море',ex:'Das Meer ist heute ruhig.'},
+{lvl:1,ic:'forest',art:'der',w:'Wald',tr:'вальд',ru:'лес',ex:'Wir gehen im Wald spazieren.'},
+{lvl:1,ic:'tree',art:'der',w:'Baum',tr:'баум',ru:'дерево',ex:'Der Baum spendet Schatten.'},
+{lvl:1,ic:'flower',art:'die',w:'Blume',tr:'блУме',ru:'цветок',ex:'Auf der Wiese blühen Blumen.'},
+{lvl:1,ic:'field',art:'die',w:'Wiese',tr:'вИзе',ru:'луг',ex:'Die Wiese ist saftig grün.'},
+{lvl:1,ic:'sun',art:'der',w:'Himmel',tr:'хИммель',ru:'небо',ex:'Der Himmel ist wolkenlos.'},
+{lvl:1,ic:'field',art:'das',w:'Feld',tr:'фельд',ru:'поле',ex:'Auf dem Feld wächst Weizen.'},
+{lvl:1,ic:'sun',art:'die',w:'Sonne',tr:'зОнне',ru:'солнце',ex:'Die Sonne geht unter.'},
+{lvl:1,ic:'leaf',art:'',w:'grün',tr:'грюн',ru:'зелёный',ex:'Die Landschaft ist sattgrün.'},
+{lvl:1,ic:'mountain',art:'',w:'hoch',tr:'хох',ru:'высокий',ex:'Die Berge sind sehr hoch.'},
+{lvl:1,ic:'view',art:'',w:'schön',tr:'шён',ru:'красивый',ex:'Die Aussicht ist wunderschön.'},
+{lvl:1,ic:'path',art:'der',w:'Weg',tr:'вэк',ru:'дорога, тропа',ex:'Der Weg führt zum Gipfel.'},
+{lvl:1,ic:'forest',art:'',w:'wandern',tr:'вАндерн',ru:'ходить в поход',ex:'Wir wandern gern in den Bergen.'},
+{lvl:1,ic:'river',art:'das',w:'Wasser',tr:'вАссер',ru:'вода',ex:'Das Wasser ist kristallklar.'},
+{lvl:1,ic:'island',art:'die',w:'Insel',tr:'Инзель',ru:'остров',ex:'Die Insel liegt im Meer.'},
+{lvl:1,ic:'coast',art:'der',w:'Strand',tr:'штранд',ru:'пляж',ex:'Der Strand ist menschenleer.'},
+{lvl:2,ic:'valley',art:'das',w:'Tal',tr:'таль',ru:'долина',ex:'Im Tal liegt ein kleines Dorf.'},
+{lvl:2,ic:'mountain',art:'der',w:'Gipfel',tr:'гИпфель',ru:'вершина',ex:'Vom Gipfel hat man einen tollen Blick.'},
+{lvl:2,ic:'mountain',art:'das',w:'Gebirge',tr:'гебИрге',ru:'горный массив',ex:'Das Gebirge ist schneebedeckt.'},
+{lvl:2,ic:'coast',art:'die',w:'Küste',tr:'кЮсте',ru:'побережье',ex:'Die Küste ist felsig.'},
+{lvl:2,ic:'field',art:'die',w:'Ebene',tr:'Эбене',ru:'равнина',ex:'Die Ebene erstreckt sich weit.'},
+{lvl:2,ic:'view',art:'die',w:'Aussicht',tr:'Аусзихт',ru:'вид, панорама',ex:'Die Aussicht ist atemberaubend.'},
+{lvl:2,ic:'view',art:'die',w:'Landschaft',tr:'лАндшафт',ru:'ландшафт',ex:'Die Landschaft ist hügelig.'},
+{lvl:2,ic:'path',art:'der',w:'Wanderweg',tr:'вАндервек',ru:'туристическая тропа',ex:'Der Wanderweg ist gut markiert.'},
+{lvl:2,ic:'rock',art:'der',w:'Felsen',tr:'фЭльзен',ru:'скала',ex:'Der Felsen ragt steil empor.'},
+{lvl:2,ic:'river',art:'das',w:'Ufer',tr:'Уфер',ru:'берег',ex:'Wir sitzen am Ufer des Sees.'},
+{lvl:2,ic:'valley',art:'der',w:'Hügel',tr:'хЮгель',ru:'холм',ex:'Hinter dem Hügel liegt ein Wald.'},
+{lvl:2,ic:'sun',art:'',w:'malerisch',tr:'мАлериш',ru:'живописный',ex:'Das Dorf ist malerisch gelegen.'},
+{lvl:2,ic:'forest',art:'',w:'erleben',tr:'эрлЕбен',ru:'переживать, познавать',ex:'Man kann die Natur hautnah erleben.'},
+{lvl:2,ic:'shield',art:'',w:'unberührt',tr:'УнберЮрт',ru:'нетронутый',ex:'Die unberührte Natur ist selten.'},
+{lvl:2,ic:'view',art:'',w:'genießen',tr:'генИсен',ru:'наслаждаться',ex:'Wir genießen die Ruhe der Natur.'},
+{lvl:3,ic:'leaf',art:'das',w:'Ökosystem',tr:'Экозюстем',ru:'экосистема',ex:'Jedes Ökosystem ist empfindlich.'},
+{lvl:3,ic:'shield',art:'das',w:'Naturschutzgebiet',tr:'натУршуцгебит',ru:'заповедник',ex:'Das Gebiet ist ein Naturschutzgebiet.'},
+{lvl:3,ic:'bird',art:'der',w:'Lebensraum',tr:'лЕбенсраум',ru:'среда обитания',ex:'Viele Arten verlieren ihren Lebensraum.'},
+{lvl:3,ic:'leaf',art:'die',w:'Artenvielfalt',tr:'Артенфильфальт',ru:'биоразнообразие',ex:'Die Artenvielfalt nimmt ab.'},
+{lvl:3,ic:'globe',art:'die',w:'Vegetation',tr:'вегетацьОн',ru:'растительность',ex:'Die Vegetation ist üppig.'},
+{lvl:3,ic:'shield',art:'',w:'bewahren',tr:'бевАрен',ru:'сохранять, беречь',ex:'Wir müssen die Natur bewahren.'},
+{lvl:3,ic:'globe',art:'die',w:'Wildnis',tr:'вИльднис',ru:'дикая природа',ex:'Echte Wildnis gibt es kaum noch.'},
+{lvl:3,ic:'river',art:'das',w:'Gewässer',tr:'гевЭссер',ru:'водоём',ex:'Das Gewässer ist sauber.'},
+{lvl:3,ic:'mountain',art:'',w:'zerklüftet',tr:'церклЮфтет',ru:'изрезанный, скалистый',ex:'Die Küste ist stark zerklüftet.'},
+{lvl:3,ic:'valley',art:'die',w:'Schlucht',tr:'шлухт',ru:'ущелье',ex:'Durch die Schlucht fließt ein Bach.'},
+{lvl:3,ic:'shield',art:'',w:'erhalten',tr:'эрхАльтен',ru:'сохранять',ex:'Wir müssen die Landschaft erhalten.'}
+];
+const phrases=[
+{de:'in die Berge fahren',tr:'ин ди бЭрге фАрен',ru:'ехать в горы'},
+{de:'einen Berg besteigen',tr:'',ru:'восходить на гору'},
+{de:'eine Wanderung machen',tr:'',ru:'совершить поход'},
+{de:'die Aussicht genießen',tr:'',ru:'наслаждаться видом'},
+{de:'durch den Wald wandern',tr:'',ru:'идти через лес'},
+{de:'am Ufer entlanggehen',tr:'',ru:'идти вдоль берега'},
+{de:'die Natur erleben',tr:'ди натУр эрлЕбен',ru:'познавать природу'},
+{de:'die Natur genießen',tr:'',ru:'наслаждаться природой'},
+{de:'in der Natur sein',tr:'',ru:'быть на природе'},
+{de:'auf dem Gipfel stehen',tr:'',ru:'стоять на вершине'},
+{de:'die Landschaft bewundern',tr:'',ru:'любоваться ландшафтом'},
+{de:'die Natur schützen',tr:'ди натУр шЮтцен',ru:'защищать природу'},
+{de:'einen Lebensraum bewahren',tr:'',ru:'сохранять среду обитания'},
+{de:'die Stille genießen',tr:'ди штИлле генИсен',ru:'наслаждаться тишиной'},
+{de:'frische Luft schnappen',tr:'',ru:'подышать свежим воздухом'},
+{de:'zum Gipfel aufsteigen',tr:'',ru:'подниматься к вершине'},
+{de:'unter freiem Himmel',tr:'Унтер фрАйем хИммель',ru:'под открытым небом'},
+{de:'die Artenvielfalt erhalten',tr:'',ru:'сохранять биоразнообразие'},
+{de:'eine atemberaubende Aussicht',tr:'',ru:'захватывающий вид'},
+{de:'sich in der Natur erholen',tr:'',ru:'отдыхать на природе'},
+{de:'querfeldein gehen',tr:'кверфельдАйн гЕен',ru:'идти напрямик'},
+{de:'die Schönheit der Natur',tr:'',ru:'красота природы'}
+];
+const redemittel=[
+{de:'Die Landschaft ist geprägt von … (Bergen, Wäldern, Seen).',ru:'Ландшафт характеризуется … (горами, лесами, озёрами).'},
+{de:'Besonders beeindruckend finde ich …',ru:'Особенно впечатляющим я нахожу …'},
+{de:'Im Vordergrund sieht man …, im Hintergrund …',ru:'На переднем плане видно …, на заднем …'},
+{de:'Was mir an der Natur am besten gefällt, ist …',ru:'Больше всего в природе мне нравится …'},
+{de:'Die unberührte Natur sollte unbedingt geschützt werden.',ru:'Нетронутую природу обязательно нужно защищать.'},
+{de:'Einerseits zieht der Tourismus viele an, andererseits schadet er …',ru:'С одной стороны туризм привлекает многих, с другой вредит …'},
+{de:'Solche Landschaften sind selten geworden, weil …',ru:'Такие ландшафты стали редкими, потому что …'},
+{de:'Meiner Meinung nach ist Naturschutz wichtiger als …',ru:'На мой взгляд, охрана природы важнее, чем …'},
+{de:'In der Natur kann man wunderbar entspannen und …',ru:'На природе можно прекрасно расслабиться и …'},
+{de:'Letztlich tragen wir Verantwortung für den Erhalt der Natur.',ru:'В итоге мы отвечаем за сохранение природы.'}
+];
+const wordbuild=[
+{root:'die Natur (природа)',d:'der <b>Natur</b>schutz · das <b>Natur</b>schutzgebiet · <b>natür</b>lich · die <b>Natur</b>katastrophe · das <b>Natur</b>denkmal'},
+{root:'der Berg (гора)',d:'das Ge<b>birge</b> · <b>berg</b>ig · der <b>Berg</b>steiger · die <b>Berg</b>wanderung · der <b>Berg</b>gipfel'},
+{root:'der Wald (лес)',d:'<b>wald</b>ig · die <b>Wald</b>lichtung · der <b>Wald</b>brand · der Ur<b>wald</b> · der <b>Wald</b>weg'},
+{root:'das Land (земля)',d:'die <b>Land</b>schaft · <b>länd</b>lich · die <b>Land</b>karte · das <b>Land</b>gut · die <b>Land</b>zunge'},
+{root:'das Wasser (вода)',d:'das Ge<b>wässer</b> · <b>wässer</b>ig · der <b>Wasser</b>fall · die <b>Wasser</b>quelle · <b>wasser</b>reich'}
+];
+const pairs=[
+{a:'der Berg',b:'das Tal',t:'opp',ru:'гора / долина'},
+{a:'hoch',b:'tief',t:'opp',ru:'высокий / глубокий'},
+{a:'der Gipfel',b:'der Fuß',t:'opp',ru:'вершина / подножие'},
+{a:'die Landschaft',b:'die Gegend',t:'syn',ru:'ландшафт / местность'},
+{a:'unberührt',b:'bebaut',t:'opp',ru:'нетронутый / застроенный'},
+{a:'der Fluss',b:'der Strom',t:'syn',ru:'река / большая река'},
+{a:'das Land',b:'die Stadt',t:'opp',ru:'деревня / город'},
+{a:'der See',b:'das Gewässer',t:'syn',ru:'озеро / водоём'},
+{a:'trocken',b:'feucht',t:'opp',ru:'сухой / влажный'}
+];
+const quiz=[
+{q:'“Куда?”: “Мы едем в горы” –',o:['Wir fahren in den Bergen','Wir fahren in die Berge','Wir fahren im Berge'],a:1,ex:'Направление (wohin?) → Akkusativ: in die Berge.'},
+{q:'“Где?”: “Мы ходим в поход в горах” –',o:['Wir wandern in die Berge','Wir wandern in den Bergen','Wir wandern in der Berge'],a:1,ex:'Местоположение (wo?) → Dativ: in den Bergen.'},
+{q:'“На вершине” (где?) –',o:['auf dem Gipfel','auf den Gipfel','auf der Gipfel'],a:0,ex:'wo? → Dativ; Gipfel м. р. → auf dem Gipfel.'},
+{q:'Артикль слова „Tal“ –',o:['der','die','das'],a:2,ex:'das Tal (долина).'},
+{q:'Противоположность „der Gipfel“ –',o:['der Fuß','der Hügel','der Felsen'],a:0,ex:'Gipfel (вершина) ↔ Fuß (подножие горы).'},
+{q:'“Наслаждаться видом” –',o:['die Aussicht genießen','die Aussicht machen','die Aussicht steigen'],a:0,ex:'die Aussicht genießen – устойчивая коллокация.'},
+{q:'„Lebensraum“ означает –',o:['комната отдыха','среда обитания','смотровая площадка'],a:1,ex:'Lebensraum – естественная среда обитания вида.'},
+{q:'“У озера” (где?) – am See, где am = –',o:['an dem','an das','auf dem'],a:0,ex:'am = an + dem (Dativ, местоположение).'}
+];
+const vc=document.getElementById('vocab');let cur=0;
+vocab.forEach(v=>{if(v.lvl!==cur){cur=v.lvl;const h=document.createElement('div');h.className='lvl l'+cur;h.textContent=cur===1?'B1 · Grundwortschatz':cur===2?'B2 · Aufbauwortschatz':'C1 · Oberstufe';vc.appendChild(h);}
+const a=v.art?'<span class="art '+v.art+'">'+v.art+'</span> ':'';
+const d=document.createElement('div');d.className='w l'+v.lvl;d.innerHTML='<div class="ic"><svg><use href="#ic-'+v.ic+'"/></svg></div><div class="b"><div class="t">'+a+v.w+'</div><div class="tr">'+v.tr+'</div><div class="ru">'+v.ru+'</div><div class="ex">'+v.ex+'</div></div>';vc.appendChild(d);});
+const pc=document.getElementById('phr');phrases.forEach(p=>{const d=document.createElement('div');d.className='p';d.innerHTML='<div class="de">'+p.de+'</div>'+(p.tr?'<div class="tr">['+p.tr+']</div>':'')+'<div class="ru">'+p.ru+'</div>';pc.appendChild(d);});
+const rc=document.getElementById('red');redemittel.forEach(r=>{const d=document.createElement('div');d.className='red';d.innerHTML='<div class="de">'+r.de+'</div><div class="ru">'+r.ru+'</div>';rc.appendChild(d);});
+const wbc=document.getElementById('wb');wordbuild.forEach(w=>{const d=document.createElement('div');d.className='wbi';d.innerHTML='<div class="root">'+w.root+'</div><div class="deriv">'+w.d+'</div>';wbc.appendChild(d);});
+const prc=document.getElementById('pairs');pairs.forEach(p=>{const d=document.createElement('div');d.className='pair';d.innerHTML='<span class="l">'+p.a+'</span><span class="sym">'+(p.t==='opp'?'≠':'=')+'</span><span class="r">'+p.b+'</span><span class="pru">'+p.ru+'</span>';prc.appendChild(d);});
+let qi=0,sc=0,ans=false;const qt=document.getElementById('qt'),qo=document.getElementById('qo'),qe=document.getElementById('qe'),qbar=document.getElementById('qbar'),qs=document.getElementById('qs'),qn=document.getElementById('qn'),qbody=document.getElementById('qbody');
+function rq(){ans=false;qn.disabled=true;qe.className='exp';const it=quiz[qi];qt.textContent=(qi+1)+'. '+it.q;qo.innerHTML='';qbar.style.width=(qi/quiz.length*100)+'%';it.o.forEach((o,i)=>{const b=document.createElement('button');b.className='opt';b.textContent=o;b.onclick=()=>pick(i,b,it);qo.appendChild(b);});}
+function pick(i,b,it){if(ans)return;ans=true;[...qo.children].forEach((x,j)=>{x.disabled=true;if(j===it.a)x.classList.add('ok');});if(i!==it.a)b.classList.add('no');if(i===it.a)sc++;qs.textContent=sc+' / '+quiz.length;qe.textContent='✔ '+it.ex;qe.className='exp show';qn.disabled=false;}
+qn.onclick=()=>{if(qi<quiz.length-1){qi++;rq();}else{qbar.style.width='100%';const p=Math.round(sc/quiz.length*100);qbody.innerHTML='<div class="qr"><div class="big">'+sc+' / '+quiz.length+'</div><p>'+(p>=80?'Ausgezeichnet!':p>=50?'Gut gemacht!':'Weiter üben!')+' ('+p+'%)</p></div>';qn.textContent='Neu';qn.onclick=()=>location.reload();}};
+rq();
+</script>
+</body></html>

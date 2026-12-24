@@ -1,0 +1,857 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<script src="conf.js"></script>
+<script src="../app-kit/shim.min.js"></script>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Stellas Deutsch 2026: Kein & Keine</title>
+    <!-- Подключаем иконки -->
+    <script src="../app-kit/lucide.min.js"></script>
+    <!-- Подключаем шрифт Inter для современного вида -->
+    <link href="../app-kit/fonts/bd7b5a2f78.css" rel="stylesheet">
+    <style>
+        :root {
+            --glass-bg: rgba(255, 255, 255, 0.75);
+            --glass-border: rgba(255, 255, 255, 0.6);
+            --glass-shadow: 0 8px 32px 0 rgba(31, 38, 135, 0.1);
+            --primary-accent: #007AFF; /* Apple Blue */
+            --primary-gradient: linear-gradient(135deg, #007AFF, #00C6FF);
+            --success: #34C759;
+            --error: #FF3B30;
+            --text-main: #1d1d1f;
+            --text-secondary: #86868b;
+            --bg-gradient: linear-gradient(120deg, #e0c3fc 0%, #8ec5fc 100%);
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+            background: var(--bg-gradient);
+            color: var(--text-main);
+            min-height: 100vh;
+            overflow-x: hidden;
+            line-height: 1.6;
+            position: relative;
+        }
+
+        /* --- Анимированный фон (Advanced Blobs) --- */
+        .blobs {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -1;
+            overflow: hidden;
+            pointer-events: none;
+        }
+
+        .blob {
+            position: absolute;
+            border-radius: 50%;
+            filter: blur(60px);
+            opacity: 0.7;
+            animation: float 20s infinite ease-in-out alternate;
+            mix-blend-mode: multiply;
+        }
+
+        .blob-1 { top: -10%; left: -10%; width: 50vw; height: 50vw; background: #a18cd1; animation-duration: 25s; }
+        .blob-2 { bottom: -10%; right: -10%; width: 50vw; height: 50vw; background: #fbc2eb; animation-duration: 22s; animation-delay: -5s; }
+        .blob-3 { top: 30%; left: 30%; width: 40vw; height: 40vw; background: #8fd3f4; animation-duration: 28s; animation-delay: -10s; }
+
+        @keyframes float {
+            0% { transform: translate(0, 0) scale(1) rotate(0deg); }
+            100% { transform: translate(50px, -20px) scale(1.1) rotate(10deg); }
+        }
+
+        /* --- Confetti Canvas --- */
+        #confetti-canvas {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 9999;
+        }
+
+        /* --- Основной контейнер --- */
+        .container {
+            max-width: 960px;
+            margin: 0 auto;
+            padding: 60px 20px;
+        }
+
+        /* --- Анимации появления (Scroll Reveal) --- */
+        .reveal {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: all 0.8s cubic-bezier(0.5, 0, 0, 1);
+        }
+
+        .reveal.active {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* --- Header Hero --- */
+        header {
+            text-align: center;
+            margin-bottom: 80px;
+            padding: 40px 0;
+            position: relative;
+        }
+
+        .hero-icon {
+            font-size: 5rem;
+            margin-bottom: 20px;
+            display: inline-block;
+            filter: drop-shadow(0 10px 20px rgba(0,0,0,0.1));
+            animation: bounce 3s infinite;
+        }
+
+        @keyframes bounce {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-15px); }
+        }
+
+        h1 {
+            font-size: 4rem;
+            font-weight: 800;
+            letter-spacing: -0.04em;
+            margin-bottom: 10px;
+            background: linear-gradient(135deg, #1a1a1a 0%, #4a4a4a 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            text-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+
+        .subtitle {
+            font-size: 1.5rem;
+            color: var(--text-secondary);
+            font-weight: 500;
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        /* --- Glass Panel (Карточки) --- */
+        .glass-panel {
+            background: var(--glass-bg);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            border-radius: 30px;
+            border: 1px solid var(--glass-border);
+            box-shadow: var(--glass-shadow);
+            padding: 50px;
+            margin-bottom: 50px;
+            transition: transform 0.4s ease, box-shadow 0.4s ease;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .glass-panel::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 6px;
+            background: var(--primary-gradient);
+            opacity: 0;
+            transition: opacity 0.3s;
+        }
+
+        .glass-panel:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 20px 50px rgba(0,0,0,0.1);
+        }
+        
+        .glass-panel:hover::before {
+            opacity: 1;
+        }
+
+        h2 {
+            font-size: 2rem;
+            margin-bottom: 30px;
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            color: #111;
+        }
+
+        .icon-box {
+            background: var(--primary-gradient);
+            color: white;
+            padding: 10px;
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 4px 10px rgba(0, 122, 255, 0.3);
+        }
+
+        /* --- Comparison Grid --- */
+        .comparison-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 30px;
+            margin-top: 30px;
+        }
+
+        .card {
+            background: rgba(255, 255, 255, 0.5);
+            padding: 30px;
+            border-radius: 24px;
+            border: 1px solid rgba(255, 255, 255, 0.6);
+            cursor: pointer;
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .card:hover {
+            background: #fff;
+            transform: scale(1.03);
+            box-shadow: 0 10px 30px rgba(0,0,0,0.05);
+            border-color: var(--primary-accent);
+        }
+
+        .card h3 {
+            font-size: 1.4rem;
+            margin-bottom: 15px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .example-text {
+            font-size: 1.1rem;
+            margin-top: 15px;
+            padding: 10px 15px;
+            background: rgba(0,0,0,0.03);
+            border-radius: 10px;
+            border-left: 4px solid var(--text-secondary);
+        }
+
+        /* --- Tabs & Tables --- */
+        .tabs {
+            display: flex;
+            gap: 12px;
+            margin-bottom: 25px;
+            overflow-x: auto;
+            padding-bottom: 10px;
+            scrollbar-width: none; /* Hide scrollbar Firefox */
+        }
+        .tabs::-webkit-scrollbar { display: none; } /* Hide scrollbar Chrome */
+
+        .tab-btn {
+            background: rgba(255, 255, 255, 0.4);
+            border: 1px solid rgba(255,255,255,0.5);
+            padding: 12px 24px;
+            border-radius: 100px;
+            font-size: 1rem;
+            font-weight: 600;
+            color: var(--text-main);
+            cursor: pointer;
+            transition: all 0.3s cubic-bezier(0.25, 0.8, 0.25, 1);
+            white-space: nowrap;
+        }
+
+        .tab-btn:hover {
+            background: rgba(255, 255, 255, 0.8);
+            transform: translateY(-2px);
+        }
+
+        .tab-btn.active {
+            background: var(--text-main);
+            color: white;
+            box-shadow: 0 8px 20px rgba(0,0,0,0.2);
+            border-color: transparent;
+        }
+
+        .tab-content {
+            display: none;
+            animation: slideUp 0.4s ease-out;
+        }
+
+        .tab-content.active {
+            display: block;
+        }
+
+        @keyframes slideUp {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .table-row {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 18px 24px;
+            margin-bottom: 10px;
+            background: rgba(255,255,255,0.4);
+            border-radius: 16px;
+            border: 1px solid transparent;
+            transition: all 0.2s;
+            cursor: pointer;
+        }
+
+        .table-row:hover {
+            background: #fff;
+            transform: scale(1.01);
+            box-shadow: 0 4px 15px rgba(0,0,0,0.05);
+            border-color: rgba(0,0,0,0.1);
+        }
+        
+        .table-row .label { font-weight: 600; color: var(--text-secondary); width: 30%; }
+        .table-row .value { font-weight: 800; color: var(--primary-accent); font-size: 1.2rem; width: 20%; }
+        .table-row .example { font-style: italic; color: var(--text-main); flex: 1; text-align: right; }
+
+        /* --- Exercises --- */
+        .exercise-area {
+            margin-top: 40px;
+            position: relative;
+        }
+
+        .question-box {
+            padding: 30px;
+            background: linear-gradient(145deg, rgba(255,255,255,0.6), rgba(255,255,255,0.3));
+            border-radius: 24px;
+            border: 1px solid rgba(255,255,255,0.8);
+            margin-bottom: 30px;
+            transition: 0.3s;
+        }
+
+        .question-box:hover {
+            box-shadow: 0 10px 30px rgba(0,0,0,0.05);
+        }
+
+        .level-badge {
+            display: inline-block;
+            padding: 6px 12px;
+            background: var(--text-main);
+            color: white;
+            border-radius: 8px;
+            font-size: 0.8rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            margin-bottom: 15px;
+            letter-spacing: 0.05em;
+        }
+
+        .options-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+            gap: 15px;
+            margin-top: 25px;
+        }
+
+        .option-btn {
+            padding: 20px;
+            border: 2px solid rgba(255,255,255,0.5);
+            background: rgba(255,255,255,0.6);
+            border-radius: 16px;
+            cursor: pointer;
+            font-size: 1.1rem;
+            font-weight: 600;
+            transition: all 0.2s cubic-bezier(0.25, 0.8, 0.25, 1);
+            color: var(--text-main);
+        }
+
+        .option-btn:hover {
+            background: #fff;
+            transform: translateY(-3px);
+            box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+            border-color: var(--primary-accent);
+        }
+
+        .option-btn.selected { background: var(--text-main); color: white; border-color: var(--text-main); }
+        .option-btn.correct { 
+            background: var(--success); 
+            color: white; 
+            border-color: var(--success); 
+            animation: pulseSuccess 0.5s;
+        }
+        .option-btn.wrong { 
+            background: var(--error); 
+            color: white; 
+            border-color: var(--error); 
+            animation: shake 0.4s;
+        }
+
+        @keyframes pulseSuccess {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.05); }
+            100% { transform: scale(1); }
+        }
+
+        @keyframes shake {
+            0%, 100% { transform: translateX(0); }
+            25% { transform: translateX(-5px); }
+            75% { transform: translateX(5px); }
+        }
+
+        .feedback-msg {
+            margin-top: 20px;
+            padding: 20px;
+            border-radius: 16px;
+            display: none;
+            font-size: 1rem;
+            line-height: 1.5;
+            animation: fadeIn 0.4s ease;
+        }
+        @keyframes fadeIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
+
+        .feedback-msg.success { background: #d1fae5; color: #065f46; border: 1px solid #10b981; }
+        .feedback-msg.error { background: #fee2e2; color: #991b1b; border: 1px solid #ef4444; }
+
+        /* Input Styles */
+        .input-wrapper {
+            position: relative;
+            margin-top: 20px;
+            display: flex;
+            gap: 15px;
+        }
+
+        input[type="text"] {
+            flex: 1;
+            padding: 18px 24px;
+            border-radius: 16px;
+            border: 2px solid transparent;
+            background: #fff;
+            font-size: 1.1rem;
+            outline: none;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.05);
+            transition: 0.3s;
+        }
+
+        input[type="text"]:focus {
+            border-color: var(--primary-accent);
+            box-shadow: 0 8px 20px rgba(0, 122, 255, 0.15);
+        }
+
+        .check-btn {
+            padding: 0 35px;
+            background: linear-gradient(135deg, #333, #000);
+            color: white;
+            border: none;
+            border-radius: 16px;
+            cursor: pointer;
+            font-weight: 700;
+            font-size: 1rem;
+            transition: all 0.3s;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+        }
+
+        .check-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 25px rgba(0,0,0,0.3);
+        }
+
+        /* --- Audio Button --- */
+        .audio-btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 36px;
+            height: 36px;
+            border-radius: 50%;
+            background: rgba(255,255,255,0.9);
+            border: none;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+            color: var(--primary-accent);
+            cursor: pointer;
+            transition: 0.3s;
+            margin-left: 10px;
+            vertical-align: middle;
+        }
+        .audio-btn:hover {
+            transform: scale(1.15) rotate(5deg);
+            background: #fff;
+            color: #000;
+        }
+
+        /* Footer */
+        footer {
+            text-align: center;
+            padding: 60px 0;
+            color: rgba(0,0,0,0.5);
+            font-size: 0.9rem;
+        }
+
+        @media (max-width: 768px) {
+            h1 { font-size: 2.5rem; }
+            .comparison-grid { grid-template-columns: 1fr; }
+            .glass-panel { padding: 30px; }
+            .tabs { padding-bottom: 15px; }
+            .table-row { flex-direction: column; align-items: flex-start; gap: 5px; }
+            .table-row .label, .table-row .value, .table-row .example { width: 100%; text-align: left; }
+            .table-row .value { font-size: 1.5rem; margin: 5px 0; }
+            .input-wrapper { flex-direction: column; }
+            .check-btn { padding: 15px; width: 100%; }
+        }
+    </style>
+<style>[data-cut]{display:none!important}footer{display:none!important}img.fe{display:inline-block;width:1em;height:1em;vertical-align:-.12em}html,body{overflow-x:clip}h1,h2,h3{overflow-wrap:anywhere}:lang(de){-webkit-hyphens:auto;hyphens:auto;hyphenate-limit-chars:12 4 4}@media (max-width:640px){:is(nav,header):is(.sticky,.fixed) :is(.text-xl,.text-lg,.text-2xl).font-bold{font-size:1rem;line-height:1.2;white-space:nowrap}:is(nav,header):is(.sticky,.fixed) .tracking-widest{display:none}}</style>
+</head>
+<body>
+
+    <!-- Канвас для конфетти -->
+    <canvas id="confetti-canvas"></canvas>
+
+    <!-- Анимированный фон -->
+    <div class="blobs">
+        <div class="blob blob-1"></div>
+        <div class="blob blob-2"></div>
+        <div class="blob blob-3"></div>
+    </div>
+
+    <div class="container">
+        
+        <header class="reveal">
+            <div class="hero-icon">⭐</div>
+            <h1>Stellas Deutsch</h1>
+            <p class="subtitle">An interactive German course. Dive into the theory, listen to the pronunciation and practice.</p>
+        </header>
+
+        <!-- БЛОК 1: Теория -->
+        <section class="glass-panel reveal">
+            <h2>
+                <div class="icon-box"><i data-lucide="book-open"></i></div>
+                <span>Negation: Kein vs Nicht</span>
+            </h2>
+            <p style="font-size: 1.1rem; color: #444;">German has two ways to say "not". It all depends on <strong>what</strong> you're negating.</p>
+            
+            <div class="comparison-grid">
+                <!-- Карточка KEIN -->
+                <div class="card" onclick="playAudio('Ich habe kein Geld')">
+                    <h3>
+                        <i data-lucide="x-octagon" style="color: #FF3B30"></i> 
+                        KEIN / KEINE
+                    </h3>
+                    <p>Use it ONLY before <strong>nouns</strong>.</p>
+                    <div class="example-text">
+                        "Ich habe <strong style="color: #FF3B30">kein</strong> Geld." <br><span style="font-size:0.9rem; color:#666; font-style: normal;">(I have no money)</span>
+                    </div>
+                    <div style="margin-top: 15px; display: flex; align-items: center; font-size: 0.9rem; color: var(--primary-accent);">
+                        <i data-lucide="volume-2" size="16" style="margin-right: 5px;"></i> Tap to listen
+                    </div>
+                </div>
+
+                <!-- Карточка NICHT -->
+                <div class="card" onclick="playAudio('Ich fahre nicht Auto')">
+                    <h3>
+                        <i data-lucide="alert-triangle" style="color: #FF9500"></i> 
+                        NICHT
+                    </h3>
+                    <p>Use it for <strong>verbs</strong> and <strong>adjectives</strong>.</p>
+                    <div class="example-text">
+                        "Ich fahre <strong style="color: #FF9500">nicht</strong> Auto." <br><span style="font-size:0.9rem; color:#666; font-style: normal;">(I don't drive)</span>
+                    </div>
+                    <div style="margin-top: 15px; display: flex; align-items: center; font-size: 0.9rem; color: var(--primary-accent);">
+                        <i data-lucide="volume-2" size="16" style="margin-right: 5px;"></i> Tap to listen
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- БЛОК 2: Таблицы -->
+        <section class="glass-panel reveal">
+            <h2>
+                <div class="icon-box"><i data-lucide="grid"></i></div>
+                <span>Endings by case</span>
+            </h2>
+            <p style="margin-bottom: 25px; color: var(--text-secondary)">Pick a case to see how the word changes.</p>
+            
+            <div class="tabs">
+                <button class="tab-btn active" onclick="openTab('nominativ')">Nominativ (Who?)</button>
+                <button class="tab-btn" onclick="openTab('akkusativ')">Akkusativ (Whom?)</button>
+                <button class="tab-btn" onclick="openTab('dativ')">Dativ (To whom?)</button>
+                <button class="tab-btn" onclick="openTab('genitiv')">Genitiv (Whose?)</button>
+            </div>
+
+            <!-- Контент таблиц (Row Style) -->
+            <div id="nominativ" class="tab-content active">
+                <div class="table-row" onclick="playAudio('Das ist kein Hund')">
+                    <span class="label">Masculine (Maskulin)</span> <span class="value">kein</span> <span class="example">Das ist <strong>kein</strong> Hund <button class="audio-btn"><i data-lucide="volume-2" size="16"></i></button></span>
+                </div>
+                <div class="table-row" onclick="playAudio('Das ist keine Tasche')">
+                    <span class="label">Feminine (Feminin)</span> <span class="value">keine</span> <span class="example">Das ist <strong>keine</strong> Tasche <button class="audio-btn"><i data-lucide="volume-2" size="16"></i></button></span>
+                </div>
+                <div class="table-row" onclick="playAudio('Das ist kein Kind')">
+                    <span class="label">Neuter (Neutrum)</span> <span class="value">kein</span> <span class="example">Das ist <strong>kein</strong> Kind <button class="audio-btn"><i data-lucide="volume-2" size="16"></i></button></span>
+                </div>
+                <div class="table-row" onclick="playAudio('Das sind keine Kinder')">
+                    <span class="label">Plural</span> <span class="value">keine</span> <span class="example">Das sind <strong>keine</strong> Kinder <button class="audio-btn"><i data-lucide="volume-2" size="16"></i></button></span>
+                </div>
+            </div>
+
+            <div id="akkusativ" class="tab-content">
+                <div class="table-row" onclick="playAudio('Ich sehe keinen Hund')">
+                    <span class="label">Masculine (Maskulin)</span> <span class="value">keinen</span> <span class="example">Ich sehe <strong>keinen</strong> Hund <button class="audio-btn"><i data-lucide="volume-2" size="16"></i></button></span>
+                </div>
+                <div class="table-row" onclick="playAudio('Ich sehe keine Tasche')">
+                    <span class="label">Feminine (Feminin)</span> <span class="value">keine</span> <span class="example">Ich sehe <strong>keine</strong> Tasche <button class="audio-btn"><i data-lucide="volume-2" size="16"></i></button></span>
+                </div>
+                <div class="table-row" onclick="playAudio('Ich sehe kein Kind')">
+                    <span class="label">Neuter (Neutrum)</span> <span class="value">kein</span> <span class="example">Ich sehe <strong>kein</strong> Kind <button class="audio-btn"><i data-lucide="volume-2" size="16"></i></button></span>
+                </div>
+                <div class="table-row" onclick="playAudio('Ich sehe keine Kinder')">
+                    <span class="label">Plural</span> <span class="value">keine</span> <span class="example">Ich sehe <strong>keine</strong> Kinder <button class="audio-btn"><i data-lucide="volume-2" size="16"></i></button></span>
+                </div>
+            </div>
+            
+            <div id="dativ" class="tab-content">
+                 <div class="table-row" onclick="playAudio('Ich helfe keinem Freund')">
+                    <span class="label">Masculine (Maskulin)</span> <span class="value">keinem</span> <span class="example">Ich helfe <strong>keinem</strong> Freund <button class="audio-btn"><i data-lucide="volume-2" size="16"></i></button></span>
+                </div>
+                <div class="table-row" onclick="playAudio('Ich helfe keiner Lehrerin')">
+                    <span class="label">Feminine (Feminin)</span> <span class="value">keiner</span> <span class="example">Ich helfe <strong>keiner</strong> Lehrerin <button class="audio-btn"><i data-lucide="volume-2" size="16"></i></button></span>
+                </div>
+                <div class="table-row" onclick="playAudio('Ich helfe keinem Kind')">
+                    <span class="label">Neuter (Neutrum)</span> <span class="value">keinem</span> <span class="example">Ich helfe <strong>keinem</strong> Kind <button class="audio-btn"><i data-lucide="volume-2" size="16"></i></button></span>
+                </div>
+                 <div class="table-row" onclick="playAudio('Ich helfe keinen Schülern')">
+                    <span class="label">Plural</span> <span class="value">keinen</span> <span class="example">Ich helfe <strong>keinen</strong> Schülern <button class="audio-btn"><i data-lucide="volume-2" size="16"></i></button></span>
+                </div>
+            </div>
+
+            <div id="genitiv" class="tab-content">
+                 <div class="table-row" onclick="playAudio('Das ist der Fehler keines Freundes')">
+                    <span class="label">Masculine (Maskulin)</span> <span class="value">keines</span> <span class="example">... <strong>keines</strong> Freundes <button class="audio-btn"><i data-lucide="volume-2" size="16"></i></button></span>
+                </div>
+                <div class="table-row" onclick="playAudio('Das ist der Fehler keiner Stadt')">
+                    <span class="label">Feminine (Feminin)</span> <span class="value">keiner</span> <span class="example">... <strong>keiner</strong> Stadt <button class="audio-btn"><i data-lucide="volume-2" size="16"></i></button></span>
+                </div>
+                <div class="table-row" onclick="playAudio('Das ist der Fehler keines Hauses')">
+                    <span class="label">Neuter (Neutrum)</span> <span class="value">keines</span> <span class="example">... <strong>keines</strong> Hauses <button class="audio-btn"><i data-lucide="volume-2" size="16"></i></button></span>
+                </div>
+                <div class="table-row" onclick="playAudio('Das ist der Fehler keiner Lehrer')">
+                    <span class="label">Plural</span> <span class="value">keiner</span> <span class="example">... <strong>keiner</strong> Lehrer <button class="audio-btn"><i data-lucide="volume-2" size="16"></i></button></span>
+                </div>
+            </div>
+        </section>
+
+        <!-- БЛОК 3: Практика -->
+        <section class="glass-panel reveal">
+            <h2>
+                <div class="icon-box"><i data-lucide="check-circle"></i></div>
+                <span>Knowledge trainer</span>
+            </h2>
+            <p style="margin-bottom: 30px; font-size: 1.1rem;">Test yourself. There's a surprise for every right answer!</p>
+
+            <!-- Упражнение 1 -->
+            <div class="exercise-area" id="ex1">
+                <div class="question-box">
+                    <div class="level-badge">Level 1: Logic</div>
+                    <h3>Kein or Nicht?</h3>
+                    <p style="margin: 10px 0; color: #555;">Remember: an uncountable noun without an article takes "kein", not "nicht".</p>
+                    <p style="font-size: 1.4rem; font-weight: 500; margin-top: 20px;">"Ich trinke ___ Kaffee."</p>
+                    
+                    <div class="options-grid">
+                        <button class="option-btn" onclick="checkEx1(this, 'nicht')">nicht</button>
+                        <button class="option-btn" onclick="checkEx1(this, 'keinen')">keinen</button>
+                    </div>
+                    <div class="feedback-msg" id="fb1"></div>
+                </div>
+            </div>
+
+            <!-- Упражнение 2 -->
+            <div class="exercise-area" id="ex2">
+                <div class="question-box">
+                    <div class="level-badge">Level 2: Accusative</div>
+                    <h3>Pick the right form</h3>
+                    <p style="margin: 10px 0; color: #555;">The verb <em>haben</em> takes Akkusativ. The noun <em>Bruder</em> is masculine.</p>
+                    <p style="font-size: 1.4rem; font-weight: 500; margin-top: 20px;">"Ich habe ___ Bruder."</p>
+                    
+                    <div class="options-grid">
+                        <button class="option-btn" onclick="checkEx2(this, 'kein')">kein</button>
+                        <button class="option-btn" onclick="checkEx2(this, 'keine')">keine</button>
+                        <button class="option-btn" onclick="checkEx2(this, 'keinen')">keinen</button>
+                    </div>
+                    <div class="feedback-msg" id="fb2"></div>
+                </div>
+            </div>
+
+            <!-- Упражнение 3 -->
+            <div class="exercise-area" id="ex3">
+                <div class="question-box">
+                    <div class="level-badge">Level 3: Pro</div>
+                    <h3>Type the word</h3>
+                    <p style="margin: 10px 0; color: #555;">The verb <em>helfen</em> takes Dativ. <em>Kind</em> is neuter.</p>
+                    <p style="font-size: 1.4rem; font-weight: 500; margin-top: 20px;">"Wir helfen ___ Kind."</p>
+                    
+                    <div class="input-wrapper">
+                        <input type="text" id="inputEx3" placeholder="Your answer...">
+                        <button class="check-btn" onclick="checkEx3()">Check</button>
+                    </div>
+                    <div class="feedback-msg" id="fb3"></div>
+                </div>
+            </div>
+
+        </section>
+
+        <footer>
+            <div style="font-size: 1.5rem; margin-bottom: 10px;">⭐</div>
+            <p>© 2026 Stellas Deutsch Online. Made with love for the German language.</p>
+        </footer>
+
+    </div>
+
+    <script>
+        // Инициализация иконок
+        lucide.createIcons();
+
+        // --- Scroll Reveal Animation ---
+        function reveal() {
+            var reveals = document.querySelectorAll(".reveal");
+            for (var i = 0; i < reveals.length; i++) {
+                var windowHeight = window.innerHeight;
+                var elementTop = reveals[i].getBoundingClientRect().top;
+                var elementVisible = 100;
+                if (elementTop < windowHeight - elementVisible) {
+                    reveals[i].classList.add("active");
+                }
+            }
+        }
+        window.addEventListener("scroll", reveal);
+        // Запускаем один раз при загрузке
+        reveal();
+
+        // --- Tabs Logic ---
+        function openTab(tabName) {
+            const contents = document.getElementsByClassName('tab-content');
+            for (let i = 0; i < contents.length; i++) {
+                contents[i].classList.remove('active');
+            }
+            
+            const buttons = document.getElementsByClassName('tab-btn');
+            for (let i = 0; i < buttons.length; i++) {
+                buttons[i].classList.remove('active');
+            }
+
+            document.getElementById(tabName).classList.add('active');
+            event.currentTarget.classList.add('active');
+        }
+
+        // --- Text-to-Speech ---
+        function playAudio(text) {
+            window.speechSynthesis.cancel();
+            const utterance = new SpeechSynthesisUtterance(text);
+            utterance.lang = 'de-DE';
+            utterance.rate = 0.9;
+            window.speechSynthesis.speak(utterance);
+        }
+
+        // --- Confetti Effect (Simple & Lightweight) ---
+        function fireConfetti() {
+            const canvas = document.getElementById('confetti-canvas');
+            const ctx = canvas.getContext('2d');
+            canvas.width = window.innerWidth;
+            canvas.height = window.innerHeight;
+
+            const pieces = [];
+            const numberOfPieces = 150;
+            const colors = ['#007AFF', '#34C759', '#FFD60A', '#FF3B30', '#AC8E68'];
+
+            function update() {
+                ctx.clearRect(0, 0, canvas.width, canvas.height);
+                pieces.forEach((p, i) => {
+                    p.y += p.speed;
+                    p.rotation += p.rotationSpeed;
+                    ctx.save();
+                    ctx.translate(p.x, p.y);
+                    ctx.rotate(p.rotation);
+                    ctx.fillStyle = p.color;
+                    ctx.fillRect(-p.size / 2, -p.size / 2, p.size, p.size);
+                    ctx.restore();
+
+                    if (p.y > canvas.height) pieces.splice(i, 1);
+                });
+
+                if (pieces.length > 0) requestAnimationFrame(update);
+                else ctx.clearRect(0, 0, canvas.width, canvas.height);
+            }
+
+            for (let i = 0; i < numberOfPieces; i++) {
+                pieces.push({
+                    x: Math.random() * canvas.width,
+                    y: -20,
+                    size: Math.random() * 10 + 5,
+                    speed: Math.random() * 5 + 2,
+                    rotation: Math.random() * 360,
+                    rotationSpeed: (Math.random() - 0.5) * 0.2,
+                    color: colors[Math.floor(Math.random() * colors.length)]
+                });
+            }
+            update();
+        }
+
+        // --- Exercises Logic ---
+
+        function showFeedback(elementId, isCorrect, message) {
+            const feedback = document.getElementById(elementId);
+            feedback.innerHTML = message;
+            feedback.className = isCorrect ? "feedback-msg success" : "feedback-msg error";
+            feedback.style.display = 'block';
+            
+            if (isCorrect) {
+                fireConfetti();
+                playAudio("Wunderbar!");
+            }
+        }
+
+        function checkEx1(btn, answer) {
+            const parent = btn.parentElement;
+            const buttons = parent.getElementsByTagName('button');
+            for(let b of buttons) b.classList.remove('selected', 'correct', 'wrong');
+            btn.classList.add('selected');
+
+            if (answer === 'keinen') {
+                btn.classList.add('correct');
+                showFeedback('fb1', true, "<strong>Correct!</strong><br>Great job! Here you're negating a noun without an article, and Kaffee is masculine: keinen Kaffee.");
+            } else {
+                btn.classList.add('wrong');
+                showFeedback('fb1', false, "<strong>Wrong.</strong><br>The correct answer: <em>keinen</em>. Remember the rule: uncountable nouns without an article take kein, not nicht.");
+            }
+        }
+
+        function checkEx2(btn, answer) {
+            const parent = btn.parentElement;
+            const buttons = parent.getElementsByTagName('button');
+            for(let b of buttons) b.classList.remove('selected', 'correct', 'wrong');
+            btn.classList.add('selected');
+
+            if (answer === 'keinen') {
+                btn.classList.add('correct');
+                showFeedback('fb2', true, "<strong>Super!</strong><br>In Akkusativ the masculine gets the ending -en.");
+            } else {
+                btn.classList.add('wrong');
+                showFeedback('fb2', false, "<strong>Try again.</strong><br>Bruder is masculine. In Akkusativ the masculine article changes.");
+            }
+        }
+
+        function checkEx3() {
+            const input = document.getElementById('inputEx3');
+            const val = input.value.trim().toLowerCase();
+            
+            if (val === 'keinem') {
+                input.style.borderColor = "var(--success)";
+                showFeedback('fb3', true, "<strong>Ausgezeichnet! (Excellent!)</strong><br>In Dativ the neuter always gets the ending -em.");
+            } else {
+                input.style.borderColor = "var(--error)";
+                input.classList.add('shake-input');
+                setTimeout(()=> input.classList.remove('shake-input'), 500);
+                showFeedback('fb3', false, `<strong>Not quite.</strong><br>You wrote "${val}". In Dativ the neuter needs the ending <strong>-em</strong>.`);
+            }
+        }
+    </script>
+</body>
+</html>
+

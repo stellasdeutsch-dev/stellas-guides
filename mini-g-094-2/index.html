@@ -1,0 +1,527 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<script src="conf.js"></script>
+<script src="../app-kit/shim.min.js"></script>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Stellas Deutsch 2026 - Предлоги места</title>
+    <link href="../app-kit/fonts/a432bab0a6.css" rel="stylesheet">
+    <style>
+        :root {
+            --glass: rgba(255, 255, 255, 0.45);
+            --glass-border: rgba(255, 255, 255, 0.3);
+            --accent: #0071e3;
+            --text-main: #1d1d1f;
+            --text-secondary: #424245;
+            --success: #34c759;
+            --error: #ff3b30;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        body {
+            font-family: 'Inter', -apple-system, sans-serif;
+            background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+            color: var(--text-main);
+            min-height: 100vh;
+            overflow-x: hidden;
+            padding: 20px;
+        }
+
+        /* Анимированный фон "Liquid" */
+        .bg-blobs {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -1;
+            overflow: hidden;
+            filter: blur(80px);
+        }
+
+        .blob {
+            position: absolute;
+            width: 400px;
+            height: 400px;
+            background: rgba(0, 113, 227, 0.15);
+            border-radius: 50%;
+            animation: move 20s infinite alternate;
+        }
+
+        .blob-2 {
+            background: rgba(175, 82, 222, 0.15);
+            width: 500px;
+            height: 500px;
+            left: 50%;
+            top: 20%;
+            animation-delay: -5s;
+        }
+
+        @keyframes move {
+            from { transform: translate(-10%, -10%) scale(1); }
+            to { transform: translate(20%, 20%) scale(1.2); }
+        }
+
+        .container {
+            max-width: 900px;
+            margin: 0 auto;
+            position: relative;
+        }
+
+        header {
+            text-align: center;
+            padding: 60px 20px;
+            animation: fadeInDown 1s ease;
+        }
+
+        h1 {
+            font-size: 3rem;
+            font-weight: 700;
+            letter-spacing: -1px;
+            background: linear-gradient(to right, #1d1d1f, #434343);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            margin-bottom: 10px;
+        }
+
+        .subtitle {
+            font-size: 1.2rem;
+            color: var(--text-secondary);
+        }
+
+        /* Glass Card Style */
+        .glass-card {
+            background: var(--glass);
+            backdrop-filter: blur(20px) saturate(180%);
+            -webkit-backdrop-filter: blur(20px) saturate(180%);
+            border: 1px solid var(--glass-border);
+            border-radius: 28px;
+            padding: 40px;
+            margin-bottom: 30px;
+            box-shadow: 0 8px 32px 0 rgba(31, 38, 135, 0.07);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        .glass-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 12px 40px 0 rgba(31, 38, 135, 0.12);
+        }
+
+        h2 {
+            font-size: 1.8rem;
+            margin-bottom: 20px;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .rule-badge {
+            display: inline-block;
+            padding: 6px 16px;
+            border-radius: 20px;
+            background: white;
+            font-weight: 600;
+            font-size: 0.9rem;
+            margin-bottom: 15px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+        }
+
+        /* Таблица падежей */
+        .case-table {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+            margin-top: 20px;
+        }
+
+        .case-box {
+            background: rgba(255,255,255,0.3);
+            padding: 20px;
+            border-radius: 20px;
+            border: 1px solid rgba(255,255,255,0.2);
+        }
+
+        .case-title {
+            font-weight: 700;
+            font-size: 1.2rem;
+            margin-bottom: 10px;
+            color: var(--accent);
+        }
+
+        /* Предлоги Grid */
+        .preposition-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+            gap: 15px;
+        }
+
+        .prep-item {
+            background: rgba(255,255,255,0.5);
+            padding: 20px;
+            border-radius: 20px;
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+            cursor: pointer;
+            transition: 0.2s;
+            position: relative;
+        }
+
+        .prep-item:hover {
+            background: white;
+        }
+
+        .prep-name {
+            font-size: 1.4rem;
+            font-weight: 700;
+            color: var(--accent);
+        }
+
+        .prep-translation {
+            font-size: 0.9rem;
+            color: var(--text-secondary);
+        }
+
+        /* Кнопка озвучки */
+        .audio-btn {
+            background: var(--accent);
+            color: white;
+            border: none;
+            width: 32px;
+            height: 32px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            transition: 0.2s;
+            margin-left: auto;
+        }
+
+        .audio-btn:hover {
+            transform: scale(1.1);
+            background: #0056b3;
+        }
+
+        /* Упражнения */
+        .quiz-container {
+            margin-top: 20px;
+        }
+
+        .quiz-question {
+            font-size: 1.1rem;
+            margin-bottom: 15px;
+            font-weight: 500;
+        }
+
+        .options-grid {
+            display: grid;
+            gap: 10px;
+        }
+
+        .option-btn {
+            background: rgba(255,255,255,0.6);
+            border: 1px solid var(--glass-border);
+            padding: 15px 20px;
+            border-radius: 15px;
+            text-align: left;
+            cursor: pointer;
+            font-size: 1rem;
+            transition: all 0.2s;
+        }
+
+        .option-btn:hover {
+            background: white;
+        }
+
+        .option-btn.correct {
+            background: var(--success);
+            color: white;
+            border-color: var(--success);
+        }
+
+        .option-btn.wrong {
+            background: var(--error);
+            color: white;
+            border-color: var(--error);
+        }
+
+        .explanation {
+            margin-top: 15px;
+            padding: 20px;
+            border-radius: 15px;
+            background: white;
+            display: none;
+            line-height: 1.5;
+            animation: slideUp 0.4s ease;
+        }
+
+        /* Анимации */
+        @keyframes fadeInDown {
+            from { opacity: 0; transform: translateY(-20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        @keyframes slideUp {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .visual-icon {
+            font-size: 2.5rem;
+            margin-bottom: 10px;
+        }
+
+        .footer {
+            text-align: center;
+            padding: 40px;
+            color: var(--text-secondary);
+            font-size: 0.9rem;
+        }
+
+        /* Input field for Quiz 2 */
+        .quiz-input {
+            background: white;
+            border: 2px solid var(--glass-border);
+            padding: 10px 15px;
+            border-radius: 12px;
+            font-size: 1rem;
+            width: 150px;
+            outline: none;
+            transition: border-color 0.2s;
+        }
+
+        .quiz-input:focus {
+            border-color: var(--accent);
+        }
+
+        .check-btn {
+            background: var(--accent);
+            color: white;
+            border: none;
+            padding: 10px 25px;
+            border-radius: 12px;
+            font-weight: 600;
+            cursor: pointer;
+            margin-left: 10px;
+        }
+
+        @media (max-width: 600px) {
+            h1 { font-size: 2rem; }
+            .case-table { grid-template-columns: 1fr; }
+            .glass-card { padding: 25px; }
+        }
+    </style>
+<style>[data-cut]{display:none!important}footer{display:none!important}img.fe{display:inline-block;width:1em;height:1em;vertical-align:-.12em}html,body{overflow-x:clip}h1,h2,h3{overflow-wrap:anywhere}:lang(de){-webkit-hyphens:auto;hyphens:auto;hyphenate-limit-chars:12 4 4}@media (max-width:640px){:is(nav,header):is(.sticky,.fixed) :is(.text-xl,.text-lg,.text-2xl).font-bold{font-size:1rem;line-height:1.2;white-space:nowrap}:is(nav,header):is(.sticky,.fixed) .tracking-widest{display:none}}</style>
+</head>
+<body>
+
+    <div class="bg-blobs">
+        <div class="blob"></div>
+        <div class="blob blob-2"></div>
+    </div>
+
+    <div class="container">
+        <header>
+            <h1>Stellas Deutsch 2026</h1>
+            <p class="subtitle">Предлоги места: Твой путь к идеальной грамматике</p>
+        </header>
+
+        <!-- Введение -->
+        <section class="glass-card">
+            <h2><span class="visual-icon">📍</span> Основы ориентирования</h2>
+            <p>Предлоги места указывают, где находится объект или куда он движется. Главное – правильно задать вопрос!</p>
+            <div class="case-table">
+                <div class="case-box">
+                    <div class="case-title">Wo? (Где?)</div>
+                    <p>Статичное положение. Используем <strong>Dativ</strong>.</p>
+                </div>
+                <div class="case-box">
+                    <div class="case-title">Wohin? (Куда?)</div>
+                    <p>Движение, смена места. Используем <strong>Akkusativ</strong>.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Основной список предлогов -->
+        <section class="glass-card">
+            <h2><span class="visual-icon">📦</span> Основные предлоги</h2>
+            <div class="preposition-grid" id="prepList">
+                <!-- Генерируется через JS -->
+            </div>
+        </section>
+
+        <!-- Разбор AN vs AUF -->
+        <section class="glass-card">
+            <h2><span class="visual-icon">🖼️</span> Тонкости: An vs Auf</h2>
+            <div class="case-table">
+                <div class="case-box">
+                    <div class="rule-badge">Вертикально</div>
+                    <h3>AN</h3>
+                    <p>На стене, у окна, на границе.</p>
+                    <hr style="margin:10px 0; border:0; border-top:1px solid #ddd;">
+                    <p><em>Das Bild hängt an der Wand.</em> <button class="audio-btn" onclick="speak('Das Bild hängt an der Wand')">▶</button></p>
+                </div>
+                <div class="case-box">
+                    <div class="rule-badge">Горизонтально</div>
+                    <h3>AUF</h3>
+                    <p>На столе, на полу, на площади.</p>
+                    <hr style="margin:10px 0; border:0; border-top:1px solid #ddd;">
+                    <p><em>Das Buch liegt auf dem Tisch.</em> <button class="audio-btn" onclick="speak('Das Buch liegt auf dem Tisch')">▶</button></p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Считалки -->
+        <section class="glass-card" style="background: rgba(0, 113, 227, 0.05);">
+            <h2><span class="visual-icon">🎵</span> Лайфхаки для памяти</h2>
+            <div style="margin-bottom: 20px;">
+                <p><strong>Dativ:</strong> Mit, nach, aus, zu, von, bei – с дательным падежом всегда!</p>
+            </div>
+            <div>
+                <p><strong>Akkusativ:</strong> Bis, durch, gegen, ohne, um, für – только винительный падеж!</p>
+            </div>
+        </section>
+
+        <!-- УПРАЖНЕНИЯ -->
+        <header>
+            <h1>Упражнения</h1>
+            <p>Проверь свои знания прямо сейчас</p>
+        </header>
+
+        <!-- Упражнение 1: Выбор падежа -->
+        <section class="glass-card quiz-section" id="quiz1">
+            <div class="rule-badge">Задание 1: Выбор падежа</div>
+            <div class="quiz-question">Ich hänge die Lampe ___ Tisch (над столом). Куда?</div>
+            <div class="options-grid">
+                <button class="option-btn" onclick="checkQuiz1(this, 'wrong')">über dem (Dativ)</button>
+                <button class="option-btn" onclick="checkQuiz1(this, 'correct')">über den (Akkusativ)</button>
+            </div>
+            <div class="explanation" id="exp1">
+                <strong>Правильно!</strong> Здесь используется <strong>Akkusativ</strong>, так как глагол "hängen" (вешать) выражает движение и отвечает на вопрос <strong>Wohin? (Куда?)</strong>. <br>
+                <em>Der Tisch (maskulin) -> den Tisch.</em>
+            </div>
+        </section>
+
+        <!-- Упражнение 2: Вписать предлог -->
+        <section class="glass-card quiz-section" id="quiz2">
+            <div class="rule-badge">Задание 2: Пропущенное слово</div>
+            <div class="quiz-question">Das Fahrrad steht ___ der Garage (в гараже). Где?</div>
+            <div style="display: flex; align-items: center; gap: 10px;">
+                <input type="text" class="quiz-input" id="input2" placeholder="в...">
+                <button class="check-btn" onclick="checkQuiz2()">Проверить</button>
+            </div>
+            <div class="explanation" id="exp2">
+                <strong>Объяснение:</strong> Правильный ответ – <strong>in</strong>. <br>
+                Поскольку велосипед уже там находится (Вопрос <strong>Wo?</strong>), мы используем предлог <strong>in + Dativ</strong>. <br>
+                <em>Die Garage (feminin) -> in der Garage.</em>
+            </div>
+        </section>
+
+        <!-- Упражнение 3: Логика поверхностей -->
+        <section class="glass-card quiz-section" id="quiz3">
+            <div class="rule-badge">Задание 3: Логика поверхностей</div>
+            <div class="quiz-question">Вы хотите повесить часы НА стену. Какой предлог выберете?</div>
+            <div class="options-grid">
+                <button class="option-btn" onclick="checkQuiz3(this, 'correct')">an</button>
+                <button class="option-btn" onclick="checkQuiz3(this, 'wrong')">auf</button>
+            </div>
+            <div class="explanation" id="exp3">
+                <strong>Правильно!</strong> Мы используем <strong>an</strong>, так как стена – это вертикальная поверхность. Предлог <strong>auf</strong> используется только для горизонтальных поверхностей (например, стол или пол).
+            </div>
+        </section>
+
+        <div class="footer">
+            <p>&copy; 2026 Stellas Deutsch. Создано для твоего успеха в немецком!</p>
+        </div>
+    </div>
+
+    <script>
+        const prepositions = [
+            { name: 'in', trans: 'в (внутри)', ex: 'Das Fahrrad steht in der Garage.' },
+            { name: 'an', trans: 'на (верт.), у', ex: 'Ich hänge das Bild an die Wand.' },
+            { name: 'auf', trans: 'на (гориз.)', ex: 'Ich sitze auf dem Stuhl.' },
+            { name: 'vor', trans: 'перед', ex: 'Ich stehe vor dem Schrank.' },
+            { name: 'hinter', trans: 'позади, за', ex: 'Das Mädchen steht hinter dem Tisch.' },
+            { name: 'über', trans: 'над', ex: 'Das Regal hängt über dem Bett.' },
+            { name: 'unter', trans: 'под', ex: 'Ich lege den Stift unter das Notizbuch.' },
+            { name: 'neben', trans: 'рядом', ex: 'Das Sofa steht neben dem Bett.' },
+            { name: 'zwischen', trans: 'между', ex: 'Die Äpfel liegen zwischen den Tellern.' }
+        ];
+
+        // Рендер предлогов
+        const prepGrid = document.getElementById('prepList');
+        prepositions.forEach(p => {
+            const div = document.createElement('div');
+            div.className = 'prep-item';
+            div.innerHTML = `
+                <div class="prep-name">${p.name}</div>
+                <div class="prep-translation">${p.trans}</div>
+                <button class="audio-btn" onclick="event.stopPropagation(); speak('${p.name}')">▶</button>
+            `;
+            div.onclick = () => speak(p.ex);
+            prepGrid.appendChild(div);
+        });
+
+        // Функция озвучки
+        function speak(text) {
+            if ('speechSynthesis' in window) {
+                window.speechSynthesis.cancel();
+                const utterance = new SpeechSynthesisUtterance(text);
+                utterance.lang = 'de-DE';
+                utterance.rate = 0.9;
+                window.speechSynthesis.speak(utterance);
+            }
+        }
+
+        // Логика квиза 1
+        function checkQuiz1(btn, status) {
+            const container = document.getElementById('quiz1');
+            const btns = container.querySelectorAll('.option-btn');
+            btns.forEach(b => b.classList.remove('correct', 'wrong'));
+            
+            if (status === 'correct') {
+                btn.classList.add('correct');
+            } else {
+                btn.classList.add('wrong');
+            }
+            document.getElementById('exp1').style.display = 'block';
+        }
+
+        // Логика квиза 2
+        function checkQuiz2() {
+            const val = document.getElementById('input2').value.trim().toLowerCase();
+            const exp = document.getElementById('exp2');
+            exp.style.display = 'block';
+            if (val === 'in') {
+                exp.innerHTML = "<strong>✅ Верно!</strong> " + exp.innerHTML;
+                exp.style.color = "var(--success)";
+            } else {
+                exp.innerHTML = "<strong>❌ Не совсем.</strong> Правильный ответ: <b>in</b>. " + exp.innerHTML;
+                exp.style.color = "var(--error)";
+            }
+        }
+
+        // Логика квиза 3
+        function checkQuiz3(btn, status) {
+            const container = document.getElementById('quiz3');
+            const btns = container.querySelectorAll('.option-btn');
+            btns.forEach(b => b.classList.remove('correct', 'wrong'));
+            
+            if (status === 'correct') {
+                btn.classList.add('correct');
+            } else {
+                btn.classList.add('wrong');
+            }
+            document.getElementById('exp3').style.display = 'block';
+        }
+    </script>
+</body>
+</html>
