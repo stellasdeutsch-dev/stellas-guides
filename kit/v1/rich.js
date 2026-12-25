@@ -366,7 +366,7 @@
     const put = (key, sel, cls, into = (el) => el) => panel.querySelectorAll(`[data-seg-box="${key}"] ${sel}`).forEach((el, i) => { if (map[key]?.[i]) into(el).prepend(pic(map[key][i], cls)); });
     put('tabelle', '.lx-args__row', 'lx-apic--row', (el) => el.querySelector('p')); put('links', '.lx-links__box', 'lx-apic--box');
     for (const key of ['rede', 'brief']) put(key, '.lx-model__part', 'lx-apic--part');
-    if (map.top && !panel.querySelector('.lx-ph .lx-pic, .lx-ph svg')) panel.querySelector('.lx-ph')?.append(pic(map.top, 'lx-apic--top'));
+    if (map.top && !panel.querySelector('.lx-ph .lx-apic--top, .lx-ph .lx-top__pic')) panel.querySelector('.lx-ph')?.append(pic(map.top, 'lx-apic--top'));
     if (!calm) panel.addEventListener('click', (e) => { if (e.target.closest('.lx-chip')) requestAnimationFrame(() => { const now = [...panel.querySelectorAll('.lx-apic')].filter((el) => el.getClientRects().length && !el.matches('.lx-apic--top')); if (now.length) gsap.from(now, { scale: .55, rotation: -7, duration: .5, stagger: .05, ease: 'back.out(2)', overwrite: true, clearProps: 'all' }); }); });
   };
   scales(); anatomies(); meters(); picture(); stages(); small(); hero();
