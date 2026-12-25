@@ -1,7 +1,8 @@
 /* Stellas kit v1: веб-компоненты уроков (озвучка, упражнения, ачивка). Перенесено из kit Alterna, язык немецкий.
    Имена сообщений плееру (alterna-guide, alterna-player) оставлены прежними: это протокол платформы. */
 
-const ui = (s, ...a) => s.replace(/\{(\d)\}/g, (_, n) => a[n]);
+/* английская страница подключает en.js: словарь “русская подпись → английская” */
+const ui = (s, ...a) => (window.LX_EN?.[s] ?? s).replace(/\{(\d)\}/g, (_, n) => a[n]);
 const track = (m, ...args) => (window.LessonTracker ? window.LessonTracker[m]?.(...args) : (window.__lessonQ ||= []).push([m, ...args]));
 
 const h = (tag, attrs = {}, ...kids) => {
@@ -214,19 +215,22 @@ class ASay extends HTMLElement {
 /* ---------- упражнения: типы ---------- */
 const DE_CHARS = ['ä', 'ö', 'ü', 'ß', 'Ä', 'Ö', 'Ü'];
 
-function choiceList(options, onPick) {
+/* pics: разметка картинок к вариантам. Подпись под картинкой появляется после ответа */
+function choiceList(options, onPick, pics) {
   let picked = -1;
   const btns = options.map((o, i) => h('button', {
     type: 'button', class: 'ak-opt', 'data-key': String(i + 1),
     onclick: () => { picked = i; btns.forEach((b, j) => b.setAttribute('aria-pressed', String(j === i))); onPick?.(i); },
-  }, h('span', { class: 'ak-opt__n', text: String(i + 1) }), h('span', { text: o })));
+  }, h('span', { class: 'ak-opt__n', text: String(i + 1) }), pics ? picBox(pics[i]) : null, h('span', { class: pics ? 'ak-opt__cap' : null, text: o })));
   btns.forEach((b) => b.setAttribute('aria-pressed', 'false'));
-  return { el: h('div', { class: 'ak-opts', role: 'group' }, btns), get: () => picked, btns, set: (i) => btns[i]?.click() };
+  return { el: h('div', { class: `ak-opts${pics ? ' ak-opts--pics' : ''}`, role: 'group' }, btns), get: () => picked, btns, set: (i) => btns[i]?.click() };
 }
+
+const picBox = (html) => { const s = h('span', { class: 'ak-pic' }); s.innerHTML = html; return s; };
 
 const TYPES = {
   multiple_choice(item, ctx) {
-    const list = choiceList(item.options, ctx.changed);
+    const list = choiceList(item.options, ctx.changed, item.pics);
     /* если озвучка совпадает с правильным ответом, даём послушать только после проверки: иначе это подсказка */
     const spoiler = !!item.say && norm(item.say) === norm(item.options[item.answer]);
     const el = h('div', {}, item.say && !spoiler ? sayLine(item.say) : null, h('p', { class: 'ak-prompt', text: item.prompt }), list.el);
@@ -319,13 +323,14 @@ const TYPES = {
     const pairs = new Map();
     let sel = null;
     const L = item.pairs.map((p, i) => h('button', { type: 'button', class: 'ak-match__l', onclick: () => { sel = i; paint(); } }, p.left));
+    const pics = item.pairs[0].pic;
     const R = rights.map((r) => h('button', {
-      type: 'button', class: 'ak-match__r', onclick: () => {
+      type: 'button', class: 'ak-match__r', 'aria-label': pics ? r.text : null, onclick: () => {
         if (sel == null) return;
         for (const [k, v] of pairs) if (v === r.i) pairs.delete(k);
         pairs.set(sel, r.i); sel = null; paint(); ctx.changed();
       },
-    }, r.text));
+    }, pics ? picBox(item.pairs[r.i].pic) : r.text));
     const COLORS = 6;
     function paint() {
       L.forEach((b, i) => { b.dataset.pair = pairs.has(i) ? String(i % COLORS) : ''; b.setAttribute('aria-pressed', String(sel === i)); });
@@ -333,7 +338,7 @@ const TYPES = {
     }
     paint();
     return {
-      el: h('div', { class: 'ak-match' }, h('div', { class: 'ak-match__col' }, L), h('div', { class: 'ak-match__col' }, R)),
+      el: h('div', { class: `ak-match${pics ? ' ak-match--pics' : ''}` }, h('div', { class: 'ak-match__col' }, L), h('div', { class: 'ak-match__col' }, R)),
       ready: () => pairs.size === item.pairs.length,
       check: () => {
         let all = true;
