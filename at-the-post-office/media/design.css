@@ -1,0 +1,175 @@
+@font-face { font-family: 'Alegreya'; font-weight: 400 900; font-style: normal; font-display: swap; src: url('fonts/alegreya-cyrillic.woff2') format('woff2'); unicode-range: U+0301, U+0400-045F, U+0490-0491, U+04B0-04B1, U+2116; }
+@font-face { font-family: 'Alegreya'; font-weight: 400 900; font-style: normal; font-display: swap; src: url('fonts/alegreya-latin.woff2') format('woff2'); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215; }
+
+/* s-257 “На почте”: лист марок. Слово это марка с зубцами и номиналом, выученная марка гасится штемпелем, фразы авиаконверты, тест бланк посылки, итог конверт в марках.
+   Ржавая, петроль, песок, пыльная роза. Плоский цвет без контура, толстых рамок нет: край держат зубцы */
+.lx[data-design="s-257"] {
+  --lx-accent: #a9411f; --lx-accent-2: #235f70; --lx-paper: #f3e3d0; --lx-surf: #fffaf2; --lx-surf2: #fbefdc; --lx-ink: #2a1c17; --lx-muted: #64493a; --lx-line: #d9bf9a; --lx-soft: #f1dcae; --lx-tabs-bg: #c4935c; --lx-on: #fffaf2;
+  --lx-der: #235f70; --lx-die: #a03b1a; --lx-das: #5b5a18; --lx-pl: #7a3f5e;
+  --rust: #a9411f; --pet: #2f6e75; --sand: #e2b77a; --sand2: #f1dcae; --rosa: #dda296; --kraft: #c4935c;
+  --ak-font: 'Alegreya', Georgia, serif; --ak-font-display: 'Alegreya', Georgia, serif; --ak-text: clamp(18px, 1.05rem + .25vw, 21px); --num: 'LX Oswald', 'LX Roboto Condensed', sans-serif;
+  --ak-good: #3f6b2c; --ak-good-soft: #dfe8c6; --ak-bad: #a03b1a; --ak-bad-soft: #f7d5c8; --ak-radius: 3px; --ak-radius-sm: 3px;
+  --lx-r: 3px; --ol: none; --niche: #f1dcae; --dia-line: #a9411f; --dia-node: #fffaf2; --dia-a: #e2b77a; --dia-b: #2f6e75;
+  background: var(--lx-paper); font-variant-numeric: lining-nums;
+}
+.lx[data-design="s-257"] :is(.lx-scene, .lx-bild, .lx-frame, .lx-stage, .lx-ana__obj, .lx-pic) text { font-family: 'LX Oswald', 'LX Roboto Condensed', sans-serif; }
+.lx[data-design="s-257"] .lx-app { background: var(--lx-paper); padding-inline: max(var(--gut), env(safe-area-inset-left)); }
+.lx[data-design="s-257"] .lx-app__logo { border-radius: 50%; }
+.lx[data-design="s-257"] h1, .lx[data-design="s-257"] h2, .lx[data-design="s-257"] h3 { font-family: 'Alegreya', Georgia, serif; font-weight: 800; letter-spacing: -.015em; word-spacing: .06em; }
+
+/* ---------- первый экран: блок из трёх марок посреди листа, штемпель заходит на угол ---------- */
+.lx[data-design="s-257"] .lx-hero { --hh: clamp(560px, calc(100svh - 168px), 900px); display: grid; background: #c4935c; }
+.lx[data-design="s-257"] .lx-hero__body { position: relative; z-index: 1; border-radius: 0; background: #fffaf2; color: var(--lx-ink); text-align: center; box-shadow: 0 0 0 22px #c4935c; outline: 2.5px solid var(--rust); outline-offset: -9px; }
+.lx[data-design="s-257"] .lx-hero__body::before { content: ''; position: absolute; z-index: -1; inset: -12px; border: 12px solid transparent; border-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='36' height='36'%3E%3Cpath fill-rule='evenodd' fill='%23fffaf2' d='M0 0h13.6a4.4 4.4 0 0 0 8.8 0H36v13.6a4.4 4.4 0 0 0 0 8.8V36H22.4a4.4 4.4 0 0 0-8.8 0H0V22.4a4.4 4.4 0 0 0 0-8.8z'/%3E%3C/svg%3E") 12 fill round; pointer-events: none; }
+.lx[data-design="s-257"] .lx-hero__body::after { content: ''; position: absolute; z-index: 2; width: clamp(130px, 14vw, 230px); aspect-ratio: 220 / 130; background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 220 130'%3E%3Cg fill='none' stroke='%23235f70' stroke-width='5'%3E%3Ccircle cx='66' cy='65' r='60'/%3E%3Ccircle cx='66' cy='65' r='39'/%3E%3Cpath d='M132 38q13-11 26 0t26 0 26 0M134 65q13-11 26 0t26 0 26 0M132 92q13-11 26 0t26 0 26 0'/%3E%3C/g%3E%3Cpath d='M66 45l5 13h14l-11 9 4 14-12-8-12 8 4-14-11-9h14z' fill='%23235f70'/%3E%3C/svg%3E") 50% / contain no-repeat; rotate: -9deg; pointer-events: none; }
+.lx[data-design="s-257"] h1 { margin: 0; color: var(--rust); font-weight: 900; line-height: .86; letter-spacing: -.03em; word-spacing: .12em; }
+.lx[data-design="s-257"] .lx-hero__tr { margin: 10px 0 0 !important; color: #235f70; font: 700 clamp(24px, 2.4vw, 38px)/1.1 'Alegreya', Georgia, serif; }
+.lx[data-design="s-257"] .lx-tag { margin: 12px auto !important; padding: 3px 14px; border-radius: 0; background: var(--sand2); color: var(--lx-ink); font: 500 15px/1.5 var(--num); }
+.lx[data-design="s-257"] .lx-hero__intro { margin: 0 auto; color: var(--lx-ink); line-height: 1.38; }
+.lx[data-design="s-257"] .lx-stats { grid-template-columns: repeat(4, auto); justify-content: center; margin: 16px 0 0; }
+.lx[data-design="s-257"] .lx-stats li { padding: 0; border-radius: 0; background: none; text-align: center; }
+.lx[data-design="s-257"] .lx-stats b { color: var(--rust); font: 600 clamp(26px, 2.4vw, 38px)/1.1 var(--num); }
+.lx[data-design="s-257"] .lx-stats span { color: var(--lx-muted); font-size: 15px; }
+@media (min-width: 1100px) {
+  .lx[data-design="s-257"] .lx-hero { min-height: var(--hh); }
+  .lx[data-design="s-257"] .lx-scene { grid-area: 1 / 1; height: 100%; }
+  .lx[data-design="s-257"] .lx-hero__body { grid-area: 1 / 1; place-self: center; width: clamp(560px, 45vw, 800px); margin: 40px 0; padding: clamp(28px, 2.6vw, 46px) clamp(36px, 3.6vw, 66px) clamp(22px, 2vw, 34px); }
+  .lx[data-design="s-257"] .lx-hero__body::after { right: -13%; top: -52px; }
+  .lx[data-design="s-257"] h1 { font-size: clamp(84px, 8.6vw, 156px); }
+  .lx[data-design="s-257"] .lx-hero__intro { max-width: 34em; font-size: clamp(18px, 1.38vw, 23px); }
+  .lx[data-design="s-257"] .lx-stats { gap: 0 clamp(20px, 2.4vw, 44px); }
+}
+@media (max-width: 1099px) {
+  .lx[data-design="s-257"] .lx-hero__body { order: -1; margin: 34px 11% -46px; padding: 26px 34px 20px; }
+  .lx[data-design="s-257"] .lx-hero__body::after { right: -44px; top: -34px; }
+  .lx[data-design="s-257"] .lx-scene { height: 480px; }
+  .lx[data-design="s-257"] h1 { font-size: clamp(72px, 13vw, 118px); }
+  .lx[data-design="s-257"] .lx-stats { gap: 0 32px; }
+}
+@media (max-width: 767px) {
+  .lx[data-design="s-257"] .lx-hero__body { margin: 24px 24px -20px; padding: 20px 12px 16px; }
+  .lx[data-design="s-257"] .lx-hero__body::after { right: -4px; top: auto; bottom: -46px; width: 128px; }
+  .lx[data-design="s-257"] .lx-scene { height: clamp(280px, 42svh, 400px); }
+  .lx[data-design="s-257"] h1 { font-size: clamp(60px, 20.5vw, 96px); }
+  .lx[data-design="s-257"] .lx-hero__tr { margin-top: 6px !important; } .lx[data-design="s-257"] .lx-tag { margin: 9px auto !important; }
+  .lx[data-design="s-257"] .lx-hero__intro { font-size: 17px; line-height: 1.34; }
+  .lx[data-design="s-257"] .lx-stats { gap: 0 18px; margin-top: 10px; } .lx[data-design="s-257"] .lx-stats span { font-size: 13.5px; max-width: 9ch; }
+}
+@media (max-width: 359px) { .lx[data-design="s-257"] .lx-stats { grid-template-columns: repeat(2, auto); gap: 4px 30px; } .lx[data-design="s-257"] .lx-hero__body::after { bottom: -70px; } }
+
+.lx[data-design="s-257"]:lang(en) h1 { font-size: clamp(50px, 15.6vw, 84px); }
+@media (min-width: 768px) { .lx[data-design="s-257"]:lang(en) h1 { font-size: clamp(66px, 6.3vw, 114px); } }
+
+/* живое: голубь машет крылом, две марки отгибаются по зубцам */
+@media (prefers-reduced-motion: no-preference) {
+  .lx[data-design="s-257"] .po-wing { transform-box: fill-box; transform-origin: 90% 100%; animation: po-wing 1.7s ease-in-out infinite; }
+  .lx[data-design="s-257"] .po-peel { transform-box: view-box; animation: po-peel 6.5s ease-in-out infinite; }
+}
+@keyframes po-wing { 0%, 100% { transform: rotate(0); } 50% { transform: rotate(26deg) scaleY(.8); } }
+@keyframes po-peel { 0%, 55%, 100% { transform: rotate(0); } 72%, 82% { transform: rotate(-7deg); } }
+
+/* ---------- вкладки: пачка писем на шпагате ---------- */
+.lx[data-design="s-257"] .lx-tabs { gap: 8px; padding: 10px 10px 14px; border: 0; border-radius: 3px; background: var(--tex-kraft) #c4935c; }
+.lx[data-design="s-257"] .lx-tab { border: 0; border-radius: 2px; background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 60' preserveAspectRatio='none'%3E%3Cpath d='M0 0L50 33L100 0' fill='none' stroke='%23e6d3b4' stroke-width='2.4' vector-effect='non-scaling-stroke'/%3E%3C/svg%3E") 0 0 / 100% 100% no-repeat #fffaf2; color: var(--lx-ink); }
+.lx[data-design="s-257"] .lx-tab[aria-selected="true"] { background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 60' preserveAspectRatio='none'%3E%3Cpath d='M0 0L50 33L100 0' fill='none' stroke='%238b3417' stroke-width='2.4' vector-effect='non-scaling-stroke'/%3E%3C/svg%3E") 0 0 / 100% 100% no-repeat #a03b1a; color: #fffaf2; }
+.lx[data-design="s-257"] .lx-tab b { font: 800 18px/1.1 'Alegreya', Georgia, serif; } .lx[data-design="s-257"] .lx-tab small { font-size: 14px; }
+.lx[data-design="s-257"] .lx-tabs__line { background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='34' height='8'%3E%3Cpath d='M0 4q8.5-6 17 0t17 0' fill='none' stroke='%2396683c' stroke-width='3'/%3E%3C/svg%3E") 0 50% / 34px 8px repeat-x; } .lx[data-design="s-257"] .lx-tabs__line::after { background: #2a1c17; }
+@media (max-width: 767px) { .lx[data-design="s-257"] .lx-tabs { gap: 2px 3px; padding: 2px 3px 4px; } .lx[data-design="s-257"] .lx-tab small { font-size: 13px; font-weight: 700; } }
+
+/* ---------- верх вкладки ---------- */
+.lx[data-design="s-257"] .lx-top h2 { font-weight: 900; }
+.lx[data-design="s-257"] .lx-top__de { color: var(--lx-accent-2); font: 700 clamp(23px, 2.1vw, 33px)/1.1 'Alegreya', Georgia, serif; }
+.lx[data-design="s-257"] :is(.lx-top__pic, .lx-group__pic) { border: 12px solid transparent; border-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='36' height='36'%3E%3Cpath fill-rule='evenodd' fill='%23fffaf2' d='M0 0h13.6a4.4 4.4 0 0 0 8.8 0H36v13.6a4.4 4.4 0 0 0 0 8.8V36H22.4a4.4 4.4 0 0 0-8.8 0H0V22.4a4.4 4.4 0 0 0 0-8.8z'/%3E%3C/svg%3E") 12 round; border-radius: 0; background-clip: padding-box; border-width: 8px; background-color: #fffaf2; rotate: 4deg; }
+.lx[data-design="s-257"] .lx-quiz .lx-top__pic { border-width: 14px; }
+.lx[data-design="s-257"] .lx-chip { border: 2px solid var(--lx-accent-2); border-radius: 2px; background: #fffaf2; } .lx[data-design="s-257"] .lx-chip[aria-pressed="true"] { background: var(--lx-accent-2); color: #fffaf2; }
+.lx[data-design="s-257"] .lx-search { border: 2px solid var(--lx-accent-2); border-radius: 2px; }
+.lx[data-design="s-257"] .lx-learn__ring circle { stroke: var(--rust); } .lx[data-design="s-257"] .lx-learn__ring .lx-ring__bg { stroke: #dcc39b; }
+
+/* ---------- словарь: страницы альбома, на них марки ---------- */
+.lx[data-design="s-257"] .lx-group { justify-content: flex-start; gap: 18px; margin-bottom: 14px; font-size: clamp(28px, 3vw, 44px); }
+.lx[data-design="s-257"] .lx-group__pic { width: clamp(60px, 6vw, 88px); height: clamp(60px, 6vw, 88px); }
+.lx[data-design="s-257"] .lx-cards { gap: clamp(14px, 1.6vw, 26px); padding: clamp(14px, 1.8vw, 30px); border-radius: 3px; background: var(--tex-paper) #2f6e75; counter-reset: none; }
+.lx[data-design="s-257"] .lx-cards[data-g="1"] { background-color: #c98a5e; } .lx[data-design="s-257"] .lx-cards[data-g="2"] { background-color: #80802f; } .lx[data-design="s-257"] .lx-cards[data-g="3"] { background-color: #b8654a; } .lx[data-design="s-257"] .lx-cards[data-g="4"] { background-color: #2f6e75; }
+.lx[data-design="s-257"] .lx-card { border: 12px solid transparent; border-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='36' height='36'%3E%3Cpath fill-rule='evenodd' fill='%23fffaf2' d='M0 0h13.6a4.4 4.4 0 0 0 8.8 0H36v13.6a4.4 4.4 0 0 0 0 8.8V36H22.4a4.4 4.4 0 0 0-8.8 0H0V22.4a4.4 4.4 0 0 0 0-8.8z'/%3E%3C/svg%3E") 12 round; border-radius: 0; background-clip: padding-box; counter-increment: marke 5; background-color: #fffaf2; box-shadow: none; overflow: visible; }
+.lx[data-design="s-257"] .lx-card__stage { position: relative; aspect-ratio: 1; padding: 0; overflow: hidden; background: #f1dcae; } .lx[data-design="s-257"] .lx-card__stage .lx-pic { max-height: none; }
+.lx[data-design="s-257"] .lx-card[data-pos="der"] .lx-card__stage { background: #2f6e75; } .lx[data-design="s-257"] .lx-card[data-pos="die"] .lx-card__stage { background: #a9411f; } .lx[data-design="s-257"] .lx-card[data-pos="das"] .lx-card__stage { background: #e2b77a; } .lx[data-design="s-257"] .lx-card[data-pos="word"] .lx-card__stage { background: #dda296; }
+.lx[data-design="s-257"] .lx-card__face { position: relative; margin: 0; padding: 12px 6px 6px !important; background: #fffaf2; text-align: center; }
+.lx[data-design="s-257"] .lx-card__face::before { content: counter(marke); position: absolute; right: 6px; top: -15px; padding: 0 9px; background: #fffaf2; color: var(--rust); font: 600 19px/28px var(--num); }
+.lx[data-design="s-257"] .lx-card__tr { font: 800 1.24em/1.1 'Alegreya', Georgia, serif; }
+.lx[data-design="s-257"] .lx-card__ru { color: var(--lx-ink); } .lx[data-design="s-257"] .lx-card__sub, .lx[data-design="s-257"] .lx-card__sub b { font-weight: 400; color: var(--lx-muted); font-size: 15.5px; }
+.lx[data-design="s-257"] .lx-card__acts button { border: 2px solid var(--lx-accent-2); border-radius: 2px !important; background: #fffaf2; color: var(--lx-ink); }
+.lx[data-design="s-257"] .lx-card__know[aria-pressed="true"] { background: var(--lx-accent-2); color: #fff; }
+.lx[data-design="s-257"] .lx-say { border: 0; background: #fffaf2; }
+.lx[data-design="s-257"] .lx-card.is-known .lx-card__stage::after { content: ''; position: absolute; left: 6%; bottom: 8%; width: 78%; aspect-ratio: 220 / 130; background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 220 130'%3E%3Cg fill='none' stroke='%232a1c17' stroke-width='6'%3E%3Ccircle cx='66' cy='65' r='60'/%3E%3Ccircle cx='66' cy='65' r='39'/%3E%3Cpath d='M132 38q13-11 26 0t26 0 26 0M134 65q13-11 26 0t26 0 26 0M132 92q13-11 26 0t26 0 26 0'/%3E%3C/g%3E%3Cpath d='M66 45l5 13h14l-11 9 4 14-12-8-12 8 4-14-11-9h14z' fill='%232a1c17'/%3E%3C/svg%3E") 50% / contain no-repeat; rotate: -14deg; }
+.lx[data-design="s-257"] .lx-ex { border-radius: 2px; background: #fbefdc; } .lx[data-design="s-257"] .lx-card__note { border-radius: 2px; background: #f7dcd3; }
+
+/* ---------- картина и комикс ---------- */
+.lx[data-design="s-257"] .lx-bild__view { border: 12px solid transparent; border-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='36' height='36'%3E%3Cpath fill-rule='evenodd' fill='%23fffaf2' d='M0 0h13.6a4.4 4.4 0 0 0 8.8 0H36v13.6a4.4 4.4 0 0 0 0 8.8V36H22.4a4.4 4.4 0 0 0-8.8 0H0V22.4a4.4 4.4 0 0 0 0-8.8z'/%3E%3C/svg%3E") 12 round; border-radius: 0; background-clip: padding-box; border-width: 16px; background-color: #fffaf2; }
+.lx[data-design="s-257"] .lx-bild__tag { border-radius: 2px; background: #fffaf2; } .lx[data-design="s-257"] :is(.lx-bild__tag b, .lx-bild__task b, .lx-bild__list b) { font-family: 'Alegreya', Georgia, serif; font-weight: 800; }
+.lx[data-design="s-257"] .lx-bild__list button { border: 0; border-radius: 2px; background: #fffaf2; } .lx[data-design="s-257"] .lx-bild__list .is-found { background: var(--ak-good-soft); }
+.lx[data-design="s-257"] .lx-frame { border: 12px solid transparent; border-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='36' height='36'%3E%3Cpath fill-rule='evenodd' fill='%23fffaf2' d='M0 0h13.6a4.4 4.4 0 0 0 8.8 0H36v13.6a4.4 4.4 0 0 0 0 8.8V36H22.4a4.4 4.4 0 0 0-8.8 0H0V22.4a4.4 4.4 0 0 0 0-8.8z'/%3E%3C/svg%3E") 12 round; border-radius: 0; background-clip: padding-box; border-width: 14px; background-color: #fffaf2; box-shadow: none; } .lx[data-design="s-257"] .lx-frame__art { border: 0; border-radius: 0 !important; }
+.lx[data-design="s-257"] .lx-frame p::first-letter { color: var(--rust); font: 900 2em/1 'Alegreya', Georgia, serif; }
+.lx[data-design="s-257"] .lx-tw { border-radius: 2px; background: #f1dcae; color: #7d2c11; } .lx[data-design="s-257"] .lx-tw.is-on { background: #235f70; color: #fffaf2; }
+.lx[data-design="s-257"] .lx-chip--de { border-color: #c9a877; background: #fffaf2; box-shadow: none; } .lx[data-design="s-257"] .lx-chip--de.is-found { background: var(--ak-good-soft); }
+
+/* ---------- фразы: пять авиаконвертов ---------- */
+.lx[data-design="s-257"] .lx-way { gap: 26px clamp(18px, 2vw, 30px); }
+.lx[data-design="s-257"] .lx-way__step { position: relative; border: 12px solid #fffaf2 !important; border-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='72' height='72'%3E%3Cpath d='M0 0h72v72H0z' fill='%23fffaf2'/%3E%3Cpath d='M-6 72L66 0h12L6 72zM-78 72L-6 0H6l-72 72z' fill='none'/%3E%3Cg%3E%3Cpath d='M0 0h12L0 12zM24 0h12L0 36V24zM48 0h12L0 60V48zM72 0v12L12 72H0zM72 24v12L36 72H24zM72 48v12L60 72H48z' fill='%23a9411f'/%3E%3Cpath d='M12 0h12L0 24V12zM60 0h12L0 72V60zM72 12v12L24 72H12zM72 60v12H60z' fill='%232f6e75'/%3E%3C/g%3E%3C/svg%3E") 12 round !important; border-radius: 0; background: #fffaf2; }
+.lx[data-design="s-257"] .lx-way__art { border: 12px solid transparent; border-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='36' height='36'%3E%3Cpath fill-rule='evenodd' fill='%23fffaf2' d='M0 0h13.6a4.4 4.4 0 0 0 8.8 0H36v13.6a4.4 4.4 0 0 0 0 8.8V36H22.4a4.4 4.4 0 0 0-8.8 0H0V22.4a4.4 4.4 0 0 0 0-8.8z'/%3E%3C/svg%3E") 12 round; border-radius: 0; background-clip: padding-box; border-width: 7px; background-color: #fffaf2; outline: 1px solid #ecdcc2; outline-offset: -4px; rotate: -4deg; }
+.lx[data-design="s-257"] .lx-way__who { color: var(--lx-ink); } .lx[data-design="s-257"] .lx-way__h::before { font-family: var(--num); }
+.lx[data-design="s-257"] .lx-say-line { border: 0; border-radius: 2px; background: #fbefdc; } .lx[data-design="s-257"] .lx-way__side--me .lx-say-line { background: #d6e6e3; }
+
+/* ---------- схемы ---------- */
+.lx[data-design="s-257"] .lx-dia { border: 12px solid transparent; border-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='36' height='36'%3E%3Cpath fill-rule='evenodd' fill='%23fffaf2' d='M0 0h13.6a4.4 4.4 0 0 0 8.8 0H36v13.6a4.4 4.4 0 0 0 0 8.8V36H22.4a4.4 4.4 0 0 0-8.8 0H0V22.4a4.4 4.4 0 0 0 0-8.8z'/%3E%3C/svg%3E") 12 round; border-radius: 0; background-clip: padding-box; border-width: 14px; background-color: #fffaf2; box-shadow: none; }
+.lx[data-design="s-257"] .lx-dia--way { border: 0; border-image: none; padding: 0; background: none; }
+.lx[data-design="s-257"] .lx-de, .lx[data-design="s-257"] .lx-n__t > b { font-family: 'Alegreya', Georgia, serif; font-weight: 800; font-size: 1.12em; line-height: 1.15; }
+.lx[data-design="s-257"] .lx-stop__pic { border: 12px solid transparent; border-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='36' height='36'%3E%3Cpath fill-rule='evenodd' fill='%23fffaf2' d='M0 0h13.6a4.4 4.4 0 0 0 8.8 0H36v13.6a4.4 4.4 0 0 0 0 8.8V36H22.4a4.4 4.4 0 0 0-8.8 0H0V22.4a4.4 4.4 0 0 0 0-8.8z'/%3E%3C/svg%3E") 12 round; border-radius: 0; background-clip: padding-box; border-width: 8px; padding: 0; background-color: #fffaf2; } .lx[data-design="s-257"] .lx-stop__go { font-size: 1.08em; } .lx[data-design="s-257"] .lx-dia--way .lx-stop__pic { outline: 0; }
+.lx[data-design="s-257"] .lx-dia[data-dia="anatomy"] { background-color: #c98a5e; } .lx[data-design="s-257"] .lx-dia[data-dia="anatomy"] :is(figcaption h3, figcaption p, .lx-hint, li b, li span, li small) { color: #2a1c17; } .lx[data-design="s-257"] .lx-dia[data-dia="anatomy"] { background-color: #e2b77a; --dia-line: #8b3417; }
+.lx[data-design="s-257"] .lx-ana li.is-on, .lx[data-design="s-257"] .lx-ana li:hover { background: #fffaf2; } .lx[data-design="s-257"] .lx-ana li b { font: 800 1.16em/1.15 'Alegreya', Georgia, serif; } .lx[data-design="s-257"] .lx-ana__obj { rotate: -1.6deg; }
+.lx[data-design="s-257"] .lx-dia[data-dia="route"]:not(.lx-dia--way) { background-color: #cfe0dd; } .lx[data-design="s-257"] .lx-dia[data-dia="route"] figcaption p { color: var(--lx-ink); }
+.lx[data-design="s-257"] .lx-dia[data-dia="flow"] { background-color: #f7e7d3; }
+.lx[data-design="s-257"] .lx-cmp { --l: #f1dcae; --rr: #d6e6e3; } .lx[data-design="s-257"] :is(.lx-cmp__h, .lx-cmp__c) { border: 0; border-radius: 2px; } .lx[data-design="s-257"] .lx-cmp__a b { font-family: 'Alegreya', Georgia, serif; }
+.lx[data-design="s-257"] .lx-dia__note { border-radius: 2px; background: #f7dcd3; color: var(--lx-ink); } .lx[data-design="s-257"] .lx-dia[data-dia="anatomy"] .lx-dia__note { background: #fffaf2; }
+
+/* ---------- диалоги и квест ---------- */
+.lx[data-design="s-257"] .lx-stage { border: 12px solid transparent; border-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='36' height='36'%3E%3Cpath fill-rule='evenodd' fill='%23fffaf2' d='M0 0h13.6a4.4 4.4 0 0 0 8.8 0H36v13.6a4.4 4.4 0 0 0 0 8.8V36H22.4a4.4 4.4 0 0 0-8.8 0H0V22.4a4.4 4.4 0 0 0 0-8.8z'/%3E%3C/svg%3E") 12 round; border-radius: 0; background-clip: padding-box; border-width: 14px; background-color: #fffaf2; } .lx[data-design="s-257"] .lx-stage__p b { border: 0; border-radius: 2px; font-family: 'Alegreya', Georgia, serif; font-size: 17px; }
+.lx[data-design="s-257"] .lx-msg { border: 0; border-radius: 2px; background: #fffaf2; } .lx[data-design="s-257"] .lx-msg--me { background: #d6e6e3; }
+.lx[data-design="s-257"] .lx-badge, .lx[data-design="s-257"] .lx-place { color: var(--lx-ink); } .lx[data-design="s-257"] .lx-badge { border: 0; border-radius: 0; background: var(--sand); }
+.lx[data-design="s-257"] .lx-btn, .lx[data-design="s-257"] .ak-btn { border: 0; border-radius: 999px; box-shadow: inset 0 0 0 4px #a9411f, inset 0 0 0 6px #fffaf2; } .lx[data-design="s-257"] .lx-btn--ghost, .lx[data-design="s-257"] .ak-btn--ghost { background: #fffaf2; box-shadow: inset 0 0 0 4px #fffaf2, inset 0 0 0 6px #a9411f; }
+.lx[data-design="s-257"] .lx-sim__box, .lx[data-design="s-257"] .lx-sim__feed { border-radius: 2px; } .lx[data-design="s-257"] .lx-sim__feed { background: #f7e7d3; } .lx[data-design="s-257"] .lx-sim__msg { border: 0; border-radius: 2px; background: #fffaf2; } .lx[data-design="s-257"] .lx-sim__opt { border: 2px solid #a98457; border-radius: 2px; background: #fffaf2; } .lx[data-design="s-257"] .lx-sim__opt.is-wrong { opacity: 1; }
+
+/* ---------- практика и тест: бланк посылки ---------- */
+.lx[data-design="s-257"] .lx-steps li { border: 0; border-radius: 2px; background: #fffaf2; } .lx[data-design="s-257"] .lx-steps li::before { border-radius: 50%; background: var(--rust); color: #fffaf2; }
+.lx[data-design="s-257"] a-exercise { border: 12px solid transparent; border-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='36' height='36'%3E%3Cpath fill-rule='evenodd' fill='%23fffaf2' d='M0 0h13.6a4.4 4.4 0 0 0 8.8 0H36v13.6a4.4 4.4 0 0 0 0 8.8V36H22.4a4.4 4.4 0 0 0-8.8 0H0V22.4a4.4 4.4 0 0 0 0-8.8z'/%3E%3C/svg%3E") 12 round; border-radius: 0; background-clip: padding-box; border: 14px solid transparent !important; border-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='36' height='36'%3E%3Cpath fill-rule='evenodd' fill='%23fffaf2' d='M0 0h13.6a4.4 4.4 0 0 0 8.8 0H36v13.6a4.4 4.4 0 0 0 0 8.8V36H22.4a4.4 4.4 0 0 0-8.8 0H0V22.4a4.4 4.4 0 0 0 0-8.8z'/%3E%3C/svg%3E") 12 round !important; background-color: #fffaf2; box-shadow: none; }
+.lx[data-design="s-257"] .ak-ex__title { font: 800 1.35em/1.15 'Alegreya', Georgia, serif; } .lx[data-design="s-257"] .ak-prompt { font: 800 1.36em/1.2 'Alegreya', Georgia, serif; }
+.lx[data-design="s-257"] :is(.ak-opt, .ak-match__l, .ak-match__r) { border: 2px solid #a98457; border-radius: 2px; background: #fffaf2; } .lx[data-design="s-257"] .ak-match__l { font-weight: 800; }
+.lx[data-design="s-257"] [data-pair="0"] { background: #d6e6e3; border-color: #64493a; } .lx[data-design="s-257"] [data-pair="1"] { background: #f1dcae; border-color: #64493a; } .lx[data-design="s-257"] [data-pair="2"] { background: #f2cdc3; border-color: #64493a; } .lx[data-design="s-257"] [data-pair="3"] { background: #e2e3bd; border-color: #64493a; } .lx[data-design="s-257"] [data-pair="4"] { background: #e9cba8; border-color: #64493a; } .lx[data-design="s-257"] [data-pair="5"] { background: #cfd9e0; border-color: #64493a; } 
+.lx[data-design="s-257"] a-quiz { position: relative; padding-top: 92px; border: 0 !important; border-radius: 3px; background: #fffaf2; box-shadow: 0 0 0 2px #a98457; }
+.lx[data-design="s-257"] a-quiz::before { content: 'Paketschein'; position: absolute; inset: 0 0 auto; height: 68px; padding: 0 20px; background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='34'%3E%3Cpath d='M0 0h5v34H0zM9 0h3v34H9zM16 0h8v34h-8zM28 0h3v34h-3zM35 0h5v34h-5zM44 0h3v34h-3zM52 0h9v34h-9zM66 0h4v34h-4zM74 0h3v34h-3zM82 0h7v34h-7zM94 0h3v34h-3zM101 0h5v34h-5zM111 0h9v34h-9z' fill='%232a1c17'/%3E%3C/svg%3E") calc(100% - 20px) 50% no-repeat #e2b77a; color: var(--lx-ink); font: 800 28px/68px 'Alegreya', Georgia, serif; }
+.lx[data-design="s-257"] .lx-res { border: 0; border: 12px solid transparent; border-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='36' height='36'%3E%3Cpath fill-rule='evenodd' fill='%23fffaf2' d='M0 0h13.6a4.4 4.4 0 0 0 8.8 0H36v13.6a4.4 4.4 0 0 0 0 8.8V36H22.4a4.4 4.4 0 0 0-8.8 0H0V22.4a4.4 4.4 0 0 0 0-8.8z'/%3E%3C/svg%3E") 12 round; border-radius: 0; background-clip: padding-box; border-width: 14px; background-color: #fffaf2; }
+
+/* ---------- итог: конверт, заклеенный марками ---------- */
+.lx[data-design="s-257"] .lx-sheet { gap: clamp(10px, 1.1vw, 18px); padding: clamp(16px, 2vw, 34px); border: 12px solid #fffaf2; border-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='72' height='72'%3E%3Cpath d='M0 0h72v72H0z' fill='%23fffaf2'/%3E%3Cpath d='M-6 72L66 0h12L6 72zM-78 72L-6 0H6l-72 72z' fill='none'/%3E%3Cg%3E%3Cpath d='M0 0h12L0 12zM24 0h12L0 36V24zM48 0h12L0 60V48zM72 0v12L12 72H0zM72 24v12L36 72H24zM72 48v12L60 72H48z' fill='%23a9411f'/%3E%3Cpath d='M12 0h12L0 24V12zM60 0h12L0 72V60zM72 12v12L24 72H12zM72 60v12H60z' fill='%232f6e75'/%3E%3C/g%3E%3C/svg%3E") 12 round; background: var(--tex-kraft) #d3a878; }
+.lx[data-design="s-257"] .lx-sheet button { border: 12px solid transparent; border-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='36' height='36'%3E%3Cpath fill-rule='evenodd' fill='%23fffaf2' d='M0 0h13.6a4.4 4.4 0 0 0 8.8 0H36v13.6a4.4 4.4 0 0 0 0 8.8V36H22.4a4.4 4.4 0 0 0-8.8 0H0V22.4a4.4 4.4 0 0 0 0-8.8z'/%3E%3C/svg%3E") 12 round; border-radius: 0; background-clip: padding-box; border-width: 8px; padding: 4px 8px 4px 4px; background-color: #fffaf2; }
+.lx[data-design="s-257"] .lx-sheet b { font: 800 1.12em/1.12 'Alegreya', Georgia, serif; }
+@media (hover: hover) {
+  .lx[data-design="s-257"] .lx-tw:not(.is-on):hover { background: #e2b77a; color: #5c1f0b; }
+  .lx[data-design="s-257"] :is(.ak-opt, .ak-match__l, .ak-match__r):not(:disabled):hover { background: #f1dcae; }
+  .lx[data-design="s-257"] .lx-tab:not([aria-selected="true"]):hover { background-color: #f1dcae; color: var(--lx-ink); } .lx[data-design="s-257"] .lx-card:hover { translate: 0 -4px; rotate: -1deg; }
+  .lx[data-design="s-257"] .lx-sheet button:hover { background-color: #f1dcae; } .lx[data-design="s-257"] :is(.lx-bild__list button, .lx-say-line, .lx-sim__opt):hover { background: #f1dcae; } .lx[data-design="s-257"] .lx-card__acts button:hover { background: #f1dcae; }
+  .lx[data-design="s-257"] :is(.lx-btn, .ak-btn):not(:disabled):hover { rotate: -2deg; }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .lx[data-design="s-257"] .lx-card { transition: translate .2s, rotate .2s; } .lx[data-design="s-257"] :is(.lx-btn, .ak-btn) { transition: rotate .15s, scale .15s; } .lx[data-design="s-257"] :is(.lx-btn, .ak-btn, .lx-chip):not(:disabled):active { scale: .96; }
+  .lx[data-design="s-257"] .lx-card.is-known .lx-card__stage::after { animation: po-hit .32s cubic-bezier(.2, 1.4, .4, 1) both; }
+}
+@keyframes po-hit { 0% { scale: 1.7; opacity: 0; } 60% { scale: .94; opacity: 1; } 100% { scale: 1; opacity: 1; } }
+@media (max-width: 767px) {
+  .lx[data-design="s-257"] .lx-cards { padding: 10px; gap: 10px; } .lx[data-design="s-257"] .lx-card { border-width: 9px; } .lx[data-design="s-257"] .lx-card__face { padding-inline: 2px !important; } .lx[data-design="s-257"] .lx-card__acts { gap: 5px; padding-inline: 2px; } .lx[data-design="s-257"] .lx-card__acts button { padding-inline: 3px; font-size: 14.5px; }
+  .lx[data-design="s-257"] :is(.lx-dia, .lx-frame, .lx-stage, a-exercise):not(.lx-dia--way) { border-width: 10px !important; } .lx[data-design="s-257"] .lx-bild__view { border-width: 10px; } .lx[data-design="s-257"] .lx-chip--de { min-height: 38px; padding: 6px 9px; font-size: 16px; }
+  .lx[data-design="s-257"] .lx-sheet { padding: 10px; gap: 8px; }
+}
+@media (max-width: 389px) {
+  .lx[data-design="s-257"] .lx-way--pic .lx-way__step { grid-template-columns: 56px minmax(0, 1fr); gap: 8px 10px; padding-inline: 8px; } .lx[data-design="s-257"] .lx-way--pic .lx-way__h { gap: 8px; font-size: 19px; } .lx[data-design="s-257"] .lx-way__h > * { min-width: 0; } .lx[data-design="s-257"] .lx-way__art { width: 56px; height: 56px; }
+  .lx[data-design="s-257"] .lx-card__tr { font-size: 17px; } .lx[data-design="s-257"] .lx-card__ru { font-size: 15px; } .lx[data-design="s-257"] .lx-card__sub { font-size: 13.5px; } .lx[data-design="s-257"] .lx-card__acts button { font-size: 13px; } .lx[data-design="s-257"] .lx-cards { padding: 6px; gap: 6px; }
+}
