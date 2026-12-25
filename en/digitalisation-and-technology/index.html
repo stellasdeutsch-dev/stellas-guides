@@ -1,337 +1,743 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
-<script src="conf.js"></script>
-<script src="../app-kit/shim.min.js"></script>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>Digitalisierung & Technik · B2–C1</title>
-<link href="../app-kit/fonts/d93e468705.css" rel="stylesheet">
-<style>
-:root{--bg:#0a0f12;--bg2:#0e1519;--paper:#111b20;--card:#142128;--ink:#dff3f0;--soft:#7fa0a0;--line:#1f3640;
---cyan:#22d3ee;--cyan2:#5ce0f5;--lime:#9be15d;--lime2:#b6ec84;--orange:#ff8a3c;--violet:#a78bfa;
---cyanbg:#0f3742;--limebg:#23391a;--violetbg:#2a2447;
---der:#22d3ee;--die:#ff8a3c;--das:#9be15d;}
-*{margin:0;padding:0;box-sizing:border-box}
-body{font-family:"Inter",sans-serif;color:var(--ink);line-height:1.55;-webkit-font-smoothing:antialiased;padding-bottom:40px;background:var(--bg);
-background-image:linear-gradient(rgba(34,211,238,.05) 1px,transparent 1px),linear-gradient(90deg,rgba(34,211,238,.05) 1px,transparent 1px);background-size:26px 26px}
-.wrap{max-width:580px;margin:0 auto;padding:0 16px}
-nav{position:sticky;top:0;z-index:5;background:rgba(10,15,18,.92);backdrop-filter:blur(11px);margin:0 -16px;padding:11px 16px;display:flex;gap:7px;overflow-x:auto;scrollbar-width:none;border-bottom:1px solid var(--cyan)}
-nav::-webkit-scrollbar{display:none}
-nav a{flex:0 0 auto;font-family:"JetBrains Mono";font-size:12px;font-weight:500;text-decoration:none;color:var(--cyan2);background:var(--paper);padding:6px 12px;border-radius:4px;white-space:nowrap;border:1px solid var(--line)}
-nav a:active{background:var(--cyan);color:#06141a}
-header{padding:30px 0 0}
-.term{background:var(--paper);border:1px solid var(--cyan);border-radius:12px;overflow:hidden;box-shadow:0 0 40px rgba(34,211,238,.12)}
-.term .bar{background:#0c171c;padding:9px 14px;display:flex;align-items:center;gap:7px;border-bottom:1px solid var(--line)}
-.term .bar i{width:11px;height:11px;border-radius:50%;display:block}
-.term .bar .t{margin-left:8px;font-family:"JetBrains Mono";font-size:11px;color:var(--soft)}
-.term .body{padding:22px 20px;position:relative}
-.kick{display:inline-flex;align-items:center;gap:7px;font-family:"JetBrains Mono";font-size:11px;letter-spacing:.05em;font-weight:500;color:var(--lime);margin-bottom:10px}
-.kick::before{content:"$ "}
-.kick svg{width:13px;height:13px}
-h1{font-family:"Rajdhani";font-weight:700;font-size:clamp(2.2rem,10vw,3.4rem);line-height:.98;letter-spacing:.01em;text-transform:uppercase}
-h1 .a{color:#fff}h1 .b{color:var(--cyan)}
-.sub{font-size:.98rem;color:var(--soft);margin-top:7px}
-.cmd{margin-top:16px;font-family:"JetBrains Mono";font-size:.82rem;color:var(--lime2)}
-.cmd .c{color:var(--cyan2)}.cmd .blink{color:var(--cyan)}
-.tags{display:flex;flex-wrap:wrap;gap:6px;margin-top:18px}
-.tag{font-family:"JetBrains Mono";font-size:11px;font-weight:500;padding:6px 11px;border-radius:4px;background:var(--paper);color:var(--soft);border:1px solid var(--line)}
-.tag.on{background:var(--cyanbg);color:var(--cyan2);border-color:var(--cyan)}
-.tag.t{background:var(--orange);color:#1a0f06;border-color:var(--orange)}
-.intro{font-size:.96rem;color:var(--soft);margin:18px 0;background:var(--paper);border:1px solid var(--line);border-left:4px solid var(--cyan);border-radius:8px;padding:14px 16px}
-.intro b{color:var(--ink)}
-.leg{display:flex;flex-wrap:wrap;gap:14px;margin:14px 0;padding:13px 16px;background:var(--paper);border:1px solid var(--line);border-radius:8px}
-.leg span{display:flex;align-items:center;gap:6px;font-size:.84rem;font-weight:600}
-.sw{width:13px;height:13px;border-radius:2px}
-.art{font-weight:700;font-family:"JetBrains Mono"}.art.der{color:var(--der)}.art.die{color:var(--die)}.art.das{color:var(--das)}
-.sh{display:flex;align-items:center;gap:11px;margin:46px 0 6px}
-.sh .n{flex:0 0 auto;width:42px;height:42px;border-radius:8px;background:var(--cyan);color:#06141a;display:grid;place-items:center;font-family:"Rajdhani";font-weight:700;font-size:1.5rem}
-.sh h2{font-family:"Rajdhani";font-size:1.6rem;font-weight:700;text-transform:uppercase;letter-spacing:.01em;line-height:1.04}
-.sh .ln{flex:1;height:1px;background:var(--cyan);opacity:.4}
-.ssub{color:var(--soft);font-size:.9rem;margin-bottom:14px;font-family:"JetBrains Mono"}
-.lvl{margin:24px 0 9px;font-family:"JetBrains Mono";font-weight:500;font-size:.72rem;letter-spacing:.03em;color:#06141a;background:var(--cyan);padding:6px 12px;border-radius:4px;display:inline-block}
-.lvl.l2{background:var(--orange);color:#1a0f06}.lvl.l3{background:var(--lime);color:#0f1a06}
-.w{display:flex;gap:13px;align-items:flex-start;background:var(--card);border:1px solid var(--line);border-radius:10px;padding:13px 15px;margin-bottom:8px}
-.w .ic{flex:0 0 44px;width:44px;height:44px;border-radius:8px;display:grid;place-items:center;background:var(--cyanbg);color:var(--cyan2);border:1px solid var(--cyan)}
-.w.l2 .ic{background:#3a2414;color:var(--orange);border-color:var(--orange)}
-.w.l3 .ic{background:var(--limebg);color:var(--lime2);border-color:var(--lime)}
-.w .ic svg{width:24px;height:24px}
-.w .t{font-size:1.08rem;font-weight:700;line-height:1.16}
-.w .tr{font-family:"JetBrains Mono";font-size:.74rem;color:var(--cyan2);font-weight:400;margin-top:3px}.w .tr::before{content:"["}.w .tr::after{content:"]"}
-.w.l2 .tr{color:var(--orange)}.w.l3 .tr{color:var(--lime2)}
-.w .ru{font-size:.93rem;font-weight:600;margin-top:1px}
-.w .ex{font-size:.85rem;color:var(--soft);font-style:italic;margin-top:5px}
-.p{background:var(--card);border:1px solid var(--line);border-radius:9px;padding:12px 15px;margin-bottom:7px;border-left:4px solid var(--cyan)}
-.p .de{font-weight:700;font-size:1rem}
-.p .tr{font-family:"JetBrains Mono";font-size:.73rem;color:var(--cyan2);font-weight:400;margin-top:2px}
-.p .ru{font-size:.87rem;color:var(--soft);margin-top:1px}
-.booster{background:#070d10;color:#cfe8e4;border-radius:12px;padding:22px 18px;margin-top:6px;border:1px solid var(--line);border-top:4px solid var(--orange)}
-.booster .bh{font-family:"Rajdhani";font-weight:700;font-size:1rem;text-transform:uppercase;letter-spacing:.02em;color:var(--orange);margin:24px 0 12px;display:flex;align-items:center;gap:8px}
-.booster .bh:first-child{margin-top:0}
-.booster .bh svg{width:18px;height:18px}
-.booster .bh.cy{color:var(--cyan2)}.booster .bh.li{color:var(--lime2)}
-.red{background:rgba(255,255,255,.04);border-left:3px solid var(--cyan);padding:10px 13px;margin-bottom:7px;border-radius:0 6px 6px 0}
-.red .de{font-weight:600;font-size:.98rem;color:#fff}
-.red .ru{font-size:.85rem;color:var(--soft);margin-top:1px}
-.gram{background:var(--card);color:var(--ink);padding:15px 16px;border-radius:9px}
-.gram p{font-size:.91rem;line-height:1.58;margin-bottom:6px}
-.gram .ex{font-family:"JetBrains Mono";font-size:.83rem;background:var(--cyanbg);padding:9px 12px;margin:7px 0;border-radius:6px;line-height:1.5}
-.gram b{color:var(--cyan2)}.gram .o{color:var(--orange);font-weight:700}.gram u{color:var(--orange);text-decoration:none;font-weight:700}
-.wb{display:grid;gap:7px;margin-top:4px}
-.wbi{background:var(--card);color:var(--ink);padding:11px 14px;border-radius:9px;border:1px solid var(--line)}
-.wbi .root{font-family:"Rajdhani";font-weight:700;font-size:1.02rem;color:var(--cyan2)}
-.wbi .deriv{font-size:.86rem;color:var(--soft);margin-top:3px;line-height:1.55}
-.wbi .deriv b{color:var(--ink);font-weight:700}
-.pair{display:flex;align-items:center;gap:8px;padding:9px 0;border-bottom:1px solid rgba(255,255,255,.08);font-size:.93rem}
-.pair .l,.pair .r{font-weight:600;color:#fff}
-.pair .sym{font-family:"JetBrains Mono";font-weight:700;color:var(--orange);width:18px;text-align:center;flex:0 0 18px}
-.pair .pru{margin-left:auto;font-size:.79rem;color:var(--soft);text-align:right}
-.chat{background:var(--paper);border:1px solid var(--line);border-radius:12px;overflow:hidden}
-.chat .top{background:#0c171c;color:var(--cyan);padding:14px;font-family:"Rajdhani";font-weight:700;text-transform:uppercase;letter-spacing:.02em;text-align:center;font-size:1.05rem;border-bottom:1px solid var(--cyan)}
-.chat .body{padding:15px}
-.msg{max-width:85%;margin-bottom:9px;padding:11px 14px;font-size:.92rem;line-height:1.45;border-radius:10px}
-.msg.l{background:var(--card);border-bottom-left-radius:3px}
-.msg.r{background:var(--cyanbg);color:var(--ink);margin-left:auto;border-bottom-right-radius:3px;border:1px solid var(--cyan)}
-.msg b{font-weight:700;text-decoration:underline;text-underline-offset:2px;color:var(--cyan2)}
-.msg.l b{color:var(--lime2)}
-.msg .who{display:block;font-family:"JetBrains Mono";font-size:.64rem;text-transform:uppercase;letter-spacing:.04em;opacity:.7;font-weight:500;margin-bottom:2px}
-.read{background:var(--paper);border:1px solid var(--line);border-top:4px solid var(--orange);border-radius:12px;padding:20px 18px}
-.read h3{font-family:"Rajdhani";font-weight:700;font-size:1.45rem;text-transform:uppercase;margin-bottom:10px;color:var(--cyan)}
-.read p{font-size:1rem;line-height:1.74}.read b{font-weight:700;color:var(--cyan2)}
-.read .ru{margin-top:14px;padding-top:13px;border-top:1px dashed var(--line);font-size:.92rem;color:var(--soft);line-height:1.62}
-.read .ru b{color:var(--soft);font-weight:700}
-.tgl{margin-top:13px;background:var(--cyan);color:#06141a;border:none;padding:11px 22px;border-radius:6px;font-family:"JetBrains Mono";font-weight:700;cursor:pointer}
-.quiz{background:var(--paper);border:1px solid var(--line);border-radius:12px;padding:20px 18px}
-.qp{height:7px;background:var(--line);border-radius:999px;overflow:hidden;margin-bottom:16px}.qp i{display:block;height:100%;background:linear-gradient(90deg,var(--cyan),var(--lime));width:0;transition:.4s}
-.qt{font-family:"Rajdhani";font-size:1.25rem;font-weight:700;margin-bottom:13px;line-height:1.25}
-.opt{display:block;width:100%;text-align:left;background:var(--card);border:1px solid var(--line);padding:12px 15px;margin-bottom:8px;border-radius:8px;font-family:inherit;font-size:.95rem;font-weight:600;color:var(--ink);cursor:pointer}
-.opt.ok{background:var(--limebg);border-color:var(--lime);color:var(--lime2)}
-.opt.no{background:#3a2414;border-color:var(--orange);color:var(--orange)}
-.exp{font-size:.86rem;color:var(--soft);margin-top:2px;padding:12px 14px;background:var(--cyanbg);border-radius:6px;display:none}.exp.show{display:block}
-.qf{display:flex;justify-content:space-between;align-items:center;margin-top:13px;gap:10px}.qs{font-family:"JetBrains Mono";font-weight:700;font-size:.95rem;color:var(--orange)}
-.qn{background:var(--cyan);color:#06141a;border:none;padding:11px 24px;border-radius:6px;font-family:"JetBrains Mono";font-weight:700;cursor:pointer}.qn:disabled{opacity:.3}
-.qr{text-align:center;padding:14px}.qr .big{font-family:"Rajdhani";font-size:3rem;font-weight:700;color:var(--cyan)}
-footer{margin-top:46px;padding:18px 0;text-align:center;font-family:"JetBrains Mono";font-weight:400;font-size:.8rem;color:var(--soft);border-top:1px solid var(--cyan)}
-</style><style>[data-cut]{display:none!important}footer{display:none!important}img.fe{display:inline-block;width:1em;height:1em;vertical-align:-.12em}html,body{overflow-x:clip}h1,h2,h3{overflow-wrap:anywhere}h3.truncate{white-space:normal;overflow:visible;text-overflow:clip}@media (max-width:640px){.flex>.flex-1{min-width:0}}@media (max-width:480px){.w-max:has(>button){width:auto;max-width:100%;flex-wrap:wrap}.flex:has(>input):has(>button){flex-wrap:wrap}.flex:has(>input):has(>button)>input{min-width:0;max-width:100%}}@media (max-width:360px){body{-webkit-hyphens:auto;hyphens:auto;hyphenate-limit-chars:11 4 4}:is(nav,header) :is(button,a):not(:has(svg)){font-size:12px;padding-inline:8px}}:lang(de){-webkit-hyphens:auto;hyphens:auto;hyphenate-limit-chars:12 4 4}@media (max-width:640px){:is(nav,header):is(.sticky,.fixed) :is(.text-xl,.text-lg,.text-2xl).font-bold{font-size:1rem;line-height:1.2;white-space:nowrap}:is(nav,header):is(.sticky,.fixed) .tracking-widest{display:none}}@media (max-width:640px){nav{flex-wrap:wrap;overflow-x:visible!important}}@media (max-width:360px){:has(>.pru){flex-wrap:wrap}.pru{min-width:0;overflow-wrap:break-word;hyphens:auto}}</style>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light">
+<meta name="lesson:topic" content="l-211">
+<meta name="lesson:version" content="1">
+<meta name="lesson:lesson" content="1">
+<title>Digitalisierung &amp; Technik · Stellas B2</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="../kit/v1/kit.css">
+<link rel="stylesheet" href="../kit/v1/lexicon.css">
+<link rel="stylesheet" href="../kit/v1/lexicon-fonts.css">
+<link rel="stylesheet" href="media/design.css">
 </head>
-<body>
-<svg width="0" height="0" style="position:absolute"><defs>
-<symbol id="ic-chip" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"><rect x="7" y="7" width="10" height="10" rx="1"/><path d="M10 7V4M14 7V4M10 20v-3M14 20v-3M7 10H4M7 14H4M20 10h-3M20 14h-3"/></g></symbol>
-<symbol id="ic-cpu" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"><rect x="5" y="5" width="14" height="14" rx="2"/><rect x="9" y="9" width="6" height="6"/><path d="M9 2v3M15 2v3M9 19v3M15 19v3M2 9h3M2 15h3M19 9h3M19 15h3"/></g></symbol>
-<symbol id="ic-robot" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"><rect x="5" y="8" width="14" height="11" rx="2"/><path d="M12 8V5M9 13h.01M15 13h.01M9 16h6M4 12h1M19 12h1"/><circle cx="12" cy="4" r="1"/></g></symbol>
-<symbol id="ic-code" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M8 8l-4 4 4 4M16 8l4 4-4 4M13 6l-2 12"/></g></symbol>
-<symbol id="ic-cloud" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"><path d="M7 18a4 4 0 0 1 0-8 5 5 0 0 1 9.6-1.5A3.5 3.5 0 0 1 18 18H7Z"/></g></symbol>
-<symbol id="ic-data" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"><ellipse cx="12" cy="6" rx="7" ry="3"/><path d="M5 6v12c0 1.7 3 3 7 3s7-1.3 7-3V6M5 12c0 1.7 3 3 7 3s7-1.3 7-3"/></g></symbol>
-<symbol id="ic-net" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 3 2.5 15 0 18M12 3c-2.5 3-2.5 15 0 18"/></g></symbol>
-<symbol id="ic-screen" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M8 20h8M12 16v4"/></g></symbol>
-<symbol id="ic-phone" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"><rect x="7" y="3" width="10" height="18" rx="2"/><path d="M11 18h2"/></g></symbol>
-<symbol id="ic-gear" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M5 5l2 2M17 17l2 2M19 5l-2 2M7 17l-2 2"/></g></symbol>
-<symbol id="ic-tool" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M14 6l4 4-8 8-4 1 1-4 8-8a2 2 0 0 1 3 3"/></g></symbol>
-<symbol id="ic-power" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="M12 4v8M7 7a7 7 0 1 0 10 0"/></g></symbol>
-<symbol id="ic-bug" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"><rect x="8" y="8" width="8" height="11" rx="4"/><path d="M9 5l2 3M15 5l-2 3M4 11h4M16 11h4M4 16h4M16 16h4M12 8v11"/></g></symbol>
-<symbol id="ic-shield" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"><path d="M12 3l8 3v6c0 5-4 8-8 9-4-1-8-4-8-9V6l8-3Z"/><path d="M9 12l2 2 4-4"/></g></symbol>
-<symbol id="ic-auto" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12a8 8 0 0 1 14-5M20 12a8 8 0 0 1-14 5M17 4v3h-3M7 20v-3h3"/></g></symbol>
-<symbol id="ic-link" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M9 12h6M10 8h-2a4 4 0 0 0 0 8h2M14 8h2a4 4 0 0 1 0 8h-2"/></g></symbol>
-<symbol id="ic-eye" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"><path d="M2 12s4-7 10-7 10 7 10 7-4 7-10 7-10-7-10-7Z"/><circle cx="12" cy="12" r="3"/></g></symbol>
-<symbol id="ic-3d" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"><path d="M12 3l8 4.5v9L12 21l-8-4.5v-9L12 3ZM12 3v18M4 7.5l8 4.5 8-4.5"/></g></symbol>
-<symbol id="ic-battery" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"><rect x="3" y="8" width="16" height="8" rx="1"/><path d="M21 11v2M7 11v2M11 11v2"/></g></symbol>
-<symbol id="ic-stack" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"><path d="M12 3l9 5-9 5-9-5 9-5ZM3 13l9 5 9-5M3 17l9 5 9-5"/></g></symbol>
-<symbol id="ic-doc" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"><path d="M6 3h8l4 4v14H6V3ZM14 3v4h4"/></g></symbol>
-<symbol id="ic-swap" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 8h13l-3-3M20 16H7l3 3"/></g></symbol>
-<symbol id="ic-chat" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"><path d="M4 5h16v11H8l-4 4V5Z"/><path d="M8 9h8M8 12h5"/></g></symbol>
-<symbol id="ic-clock" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></g></symbol>
-</defs></svg>
-
-<div class="wrap">
-<nav><a href="#w">Wörter</a><a href="#s">Sätze</a><a href="#c">Chat</a><a href="#t">Text</a><a href="#b">Prüfung</a><a href="#q">Quiz</a></nav>
-<header>
-<div class="term">
-<div class="bar"><i style="background:#ff5f57"></i><i style="background:#febc2e"></i><i style="background:#28c840"></i><span class="t">~/wortschatz/thema_17</span></div>
-<div class="body">
-<span class="kick"><svg><use href="#ic-chip"/></svg>load thema 17</span>
-<h1><span class="a">Digital.</span><br><span class="b">&amp; Technik</span></h1>
-<div class="sub">Digitalization and technology: devices, AI, automation</div>
-<div class="cmd"><span class="c">&gt;</span> 45 Wörter + 22 Wendungen <span class="blink">█</span></div>
-</div>
-</div>
-<div class="tags"><span class="tag on">B1</span><span class="tag on">B2</span><span class="tag on">C1</span><span class="tag">45 Wörter</span><span class="tag">22 Wendungen</span><span class="tag t">+ Prüfung</span></div>
+<body class="lx" data-city="hamburg" data-type="lexik" data-design="l-211">
+<!-- Собрано pnpm build l-211. Руками не править: содержание в lessons/l-211/lesson.json, оформление в media/. -->
+<header class="lx-app">
+  <span class="lx-app__logo"><span class="lx-app__ico"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="m5 8 6 6" /> <path d="m4 14 6-6 2-3" /> <path d="M2 5h12" /> <path d="M7 2h1" /> <path d="m22 22-5-10-5 10" /> <path d="M14 18h6" /> </svg></span></span>
+  <div class="lx-app__t"><b>Stellas · B2</b><small lang="de">Digitalisierung &amp; Technik</small></div>
+  
+  <div class="lx-app__prog" title="Lesson sections done"><svg class="lx-ring lx-app__ring" viewBox="0 0 36 36" aria-hidden="true"><circle class="lx-ring__bg" cx="18" cy="18" r="15.9155"/><circle class="lx-ring__fg" cx="18" cy="18" r="15.9155" pathLength="100" stroke-dasharray="0 100"/><text x="18" y="21" text-anchor="middle">0%</text></svg></div>
 </header>
-<p class="intro">Technology is a very current topic for essays and discussions: AI, automation, a society going digital, pros and risks. <b>45 words + 22 phrases</b>, a dialogue, a text with translation, and an expanded <b>Prüfungs-Booster</b>: Redemittel, word formation, collocations, pairs, and grammar (Konjunktiv II for unreal situations).</p>
-<div class="leg"><span><i class="sw" style="background:var(--der)"></i><span class="art der">der</span></span><span><i class="sw" style="background:var(--die)"></i><span class="art die">die</span></span><span><i class="sw" style="background:var(--das)"></i><span class="art das">das</span></span></div>
+<main>
+  <section data-section="intro" data-words="37" class="lx-hero">
+      <div class="lx-scene" aria-hidden="true" data-ui><div class="dg-stage">
+  <svg class="dg-rings" viewBox="0 0 600 600" focusable="false"><circle cx="300" cy="300" r="180"/><circle cx="300" cy="300" r="240"/><circle cx="300" cy="300" r="298"/></svg>
+  <svg class="dg-paper" viewBox="0 0 140 180" focusable="false"><g class="dg-px"><rect x="0" y="0" width="20.4" height="20.4" fill="#fff"/><rect x="12" y="6" width="8" height="7" fill="#0A0B0F"/></g><g class="dg-px"><rect x="20" y="0" width="20.4" height="20.4" fill="#fff"/><rect x="20" y="6" width="20" height="7" fill="#0A0B0F"/></g><g class="dg-px"><rect x="40" y="0" width="20.4" height="20.4" fill="#fff"/><rect x="40" y="6" width="20" height="7" fill="#0A0B0F"/></g><g class="dg-px"><rect x="60" y="0" width="20.4" height="20.4" fill="#fff"/><rect x="60" y="6" width="20" height="7" fill="#0A0B0F"/></g><g class="dg-px"><rect x="80" y="0" width="20.4" height="20.4" fill="#fff"/><rect x="80" y="6" width="2" height="7" fill="#0A0B0F"/></g><g class="dg-px"><rect x="100" y="0" width="20.4" height="20.4" fill="#fff"/></g><g class="dg-px"><rect x="120" y="0" width="20.4" height="20.4" fill="#fff"/></g><g class="dg-px"><rect x="0" y="20" width="20.4" height="20.4" fill="#fff"/><rect x="12" y="27" width="8" height="4" fill="#0A0B0F"/></g><g class="dg-px"><rect x="20" y="20" width="20.4" height="20.4" fill="#fff"/><rect x="20" y="27" width="20" height="4" fill="#0A0B0F"/></g><g class="dg-px"><rect x="40" y="20" width="20.4" height="20.4" fill="#fff"/><rect x="40" y="27" width="18" height="4" fill="#0A0B0F"/></g><g class="dg-px"><rect x="60" y="20" width="20.4" height="20.4" fill="#fff"/></g><g class="dg-px"><rect x="80" y="20" width="20.4" height="20.4" fill="#fff"/></g><g class="dg-px"><rect x="100" y="20" width="20.4" height="20.4" fill="#fff"/></g><g class="dg-px"><rect x="120" y="20" width="20.4" height="20.4" fill="#fff"/></g><g class="dg-px"><rect x="0" y="40" width="20.4" height="20.4" fill="#fff"/><rect x="12" y="47" width="8" height="3" fill="#B9C3D6"/></g><g class="dg-px"><rect x="20" y="40" width="20.4" height="20.4" fill="#fff"/><rect x="20" y="47" width="20" height="3" fill="#B9C3D6"/></g><g class="dg-px"><rect x="40" y="40" width="20.4" height="20.4" fill="#fff"/><rect x="40" y="47" width="20" height="3" fill="#B9C3D6"/></g><g class="dg-px"><rect x="60" y="40" width="20.4" height="20.4" fill="#fff"/><rect x="60" y="47" width="20" height="3" fill="#B9C3D6"/></g><g class="dg-px"><rect x="80" y="40" width="20.4" height="20.4" fill="#fff"/><rect x="80" y="47" width="20" height="3" fill="#B9C3D6"/></g><g class="dg-px"><rect x="100" y="40" width="20.4" height="20.4" fill="#fff"/><rect x="100" y="47" width="20" height="3" fill="#B9C3D6"/></g><g class="dg-px"><rect x="120" y="40" width="20.4" height="20.4" fill="#fff"/><rect x="120" y="47" width="8" height="3" fill="#B9C3D6"/></g><g class="dg-px"><rect x="0" y="60" width="20.4" height="20.4" fill="#fff"/><rect x="12" y="67" width="8" height="3" fill="#B9C3D6"/></g><g class="dg-px"><rect x="20" y="60" width="20.4" height="20.4" fill="#fff"/><rect x="20" y="67" width="20" height="3" fill="#B9C3D6"/></g><g class="dg-px"><rect x="40" y="60" width="20.4" height="20.4" fill="#fff"/><rect x="40" y="67" width="20" height="3" fill="#B9C3D6"/></g><g class="dg-px"><rect x="60" y="60" width="20.4" height="20.4" fill="#fff"/><rect x="60" y="67" width="20" height="3" fill="#B9C3D6"/></g><g class="dg-px"><rect x="80" y="60" width="20.4" height="20.4" fill="#fff"/><rect x="80" y="67" width="20" height="3" fill="#B9C3D6"/></g><g class="dg-px"><rect x="100" y="60" width="20.4" height="20.4" fill="#fff"/><rect x="100" y="67" width="20" height="3" fill="#B9C3D6"/></g><g class="dg-px"><rect x="120" y="60" width="20.4" height="20.4" fill="#fff"/><rect x="120" y="67" width="8" height="3" fill="#B9C3D6"/></g><g class="dg-px"><rect x="0" y="80" width="20.4" height="20.4" fill="#fff"/><rect x="12" y="85" width="8" height="9" fill="#0A6CFF"/></g><g class="dg-px"><rect x="20" y="80" width="20.4" height="20.4" fill="#fff"/><rect x="20" y="85" width="20" height="9" fill="#0A6CFF"/></g><g class="dg-px"><rect x="40" y="80" width="20.4" height="20.4" fill="#fff"/><rect x="40" y="85" width="20" height="9" fill="#0A6CFF"/></g><g class="dg-px"><rect x="60" y="80" width="20.4" height="20.4" fill="#fff"/><rect x="60" y="85" width="12" height="9" fill="#0A6CFF"/><rect x="78" y="85" width="2" height="9" fill="#D9E1EF"/></g><g class="dg-px"><rect x="80" y="80" width="20.4" height="20.4" fill="#fff"/><rect x="80" y="85" width="20" height="9" fill="#D9E1EF"/></g><g class="dg-px"><rect x="100" y="80" width="20.4" height="20.4" fill="#fff"/><rect x="100" y="85" width="20" height="9" fill="#D9E1EF"/></g><g class="dg-px"><rect x="120" y="80" width="20.4" height="20.4" fill="#fff"/><rect x="120" y="85" width="8" height="9" fill="#D9E1EF"/></g><g class="dg-px"><rect x="0" y="100" width="20.4" height="20.4" fill="#fff"/><rect x="12" y="105" width="8" height="9" fill="#0A6CFF"/></g><g class="dg-px"><rect x="20" y="100" width="20.4" height="20.4" fill="#fff"/><rect x="20" y="105" width="20" height="9" fill="#0A6CFF"/></g><g class="dg-px"><rect x="40" y="100" width="20.4" height="20.4" fill="#fff"/><rect x="40" y="105" width="20" height="9" fill="#0A6CFF"/></g><g class="dg-px"><rect x="60" y="100" width="20.4" height="20.4" fill="#fff"/><rect x="60" y="105" width="12" height="9" fill="#0A6CFF"/><rect x="78" y="105" width="2" height="9" fill="#D9E1EF"/></g><g class="dg-px"><rect x="80" y="100" width="20.4" height="20.4" fill="#fff"/><rect x="80" y="105" width="20" height="9" fill="#D9E1EF"/></g><g class="dg-px"><rect x="100" y="100" width="20.4" height="20.4" fill="#fff"/><rect x="100" y="105" width="20" height="9" fill="#D9E1EF"/></g><g class="dg-px"><rect x="120" y="100" width="20.4" height="20.4" fill="#fff"/><rect x="120" y="105" width="8" height="9" fill="#D9E1EF"/></g><g class="dg-px"><rect x="0" y="120" width="20.4" height="20.4" fill="#fff"/><rect x="12" y="127" width="8" height="3" fill="#B9C3D6"/></g><g class="dg-px"><rect x="20" y="120" width="20.4" height="20.4" fill="#fff"/><rect x="20" y="127" width="20" height="3" fill="#B9C3D6"/></g><g class="dg-px"><rect x="40" y="120" width="20.4" height="20.4" fill="#fff"/><rect x="40" y="127" width="20" height="3" fill="#B9C3D6"/></g><g class="dg-px"><rect x="60" y="120" width="20.4" height="20.4" fill="#fff"/><rect x="60" y="127" width="20" height="3" fill="#B9C3D6"/></g><g class="dg-px"><rect x="80" y="120" width="20.4" height="20.4" fill="#fff"/><rect x="80" y="127" width="20" height="3" fill="#B9C3D6"/></g><g class="dg-px"><rect x="100" y="120" width="20.4" height="20.4" fill="#fff"/><rect x="100" y="127" width="20" height="3" fill="#B9C3D6"/></g><g class="dg-px"><rect x="120" y="120" width="20.4" height="20.4" fill="#fff"/><rect x="120" y="127" width="8" height="3" fill="#B9C3D6"/></g><g class="dg-px"><rect x="0" y="140" width="20.4" height="20.4" fill="#fff"/><rect x="12" y="147" width="8" height="3" fill="#B9C3D6"/></g><g class="dg-px"><rect x="20" y="140" width="20.4" height="20.4" fill="#fff"/><rect x="20" y="147" width="20" height="3" fill="#B9C3D6"/></g><g class="dg-px"><rect x="40" y="140" width="20.4" height="20.4" fill="#fff"/><rect x="40" y="147" width="20" height="3" fill="#B9C3D6"/></g><g class="dg-px"><rect x="60" y="140" width="20.4" height="20.4" fill="#fff"/><rect x="60" y="147" width="20" height="3" fill="#B9C3D6"/></g><g class="dg-px"><rect x="80" y="140" width="20.4" height="20.4" fill="#fff"/><rect x="80" y="147" width="2" height="3" fill="#B9C3D6"/></g><g class="dg-px"><rect x="100" y="140" width="20.4" height="20.4" fill="#fff"/></g><g class="dg-px"><rect x="120" y="140" width="20.4" height="20.4" fill="#fff"/></g><g class="dg-px"><rect x="0" y="160" width="20.4" height="20.4" fill="#fff"/></g><g class="dg-px"><rect x="20" y="160" width="20.4" height="20.4" fill="#fff"/></g><g class="dg-px"><rect x="40" y="160" width="20.4" height="20.4" fill="#fff"/></g><g class="dg-px"><rect x="60" y="160" width="20.4" height="20.4" fill="#fff"/></g><g class="dg-px"><rect x="80" y="160" width="20.4" height="20.4" fill="#fff"/><rect x="84" y="167" width="16" height="3" fill="#D6247F"/></g><g class="dg-px"><rect x="100" y="160" width="20.4" height="20.4" fill="#fff"/><rect x="100" y="167" width="20" height="3" fill="#D6247F"/></g><g class="dg-px"><rect x="120" y="160" width="20.4" height="20.4" fill="#fff"/><rect x="120" y="167" width="4" height="3" fill="#D6247F"/></g></svg>
+  <div class="dg-hand"><img src="media/hand.webp" width="720" height="787" alt="" decoding="async" fetchpriority="high">
+    <div class="dg-app" lang="de" data-step="1"><p class="dg-bar"><span>09:41</span><svg viewBox="0 0 34 12" focusable="false"><path d="M1 11V8M5 11V6M9 11V4M13 11V1" stroke="currentColor" stroke-width="2.400"/><rect x="19" y="2" width="12" height="8" rx="2" fill="none" stroke="currentColor" stroke-width="1.500"/><rect x="21" y="4" width="6" height="4" fill="currentColor"/><path d="M33 5v2" stroke="currentColor" stroke-width="2"/></svg></p><b class="dg-t">Antrag</b><i class="dg-n">0 %</i><span class="dg-meter"><i></i></span><span class="dg-msg">wird übertragen</span></div>
+  </div>
+</div></div>
+      <h1 lang="de">Digitalisierung &amp; Technik</h1>
+      <p class="lx-hero__tr">Going digital</p>
+      <p class="lx-tag">B2 · <span lang="de">Hamburg</span> · vocabulary</p>
+      
+      <p class="lx-hero__intro">I needed one certificate. Online, five minutes, said the website. On the way I met an outage, a dead spot and somebody else's printer. Words for tech, change and risk. Plus how to say lässt sich instead of a long passive.</p>
+      <ul class="lx-stats" data-ui>
+        <li><b>26</b><span>words and phrases</span></li><li><b>3</b><span>dialogues</span></li><li><b>30</b><span>tasks</span></li><li><b>18</b><span>minutes</span></li>
+      </ul>
+      <p class="lx-gbar" data-ui aria-label="Word groups"><span class="lx-gbar__s" data-g="0" style="--w:9" title="Devices and networks: 9"></span><span class="lx-gbar__s" data-g="1" style="--w:10" title="Change: 10"></span><span class="lx-gbar__s" data-g="2" style="--w:7" title="Risks: 7"></span></p>
+  </section>
 
-<section id="w"><div class="sh"><span class="n">1</span><h2>Wortschatz</h2><span class="ln"></span></div><p class="ssub">45 Wörter · B1 → C1</p><div id="vocab"></div></section>
-<section id="s"><div class="sh"><span class="n">2</span><h2>Sätze &amp; Wendungen</h2><span class="ln"></span></div><p class="ssub">22 phrases about technology</p><div id="phr"></div></section>
+  <nav class="lx-tabs" data-scrollbar role="tablist" aria-label="Lesson sections">
+    <button type="button" class="lx-tab" role="tab" id="t-woerter" aria-controls="p-woerter" aria-selected="true" tabindex="0" data-tab="woerter"><span class="lx-tab__ico"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M12 5v16" /> <path d="M20.001 19A2 2 0 0022 17V5a2 2 0 00-1.999-2L16 3.002A5 5 0 0012 5a5 5 0 00-4-2H4a2 2 0 00-2 2v12a2 2 0 001.999 2H8a5 5 0 014 2 5 5 0 014-2z" /> </svg></span><b lang="de">Wörter</b><small>words</small><span class="lx-tab__ok" aria-hidden="true"></span></button>
+    <button type="button" class="lx-tab" role="tab" id="t-geschichte" aria-controls="p-geschichte" aria-selected="false" tabindex="-1" data-tab="geschichte"><span class="lx-tab__ico"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M15 12h-5" /> <path d="M15 8h-5" /> <path d="M19 17V5a2 2 0 0 0-2-2H4" /> <path d="M8 21h12a2 2 0 0 0 2-2v-1a1 1 0 0 0-1-1H11a1 1 0 0 0-1 1v1a2 2 0 1 1-4 0V5a2 2 0 1 0-4 0v2a1 1 0 0 0 1 1h3" /> </svg></span><b lang="de">Geschichte</b><small>story</small><span class="lx-tab__ok" aria-hidden="true"></span></button>
+    <button type="button" class="lx-tab" role="tab" id="t-dialoge" aria-controls="p-dialoge" aria-selected="false" tabindex="-1" data-tab="dialoge"><span class="lx-tab__ico"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M16 10a2 2 0 0 1-2 2H6.828a2 2 0 0 0-1.414.586l-2.202 2.202A.71.71 0 0 1 2 14.286V4a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z" /> <path d="M20 9a2 2 0 0 1 2 2v10.286a.71.71 0 0 1-1.212.502l-2.202-2.202A2 2 0 0 0 17.172 19H10a2 2 0 0 1-2-2v-1" /> </svg></span><b lang="de">Dialoge</b><small>dialogues</small><span class="lx-tab__ok" aria-hidden="true"></span></button>
+    <button type="button" class="lx-tab" role="tab" id="t-uebung" aria-controls="p-uebung" aria-selected="false" tabindex="-1" data-tab="uebung"><span class="lx-tab__ico"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M17.596 12.768a2 2 0 1 0 2.829-2.829l-1.768-1.767a2 2 0 0 0 2.828-2.829l-2.828-2.828a2 2 0 0 0-2.829 2.828l-1.767-1.768a2 2 0 1 0-2.829 2.829z" /> <path d="m2.5 21.5 1.4-1.4" /> <path d="m20.1 3.9 1.4-1.4" /> <path d="M5.343 21.485a2 2 0 1 0 2.829-2.828l1.767 1.768a2 2 0 1 0 2.829-2.829l-6.364-6.364a2 2 0 1 0-2.829 2.829l1.768 1.767a2 2 0 0 0-2.828 2.829z" /> <path d="m9.6 14.4 4.8-4.8" /> </svg></span><b lang="de">Übung</b><small>practice</small><span class="lx-tab__ok" aria-hidden="true"></span></button>
+    <button type="button" class="lx-tab" role="tab" id="t-quest" aria-controls="p-quest" aria-selected="false" tabindex="-1" data-tab="quest"><span class="lx-tab__ico"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <line x1="6" x2="10" y1="11" y2="11" /> <line x1="8" x2="8" y1="9" y2="13" /> <line x1="15" x2="15.01" y1="12" y2="12" /> <line x1="18" x2="18.01" y1="10" y2="10" /> <path d="M17.32 5H6.68a4 4 0 0 0-3.978 3.59c-.006.052-.01.101-.017.152C2.604 9.416 2 14.456 2 16a3 3 0 0 0 3 3c1 0 1.5-.5 2-1l1.414-1.414A2 2 0 0 1 9.828 16h4.344a2 2 0 0 1 1.414.586L17 18c.5.5 1 1 2 1a3 3 0 0 0 3-3c0-1.545-.604-6.584-.685-7.258-.007-.05-.011-.1-.017-.151A4 4 0 0 0 17.32 5z" /> </svg></span><b lang="de">Quest</b><small>quest</small><span class="lx-tab__ok" aria-hidden="true"></span></button>
+    <button type="button" class="lx-tab" role="tab" id="t-test" aria-controls="p-test" aria-selected="false" tabindex="-1" data-tab="test"><span class="lx-tab__ico"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M21.801 10A10 10 0 1 1 17 3.335" /> <path d="m9 11 3 3L22 4" /> </svg></span><b lang="de">Test</b><small>test</small><span class="lx-tab__ok" aria-hidden="true"></span></button>
+    <button type="button" class="lx-tab" role="tab" id="t-merkzettel" aria-controls="p-merkzettel" aria-selected="false" tabindex="-1" data-tab="merkzettel"><span class="lx-tab__ico"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M13.4 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-7.4" /> <path d="M2 6h4" /> <path d="M2 10h4" /> <path d="M2 14h4" /> <path d="M2 18h4" /> <path d="M21.378 5.626a1 1 0 1 0-3.004-3.004l-5.01 5.012a2 2 0 0 0-.506.854l-.837 2.87a.5.5 0 0 0 .62.62l2.87-.837a2 2 0 0 0 .854-.506z" /> </svg></span><b lang="de">Merkzettel</b><small>summary</small><span class="lx-tab__ok" aria-hidden="true"></span></button>
+    <span class="lx-tabs__line" aria-hidden="true"></span>
+  </nav>
 
-<section id="c"><div class="sh"><span class="n">3</span><h2>Chat-Dialog</h2><span class="ln"></span></div><p class="ssub">Ria and Finn on artificial intelligence</p>
-<div class="chat"><div class="top">Ria &amp; Finn · KI im Alltag</div><div class="body">
-<div class="msg l"><span class="who">Ria</span>Hast du gesehen, was die neue <b>künstliche Intelligenz</b> alles kann? Sie schreibt komplette Texte!</div>
-<div class="msg r"><span class="who">Finn</span>Wahnsinn. Die <b>Digitalisierung</b> geht so schnell. Bald übernehmen <b>Algorithmen</b> noch mehr <b>Aufgaben</b>.</div>
-<div class="msg l"><span class="who">Ria</span>Einerseits praktisch, andererseits beängstigend. Viele <b>Arbeitsplätze</b> könnten durch <b>Automatisierung</b> wegfallen.</div>
-<div class="msg r"><span class="who">Finn</span>Stimmt. Aber es entstehen auch neue Berufe. Man muss eben <b>digitale Kompetenzen</b> entwickeln.</div>
-<div class="msg l"><span class="who">Ria</span>Genau. Wenn ich programmieren <b>könnte</b>, <b>hätte</b> ich bessere Chancen. Ich sollte das mal lernen.</div>
-<div class="msg r"><span class="who">Finn</span>Würde ich auch empfehlen. Aber denk an den <b>Datenschutz</b> – diese Systeme sammeln enorme <b>Datenmengen</b>.</div>
-<div class="msg l"><span class="who">Ria</span>Klar, das ist die Kehrseite. Trotzdem will ich nicht auf mein <b>Smart Home</b> verzichten 😄</div>
-<div class="msg r"><span class="who">Finn</span>Verstehe ich. Technik ist eben Fluch und Segen zugleich. Wichtig ist, sie sinnvoll zu <b>nutzen</b>.</div>
-</div></div></section>
+  <section data-section="woerter" data-words="487" id="p-woerter" class="lx-panel" role="tabpanel" aria-labelledby="t-woerter">
+      <div class="lx-ph">
+        <h2>Vocabulary</h2>
+        <p class="lx-kicker"><span class="lx-kicker__ico"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M12 5v16" /> <path d="M20.001 19A2 2 0 0022 17V5a2 2 0 00-1.999-2L16 3.002A5 5 0 0012 5a5 5 0 00-4-2H4a2 2 0 00-2 2v12a2 2 0 001.999 2H8a5 5 0 014 2 5 5 0 014-2z" /> </svg></span><span lang="de">Wörter</span></p>
+        <p class="lx-hint">Tap a card: it flips over and shows the forms and examples.</p>
+        <div class="lx-tools" data-ui><button type="button" class="lx-chip" data-filter="all" aria-pressed="true">All words</button><button type="button" class="lx-chip" data-filter="0" aria-pressed="false">Devices and networks</button><button type="button" class="lx-chip" data-filter="1" aria-pressed="false">Change</button><button type="button" class="lx-chip" data-filter="2" aria-pressed="false">Risks</button><input type="search" class="lx-search" placeholder="Search for a word or translation" aria-label="Search for a word or translation" autocomplete="off" spellcheck="false"></div>
+        <div class="lx-learn" data-ui><svg class="lx-ring lx-learn__ring" viewBox="0 0 36 36" aria-hidden="true"><circle class="lx-ring__bg" cx="18" cy="18" r="15.9155"/><circle class="lx-ring__fg" cx="18" cy="18" r="15.9155" pathLength="100" stroke-dasharray="0 100"/><text x="18" y="21" text-anchor="middle">0</text></svg><p>Learned <b data-known>0</b> of <b>26</b></p><label class="lx-switch"><input type="checkbox" data-hide-ru> Hide translation</label></div>
+      </div>
+      <p class="lx-empty" data-ui hidden>Nothing found</p>
+      <h3 class="lx-group" data-g="0"><span class="lx-group__ico"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M12 20v2" /> <path d="M12 2v2" /> <path d="M17 20v2" /> <path d="M17 2v2" /> <path d="M2 12h2" /> <path d="M2 17h2" /> <path d="M2 7h2" /> <path d="M20 12h2" /> <path d="M20 17h2" /> <path d="M20 7h2" /> <path d="M7 20v2" /> <path d="M7 2v2" /> <rect x="4" y="4" width="16" height="16" rx="2" /> <rect x="8" y="8" width="8" height="8" rx="1" /> </svg></span><span>Devices and networks</span></h3>
+      <div class="lx-cards" data-g="0">
+        <article class="lx-card" data-word="die KI" data-g="0" tabindex="0">
+          <div class="lx-card__face">
+            <div class="lx-card__top"><span class="lx-ico"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M12 8V4H8" /> <rect width="16" height="12" x="4" y="8" rx="2" /> <path d="M2 14h2" /> <path d="M20 14h2" /> <path d="M15 13v2" /> <path d="M9 13v2" /> </svg></span><div class="lx-card__w"><b class="lx-card__tr" lang="de"><i class="lx-art lx-art--die">die</i> KI</b><span class="lx-card__ru">artificial intelligence</span></div><button type="button" class="lx-say" data-say="die KI" aria-label="Listen: die KI" data-ui><span class="lx-say__ico"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M11 4.702a.705.705 0 0 0-1.203-.498L6.413 7.587A1.4 1.4 0 0 1 5.416 8H3a1 1 0 0 0-1 1v6a1 1 0 0 0 1 1h2.416a1.4 1.4 0 0 1 .997.413l3.383 3.384A.705.705 0 0 0 11 19.298z" /> <path d="M16 9a5 5 0 0 1 0 6" /> <path d="M19.364 18.364a9 9 0 0 0 0-12.728" /> </svg></span></button></div>
+            <p class="lx-card__sub" data-ui><span>singular only</span></p>
+            <p class="lx-card__tags" data-ui><span class="lx-card__pos">noun</span></p>
+          </div>
+          <div class="lx-card__back">
+            
+            <dl class="lx-card__forms" data-ui><div><dt>goes with</dt><dd lang="de">der Einsatz von KI</dd></div></dl>
+            <div class="lx-ex"><p class="lx-ex__tr" lang="de"><a-say>Die KI übersetzt schnell, versteht aber Hennings Witze nicht.</a-say></p><p class="lx-ex__ru">AI translates fast but doesn't get Henning's jokes.</p></div>
+            <div class="lx-ex"><p class="lx-ex__tr" lang="de"><a-say>Der Einsatz von KI verändert auch unsere Buchhaltung.</a-say></p><p class="lx-ex__ru">The use of AI is changing our accounting too.</p></div>
+            <p class="lx-card__note">In full: die künstliche Intelligenz. Spelled out: kah-EE.</p>
+          </div>
+          <div class="lx-card__acts" data-ui><button type="button" class="lx-card__flip" aria-expanded="false">Examples</button><button type="button" class="lx-card__know" aria-pressed="false">Got it</button></div>
+        </article>
+        <article class="lx-card" data-word="die Anwendung" data-g="0" tabindex="0">
+          <div class="lx-card__face">
+            <div class="lx-card__top"><span class="lx-ico"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <rect x="2" y="4" width="20" height="16" rx="2" /> <path d="M10 4v4" /> <path d="M2 8h20" /> <path d="M6 4v4" /> </svg></span><div class="lx-card__w"><b class="lx-card__tr" lang="de"><i class="lx-art lx-art--die">die</i> Anwendung</b><span class="lx-card__ru">application</span></div><button type="button" class="lx-say" data-say="die Anwendung" aria-label="Listen: die Anwendung" data-ui><span class="lx-say__ico"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M11 4.702a.705.705 0 0 0-1.203-.498L6.413 7.587A1.4 1.4 0 0 1 5.416 8H3a1 1 0 0 0-1 1v6a1 1 0 0 0 1 1h2.416a1.4 1.4 0 0 1 .997.413l3.383 3.384A.705.705 0 0 0 11 19.298z" /> <path d="M16 9a5 5 0 0 1 0 6" /> <path d="M19.364 18.364a9 9 0 0 0 0-12.728" /> </svg></span></button></div>
+            <p class="lx-card__sub" data-ui><span>pl.</span> <b lang="de">die Anwendungen</b></p>
+            <p class="lx-card__tags" data-ui><span class="lx-card__pos">noun</span></p>
+          </div>
+          <div class="lx-card__back">
+            
+            <dl class="lx-card__forms" data-ui><div><dt>goes with</dt><dd lang="de">eine Anwendung installieren</dd></div></dl>
+            <div class="lx-ex"><p class="lx-ex__tr" lang="de"><a-say>Die Anwendung fragt mich jede Woche nach einem neuen Passwort.</a-say></p><p class="lx-ex__ru">The application asks me for a new password every week.</p></div>
+            <div class="lx-ex"><p class="lx-ex__tr" lang="de"><a-say>Bitte schließen Sie alle Anwendungen und starten Sie neu.</a-say></p><p class="lx-ex__ru">Please close all applications and restart.</p></div>
+            <p class="lx-card__note">Not just software: die Anwendung einer Regel is the use of a rule.</p>
+          </div>
+          <div class="lx-card__acts" data-ui><button type="button" class="lx-card__flip" aria-expanded="false">Examples</button><button type="button" class="lx-card__know" aria-pressed="false">Got it</button></div>
+        </article>
+        <article class="lx-card" data-word="der Speicherplatz" data-g="0" tabindex="0">
+          <div class="lx-card__face">
+            <div class="lx-card__top"><span class="lx-ico"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M10 16h.01" /> <path d="M2.212 11.577a2 2 0 0 0-.212.896V18a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-5.527a2 2 0 0 0-.212-.896L18.55 5.11A2 2 0 0 0 16.76 4H7.24a2 2 0 0 0-1.79 1.11z" /> <path d="M21.946 12.013H2.054" /> <path d="M6 16h.01" /> </svg></span><div class="lx-card__w"><b class="lx-card__tr" lang="de"><i class="lx-art lx-art--der">der</i> Speicherplatz</b><span class="lx-card__ru">storage space</span></div><button type="button" class="lx-say" data-say="der Speicherplatz" aria-label="Listen: der Speicherplatz" data-ui><span class="lx-say__ico"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M11 4.702a.705.705 0 0 0-1.203-.498L6.413 7.587A1.4 1.4 0 0 1 5.416 8H3a1 1 0 0 0-1 1v6a1 1 0 0 0 1 1h2.416a1.4 1.4 0 0 1 .997.413l3.383 3.384A.705.705 0 0 0 11 19.298z" /> <path d="M16 9a5 5 0 0 1 0 6" /> <path d="M19.364 18.364a9 9 0 0 0 0-12.728" /> </svg></span></button></div>
+            <p class="lx-card__sub" data-ui><span>singular only</span></p>
+            <p class="lx-card__tags" data-ui><span class="lx-card__pos">noun</span></p>
+          </div>
+          <div class="lx-card__back">
+            
+            <dl class="lx-card__forms" data-ui><div><dt>goes with</dt><dd lang="de">keinen Speicherplatz mehr haben</dd></div></dl>
+            <div class="lx-ex"><p class="lx-ex__tr" lang="de"><a-say>Dein Video braucht mehr Speicherplatz als mein ganzes Studium.</a-say></p><p class="lx-ex__ru">Your video takes up more storage than my entire degree.</p></div>
+            <div class="lx-ex"><p class="lx-ex__tr" lang="de"><a-say>Mir fehlt der Speicherplatz für noch ein Foto vom Fähranleger.</a-say></p><p class="lx-ex__ru">I don't have the storage for one more photo of the ferry dock.</p></div>
+            <p class="lx-card__note">der Speicher is both memory and warehouse. Hence Speicherstadt, the warehouse district.</p>
+          </div>
+          <div class="lx-card__acts" data-ui><button type="button" class="lx-card__flip" aria-expanded="false">Examples</button><button type="button" class="lx-card__know" aria-pressed="false">Got it</button></div>
+        </article>
+        <article class="lx-card" data-word="das Funkloch" data-g="0" tabindex="0">
+          <div class="lx-card__face">
+            <div class="lx-card__top"><span class="lx-ico"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M12 20h.01" /> <path d="M8.5 16.429a5 5 0 0 1 7 0" /> <path d="M5 12.859a10 10 0 0 1 5.17-2.69" /> <path d="M19 12.859a10 10 0 0 0-2.007-1.523" /> <path d="M2 8.82a15 15 0 0 1 4.177-2.643" /> <path d="M22 8.82a15 15 0 0 0-11.288-3.764" /> <path d="m2 2 20 20" /> </svg></span><div class="lx-card__w"><b class="lx-card__tr" lang="de"><i class="lx-art lx-art--das">das</i> Funkloch</b><span class="lx-card__ru">dead spot</span></div><button type="button" class="lx-say" data-say="das Funkloch" aria-label="Listen: das Funkloch" data-ui><span class="lx-say__ico"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M11 4.702a.705.705 0 0 0-1.203-.498L6.413 7.587A1.4 1.4 0 0 1 5.416 8H3a1 1 0 0 0-1 1v6a1 1 0 0 0 1 1h2.416a1.4 1.4 0 0 1 .997.413l3.383 3.384A.705.705 0 0 0 11 19.298z" /> <path d="M16 9a5 5 0 0 1 0 6" /> <path d="M19.364 18.364a9 9 0 0 0 0-12.728" /> </svg></span></button></div>
+            <p class="lx-card__sub" data-ui><span>pl.</span> <b lang="de">die Funklöcher</b></p>
+            <p class="lx-card__tags" data-ui><span class="lx-card__pos">noun</span></p>
+          </div>
+          <div class="lx-card__back">
+            
+            <dl class="lx-card__forms" data-ui><div><dt>goes with</dt><dd lang="de">in einem Funkloch sein</dd></div></dl>
+            <div class="lx-ex"><p class="lx-ex__tr" lang="de"><a-say>Hinter dem Deich ist ein Funkloch, danach geht es wieder.</a-say></p><p class="lx-ex__ru">There's a dead spot behind the dike, after that it's fine again.</p></div>
+            <div class="lx-ex"><p class="lx-ex__tr" lang="de"><a-say>Ich war im Funkloch und habe deine drei Nachrichten nicht gesehen.</a-say></p><p class="lx-ex__ru">I was in a dead spot and didn't see your three messages.</p></div>
+            <p class="lx-card__note">der Funk is radio, das Loch is a hole. A radio hole.</p>
+          </div>
+          <div class="lx-card__acts" data-ui><button type="button" class="lx-card__flip" aria-expanded="false">Examples</button><button type="button" class="lx-card__know" aria-pressed="false">Got it</button></div>
+        </article>
+        <article class="lx-card" data-word="die Störung" data-g="0" tabindex="0">
+          <div class="lx-card__face">
+            <div class="lx-card__top"><span class="lx-ico"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3" /> <path d="M12 9v4" /> <path d="M12 17h.01" /> </svg></span><div class="lx-card__w"><b class="lx-card__tr" lang="de"><i class="lx-art lx-art--die">die</i> Störung</b><span class="lx-card__ru">outage</span></div><button type="button" class="lx-say" data-say="die Störung" aria-label="Listen: die Störung" data-ui><span class="lx-say__ico"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M11 4.702a.705.705 0 0 0-1.203-.498L6.413 7.587A1.4 1.4 0 0 1 5.416 8H3a1 1 0 0 0-1 1v6a1 1 0 0 0 1 1h2.416a1.4 1.4 0 0 1 .997.413l3.383 3.384A.705.705 0 0 0 11 19.298z" /> <path d="M16 9a5 5 0 0 1 0 6" /> <path d="M19.364 18.364a9 9 0 0 0 0-12.728" /> </svg></span></button></div>
+            <p class="lx-card__sub" data-ui><span>pl.</span> <b lang="de">die Störungen</b></p>
+            <p class="lx-card__tags" data-ui><span class="lx-card__pos">noun</span></p>
+          </div>
+          <div class="lx-card__back">
+            
+            <dl class="lx-card__forms" data-ui><div><dt>goes with</dt><dd lang="de">eine Störung melden</dd></div></dl>
+            <div class="lx-ex"><p class="lx-ex__tr" lang="de"><a-say>Wegen einer Störung bleiben die Schalter heute geschlossen.</a-say></p><p class="lx-ex__ru">Because of an outage, the counters stay closed today.</p></div>
+            <div class="lx-ex"><p class="lx-ex__tr" lang="de"><a-say>Haben Sie die Störung schon der Hausverwaltung gemeldet?</a-say></p><p class="lx-ex__ru">Have you already reported the outage to the building management?</p></div>
+            
+          </div>
+          <div class="lx-card__acts" data-ui><button type="button" class="lx-card__flip" aria-expanded="false">Examples</button><button type="button" class="lx-card__know" aria-pressed="false">Got it</button></div>
+        </article>
+        <article class="lx-card" data-word="ausfallen" data-g="0" tabindex="0">
+          <div class="lx-card__face">
+            <div class="lx-card__top"><span class="lx-ico"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M18.36 6.64A9 9 0 0 1 20.77 15" /> <path d="M6.16 6.16a9 9 0 1 0 12.68 12.68" /> <path d="M12 2v4" /> <path d="m2 2 20 20" /> </svg></span><div class="lx-card__w"><b class="lx-card__tr" lang="de">ausfallen</b><span class="lx-card__ru">to go down, to fail</span></div><button type="button" class="lx-say" data-say="ausfallen" aria-label="Listen: ausfallen" data-ui><span class="lx-say__ico"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M11 4.702a.705.705 0 0 0-1.203-.498L6.413 7.587A1.4 1.4 0 0 1 5.416 8H3a1 1 0 0 0-1 1v6a1 1 0 0 0 1 1h2.416a1.4 1.4 0 0 1 .997.413l3.383 3.384A.705.705 0 0 0 11 19.298z" /> <path d="M16 9a5 5 0 0 1 0 6" /> <path d="M19.364 18.364a9 9 0 0 0 0-12.728" /> </svg></span></button></div>
+            <p class="lx-card__sub" data-ui><b lang="de">er fällt aus, ist ausgefallen</b></p>
+            <p class="lx-card__tags" data-ui><span class="lx-card__pos">verb</span></p>
+          </div>
+          <div class="lx-card__back">
+            
+            <dl class="lx-card__forms" data-ui><div><dt>er, sie, es</dt><dd lang="de">fällt aus</dd></div><div><dt>Präteritum</dt><dd lang="de">fiel aus</dd></div><div><dt>Perfekt</dt><dd lang="de">ist ausgefallen</dd></div><div><dt>pattern</dt><dd lang="de">Das Netz fällt aus.</dd></div></dl>
+            <div class="lx-ex"><p class="lx-ex__tr" lang="de"><a-say>Als das Netz ausfiel, holte Marek den Taschenrechner heraus.</a-say></p><p class="lx-ex__ru">When the network went down, Marek got out his calculator.</p></div>
+            <div class="lx-ex"><p class="lx-ex__tr" lang="de"><a-say>Die Heizung ist zweimal ausgefallen, die App hat nichts gemerkt.</a-say></p><p class="lx-ex__ru">The heating failed twice and the app didn't notice a thing.</p></div>
+            
+          </div>
+          <div class="lx-card__acts" data-ui><button type="button" class="lx-card__flip" aria-expanded="false">Examples</button><button type="button" class="lx-card__know" aria-pressed="false">Got it</button></div>
+        </article>
+        <article class="lx-card" data-word="übertragen" data-g="0" tabindex="0">
+          <div class="lx-card__face">
+            <div class="lx-card__top"><span class="lx-ico"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="m16 3 4 4-4 4" /> <path d="M20 7H4" /> <path d="m8 21-4-4 4-4" /> <path d="M4 17h16" /> </svg></span><div class="lx-card__w"><b class="lx-card__tr" lang="de">übertragen</b><span class="lx-card__ru">to transfer</span></div><button type="button" class="lx-say" data-say="übertragen" aria-label="Listen: übertragen" data-ui><span class="lx-say__ico"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M11 4.702a.705.705 0 0 0-1.203-.498L6.413 7.587A1.4 1.4 0 0 1 5.416 8H3a1 1 0 0 0-1 1v6a1 1 0 0 0 1 1h2.416a1.4 1.4 0 0 1 .997.413l3.383 3.384A.705.705 0 0 0 11 19.298z" /> <path d="M16 9a5 5 0 0 1 0 6" /> <path d="M19.364 18.364a9 9 0 0 0 0-12.728" /> </svg></span></button></div>
+            <p class="lx-card__sub" data-ui><b lang="de">er überträgt, hat übertragen</b></p>
+            <p class="lx-card__tags" data-ui><span class="lx-card__pos">verb</span></p>
+          </div>
+          <div class="lx-card__back">
+            
+            <dl class="lx-card__forms" data-ui><div><dt>er, sie, es</dt><dd lang="de">überträgt</dd></div><div><dt>Präteritum</dt><dd lang="de">übertrug</dd></div><div><dt>Perfekt</dt><dd lang="de">hat übertragen</dd></div><div><dt>pattern</dt><dd lang="de">Daten (Akk.) auf ein Gerät (Akk.) übertragen</dd></div></dl>
+            <div class="lx-ex"><p class="lx-ex__tr" lang="de"><a-say>Die Maße werden direkt an die Maschine übertragen.</a-say></p><p class="lx-ex__ru">The measurements are sent straight to the machine.</p></div>
+            <div class="lx-ex"><p class="lx-ex__tr" lang="de"><a-say>Ich habe alle Fotos vom Handy auf den Laptop übertragen.</a-say></p><p class="lx-ex__ru">I transferred all the photos from my phone to the laptop.</p></div>
+            <p class="lx-card__note">The prefix stays put: ich übertrage, and the participle has no ge-.</p>
+          </div>
+          <div class="lx-card__acts" data-ui><button type="button" class="lx-card__flip" aria-expanded="false">Examples</button><button type="button" class="lx-card__know" aria-pressed="false">Got it</button></div>
+        </article>
+        <article class="lx-card" data-passive data-word="die Schnittstelle" data-g="0" tabindex="0">
+          <div class="lx-card__face">
+            <div class="lx-card__top"><span class="lx-ico"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M17 19a1 1 0 0 1-1-1v-2a2 2 0 0 1 2-2h2a2 2 0 0 1 2 2v2a1 1 0 0 1-1 1z" /> <path d="M17 21v-2" /> <path d="M19 14V6.5a1 1 0 0 0-7 0v11a1 1 0 0 1-7 0V10" /> <path d="M21 21v-2" /> <path d="M3 5V3" /> <path d="M4 10a2 2 0 0 1-2-2V6a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v2a2 2 0 0 1-2 2z" /> <path d="M7 5V3" /> </svg></span><div class="lx-card__w"><b class="lx-card__tr" lang="de"><i class="lx-art lx-art--die">die</i> Schnittstelle</b><span class="lx-card__ru">interface</span></div><button type="button" class="lx-say" data-say="die Schnittstelle" aria-label="Listen: die Schnittstelle" data-ui><span class="lx-say__ico"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M11 4.702a.705.705 0 0 0-1.203-.498L6.413 7.587A1.4 1.4 0 0 1 5.416 8H3a1 1 0 0 0-1 1v6a1 1 0 0 0 1 1h2.416a1.4 1.4 0 0 1 .997.413l3.383 3.384A.705.705 0 0 0 11 19.298z" /> <path d="M16 9a5 5 0 0 1 0 6" /> <path d="M19.364 18.364a9 9 0 0 0 0-12.728" /> </svg></span></button></div>
+            <p class="lx-card__sub" data-ui><span>pl.</span> <b lang="de">die Schnittstellen</b></p>
+            <p class="lx-card__tags" data-ui><span class="lx-card__pos">noun</span><span class="lx-card__pos lx-card__pos--passive">just recognize</span></p>
+          </div>
+          <div class="lx-card__back">
+            
+            <dl class="lx-card__forms" data-ui><div><dt>goes with</dt><dd lang="de">die Schnittstelle zwischen zwei Systemen</dd></div></dl>
+            <div class="lx-ex"><p class="lx-ex__tr" lang="de"><a-say>Zwischen den beiden Programmen fehlt eine Schnittstelle, also tippe ich alles ab.</a-say></p><p class="lx-ex__ru">There's no interface between the two programs, so I retype everything.</p></div>
+            <div class="lx-ex"><p class="lx-ex__tr" lang="de"><a-say>Svea arbeitet an der Schnittstelle zwischen Technik und Verwaltung.</a-say></p><p class="lx-ex__ru">Svea works where technology meets administration.</p></div>
+            
+          </div>
+          <div class="lx-card__acts" data-ui><button type="button" class="lx-card__flip" aria-expanded="false">Examples</button><button type="button" class="lx-card__know" aria-pressed="false">Got it</button></div>
+        </article>
+        <article class="lx-card" data-passive data-word="der Netzausbau" data-g="0" tabindex="0">
+          <div class="lx-card__face">
+            <div class="lx-card__top"><span class="lx-ico"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M4.9 16.1C1 12.2 1 5.8 4.9 1.9" /> <path d="M7.8 4.7a6.14 6.14 0 0 0-.8 7.5" /> <circle cx="12" cy="9" r="2" /> <path d="M16.2 4.8c2 2 2.26 5.11.8 7.47" /> <path d="M19.1 1.9a9.96 9.96 0 0 1 0 14.1" /> <path d="M9.5 18h5" /> <path d="m8 22 4-11 4 11" /> </svg></span><div class="lx-card__w"><b class="lx-card__tr" lang="de"><i class="lx-art lx-art--der">der</i> Netzausbau</b><span class="lx-card__ru">network expansion</span></div><button type="button" class="lx-say" data-say="der Netzausbau" aria-label="Listen: der Netzausbau" data-ui><span class="lx-say__ico"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M11 4.702a.705.705 0 0 0-1.203-.498L6.413 7.587A1.4 1.4 0 0 1 5.416 8H3a1 1 0 0 0-1 1v6a1 1 0 0 0 1 1h2.416a1.4 1.4 0 0 1 .997.413l3.383 3.384A.705.705 0 0 0 11 19.298z" /> <path d="M16 9a5 5 0 0 1 0 6" /> <path d="M19.364 18.364a9 9 0 0 0 0-12.728" /> </svg></span></button></div>
+            <p class="lx-card__sub" data-ui><span>singular only</span></p>
+            <p class="lx-card__tags" data-ui><span class="lx-card__pos">noun</span><span class="lx-card__pos lx-card__pos--passive">just recognize</span></p>
+          </div>
+          <div class="lx-card__back">
+            
+            <dl class="lx-card__forms" data-ui><div><dt>goes with</dt><dd lang="de">den Netzausbau vorantreiben</dd></div></dl>
+            <div class="lx-ex"><p class="lx-ex__tr" lang="de"><a-say>Auf dem Land kommt der Netzausbau langsamer voran als in der Stadt.</a-say></p><p class="lx-ex__ru">Network expansion moves more slowly in the country than in the city.</p></div>
+            <div class="lx-ex"><p class="lx-ex__tr" lang="de"><a-say>Ohne Netzausbau bleibt das Homeoffice auf dem Dorf ein Traum.</a-say></p><p class="lx-ex__ru">Without network expansion, working from home in a village stays a dream.</p></div>
+            
+          </div>
+          <div class="lx-card__acts" data-ui><button type="button" class="lx-card__flip" aria-expanded="false">Examples</button><button type="button" class="lx-card__know" aria-pressed="false">Got it</button></div>
+        </article>
+      </div>
+      <h3 class="lx-group" data-g="1"><span class="lx-group__ico"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M3 12a9 9 0 0 1 9-9 9.75 9.75 0 0 1 6.74 2.74L21 8" /> <path d="M21 3v5h-5" /> <path d="M21 12a9 9 0 0 1-9 9 9.75 9.75 0 0 1-6.74-2.74L3 16" /> <path d="M8 16H3v5" /> </svg></span><span>Change</span></h3>
+      <div class="lx-cards" data-g="1">
+        <article class="lx-card" data-word="der Fortschritt" data-g="1" tabindex="0">
+          <div class="lx-card__face">
+            <div class="lx-card__top"><span class="lx-ico"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M16 7h6v6" /> <path d="m22 7-8.5 8.5-5-5L2 17" /> </svg></span><div class="lx-card__w"><b class="lx-card__tr" lang="de"><i class="lx-art lx-art--der">der</i> Fortschritt</b><span class="lx-card__ru">progress</span></div><button type="button" class="lx-say" data-say="der Fortschritt" aria-label="Listen: der Fortschritt" data-ui><span class="lx-say__ico"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M11 4.702a.705.705 0 0 0-1.203-.498L6.413 7.587A1.4 1.4 0 0 1 5.416 8H3a1 1 0 0 0-1 1v6a1 1 0 0 0 1 1h2.416a1.4 1.4 0 0 1 .997.413l3.383 3.384A.705.705 0 0 0 11 19.298z" /> <path d="M16 9a5 5 0 0 1 0 6" /> <path d="M19.364 18.364a9 9 0 0 0 0-12.728" /> </svg></span></button></div>
+            <p class="lx-card__sub" data-ui><span>pl.</span> <b lang="de">die Fortschritte</b></p>
+            <p class="lx-card__tags" data-ui><span class="lx-card__pos">noun</span></p>
+          </div>
+          <div class="lx-card__back">
+            
+            <dl class="lx-card__forms" data-ui><div><dt>goes with</dt><dd lang="de">Fortschritte machen</dd></div></dl>
+            <div class="lx-ex"><p class="lx-ex__tr" lang="de"><a-say>Der technische Fortschritt macht vor keiner Branche halt.</a-say></p><p class="lx-ex__ru">Technological progress stops at no industry.</p></div>
+            <div class="lx-ex"><p class="lx-ex__tr" lang="de"><a-say>Beim Tippen mit zehn Fingern mache ich langsam Fortschritte.</a-say></p><p class="lx-ex__ru">I'm slowly making progress with touch typing.</p></div>
+            <p class="lx-card__note">For your own progress use the plural: Fortschritte machen.</p>
+          </div>
+          <div class="lx-card__acts" data-ui><button type="button" class="lx-card__flip" aria-expanded="false">Examples</button><button type="button" class="lx-card__know" aria-pressed="false">Got it</button></div>
+        </article>
+        <article class="lx-card" data-word="der Wandel" data-g="1" tabindex="0">
+          <div class="lx-card__face">
+            <div class="lx-card__top"><span class="lx-ico"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M12.8 19.6A2 2 0 1 0 14 16H2" /> <path d="M17.5 8a2.5 2.5 0 1 1 2 4H2" /> <path d="M9.8 4.4A2 2 0 1 1 11 8H2" /> </svg></span><div class="lx-card__w"><b class="lx-card__tr" lang="de"><i class="lx-art lx-art--der">der</i> Wandel</b><span class="lx-card__ru">transformation</span></div><button type="button" class="lx-say" data-say="der Wandel" aria-label="Listen: der Wandel" data-ui><span class="lx-say__ico"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M11 4.702a.705.705 0 0 0-1.203-.498L6.413 7.587A1.4 1.4 0 0 1 5.416 8H3a1 1 0 0 0-1 1v6a1 1 0 0 0 1 1h2.416a1.4 1.4 0 0 1 .997.413l3.383 3.384A.705.705 0 0 0 11 19.298z" /> <path d="M16 9a5 5 0 0 1 0 6" /> <path d="M19.364 18.364a9 9 0 0 0 0-12.728" /> </svg></span></button></div>
+            <p class="lx-card__sub" data-ui><span>singular only</span></p>
+            <p class="lx-card__tags" data-ui><span class="lx-card__pos">noun</span></p>
+          </div>
+          <div class="lx-card__back">
+            
+            <dl class="lx-card__forms" data-ui><div><dt>goes with</dt><dd lang="de">der digitale Wandel</dd></div></dl>
+            <div class="lx-ex"><p class="lx-ex__tr" lang="de"><a-say>Der digitale Wandel beginnt oft mit einem neuen Passwort.</a-say></p><p class="lx-ex__ru">The digital transformation often starts with a new password.</p></div>
+            <div class="lx-ex"><p class="lx-ex__tr" lang="de"><a-say>Unser Beruf ist im Wandel, aber er verschwindet nicht.</a-say></p><p class="lx-ex__ru">Our profession is changing, but it isn't disappearing.</p></div>
+            
+          </div>
+          <div class="lx-card__acts" data-ui><button type="button" class="lx-card__flip" aria-expanded="false">Examples</button><button type="button" class="lx-card__know" aria-pressed="false">Got it</button></div>
+        </article>
+        <article class="lx-card" data-word="umstellen" data-g="1" tabindex="0">
+          <div class="lx-card__face">
+            <div class="lx-card__top"><span class="lx-ico"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <circle cx="15" cy="12" r="3" /> <rect width="20" height="14" x="2" y="5" rx="7" /> </svg></span><div class="lx-card__w"><b class="lx-card__tr" lang="de">umstellen</b><span class="lx-card__ru">to switch over</span></div><button type="button" class="lx-say" data-say="umstellen" aria-label="Listen: umstellen" data-ui><span class="lx-say__ico"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M11 4.702a.705.705 0 0 0-1.203-.498L6.413 7.587A1.4 1.4 0 0 1 5.416 8H3a1 1 0 0 0-1 1v6a1 1 0 0 0 1 1h2.416a1.4 1.4 0 0 1 .997.413l3.383 3.384A.705.705 0 0 0 11 19.298z" /> <path d="M16 9a5 5 0 0 1 0 6" /> <path d="M19.364 18.364a9 9 0 0 0 0-12.728" /> </svg></span></button></div>
+            <p class="lx-card__sub" data-ui><b lang="de">er stellt um, hat umgestellt</b></p>
+            <p class="lx-card__tags" data-ui><span class="lx-card__pos">verb</span></p>
+          </div>
+          <div class="lx-card__back">
+            
+            <dl class="lx-card__forms" data-ui><div><dt>er, sie, es</dt><dd lang="de">stellt um</dd></div><div><dt>Präteritum</dt><dd lang="de">stellte um</dd></div><div><dt>Perfekt</dt><dd lang="de">hat umgestellt</dd></div><div><dt>pattern</dt><dd lang="de">den Betrieb (Akk.) auf etw. (Akk.) umstellen</dd></div></dl>
+            <div class="lx-ex"><p class="lx-ex__tr" lang="de"><a-say>Im Mai stellen wir alle Rechnungen auf digital um.</a-say></p><p class="lx-ex__ru">In May we're switching all invoices to digital.</p></div>
+            <div class="lx-ex"><p class="lx-ex__tr" lang="de"><a-say>Die Tischlerei hat vor drei Jahren auf Tablets umgestellt.</a-say></p><p class="lx-ex__ru">The carpentry shop switched to tablets three years ago.</p></div>
+            
+          </div>
+          <div class="lx-card__acts" data-ui><button type="button" class="lx-card__flip" aria-expanded="false">Examples</button><button type="button" class="lx-card__know" aria-pressed="false">Got it</button></div>
+        </article>
+        <article class="lx-card" data-word="vereinfachen" data-g="1" tabindex="0">
+          <div class="lx-card__face">
+            <div class="lx-card__top"><span class="lx-ico"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="m21.64 3.64-1.28-1.28a1.21 1.21 0 0 0-1.72 0L2.36 18.64a1.21 1.21 0 0 0 0 1.72l1.28 1.28a1.2 1.2 0 0 0 1.72 0L21.64 5.36a1.2 1.2 0 0 0 0-1.72" /> <path d="m14 7 3 3" /> <path d="M5 6v4" /> <path d="M19 14v4" /> <path d="M10 2v2" /> <path d="M7 8H3" /> <path d="M21 16h-4" /> <path d="M11 3H9" /> </svg></span><div class="lx-card__w"><b class="lx-card__tr" lang="de">vereinfachen</b><span class="lx-card__ru">to simplify</span></div><button type="button" class="lx-say" data-say="vereinfachen" aria-label="Listen: vereinfachen" data-ui><span class="lx-say__ico"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M11 4.702a.705.705 0 0 0-1.203-.498L6.413 7.587A1.4 1.4 0 0 1 5.416 8H3a1 1 0 0 0-1 1v6a1 1 0 0 0 1 1h2.416a1.4 1.4 0 0 1 .997.413l3.383 3.384A.705.705 0 0 0 11 19.298z" /> <path d="M16 9a5 5 0 0 1 0 6" /> <path d="M19.364 18.364a9 9 0 0 0 0-12.728" /> </svg></span></button></div>
+            <p class="lx-card__sub" data-ui><b lang="de">er vereinfacht, hat vereinfacht</b></p>
+            <p class="lx-card__tags" data-ui><span class="lx-card__pos">verb</span></p>
+          </div>
+          <div class="lx-card__back">
+            
+            <dl class="lx-card__forms" data-ui><div><dt>er, sie, es</dt><dd lang="de">vereinfacht</dd></div><div><dt>Präteritum</dt><dd lang="de">vereinfachte</dd></div><div><dt>Perfekt</dt><dd lang="de">hat vereinfacht</dd></div><div><dt>pattern</dt><dd lang="de">etw. (Akk.) vereinfachen</dd></div></dl>
+            <div class="lx-ex"><p class="lx-ex__tr" lang="de"><a-say>Das neue Formular vereinfacht nichts, es ist nur blau.</a-say></p><p class="lx-ex__ru">The new form doesn't simplify anything, it's just blue.</p></div>
+            <div class="lx-ex"><p class="lx-ex__tr" lang="de"><a-say>Ein einziger Klick hat den ganzen Ablauf vereinfacht.</a-say></p><p class="lx-ex__ru">A single click simplified the whole process.</p></div>
+            
+          </div>
+          <div class="lx-card__acts" data-ui><button type="button" class="lx-card__flip" aria-expanded="false">Examples</button><button type="button" class="lx-card__know" aria-pressed="false">Got it</button></div>
+        </article>
+        <article class="lx-card" data-word="ersetzen" data-g="1" tabindex="0">
+          <div class="lx-card__face">
+            <div class="lx-card__top"><span class="lx-ico"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M14 4a1 1 0 0 1 1-1" /> <path d="M15 10a1 1 0 0 1-1-1" /> <path d="M21 4a1 1 0 0 0-1-1" /> <path d="M21 9a1 1 0 0 1-1 1" /> <path d="m3 7 3 3 3-3" /> <path d="M6 10V5a2 2 0 0 1 2-2h2" /> <rect x="3" y="14" width="7" height="7" rx="1" /> </svg></span><div class="lx-card__w"><b class="lx-card__tr" lang="de">ersetzen</b><span class="lx-card__ru">to replace</span></div><button type="button" class="lx-say" data-say="ersetzen" aria-label="Listen: ersetzen" data-ui><span class="lx-say__ico"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M11 4.702a.705.705 0 0 0-1.203-.498L6.413 7.587A1.4 1.4 0 0 1 5.416 8H3a1 1 0 0 0-1 1v6a1 1 0 0 0 1 1h2.416a1.4 1.4 0 0 1 .997.413l3.383 3.384A.705.705 0 0 0 11 19.298z" /> <path d="M16 9a5 5 0 0 1 0 6" /> <path d="M19.364 18.364a9 9 0 0 0 0-12.728" /> </svg></span></button></div>
+            <p class="lx-card__sub" data-ui><b lang="de">er ersetzt, hat ersetzt</b></p>
+            <p class="lx-card__tags" data-ui><span class="lx-card__pos">verb</span></p>
+          </div>
+          <div class="lx-card__back">
+            
+            <dl class="lx-card__forms" data-ui><div><dt>er, sie, es</dt><dd lang="de">ersetzt</dd></div><div><dt>Präteritum</dt><dd lang="de">ersetzte</dd></div><div><dt>Perfekt</dt><dd lang="de">hat ersetzt</dd></div><div><dt>pattern</dt><dd lang="de">etw. (Akk.) durch etw. (Akk.) ersetzen</dd></div></dl>
+            <div class="lx-ex"><p class="lx-ex__tr" lang="de"><a-say>Kein Programm ersetzt eine Kollegin, die mitdenkt.</a-say></p><p class="lx-ex__ru">No program replaces a colleague who thinks along.</p></div>
+            <div class="lx-ex"><p class="lx-ex__tr" lang="de"><a-say>Wir haben den alten Drucker durch zwei neue Probleme ersetzt.</a-say></p><p class="lx-ex__ru">We replaced the old printer with two new problems.</p></div>
+            <p class="lx-card__note">The new thing comes with durch + Akkusativ: durch einen neuen.</p>
+          </div>
+          <div class="lx-card__acts" data-ui><button type="button" class="lx-card__flip" aria-expanded="false">Examples</button><button type="button" class="lx-card__know" aria-pressed="false">Got it</button></div>
+        </article>
+        <article class="lx-card" data-word="sich auskennen" data-g="1" tabindex="0">
+          <div class="lx-card__face">
+            <div class="lx-card__top"><span class="lx-ico"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <circle cx="12" cy="12" r="10" /> <path d="m16.24 7.76-1.804 5.411a2 2 0 0 1-1.265 1.265L7.76 16.24l1.804-5.411a2 2 0 0 1 1.265-1.265z" /> </svg></span><div class="lx-card__w"><b class="lx-card__tr" lang="de">sich auskennen</b><span class="lx-card__ru">to know one's way around</span></div><button type="button" class="lx-say" data-say="sich auskennen" aria-label="Listen: sich auskennen" data-ui><span class="lx-say__ico"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M11 4.702a.705.705 0 0 0-1.203-.498L6.413 7.587A1.4 1.4 0 0 1 5.416 8H3a1 1 0 0 0-1 1v6a1 1 0 0 0 1 1h2.416a1.4 1.4 0 0 1 .997.413l3.383 3.384A.705.705 0 0 0 11 19.298z" /> <path d="M16 9a5 5 0 0 1 0 6" /> <path d="M19.364 18.364a9 9 0 0 0 0-12.728" /> </svg></span></button></div>
+            <p class="lx-card__sub" data-ui><b lang="de">er kennt sich aus, hat sich ausgekannt</b></p>
+            <p class="lx-card__tags" data-ui><span class="lx-card__pos">verb</span></p>
+          </div>
+          <div class="lx-card__back">
+            
+            <dl class="lx-card__forms" data-ui><div><dt>er, sie, es</dt><dd lang="de">kennt sich aus</dd></div><div><dt>Präteritum</dt><dd lang="de">kannte sich aus</dd></div><div><dt>Perfekt</dt><dd lang="de">hat sich ausgekannt</dd></div><div><dt>pattern</dt><dd lang="de">sich mit etw. (Dat.) auskennen</dd></div></dl>
+            <div class="lx-ex"><p class="lx-ex__tr" lang="de"><a-say>Kennst du dich mit Tabellen aus? Ich verstehe hier nur Farben.</a-say></p><p class="lx-ex__ru">Do you know your way around spreadsheets? I only get the colors.</p></div>
+            <div class="lx-ex"><p class="lx-ex__tr" lang="de"><a-say>Dilan kennt sich mit Netzen besser aus als der Anbieter.</a-say></p><p class="lx-ex__ru">Dilan knows more about networks than the provider.</p></div>
+            
+          </div>
+          <div class="lx-card__acts" data-ui><button type="button" class="lx-card__flip" aria-expanded="false">Examples</button><button type="button" class="lx-card__know" aria-pressed="false">Got it</button></div>
+        </article>
+        <article class="lx-card" data-word="verfügbar" data-g="1" tabindex="0">
+          <div class="lx-card__face">
+            <div class="lx-card__top"><span class="lx-ico"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <circle cx="12" cy="12" r="10" /> <path d="m16 9-5.5 5.5L8 12" /> </svg></span><div class="lx-card__w"><b class="lx-card__tr" lang="de">verfügbar</b><span class="lx-card__ru">available</span></div><button type="button" class="lx-say" data-say="verfügbar" aria-label="Listen: verfügbar" data-ui><span class="lx-say__ico"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M11 4.702a.705.705 0 0 0-1.203-.498L6.413 7.587A1.4 1.4 0 0 1 5.416 8H3a1 1 0 0 0-1 1v6a1 1 0 0 0 1 1h2.416a1.4 1.4 0 0 1 .997.413l3.383 3.384A.705.705 0 0 0 11 19.298z" /> <path d="M16 9a5 5 0 0 1 0 6" /> <path d="M19.364 18.364a9 9 0 0 0 0-12.728" /> </svg></span></button></div>
+            
+            <p class="lx-card__tags" data-ui><span class="lx-card__pos">adj.</span></p>
+          </div>
+          <div class="lx-card__back">
+            
+            <dl class="lx-card__forms" data-ui><div><dt>goes with</dt><dd lang="de">verfügbar sein</dd></div></dl>
+            <div class="lx-ex"><p class="lx-ex__tr" lang="de"><a-say>Der Dienst ist heute leider nicht verfügbar.</a-say></p><p class="lx-ex__ru">The service is unfortunately not available today.</p></div>
+            <div class="lx-ex"><p class="lx-ex__tr" lang="de"><a-say>Ab sofort ist die neue Version verfügbar.</a-say></p><p class="lx-ex__ru">The new version is available as of now.</p></div>
+            <p class="lx-card__note">-bar means “-able”: lesbar, machbar, lösbar.</p>
+          </div>
+          <div class="lx-card__acts" data-ui><button type="button" class="lx-card__flip" aria-expanded="false">Examples</button><button type="button" class="lx-card__know" aria-pressed="false">Got it</button></div>
+        </article>
+        <article class="lx-card" data-word="überflüssig" data-g="1" tabindex="0">
+          <div class="lx-card__face">
+            <div class="lx-card__top"><span class="lx-ico"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <circle cx="6" cy="6" r="3" /> <path d="M8.12 8.12 12 12" /> <path d="M20 4 8.12 15.88" /> <circle cx="6" cy="18" r="3" /> <path d="M14.8 14.8 20 20" /> </svg></span><div class="lx-card__w"><b class="lx-card__tr" lang="de">überflüssig</b><span class="lx-card__ru">unnecessary</span></div><button type="button" class="lx-say" data-say="überflüssig" aria-label="Listen: überflüssig" data-ui><span class="lx-say__ico"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M11 4.702a.705.705 0 0 0-1.203-.498L6.413 7.587A1.4 1.4 0 0 1 5.416 8H3a1 1 0 0 0-1 1v6a1 1 0 0 0 1 1h2.416a1.4 1.4 0 0 1 .997.413l3.383 3.384A.705.705 0 0 0 11 19.298z" /> <path d="M16 9a5 5 0 0 1 0 6" /> <path d="M19.364 18.364a9 9 0 0 0 0-12.728" /> </svg></span></button></div>
+            <p class="lx-card__sub" data-ui><b lang="de">überflüssiger, am überflüssigsten</b></p>
+            <p class="lx-card__tags" data-ui><span class="lx-card__pos">adj.</span></p>
+          </div>
+          <div class="lx-card__back">
+            
+            <dl class="lx-card__forms" data-ui><div><dt>comparative</dt><dd lang="de">überflüssiger</dd></div><div><dt>superlative</dt><dd lang="de">am überflüssigsten</dd></div><div><dt>goes with</dt><dd lang="de">überflüssig werden</dd></div></dl>
+            <div class="lx-ex"><p class="lx-ex__tr" lang="de"><a-say>Manche Besprechung wäre überflüssig, wenn alle die Mail lesen würden.</a-say></p><p class="lx-ex__ru">Many a meeting would be unnecessary if everyone read the email.</p></div>
+            <div class="lx-ex"><p class="lx-ex__tr" lang="de"><a-say>Durch das neue System ist das Fax endlich überflüssig geworden.</a-say></p><p class="lx-ex__ru">Thanks to the new system, the fax has finally become unnecessary.</p></div>
+            
+          </div>
+          <div class="lx-card__acts" data-ui><button type="button" class="lx-card__flip" aria-expanded="false">Examples</button><button type="button" class="lx-card__know" aria-pressed="false">Got it</button></div>
+        </article>
+        <article class="lx-card" data-passive data-word="das Verfahren" data-g="1" tabindex="0">
+          <div class="lx-card__face">
+            <div class="lx-card__top"><span class="lx-ico"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <rect width="8" height="8" x="3" y="3" rx="2" /> <path d="M7 11v4a2 2 0 0 0 2 2h4" /> <rect width="8" height="8" x="13" y="13" rx="2" /> </svg></span><div class="lx-card__w"><b class="lx-card__tr" lang="de"><i class="lx-art lx-art--das">das</i> Verfahren</b><span class="lx-card__ru">procedure</span></div><button type="button" class="lx-say" data-say="das Verfahren" aria-label="Listen: das Verfahren" data-ui><span class="lx-say__ico"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M11 4.702a.705.705 0 0 0-1.203-.498L6.413 7.587A1.4 1.4 0 0 1 5.416 8H3a1 1 0 0 0-1 1v6a1 1 0 0 0 1 1h2.416a1.4 1.4 0 0 1 .997.413l3.383 3.384A.705.705 0 0 0 11 19.298z" /> <path d="M16 9a5 5 0 0 1 0 6" /> <path d="M19.364 18.364a9 9 0 0 0 0-12.728" /> </svg></span></button></div>
+            <p class="lx-card__sub" data-ui><span>pl.</span> <b lang="de">die Verfahren</b></p>
+            <p class="lx-card__tags" data-ui><span class="lx-card__pos">noun</span><span class="lx-card__pos lx-card__pos--passive">just recognize</span></p>
+          </div>
+          <div class="lx-card__back">
+            
+            <dl class="lx-card__forms" data-ui><div><dt>goes with</dt><dd lang="de">ein digitales Verfahren einführen</dd></div></dl>
+            <div class="lx-ex"><p class="lx-ex__tr" lang="de"><a-say>Das Verfahren dauert laut Webseite nur fünf Minuten.</a-say></p><p class="lx-ex__ru">According to the website, the procedure takes only five minutes.</p></div>
+            <div class="lx-ex"><p class="lx-ex__tr" lang="de"><a-say>Ab Herbst führt das Amt ein digitales Verfahren ein.</a-say></p><p class="lx-ex__ru">The office is introducing a digital procedure in the fall.</p></div>
+            
+          </div>
+          <div class="lx-card__acts" data-ui><button type="button" class="lx-card__flip" aria-expanded="false">Examples</button><button type="button" class="lx-card__know" aria-pressed="false">Got it</button></div>
+        </article>
+        <article class="lx-card" data-passive data-word="der Arbeitsablauf" data-g="1" tabindex="0">
+          <div class="lx-card__face">
+            <div class="lx-card__top"><span class="lx-ico"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M11 5h10" /> <path d="M11 12h10" /> <path d="M11 19h10" /> <path d="M4 4h1v5" /> <path d="M4 9h2" /> <path d="M6.5 20H3.4c0-1 2.6-1.925 2.6-3.5a1.5 1.5 0 0 0-2.6-1.02" /> </svg></span><div class="lx-card__w"><b class="lx-card__tr" lang="de"><i class="lx-art lx-art--der">der</i> Arbeitsablauf</b><span class="lx-card__ru">workflow</span></div><button type="button" class="lx-say" data-say="der Arbeitsablauf" aria-label="Listen: der Arbeitsablauf" data-ui><span class="lx-say__ico"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M11 4.702a.705.705 0 0 0-1.203-.498L6.413 7.587A1.4 1.4 0 0 1 5.416 8H3a1 1 0 0 0-1 1v6a1 1 0 0 0 1 1h2.416a1.4 1.4 0 0 1 .997.413l3.383 3.384A.705.705 0 0 0 11 19.298z" /> <path d="M16 9a5 5 0 0 1 0 6" /> <path d="M19.364 18.364a9 9 0 0 0 0-12.728" /> </svg></span></button></div>
+            <p class="lx-card__sub" data-ui><span>pl.</span> <b lang="de">die Arbeitsabläufe</b></p>
+            <p class="lx-card__tags" data-ui><span class="lx-card__pos">noun</span><span class="lx-card__pos lx-card__pos--passive">just recognize</span></p>
+          </div>
+          <div class="lx-card__back">
+            
+            <dl class="lx-card__forms" data-ui><div><dt>goes with</dt><dd lang="de">Arbeitsabläufe optimieren</dd></div></dl>
+            <div class="lx-ex"><p class="lx-ex__tr" lang="de"><a-say>Bevor man digitalisiert, sollte man den Arbeitsablauf verstehen.</a-say></p><p class="lx-ex__ru">Before you go digital, you should understand the workflow.</p></div>
+            <div class="lx-ex"><p class="lx-ex__tr" lang="de"><a-say>Eine neue Software ändert jeden Arbeitsablauf im Lager.</a-say></p><p class="lx-ex__ru">New software changes every workflow in the warehouse.</p></div>
+            
+          </div>
+          <div class="lx-card__acts" data-ui><button type="button" class="lx-card__flip" aria-expanded="false">Examples</button><button type="button" class="lx-card__know" aria-pressed="false">Got it</button></div>
+        </article>
+      </div>
+      <h3 class="lx-group" data-g="2"><span class="lx-group__ico"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z" /> <path d="M12 8v4" /> <path d="M12 16h.01" /> </svg></span><span>Risks</span></h3>
+      <div class="lx-cards" data-g="2">
+        <article class="lx-card" data-word="der Zugang" data-g="2" tabindex="0">
+          <div class="lx-card__face">
+            <div class="lx-card__top"><span class="lx-ico"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M2.586 17.414A2 2 0 0 0 2 18.828V21a1 1 0 0 0 1 1h3a1 1 0 0 0 1-1v-1a1 1 0 0 1 1-1h1a1 1 0 0 0 1-1v-1a1 1 0 0 1 1-1h.172a2 2 0 0 0 1.414-.586l.814-.814a6.5 6.5 0 1 0-4-4z" /> <circle cx="16.5" cy="7.5" r=".5" fill="currentColor" /> </svg></span><div class="lx-card__w"><b class="lx-card__tr" lang="de"><i class="lx-art lx-art--der">der</i> Zugang</b><span class="lx-card__ru">access</span></div><button type="button" class="lx-say" data-say="der Zugang" aria-label="Listen: der Zugang" data-ui><span class="lx-say__ico"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M11 4.702a.705.705 0 0 0-1.203-.498L6.413 7.587A1.4 1.4 0 0 1 5.416 8H3a1 1 0 0 0-1 1v6a1 1 0 0 0 1 1h2.416a1.4 1.4 0 0 1 .997.413l3.383 3.384A.705.705 0 0 0 11 19.298z" /> <path d="M16 9a5 5 0 0 1 0 6" /> <path d="M19.364 18.364a9 9 0 0 0 0-12.728" /> </svg></span></button></div>
+            <p class="lx-card__sub" data-ui><span>pl.</span> <b lang="de">die Zugänge</b></p>
+            <p class="lx-card__tags" data-ui><span class="lx-card__pos">noun</span></p>
+          </div>
+          <div class="lx-card__back">
+            
+            <dl class="lx-card__forms" data-ui><div><dt>goes with</dt><dd lang="de">Zugang zu etw. (Dat.) haben</dd></div></dl>
+            <div class="lx-ex"><p class="lx-ex__tr" lang="de"><a-say>Nicht alle Menschen haben Zugang zu schnellem Internet.</a-say></p><p class="lx-ex__ru">Not everyone has access to fast internet.</p></div>
+            <div class="lx-ex"><p class="lx-ex__tr" lang="de"><a-say>Ohne Zugang zum System kann ich heute nur Kaffee kochen.</a-say></p><p class="lx-ex__ru">Without access to the system, all I can do today is make coffee.</p></div>
+            
+          </div>
+          <div class="lx-card__acts" data-ui><button type="button" class="lx-card__flip" aria-expanded="false">Examples</button><button type="button" class="lx-card__know" aria-pressed="false">Got it</button></div>
+        </article>
+        <article class="lx-card" data-word="die Sicherheitslücke" data-g="2" tabindex="0">
+          <div class="lx-card__face">
+            <div class="lx-card__top"><span class="lx-ico"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M12 20v-9" /> <path d="M14 7a4 4 0 0 1 4 4v3a6 6 0 0 1-12 0v-3a4 4 0 0 1 4-4z" /> <path d="M14.12 3.88 16 2" /> <path d="M21 21a4 4 0 0 0-3.81-4" /> <path d="M21 5a4 4 0 0 1-3.55 3.97" /> <path d="M22 13h-4" /> <path d="M3 21a4 4 0 0 1 3.81-4" /> <path d="M3 5a4 4 0 0 0 3.55 3.97" /> <path d="M6 13H2" /> <path d="m8 2 1.88 1.88" /> <path d="M9 7.13V6a3 3 0 1 1 6 0v1.13" /> </svg></span><div class="lx-card__w"><b class="lx-card__tr" lang="de"><i class="lx-art lx-art--die">die</i> Sicherheitslücke</b><span class="lx-card__ru">security gap</span></div><button type="button" class="lx-say" data-say="die Sicherheitslücke" aria-label="Listen: die Sicherheitslücke" data-ui><span class="lx-say__ico"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M11 4.702a.705.705 0 0 0-1.203-.498L6.413 7.587A1.4 1.4 0 0 1 5.416 8H3a1 1 0 0 0-1 1v6a1 1 0 0 0 1 1h2.416a1.4 1.4 0 0 1 .997.413l3.383 3.384A.705.705 0 0 0 11 19.298z" /> <path d="M16 9a5 5 0 0 1 0 6" /> <path d="M19.364 18.364a9 9 0 0 0 0-12.728" /> </svg></span></button></div>
+            <p class="lx-card__sub" data-ui><span>pl.</span> <b lang="de">die Sicherheitslücken</b></p>
+            <p class="lx-card__tags" data-ui><span class="lx-card__pos">noun</span></p>
+          </div>
+          <div class="lx-card__back">
+            
+            <dl class="lx-card__forms" data-ui><div><dt>goes with</dt><dd lang="de">eine Sicherheitslücke schließen</dd></div></dl>
+            <div class="lx-ex"><p class="lx-ex__tr" lang="de"><a-say>Das Update schließt eine Sicherheitslücke, also bitte nicht verschieben.</a-say></p><p class="lx-ex__ru">The update closes a security gap, so please don't postpone it.</p></div>
+            <div class="lx-ex"><p class="lx-ex__tr" lang="de"><a-say>Ein Zettel mit dem Passwort am Bildschirm ist auch eine Sicherheitslücke.</a-say></p><p class="lx-ex__ru">A note with the password on your screen is a security gap too.</p></div>
+            
+          </div>
+          <div class="lx-card__acts" data-ui><button type="button" class="lx-card__flip" aria-expanded="false">Examples</button><button type="button" class="lx-card__know" aria-pressed="false">Got it</button></div>
+        </article>
+        <article class="lx-card" data-word="verschlüsseln" data-g="2" tabindex="0">
+          <div class="lx-card__face">
+            <div class="lx-card__top"><span class="lx-ico"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <circle cx="12" cy="16" r="1" /> <rect x="3" y="10" width="18" height="12" rx="2" /> <path d="M7 10V7a5 5 0 0 1 10 0v3" /> </svg></span><div class="lx-card__w"><b class="lx-card__tr" lang="de">verschlüsseln</b><span class="lx-card__ru">to encrypt</span></div><button type="button" class="lx-say" data-say="verschlüsseln" aria-label="Listen: verschlüsseln" data-ui><span class="lx-say__ico"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M11 4.702a.705.705 0 0 0-1.203-.498L6.413 7.587A1.4 1.4 0 0 1 5.416 8H3a1 1 0 0 0-1 1v6a1 1 0 0 0 1 1h2.416a1.4 1.4 0 0 1 .997.413l3.383 3.384A.705.705 0 0 0 11 19.298z" /> <path d="M16 9a5 5 0 0 1 0 6" /> <path d="M19.364 18.364a9 9 0 0 0 0-12.728" /> </svg></span></button></div>
+            <p class="lx-card__sub" data-ui><b lang="de">er verschlüsselt, hat verschlüsselt</b></p>
+            <p class="lx-card__tags" data-ui><span class="lx-card__pos">verb</span></p>
+          </div>
+          <div class="lx-card__back">
+            
+            <dl class="lx-card__forms" data-ui><div><dt>er, sie, es</dt><dd lang="de">verschlüsselt</dd></div><div><dt>Präteritum</dt><dd lang="de">verschlüsselte</dd></div><div><dt>Perfekt</dt><dd lang="de">hat verschlüsselt</dd></div><div><dt>pattern</dt><dd lang="de">Daten (Akk.) verschlüsseln</dd></div></dl>
+            <div class="lx-ex"><p class="lx-ex__tr" lang="de"><a-say>Die Nachrichten werden verschlüsselt, damit niemand mitliest.</a-say></p><p class="lx-ex__ru">The messages are encrypted so that nobody can read along.</p></div>
+            <div class="lx-ex"><p class="lx-ex__tr" lang="de"><a-say>Lew hat sein Tagebuch verschlüsselt und den Code vergessen.</a-say></p><p class="lx-ex__ru">Lew encrypted his diary and forgot the code.</p></div>
+            
+          </div>
+          <div class="lx-card__acts" data-ui><button type="button" class="lx-card__flip" aria-expanded="false">Examples</button><button type="button" class="lx-card__know" aria-pressed="false">Got it</button></div>
+        </article>
+        <article class="lx-card" data-word="die Abhängigkeit" data-g="2" tabindex="0">
+          <div class="lx-card__face">
+            <div class="lx-card__top"><span class="lx-ico"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71" /> <path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71" /> </svg></span><div class="lx-card__w"><b class="lx-card__tr" lang="de"><i class="lx-art lx-art--die">die</i> Abhängigkeit</b><span class="lx-card__ru">dependence</span></div><button type="button" class="lx-say" data-say="die Abhängigkeit" aria-label="Listen: die Abhängigkeit" data-ui><span class="lx-say__ico"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M11 4.702a.705.705 0 0 0-1.203-.498L6.413 7.587A1.4 1.4 0 0 1 5.416 8H3a1 1 0 0 0-1 1v6a1 1 0 0 0 1 1h2.416a1.4 1.4 0 0 1 .997.413l3.383 3.384A.705.705 0 0 0 11 19.298z" /> <path d="M16 9a5 5 0 0 1 0 6" /> <path d="M19.364 18.364a9 9 0 0 0 0-12.728" /> </svg></span></button></div>
+            <p class="lx-card__sub" data-ui><span>pl.</span> <b lang="de">die Abhängigkeiten</b></p>
+            <p class="lx-card__tags" data-ui><span class="lx-card__pos">noun</span></p>
+          </div>
+          <div class="lx-card__back">
+            
+            <dl class="lx-card__forms" data-ui><div><dt>goes with</dt><dd lang="de">die Abhängigkeit von etw. (Dat.)</dd></div></dl>
+            <div class="lx-ex"><p class="lx-ex__tr" lang="de"><a-say>Unsere Abhängigkeit vom Netz merkt man erst ohne Netz.</a-say></p><p class="lx-ex__ru">You only notice our dependence on the network when it's gone.</p></div>
+            <div class="lx-ex"><p class="lx-ex__tr" lang="de"><a-say>Frau Petersen warnt vor der Abhängigkeit von einem einzigen Anbieter.</a-say></p><p class="lx-ex__ru">Ms. Petersen warns against dependence on a single provider.</p></div>
+            
+          </div>
+          <div class="lx-card__acts" data-ui><button type="button" class="lx-card__flip" aria-expanded="false">Examples</button><button type="button" class="lx-card__know" aria-pressed="false">Got it</button></div>
+        </article>
+        <article class="lx-card" data-passive data-word="der Datenmissbrauch" data-g="2" tabindex="0">
+          <div class="lx-card__face">
+            <div class="lx-card__top"><span class="lx-ico"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2" /> <circle cx="9" cy="7" r="4" /> <line x1="17" x2="22" y1="8" y2="13" /> <line x1="22" x2="17" y1="8" y2="13" /> </svg></span><div class="lx-card__w"><b class="lx-card__tr" lang="de"><i class="lx-art lx-art--der">der</i> Datenmissbrauch</b><span class="lx-card__ru">misuse of data</span></div><button type="button" class="lx-say" data-say="der Datenmissbrauch" aria-label="Listen: der Datenmissbrauch" data-ui><span class="lx-say__ico"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M11 4.702a.705.705 0 0 0-1.203-.498L6.413 7.587A1.4 1.4 0 0 1 5.416 8H3a1 1 0 0 0-1 1v6a1 1 0 0 0 1 1h2.416a1.4 1.4 0 0 1 .997.413l3.383 3.384A.705.705 0 0 0 11 19.298z" /> <path d="M16 9a5 5 0 0 1 0 6" /> <path d="M19.364 18.364a9 9 0 0 0 0-12.728" /> </svg></span></button></div>
+            <p class="lx-card__sub" data-ui><span>singular only</span></p>
+            <p class="lx-card__tags" data-ui><span class="lx-card__pos">noun</span><span class="lx-card__pos lx-card__pos--passive">just recognize</span></p>
+          </div>
+          <div class="lx-card__back">
+            
+            <dl class="lx-card__forms" data-ui><div><dt>goes with</dt><dd lang="de">vor Datenmissbrauch schützen</dd></div></dl>
+            <div class="lx-ex"><p class="lx-ex__tr" lang="de"><a-say>Starke Passwörter schützen vor Datenmissbrauch.</a-say></p><p class="lx-ex__ru">Strong passwords protect against the misuse of data.</p></div>
+            <div class="lx-ex"><p class="lx-ex__tr" lang="de"><a-say>Bei Verdacht auf Datenmissbrauch sperren Sie bitte sofort das Konto.</a-say></p><p class="lx-ex__ru">If you suspect misuse of your data, please block the account at once.</p></div>
+            
+          </div>
+          <div class="lx-card__acts" data-ui><button type="button" class="lx-card__flip" aria-expanded="false">Examples</button><button type="button" class="lx-card__know" aria-pressed="false">Got it</button></div>
+        </article>
+        <article class="lx-card" data-passive data-word="die Überwachung" data-g="2" tabindex="0">
+          <div class="lx-card__face">
+            <div class="lx-card__top"><span class="lx-ico"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M16.75 12h3.632a1 1 0 0 1 .894 1.447l-2.034 4.069a1 1 0 0 1-1.708.134l-2.124-2.97" /> <path d="M17.106 9.053a1 1 0 0 1 .447 1.341l-3.106 6.211a1 1 0 0 1-1.342.447L3.61 12.3a2.92 2.92 0 0 1-1.3-3.91L3.69 5.6a2.92 2.92 0 0 1 3.92-1.3z" /> <path d="M2 19h3.76a2 2 0 0 0 1.8-1.1L9 15" /> <path d="M2 21v-4" /> <path d="M7 9h.01" /> </svg></span><div class="lx-card__w"><b class="lx-card__tr" lang="de"><i class="lx-art lx-art--die">die</i> Überwachung</b><span class="lx-card__ru">surveillance</span></div><button type="button" class="lx-say" data-say="die Überwachung" aria-label="Listen: die Überwachung" data-ui><span class="lx-say__ico"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M11 4.702a.705.705 0 0 0-1.203-.498L6.413 7.587A1.4 1.4 0 0 1 5.416 8H3a1 1 0 0 0-1 1v6a1 1 0 0 0 1 1h2.416a1.4 1.4 0 0 1 .997.413l3.383 3.384A.705.705 0 0 0 11 19.298z" /> <path d="M16 9a5 5 0 0 1 0 6" /> <path d="M19.364 18.364a9 9 0 0 0 0-12.728" /> </svg></span></button></div>
+            <p class="lx-card__sub" data-ui><span>singular only</span></p>
+            <p class="lx-card__tags" data-ui><span class="lx-card__pos">noun</span><span class="lx-card__pos lx-card__pos--passive">just recognize</span></p>
+          </div>
+          <div class="lx-card__back">
+            
+            <dl class="lx-card__forms" data-ui><div><dt>goes with</dt><dd lang="de">die Überwachung am Arbeitsplatz</dd></div></dl>
+            <div class="lx-ex"><p class="lx-ex__tr" lang="de"><a-say>Zwischen Sicherheit und Überwachung liegt nur eine Kamera.</a-say></p><p class="lx-ex__ru">Between security and surveillance there's just one camera.</p></div>
+            <div class="lx-ex"><p class="lx-ex__tr" lang="de"><a-say>Der Betriebsrat lehnt jede Überwachung am Arbeitsplatz ab.</a-say></p><p class="lx-ex__ru">The works council rejects any surveillance in the workplace.</p></div>
+            
+          </div>
+          <div class="lx-card__acts" data-ui><button type="button" class="lx-card__flip" aria-expanded="false">Examples</button><button type="button" class="lx-card__know" aria-pressed="false">Got it</button></div>
+        </article>
+        <article class="lx-card" data-passive data-word="anfällig" data-g="2" tabindex="0">
+          <div class="lx-card__face">
+            <div class="lx-card__top"><span class="lx-ico"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M12.409 5.824c-.702.792-1.15 1.496-1.415 2.166l2.153 2.156a.5.5 0 0 1 0 .707l-2.293 2.293a.5.5 0 0 0 0 .707L12 15" /> <path d="M13.508 20.313a2 2 0 0 1-3 .019L5 15c-1.5-1.5-3-3.2-3-5.5a5.5 5.5 0 0 1 9.591-3.677.6.6 0 0 0 .818.001A5.5 5.5 0 0 1 22 9.5c0 2.29-1.5 4-3 5.5z" /> </svg></span><div class="lx-card__w"><b class="lx-card__tr" lang="de">anfällig</b><span class="lx-card__ru">prone to failure</span></div><button type="button" class="lx-say" data-say="anfällig" aria-label="Listen: anfällig" data-ui><span class="lx-say__ico"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M11 4.702a.705.705 0 0 0-1.203-.498L6.413 7.587A1.4 1.4 0 0 1 5.416 8H3a1 1 0 0 0-1 1v6a1 1 0 0 0 1 1h2.416a1.4 1.4 0 0 1 .997.413l3.383 3.384A.705.705 0 0 0 11 19.298z" /> <path d="M16 9a5 5 0 0 1 0 6" /> <path d="M19.364 18.364a9 9 0 0 0 0-12.728" /> </svg></span></button></div>
+            <p class="lx-card__sub" data-ui><b lang="de">anfälliger, am anfälligsten</b></p>
+            <p class="lx-card__tags" data-ui><span class="lx-card__pos">adj.</span><span class="lx-card__pos lx-card__pos--passive">just recognize</span></p>
+          </div>
+          <div class="lx-card__back">
+            
+            <dl class="lx-card__forms" data-ui><div><dt>comparative</dt><dd lang="de">anfälliger</dd></div><div><dt>superlative</dt><dd lang="de">am anfälligsten</dd></div><div><dt>goes with</dt><dd lang="de">anfällig für etw. (Akk.)</dd></div></dl>
+            <div class="lx-ex"><p class="lx-ex__tr" lang="de"><a-say>Alte Systeme sind besonders anfällig für Angriffe.</a-say></p><p class="lx-ex__ru">Old systems are especially prone to attacks.</p></div>
+            <div class="lx-ex"><p class="lx-ex__tr" lang="de"><a-say>Mein Laptop ist anfällig für Kaffee, das weiß ich seit Montag.</a-say></p><p class="lx-ex__ru">My laptop is vulnerable to coffee; I've known that since Monday.</p></div>
+            
+          </div>
+          <div class="lx-card__acts" data-ui><button type="button" class="lx-card__flip" aria-expanded="false">Examples</button><button type="button" class="lx-card__know" aria-pressed="false">Got it</button></div>
+        </article>
+      </div>
+      <div class="lx-foot" data-ui><button type="button" class="lx-btn lx-foot__next" data-tab-go="geschichte">Next: story</button></div>
+  </section>
 
-<section id="t"><div class="sh"><span class="n">4</span><h2>Lesetext</h2><span class="ln"></span></div><p class="ssub">The digitalization of the world: a B2–C1 text + translation</p>
-<div class="read"><h3>Die digitale Revolution</h3>
-<p>Die <b>Digitalisierung</b> verändert nahezu jeden Lebensbereich. Moderne <b>Geräte</b> sind heute miteinander <b>vernetzt</b>, und immer mehr Prozesse laufen <b>automatisch</b> ab. Besonders die <b>künstliche Intelligenz</b> macht rasante Fortschritte: Sie kann Texte schreiben, Bilder erzeugen und riesige <b>Datenmengen</b> in Sekunden auswerten. Dadurch steigt die <b>Effizienz</b> enorm, doch zugleich wächst die Sorge um <b>Arbeitsplätze</b>, die durch <b>Automatisierung</b> überflüssig werden könnten. Hätten wir vor zwanzig Jahren gewusst, wie schnell sich die <b>Technik</b> entwickelt, wären wir wohl überrascht gewesen. Neben den Chancen gibt es auch Risiken: Der <b>Datenschutz</b> wird immer wichtiger, denn vernetzte <b>Systeme</b> sind anfällig für <b>Hackerangriffe</b>. Außerdem entsteht eine <b>digitale Kluft</b> zwischen denen, die mit der Technik umgehen können, und denen, die abgehängt werden. Entscheidend ist deshalb, <b>digitale Kompetenzen</b> zu fördern. Nur so lässt sich die Technik <b>verantwortungsvoll</b> und zum Wohle aller einsetzen.</p>
-<button class="tgl" onclick="this.nextElementSibling.style.display='block';this.style.display='none'">Translation ↓</button>
-<div class="ru" style="display:none"><b>Digitalization</b> is changing almost every area of life. Modern <b>devices</b> are <b>connected</b> to one another today, and more and more processes run <b>automatically</b>. <b>Artificial intelligence</b> in particular is making rapid progress: it can write texts, create images, and analyze huge <b>amounts of data</b> in seconds. This sends <b>efficiency</b> way up, but at the same time there's growing worry about <b>jobs</b> that <b>automation</b> could make unnecessary. If we had known twenty years ago how fast <b>technology</b> would develop, we would probably have been surprised. Along with the opportunities there are risks: <b>data protection</b> matters more and more, because connected <b>systems</b> are vulnerable to <b>hacker attacks</b>. There's also a <b>digital divide</b> opening up between those who can handle technology and those who get left behind. That's why it's crucial to build <b>digital skills</b>. Only then can technology be used <b>responsibly</b> and for everyone's benefit.</div>
-</div></section>
+  <section data-section="geschichte" data-words="202" id="p-geschichte" class="lx-panel" role="tabpanel" aria-labelledby="t-geschichte">
+      <div class="lx-ph">
+        <h2>Storage full</h2>
+        <p class="lx-kicker"><span class="lx-kicker__ico"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M15 12h-5" /> <path d="M15 8h-5" /> <path d="M19 17V5a2 2 0 0 0-2-2H4" /> <path d="M8 21h12a2 2 0 0 0 2-2v-1a1 1 0 0 0-1-1H11a1 1 0 0 0-1 1v1a2 2 0 1 1-4 0V5a2 2 0 1 0-4 0v2a1 1 0 0 0 1 1h3" /> </svg></span><span lang="de">Geschichte</span></p>
+        <p class="lx-hint">Tap the German words: you hear them and see the translation.</p>
+        <div class="lx-found" data-ui><span class="lx-found__bar"><i></i></span><span>Opened <b data-found>0</b> of <b>12</b></span></div>
+      </div>
+      <div class="lx-story">
+        <p>Lew urgently needed proof of our address: his tournament was the day after tomorrow, and I remembered it on the ferry. The website promised that <span role="button" tabindex="0" class="lx-tw" lang="de" data-say="das Verfahren" data-ru="the procedure">das Verfahren</span> would take five minutes. I opened <span role="button" tabindex="0" class="lx-tw" lang="de" data-say="die Anwendung" data-ru="the application">die Anwendung</span>, picked the form, and just then we entered <span role="button" tabindex="0" class="lx-tw" lang="de" data-say="das Funkloch" data-ru="a dead spot">das Funkloch</span>. The ferry kept moving, the little circle on the screen kept spinning.</p>
+        <p>Back on shore the signal returned, and my phone wrote: “Speicher voll”. I was standing right by the Speicherstadt and looked up at the warehouses. Sure, I thought, they're full, it's all coffee in there. It took me a minute to realize that the thing that was full was my phone. <span role="button" tabindex="0" class="lx-tw" lang="de" data-say="Der Speicherplatz" data-ru="the storage space">Der Speicherplatz</span> had run out. I deleted forty photos of one and the same ferry.</p>
+        <p>On the second try it all worked. My data was <span role="button" tabindex="0" class="lx-tw" lang="de" data-say="verschlüsselt" data-ru="encrypted">verschlüsselt</span>, the ID uploaded, the bar crawled to one hundred percent. Then the last line appeared: “Please print out the form, sign it and upload it again.” I called Dilan. Surely she would <span role="button" tabindex="0" class="lx-tw" lang="de" data-say="sich auskennen" data-ru="know her way around">sich auskennen</span>, she's a programmer. Dilan went quiet. “A printer? Me? I'm twenty-three.”</p>
+        <p>The printer turned up at Ms. Petersen's, in the physics lab. It remembered chalk and paper maps, but it ran without <span role="button" tabindex="0" class="lx-tw" lang="de" data-say="die Störung" data-ru="an outage">die Störung</span>. I signed the sheet, took a picture of it with my phone, and the paper turned back into a file. <span role="button" tabindex="0" class="lx-tw" lang="de" data-say="Der Fortschritt" data-ru="progress">Der Fortschritt</span>, said Ms. Petersen, sometimes walks in circles. Only one step here was <span role="button" tabindex="0" class="lx-tw" lang="de" data-say="überflüssig" data-ru="unnecessary">überflüssig</span>, and it was called “print”.</p>
+        <p>The certificate arrived that same evening, which really was fast. Lew asked whether <span role="button" tabindex="0" class="lx-tw" lang="de" data-say="die KI" data-ru="artificial intelligence">die KI</span> could <span role="button" tabindex="0" class="lx-tw" lang="de" data-say="ersetzen" data-ru="replace">ersetzen</span> moms. I told him: as long as it doesn't know who owns a printer, <span role="button" tabindex="0" class="lx-tw" lang="de" data-say="die Abhängigkeit" data-ru="the dependence">die Abhängigkeit</span> is mutual.</p>
+      </div>
+      <p class="lx-chips" data-ui><button type="button" class="lx-chip lx-chip--de" lang="de" data-find="das Verfahren">das Verfahren</button><button type="button" class="lx-chip lx-chip--de" lang="de" data-find="die Anwendung">die Anwendung</button><button type="button" class="lx-chip lx-chip--de" lang="de" data-find="das Funkloch">das Funkloch</button><button type="button" class="lx-chip lx-chip--de" lang="de" data-find="Der Speicherplatz">Der Speicherplatz</button><button type="button" class="lx-chip lx-chip--de" lang="de" data-find="verschlüsselt">verschlüsselt</button><button type="button" class="lx-chip lx-chip--de" lang="de" data-find="sich auskennen">sich auskennen</button><button type="button" class="lx-chip lx-chip--de" lang="de" data-find="die Störung">die Störung</button><button type="button" class="lx-chip lx-chip--de" lang="de" data-find="Der Fortschritt">Der Fortschritt</button><button type="button" class="lx-chip lx-chip--de" lang="de" data-find="überflüssig">überflüssig</button><button type="button" class="lx-chip lx-chip--de" lang="de" data-find="die KI">die KI</button><button type="button" class="lx-chip lx-chip--de" lang="de" data-find="ersetzen">ersetzen</button><button type="button" class="lx-chip lx-chip--de" lang="de" data-find="die Abhängigkeit">die Abhängigkeit</button></p>
+      <div class="lx-foot" data-ui><button type="button" class="lx-btn lx-foot__next" data-tab-go="dialoge">Next: dialogues</button></div>
+  </section>
 
-<section id="b"><div class="sh"><span class="n">5</span><h2>Prüfungs-Booster</h2><span class="ln"></span></div><p class="ssub">Redemittel, word formation, collocations, and pairs</p>
-<div class="booster">
-<div class="bh"><svg><use href="#ic-chat"/></svg>Redemittel · Sprechen &amp; Schreiben</div>
-<div id="red"></div>
-<div class="bh cy"><svg><use href="#ic-stack"/></svg>Wortbildung · roots and derivatives</div>
-<div class="wb" id="wb"></div>
-<div class="bh li"><svg><use href="#ic-clock"/></svg>Mini-Grammatik · Konjunktiv II (unreal)</div>
-<div class="gram">
-<p>For hypotheses and unreal conditions, use <b>Konjunktiv II</b>. Common forms: <span class="o">wäre, hätte, könnte, würde</span> + Infinitiv.</p>
-<div class="ex">Wenn ich programmieren <b>könnte</b>, <b>hätte</b> ich bessere Chancen. · Ohne Technik <b>wäre</b> alles langsamer.</div>
-<p>Unreal past: <span class="o">hätte/wäre</span> + Partizip II. <u><b>Hätten</b> wir das <b>gewusst</b>, <b>wären</b> wir überrascht <b>gewesen</b>.</u></p>
-</div>
-<div class="bh cy"><svg><use href="#ic-doc"/></svg>Kollokationen · “word + word”</div>
-<div class="gram">
-<p><b>Geräte</b> vernetzen · <b>Daten</b> auswerten / speichern · <b>Aufgaben</b> automatisieren · <b>Fortschritte</b> machen · <b>digitale Kompetenzen</b> entwickeln · <b>ein System</b> aktualisieren · <b>Technik</b> einsetzen / nutzen · <b>einen Prozess</b> optimieren · <b>auf etwas</b> verzichten.</p>
-</div>
-<div class="bh"><svg><use href="#ic-swap"/></svg>Synonyme &amp; Gegenteile</div>
-<div id="pairs"></div>
-</div></section>
+  <section data-section="dialoge" data-words="256" id="p-dialoge" class="lx-panel" role="tabpanel" aria-labelledby="t-dialoge">
+      <div class="lx-ph">
+        <h2>Dialogues</h2>
+        <p class="lx-kicker"><span class="lx-kicker__ico"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M16 10a2 2 0 0 1-2 2H6.828a2 2 0 0 0-1.414.586l-2.202 2.202A.71.71 0 0 1 2 14.286V4a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z" /> <path d="M20 9a2 2 0 0 1 2 2v10.286a.71.71 0 0 1-1.212.502l-2.202-2.202A2 2 0 0 0 17.172 19H10a2 2 0 0 1-2-2v-1" /> </svg></span><span lang="de">Dialoge</span></p>
+        <p class="lx-hint">The lines appear one by one, like in a messenger. Tap a German line to hear it.</p>
+        <div class="lx-dsel" data-ui role="group" aria-label="Dialogue"><button type="button" class="lx-chip" data-dlg="0" aria-pressed="true">Who owns a printer</button><button type="button" class="lx-chip" data-dlg="1" aria-pressed="false">A program instead of a colleague</button><button type="button" class="lx-chip" data-dlg="2" aria-pressed="false">A call to support</button></div>
+      </div>
+      <div class="lx-dlg" data-dlg-box="0">
+        <div class="lx-dlg__head"><h3>Who owns a printer</h3><span class="lx-badge lx-badge--short">short</span></div>
+        <p class="lx-place"><span class="lx-ico"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M20 10c0 4.993-5.539 10.193-7.399 11.799a1 1 0 0 1-1.202 0C9.539 20.193 4 14.993 4 10a8 8 0 0 1 16 0" /> <circle cx="12" cy="10" r="3" /> </svg></span><span>a call from the waterfront, HafenCity</span></p>
+        <div class="lx-chat" data-chat="0">
+          <div class="lx-msg lx-msg--me" data-line="0" data-who="0"><span class="lx-msg__ava" aria-hidden="true" data-ui>S</span><span class="lx-msg__who" lang="de">Stella</span><p class="lx-msg__tr" lang="de" data-say="Dilan, du kennst dich doch aus. Wo kann ich hier etwas ausdrucken?">Dilan, du kennst dich doch aus. Wo kann ich hier etwas ausdrucken?</p><p class="lx-msg__ru">Dilan, you know about these things. Where can I print something around here?</p></div>
+          <div class="lx-msg" data-line="1" data-who="1"><span class="lx-msg__ava" aria-hidden="true" data-ui>D</span><span class="lx-msg__who" lang="de">Dilan</span><p class="lx-msg__tr" lang="de" data-say="Ausdrucken? Ich dachte, der Antrag läuft komplett online.">Ausdrucken? Ich dachte, der Antrag läuft komplett online.</p><p class="lx-msg__ru">Print? I thought the application was completely online.</p></div>
+          <div class="lx-msg lx-msg--me" data-line="2" data-who="0"><span class="lx-msg__ava" aria-hidden="true" data-ui>S</span><span class="lx-msg__who" lang="de">Stella</span><p class="lx-msg__tr" lang="de" data-say="Fast komplett. Für die Unterschrift brauchen sie Papier.">Fast komplett. Für die Unterschrift brauchen sie Papier.</p><p class="lx-msg__ru">Almost completely. They need paper for the signature.</p></div>
+          <div class="lx-msg" data-line="3" data-who="1"><span class="lx-msg__ava" aria-hidden="true" data-ui>D</span><span class="lx-msg__who" lang="de">Dilan</span><p class="lx-msg__tr" lang="de" data-say="Das lässt sich sicher anders lösen. Aber einen Drucker habe ich nicht.">Das lässt sich sicher anders lösen. Aber einen Drucker habe ich nicht.</p><p class="lx-msg__ru">I'm sure that can be solved another way. But I don't have a printer.</p></div>
+          <div class="lx-msg lx-msg--me" data-line="4" data-who="0"><span class="lx-msg__ava" aria-hidden="true" data-ui>S</span><span class="lx-msg__who" lang="de">Stella</span><p class="lx-msg__tr" lang="de" data-say="Du studierst Informatik und hast keinen Drucker?">Du studierst Informatik und hast keinen Drucker?</p><p class="lx-msg__ru">You study computer science and don't have a printer?</p></div>
+          <div class="lx-msg" data-line="5" data-who="1"><span class="lx-msg__ava" aria-hidden="true" data-ui>D</span><span class="lx-msg__who" lang="de">Dilan</span><p class="lx-msg__tr" lang="de" data-say="Genau deshalb. Frag Frau Petersen, die hebt alles auf.">Genau deshalb. Frag Frau Petersen, die hebt alles auf.</p><p class="lx-msg__ru">That's exactly why. Ask Ms. Petersen, she keeps everything.</p></div>
+        </div>
+        <div class="lx-chat__ctrl" data-ui><button type="button" class="lx-btn" data-next>Next line</button><button type="button" class="lx-btn lx-btn--ghost" data-all>Show all</button><label class="lx-switch"><input type="checkbox" data-ru checked> Translation</label></div>
+      </div>
+      <div class="lx-dlg" data-dlg-box="1">
+        <div class="lx-dlg__head"><h3>A program instead of a colleague</h3><span class="lx-badge lx-badge--medium">medium</span></div>
+        <p class="lx-place"><span class="lx-ico"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M20 10c0 4.993-5.539 10.193-7.399 11.799a1 1 0 0 1-1.202 0C9.539 20.193 4 14.993 4 10a8 8 0 0 1 16 0" /> <circle cx="12" cy="10" r="3" /> </svg></span><span>Marek's shop on Schanzenstraße</span></p>
+        <div class="lx-chat" data-chat="1">
+          <div class="lx-msg" data-line="0" data-who="0"><span class="lx-msg__ava" aria-hidden="true" data-ui>M</span><span class="lx-msg__who" lang="de">Marek</span><p class="lx-msg__tr" lang="de" data-say="Der Vertreter sagt, mit der neuen Kasse spare ich zwei Stunden am Tag.">Der Vertreter sagt, mit der neuen Kasse spare ich zwei Stunden am Tag.</p><p class="lx-msg__ru">The sales rep says the new register will save me two hours a day.</p></div>
+          <div class="lx-msg lx-msg--me" data-line="1" data-who="1"><span class="lx-msg__ava" aria-hidden="true" data-ui>S</span><span class="lx-msg__who" lang="de">Svea</span><p class="lx-msg__tr" lang="de" data-say="Das ist gut möglich. Der Bestand wird dann automatisch erfasst.">Das ist gut möglich. Der Bestand wird dann automatisch erfasst.</p><p class="lx-msg__ru">That's quite possible. Your stock is then recorded automatically.</p></div>
+          <div class="lx-msg" data-line="2" data-who="0"><span class="lx-msg__ava" aria-hidden="true" data-ui>M</span><span class="lx-msg__who" lang="de">Marek</span><p class="lx-msg__tr" lang="de" data-say="Und wenn das Netz ausfällt? Meine alte Kasse braucht nur eine Steckdose.">Und wenn das Netz ausfällt? Meine alte Kasse braucht nur eine Steckdose.</p><p class="lx-msg__ru">And if the network goes down? My old register only needs a socket.</p></div>
+          <div class="lx-msg lx-msg--me" data-line="3" data-who="1"><span class="lx-msg__ava" aria-hidden="true" data-ui>S</span><span class="lx-msg__who" lang="de">Svea</span><p class="lx-msg__tr" lang="de" data-say="Dann läuft sie offline weiter und überträgt die Daten später.">Dann läuft sie offline weiter und überträgt die Daten später.</p><p class="lx-msg__ru">Then it keeps running offline and transfers the data later.</p></div>
+          <div class="lx-msg" data-line="4" data-who="0"><span class="lx-msg__ava" aria-hidden="true" data-ui>M</span><span class="lx-msg__who" lang="de">Marek</span><p class="lx-msg__tr" lang="de" data-say="Ich mag diese Abhängigkeit von einem einzigen Anbieter nicht.">Ich mag diese Abhängigkeit von einem einzigen Anbieter nicht.</p><p class="lx-msg__ru">I don't like this dependence on a single provider.</p></div>
+          <div class="lx-msg lx-msg--me" data-line="5" data-who="1"><span class="lx-msg__ava" aria-hidden="true" data-ui>S</span><span class="lx-msg__who" lang="de">Svea</span><p class="lx-msg__tr" lang="de" data-say="Berechtigt. Frag nach, ob sich deine Daten exportieren lassen.">Berechtigt. Frag nach, ob sich deine Daten exportieren lassen.</p><p class="lx-msg__ru">Fair point. Ask whether your data can be exported.</p></div>
+          <div class="lx-msg" data-line="6" data-who="0"><span class="lx-msg__ava" aria-hidden="true" data-ui>M</span><span class="lx-msg__who" lang="de">Marek</span><p class="lx-msg__tr" lang="de" data-say="Und meine Verkäuferin? Wird sie durch das Ding ersetzt?">Und meine Verkäuferin? Wird sie durch das Ding ersetzt?</p><p class="lx-msg__ru">And my sales assistant? Will that thing replace her?</p></div>
+          <div class="lx-msg lx-msg--me" data-line="7" data-who="1"><span class="lx-msg__ava" aria-hidden="true" data-ui>S</span><span class="lx-msg__who" lang="de">Svea</span><p class="lx-msg__tr" lang="de" data-say="Im Gegenteil. Sie hat dann endlich Zeit für die Kunden.">Im Gegenteil. Sie hat dann endlich Zeit für die Kunden.</p><p class="lx-msg__ru">On the contrary. She'll finally have time for the customers.</p></div>
+          <div class="lx-msg" data-line="8" data-who="0"><span class="lx-msg__ava" aria-hidden="true" data-ui>M</span><span class="lx-msg__who" lang="de">Marek</span><p class="lx-msg__tr" lang="de" data-say="Gut, ich stelle um. Aber der Taschenrechner bleibt in der Schublade.">Gut, ich stelle um. Aber der Taschenrechner bleibt in der Schublade.</p><p class="lx-msg__ru">All right, I'll switch. But the calculator stays in the drawer.</p></div>
+        </div>
+        <div class="lx-chat__ctrl" data-ui><button type="button" class="lx-btn" data-next>Next line</button><button type="button" class="lx-btn lx-btn--ghost" data-all>Show all</button><label class="lx-switch"><input type="checkbox" data-ru checked> Translation</label></div>
+      </div>
+      <div class="lx-dlg" data-dlg-box="2">
+        <div class="lx-dlg__head"><h3>A call to support</h3><span class="lx-badge lx-badge--long">long</span></div>
+        <p class="lx-place"><span class="lx-ico"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M20 10c0 4.993-5.539 10.193-7.399 11.799a1 1 0 0 1-1.202 0C9.539 20.193 4 14.993 4 10a8 8 0 0 1 16 0" /> <circle cx="12" cy="10" r="3" /> </svg></span><span>at home, the screen stuck at 99 percent</span></p>
+        <div class="lx-chat" data-chat="2">
+          <div class="lx-msg" data-line="0" data-who="0"><span class="lx-msg__ava" aria-hidden="true" data-ui>S</span><span class="lx-msg__who" lang="de">Service</span><p class="lx-msg__tr" lang="de" data-say="Technischer Service, guten Tag. Was kann ich für Sie tun?">Technischer Service, guten Tag. Was kann ich für Sie tun?</p><p class="lx-msg__ru">Tech support, good afternoon. What can I do for you?</p></div>
+          <div class="lx-msg lx-msg--me" data-line="1" data-who="1"><span class="lx-msg__ava" aria-hidden="true" data-ui>S</span><span class="lx-msg__who" lang="de">Stella</span><p class="lx-msg__tr" lang="de" data-say="Guten Tag. Mein Antrag bleibt bei 99 Prozent stehen, und zwar seit einer halben Stunde.">Guten Tag. Mein Antrag bleibt bei 99 Prozent stehen, und zwar seit einer halben Stunde.</p><p class="lx-msg__ru">Hello. My application is stuck at 99 percent and has been for half an hour.</p></div>
+          <div class="lx-msg" data-line="2" data-who="0"><span class="lx-msg__ava" aria-hidden="true" data-ui>S</span><span class="lx-msg__who" lang="de">Service</span><p class="lx-msg__tr" lang="de" data-say="Haben Sie es schon mit einem anderen Browser versucht?">Haben Sie es schon mit einem anderen Browser versucht?</p><p class="lx-msg__ru">Have you tried a different browser?</p></div>
+          <div class="lx-msg lx-msg--me" data-line="3" data-who="1"><span class="lx-msg__ava" aria-hidden="true" data-ui>S</span><span class="lx-msg__who" lang="de">Stella</span><p class="lx-msg__tr" lang="de" data-say="Ja, mit drei verschiedenen. Die Datei lässt sich einfach nicht hochladen.">Ja, mit drei verschiedenen. Die Datei lässt sich einfach nicht hochladen.</p><p class="lx-msg__ru">Yes, three different ones. The file just won't upload.</p></div>
+          <div class="lx-msg" data-line="4" data-who="0"><span class="lx-msg__ava" aria-hidden="true" data-ui>S</span><span class="lx-msg__who" lang="de">Service</span><p class="lx-msg__tr" lang="de" data-say="Wie groß ist die Datei denn?">Wie groß ist die Datei denn?</p><p class="lx-msg__ru">How big is the file?</p></div>
+          <div class="lx-msg lx-msg--me" data-line="5" data-who="1"><span class="lx-msg__ava" aria-hidden="true" data-ui>S</span><span class="lx-msg__who" lang="de">Stella</span><p class="lx-msg__tr" lang="de" data-say="Zwölf Megabyte. Es ist ein Foto von einem ausgedruckten Formular.">Zwölf Megabyte. Es ist ein Foto von einem ausgedruckten Formular.</p><p class="lx-msg__ru">Twelve megabytes. It's a photo of a printed form.</p></div>
+          <div class="lx-msg" data-line="6" data-who="0"><span class="lx-msg__ava" aria-hidden="true" data-ui>S</span><span class="lx-msg__who" lang="de">Service</span><p class="lx-msg__tr" lang="de" data-say="Da haben wir es. Erlaubt sind höchstens fünf.">Da haben wir es. Erlaubt sind höchstens fünf.</p><p class="lx-msg__ru">There we have it. Five is the maximum.</p></div>
+          <div class="lx-msg lx-msg--me" data-line="7" data-who="1"><span class="lx-msg__ava" aria-hidden="true" data-ui>S</span><span class="lx-msg__who" lang="de">Stella</span><p class="lx-msg__tr" lang="de" data-say="Warum steht das nirgendwo?">Warum steht das nirgendwo?</p><p class="lx-msg__ru">Why doesn't it say so anywhere?</p></div>
+          <div class="lx-msg" data-line="8" data-who="0"><span class="lx-msg__ava" aria-hidden="true" data-ui>S</span><span class="lx-msg__who" lang="de">Service</span><p class="lx-msg__tr" lang="de" data-say="Das wird mit dem nächsten Update behoben. Verkleinern Sie das Bild bitte.">Das wird mit dem nächsten Update behoben. Verkleinern Sie das Bild bitte.</p><p class="lx-msg__ru">That will be fixed in the next update. Please make the picture smaller.</p></div>
+          <div class="lx-msg lx-msg--me" data-line="9" data-who="1"><span class="lx-msg__ava" aria-hidden="true" data-ui>S</span><span class="lx-msg__who" lang="de">Stella</span><p class="lx-msg__tr" lang="de" data-say="Moment ... Jetzt sind es vier. Und werden meine Daten eigentlich verschlüsselt übertragen?">Moment ... Jetzt sind es vier. Und werden meine Daten eigentlich verschlüsselt übertragen?</p><p class="lx-msg__ru">One moment ... Now it's four. And is my data actually encrypted when it's sent?</p></div>
+          <div class="lx-msg" data-line="10" data-who="0"><span class="lx-msg__ava" aria-hidden="true" data-ui>S</span><span class="lx-msg__who" lang="de">Service</span><p class="lx-msg__tr" lang="de" data-say="Selbstverständlich. Zugang hat nur das zuständige Amt.">Selbstverständlich. Zugang hat nur das zuständige Amt.</p><p class="lx-msg__ru">Of course. Only the office in charge has access.</p></div>
+          <div class="lx-msg lx-msg--me" data-line="11" data-who="1"><span class="lx-msg__ava" aria-hidden="true" data-ui>S</span><span class="lx-msg__who" lang="de">Stella</span><p class="lx-msg__tr" lang="de" data-say="Hundert Prozent! Es hat geklappt.">Hundert Prozent! Es hat geklappt.</p><p class="lx-msg__ru">One hundred percent! It worked.</p></div>
+          <div class="lx-msg" data-line="12" data-who="0"><span class="lx-msg__ava" aria-hidden="true" data-ui>S</span><span class="lx-msg__who" lang="de">Service</span><p class="lx-msg__tr" lang="de" data-say="Wunderbar. Bewerten Sie bitte unser Gespräch, es dauert nur fünf Minuten.">Wunderbar. Bewerten Sie bitte unser Gespräch, es dauert nur fünf Minuten.</p><p class="lx-msg__ru">Wonderful. Please rate our call, it only takes five minutes.</p></div>
+          <div class="lx-msg lx-msg--me" data-line="13" data-who="1"><span class="lx-msg__ava" aria-hidden="true" data-ui>S</span><span class="lx-msg__who" lang="de">Stella</span><p class="lx-msg__tr" lang="de" data-say="Fünf Minuten? Den Satz kenne ich.">Fünf Minuten? Den Satz kenne ich.</p><p class="lx-msg__ru">Five minutes? I know that line.</p></div>
+        </div>
+        <div class="lx-chat__ctrl" data-ui><button type="button" class="lx-btn" data-next>Next line</button><button type="button" class="lx-btn lx-btn--ghost" data-all>Show all</button><label class="lx-switch"><input type="checkbox" data-ru checked> Translation</label></div>
+      </div>
+      <div class="lx-foot" data-ui><button type="button" class="lx-btn lx-foot__next" data-tab-go="uebung">Next: practice</button></div>
+  </section>
 
-<section id="q"><div class="sh"><span class="n">6</span><h2>Quiz</h2><span class="ln"></span></div><p class="ssub">8 questions, level B2–C1, with answers</p>
-<div class="quiz"><div class="qp"><i id="qbar"></i></div><div id="qbody"><div class="qt" id="qt"></div><div id="qo"></div><div class="exp" id="qe"></div></div>
-<div class="qf"><span class="qs" id="qs">0 / 8</span><button class="qn" id="qn" disabled>Weiter ›</button></div></div></section>
+  <section data-section="uebung" data-words="1" id="p-uebung" class="lx-panel" role="tabpanel" aria-labelledby="t-uebung">
+      <div class="lx-ph">
+        <h2>Practice</h2>
+        <p class="lx-kicker"><span class="lx-kicker__ico"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M17.596 12.768a2 2 0 1 0 2.829-2.829l-1.768-1.767a2 2 0 0 0 2.828-2.829l-2.828-2.828a2 2 0 0 0-2.829 2.828l-1.767-1.768a2 2 0 1 0-2.829 2.829z" /> <path d="m2.5 21.5 1.4-1.4" /> <path d="m20.1 3.9 1.4-1.4" /> <path d="M5.343 21.485a2 2 0 1 0 2.829-2.828l1.767 1.768a2 2 0 1 0 2.829-2.829l-6.364-6.364a2 2 0 1 0-2.829 2.829l1.768 1.767a2 2 0 0 0-2.828 2.829z" /> <path d="m9.6 14.4 4.8-4.8" /> </svg></span><span lang="de">Übung</span></p>
+        <ol class="lx-steps" data-ui><li data-step="l-211.ex1">Listen</li><li data-step="l-211.ex2">Match</li><li data-step="l-211.ex3">Fill in the word</li></ol>
+      </div>
+      <a-exercise ref="l-211.ex1"></a-exercise>
+      <a-exercise ref="l-211.ex2"></a-exercise>
+      <a-exercise ref="l-211.ex3"></a-exercise>
+      <div class="lx-foot" data-ui><button type="button" class="lx-btn lx-foot__next" data-tab-go="quest">Next: quest</button></div>
+  </section>
 
-<footer>Wortschatz · Digitalisierung &amp; Technik · B1–C1</footer>
-</div>
+  <section data-section="quest" data-words="13" id="p-quest" class="lx-panel" role="tabpanel" aria-labelledby="t-quest">
+      <div class="lx-ph">
+        <h2>The new system at work</h2>
+        <p class="lx-kicker"><span class="lx-kicker__ico"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <line x1="6" x2="10" y1="11" y2="11" /> <line x1="8" x2="8" y1="9" y2="13" /> <line x1="15" x2="15.01" y1="12" y2="12" /> <line x1="18" x2="18.01" y1="10" y2="10" /> <path d="M17.32 5H6.68a4 4 0 0 0-3.978 3.59c-.006.052-.01.101-.017.152C2.604 9.416 2 14.456 2 16a3 3 0 0 0 3 3c1 0 1.5-.5 2-1l1.414-1.414A2 2 0 0 1 9.828 16h4.344a2 2 0 0 1 1.414.586L17 18c.5.5 1 1 2 1a3 3 0 0 0 3-3c0-1.545-.604-6.584-.685-7.258-.007-.05-.011-.1-.017-.151A4 4 0 0 0 17.32 5z" /> </svg></span><span lang="de">Quest</span></p>
+        <p class="lx-hint">A chat with a character. Pick your lines: if you slip, you get a hint.</p>
+      </div>
+      <a-exercise ref="l-211.ex4" data-sim></a-exercise>
+      <div class="lx-foot" data-ui><button type="button" class="lx-btn lx-foot__next" data-tab-go="test">Next: test</button></div>
+  </section>
 
-<script>
-const vocab=[
-{lvl:1,ic:'screen',art:'die',w:'Technik',tr:'TEKH-nik',ru:'technology',ex:'Die moderne Technik ist faszinierend.'},
-{lvl:1,ic:'phone',art:'das',w:'Handy',tr:'HEN-dee',ru:'cell phone',ex:'Mein Handy ist fast leer.'},
-{lvl:1,ic:'screen',art:'der',w:'Computer',tr:'kom-PYOO-tah',ru:'computer',ex:'Der Computer ist abgestürzt.'},
-{lvl:1,ic:'screen',art:'der',w:'Bildschirm',tr:'BILT-shirm',ru:'screen',ex:'Der Bildschirm ist kaputt.'},
-{lvl:1,ic:'chip',art:'das',w:'Gerät',tr:'guh-RAYT',ru:'device',ex:'Das Gerät funktioniert nicht.'},
-{lvl:1,ic:'power',art:'',w:'einschalten',tr:'EYEN-shahl-ten',ru:'to turn on',ex:'Schalte den PC ein.'},
-{lvl:1,ic:'power',art:'',w:'ausschalten',tr:'OWS-shahl-ten',ru:'to turn off',ex:'Schalte das Gerät aus.'},
-{lvl:1,ic:'tool',art:'',w:'funktionieren',tr:'foonk-tsyoh-NEE-ren',ru:'to work (of a device)',ex:'Das WLAN funktioniert nicht.'},
-{lvl:1,ic:'gear',art:'',w:'benutzen',tr:'buh-NOOT-sen',ru:'to use',ex:'Ich benutze die App täglich.'},
-{lvl:1,ic:'tool',art:'',w:'reparieren',tr:'ray-pah-REE-ren',ru:'to repair',ex:'Kannst du das reparieren?'},
-{lvl:1,ic:'auto',art:'',w:'aktualisieren',tr:'ahk-too-ah-lee-ZEE-ren',ru:'to update',ex:'Du musst die Software aktualisieren.'},
-{lvl:1,ic:'battery',art:'der',w:'Akku',tr:'AH-koo',ru:'battery',ex:'Der Akku hält nur kurz.'},
-{lvl:1,ic:'data',art:'die',w:'Datei',tr:'dah-TY',ru:'file',ex:'Speichere die Datei.'},
-{lvl:1,ic:'gear',art:'',w:'speichern',tr:'SHPY-khern',ru:'to save',ex:'Hast du das Dokument gespeichert?'},
-{lvl:1,ic:'code',art:'das',w:'Programm',tr:'proh-GRAHM',ru:'program',ex:'Das Programm öffnet sich nicht.'},
-{lvl:1,ic:'screen',art:'',w:'digital',tr:'dee-gee-TAHL',ru:'digital',ex:'Alles ist heute digital.'},
-{lvl:1,ic:'net',art:'',w:'modern',tr:'moh-DAIRN',ru:'modern',ex:'Das ist sehr moderne Technik.'},
-{lvl:1,ic:'tool',art:'',w:'installieren',tr:'in-stah-LEE-ren',ru:'to install',ex:'Ich installiere die App.'},
-{lvl:1,ic:'link',art:'',w:'verbinden',tr:'fer-BIN-den',ru:'to connect',ex:'Verbinde das Kabel mit dem PC.'},
-{lvl:1,ic:'gear',art:'die',w:'Software',tr:'SOFT-vair',ru:'software',ex:'Die Software ist veraltet.'},
-{lvl:2,ic:'net',art:'die',w:'Digitalisierung',tr:'dee-gee-tah-lee-ZEE-roong',ru:'digitalization',ex:'Die Digitalisierung schreitet voran.'},
-{lvl:2,ic:'robot',art:'die',w:'künstliche Intelligenz',tr:'',ru:'artificial intelligence',ex:'Künstliche Intelligenz lernt selbstständig.'},
-{lvl:2,ic:'auto',art:'die',w:'Automatisierung',tr:'ow-toh-mah-tee-ZEE-roong',ru:'automation',ex:'Die Automatisierung spart Kosten.'},
-{lvl:2,ic:'cpu',art:'der',w:'Algorithmus',tr:'ahl-goh-RIT-moos',ru:'algorithm',ex:'Der Algorithmus trifft Entscheidungen.'},
-{lvl:2,ic:'data',art:'die',w:'Datenmenge',tr:'DAH-ten-meng-uh',ru:'amount of data',ex:'Riesige Datenmengen werden verarbeitet.'},
-{lvl:2,ic:'cloud',art:'die',w:'Cloud',tr:'klowt',ru:'cloud',ex:'Ich speichere alles in der Cloud.'},
-{lvl:2,ic:'link',art:'',w:'vernetzen',tr:'fer-NET-sen',ru:'to link into a network',ex:'Alle Geräte sind vernetzt.'},
-{lvl:2,ic:'screen',art:'das',w:'Smart Home',tr:'smart hohm',ru:'smart home',ex:'Mein Smart Home steuert das Licht.'},
-{lvl:2,ic:'code',art:'',w:'programmieren',tr:'proh-grah-MEE-ren',ru:'to program',ex:'Sie lernt programmieren.'},
-{lvl:2,ic:'gear',art:'die',w:'Anwendung',tr:'AHN-ven-doong',ru:'application',ex:'Die Anwendung ist benutzerfreundlich.'},
-{lvl:2,ic:'gear',art:'die',w:'Funktion',tr:'foonk-TSYOHN',ru:'function',ex:'Diese Funktion ist neu.'},
-{lvl:2,ic:'shield',art:'der',w:'Datenschutz',tr:'DAH-ten-shoots',ru:'data protection',ex:'Der Datenschutz hat hohe Priorität.'},
-{lvl:2,ic:'eye',art:'',w:'auswerten',tr:'OWS-vair-ten',ru:'to analyze (data)',ex:'Die KI wertet die Daten aus.'},
-{lvl:2,ic:'gear',art:'',w:'steuern',tr:'SHTOY-ern',ru:'to control',ex:'Man kann das per App steuern.'},
-{lvl:2,ic:'auto',art:'',w:'ersetzen',tr:'er-ZET-sen',ru:'to replace',ex:'Maschinen ersetzen manche Jobs.'},
-{lvl:3,ic:'auto',art:'die',w:'Effizienz',tr:'ef-ee-TSYENTS',ru:'efficiency',ex:'Die Effizienz steigt deutlich.'},
-{lvl:3,ic:'cpu',art:'der',w:'Fortschritt',tr:'FORT-shrit',ru:'progress',ex:'Der technische Fortschritt ist rasant.'},
-{lvl:3,ic:'shield',art:'der',w:'Hackerangriff',tr:'HEK-ah-ahn-grif',ru:'hacker attack',ex:'Ein Hackerangriff legte die Systeme lahm.'},
-{lvl:3,ic:'net',art:'die',w:'digitale Kluft',tr:'',ru:'digital divide',ex:'Die digitale Kluft wächst.'},
-{lvl:3,ic:'robot',art:'',w:'autonom',tr:'ow-toh-NOHM',ru:'autonomous',ex:'Autonome Autos sind in der Erprobung.'},
-{lvl:3,ic:'cpu',art:'die',w:'Rechenleistung',tr:'REKH-en-lys-toong',ru:'computing power',ex:'Die Rechenleistung verdoppelt sich.'},
-{lvl:3,ic:'gear',art:'',w:'optimieren',tr:'op-tee-MEE-ren',ru:'to optimize',ex:'Wir optimieren den Prozess.'},
-{lvl:3,ic:'eye',art:'die',w:'Überwachung',tr:'ü-bah-VAH-khoong',ru:'surveillance',ex:'Digitale Überwachung ist umstritten.'},
-{lvl:3,ic:'net',art:'die',w:'Vernetzung',tr:'fer-NET-soong',ru:'networking (of devices)',ex:'Die Vernetzung der Geräte nimmt zu.'},
-{lvl:3,ic:'3d',art:'',w:'Fluch und Segen',tr:'',ru:'a blessing and a curse',ex:'Technik ist Fluch und Segen zugleich.'}
-];
-const phrases=[
-{de:'ein Gerät einschalten / ausschalten',tr:'',ru:'to turn a device on / off'},
-{de:'eine App installieren',tr:'',ru:'to install an app'},
-{de:'die Software aktualisieren',tr:'',ru:'to update the software'},
-{de:'Daten speichern',tr:'DAH-ten SHPY-khern',ru:'to save data'},
-{de:'Daten auswerten',tr:'DAH-ten OWS-vair-ten',ru:'to analyze data'},
-{de:'Geräte vernetzen',tr:'guh-RAY-tuh fer-NET-sen',ru:'to connect devices'},
-{de:'Aufgaben automatisieren',tr:'',ru:'to automate tasks'},
-{de:'digitale Kompetenzen entwickeln',tr:'',ru:'to develop digital skills'},
-{de:'einen Prozess optimieren',tr:'',ru:'to optimize a process'},
-{de:'Fortschritte machen',tr:'FORT-shrit-uh MAH-khen',ru:'to make progress'},
-{de:'mit der Zeit gehen',tr:'mit dair tsite GAY-en',ru:'to move with the times'},
-{de:'auf etwas verzichten',tr:'owf ET-vahs fer-TSIKH-ten',ru:'to do without something'},
-{de:'Technik sinnvoll einsetzen',tr:'',ru:'to put technology to good use'},
-{de:'den Datenschutz gewährleisten',tr:'',ru:'to guarantee data protection'},
-{de:'Arbeitsplätze ersetzen',tr:'',ru:'to replace jobs'},
-{de:'per App steuern',tr:'pair ep SHTOY-ern',ru:'to control by app'},
-{de:'in die Cloud hochladen',tr:'',ru:'to upload to the cloud'},
-{de:'ein System hacken',tr:'eyen züs-TAYM HEK-en',ru:'to hack a system'},
-{de:'künstliche Intelligenz einsetzen',tr:'',ru:'to use AI'},
-{de:'rasante Fortschritte machen',tr:'',ru:'to make rapid progress'},
-{de:'die Effizienz steigern',tr:'',ru:'to increase efficiency'},
-{de:'Schritt halten mit',tr:'shrit HAHL-ten mit',ru:'to keep up with'}
-];
-const redemittel=[
-{de:'Die Digitalisierung bringt sowohl Chancen als auch Risiken.',ru:'Digitalization brings both opportunities and risks.'},
-{de:'Ein großer Vorteil der KI ist, dass …',ru:'A big advantage of AI is that …'},
-{de:'Problematisch finde ich, dass Maschinen …',ru:'What I find problematic is that machines …'},
-{de:'Einerseits steigt die Effizienz, andererseits …',ru:'On the one hand efficiency is rising, on the other hand …'},
-{de:'Meiner Meinung nach sollte man Technik verantwortungsvoll nutzen.',ru:'In my opinion, technology should be used responsibly.'},
-{de:'Im Vergleich zu früher läuft heute vieles automatisch.',ru:'Compared to the past, a lot of things run automatically today.'},
-{de:'Es besteht die Gefahr, dass Arbeitsplätze wegfallen.',ru:'There is a danger that jobs will disappear.'},
-{de:'Man darf den Datenschutz nicht vernachlässigen.',ru:'Data protection must not be neglected.'},
-{de:'Wenn wir digitale Kompetenzen fördern, …',ru:'If we promote digital skills, …'},
-{de:'Letztlich kommt es darauf an, wie wir die Technik einsetzen.',ru:'In the end, it all depends on how we use technology.'}
-];
-const wordbuild=[
-{root:'digital (digital)',d:'die <b>Digital</b>isierung · <b>digital</b>isieren · das <b>Digital</b>e · die <b>Digital</b>kamera'},
-{root:'die Technik (technology)',d:'der <b>Techn</b>iker · <b>techn</b>isch · die <b>Techn</b>ologie · <b>techno</b>logisch · die Bio<b>technik</b>'},
-{root:'rechnen (to calculate)',d:'der <b>Rechn</b>er · die <b>Rechen</b>leistung · das <b>Rechen</b>zentrum · be<b>rechnen</b>'},
-{root:'die Daten (data)',d:'die <b>Daten</b>menge · der <b>Daten</b>schutz · die <b>Daten</b>bank · das <b>Daten</b>volumen'},
-{root:'programmieren',d:'das <b>Programm</b> · der <b>Programmier</b>er · die <b>Programmier</b>ung · die <b>Programmier</b>sprache'}
-];
-const pairs=[
-{a:'einschalten',b:'ausschalten',t:'opp',ru:'to turn on / to turn off'},
-{a:'digital',b:'analog',t:'opp',ru:'digital / analog'},
-{a:'die Software',b:'die Hardware',t:'opp',ru:'software / hardware'},
-{a:'das Gerät',b:'die Maschine',t:'syn',ru:'device / machine'},
-{a:'modern',b:'veraltet',t:'opp',ru:'modern / outdated'},
-{a:'benutzen',b:'verwenden',t:'syn',ru:'to use'},
-{a:'online',b:'offline',t:'opp',ru:'online / offline'},
-{a:'die Funktion',b:'die Anwendung',t:'syn',ru:'function / application'},
-{a:'manuell',b:'automatisch',t:'opp',ru:'manual / automatic'}
-];
-const quiz=[
-{q:'“If I could program, I would have better chances”:',o:['Wenn ich programmieren könnte, hätte ich bessere Chancen','Wenn ich programmieren kann, habe ich bessere Chancen','Wenn ich programmieren würde können, hätte ich Chancen'],a:0,ex:'Konjunktiv II: könnte + hätte for an unreal condition.'},
-{q:'Unreal past: “If we had known …”:',o:['Wenn wir gewusst hätten','Wenn wir gewusst haben','Wenn wir wussten'],a:0,ex:'Konjunktiv II in the past: hätten + Partizip II (gewusst).'},
-{q:'The article of “Gerät”:',o:['der','die','das'],a:2,ex:'das Gerät (device).'},
-{q:'The opposite of “Software”:',o:['Hardware','Cloud','App'],a:0,ex:'Software (programs) ↔ Hardware (physical parts).'},
-{q:'“To analyze data”:',o:['Daten auswerten','Daten ausschalten','Daten verbinden'],a:0,ex:'Daten auswerten: a fixed collocation.'},
-{q:'“autonom” means:',o:['outdated','independent','slow'],a:1,ex:'autonom: working without a human in control.'},
-{q:'Konjunktiv II of “haben”:',o:['hätte','habe','hatte'],a:0,ex:'haben → hätte (Ich hätte gern…).'},
-{q:'“digitale Kluft” is:',o:['internet speed','digital divide','amount of data'],a:1,ex:'digitale Kluft: unequal access to technology and skills.'}
-];
-const vc=document.getElementById('vocab');let cur=0;
-vocab.forEach(v=>{if(v.lvl!==cur){cur=v.lvl;const h=document.createElement('div');h.className='lvl l'+cur;h.textContent=cur===1?'B1 · Grundwortschatz':cur===2?'B2 · Aufbauwortschatz':'C1 · Oberstufe';vc.appendChild(h);}
-const a=v.art?'<span class="art '+v.art+'">'+v.art+'</span> ':'';
-const d=document.createElement('div');d.className='w l'+v.lvl;d.innerHTML='<div class="ic"><svg><use href="#ic-'+v.ic+'"/></svg></div><div class="b"><div class="t">'+a+v.w+'</div><div class="tr">'+v.tr+'</div><div class="ru">'+v.ru+'</div><div class="ex">'+v.ex+'</div></div>';vc.appendChild(d);});
-const pc=document.getElementById('phr');phrases.forEach(p=>{const d=document.createElement('div');d.className='p';d.innerHTML='<div class="de">'+p.de+'</div>'+(p.tr?'<div class="tr">['+p.tr+']</div>':'')+'<div class="ru">'+p.ru+'</div>';pc.appendChild(d);});
-const rc=document.getElementById('red');redemittel.forEach(r=>{const d=document.createElement('div');d.className='red';d.innerHTML='<div class="de">'+r.de+'</div><div class="ru">'+r.ru+'</div>';rc.appendChild(d);});
-const wbc=document.getElementById('wb');wordbuild.forEach(w=>{const d=document.createElement('div');d.className='wbi';d.innerHTML='<div class="root">'+w.root+'</div><div class="deriv">'+w.d+'</div>';wbc.appendChild(d);});
-const prc=document.getElementById('pairs');pairs.forEach(p=>{const d=document.createElement('div');d.className='pair';d.innerHTML='<span class="l">'+p.a+'</span><span class="sym">'+(p.t==='opp'?'≠':'=')+'</span><span class="r">'+p.b+'</span><span class="pru">'+p.ru+'</span>';prc.appendChild(d);});
-let qi=0,sc=0,ans=false;const qt=document.getElementById('qt'),qo=document.getElementById('qo'),qe=document.getElementById('qe'),qbar=document.getElementById('qbar'),qs=document.getElementById('qs'),qn=document.getElementById('qn'),qbody=document.getElementById('qbody');
-function rq(){ans=false;qn.disabled=true;qe.className='exp';const it=quiz[qi];qt.textContent=(qi+1)+'. '+it.q;qo.innerHTML='';qbar.style.width=(qi/quiz.length*100)+'%';it.o.forEach((o,i)=>{const b=document.createElement('button');b.className='opt';b.textContent=o;b.onclick=()=>pick(i,b,it);qo.appendChild(b);});}
-function pick(i,b,it){if(ans)return;ans=true;[...qo.children].forEach((x,j)=>{x.disabled=true;if(j===it.a)x.classList.add('ok');});if(i!==it.a)b.classList.add('no');if(i===it.a)sc++;qs.textContent=sc+' / '+quiz.length;qe.textContent='✔ '+it.ex;qe.className='exp show';qn.disabled=false;}
-qn.onclick=()=>{if(qi<quiz.length-1){qi++;rq();}else{qbar.style.width='100%';const p=Math.round(sc/quiz.length*100);qbody.innerHTML='<div class="qr"><div class="big">'+sc+' / '+quiz.length+'</div><p>'+(p>=80?'Ausgezeichnet!':p>=50?'Gut gemacht!':'Weiter üben!')+' ('+p+'%)</p></div>';qn.textContent='Neu';qn.onclick=()=>location.reload();}};
-rq();
+  <section data-section="test" data-words="11" id="p-test" class="lx-panel" role="tabpanel" aria-labelledby="t-test">
+      <div class="lx-ph">
+        <h2>Test</h2>
+        <p class="lx-kicker"><span class="lx-kicker__ico"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M21.801 10A10 10 0 1 1 17 3.335" /> <path d="m9 11 3 3L22 4" /> </svg></span><span lang="de">Test</span></p>
+        <p>Questions on the words and phrases of the lesson. You need 80% to pass.</p>
+      </div>
+      <a-quiz ref="l-211.check1"></a-quiz>
+      <div class="lx-res" data-ui hidden></div>
+      <div class="lx-foot" data-ui><button type="button" class="lx-btn lx-foot__next" data-tab-go="merkzettel">Next: summary</button></div>
+  </section>
+
+  <section data-section="merkzettel" data-words="54" id="p-merkzettel" class="lx-panel" role="tabpanel" aria-labelledby="t-merkzettel">
+      <div class="lx-ph">
+        <h2>Lesson summary</h2>
+        <p class="lx-kicker"><span class="lx-kicker__ico"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M13.4 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-7.4" /> <path d="M2 6h4" /> <path d="M2 10h4" /> <path d="M2 14h4" /> <path d="M2 18h4" /> <path d="M21.378 5.626a1 1 0 1 0-3.004-3.004l-5.01 5.012a2 2 0 0 0-.506.854l-.837 2.87a.5.5 0 0 0 .62.62l2.87-.837a2 2 0 0 0 .854-.506z" /> </svg></span><span lang="de">Merkzettel</span></p>
+        <div class="lx-cheat__ctrl" data-ui><label class="lx-switch"><input type="checkbox" data-hide-ru> Hide translation</label></div>
+      </div>
+      <table class="lx-table"><tbody>
+        <tr><td lang="de" data-say="die KI"><i class="lx-art lx-art--die">die</i> KI<small data-ui><span>singular only</span></small></td><td>artificial intelligence</td></tr>
+        <tr><td lang="de" data-say="die Anwendung"><i class="lx-art lx-art--die">die</i> Anwendung<small data-ui><span>pl.</span> die Anwendungen</small></td><td>application</td></tr>
+        <tr><td lang="de" data-say="der Speicherplatz"><i class="lx-art lx-art--der">der</i> Speicherplatz<small data-ui><span>singular only</span></small></td><td>storage space</td></tr>
+        <tr><td lang="de" data-say="das Funkloch"><i class="lx-art lx-art--das">das</i> Funkloch<small data-ui><span>pl.</span> die Funklöcher</small></td><td>dead spot</td></tr>
+        <tr><td lang="de" data-say="die Störung"><i class="lx-art lx-art--die">die</i> Störung<small data-ui><span>pl.</span> die Störungen</small></td><td>outage</td></tr>
+        <tr><td lang="de" data-say="ausfallen">ausfallen<small data-ui>er fällt aus, ist ausgefallen</small></td><td>to go down, to fail</td></tr>
+        <tr><td lang="de" data-say="übertragen">übertragen<small data-ui>er überträgt, hat übertragen</small></td><td>to transfer</td></tr>
+        <tr><td lang="de" data-say="die Schnittstelle"><i class="lx-art lx-art--die">die</i> Schnittstelle<small data-ui><span>pl.</span> die Schnittstellen</small></td><td>interface</td></tr>
+        <tr><td lang="de" data-say="der Netzausbau"><i class="lx-art lx-art--der">der</i> Netzausbau<small data-ui><span>singular only</span></small></td><td>network expansion</td></tr>
+        <tr><td lang="de" data-say="der Fortschritt"><i class="lx-art lx-art--der">der</i> Fortschritt<small data-ui><span>pl.</span> die Fortschritte</small></td><td>progress</td></tr>
+        <tr><td lang="de" data-say="der Wandel"><i class="lx-art lx-art--der">der</i> Wandel<small data-ui><span>singular only</span></small></td><td>transformation</td></tr>
+        <tr><td lang="de" data-say="umstellen">umstellen<small data-ui>er stellt um, hat umgestellt</small></td><td>to switch over</td></tr>
+        <tr><td lang="de" data-say="vereinfachen">vereinfachen<small data-ui>er vereinfacht, hat vereinfacht</small></td><td>to simplify</td></tr>
+        <tr><td lang="de" data-say="ersetzen">ersetzen<small data-ui>er ersetzt, hat ersetzt</small></td><td>to replace</td></tr>
+        <tr><td lang="de" data-say="sich auskennen">sich auskennen<small data-ui>er kennt sich aus, hat sich ausgekannt</small></td><td>to know one's way around</td></tr>
+        <tr><td lang="de" data-say="verfügbar">verfügbar</td><td>available</td></tr>
+        <tr><td lang="de" data-say="überflüssig">überflüssig<small data-ui>überflüssiger, am überflüssigsten</small></td><td>unnecessary</td></tr>
+        <tr><td lang="de" data-say="das Verfahren"><i class="lx-art lx-art--das">das</i> Verfahren<small data-ui><span>pl.</span> die Verfahren</small></td><td>procedure</td></tr>
+        <tr><td lang="de" data-say="der Arbeitsablauf"><i class="lx-art lx-art--der">der</i> Arbeitsablauf<small data-ui><span>pl.</span> die Arbeitsabläufe</small></td><td>workflow</td></tr>
+        <tr><td lang="de" data-say="der Zugang"><i class="lx-art lx-art--der">der</i> Zugang<small data-ui><span>pl.</span> die Zugänge</small></td><td>access</td></tr>
+        <tr><td lang="de" data-say="die Sicherheitslücke"><i class="lx-art lx-art--die">die</i> Sicherheitslücke<small data-ui><span>pl.</span> die Sicherheitslücken</small></td><td>security gap</td></tr>
+        <tr><td lang="de" data-say="verschlüsseln">verschlüsseln<small data-ui>er verschlüsselt, hat verschlüsselt</small></td><td>to encrypt</td></tr>
+        <tr><td lang="de" data-say="die Abhängigkeit"><i class="lx-art lx-art--die">die</i> Abhängigkeit<small data-ui><span>pl.</span> die Abhängigkeiten</small></td><td>dependence</td></tr>
+        <tr><td lang="de" data-say="der Datenmissbrauch"><i class="lx-art lx-art--der">der</i> Datenmissbrauch<small data-ui><span>singular only</span></small></td><td>misuse of data</td></tr>
+        <tr><td lang="de" data-say="die Überwachung"><i class="lx-art lx-art--die">die</i> Überwachung<small data-ui><span>singular only</span></small></td><td>surveillance</td></tr>
+        <tr><td lang="de" data-say="anfällig">anfällig<small data-ui>anfälliger, am anfälligsten</small></td><td>prone to failure</td></tr>
+      </tbody></table>
+      
+      
+  </section>
+</main>
+
+<template data-achievement data-title="+26 words banked" data-kicker="Lesson complete" data-text="Going digital. These words are yours now.">
+  <svg class="lx-stamp" viewBox="0 0 160 160" aria-hidden="true">
+    <defs><path id="lx-ring" d="M80 80m-57 0a57 57 0 1 1 114 0a57 57 0 1 1-114 0"/></defs>
+    <circle cx="80" cy="80" r="74" fill="var(--lx-paper)" stroke="var(--lx-accent)" stroke-width="5"/>
+    <circle cx="80" cy="80" r="45" fill="none" stroke="var(--lx-accent)" stroke-width="1.5" stroke-dasharray="3 4"/>
+    <text font-size="14" font-weight="800" fill="var(--lx-accent)"><textPath href="#lx-ring" textLength="352" lengthAdjust="spacing">Hamburg · B2 · Hamburg · B2 · Hamburg · B2 · </textPath></text>
+    <text class="lx-stamp__n" x="80" y="88" text-anchor="middle" font-size="34" font-weight="900" fill="var(--lx-accent)">+26</text>
+    <text x="80" y="107" text-anchor="middle" font-size="13" font-weight="800" fill="var(--lx-ink)">Wörter</text>
+  </svg>
+</template>
+
+<script src="../kit/v1/gsap.min.js"></script>
+<script type="module" src="../kit/v1/kit.js"></script>
+<script src="../kit/v1/tracker.js" defer></script>
+<script src="../kit/v1/lexicon.js" defer></script>
+<script type="module">
+/* l-211: a paper form flies into the phone as pixels and comes back, passive switch (kann ... werden, lässt sich, -bar), photo storage */
+(function () {
+  const $ = (s, r = document) => r.querySelector(s);
+  const $$ = (s, r = document) => [...r.querySelectorAll(s)];
+  const gsap = window.gsap;
+  const calm = matchMedia('(prefers-reduced-motion: reduce)').matches || !gsap;
+  const el = (tag, cls, html) => { const e = document.createElement(tag); if (cls) e.className = cls; if (html) e.innerHTML = html; return e; };
+  const btn = (cls, html) => { const b = el('button', cls, html); b.type = 'button'; return b; };
+  const say = (t) => window.LessonKit?.speak(t);
+
+  const SEAM = ['Speicher-platz', 'Sicherheits-lücke', 'Abhängig-keit', 'Daten-missbrauch', 'Über-wachung', 'Arbeits-ablauf', 'Schnitt-stelle', 'Netz-ausbau', 'über-flüssig', 'verein-fachen', 'verschlüs-seln', 'Fort-schritt', 'An-wendung', 'Ver-fahren', 'Funk-löcher'];
+  $$('.lx-card__tr, .lx-card__sub b, .lx-card dd, .lx-table td[lang]').forEach((e) => {
+    const w = document.createTreeWalker(e, NodeFilter.SHOW_TEXT);
+    while (w.nextNode()) SEAM.forEach((m) => { w.currentNode.data = w.currentNode.data.replace(m.replace('-', ''), m.replace('-', '\u00ad')); });
+  });
+  $$('.lx-panel h2').forEach((h) => { const t = h.textContent.trim().split(' '); if (t.length > 1) { const last = t.pop(); h.innerHTML = `${t.join(' ')} <em>${last}</em>`; } });
+
+  /* ---------- first screen ---------- */
+  const hero = $('.lx-hero'); const h1 = $('h1', hero);
+  const two = h1.textContent.trim().split(/\s+(?=&)/);
+  if (two.length === 2) { h1.setAttribute('aria-label', h1.textContent.trim()); h1.innerHTML = `${two[0]} <em>${two[1].replace('&', '&amp;').replace(' ', '\u00a0')}</em>`; }
+  const go = btn('dg-go', 'Einschalten'); go.lang = 'de'; go.dataset.ui = ''; go.addEventListener('click', () => $('.lx-tab')?.click());
+  $('.lx-scene').after(go);
+  const app = $('.dg-app'); const num = $('.dg-n', app); const msg = $('.dg-msg', app); const ttl = $('.dg-t', app); const px = $$('.dg-px'); const paper = $('.dg-paper'); const hand = $('.dg-hand');
+  const show = (step, t, v, m) => { app.dataset.step = step; ttl.textContent = t; num.textContent = `${Math.round(v)} %`; app.style.setProperty('--v', v / 100); msg.textContent = m; };
+  if (calm) show(4, 'Antrag', 100, 'Bitte ausdrucken!');
+  else {
+    let tl;
+    /* squares travel to the middle of the screen; numbers are in paper units */
+    const target = () => { const p = paper.getBoundingClientRect(); const a = app.getBoundingClientRect(); const k = 140 / p.width; return [(a.left + a.width / 2 - p.left) * k, (a.top + a.height / 2 - p.top) * k]; };
+    const play = () => {
+      tl?.kill(); const [tx, ty] = target(); const o = { v: 0 }; const put = (s, t, m) => () => show(s, t, o.v, m());
+      const at = (i) => [(i % 7) * 20 + 10, Math.floor(i / 7) * 20 + 10];
+      gsap.set(px, { x: 0, y: 0, scale: 1, rotation: 0, opacity: 1 }); show(1, 'Antrag', 0, 'wird übertragen');
+      const fly = { x: (i) => tx - at(i)[0] + gsap.utils.random(-22, 22), y: (i) => ty - at(i)[1] + gsap.utils.random(-46, 46), scale: 0.5, rotation: () => gsap.utils.random(-120, 120), transformOrigin: '50% 50%' };
+      tl = gsap.timeline({ delay: 0.5 })
+        .to(px, { ...fly, duration: 0.85, ease: 'power2.inOut', stagger: { amount: 1.9, from: 'random' } }, 0)
+        .to(px, { opacity: 0, duration: 0.12, stagger: { amount: 1.9, from: 'random' } }, 0.8)
+        .to(o, { v: 62, duration: 1.5, ease: 'none', onUpdate: put(1, 'Antrag', () => 'wird übertragen') }, 0.7)
+        .add(() => { show(2, 'Speicher', o.v, 'Speicher voll'); gsap.fromTo(hand, { rotation: 0 }, { keyframes: { rotation: [0, 1.4, -1.4, 1, 0] }, duration: 0.35 }); }, 2.25)
+        .to(o, { v: 87, duration: 0.8, ease: 'none', onUpdate: put(1, 'Antrag', () => 'wird übertragen') }, 3.5)
+        .add(() => show(3, 'Netz', 87, 'Funkloch ...'), 4.35)
+        .to(o, { v: 100, duration: 0.7, ease: 'none', onUpdate: put(1, 'Antrag', () => 'wird übertragen') }, 5.6)
+        .add(() => show(4, 'Fertig', 100, 'Bitte ausdrucken!'), 6.35)
+        .set(px, { opacity: 1 }, 7.1)
+        .to(px, { x: 0, y: 0, scale: 1, rotation: 0, duration: 0.7, ease: 'back.out(1.2)', stagger: { amount: 1.1, from: 'end' } }, 7.1);
+    };
+    show(1, 'Antrag', 0, 'wird übertragen');
+    gsap.timeline({ defaults: { ease: 'power3.out' } })
+      .from(h1, { y: 40, opacity: 0, duration: 0.7, clearProps: 'transform,opacity' }, 0)
+      .from('.dg-stage', { y: 150, duration: 0.95, ease: 'expo.out', clearProps: 'transform' }, 0.05)
+      .from(paper, { y: -60, opacity: 0, duration: 0.6 }, 0.35);
+    gsap.delayedCall(1.1, play);
+    hand.addEventListener('click', () => { say('Der Antrag wird übertragen.'); play(); });
+    new IntersectionObserver(([e]) => hero.classList.toggle('dg-still', !e.isIntersecting)).observe(hero);
+  }
+
+  /* ---------- passive switch ---------- */
+  const ph = $('#p-woerter .lx-ph');
+  if (ph) {
+    const S = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">';
+    const T = [
+      { n: 'Problem', c: '#C81E74', i: '<path d="M12 9v4M12 17h.01M10.3 3.9L2.4 18a2 2 0 0 0 1.700 3h15.800a2 2 0 0 0 1.700-3L13.700 3.900a2 2 0 0 0-3.400 0z"/>', s: 'Das Problem', p: 'gelöst', v: 'lösen', b: 'lösbar', ru: 'The problem can be solved.' },
+      { n: 'Daten', c: '#0A62F0', pl: 1, i: '<ellipse cx="12" cy="5" rx="8" ry="3"/><path d="M4 5v14c0 1.700 3.600 3 8 3s8-1.300 8-3V5M4 12c0 1.700 3.600 3 8 3s8-1.300 8-3"/>', s: 'Die Daten', p: 'übertragen', v: 'übertragen', b: 'übertragbar', ru: 'The data can be transferred.' },
+      { n: 'Gerät', c: '#0B7A43', i: '<path d="M14.700 6.300a4 4 0 0 0 5 5l-9 9a2.100 2.100 0 0 1-3-3zM14.700 6.300l3-3a6 6 0 0 1 3 7"/>', s: 'Das Gerät', p: 'repariert', v: 'reparieren', b: 'reparierbar', ru: 'The device can be repaired.' },
+      { n: 'Schrift', c: '#8A5300', i: '<path d="M4 7V4h16v3M9 20h6M12 4v16"/>', s: 'Die Schrift', p: 'gelesen', v: 'lesen', b: 'lesbar', ru: 'The handwriting can be read.' },
+    ];
+    const WHY = [['On paper', 'Five words. The passive infinitive waits at the very end.'], ['Out loud', 'lassen takes sich, and the verb stays in its plain form.'], ['In one word', 'Verb stem plus -bar, like English “-able”. Said and done.']];
+    const box = el('div', 'dg-mach', `<h3>Same thing, only shorter</h3><p>One idea, three lengths. Switch and watch where the pink verb jumps.</p><div class="dg-seg" role="group" aria-label="Style">${WHY.map((w) => `<button type="button">${w[0]}</button>`).join('')}</div><p class="dg-line" lang="de"></p><div class="dg-say" aria-live="polite"><p><b></b><span></span></p><button type="button" class="lx-say" aria-label="Listen"></button></div><div class="dg-pick" lang="de">${T.map((t) => `<button type="button" style="--c:${t.c}"><span class="lx-ico">${S}${t.i}</svg></span>${t.n}</button>`).join('')}</div>`);
+    box.dataset.ui = '';
+    const line = $('.dg-line', box); const seg = $$('.dg-seg button', box); const pick = $$('.dg-pick button', box); const talk = $('.dg-say .lx-say', box); talk.innerHTML = $('.lx-say__ico')?.outerHTML || '';
+    let m = 0; let k = 0; let auto = !calm;
+    const parts = () => { const t = T[k]; return [[['s', t.s], ['v', t.pl ? 'können' : 'kann'], ['r', t.p], ['v', 'werden.']], [['s', t.s], ['v', t.pl ? 'lassen' : 'lässt'], ['v', 'sich'], ['r', `${t.v}.`]], [['s', t.s], ['v', t.pl ? 'sind' : 'ist'], ['r', `${t.b}.`]]][m]; };
+    const draw = () => {
+      const old = $('.r', line)?.getBoundingClientRect();
+      line.innerHTML = parts().map(([c, w]) => `<span class="${c}">${w}</span>`).join(' ');
+      seg.forEach((b, i) => b.setAttribute('aria-pressed', String(i === m))); pick.forEach((b, i) => b.setAttribute('aria-pressed', String(i === k)));
+      $('.dg-say b', box).textContent = T[k].ru; $('.dg-say span', box).textContent = WHY[m][1];
+      if (calm || !box.offsetParent) return;
+      const r = $('.r', line); const now = r.getBoundingClientRect();
+      if (old?.width) gsap.fromTo(r, { x: old.left - now.left, y: old.top - now.top, scale: 1.08 }, { x: 0, y: 0, scale: 1, duration: 0.6, ease: 'back.out(1.5)' });
+      gsap.fromTo($$('.v', line), { scale: 0.3, opacity: 0 }, { scale: 1, opacity: 1, duration: 0.4, delay: 0.12, stagger: 0.07, ease: 'back.out(2)' });
+    };
+    seg.forEach((b, i) => b.addEventListener('click', () => { auto = false; m = i; draw(); say(line.textContent); }));
+    pick.forEach((b, i) => b.addEventListener('click', () => { auto = false; k = i; draw(); say(line.textContent); }));
+    talk.addEventListener('click', () => say(line.textContent));
+    ph.after(box); draw();
+    if (auto) new IntersectionObserver((e, o) => { if (!e[0].isIntersecting) return; o.disconnect(); [1, 2].forEach((x, i) => gsap.delayedCall(1.4 + i * 1.7, () => { if (auto) { m = x; draw(); } })); }, { threshold: 0.6 }).observe(box);
+  }
+
+  /* ---------- storage: delete ferry photos, a sentence appears under them ---------- */
+  const st = $('.lx-story');
+  if (st) {
+    const W = ['Der', 'Speicher', 'war', 'voll,', 'jetzt', 'ist', 'wieder', 'Platz'];
+    const SKY = ['#8EC5FF', '#FFC48A', '#B8C3D6', '#F7A7C4', '#9ADBD0', '#C9B6F2', '#FFDF8A', '#7FA9E6'];
+    const ferry = (i) => `<svg viewBox="0 0 80 80" aria-hidden="true"><path d="M0 0h80v80H0z" fill="${SKY[i]}"/><circle cx="${14 + i * 7}" cy="${20 + (i % 3) * 5}" r="8" fill="#fff"/><path d="M0 50h80v30H0z" fill="#1F4B8F"/><g transform="translate(${(i % 4) * 5 - 6} 0)"><path d="M12 48h58l-8 14H20z" fill="#fff"/><path d="M12 48h58l-2.500 5h-53z" fill="#C6262E"/><path d="M24 34h34v14H24z" fill="#F3F4F7"/><path d="M28 38h6v5h-6zM38 38h6v5h-6zM48 38h6v5h-6z" fill="#1F4B8F"/><path d="M34 24h16v10H34z" fill="#fff"/><path d="M52 22h6v12h-6z" fill="#0A0B0F"/></g><path d="M0 64q10-5 20 0t20 0 20 0 20 0v16H0z" fill="#17396D"/></svg>`;
+    const box = el('div', 'dg-store', `<div><h3>Speicher voll</h3><p>Eight pictures of the same ferry. Delete them: there's a sentence hidden underneath.</p></div><div><div class="dg-cap"><i></i></div><p class="dg-store__n"><span lang="de">Speicherplatz</span><span class="dg-pc">100 %</span></p></div><p class="dg-out" aria-live="polite"></p><div class="dg-pics">${W.map((w, i) => `<button type="button" aria-label="Photo ${i + 1}">${ferry(i)}</button>`).join('')}</div>`);
+    box.dataset.ui = ''; let gone = 0;
+    const pics = $$('.dg-pics button', box); const out = $('.dg-out', box);
+    pics.forEach((b, i) => b.addEventListener('click', () => {
+      gone += 1; const v = 100 - gone * 11; $('.dg-cap', box).style.setProperty('--v', v / 100); $('.dg-pc', box).textContent = `${v} %`; b.disabled = true;
+      const w = el('span', '', W[i]); w.lang = 'de'; const pic = $('svg', b);
+      if (calm) pic.replaceWith(w); else { gsap.to(pic, { scale: 0.2, rotation: 40, opacity: 0, transformOrigin: '50% 50%', duration: 0.3, ease: 'power2.in', onComplete: () => { pic.replaceWith(w); gsap.from(w, { scale: 0.4, opacity: 0, duration: 0.35, ease: 'back.out(2)' }); } }); }
+      if (gone === W.length) { box.classList.add('is-free'); out.innerHTML = '<span lang="de">Der Speicher war voll, jetzt ist wieder Platz.</span><small>The storage was full, now there\'s room again.</small>'; $('h3', box).textContent = 'Platz!'; say('Der Speicher war voll, jetzt ist wieder Platz.'); }
+    }));
+    st.after(box);
+  }
+})();
 </script>
-</body></html>
+</body>
+</html>

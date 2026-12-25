@@ -1,333 +1,805 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
-<script src="conf.js"></script>
-<script src="../app-kit/shim.min.js"></script>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>Klima & Klimawandel · B2–C1</title>
-<link href="../app-kit/fonts/3003e6d7ba.css" rel="stylesheet">
-<style>
-:root{--bg:#fdfaf4;--paper:#ffffff;--ink:#231d1a;--soft:#6b5f57;--line:#ece2d6;
---hot:#d6322a;--hot2:#a8201a;--warm:#e8893a;--warm2:#c06820;--cold:#2f8fc0;--cold2:#1f6e98;--amber:#e6b13a;
---hotbg:#f8ddd8;--warmbg:#f8e8d4;--coldbg:#d8ebf4;
---der:#2f8fc0;--die:#d6322a;--das:#cf8a2c;}
-*{margin:0;padding:0;box-sizing:border-box}
-body{font-family:"Inter",sans-serif;color:var(--ink);line-height:1.55;-webkit-font-smoothing:antialiased;padding-bottom:40px;background:var(--bg)}
-.wrap{max-width:580px;margin:0 auto;padding:0 16px}
-nav{position:sticky;top:0;z-index:5;background:rgba(253,250,244,.95);backdrop-filter:blur(9px);margin:0 -16px;padding:11px 16px;display:flex;gap:7px;overflow-x:auto;scrollbar-width:none;border-bottom:2px solid var(--hot)}
-nav::-webkit-scrollbar{display:none}
-nav a{flex:0 0 auto;font-family:"Space Mono";font-size:12px;font-weight:700;text-decoration:none;color:#fff;background:var(--hot);padding:6px 12px;border-radius:6px;white-space:nowrap}
-nav a:active{background:var(--hot2)}
-header{padding:30px 0 0}
-.hero{background:linear-gradient(120deg,var(--cold) 0%,var(--amber) 55%,var(--hot) 100%);border-radius:18px;padding:24px 20px;color:#fff;position:relative;overflow:hidden;box-shadow:0 12px 30px rgba(214,50,42,.2)}
-.kick{display:inline-flex;align-items:center;gap:7px;font-family:"Space Mono";font-size:11px;letter-spacing:.06em;text-transform:uppercase;font-weight:700;background:rgba(255,255,255,.22);padding:6px 13px;border-radius:999px;margin-bottom:12px}
-.kick svg{width:14px;height:14px}
-h1{font-weight:900;font-size:clamp(2.3rem,11vw,3.6rem);line-height:.96;letter-spacing:-.03em;text-shadow:0 2px 10px rgba(0,0,0,.15)}
-.sub{font-size:1rem;color:rgba(255,255,255,.95);margin-top:8px;font-weight:500}
-.scale{margin-top:18px;display:flex;align-items:center;gap:2px}
-.scale i{height:10px;flex:1;border-radius:2px}
-.scale .lbl{font-family:"Space Mono";font-size:9px;letter-spacing:.05em;opacity:.9;display:flex;justify-content:space-between;margin-top:5px;width:100%}
-.scalewrap{margin-top:16px}
-.tags{display:flex;flex-wrap:wrap;gap:6px;margin-top:18px}
-.tag{font-family:"Space Mono";font-size:11px;font-weight:700;padding:6px 11px;border-radius:6px;background:var(--paper);color:var(--soft);border:2px solid var(--line)}
-.tag.on{background:var(--hot);color:#fff;border-color:var(--hot)}
-.tag.t{background:var(--cold);color:#fff;border-color:var(--cold)}
-.intro{font-size:.97rem;color:var(--soft);margin:18px 0;background:var(--paper);border:2px solid var(--line);border-left:6px solid var(--warm);border-radius:12px;padding:14px 16px}
-.intro b{color:var(--ink)}
-.leg{display:flex;flex-wrap:wrap;gap:14px;margin:14px 0;padding:13px 16px;background:var(--paper);border:2px solid var(--line);border-radius:12px}
-.leg span{display:flex;align-items:center;gap:6px;font-size:.84rem;font-weight:700}
-.sw{width:13px;height:13px;border-radius:50%}
-.art{font-weight:800;font-family:"Space Mono"}.art.der{color:var(--der)}.art.die{color:var(--die)}.art.das{color:var(--das)}
-.sh{display:flex;align-items:center;gap:11px;margin:46px 0 6px}
-.sh .n{flex:0 0 auto;width:42px;height:42px;border-radius:10px;background:linear-gradient(135deg,var(--warm),var(--hot));color:#fff;display:grid;place-items:center;font-weight:900;font-size:1.3rem}
-.sh h2{font-family:"Familjen Grotesk";font-size:1.55rem;font-weight:700;letter-spacing:-.01em;line-height:1.04}
-.sh .ln{flex:1;height:3px;background:linear-gradient(90deg,var(--cold),var(--hot));opacity:.4;border-radius:2px}
-.ssub{color:var(--soft);font-size:.9rem;margin-bottom:14px}
-.lvl{margin:24px 0 9px;font-family:"Space Mono";font-weight:700;font-size:.72rem;letter-spacing:.04em;text-transform:uppercase;color:#fff;background:var(--der);padding:6px 12px;border-radius:6px;display:inline-block}
-.lvl.l2{background:var(--warm2)}.lvl.l3{background:var(--hot2)}
-.w{display:flex;gap:13px;align-items:flex-start;background:var(--paper);border:2px solid var(--line);border-radius:14px;padding:13px 15px;margin-bottom:8px}
-.w .ic{flex:0 0 46px;width:46px;height:46px;border-radius:12px;display:grid;place-items:center;background:var(--coldbg);color:var(--cold2)}
-.w.l2 .ic{background:var(--warmbg);color:var(--warm2)}
-.w.l3 .ic{background:var(--hotbg);color:var(--hot2)}
-.w .ic svg{width:25px;height:25px}
-.w .t{font-size:1.09rem;font-weight:800;line-height:1.16}
-.w .tr{font-family:"Space Mono";font-size:.74rem;color:var(--cold2);font-weight:400;margin-top:3px}.w .tr::before{content:"["}.w .tr::after{content:"]"}
-.w.l2 .tr{color:var(--warm2)}.w.l3 .tr{color:var(--hot2)}
-.w .ru{font-size:.93rem;font-weight:700;margin-top:1px}
-.w .ex{font-size:.86rem;color:var(--soft);font-style:italic;margin-top:5px}
-.p{background:var(--paper);border:2px solid var(--line);border-radius:12px;padding:12px 15px;margin-bottom:7px;border-left:6px solid var(--warm)}
-.p .de{font-weight:800;font-size:1.01rem}
-.p .tr{font-family:"Space Mono";font-size:.73rem;color:var(--warm2);font-weight:400;margin-top:2px}
-.p .ru{font-size:.87rem;color:var(--soft);margin-top:1px}
-.booster{background:#231d1a;color:#e8ddd4;border-radius:16px;padding:22px 18px;margin-top:6px;border-top:5px solid var(--hot)}
-.booster .bh{font-family:"Familjen Grotesk";font-weight:700;font-size:1.05rem;color:#f0b08a;margin:24px 0 12px;display:flex;align-items:center;gap:9px}
-.booster .bh:first-child{margin-top:0}
-.booster .bh svg{width:19px;height:19px}
-.booster .bh.cd{color:#8fc6e0}.booster .bh.am{color:#f0cf8a}
-.red{background:rgba(255,255,255,.05);border-left:3px solid var(--hot);padding:10px 13px;margin-bottom:7px;border-radius:0 8px 8px 0}
-.red .de{font-weight:600;font-size:.98rem;color:#fff}
-.red .ru{font-size:.85rem;color:#aa9e94;margin-top:1px}
-.gram{background:var(--paper);color:var(--ink);padding:15px 16px;border-radius:12px}
-.gram p{font-size:.91rem;line-height:1.58;margin-bottom:6px}
-.gram .ex{font-family:"Space Mono";font-size:.83rem;background:var(--coldbg);padding:9px 12px;margin:7px 0;border-radius:8px;line-height:1.5}
-.gram b{color:var(--cold2)}.gram .o{color:var(--hot2);font-weight:700}.gram u{color:var(--hot2);text-decoration:none;font-weight:700}
-.wb{display:grid;gap:7px;margin-top:4px}
-.wbi{background:var(--paper);color:var(--ink);padding:11px 14px;border-radius:12px;border:2px solid var(--line)}
-.wbi .root{font-family:"Familjen Grotesk";font-weight:700;font-size:.98rem;color:var(--hot2)}
-.wbi .deriv{font-size:.86rem;color:var(--soft);margin-top:3px;line-height:1.55}
-.wbi .deriv b{color:var(--ink);font-weight:700}
-.pair{display:flex;align-items:center;gap:8px;padding:9px 0;border-bottom:1px solid rgba(255,255,255,.12);font-size:.93rem}
-.pair .l,.pair .r{font-weight:600;color:#fff}
-.pair .sym{font-family:"Space Mono";font-weight:700;color:#f0b08a;width:18px;text-align:center;flex:0 0 18px}
-.pair .pru{margin-left:auto;font-size:.79rem;color:#aa9e94;text-align:right}
-.chat{background:var(--paper);border:2px solid var(--line);border-radius:16px;overflow:hidden}
-.chat .top{background:linear-gradient(120deg,var(--cold),var(--hot));color:#fff;padding:15px;font-family:"Familjen Grotesk";font-weight:700;text-align:center;font-size:1.05rem}
-.chat .body{padding:15px}
-.msg{max-width:85%;margin-bottom:9px;padding:11px 14px;font-size:.92rem;line-height:1.45;border-radius:13px}
-.msg.l{background:var(--coldbg);border-bottom-left-radius:3px}
-.msg.r{background:var(--hot);color:#fff;margin-left:auto;border-bottom-right-radius:3px}
-.msg b{font-weight:800;text-decoration:underline;text-underline-offset:2px}
-.msg .who{display:block;font-family:"Space Mono";font-size:.64rem;text-transform:uppercase;letter-spacing:.04em;opacity:.7;font-weight:700;margin-bottom:2px}
-.read{background:var(--paper);border:2px solid var(--line);border-top:5px solid var(--hot);border-radius:16px;padding:20px 18px}
-.read h3{font-family:"Familjen Grotesk";font-weight:700;font-size:1.45rem;margin-bottom:10px;color:var(--hot2)}
-.read p{font-size:1rem;line-height:1.74}.read b{font-weight:700;color:var(--cold2)}
-.read .ru{margin-top:14px;padding-top:13px;border-top:2px dashed var(--line);font-size:.92rem;color:var(--soft);line-height:1.62}
-.read .ru b{color:var(--soft);font-weight:700}
-.tgl{margin-top:13px;background:var(--hot);color:#fff;border:none;padding:11px 24px;border-radius:8px;font-family:"Space Mono";font-weight:700;cursor:pointer}
-.quiz{background:var(--paper);border:2px solid var(--line);border-radius:16px;padding:20px 18px}
-.qp{height:8px;background:var(--line);border-radius:999px;overflow:hidden;margin-bottom:16px}.qp i{display:block;height:100%;background:linear-gradient(90deg,var(--cold),var(--amber),var(--hot));width:0;transition:.4s}
-.qt{font-family:"Familjen Grotesk";font-size:1.25rem;font-weight:700;margin-bottom:13px;line-height:1.25}
-.opt{display:block;width:100%;text-align:left;background:var(--bg);border:2px solid var(--line);padding:12px 15px;margin-bottom:8px;border-radius:11px;font-family:inherit;font-size:.95rem;font-weight:700;color:var(--ink);cursor:pointer}
-.opt.ok{background:var(--coldbg);border-color:var(--cold);color:var(--cold2)}
-.opt.no{background:var(--hotbg);border-color:var(--hot);color:var(--hot2)}
-.exp{font-size:.86rem;color:var(--soft);margin-top:2px;padding:12px 14px;background:var(--warmbg);border-radius:8px;display:none}.exp.show{display:block}
-.qf{display:flex;justify-content:space-between;align-items:center;margin-top:13px;gap:10px}.qs{font-family:"Space Mono";font-weight:700;font-size:.95rem;color:var(--hot2)}
-.qn{background:var(--hot);color:#fff;border:none;padding:11px 24px;border-radius:8px;font-family:"Space Mono";font-weight:700;cursor:pointer}.qn:disabled{opacity:.3}
-.qr{text-align:center;padding:14px}.qr .big{font-family:"Familjen Grotesk";font-size:2.9rem;font-weight:700;color:var(--hot)}
-footer{margin-top:46px;padding:18px 0;text-align:center;font-family:"Space Mono";font-weight:400;font-size:.8rem;color:var(--soft);border-top:2px solid var(--hot)}
-</style><style>[data-cut]{display:none!important}footer{display:none!important}img.fe{display:inline-block;width:1em;height:1em;vertical-align:-.12em}html,body{overflow-x:clip}h1,h2,h3{overflow-wrap:anywhere}h3.truncate{white-space:normal;overflow:visible;text-overflow:clip}@media (max-width:640px){.flex>.flex-1{min-width:0}}@media (max-width:480px){.w-max:has(>button){width:auto;max-width:100%;flex-wrap:wrap}.flex:has(>input):has(>button){flex-wrap:wrap}.flex:has(>input):has(>button)>input{min-width:0;max-width:100%}}@media (max-width:360px){body{-webkit-hyphens:auto;hyphens:auto;hyphenate-limit-chars:11 4 4}:is(nav,header) :is(button,a):not(:has(svg)){font-size:12px;padding-inline:8px}}:lang(de){-webkit-hyphens:auto;hyphens:auto;hyphenate-limit-chars:12 4 4}@media (max-width:640px){:is(nav,header):is(.sticky,.fixed) :is(.text-xl,.text-lg,.text-2xl).font-bold{font-size:1rem;line-height:1.2;white-space:nowrap}:is(nav,header):is(.sticky,.fixed) .tracking-widest{display:none}}@media (max-width:640px){nav{flex-wrap:wrap;overflow-x:visible!important}}@media (max-width:360px){:has(>.pru){flex-wrap:wrap}.pru{min-width:0;overflow-wrap:break-word;hyphens:auto}}</style>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light">
+<meta name="lesson:topic" content="l-214">
+<meta name="lesson:version" content="1">
+<meta name="lesson:lesson" content="1">
+<title>Klima und Klimawandel · Stellas B2</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="../kit/v1/kit.css">
+<link rel="stylesheet" href="../kit/v1/lexicon.css">
+<link rel="stylesheet" href="../kit/v1/lexicon-fonts.css">
+<link rel="stylesheet" href="media/design.css">
 </head>
-<body>
-<svg width="0" height="0" style="position:absolute"><defs>
-<symbol id="ic-temp" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13V5a2 2 0 0 1 4 0v8a4 4 0 1 1-4 0Z"/><path d="M12 13V9"/></g></symbol>
-<symbol id="ic-sun" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2M5 5l1.5 1.5M17.5 17.5L19 19M19 5l-1.5 1.5M6.5 17.5L5 19"/></g></symbol>
-<symbol id="ic-co2" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3 14a3 3 0 0 0 6 0 3 3 0 0 0-6 0M11 11h3a2 2 0 0 1 0 4h-3v-4ZM18 11h3M21 11v8M18 11v8M18 15h3M18 19h3"/></g></symbol>
-<symbol id="ic-ice" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2v20M4 7l16 10M20 7L4 17M12 2l-3 3M12 2l3 3M12 22l-3-3M12 22l3-3"/></g></symbol>
-<symbol id="ic-flood" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3 16c2 0 2-1.5 4.5-1.5S10 16 12 16s2-1.5 4.5-1.5S19 16 21 16M3 20c2 0 2-1.5 4.5-1.5S10 20 12 20s2-1.5 4.5-1.5S19 20 21 20M7 11l5-7 5 7"/></g></symbol>
-<symbol id="ic-storm" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M7 12a4 4 0 0 1 0-8 5 5 0 0 1 9.6-1.5A3.5 3.5 0 0 1 18 12M13 12l-3 4h4l-3 5"/></g></symbol>
-<symbol id="ic-drought" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4"/><path d="M12 8v.01M5 16h2M10 16h2M15 16h2M19 16h.01M6 20h2M11 20h2M16 20h2"/></g></symbol>
-<symbol id="ic-tree" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"><path d="M12 3l5 7h-3l4 6H6l4-6H7l5-7ZM12 16v5"/></g></symbol>
-<symbol id="ic-factory" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"><path d="M3 21V10l5 3V10l5 3V8l8 4v9H3ZM7 17h2M13 17h2"/></g></symbol>
-<symbol id="ic-globe" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 3 2.5 15 0 18M12 3c-2.5 3-2.5 15 0 18"/></g></symbol>
-<symbol id="ic-cloud" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"><path d="M7 18a4 4 0 0 1 0-8 5 5 0 0 1 9.6-1.5A3.5 3.5 0 0 1 18 18H7Z"/></g></symbol>
-<symbol id="ic-car" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"><path d="M3 13l2-5h14l2 5v5h-3M3 13v5h3M3 13h18M7 18a1.5 1.5 0 0 0 3 0M14 18a1.5 1.5 0 0 0 3 0"/></g></symbol>
-<symbol id="ic-energy" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"><path d="M13 2L4 14h6l-1 8 9-12h-6l1-8Z"/></g></symbol>
-<symbol id="ic-warn" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4l9 16H3L12 4ZM12 10v4M12 17h.01"/></g></symbol>
-<symbol id="ic-water" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"><path d="M12 3c4 5 6 8 6 11a6 6 0 0 1-12 0c0-3 2-6 6-11Z"/></g></symbol>
-<symbol id="ic-up" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 17l6-6 4 4 6-7M16 8h4v4"/></g></symbol>
-<symbol id="ic-down" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7l6 6 4-4 6 7M16 16h4v-4"/></g></symbol>
-<symbol id="ic-shield" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"><path d="M12 3l8 3v6c0 5-4 8-8 9-4-1-8-4-8-9V6l8-3Z"/><path d="M9 12l2 2 4-4"/></g></symbol>
-<symbol id="ic-wind" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="M3 8h11a2.5 2.5 0 1 0-2.5-2.5M3 12h15a2.5 2.5 0 1 1-2.5 2.5M3 16h9a2 2 0 1 1-2 2"/></g></symbol>
-<symbol id="ic-leaf" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 21c0-9 5-14 14-14 0 9-5 14-14 14ZM5 21c2-6 5-9 10-11"/></g></symbol>
-<symbol id="ic-stack" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"><path d="M12 3l9 5-9 5-9-5 9-5ZM3 13l9 5 9-5M3 17l9 5 9-5"/></g></symbol>
-<symbol id="ic-doc" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"><path d="M6 3h8l4 4v14H6V3ZM14 3v4h4"/></g></symbol>
-<symbol id="ic-swap" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 8h13l-3-3M20 16H7l3 3"/></g></symbol>
-<symbol id="ic-talk" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"><path d="M4 5h16v11H8l-4 4V5Z"/><path d="M8 9h8M8 12h5"/></g></symbol>
-<symbol id="ic-clock" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></g></symbol>
-</defs></svg>
-
-<div class="wrap">
-<nav><a href="#w">Wörter</a><a href="#s">Sätze</a><a href="#c">Chat</a><a href="#t">Text</a><a href="#b">Prüfung</a><a href="#q">Quiz</a></nav>
-<header>
-<div class="hero">
-<span class="kick"><svg><use href="#ic-temp"/></svg>Wortschatz · Thema 21</span>
-<h1>Klima &amp;<br>Klimawandel</h1>
-<div class="sub">Climate and climate change: warming, causes, consequences</div>
-<div class="scalewrap">
-<div class="scale"><i style="background:#2f8fc0"></i><i style="background:#5aa8c8"></i><i style="background:#8ec4b0"></i><i style="background:#e6b13a"></i><i style="background:#e8893a"></i><i style="background:#d6322a"></i><i style="background:#a8201a"></i></div>
-<div class="scale"><span class="lbl"><span>kühl</span><span>+1.5°C</span><span>heiß</span></span></div>
-</div>
-</div>
-<div class="tags"><span class="tag on">B1</span><span class="tag on">B2</span><span class="tag on">C1</span><span class="tag">45 Wörter</span><span class="tag">22 Wendungen</span><span class="tag t">+ Prüfung</span></div>
+<body class="lx" data-city="hamburg" data-type="lexik" data-design="l-214">
+<!-- Собрано pnpm build l-214. Руками не править: содержание в lessons/l-214/lesson.json, оформление в media/. -->
+<header class="lx-app">
+  <span class="lx-app__logo"><span class="lx-app__ico"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="m5 8 6 6" /> <path d="m4 14 6-6 2-3" /> <path d="M2 5h12" /> <path d="M7 2h1" /> <path d="m22 22-5-10-5 10" /> <path d="M14 18h6" /> </svg></span></span>
+  <div class="lx-app__t"><b>Stellas · B2</b><small lang="de">Klima und Klimawandel</small></div>
+  
+  <div class="lx-app__prog" title="Lesson sections done"><svg class="lx-ring lx-app__ring" viewBox="0 0 36 36" aria-hidden="true"><circle class="lx-ring__bg" cx="18" cy="18" r="15.9155"/><circle class="lx-ring__fg" cx="18" cy="18" r="15.9155" pathLength="100" stroke-dasharray="0 100"/><text x="18" y="21" text-anchor="middle">0%</text></svg></div>
 </header>
-<p class="intro">Climate change is a top topic for making an argument: causes, consequences, measures. <b>45 words + 22 phrases</b>, a dialogue, a text with translation, and an expanded <b>Prüfungs-Booster</b>: Redemittel, word formation, collocations, pairs, and grammar (clauses of result: so…dass, deshalb).</p>
-<div class="leg"><span><i class="sw" style="background:var(--der)"></i><span class="art der">der</span></span><span><i class="sw" style="background:var(--die)"></i><span class="art die">die</span></span><span><i class="sw" style="background:var(--das)"></i><span class="art das">das</span></span></div>
+<main>
+  <section data-section="intro" data-words="37" class="lx-hero">
+      <div class="lx-scene" aria-hidden="true" data-ui><div class="kw-card">
+<div class="kw-top"><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 10c0 5-5.500 10.200-7.400 11.800a1 1 0 0 1-1.200 0C9.500 20.200 4 15 4 10a8 8 0 0 1 16 0"/><circle cx="12" cy="10" r="3"/></svg>Hamburg</span><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg><span class="w">Samstag, 11:10</span><span class="k">Beispiel</span></span></div>
+<div class="kw-sky"><svg viewBox="0 0 440 262" preserveAspectRatio="xMidYMid slice" focusable="false"><g class="kw-k"><rect width="440" height="262" fill="#E6F1FE"/><path d="M24 188h394M24 144h394M24 100h394" stroke="#CFE5FD" stroke-width="2"/><rect class="kw-b" x="24" y="188" width="9.4" height="44" rx="3" fill="#A9D2FC"/><rect class="kw-b" x="37.2" y="174" width="9.4" height="58" rx="3" fill="#8EC5FC"/><rect class="kw-b" x="50.4" y="194" width="9.4" height="38" rx="3" fill="#A9D2FC"/><rect class="kw-b" x="63.6" y="170" width="9.4" height="62" rx="3" fill="#8EC5FC"/><rect class="kw-b" x="76.8" y="182" width="9.4" height="50" rx="3" fill="#A9D2FC"/><rect class="kw-b" x="90" y="191" width="9.4" height="41" rx="3" fill="#A9D2FC"/><rect class="kw-b" x="103.2" y="162" width="9.4" height="70" rx="3" fill="#8EC5FC"/><rect class="kw-b" x="116.4" y="177" width="9.4" height="55" rx="3" fill="#A9D2FC"/><rect class="kw-b" x="129.6" y="168" width="9.4" height="64" rx="3" fill="#8EC5FC"/><rect class="kw-b" x="142.8" y="184" width="9.4" height="48" rx="3" fill="#A9D2FC"/><rect class="kw-b" x="156" y="156" width="9.4" height="76" rx="3" fill="#FFE7AE"/><rect class="kw-b" x="169.2" y="172" width="9.4" height="60" rx="3" fill="#8EC5FC"/><rect class="kw-b" x="182.4" y="175" width="9.4" height="57" rx="3" fill="#8EC5FC"/><rect class="kw-b" x="195.6" y="150" width="9.4" height="82" rx="3" fill="#FFE7AE"/><rect class="kw-b" x="208.8" y="166" width="9.4" height="66" rx="3" fill="#8EC5FC"/><rect class="kw-b" x="222" y="158" width="9.4" height="74" rx="3" fill="#FFE7AE"/><rect class="kw-b" x="235.2" y="172" width="9.4" height="60" rx="3" fill="#8EC5FC"/><rect class="kw-b" x="248.4" y="140" width="9.4" height="92" rx="3" fill="#FFC857"/><rect class="kw-b" x="261.6" y="154" width="9.4" height="78" rx="3" fill="#FFE7AE"/><rect class="kw-b" x="274.8" y="162" width="9.4" height="70" rx="3" fill="#8EC5FC"/><rect class="kw-b" x="288" y="134" width="9.4" height="98" rx="3" fill="#FFC857"/><rect class="kw-b" x="301.2" y="144" width="9.4" height="88" rx="3" fill="#FFE7AE"/><rect class="kw-b" x="314.4" y="151" width="9.4" height="81" rx="3" fill="#FFE7AE"/><rect class="kw-b" x="327.6" y="120" width="9.4" height="112" rx="3" fill="#F2935C"/><rect class="kw-b" x="340.8" y="138" width="9.4" height="94" rx="3" fill="#FFC857"/><rect class="kw-b" x="354" y="128" width="9.4" height="104" rx="3" fill="#FFC857"/><rect class="kw-b" x="367.2" y="106" width="9.4" height="126" rx="3" fill="#F2935C"/><rect class="kw-b" x="380.4" y="124" width="9.4" height="108" rx="3" fill="#FFC857"/><rect class="kw-b" x="393.6" y="98" width="9.4" height="134" rx="3" fill="#D9604F"/><rect class="kw-b" x="406.8" y="84" width="9.4" height="148" rx="3" fill="#D9604F"/><path d="M20 236h400" stroke="#2D3142" stroke-width="3" stroke-linecap="round"/><path class="kw-line" pathLength="100" d="M28 184C140 174 250 158 416 92" fill="none" stroke="#2D3142" stroke-width="3.4" stroke-linecap="round"/><path class="kw-tip" d="M404 86l14 5-9 12" fill="none" stroke="#2D3142" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"/><text class="kw-big" x="22" y="66" fill="#2D3142">30 Jahre</text><text class="kw-sm" x="24" y="92" fill="#4A4F63">im Durchschnitt</text></g><g class="kw-w"><rect width="440" height="262" fill="#3A6EA5"/>
+<path d="M0 196v-26h26v-14h20v14h18v-24l7-9 7 9v24h22v-18h30v18h14v26z" fill="#4A7EB4"/><path d="M250 196v-46q8 8 14-2 8 10 16-2 8 8 16-6 8 12 18 0v56z" fill="#4A7EB4"/><path d="M254 176h56M254 164h56M254 186h56" stroke="#3A6EA5" stroke-width="3"/>
+<g transform="translate(356 196) scale(0.92)" fill="none" stroke="#5A8CC0" stroke-width="5"><path d="M6 0V-62M30 0V-62M-34-62H58M6-62l10-26 14 26M16-88l-46 24M16-88l38 24M6-30h24M6 0l24-30"/><path d="M-22-62v16" stroke-width="3"/><rect x="-29" y="-46" width="14" height="8" fill="#5A8CC0" stroke="none"/></g><g transform="translate(180 196) scale(0.7)" fill="none" stroke="#4A7EB4" stroke-width="5"><path d="M6 0V-62M30 0V-62M-34-62H58M6-62l10-26 14 26M16-88l-46 24M16-88l38 24M6-30h24M6 0l24-30"/><path d="M-22-62v16" stroke-width="3"/><rect x="-29" y="-46" width="14" height="8" fill="#4A7EB4" stroke="none"/></g>
+<g class="kw-c2"><path transform="translate(150 10) scale(0.92)" d="M26 60a22 22 0 0 1 1-44 33 33 0 0 1 62-3 25 25 0 0 1 9 47z" fill="#B9D2EC"/></g><g class="kw-c1"><path transform="translate(26 26) scale(1.42)" d="M26 60a22 22 0 0 1 1-44 33 33 0 0 1 62-3 25 25 0 0 1 9 47z" fill="#fff"/></g>
+<g stroke="#CFE5FD" stroke-width="2.4" stroke-linecap="round"><path class="kw-drop" style="--d:0s" d="M22 -24v14"/><path class="kw-drop" style="--d:-0.4s" d="M58 -24v18"/><path class="kw-drop" style="--d:-0.7s" d="M86 -24v22"/><path class="kw-drop" style="--d:0s" d="M118 -24v14"/><path class="kw-drop" style="--d:-0.4s" d="M150 -24v18"/><path class="kw-drop" style="--d:-0.7s" d="M176 -24v22"/><path class="kw-drop" style="--d:0s" d="M208 -24v14"/><path class="kw-drop" style="--d:-0.4s" d="M236 -24v18"/><path class="kw-drop" style="--d:-0.8s" d="M262 -24v22"/><path class="kw-drop" style="--d:0s" d="M290 -24v14"/><path class="kw-drop" style="--d:-0.4s" d="M318 -24v18"/><path class="kw-drop" style="--d:-0.8s" d="M346 -24v22"/><path class="kw-drop" style="--d:0s" d="M372 -24v14"/><path class="kw-drop" style="--d:-0.4s" d="M404 -24v18"/><path class="kw-drop" style="--d:-0.8s" d="M428 -24v22"/><path class="kw-drop" style="--d:0s" d="M40 -24v14"/><path class="kw-drop" style="--d:-0.4s" d="M134 -24v18"/><path class="kw-drop" style="--d:-0.8s" d="M222 -24v22"/><path class="kw-drop" style="--d:-0.1s" d="M306 -24v14"/><path class="kw-drop" style="--d:-0.4s" d="M390 -24v18"/></g>
+<path d="M0 214q14-9 28 0t28 0 28 0 28 0 28 0 28 0 28 0 28 0 28 0 28 0 28 0 28 0 28 0 28 0 28 0 28 0v48H0z" fill="#2C5786"/>
+<path d="M-6 262q70-4 110-36 26-20 58-20h34q30 0 56 22 40 32 104 34z" fill="#5FB28A"/><path d="M150 212q10-4 22-4h22q26 0 48 18-30-10-56-10-20 0-36-4z" fill="#8BCBAA"/>
+<path d="M112 236l3-7 3 7M240 246l3-7 3 7M288 254l3-6 3 6M84 250l3-6 3 6" stroke="#3E8F68" stroke-width="2.2" fill="none" stroke-linecap="round"/>
+<g class="kw-sheep" transform="translate(160 178) scale(0.96 0.96)"><path d="M10 22v10M17 23v9M29 23v9M35 22v10" stroke="#2D3142" stroke-width="3" stroke-linecap="round"/><path d="M8 22a8 8 0 0 1-1-14 9 9 0 0 1 13-5 10 10 0 0 1 14 1 9 9 0 0 1 6 14 8 8 0 0 1-8 6H12a7 7 0 0 1-4-2z" fill="#fff"/><g class="kw-nod"><path d="M38 8q9-3 11 4 1 7-5 9-7 0-8-7z" fill="#2D3142"/><path d="M38 9l-5-2 1 5z" fill="#2D3142"/><circle cx="45" cy="12" r="1.3" fill="#fff"/></g></g><g class="" transform="translate(262 212) scale(-0.66 0.66)"><path d="M10 22v10M17 23v9M29 23v9M35 22v10" stroke="#2D3142" stroke-width="3" stroke-linecap="round"/><path d="M8 22a8 8 0 0 1-1-14 9 9 0 0 1 13-5 10 10 0 0 1 14 1 9 9 0 0 1 6 14 8 8 0 0 1-8 6H12a7 7 0 0 1-4-2z" fill="#fff"/><g class="kw-nod"><path d="M38 8q9-3 11 4 1 7-5 9-7 0-8-7z" fill="#2D3142"/><path d="M38 9l-5-2 1 5z" fill="#2D3142"/><circle cx="45" cy="12" r="1.3" fill="#fff"/></g></g>
+<path d="M0 240q14-8 28 0t28 0 28 0 28 0v22H0z" fill="#CFE5FD"/><path d="M330 246q14-8 28 0t28 0 28 0 28 0v16H330z" fill="#CFE5FD"/>
+<text class="kw-big" x="418" y="92" text-anchor="end" fill="#fff">90%</text><text class="kw-sm" x="416" y="118" text-anchor="end" fill="#fff">Regen</text></g></svg></div>
+<div class="kw-st"><div><span class="w"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 4v10.500a4 4 0 1 1-4 0V4a2 2 0 0 1 4 0Z"/></svg><b>12 °C</b>kühl</span><span class="k"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 7h6v6M22 7l-8.500 8.500-5-5L2 17"/></svg><b>steigt</b>Meeresspiegel</span></div><div><span class="w"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12.800 19.600A2 2 0 1 0 14 16H2M17.500 8a2.500 2.500 0 1 1 2 4H2M9.800 4.400A2 2 0 1 1 11 8H2"/></svg><b>45 km/h</b>Wind</span><span class="k"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 7h6v6M22 7l-8.500 8.500-5-5L2 17"/></svg><b>nehmen zu</b>Hitzewellen</span></div><div><span class="w"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22a7 7 0 0 0 7-7c0-2-1-3.900-3-5.500S12.500 5 12 2c-.5 3-2 5.900-4 7.500S5 13 5 15a7 7 0 0 0 7 7z"/></svg><b>40 Liter</b>Regen</span><span class="k"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 17h6v-6M22 17l-8.500-8.500-5 5L2 7"/></svg><b>gehen zurück</b>Gletscher</span></div></div>
+<div class="kw-plan"><span class="kw-pi"><span class="w"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 16v-2.400C4 11.500 3 10.500 3 8c0-2.700 1.500-6 4.500-6C9.400 2 10 3.800 10 5.500c0 3.100-2 5.700-2 8.700V16a2 2 0 1 1-4 0ZM20 20v-2.400c0-2.100 1-3.100 1-5.600 0-2.700-1.500-6-4.500-6C14.600 6 14 7.800 14 9.500c0 3.100 2 5.700 2 8.700V20a2 2 0 1 0 4 0ZM16 17h4M4 13h4"/></svg></span><span class="k"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 13c0 5-3.500 7.500-7.700 9a1 1 0 0 1-.6 0C7.500 20.500 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.500-1.200 6.200-2.700a1.200 1.200 0 0 1 1.600 0C14.500 3.800 17 5 19 5a1 1 0 0 1 1 1z"/></svg></span></span><div><span class="w"><b>Ausflug zum Deich</b><small>mit Schafen</small></span><span class="k"><b>Den Deich erhöhen</b><small>langfristig</small></span></div><span class="kw-stamp"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg><span class="w">findet statt</span><span class="k">nötig</span></span></div>
+</div></div>
+      <h1 lang="de">Klima und Klimawandel</h1>
+      <p class="lx-hero__tr">Climate and climate change</p>
+      <p class="lx-tag">B2 · <span lang="de">Hamburg</span> · vocabulary</p>
+      
+      <p class="lx-hero__intro">Weather ruins your picnic, climate decides where to build a house. We collect words for causes, consequences and protection. Along the way I mix up a dike and a pond, and you find out what rises by itself and what somebody has to raise.</p>
+      <ul class="lx-stats" data-ui>
+        <li><b>27</b><span>words and phrases</span></li><li><b>3</b><span>dialogues</span></li><li><b>30</b><span>tasks</span></li><li><b>18</b><span>minutes</span></li>
+      </ul>
+      <p class="lx-gbar" data-ui aria-label="Word groups"><span class="lx-gbar__s" data-g="0" style="--w:6" title="Causes: 6"></span><span class="lx-gbar__s" data-g="1" style="--w:10" title="Consequences: 10"></span><span class="lx-gbar__s" data-g="2" style="--w:5" title="Up and down: 5"></span><span class="lx-gbar__s" data-g="3" style="--w:6" title="What to do: 6"></span></p>
+  </section>
 
-<section id="w"><div class="sh"><span class="n">1</span><h2>Wortschatz</h2><span class="ln"></span></div><p class="ssub">45 words by level, B1 → C1</p><div id="vocab"></div></section>
-<section id="s"><div class="sh"><span class="n">2</span><h2>Sätze &amp; Wendungen</h2><span class="ln"></span></div><p class="ssub">22 phrases about the climate</p><div id="phr"></div></section>
+  <nav class="lx-tabs" data-scrollbar role="tablist" aria-label="Lesson sections">
+    <button type="button" class="lx-tab" role="tab" id="t-woerter" aria-controls="p-woerter" aria-selected="true" tabindex="0" data-tab="woerter"><span class="lx-tab__ico"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M12 5v16" /> <path d="M20.001 19A2 2 0 0022 17V5a2 2 0 00-1.999-2L16 3.002A5 5 0 0012 5a5 5 0 00-4-2H4a2 2 0 00-2 2v12a2 2 0 001.999 2H8a5 5 0 014 2 5 5 0 014-2z" /> </svg></span><b lang="de">Wörter</b><small>words</small><span class="lx-tab__ok" aria-hidden="true"></span></button>
+    <button type="button" class="lx-tab" role="tab" id="t-geschichte" aria-controls="p-geschichte" aria-selected="false" tabindex="-1" data-tab="geschichte"><span class="lx-tab__ico"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M15 12h-5" /> <path d="M15 8h-5" /> <path d="M19 17V5a2 2 0 0 0-2-2H4" /> <path d="M8 21h12a2 2 0 0 0 2-2v-1a1 1 0 0 0-1-1H11a1 1 0 0 0-1 1v1a2 2 0 1 1-4 0V5a2 2 0 1 0-4 0v2a1 1 0 0 0 1 1h3" /> </svg></span><b lang="de">Geschichte</b><small>story</small><span class="lx-tab__ok" aria-hidden="true"></span></button>
+    <button type="button" class="lx-tab" role="tab" id="t-dialoge" aria-controls="p-dialoge" aria-selected="false" tabindex="-1" data-tab="dialoge"><span class="lx-tab__ico"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M16 10a2 2 0 0 1-2 2H6.828a2 2 0 0 0-1.414.586l-2.202 2.202A.71.71 0 0 1 2 14.286V4a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z" /> <path d="M20 9a2 2 0 0 1 2 2v10.286a.71.71 0 0 1-1.212.502l-2.202-2.202A2 2 0 0 0 17.172 19H10a2 2 0 0 1-2-2v-1" /> </svg></span><b lang="de">Dialoge</b><small>dialogues</small><span class="lx-tab__ok" aria-hidden="true"></span></button>
+    <button type="button" class="lx-tab" role="tab" id="t-uebung" aria-controls="p-uebung" aria-selected="false" tabindex="-1" data-tab="uebung"><span class="lx-tab__ico"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M17.596 12.768a2 2 0 1 0 2.829-2.829l-1.768-1.767a2 2 0 0 0 2.828-2.829l-2.828-2.828a2 2 0 0 0-2.829 2.828l-1.767-1.768a2 2 0 1 0-2.829 2.829z" /> <path d="m2.5 21.5 1.4-1.4" /> <path d="m20.1 3.9 1.4-1.4" /> <path d="M5.343 21.485a2 2 0 1 0 2.829-2.828l1.767 1.768a2 2 0 1 0 2.829-2.829l-6.364-6.364a2 2 0 1 0-2.829 2.829l1.768 1.767a2 2 0 0 0-2.828 2.829z" /> <path d="m9.6 14.4 4.8-4.8" /> </svg></span><b lang="de">Übung</b><small>practice</small><span class="lx-tab__ok" aria-hidden="true"></span></button>
+    <button type="button" class="lx-tab" role="tab" id="t-quest" aria-controls="p-quest" aria-selected="false" tabindex="-1" data-tab="quest"><span class="lx-tab__ico"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <line x1="6" x2="10" y1="11" y2="11" /> <line x1="8" x2="8" y1="9" y2="13" /> <line x1="15" x2="15.01" y1="12" y2="12" /> <line x1="18" x2="18.01" y1="10" y2="10" /> <path d="M17.32 5H6.68a4 4 0 0 0-3.978 3.59c-.006.052-.01.101-.017.152C2.604 9.416 2 14.456 2 16a3 3 0 0 0 3 3c1 0 1.5-.5 2-1l1.414-1.414A2 2 0 0 1 9.828 16h4.344a2 2 0 0 1 1.414.586L17 18c.5.5 1 1 2 1a3 3 0 0 0 3-3c0-1.545-.604-6.584-.685-7.258-.007-.05-.011-.1-.017-.151A4 4 0 0 0 17.32 5z" /> </svg></span><b lang="de">Quest</b><small>quest</small><span class="lx-tab__ok" aria-hidden="true"></span></button>
+    <button type="button" class="lx-tab" role="tab" id="t-test" aria-controls="p-test" aria-selected="false" tabindex="-1" data-tab="test"><span class="lx-tab__ico"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M21.801 10A10 10 0 1 1 17 3.335" /> <path d="m9 11 3 3L22 4" /> </svg></span><b lang="de">Test</b><small>test</small><span class="lx-tab__ok" aria-hidden="true"></span></button>
+    <button type="button" class="lx-tab" role="tab" id="t-merkzettel" aria-controls="p-merkzettel" aria-selected="false" tabindex="-1" data-tab="merkzettel"><span class="lx-tab__ico"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M13.4 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-7.4" /> <path d="M2 6h4" /> <path d="M2 10h4" /> <path d="M2 14h4" /> <path d="M2 18h4" /> <path d="M21.378 5.626a1 1 0 1 0-3.004-3.004l-5.01 5.012a2 2 0 0 0-.506.854l-.837 2.87a.5.5 0 0 0 .62.62l2.87-.837a2 2 0 0 0 .854-.506z" /> </svg></span><b lang="de">Merkzettel</b><small>summary</small><span class="lx-tab__ok" aria-hidden="true"></span></button>
+    <span class="lx-tabs__line" aria-hidden="true"></span>
+  </nav>
 
-<section id="c"><div class="sh"><span class="n">3</span><h2>Chat-Dialog</h2><span class="ln"></span></div><p class="ssub">Sora and Max on the climate crisis</p>
-<div class="chat"><div class="top">Sora &amp; Max · Klimakrise</div><div class="body">
-<div class="msg l"><span class="who">Sora</span>Hast du gesehen? Dieser Sommer war so heiß, dass es überall <b>Dürren</b> und Waldbrände gab.</div>
-<div class="msg r"><span class="who">Max</span>Ja, der <b>Klimawandel</b> ist nicht mehr zu leugnen. Die <b>Erderwärmung</b> beschleunigt sich deutlich.</div>
-<div class="msg l"><span class="who">Sora</span>Die Hauptursache sind die <b>Treibhausgase</b>, vor allem <b>CO₂</b> aus fossilen Brennstoffen.</div>
-<div class="msg r"><span class="who">Max</span>Genau. Deshalb müssen wir die <b>Emissionen</b> drastisch senken und auf <b>erneuerbare Energien</b> umsteigen.</div>
-<div class="msg l"><span class="who">Sora</span>Stimmt. Aber reicht das? Der <b>Meeresspiegel</b> steigt schon, und das Eis an den Polen <b>schmilzt</b>.</div>
-<div class="msg r"><span class="who">Max</span>Es ist ernst. Trotzdem dürfen wir nicht resignieren. Jede Tonne <b>CO₂</b> weniger zählt.</div>
-<div class="msg l"><span class="who">Sora</span>Da bin ich ganz deiner Meinung. <b>Klimaschutz</b> ist die Aufgabe unserer Generation.</div>
-<div class="msg r"><span class="who">Max</span>Absolut. Handeln wir, solange es noch nicht zu spät ist. Es geht um unsere Zukunft! 🌍</div>
-</div></div></section>
+  <section data-section="woerter" data-words="507" id="p-woerter" class="lx-panel" role="tabpanel" aria-labelledby="t-woerter">
+      <div class="lx-ph">
+        <h2>Vocabulary</h2>
+        <p class="lx-kicker"><span class="lx-kicker__ico"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M12 5v16" /> <path d="M20.001 19A2 2 0 0022 17V5a2 2 0 00-1.999-2L16 3.002A5 5 0 0012 5a5 5 0 00-4-2H4a2 2 0 00-2 2v12a2 2 0 001.999 2H8a5 5 0 014 2 5 5 0 014-2z" /> </svg></span><span lang="de">Wörter</span></p>
+        <p class="lx-hint">Tap a card: it flips over and shows the forms and examples.</p>
+        <div class="lx-tools" data-ui><button type="button" class="lx-chip" data-filter="all" aria-pressed="true">All words</button><button type="button" class="lx-chip" data-filter="0" aria-pressed="false">Causes</button><button type="button" class="lx-chip" data-filter="1" aria-pressed="false">Consequences</button><button type="button" class="lx-chip" data-filter="2" aria-pressed="false">Up and down</button><button type="button" class="lx-chip" data-filter="3" aria-pressed="false">What to do</button><input type="search" class="lx-search" placeholder="Search for a word or translation" aria-label="Search for a word or translation" autocomplete="off" spellcheck="false"></div>
+        <div class="lx-learn" data-ui><svg class="lx-ring lx-learn__ring" viewBox="0 0 36 36" aria-hidden="true"><circle class="lx-ring__bg" cx="18" cy="18" r="15.9155"/><circle class="lx-ring__fg" cx="18" cy="18" r="15.9155" pathLength="100" stroke-dasharray="0 100"/><text x="18" y="21" text-anchor="middle">0</text></svg><p>Learned <b data-known>0</b> of <b>27</b></p><label class="lx-switch"><input type="checkbox" data-hide-ru> Hide translation</label></div>
+      </div>
+      <p class="lx-empty" data-ui hidden>Nothing found</p>
+      <h3 class="lx-group" data-g="0"><span class="lx-group__ico"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M12 16h.01" /> <path d="M16 16h.01" /> <path d="M3 19a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V8.5a.5.5 0 0 0-.769-.422l-4.462 2.844A.5.5 0 0 1 15 10.5v-2a.5.5 0 0 0-.769-.422L9.77 10.922A.5.5 0 0 1 9 10.5V5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2z" /> <path d="M8 16h.01" /> </svg></span><span>Causes</span></h3>
+      <div class="lx-cards" data-g="0">
+        <article class="lx-card" data-word="der Klimawandel" data-g="0" tabindex="0">
+          <div class="lx-card__face">
+            <div class="lx-card__top"><span class="lx-ico"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M12 2v2" /> <path d="M12 8a4 4 0 0 0-1.645 7.647" /> <path d="M2 12h2" /> <path d="M20 14.54a4 4 0 1 1-4 0V4a2 2 0 0 1 4 0z" /> <path d="m4.93 4.93 1.41 1.41" /> <path d="m6.34 17.66-1.41 1.41" /> </svg></span><div class="lx-card__w"><b class="lx-card__tr" lang="de"><i class="lx-art lx-art--der">der</i> Klimawandel</b><span class="lx-card__ru">climate change</span></div><button type="button" class="lx-say" data-say="der Klimawandel" aria-label="Listen: der Klimawandel" data-ui><span class="lx-say__ico"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M11 4.702a.705.705 0 0 0-1.203-.498L6.413 7.587A1.4 1.4 0 0 1 5.416 8H3a1 1 0 0 0-1 1v6a1 1 0 0 0 1 1h2.416a1.4 1.4 0 0 1 .997.413l3.383 3.384A.705.705 0 0 0 11 19.298z" /> <path d="M16 9a5 5 0 0 1 0 6" /> <path d="M19.364 18.364a9 9 0 0 0 0-12.728" /> </svg></span></button></div>
+            <p class="lx-card__sub" data-ui><span>singular only</span></p>
+            <p class="lx-card__tags" data-ui><span class="lx-card__pos">noun</span></p>
+          </div>
+          <div class="lx-card__back">
+            
+            <dl class="lx-card__forms" data-ui><div><dt>goes with</dt><dd lang="de">den Klimawandel bremsen</dd></div></dl>
+            <div class="lx-ex"><p class="lx-ex__tr" lang="de"><a-say>Der Klimawandel verändert auch den Hamburger Hafen.</a-say></p><p class="lx-ex__ru">Climate change is changing the port of Hamburg too.</p></div>
+            <div class="lx-ex"><p class="lx-ex__tr" lang="de"><a-say>Über den Klimawandel streiten wir im Club jeden Monat.</a-say></p><p class="lx-ex__ru">We argue about climate change at the club every month.</p></div>
+            <p class="lx-card__note">The last part sets the gender: der Wandel, change.</p>
+          </div>
+          <div class="lx-card__acts" data-ui><button type="button" class="lx-card__flip" aria-expanded="false">Examples</button><button type="button" class="lx-card__know" aria-pressed="false">Got it</button></div>
+        </article>
+        <article class="lx-card" data-passive data-word="die Erderwärmung" data-g="0" tabindex="0">
+          <div class="lx-card__face">
+            <div class="lx-card__top"><span class="lx-ico"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M21.54 15H17a2 2 0 0 0-2 2v4.54" /> <path d="M7 3.34V5a3 3 0 0 0 3 3a2 2 0 0 1 2 2c0 1.1.9 2 2 2a2 2 0 0 0 2-2c0-1.1.9-2 2-2h3.17" /> <path d="M11 21.95V18a2 2 0 0 0-2-2a2 2 0 0 1-2-2v-1a2 2 0 0 0-2-2H2.05" /> <circle cx="12" cy="12" r="10" /> </svg></span><div class="lx-card__w"><b class="lx-card__tr" lang="de"><i class="lx-art lx-art--die">die</i> Erderwärmung</b><span class="lx-card__ru">global warming</span></div><button type="button" class="lx-say" data-say="die Erderwärmung" aria-label="Listen: die Erderwärmung" data-ui><span class="lx-say__ico"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M11 4.702a.705.705 0 0 0-1.203-.498L6.413 7.587A1.4 1.4 0 0 1 5.416 8H3a1 1 0 0 0-1 1v6a1 1 0 0 0 1 1h2.416a1.4 1.4 0 0 1 .997.413l3.383 3.384A.705.705 0 0 0 11 19.298z" /> <path d="M16 9a5 5 0 0 1 0 6" /> <path d="M19.364 18.364a9 9 0 0 0 0-12.728" /> </svg></span></button></div>
+            <p class="lx-card__sub" data-ui><span>singular only</span></p>
+            <p class="lx-card__tags" data-ui><span class="lx-card__pos">noun</span><span class="lx-card__pos lx-card__pos--passive">just recognize</span></p>
+          </div>
+          <div class="lx-card__back">
+            
+            <dl class="lx-card__forms" data-ui><div><dt>goes with</dt><dd lang="de">die Erderwärmung begrenzen</dd></div></dl>
+            <div class="lx-ex"><p class="lx-ex__tr" lang="de"><a-say>Viele Staaten wollen die Erderwärmung begrenzen.</a-say></p><p class="lx-ex__ru">Many countries want to limit global warming.</p></div>
+            <div class="lx-ex"><p class="lx-ex__tr" lang="de"><a-say>Unter der Erderwärmung leiden arme Länder besonders stark.</a-say></p><p class="lx-ex__ru">Poor countries suffer most from global warming.</p></div>
+            <p class="lx-card__note">A word for reports and news. In conversation der Klimawandel is more common.</p>
+          </div>
+          <div class="lx-card__acts" data-ui><button type="button" class="lx-card__flip" aria-expanded="false">Examples</button><button type="button" class="lx-card__know" aria-pressed="false">Got it</button></div>
+        </article>
+        <article class="lx-card" data-word="das Treibhausgas" data-g="0" tabindex="0">
+          <div class="lx-card__face">
+            <div class="lx-card__top"><span class="lx-ico"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M4 14.899A7 7 0 1 1 15.71 8h1.79a4.5 4.5 0 0 1 2.5 8.242" /> <path d="M16 17H7" /> <path d="M17 21H9" /> </svg></span><div class="lx-card__w"><b class="lx-card__tr" lang="de"><i class="lx-art lx-art--das">das</i> Treibhausgas</b><span class="lx-card__ru">greenhouse gas</span></div><button type="button" class="lx-say" data-say="das Treibhausgas" aria-label="Listen: das Treibhausgas" data-ui><span class="lx-say__ico"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M11 4.702a.705.705 0 0 0-1.203-.498L6.413 7.587A1.4 1.4 0 0 1 5.416 8H3a1 1 0 0 0-1 1v6a1 1 0 0 0 1 1h2.416a1.4 1.4 0 0 1 .997.413l3.383 3.384A.705.705 0 0 0 11 19.298z" /> <path d="M16 9a5 5 0 0 1 0 6" /> <path d="M19.364 18.364a9 9 0 0 0 0-12.728" /> </svg></span></button></div>
+            <p class="lx-card__sub" data-ui><span>pl.</span> <b lang="de">die Treibhausgase</b></p>
+            <p class="lx-card__tags" data-ui><span class="lx-card__pos">noun</span></p>
+          </div>
+          <div class="lx-card__back">
+            
+            <dl class="lx-card__forms" data-ui><div><dt>goes with</dt><dd lang="de">Treibhausgase freisetzen</dd></div></dl>
+            <div class="lx-ex"><p class="lx-ex__tr" lang="de"><a-say>Methan ist ein Treibhausgas, das zum Teil von Kühen stammt.</a-say></p><p class="lx-ex__ru">Methane is a greenhouse gas, and some of it comes from cows.</p></div>
+            <div class="lx-ex"><p class="lx-ex__tr" lang="de"><a-say>Treibhausgase wirken wie das Glasdach eines Gewächshauses.</a-say></p><p class="lx-ex__ru">Greenhouse gases work like the glass roof of a greenhouse.</p></div>
+            <p class="lx-card__note">das Treibhaus is a greenhouse.</p>
+          </div>
+          <div class="lx-card__acts" data-ui><button type="button" class="lx-card__flip" aria-expanded="false">Examples</button><button type="button" class="lx-card__know" aria-pressed="false">Got it</button></div>
+        </article>
+        <article class="lx-card" data-word="der Ausstoß" data-g="0" tabindex="0">
+          <div class="lx-card__face">
+            <div class="lx-card__top"><span class="lx-ico"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M12 16h.01" /> <path d="M16 16h.01" /> <path d="M3 19a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V8.5a.5.5 0 0 0-.769-.422l-4.462 2.844A.5.5 0 0 1 15 10.5v-2a.5.5 0 0 0-.769-.422L9.77 10.922A.5.5 0 0 1 9 10.5V5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2z" /> <path d="M8 16h.01" /> </svg></span><div class="lx-card__w"><b class="lx-card__tr" lang="de"><i class="lx-art lx-art--der">der</i> Ausstoß</b><span class="lx-card__ru">emission, output</span></div><button type="button" class="lx-say" data-say="der Ausstoß" aria-label="Listen: der Ausstoß" data-ui><span class="lx-say__ico"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M11 4.702a.705.705 0 0 0-1.203-.498L6.413 7.587A1.4 1.4 0 0 1 5.416 8H3a1 1 0 0 0-1 1v6a1 1 0 0 0 1 1h2.416a1.4 1.4 0 0 1 .997.413l3.383 3.384A.705.705 0 0 0 11 19.298z" /> <path d="M16 9a5 5 0 0 1 0 6" /> <path d="M19.364 18.364a9 9 0 0 0 0-12.728" /> </svg></span></button></div>
+            <p class="lx-card__sub" data-ui><span>singular only</span></p>
+            <p class="lx-card__tags" data-ui><span class="lx-card__pos">noun</span></p>
+          </div>
+          <div class="lx-card__back">
+            
+            <dl class="lx-card__forms" data-ui><div><dt>goes with</dt><dd lang="de">der Ausstoß von Treibhausgasen</dd></div></dl>
+            <div class="lx-ex"><p class="lx-ex__tr" lang="de"><a-say>Der Ausstoß von Treibhausgasen ist noch immer zu hoch.</a-say></p><p class="lx-ex__ru">The output of greenhouse gases is still too high.</p></div>
+            <div class="lx-ex"><p class="lx-ex__tr" lang="de"><a-say>Unsere Firma misst ihren Ausstoß jetzt selbst.</a-say></p><p class="lx-ex__ru">Our company now measures its own emissions.</p></div>
+            <p class="lx-card__note">From ausstoßen: to push out.</p>
+          </div>
+          <div class="lx-card__acts" data-ui><button type="button" class="lx-card__flip" aria-expanded="false">Examples</button><button type="button" class="lx-card__know" aria-pressed="false">Got it</button></div>
+        </article>
+        <article class="lx-card" data-word="verursachen" data-g="0" tabindex="0">
+          <div class="lx-card__face">
+            <div class="lx-card__top"><span class="lx-ico"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M15.914 4a1.5 1.5 0 00-2.474-1.561l-9 9A1.5 1.5 0 005.5 14h4.002a.5.5 0 01.471.666L8.086 20a1.5 1.5 0 002.475 1.56l9-9A1.5 1.5 0 0018.5 10h-3.997a.5.5 0 01-.472-.667z" /> </svg></span><div class="lx-card__w"><b class="lx-card__tr" lang="de">verursachen</b><span class="lx-card__ru">to cause</span></div><button type="button" class="lx-say" data-say="verursachen" aria-label="Listen: verursachen" data-ui><span class="lx-say__ico"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M11 4.702a.705.705 0 0 0-1.203-.498L6.413 7.587A1.4 1.4 0 0 1 5.416 8H3a1 1 0 0 0-1 1v6a1 1 0 0 0 1 1h2.416a1.4 1.4 0 0 1 .997.413l3.383 3.384A.705.705 0 0 0 11 19.298z" /> <path d="M16 9a5 5 0 0 1 0 6" /> <path d="M19.364 18.364a9 9 0 0 0 0-12.728" /> </svg></span></button></div>
+            <p class="lx-card__sub" data-ui><b lang="de">er verursacht, hat verursacht</b></p>
+            <p class="lx-card__tags" data-ui><span class="lx-card__pos">verb</span></p>
+          </div>
+          <div class="lx-card__back">
+            
+            <dl class="lx-card__forms" data-ui><div><dt>er, sie, es</dt><dd lang="de">verursacht</dd></div><div><dt>Präteritum</dt><dd lang="de">verursachte</dd></div><div><dt>Perfekt</dt><dd lang="de">hat verursacht</dd></div><div><dt>pattern</dt><dd lang="de">etw. (Akk.) verursachen</dd></div></dl>
+            <div class="lx-ex"><p class="lx-ex__tr" lang="de"><a-say>Der Starkregen hat große Schäden verursacht.</a-say></p><p class="lx-ex__ru">The heavy rain caused a lot of damage.</p></div>
+            <div class="lx-ex"><p class="lx-ex__tr" lang="de"><a-say>Was verursacht eigentlich diesen Geruch im Keller?</a-say></p><p class="lx-ex__ru">What is actually causing this smell in the basement?</p></div>
+            <p class="lx-card__note">Mostly for bad things: Schäden, Kosten, Probleme.</p>
+          </div>
+          <div class="lx-card__acts" data-ui><button type="button" class="lx-card__flip" aria-expanded="false">Examples</button><button type="button" class="lx-card__know" aria-pressed="false">Got it</button></div>
+        </article>
+        <article class="lx-card" data-passive data-word="freisetzen" data-g="0" tabindex="0">
+          <div class="lx-card__face">
+            <div class="lx-card__top"><span class="lx-ico"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M12.8 19.6A2 2 0 1 0 14 16H2" /> <path d="M17.5 8a2.5 2.5 0 1 1 2 4H2" /> <path d="M9.8 4.4A2 2 0 1 1 11 8H2" /> </svg></span><div class="lx-card__w"><b class="lx-card__tr" lang="de">freisetzen</b><span class="lx-card__ru">to release</span></div><button type="button" class="lx-say" data-say="freisetzen" aria-label="Listen: freisetzen" data-ui><span class="lx-say__ico"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M11 4.702a.705.705 0 0 0-1.203-.498L6.413 7.587A1.4 1.4 0 0 1 5.416 8H3a1 1 0 0 0-1 1v6a1 1 0 0 0 1 1h2.416a1.4 1.4 0 0 1 .997.413l3.383 3.384A.705.705 0 0 0 11 19.298z" /> <path d="M16 9a5 5 0 0 1 0 6" /> <path d="M19.364 18.364a9 9 0 0 0 0-12.728" /> </svg></span></button></div>
+            <p class="lx-card__sub" data-ui><b lang="de">er setzt frei, hat freigesetzt</b></p>
+            <p class="lx-card__tags" data-ui><span class="lx-card__pos">verb</span><span class="lx-card__pos lx-card__pos--passive">recognize only</span></p>
+          </div>
+          <div class="lx-card__back">
+            
+            <dl class="lx-card__forms" data-ui><div><dt>er, sie, es</dt><dd lang="de">setzt frei</dd></div><div><dt>Präteritum</dt><dd lang="de">setzte frei</dd></div><div><dt>Perfekt</dt><dd lang="de">hat freigesetzt</dd></div><div><dt>pattern</dt><dd lang="de">etw. (Akk.) freisetzen</dd></div></dl>
+            <div class="lx-ex"><p class="lx-ex__tr" lang="de"><a-say>Beim Verbrennen von Kohle wird viel CO₂ freigesetzt.</a-say></p><p class="lx-ex__ru">Burning coal releases a lot of CO₂.</p></div>
+            <div class="lx-ex"><p class="lx-ex__tr" lang="de"><a-say>Trockene Moore setzen Treibhausgase frei.</a-say></p><p class="lx-ex__ru">Dried-out bogs release greenhouse gases.</p></div>
+            <p class="lx-card__note">Usually in the Passiv: wird freigesetzt.</p>
+          </div>
+          <div class="lx-card__acts" data-ui><button type="button" class="lx-card__flip" aria-expanded="false">Examples</button><button type="button" class="lx-card__know" aria-pressed="false">Got it</button></div>
+        </article>
+      </div>
+      <h3 class="lx-group" data-g="1"><span class="lx-group__ico"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M2 12q2.5 2 5 0t5 0 5 0 5 0" /> <path d="M2 19q2.5 2 5 0t5 0 5 0 5 0" /> <path d="M2 5q2.5 2 5 0t5 0 5 0 5 0" /> </svg></span><span>Consequences</span></h3>
+      <div class="lx-cards" data-g="1">
+        <article class="lx-card" data-word="die Folge" data-g="1" tabindex="0">
+          <div class="lx-card__face">
+            <div class="lx-card__top"><span class="lx-ico"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <circle cx="12" cy="18" r="3" /> <circle cx="6" cy="6" r="3" /> <circle cx="18" cy="6" r="3" /> <path d="M18 9v2c0 .6-.4 1-1 1H7c-.6 0-1-.4-1-1V9" /> <path d="M12 12v3" /> </svg></span><div class="lx-card__w"><b class="lx-card__tr" lang="de"><i class="lx-art lx-art--die">die</i> Folge</b><span class="lx-card__ru">consequence</span></div><button type="button" class="lx-say" data-say="die Folge" aria-label="Listen: die Folge" data-ui><span class="lx-say__ico"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M11 4.702a.705.705 0 0 0-1.203-.498L6.413 7.587A1.4 1.4 0 0 1 5.416 8H3a1 1 0 0 0-1 1v6a1 1 0 0 0 1 1h2.416a1.4 1.4 0 0 1 .997.413l3.383 3.384A.705.705 0 0 0 11 19.298z" /> <path d="M16 9a5 5 0 0 1 0 6" /> <path d="M19.364 18.364a9 9 0 0 0 0-12.728" /> </svg></span></button></div>
+            <p class="lx-card__sub" data-ui><span>pl.</span> <b lang="de">die Folgen</b></p>
+            <p class="lx-card__tags" data-ui><span class="lx-card__pos">noun</span></p>
+          </div>
+          <div class="lx-card__back">
+            
+            <dl class="lx-card__forms" data-ui><div><dt>goes with</dt><dd lang="de">Folgen haben für + Akk.</dd></div></dl>
+            <div class="lx-ex"><p class="lx-ex__tr" lang="de"><a-say>Die Trockenheit hat Folgen für die ganze Region.</a-say></p><p class="lx-ex__ru">The drought has consequences for the whole region.</p></div>
+            <div class="lx-ex"><p class="lx-ex__tr" lang="de"><a-say>Welche Folgen hätte das für unsere Straße?</a-say></p><p class="lx-ex__ru">What consequences would that have for our street?</p></div>
+            <p class="lx-card__note">A TV series has a Folge too: an episode.</p>
+          </div>
+          <div class="lx-card__acts" data-ui><button type="button" class="lx-card__flip" aria-expanded="false">Examples</button><button type="button" class="lx-card__know" aria-pressed="false">Got it</button></div>
+        </article>
+        <article class="lx-card" data-word="der Gletscher" data-g="1" tabindex="0">
+          <div class="lx-card__face">
+            <div class="lx-card__top"><span class="lx-ico"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="m8 3 4 8 5-5 5 15H2L8 3z" /> <path d="M4.14 15.08c2.62-1.57 5.24-1.43 7.86.42 2.74 1.94 5.49 2 8.23.19" /> </svg></span><div class="lx-card__w"><b class="lx-card__tr" lang="de"><i class="lx-art lx-art--der">der</i> Gletscher</b><span class="lx-card__ru">glacier</span></div><button type="button" class="lx-say" data-say="der Gletscher" aria-label="Listen: der Gletscher" data-ui><span class="lx-say__ico"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M11 4.702a.705.705 0 0 0-1.203-.498L6.413 7.587A1.4 1.4 0 0 1 5.416 8H3a1 1 0 0 0-1 1v6a1 1 0 0 0 1 1h2.416a1.4 1.4 0 0 1 .997.413l3.383 3.384A.705.705 0 0 0 11 19.298z" /> <path d="M16 9a5 5 0 0 1 0 6" /> <path d="M19.364 18.364a9 9 0 0 0 0-12.728" /> </svg></span></button></div>
+            <p class="lx-card__sub" data-ui><span>pl.</span> <b lang="de">die Gletscher</b></p>
+            <p class="lx-card__tags" data-ui><span class="lx-card__pos">noun</span></p>
+          </div>
+          <div class="lx-card__back">
+            
+            <dl class="lx-card__forms" data-ui><div><dt>goes with</dt><dd lang="de">der Rückgang der Gletscher</dd></div></dl>
+            <div class="lx-ex"><p class="lx-ex__tr" lang="de"><a-say>Auf dem alten Foto reicht der Gletscher noch bis ins Tal.</a-say></p><p class="lx-ex__ru">In the old photo the glacier still reaches down into the valley.</p></div>
+            <div class="lx-ex"><p class="lx-ex__tr" lang="de"><a-say>Im Sommer speisen die Gletscher viele Flüsse.</a-say></p><p class="lx-ex__ru">In summer the glaciers feed many rivers.</p></div>
+            <p class="lx-card__note">The plural looks the same: die Gletscher.</p>
+          </div>
+          <div class="lx-card__acts" data-ui><button type="button" class="lx-card__flip" aria-expanded="false">Examples</button><button type="button" class="lx-card__know" aria-pressed="false">Got it</button></div>
+        </article>
+        <article class="lx-card" data-word="der Meeresspiegel" data-g="1" tabindex="0">
+          <div class="lx-card__face">
+            <div class="lx-card__top"><span class="lx-ico"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M12 2v8" /> <path d="M2 15c.6.5 1.2 1 2.5 1 2.5 0 2.5-2 5-2 2.6 0 2.4 2 5 2 2.5 0 2.5-2 5-2 1.3 0 1.9.5 2.5 1" /> <path d="M2 21c.6.5 1.2 1 2.5 1 2.5 0 2.5-2 5-2 2.6 0 2.4 2 5 2 2.5 0 2.5-2 5-2 1.3 0 1.9.5 2.5 1" /> <path d="m8 6 4-4 4 4" /> </svg></span><div class="lx-card__w"><b class="lx-card__tr" lang="de"><i class="lx-art lx-art--der">der</i> Meeresspiegel</b><span class="lx-card__ru">sea level</span></div><button type="button" class="lx-say" data-say="der Meeresspiegel" aria-label="Listen: der Meeresspiegel" data-ui><span class="lx-say__ico"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M11 4.702a.705.705 0 0 0-1.203-.498L6.413 7.587A1.4 1.4 0 0 1 5.416 8H3a1 1 0 0 0-1 1v6a1 1 0 0 0 1 1h2.416a1.4 1.4 0 0 1 .997.413l3.383 3.384A.705.705 0 0 0 11 19.298z" /> <path d="M16 9a5 5 0 0 1 0 6" /> <path d="M19.364 18.364a9 9 0 0 0 0-12.728" /> </svg></span></button></div>
+            <p class="lx-card__sub" data-ui><span>singular only</span></p>
+            <p class="lx-card__tags" data-ui><span class="lx-card__pos">noun</span></p>
+          </div>
+          <div class="lx-card__back">
+            
+            <dl class="lx-card__forms" data-ui><div><dt>goes with</dt><dd lang="de">der Anstieg des Meeresspiegels</dd></div></dl>
+            <div class="lx-ex"><p class="lx-ex__tr" lang="de"><a-say>Der Meeresspiegel steigt, weil Eis an Land schmilzt.</a-say></p><p class="lx-ex__ru">Sea level is rising because ice on land is melting.</p></div>
+            <div class="lx-ex"><p class="lx-ex__tr" lang="de"><a-say>Halligen liegen kaum über dem Meeresspiegel.</a-say></p><p class="lx-ex__ru">The Halligen, tiny islands, barely rise above sea level.</p></div>
+            <p class="lx-card__note">Literally the mirror of the sea: der Spiegel.</p>
+          </div>
+          <div class="lx-card__acts" data-ui><button type="button" class="lx-card__flip" aria-expanded="false">Examples</button><button type="button" class="lx-card__know" aria-pressed="false">Got it</button></div>
+        </article>
+        <article class="lx-card" data-word="die Dürre" data-g="1" tabindex="0">
+          <div class="lx-card__face">
+            <div class="lx-card__top"><span class="lx-ico"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <circle cx="12" cy="12" r="4" /> <path d="M12 2v2" /> <path d="M12 20v2" /> <path d="m4.93 4.93 1.41 1.41" /> <path d="m17.66 17.66 1.41 1.41" /> <path d="M2 12h2" /> <path d="M20 12h2" /> <path d="m6.34 17.66-1.41 1.41" /> <path d="m19.07 4.93-1.41 1.41" /> </svg></span><div class="lx-card__w"><b class="lx-card__tr" lang="de"><i class="lx-art lx-art--die">die</i> Dürre</b><span class="lx-card__ru">drought</span></div><button type="button" class="lx-say" data-say="die Dürre" aria-label="Listen: die Dürre" data-ui><span class="lx-say__ico"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M11 4.702a.705.705 0 0 0-1.203-.498L6.413 7.587A1.4 1.4 0 0 1 5.416 8H3a1 1 0 0 0-1 1v6a1 1 0 0 0 1 1h2.416a1.4 1.4 0 0 1 .997.413l3.383 3.384A.705.705 0 0 0 11 19.298z" /> <path d="M16 9a5 5 0 0 1 0 6" /> <path d="M19.364 18.364a9 9 0 0 0 0-12.728" /> </svg></span></button></div>
+            <p class="lx-card__sub" data-ui><span>pl.</span> <b lang="de">die Dürren</b></p>
+            <p class="lx-card__tags" data-ui><span class="lx-card__pos">noun</span></p>
+          </div>
+          <div class="lx-card__back">
+            
+            <dl class="lx-card__forms" data-ui><div><dt>goes with</dt><dd lang="de">unter der Dürre leiden</dd></div></dl>
+            <div class="lx-ex"><p class="lx-ex__tr" lang="de"><a-say>Wegen der Dürre darf niemand den Rasen sprengen.</a-say></p><p class="lx-ex__ru">Because of the drought nobody is allowed to water the lawn.</p></div>
+            <div class="lx-ex"><p class="lx-ex__tr" lang="de"><a-say>Nach drei Monaten Dürre war der Bach verschwunden.</a-say></p><p class="lx-ex__ru">After three months of drought the stream was gone.</p></div>
+            <p class="lx-card__note">The adjective dürr means dry or skinny.</p>
+          </div>
+          <div class="lx-card__acts" data-ui><button type="button" class="lx-card__flip" aria-expanded="false">Examples</button><button type="button" class="lx-card__know" aria-pressed="false">Got it</button></div>
+        </article>
+        <article class="lx-card" data-word="die Überschwemmung" data-g="1" tabindex="0">
+          <div class="lx-card__face">
+            <div class="lx-card__top"><span class="lx-ico"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M7 16.3c2.2 0 4-1.83 4-4.05 0-1.16-.57-2.26-1.71-3.19S7.29 6.75 7 5.3c-.29 1.45-1.14 2.84-2.29 3.76S3 11.1 3 12.25c0 2.22 1.8 4.05 4 4.05z" /> <path d="M12.56 6.6A10.97 10.97 0 0 0 14 3.02c.5 2.5 2 4.9 4 6.5s3 3.5 3 5.5a6.98 6.98 0 0 1-11.91 4.97" /> </svg></span><div class="lx-card__w"><b class="lx-card__tr" lang="de"><i class="lx-art lx-art--die">die</i> Überschwemmung</b><span class="lx-card__ru">flood, flooding</span></div><button type="button" class="lx-say" data-say="die Überschwemmung" aria-label="Listen: die Überschwemmung" data-ui><span class="lx-say__ico"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M11 4.702a.705.705 0 0 0-1.203-.498L6.413 7.587A1.4 1.4 0 0 1 5.416 8H3a1 1 0 0 0-1 1v6a1 1 0 0 0 1 1h2.416a1.4 1.4 0 0 1 .997.413l3.383 3.384A.705.705 0 0 0 11 19.298z" /> <path d="M16 9a5 5 0 0 1 0 6" /> <path d="M19.364 18.364a9 9 0 0 0 0-12.728" /> </svg></span></button></div>
+            <p class="lx-card__sub" data-ui><span>pl.</span> <b lang="de">die Überschwemmungen</b></p>
+            <p class="lx-card__tags" data-ui><span class="lx-card__pos">noun</span></p>
+          </div>
+          <div class="lx-card__back">
+            
+            <dl class="lx-card__forms" data-ui><div><dt>goes with</dt><dd lang="de">eine Überschwemmung im Keller</dd></div></dl>
+            <div class="lx-ex"><p class="lx-ex__tr" lang="de"><a-say>Nach der Überschwemmung lag überall Schlamm.</a-say></p><p class="lx-ex__ru">After the flood there was mud everywhere.</p></div>
+            <div class="lx-ex"><p class="lx-ex__tr" lang="de"><a-say>Bei Überschwemmungen bitte nie in den Keller gehen!</a-say></p><p class="lx-ex__ru">During a flood, never go down to the basement!</p></div>
+            <p class="lx-card__note">A river over its banks, or just a wet basement.</p>
+          </div>
+          <div class="lx-card__acts" data-ui><button type="button" class="lx-card__flip" aria-expanded="false">Examples</button><button type="button" class="lx-card__know" aria-pressed="false">Got it</button></div>
+        </article>
+        <article class="lx-card" data-word="die Hitzewelle" data-g="1" tabindex="0">
+          <div class="lx-card__face">
+            <div class="lx-card__top"><span class="lx-ico"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M14 4v10.54a4 4 0 1 1-4 0V4a2 2 0 0 1 4 0Z" /> </svg></span><div class="lx-card__w"><b class="lx-card__tr" lang="de"><i class="lx-art lx-art--die">die</i> Hitzewelle</b><span class="lx-card__ru">heat wave</span></div><button type="button" class="lx-say" data-say="die Hitzewelle" aria-label="Listen: die Hitzewelle" data-ui><span class="lx-say__ico"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M11 4.702a.705.705 0 0 0-1.203-.498L6.413 7.587A1.4 1.4 0 0 1 5.416 8H3a1 1 0 0 0-1 1v6a1 1 0 0 0 1 1h2.416a1.4 1.4 0 0 1 .997.413l3.383 3.384A.705.705 0 0 0 11 19.298z" /> <path d="M16 9a5 5 0 0 1 0 6" /> <path d="M19.364 18.364a9 9 0 0 0 0-12.728" /> </svg></span></button></div>
+            <p class="lx-card__sub" data-ui><span>pl.</span> <b lang="de">die Hitzewellen</b></p>
+            <p class="lx-card__tags" data-ui><span class="lx-card__pos">noun</span></p>
+          </div>
+          <div class="lx-card__back">
+            
+            <dl class="lx-card__forms" data-ui><div><dt>goes with</dt><dd lang="de">während einer Hitzewelle</dd></div></dl>
+            <div class="lx-ex"><p class="lx-ex__tr" lang="de"><a-say>Während der Hitzewelle war die Bibliothek mein Wohnzimmer.</a-say></p><p class="lx-ex__ru">During the heat wave the library was my living room.</p></div>
+            <div class="lx-ex"><p class="lx-ex__tr" lang="de"><a-say>Für ältere Menschen sind Hitzewellen gefährlich.</a-say></p><p class="lx-ex__ru">Heat waves are dangerous for older people.</p></div>
+            
+          </div>
+          <div class="lx-card__acts" data-ui><button type="button" class="lx-card__flip" aria-expanded="false">Examples</button><button type="button" class="lx-card__know" aria-pressed="false">Got it</button></div>
+        </article>
+        <article class="lx-card" data-word="der Waldbrand" data-g="1" tabindex="0">
+          <div class="lx-card__face">
+            <div class="lx-card__top"><span class="lx-ico"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M12 3q1 4 4 6.5t3 5.5a1 1 0 0 1-14 0 5 5 0 0 1 1-3 1 1 0 0 0 5 0c0-2-1.5-3-1.5-5q0-2 2.5-4" /> </svg></span><div class="lx-card__w"><b class="lx-card__tr" lang="de"><i class="lx-art lx-art--der">der</i> Waldbrand</b><span class="lx-card__ru">forest fire</span></div><button type="button" class="lx-say" data-say="der Waldbrand" aria-label="Listen: der Waldbrand" data-ui><span class="lx-say__ico"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M11 4.702a.705.705 0 0 0-1.203-.498L6.413 7.587A1.4 1.4 0 0 1 5.416 8H3a1 1 0 0 0-1 1v6a1 1 0 0 0 1 1h2.416a1.4 1.4 0 0 1 .997.413l3.383 3.384A.705.705 0 0 0 11 19.298z" /> <path d="M16 9a5 5 0 0 1 0 6" /> <path d="M19.364 18.364a9 9 0 0 0 0-12.728" /> </svg></span></button></div>
+            <p class="lx-card__sub" data-ui><span>pl.</span> <b lang="de">die Waldbrände</b></p>
+            <p class="lx-card__tags" data-ui><span class="lx-card__pos">noun</span></p>
+          </div>
+          <div class="lx-card__back">
+            
+            <dl class="lx-card__forms" data-ui><div><dt>goes with</dt><dd lang="de">einen Waldbrand löschen</dd></div></dl>
+            <div class="lx-ex"><p class="lx-ex__tr" lang="de"><a-say>Eine Zigarette kann einen Waldbrand auslösen.</a-say></p><p class="lx-ex__ru">One cigarette can start a forest fire.</p></div>
+            <div class="lx-ex"><p class="lx-ex__tr" lang="de"><a-say>Der Waldbrand war erst nach vier Tagen gelöscht.</a-say></p><p class="lx-ex__ru">It took four days to put the forest fire out.</p></div>
+            <p class="lx-card__note">der Brand, die Brände: fire.</p>
+          </div>
+          <div class="lx-card__acts" data-ui><button type="button" class="lx-card__flip" aria-expanded="false">Examples</button><button type="button" class="lx-card__know" aria-pressed="false">Got it</button></div>
+        </article>
+        <article class="lx-card" data-passive data-word="der Niederschlag" data-g="1" tabindex="0">
+          <div class="lx-card__face">
+            <div class="lx-card__top"><span class="lx-ico"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M4 14.899A7 7 0 1 1 15.71 8h1.79a4.5 4.5 0 0 1 2.5 8.242" /> <path d="m9.2 22 3-7" /> <path d="m9 13-3 7" /> <path d="m17 13-3 7" /> </svg></span><div class="lx-card__w"><b class="lx-card__tr" lang="de"><i class="lx-art lx-art--der">der</i> Niederschlag</b><span class="lx-card__ru">precipitation</span></div><button type="button" class="lx-say" data-say="der Niederschlag" aria-label="Listen: der Niederschlag" data-ui><span class="lx-say__ico"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M11 4.702a.705.705 0 0 0-1.203-.498L6.413 7.587A1.4 1.4 0 0 1 5.416 8H3a1 1 0 0 0-1 1v6a1 1 0 0 0 1 1h2.416a1.4 1.4 0 0 1 .997.413l3.383 3.384A.705.705 0 0 0 11 19.298z" /> <path d="M16 9a5 5 0 0 1 0 6" /> <path d="M19.364 18.364a9 9 0 0 0 0-12.728" /> </svg></span></button></div>
+            <p class="lx-card__sub" data-ui><span>pl.</span> <b lang="de">die Niederschläge</b></p>
+            <p class="lx-card__tags" data-ui><span class="lx-card__pos">noun</span><span class="lx-card__pos lx-card__pos--passive">just recognize</span></p>
+          </div>
+          <div class="lx-card__back">
+            
+            <dl class="lx-card__forms" data-ui><div><dt>goes with</dt><dd lang="de">geringe Niederschläge</dd></div></dl>
+            <div class="lx-ex"><p class="lx-ex__tr" lang="de"><a-say>Für morgen sind kräftige Niederschläge angekündigt.</a-say></p><p class="lx-ex__ru">Heavy rainfall is forecast for tomorrow.</p></div>
+            <div class="lx-ex"><p class="lx-ex__tr" lang="de"><a-say>Im Osten fällt weniger Niederschlag als an der Küste.</a-say></p><p class="lx-ex__ru">The east gets less precipitation than the coast.</p></div>
+            <p class="lx-card__note">A forecast word. Outside your window it is just Regen.</p>
+          </div>
+          <div class="lx-card__acts" data-ui><button type="button" class="lx-card__flip" aria-expanded="false">Examples</button><button type="button" class="lx-card__know" aria-pressed="false">Got it</button></div>
+        </article>
+        <article class="lx-card" data-word="die Ernte" data-g="1" tabindex="0">
+          <div class="lx-card__face">
+            <div class="lx-card__top"><span class="lx-ico"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M2 22 16 8" /> <path d="M3.47 12.53 5 11l1.53 1.53a3.5 3.5 0 0 1 0 4.94L5 19l-1.53-1.53a3.5 3.5 0 0 1 0-4.94Z" /> <path d="M7.47 8.53 9 7l1.53 1.53a3.5 3.5 0 0 1 0 4.94L9 15l-1.53-1.53a3.5 3.5 0 0 1 0-4.94Z" /> <path d="M11.47 4.53 13 3l1.53 1.53a3.5 3.5 0 0 1 0 4.94L13 11l-1.53-1.53a3.5 3.5 0 0 1 0-4.94Z" /> <path d="M20 2h2v2a4 4 0 0 1-4 4h-2V6a4 4 0 0 1 4-4Z" /> <path d="M11.47 17.47 13 19l-1.53 1.53a3.5 3.5 0 0 1-4.94 0L5 19l1.53-1.53a3.5 3.5 0 0 1 4.94 0Z" /> <path d="M15.47 13.47 17 15l-1.53 1.53a3.5 3.5 0 0 1-4.94 0L9 15l1.53-1.53a3.5 3.5 0 0 1 4.94 0Z" /> <path d="M19.47 9.47 21 11l-1.53 1.53a3.5 3.5 0 0 1-4.94 0L13 11l1.53-1.53a3.5 3.5 0 0 1 4.94 0Z" /> </svg></span><div class="lx-card__w"><b class="lx-card__tr" lang="de"><i class="lx-art lx-art--die">die</i> Ernte</b><span class="lx-card__ru">harvest</span></div><button type="button" class="lx-say" data-say="die Ernte" aria-label="Listen: die Ernte" data-ui><span class="lx-say__ico"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M11 4.702a.705.705 0 0 0-1.203-.498L6.413 7.587A1.4 1.4 0 0 1 5.416 8H3a1 1 0 0 0-1 1v6a1 1 0 0 0 1 1h2.416a1.4 1.4 0 0 1 .997.413l3.383 3.384A.705.705 0 0 0 11 19.298z" /> <path d="M16 9a5 5 0 0 1 0 6" /> <path d="M19.364 18.364a9 9 0 0 0 0-12.728" /> </svg></span></button></div>
+            <p class="lx-card__sub" data-ui><span>pl.</span> <b lang="de">die Ernten</b></p>
+            <p class="lx-card__tags" data-ui><span class="lx-card__pos">noun</span></p>
+          </div>
+          <div class="lx-card__back">
+            
+            <dl class="lx-card__forms" data-ui><div><dt>goes with</dt><dd lang="de">eine schlechte Ernte</dd></div></dl>
+            <div class="lx-ex"><p class="lx-ex__tr" lang="de"><a-say>Die Ernte fiel in diesem Jahr mager aus.</a-say></p><p class="lx-ex__ru">The harvest was meager this year.</p></div>
+            <div class="lx-ex"><p class="lx-ex__tr" lang="de"><a-say>Der Hagel hat die halbe Ernte vernichtet.</a-say></p><p class="lx-ex__ru">Hail destroyed half the harvest.</p></div>
+            
+          </div>
+          <div class="lx-card__acts" data-ui><button type="button" class="lx-card__flip" aria-expanded="false">Examples</button><button type="button" class="lx-card__know" aria-pressed="false">Got it</button></div>
+        </article>
+        <article class="lx-card" data-word="drohen" data-g="1" tabindex="0">
+          <div class="lx-card__face">
+            <div class="lx-card__top"><span class="lx-ico"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3" /> <path d="M12 9v4" /> <path d="M12 17h.01" /> </svg></span><div class="lx-card__w"><b class="lx-card__tr" lang="de">drohen</b><span class="lx-card__ru">to threaten, to loom</span></div><button type="button" class="lx-say" data-say="drohen" aria-label="Listen: drohen" data-ui><span class="lx-say__ico"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M11 4.702a.705.705 0 0 0-1.203-.498L6.413 7.587A1.4 1.4 0 0 1 5.416 8H3a1 1 0 0 0-1 1v6a1 1 0 0 0 1 1h2.416a1.4 1.4 0 0 1 .997.413l3.383 3.384A.705.705 0 0 0 11 19.298z" /> <path d="M16 9a5 5 0 0 1 0 6" /> <path d="M19.364 18.364a9 9 0 0 0 0-12.728" /> </svg></span></button></div>
+            <p class="lx-card__sub" data-ui><b lang="de">er droht, hat gedroht</b></p>
+            <p class="lx-card__tags" data-ui><span class="lx-card__pos">verb</span></p>
+          </div>
+          <div class="lx-card__back">
+            
+            <dl class="lx-card__forms" data-ui><div><dt>er, sie, es</dt><dd lang="de">droht</dd></div><div><dt>Präteritum</dt><dd lang="de">drohte</dd></div><div><dt>Perfekt</dt><dd lang="de">hat gedroht</dd></div><div><dt>pattern</dt><dd lang="de">jmdm. (Dat.) drohen</dd></div></dl>
+            <div class="lx-ex"><p class="lx-ex__tr" lang="de"><a-say>Am Wochenende droht eine Sturmflut.</a-say></p><p class="lx-ex__ru">A storm surge is looming this weekend.</p></div>
+            <div class="lx-ex"><p class="lx-ex__tr" lang="de"><a-say>Der Insel droht der Verlust ihres Strandes.</a-say></p><p class="lx-ex__ru">The island is in danger of losing its beach.</p></div>
+            <p class="lx-card__note">Works without a villain too: Es droht Regen.</p>
+          </div>
+          <div class="lx-card__acts" data-ui><button type="button" class="lx-card__flip" aria-expanded="false">Examples</button><button type="button" class="lx-card__know" aria-pressed="false">Got it</button></div>
+        </article>
+      </div>
+      <h3 class="lx-group" data-g="2"><span class="lx-group__ico"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="m21 16-4 4-4-4" /> <path d="M17 20V4" /> <path d="m3 8 4-4 4 4" /> <path d="M7 4v16" /> </svg></span><span>Up and down</span></h3>
+      <div class="lx-cards" data-g="2">
+        <article class="lx-card" data-word="zunehmen" data-g="2" tabindex="0">
+          <div class="lx-card__face">
+            <div class="lx-card__top"><span class="lx-ico"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M16 7h6v6" /> <path d="m22 7-8.5 8.5-5-5L2 17" /> </svg></span><div class="lx-card__w"><b class="lx-card__tr" lang="de">zunehmen</b><span class="lx-card__ru">to increase, to grow</span></div><button type="button" class="lx-say" data-say="zunehmen" aria-label="Listen: zunehmen" data-ui><span class="lx-say__ico"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M11 4.702a.705.705 0 0 0-1.203-.498L6.413 7.587A1.4 1.4 0 0 1 5.416 8H3a1 1 0 0 0-1 1v6a1 1 0 0 0 1 1h2.416a1.4 1.4 0 0 1 .997.413l3.383 3.384A.705.705 0 0 0 11 19.298z" /> <path d="M16 9a5 5 0 0 1 0 6" /> <path d="M19.364 18.364a9 9 0 0 0 0-12.728" /> </svg></span></button></div>
+            <p class="lx-card__sub" data-ui><b lang="de">er nimmt zu, hat zugenommen</b></p>
+            <p class="lx-card__tags" data-ui><span class="lx-card__pos">verb</span></p>
+          </div>
+          <div class="lx-card__back">
+            
+            <dl class="lx-card__forms" data-ui><div><dt>er, sie, es</dt><dd lang="de">nimmt zu</dd></div><div><dt>Präteritum</dt><dd lang="de">nahm zu</dd></div><div><dt>Perfekt</dt><dd lang="de">hat zugenommen</dd></div><div><dt>pattern</dt><dd lang="de">um 10 Prozent zunehmen</dd></div></dl>
+            <div class="lx-ex"><p class="lx-ex__tr" lang="de"><a-say>Die Zahl der heißen Tage nimmt zu.</a-say></p><p class="lx-ex__ru">The number of hot days is growing.</p></div>
+            <div class="lx-ex"><p class="lx-ex__tr" lang="de"><a-say>Im Norden haben die Winterstürme zugenommen.</a-say></p><p class="lx-ex__ru">Winter storms have increased in the north.</p></div>
+            <p class="lx-card__note">About a person: to gain weight. Ich habe zugenommen.</p>
+          </div>
+          <div class="lx-card__acts" data-ui><button type="button" class="lx-card__flip" aria-expanded="false">Examples</button><button type="button" class="lx-card__know" aria-pressed="false">Got it</button></div>
+        </article>
+        <article class="lx-card" data-word="erhöhen" data-g="2" tabindex="0">
+          <div class="lx-card__face">
+            <div class="lx-card__top"><span class="lx-ico"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="m18 9-6-6-6 6" /> <path d="M12 3v14" /> <path d="M5 21h14" /> </svg></span><div class="lx-card__w"><b class="lx-card__tr" lang="de">erhöhen</b><span class="lx-card__ru">to raise, to make higher</span></div><button type="button" class="lx-say" data-say="erhöhen" aria-label="Listen: erhöhen" data-ui><span class="lx-say__ico"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M11 4.702a.705.705 0 0 0-1.203-.498L6.413 7.587A1.4 1.4 0 0 1 5.416 8H3a1 1 0 0 0-1 1v6a1 1 0 0 0 1 1h2.416a1.4 1.4 0 0 1 .997.413l3.383 3.384A.705.705 0 0 0 11 19.298z" /> <path d="M16 9a5 5 0 0 1 0 6" /> <path d="M19.364 18.364a9 9 0 0 0 0-12.728" /> </svg></span></button></div>
+            <p class="lx-card__sub" data-ui><b lang="de">er erhöht, hat erhöht</b></p>
+            <p class="lx-card__tags" data-ui><span class="lx-card__pos">verb</span></p>
+          </div>
+          <div class="lx-card__back">
+            
+            <dl class="lx-card__forms" data-ui><div><dt>er, sie, es</dt><dd lang="de">erhöht</dd></div><div><dt>Präteritum</dt><dd lang="de">erhöhte</dd></div><div><dt>Perfekt</dt><dd lang="de">hat erhöht</dd></div><div><dt>pattern</dt><dd lang="de">etw. (Akk.) um … auf … erhöhen</dd></div></dl>
+            <div class="lx-ex"><p class="lx-ex__tr" lang="de"><a-say>Die Stadt erhöht die Deiche um einen Meter.</a-say></p><p class="lx-ex__ru">The city is raising the dikes by one meter.</p></div>
+            <div class="lx-ex"><p class="lx-ex__tr" lang="de"><a-say>Der Vermieter hat die Miete schon wieder erhöht.</a-say></p><p class="lx-ex__ru">The landlord has raised the rent yet again.</p></div>
+            <p class="lx-card__note">Somebody has to do it. If it happens by itself: steigen.</p>
+          </div>
+          <div class="lx-card__acts" data-ui><button type="button" class="lx-card__flip" aria-expanded="false">Examples</button><button type="button" class="lx-card__know" aria-pressed="false">Got it</button></div>
+        </article>
+        <article class="lx-card" data-word="senken" data-g="2" tabindex="0">
+          <div class="lx-card__face">
+            <div class="lx-card__top"><span class="lx-ico"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M12 17V3" /> <path d="m6 11 6 6 6-6" /> <path d="M19 21H5" /> </svg></span><div class="lx-card__w"><b class="lx-card__tr" lang="de">senken</b><span class="lx-card__ru">to lower, to cut</span></div><button type="button" class="lx-say" data-say="senken" aria-label="Listen: senken" data-ui><span class="lx-say__ico"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M11 4.702a.705.705 0 0 0-1.203-.498L6.413 7.587A1.4 1.4 0 0 1 5.416 8H3a1 1 0 0 0-1 1v6a1 1 0 0 0 1 1h2.416a1.4 1.4 0 0 1 .997.413l3.383 3.384A.705.705 0 0 0 11 19.298z" /> <path d="M16 9a5 5 0 0 1 0 6" /> <path d="M19.364 18.364a9 9 0 0 0 0-12.728" /> </svg></span></button></div>
+            <p class="lx-card__sub" data-ui><b lang="de">er senkt, hat gesenkt</b></p>
+            <p class="lx-card__tags" data-ui><span class="lx-card__pos">verb</span></p>
+          </div>
+          <div class="lx-card__back">
+            
+            <dl class="lx-card__forms" data-ui><div><dt>er, sie, es</dt><dd lang="de">senkt</dd></div><div><dt>Präteritum</dt><dd lang="de">senkte</dd></div><div><dt>Perfekt</dt><dd lang="de">hat gesenkt</dd></div><div><dt>pattern</dt><dd lang="de">den Ausstoß senken</dd></div></dl>
+            <div class="lx-ex"><p class="lx-ex__tr" lang="de"><a-say>Die Reederei will ihren Ausstoß senken.</a-say></p><p class="lx-ex__ru">The shipping company wants to cut its emissions.</p></div>
+            <div class="lx-ex"><p class="lx-ex__tr" lang="de"><a-say>Grüne Dächer senken die Temperatur in der Wohnung.</a-say></p><p class="lx-ex__ru">Green roofs lower the temperature in the apartment.</p></div>
+            <p class="lx-card__note">The partner of sinken: that one goes down by itself.</p>
+          </div>
+          <div class="lx-card__acts" data-ui><button type="button" class="lx-card__flip" aria-expanded="false">Examples</button><button type="button" class="lx-card__know" aria-pressed="false">Got it</button></div>
+        </article>
+        <article class="lx-card" data-passive data-word="sich erwärmen" data-g="2" tabindex="0">
+          <div class="lx-card__face">
+            <div class="lx-card__top"><span class="lx-ico"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M12 2c1 3 2.5 3.5 3.5 4.5A5 5 0 0 1 17 10a5 5 0 1 1-10 0c0-.3 0-.6.1-.9a2 2 0 1 0 3.3-2C8 4.5 11 2 12 2Z" /> <path d="m5 22 14-4" /> <path d="m5 18 14 4" /> </svg></span><div class="lx-card__w"><b class="lx-card__tr" lang="de">sich erwärmen</b><span class="lx-card__ru">to warm up</span></div><button type="button" class="lx-say" data-say="sich erwärmen" aria-label="Listen: sich erwärmen" data-ui><span class="lx-say__ico"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M11 4.702a.705.705 0 0 0-1.203-.498L6.413 7.587A1.4 1.4 0 0 1 5.416 8H3a1 1 0 0 0-1 1v6a1 1 0 0 0 1 1h2.416a1.4 1.4 0 0 1 .997.413l3.383 3.384A.705.705 0 0 0 11 19.298z" /> <path d="M16 9a5 5 0 0 1 0 6" /> <path d="M19.364 18.364a9 9 0 0 0 0-12.728" /> </svg></span></button></div>
+            <p class="lx-card__sub" data-ui><b lang="de">er erwärmt sich, hat sich erwärmt</b></p>
+            <p class="lx-card__tags" data-ui><span class="lx-card__pos">verb</span><span class="lx-card__pos lx-card__pos--passive">recognize only</span></p>
+          </div>
+          <div class="lx-card__back">
+            
+            <dl class="lx-card__forms" data-ui><div><dt>er, sie, es</dt><dd lang="de">erwärmt sich</dd></div><div><dt>Präteritum</dt><dd lang="de">erwärmte sich</dd></div><div><dt>Perfekt</dt><dd lang="de">hat sich erwärmt</dd></div><div><dt>pattern</dt><dd lang="de">sich um zwei Grad erwärmen</dd></div></dl>
+            <div class="lx-ex"><p class="lx-ex__tr" lang="de"><a-say>Das Meer erwärmt sich langsamer als das Land.</a-say></p><p class="lx-ex__ru">The sea warms up more slowly than the land.</p></div>
+            <div class="lx-ex"><p class="lx-ex__tr" lang="de"><a-say>Der See hat sich auf 24 Grad erwärmt.</a-say></p><p class="lx-ex__ru">The lake has warmed up to 24 degrees.</p></div>
+            <p class="lx-card__note">As in English: sich für eine Idee erwärmen, to warm to an idea.</p>
+          </div>
+          <div class="lx-card__acts" data-ui><button type="button" class="lx-card__flip" aria-expanded="false">Examples</button><button type="button" class="lx-card__know" aria-pressed="false">Got it</button></div>
+        </article>
+        <article class="lx-card" data-passive data-word="aufgrund" data-g="2" tabindex="0">
+          <div class="lx-card__face">
+            <div class="lx-card__top"><span class="lx-ico"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="m15 10 5 5-5 5" /> <path d="M4 4v7a4 4 0 0 0 4 4h12" /> </svg></span><div class="lx-card__w"><b class="lx-card__tr" lang="de">aufgrund</b><span class="lx-card__ru">due to, owing to</span></div><button type="button" class="lx-say" data-say="aufgrund" aria-label="Listen: aufgrund" data-ui><span class="lx-say__ico"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M11 4.702a.705.705 0 0 0-1.203-.498L6.413 7.587A1.4 1.4 0 0 1 5.416 8H3a1 1 0 0 0-1 1v6a1 1 0 0 0 1 1h2.416a1.4 1.4 0 0 1 .997.413l3.383 3.384A.705.705 0 0 0 11 19.298z" /> <path d="M16 9a5 5 0 0 1 0 6" /> <path d="M19.364 18.364a9 9 0 0 0 0-12.728" /> </svg></span></button></div>
+            
+            <p class="lx-card__tags" data-ui><span class="lx-card__pos">preposition</span><span class="lx-card__pos lx-card__pos--passive">recognize only</span></p>
+          </div>
+          <div class="lx-card__back">
+            
+            <dl class="lx-card__forms" data-ui><div><dt>goes with</dt><dd lang="de">aufgrund + Gen.</dd></div></dl>
+            <div class="lx-ex"><p class="lx-ex__tr" lang="de"><a-say>Aufgrund der Hitze fällt der Unterricht aus.</a-say></p><p class="lx-ex__ru">Classes are canceled due to the heat.</p></div>
+            <div class="lx-ex"><p class="lx-ex__tr" lang="de"><a-say>Die Brücke ist aufgrund eines Sturmschadens gesperrt.</a-say></p><p class="lx-ex__ru">The bridge is closed due to storm damage.</p></div>
+            <p class="lx-card__note">The language of notices. In conversation it is wegen.</p>
+          </div>
+          <div class="lx-card__acts" data-ui><button type="button" class="lx-card__flip" aria-expanded="false">Examples</button><button type="button" class="lx-card__know" aria-pressed="false">Got it</button></div>
+        </article>
+      </div>
+      <h3 class="lx-group" data-g="3"><span class="lx-group__ico"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z" /> <path d="m9 12 2 2 4-4" /> </svg></span><span>What to do</span></h3>
+      <div class="lx-cards" data-g="3">
+        <article class="lx-card" data-word="der Deich" data-g="3" tabindex="0">
+          <div class="lx-card__face">
+            <div class="lx-card__top"><span class="lx-ico"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z" /> </svg></span><div class="lx-card__w"><b class="lx-card__tr" lang="de"><i class="lx-art lx-art--der">der</i> Deich</b><span class="lx-card__ru">dike, sea wall</span></div><button type="button" class="lx-say" data-say="der Deich" aria-label="Listen: der Deich" data-ui><span class="lx-say__ico"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M11 4.702a.705.705 0 0 0-1.203-.498L6.413 7.587A1.4 1.4 0 0 1 5.416 8H3a1 1 0 0 0-1 1v6a1 1 0 0 0 1 1h2.416a1.4 1.4 0 0 1 .997.413l3.383 3.384A.705.705 0 0 0 11 19.298z" /> <path d="M16 9a5 5 0 0 1 0 6" /> <path d="M19.364 18.364a9 9 0 0 0 0-12.728" /> </svg></span></button></div>
+            <p class="lx-card__sub" data-ui><span>pl.</span> <b lang="de">die Deiche</b></p>
+            <p class="lx-card__tags" data-ui><span class="lx-card__pos">noun</span></p>
+          </div>
+          <div class="lx-card__back">
+            
+            <dl class="lx-card__forms" data-ui><div><dt>goes with</dt><dd lang="de">den Deich erhöhen</dd></div></dl>
+            <div class="lx-ex"><p class="lx-ex__tr" lang="de"><a-say>Hinter dem Deich liegt das Dorf tiefer als das Wasser.</a-say></p><p class="lx-ex__ru">Behind the dike the village lies lower than the water.</p></div>
+            <div class="lx-ex"><p class="lx-ex__tr" lang="de"><a-say>Schafe halten das Gras auf dem Deich kurz.</a-say></p><p class="lx-ex__ru">Sheep keep the grass on the dike short.</p></div>
+            <p class="lx-card__note">der Teich with a T is a pond. That one has ducks.</p>
+          </div>
+          <div class="lx-card__acts" data-ui><button type="button" class="lx-card__flip" aria-expanded="false">Examples</button><button type="button" class="lx-card__know" aria-pressed="false">Got it</button></div>
+        </article>
+        <article class="lx-card" data-word="die Anpassung" data-g="3" tabindex="0">
+          <div class="lx-card__face">
+            <div class="lx-card__top"><span class="lx-ico"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M12 13v7a2 2 0 0 0 4 0" /> <path d="M12 2v2" /> <path d="M20.992 13a1 1 0 0 0 .97-1.274 10.284 10.284 0 0 0-19.923 0A1 1 0 0 0 3 13z" /> </svg></span><div class="lx-card__w"><b class="lx-card__tr" lang="de"><i class="lx-art lx-art--die">die</i> Anpassung</b><span class="lx-card__ru">adaptation</span></div><button type="button" class="lx-say" data-say="die Anpassung" aria-label="Listen: die Anpassung" data-ui><span class="lx-say__ico"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M11 4.702a.705.705 0 0 0-1.203-.498L6.413 7.587A1.4 1.4 0 0 1 5.416 8H3a1 1 0 0 0-1 1v6a1 1 0 0 0 1 1h2.416a1.4 1.4 0 0 1 .997.413l3.383 3.384A.705.705 0 0 0 11 19.298z" /> <path d="M16 9a5 5 0 0 1 0 6" /> <path d="M19.364 18.364a9 9 0 0 0 0-12.728" /> </svg></span></button></div>
+            <p class="lx-card__sub" data-ui><span>pl.</span> <b lang="de">die Anpassungen</b></p>
+            <p class="lx-card__tags" data-ui><span class="lx-card__pos">noun</span></p>
+          </div>
+          <div class="lx-card__back">
+            
+            <dl class="lx-card__forms" data-ui><div><dt>goes with</dt><dd lang="de">die Anpassung an + Akk.</dd></div></dl>
+            <div class="lx-ex"><p class="lx-ex__tr" lang="de"><a-say>Die Anpassung an die Hitze beginnt mit Schatten.</a-say></p><p class="lx-ex__ru">Adapting to heat starts with shade.</p></div>
+            <div class="lx-ex"><p class="lx-ex__tr" lang="de"><a-say>Ohne Anpassung wird es in den Städten ungemütlich.</a-say></p><p class="lx-ex__ru">Without adaptation, cities will get uncomfortable.</p></div>
+            <p class="lx-card__note">The verb: sich anpassen an + Akk.</p>
+          </div>
+          <div class="lx-card__acts" data-ui><button type="button" class="lx-card__flip" aria-expanded="false">Examples</button><button type="button" class="lx-card__know" aria-pressed="false">Got it</button></div>
+        </article>
+        <article class="lx-card" data-word="der Klimaschutz" data-g="3" tabindex="0">
+          <div class="lx-card__face">
+            <div class="lx-card__top"><span class="lx-ico"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M14 9.536V7a4 4 0 0 1 4-4h1.5a.5.5 0 0 1 .5.5V5a4 4 0 0 1-4 4 4 4 0 0 0-4 4c0 2 1 3 1 5a5 5 0 0 1-1 3" /> <path d="M4 9a5 5 0 0 1 8 4 5 5 0 0 1-8-4" /> <path d="M5 21h14" /> </svg></span><div class="lx-card__w"><b class="lx-card__tr" lang="de"><i class="lx-art lx-art--der">der</i> Klimaschutz</b><span class="lx-card__ru">climate protection</span></div><button type="button" class="lx-say" data-say="der Klimaschutz" aria-label="Listen: der Klimaschutz" data-ui><span class="lx-say__ico"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M11 4.702a.705.705 0 0 0-1.203-.498L6.413 7.587A1.4 1.4 0 0 1 5.416 8H3a1 1 0 0 0-1 1v6a1 1 0 0 0 1 1h2.416a1.4 1.4 0 0 1 .997.413l3.383 3.384A.705.705 0 0 0 11 19.298z" /> <path d="M16 9a5 5 0 0 1 0 6" /> <path d="M19.364 18.364a9 9 0 0 0 0-12.728" /> </svg></span></button></div>
+            <p class="lx-card__sub" data-ui><span>singular only</span></p>
+            <p class="lx-card__tags" data-ui><span class="lx-card__pos">noun</span></p>
+          </div>
+          <div class="lx-card__back">
+            
+            <dl class="lx-card__forms" data-ui><div><dt>goes with</dt><dd lang="de">etwas für den Klimaschutz tun</dd></div></dl>
+            <div class="lx-ex"><p class="lx-ex__tr" lang="de"><a-say>Klimaschutz fängt nicht erst beim Flugzeug an.</a-say></p><p class="lx-ex__ru">Climate protection starts long before you board a plane.</p></div>
+            <div class="lx-ex"><p class="lx-ex__tr" lang="de"><a-say>Für den Klimaschutz gibt die Stadt jetzt mehr Geld aus.</a-say></p><p class="lx-ex__ru">The city now spends more money on climate protection.</p></div>
+            
+          </div>
+          <div class="lx-card__acts" data-ui><button type="button" class="lx-card__flip" aria-expanded="false">Examples</button><button type="button" class="lx-card__know" aria-pressed="false">Got it</button></div>
+        </article>
+        <article class="lx-card" data-passive data-word="das Abkommen" data-g="3" tabindex="0">
+          <div class="lx-card__face">
+            <div class="lx-card__top"><span class="lx-ico"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="m11 17 2 2a1 1 0 1 0 3-3" /> <path d="m14 14 2.5 2.5a1 1 0 1 0 3-3l-3.88-3.88a3 3 0 0 0-4.24 0l-.88.88a1 1 0 1 1-3-3l2.81-2.81a5.79 5.79 0 0 1 7.06-.87l.47.28a2 2 0 0 0 1.42.25L21 4" /> <path d="m21 3 1 11h-2" /> <path d="M3 3 2 14l6.5 6.5a1 1 0 1 0 3-3" /> <path d="M3 4h8" /> </svg></span><div class="lx-card__w"><b class="lx-card__tr" lang="de"><i class="lx-art lx-art--das">das</i> Abkommen</b><span class="lx-card__ru">agreement between countries</span></div><button type="button" class="lx-say" data-say="das Abkommen" aria-label="Listen: das Abkommen" data-ui><span class="lx-say__ico"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M11 4.702a.705.705 0 0 0-1.203-.498L6.413 7.587A1.4 1.4 0 0 1 5.416 8H3a1 1 0 0 0-1 1v6a1 1 0 0 0 1 1h2.416a1.4 1.4 0 0 1 .997.413l3.383 3.384A.705.705 0 0 0 11 19.298z" /> <path d="M16 9a5 5 0 0 1 0 6" /> <path d="M19.364 18.364a9 9 0 0 0 0-12.728" /> </svg></span></button></div>
+            <p class="lx-card__sub" data-ui><span>pl.</span> <b lang="de">die Abkommen</b></p>
+            <p class="lx-card__tags" data-ui><span class="lx-card__pos">noun</span><span class="lx-card__pos lx-card__pos--passive">just recognize</span></p>
+          </div>
+          <div class="lx-card__back">
+            
+            <dl class="lx-card__forms" data-ui><div><dt>goes with</dt><dd lang="de">ein Abkommen unterzeichnen</dd></div></dl>
+            <div class="lx-ex"><p class="lx-ex__tr" lang="de"><a-say>Das Pariser Abkommen haben fast alle Staaten unterzeichnet.</a-say></p><p class="lx-ex__ru">Almost all countries have signed the Paris Agreement.</p></div>
+            <div class="lx-ex"><p class="lx-ex__tr" lang="de"><a-say>Das Abkommen tritt erst nächstes Jahr in Kraft.</a-say></p><p class="lx-ex__ru">The agreement only takes effect next year.</p></div>
+            <p class="lx-card__note">Between people it is die Abmachung.</p>
+          </div>
+          <div class="lx-card__acts" data-ui><button type="button" class="lx-card__flip" aria-expanded="false">Examples</button><button type="button" class="lx-card__know" aria-pressed="false">Got it</button></div>
+        </article>
+        <article class="lx-card" data-passive data-word="klimaneutral" data-g="3" tabindex="0">
+          <div class="lx-card__face">
+            <div class="lx-card__top"><span class="lx-ico"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M12 3v18" /> <path d="m19 8 3 8a5 5 0 0 1-6 0zV7" /> <path d="M3 7h1a17 17 0 0 0 8-2 17 17 0 0 0 8 2h1" /> <path d="m5 8 3 8a5 5 0 0 1-6 0zV7" /> <path d="M7 21h10" /> </svg></span><div class="lx-card__w"><b class="lx-card__tr" lang="de">klimaneutral</b><span class="lx-card__ru">climate-neutral</span></div><button type="button" class="lx-say" data-say="klimaneutral" aria-label="Listen: klimaneutral" data-ui><span class="lx-say__ico"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M11 4.702a.705.705 0 0 0-1.203-.498L6.413 7.587A1.4 1.4 0 0 1 5.416 8H3a1 1 0 0 0-1 1v6a1 1 0 0 0 1 1h2.416a1.4 1.4 0 0 1 .997.413l3.383 3.384A.705.705 0 0 0 11 19.298z" /> <path d="M16 9a5 5 0 0 1 0 6" /> <path d="M19.364 18.364a9 9 0 0 0 0-12.728" /> </svg></span></button></div>
+            
+            <p class="lx-card__tags" data-ui><span class="lx-card__pos">adj.</span><span class="lx-card__pos lx-card__pos--passive">recognize only</span></p>
+          </div>
+          <div class="lx-card__back">
+            
+            <dl class="lx-card__forms" data-ui><div><dt>goes with</dt><dd lang="de">klimaneutral werden</dd></div></dl>
+            <div class="lx-ex"><p class="lx-ex__tr" lang="de"><a-say>Die Hafenfähren sollen klimaneutral werden.</a-say></p><p class="lx-ex__ru">The harbor ferries are supposed to become climate-neutral.</p></div>
+            <div class="lx-ex"><p class="lx-ex__tr" lang="de"><a-say>Klimaneutral heißt nicht, dass gar nichts ausgestoßen wird.</a-say></p><p class="lx-ex__ru">Climate-neutral does not mean zero emissions.</p></div>
+            <p class="lx-card__note">Forests and technology absorb part of the emissions.</p>
+          </div>
+          <div class="lx-card__acts" data-ui><button type="button" class="lx-card__flip" aria-expanded="false">Examples</button><button type="button" class="lx-card__know" aria-pressed="false">Got it</button></div>
+        </article>
+        <article class="lx-card" data-passive data-word="langfristig" data-g="3" tabindex="0">
+          <div class="lx-card__face">
+            <div class="lx-card__top"><span class="lx-ico"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M5 22h14" /> <path d="M5 2h14" /> <path d="M17 22v-4.172a2 2 0 0 0-.586-1.414L12 12l-4.414 4.414A2 2 0 0 0 7 17.828V22" /> <path d="M7 2v4.172a2 2 0 0 0 .586 1.414L12 12l4.414-4.414A2 2 0 0 0 17 6.172V2" /> </svg></span><div class="lx-card__w"><b class="lx-card__tr" lang="de">langfristig</b><span class="lx-card__ru">long-term</span></div><button type="button" class="lx-say" data-say="langfristig" aria-label="Listen: langfristig" data-ui><span class="lx-say__ico"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M11 4.702a.705.705 0 0 0-1.203-.498L6.413 7.587A1.4 1.4 0 0 1 5.416 8H3a1 1 0 0 0-1 1v6a1 1 0 0 0 1 1h2.416a1.4 1.4 0 0 1 .997.413l3.383 3.384A.705.705 0 0 0 11 19.298z" /> <path d="M16 9a5 5 0 0 1 0 6" /> <path d="M19.364 18.364a9 9 0 0 0 0-12.728" /> </svg></span></button></div>
+            <p class="lx-card__sub" data-ui><b lang="de">langfristiger, am langfristigsten</b></p>
+            <p class="lx-card__tags" data-ui><span class="lx-card__pos">adj.</span><span class="lx-card__pos lx-card__pos--passive">recognize only</span></p>
+          </div>
+          <div class="lx-card__back">
+            
+            <dl class="lx-card__forms" data-ui><div><dt>comparative</dt><dd lang="de">langfristiger</dd></div><div><dt>superlative</dt><dd lang="de">am langfristigsten</dd></div><div><dt>goes with</dt><dd lang="de">langfristig denken</dd></div></dl>
+            <div class="lx-ex"><p class="lx-ex__tr" lang="de"><a-say>Langfristig ist Vorsorge billiger als Reparatur.</a-say></p><p class="lx-ex__ru">In the long run, planning ahead is cheaper than repairs.</p></div>
+            <div class="lx-ex"><p class="lx-ex__tr" lang="de"><a-say>Wir brauchen einen langfristigen Plan statt neuer Eimer.</a-say></p><p class="lx-ex__ru">We need a long-term plan, not new buckets.</p></div>
+            <p class="lx-card__note">The opposite: kurzfristig.</p>
+          </div>
+          <div class="lx-card__acts" data-ui><button type="button" class="lx-card__flip" aria-expanded="false">Examples</button><button type="button" class="lx-card__know" aria-pressed="false">Got it</button></div>
+        </article>
+      </div>
+      <div class="lx-foot" data-ui><button type="button" class="lx-btn lx-foot__next" data-tab-go="geschichte">Next: story</button></div>
+  </section>
 
-<section id="t"><div class="sh"><span class="n">4</span><h2>Lesetext</h2><span class="ln"></span></div><p class="ssub">Climate change: a B2–C1 text + translation</p>
-<div class="read"><h3>Der Klimawandel betrifft uns alle</h3>
-<p>Der <b>Klimawandel</b> ist die wohl größte Bedrohung des 21. Jahrhunderts. Durch den Ausstoß von <b>Treibhausgasen</b> wie <b>CO₂</b> steigt die <b>Durchschnittstemperatur</b> der Erde stetig an. Diese <b>Erderwärmung</b> ist inzwischen so stark, dass die Folgen überall spürbar sind: Gletscher und Polkappen <b>schmelzen</b>, der <b>Meeresspiegel</b> steigt, und <b>extreme Wetterereignisse</b> wie <b>Dürren</b>, <b>Überschwemmungen</b> und Stürme nehmen zu. Die Hauptursache ist der Mensch, vor allem die Verbrennung <b>fossiler Brennstoffe</b> und die Abholzung der Wälder. Die <b>Klimakrise</b> bedroht nicht nur die Natur, sondern auch die Lebensgrundlage von Millionen Menschen. Deshalb ist entschlossener <b>Klimaschutz</b> dringend nötig. Wir müssen die <b>Emissionen</b> reduzieren, auf <b>erneuerbare Energien</b> umsteigen und nachhaltiger leben. Die gute Nachricht: Es ist noch nicht zu spät. Wenn alle – Politik, Wirtschaft und jeder Einzelne – Verantwortung übernehmen, können wir die schlimmsten Folgen noch <b>verhindern</b>.</p>
-<button class="tgl" onclick="this.nextElementSibling.style.display='block';this.style.display='none'">Translation ↓</button>
-<div class="ru" style="display:none"><b>Climate change</b> is probably the greatest threat of the 21st century. Because of emissions of <b>greenhouse gases</b> like <b>CO₂</b>, the Earth's <b>average temperature</b> is steadily rising. This <b>global warming</b> is now so strong that the consequences can be felt everywhere: glaciers and polar ice caps are <b>melting</b>, the <b>sea level</b> is rising, and <b>extreme weather events</b> like <b>droughts</b>, <b>floods</b>, and storms are on the increase. The main cause is people, above all the burning of <b>fossil fuels</b> and the clearing of forests. The <b>climate crisis</b> threatens not only nature but also the livelihoods of millions of people. That's why determined <b>climate protection</b> is urgently needed. We have to cut <b>emissions</b>, switch to <b>renewable energy</b>, and live more sustainably. The good news: it's not too late yet. If everyone takes responsibility (politics, business, and each one of us), we can still <b>prevent</b> the worst consequences.</div>
-</div></section>
+  <section data-section="geschichte" data-words="214" id="p-geschichte" class="lx-panel" role="tabpanel" aria-labelledby="t-geschichte">
+      <div class="lx-ph">
+        <h2>The pond that saves the city</h2>
+        <p class="lx-kicker"><span class="lx-kicker__ico"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M15 12h-5" /> <path d="M15 8h-5" /> <path d="M19 17V5a2 2 0 0 0-2-2H4" /> <path d="M8 21h12a2 2 0 0 0 2-2v-1a1 1 0 0 0-1-1H11a1 1 0 0 0-1 1v1a2 2 0 1 1-4 0V5a2 2 0 1 0-4 0v2a1 1 0 0 0 1 1h3" /> </svg></span><span lang="de">Geschichte</span></p>
+        <p class="lx-hint">Tap the German words: you hear them and see the translation.</p>
+        <div class="lx-found" data-ui><span class="lx-found__bar"><i></i></span><span>Opened <b data-found>0</b> of <b>20</b></span></div>
+      </div>
+      <div class="lx-story">
+        <p>In July <span role="button" tabindex="0" class="lx-tw" lang="de" data-say="eine Hitzewelle" data-ru="a heat wave">eine Hitzewelle</span> held Hamburg for nine days, and on the tenth somebody opened the sky like a faucet. In the morning there was water in our basement, and my bike was a river bike for the first time in its life. <span role="button" tabindex="0" class="lx-tw" lang="de" data-say="Aufgrund" data-ru="due to">Aufgrund</span> all that <span role="button" tabindex="0" class="lx-tw" lang="de" data-say="Starkregens" data-ru="heavy rain">Starkregens</span> Henning changed the club topic: no poems about the sea, we would do <span role="button" tabindex="0" class="lx-tw" lang="de" data-say="der Klimawandel" data-ru="climate change">der Klimawandel</span>. And we would do it by the Elbe, where you can see <span role="button" tabindex="0" class="lx-tw" lang="de" data-say="was uns droht" data-ru="what is threatening us">was uns droht</span>.</p>
+        <p>I spent two evenings getting ready. I learned <span role="button" tabindex="0" class="lx-tw" lang="de" data-say="den Ausstoß senken" data-ru="to cut emissions">den Ausstoß senken</span>, <span role="button" tabindex="0" class="lx-tw" lang="de" data-say="die Folgen" data-ru="the consequences">die Folgen</span> and even <span role="button" tabindex="0" class="lx-tw" lang="de" data-say="Treibhausgase" data-ru="greenhouse gases">Treibhausgase</span>. I rehearsed my big line on Lew: “Der Teich schützt die Stadt vor der Flut.” Lew nodded without looking up from his phone and said: “Brave pond.” I took that as praise.</p>
+        <p>On Saturday we stood on a green wall outside the city. Henning explained that <span role="button" tabindex="0" class="lx-tw" lang="de" data-say="der Meeresspiegel" data-ru="the sea level">der Meeresspiegel</span> <span role="button" tabindex="0" class="lx-tw" lang="de" data-say="steigt" data-ru="rises">steigt</span> by itself, while the wall <span role="button" tabindex="0" class="lx-tw" lang="de" data-say="wird erhöht" data-ru="is raised">wird erhöht</span> by people: with shovels, clay and money. That was my moment. “Der <span role="button" tabindex="0" class="lx-tw" lang="de" data-say="Teich" data-ru="pond">Teich</span> muss um einen Meter erhöht werden!” Svea looked at the wall, then at me. Frau Petersen asked for <span role="button" tabindex="0" class="lx-tw" lang="de" data-say="ein Beispiel" data-ru="an example">ein Beispiel</span>: how exactly do you raise a pond by a meter? Ducks included?</p>
+        <p>Henning drew two letters in the sand. <span role="button" tabindex="0" class="lx-tw" lang="de" data-say="Deich" data-ru="dike">Deich</span> with a D holds back the sea. Teich with a T holds ducks. One sound apart, but <span role="button" tabindex="0" class="lx-tw" lang="de" data-say="die Überschwemmung" data-ru="the flood">die Überschwemmung</span> is a very different one. Henning’s father remembered <span role="button" tabindex="0" class="lx-tw" lang="de" data-say="die Sturmflut" data-ru="the storm surge">die Sturmflut</span> of 1962, and in their family you did not joke about the dike. But then a sheep came down the slope and ate my notes, and even he had to laugh. It turns out the sheep have an official job here: <span role="button" tabindex="0" class="lx-tw" lang="de" data-say="sie halten das Gras kurz" data-ru="they keep the grass short">sie halten das Gras kurz</span> and pack down the soil.</p>
+        <p>At home I wrote in my notebook of mistakes: “<span role="button" tabindex="0" class="lx-tw" lang="de" data-say="Klimaschutz" data-ru="climate protection">Klimaschutz</span> is when you put out the cause. <span role="button" tabindex="0" class="lx-tw" lang="de" data-say="Anpassung" data-ru="adaptation">Anpassung</span> is when you build a wall. And a pond is a pond.” That evening Lew and I walked past the water in Planten un Blomen park. He stopped, looked at the ducks and said solemnly: “Schau, Mama. <span role="button" tabindex="0" class="lx-tw" lang="de" data-say="Hier sind wir sicher" data-ru="we are safe here">Hier sind wir sicher</span>.”</p>
+      </div>
+      <p class="lx-chips" data-ui><button type="button" class="lx-chip lx-chip--de" lang="de" data-find="eine Hitzewelle">eine Hitzewelle</button><button type="button" class="lx-chip lx-chip--de" lang="de" data-find="Aufgrund">Aufgrund</button><button type="button" class="lx-chip lx-chip--de" lang="de" data-find="Starkregens">Starkregens</button><button type="button" class="lx-chip lx-chip--de" lang="de" data-find="der Klimawandel">der Klimawandel</button><button type="button" class="lx-chip lx-chip--de" lang="de" data-find="was uns droht">was uns droht</button><button type="button" class="lx-chip lx-chip--de" lang="de" data-find="den Ausstoß senken">den Ausstoß senken</button><button type="button" class="lx-chip lx-chip--de" lang="de" data-find="die Folgen">die Folgen</button><button type="button" class="lx-chip lx-chip--de" lang="de" data-find="Treibhausgase">Treibhausgase</button><button type="button" class="lx-chip lx-chip--de" lang="de" data-find="der Meeresspiegel">der Meeresspiegel</button><button type="button" class="lx-chip lx-chip--de" lang="de" data-find="steigt">steigt</button><button type="button" class="lx-chip lx-chip--de" lang="de" data-find="wird erhöht">wird erhöht</button><button type="button" class="lx-chip lx-chip--de" lang="de" data-find="Teich">Teich</button><button type="button" class="lx-chip lx-chip--de" lang="de" data-find="ein Beispiel">ein Beispiel</button><button type="button" class="lx-chip lx-chip--de" lang="de" data-find="Deich">Deich</button><button type="button" class="lx-chip lx-chip--de" lang="de" data-find="die Überschwemmung">die Überschwemmung</button><button type="button" class="lx-chip lx-chip--de" lang="de" data-find="die Sturmflut">die Sturmflut</button><button type="button" class="lx-chip lx-chip--de" lang="de" data-find="sie halten das Gras kurz">sie halten das Gras kurz</button><button type="button" class="lx-chip lx-chip--de" lang="de" data-find="Klimaschutz">Klimaschutz</button><button type="button" class="lx-chip lx-chip--de" lang="de" data-find="Anpassung">Anpassung</button><button type="button" class="lx-chip lx-chip--de" lang="de" data-find="Hier sind wir sicher">Hier sind wir sicher</button></p>
+      <div class="lx-foot" data-ui><button type="button" class="lx-btn lx-foot__next" data-tab-go="dialoge">Next: dialogues</button></div>
+  </section>
 
-<section id="b"><div class="sh"><span class="n">5</span><h2>Prüfungs-Booster</h2><span class="ln"></span></div><p class="ssub">Redemittel, word formation, collocations, and pairs</p>
-<div class="booster">
-<div class="bh"><svg><use href="#ic-talk"/></svg>Redemittel · Sprechen &amp; Schreiben</div>
-<div id="red"></div>
-<div class="bh cd"><svg><use href="#ic-stack"/></svg>Wortbildung · roots and derivatives</div>
-<div class="wb" id="wb"></div>
-<div class="bh am"><svg><use href="#ic-clock"/></svg>Mini-Grammatik · result (so…dass, deshalb)</div>
-<div class="gram">
-<p>To express a result, use <span class="o">so + adj. + dass</span> or <span class="o">solch-</span>. The verb goes to the end of the subordinate clause.</p>
-<div class="ex">Der Sommer war <b>so</b> heiß, <b>dass</b> es Dürren <b>gab</b>. · Es gab <b>solche</b> Hitze, <b>dass</b> Felder vertrockneten.</div>
-<p>Result adverbs (in the main clause, V2): <span class="o">deshalb, deswegen, daher, folglich, somit</span>.</p>
-<div class="ex">Die Emissionen steigen, <b>deshalb</b> <u>erwärmt</u> sich die Erde. · …, <b>folglich</b> <u>schmilzt</u> das Eis.</div>
-</div>
-<div class="bh cd"><svg><use href="#ic-doc"/></svg>Kollokationen · “word + word”</div>
-<div class="gram">
-<p><b>CO₂ / Emissionen</b> ausstoßen ↔ reduzieren · <b>die Temperatur</b> steigt / sinkt · <b>das Klima</b> schützen · <b>Treibhausgase</b> verursachen · <b>den Meeresspiegel</b> ansteigen lassen · <b>auf erneuerbare Energien</b> umsteigen · <b>den Klimawandel</b> bekämpfen / verlangsamen · <b>Folgen</b> verhindern.</p>
-</div>
-<div class="bh"><svg><use href="#ic-swap"/></svg>Synonyme &amp; Gegenteile</div>
-<div id="pairs"></div>
-</div></section>
+  <section data-section="dialoge" data-words="315" id="p-dialoge" class="lx-panel" role="tabpanel" aria-labelledby="t-dialoge">
+      <div class="lx-ph">
+        <h2>Dialogues</h2>
+        <p class="lx-kicker"><span class="lx-kicker__ico"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M16 10a2 2 0 0 1-2 2H6.828a2 2 0 0 0-1.414.586l-2.202 2.202A.71.71 0 0 1 2 14.286V4a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z" /> <path d="M20 9a2 2 0 0 1 2 2v10.286a.71.71 0 0 1-1.212.502l-2.202-2.202A2 2 0 0 0 17.172 19H10a2 2 0 0 1-2-2v-1" /> </svg></span><span lang="de">Dialoge</span></p>
+        <p class="lx-hint">The lines appear one by one, like in a messenger. Tap a German line to hear it.</p>
+        <div class="lx-dsel" data-ui role="group" aria-label="Dialogue"><button type="button" class="lx-chip" data-dlg="0" aria-pressed="true">Three degrees in May</button><button type="button" class="lx-chip" data-dlg="1" aria-pressed="false">The sheep and my notes</button><button type="button" class="lx-chip" data-dlg="2" aria-pressed="false">Water in the basement</button></div>
+      </div>
+      <div class="lx-dlg" data-dlg-box="0">
+        <div class="lx-dlg__head"><h3>Three degrees in May</h3><span class="lx-badge lx-badge--short">short</span></div>
+        <p class="lx-place"><span class="lx-ico"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M20 10c0 4.993-5.539 10.193-7.399 11.799a1 1 0 0 1-1.202 0C9.539 20.193 4 14.993 4 10a8 8 0 0 1 16 0" /> <circle cx="12" cy="10" r="3" /> </svg></span><span>bus stop on Schanzenstraße, morning</span></p>
+        <div class="lx-chat" data-chat="0">
+          <div class="lx-msg" data-line="0" data-who="0"><span class="lx-msg__ava" aria-hidden="true" data-ui>M</span><span class="lx-msg__who" lang="de">Marek</span><p class="lx-msg__tr" lang="de" data-say="Drei Grad im Mai! Und das nennt ihr Erderwärmung?">Drei Grad im Mai! Und das nennt ihr Erderwärmung?</p><p class="lx-msg__ru">Three degrees in May! And you call that global warming?</p></div>
+          <div class="lx-msg lx-msg--me" data-line="1" data-who="1"><span class="lx-msg__ava" aria-hidden="true" data-ui>S</span><span class="lx-msg__who" lang="de">Stella</span><p class="lx-msg__tr" lang="de" data-say="Das ist Wetter, Marek. Klima ist etwas anderes.">Das ist Wetter, Marek. Klima ist etwas anderes.</p><p class="lx-msg__ru">That’s weather, Marek. Climate is something else.</p></div>
+          <div class="lx-msg" data-line="2" data-who="0"><span class="lx-msg__ava" aria-hidden="true" data-ui>M</span><span class="lx-msg__who" lang="de">Marek</span><p class="lx-msg__tr" lang="de" data-say="Ach ja? Kalt ist kalt.">Ach ja? Kalt ist kalt.</p><p class="lx-msg__ru">Oh really? Cold is cold.</p></div>
+          <div class="lx-msg lx-msg--me" data-line="3" data-who="1"><span class="lx-msg__ava" aria-hidden="true" data-ui>S</span><span class="lx-msg__who" lang="de">Stella</span><p class="lx-msg__tr" lang="de" data-say="Wetter ist deine Laune heute Morgen. Klima ist dein Charakter.">Wetter ist deine Laune heute Morgen. Klima ist dein Charakter.</p><p class="lx-msg__ru">Weather is your mood this morning. Climate is your character.</p></div>
+          <div class="lx-msg" data-line="4" data-who="0"><span class="lx-msg__ava" aria-hidden="true" data-ui>M</span><span class="lx-msg__who" lang="de">Marek</span><p class="lx-msg__tr" lang="de" data-say="Und wie misst man meinen Charakter?">Und wie misst man meinen Charakter?</p><p class="lx-msg__ru">And how do you measure my character?</p></div>
+          <div class="lx-msg lx-msg--me" data-line="5" data-who="1"><span class="lx-msg__ava" aria-hidden="true" data-ui>S</span><span class="lx-msg__who" lang="de">Stella</span><p class="lx-msg__tr" lang="de" data-say="Man rechnet den Durchschnitt aus. Beim Klima über dreißig Jahre.">Man rechnet den Durchschnitt aus. Beim Klima über dreißig Jahre.</p><p class="lx-msg__ru">You work out the average. For climate, over thirty years.</p></div>
+          <div class="lx-msg" data-line="6" data-who="0"><span class="lx-msg__ava" aria-hidden="true" data-ui>M</span><span class="lx-msg__who" lang="de">Marek</span><p class="lx-msg__tr" lang="de" data-say="So lange warte ich hier auch schon auf den Bus.">So lange warte ich hier auch schon auf den Bus.</p><p class="lx-msg__ru">That’s about how long I’ve been waiting for this bus.</p></div>
+        </div>
+        <div class="lx-chat__ctrl" data-ui><button type="button" class="lx-btn" data-next>Next line</button><button type="button" class="lx-btn lx-btn--ghost" data-all>Show all</button><label class="lx-switch"><input type="checkbox" data-ru checked> Translation</label></div>
+      </div>
+      <div class="lx-dlg" data-dlg-box="1">
+        <div class="lx-dlg__head"><h3>The sheep and my notes</h3><span class="lx-badge lx-badge--medium">medium</span></div>
+        <p class="lx-place"><span class="lx-ico"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M20 10c0 4.993-5.539 10.193-7.399 11.799a1 1 0 0 1-1.202 0C9.539 20.193 4 14.993 4 10a8 8 0 0 1 16 0" /> <circle cx="12" cy="10" r="3" /> </svg></span><span>dike on the Elbe, Saturday</span></p>
+        <div class="lx-chat" data-chat="1">
+          <div class="lx-msg" data-line="0" data-who="0"><span class="lx-msg__ava" aria-hidden="true" data-ui>H</span><span class="lx-msg__who" lang="de">Henning</span><p class="lx-msg__tr" lang="de" data-say="Hier stehen wir auf der wichtigsten Mauer der Stadt. Sie besteht aus Gras.">Hier stehen wir auf der wichtigsten Mauer der Stadt. Sie besteht aus Gras.</p><p class="lx-msg__ru">We’re standing on the most important wall in the city. It’s made of grass.</p></div>
+          <div class="lx-msg" data-line="1" data-who="1"><span class="lx-msg__ava" aria-hidden="true" data-ui>S</span><span class="lx-msg__who" lang="de">Svea</span><p class="lx-msg__tr" lang="de" data-say="Und aus Lehm. Wie hoch ist der Deich eigentlich?">Und aus Lehm. Wie hoch ist der Deich eigentlich?</p><p class="lx-msg__ru">And clay. How high is the dike, actually?</p></div>
+          <div class="lx-msg" data-line="2" data-who="0"><span class="lx-msg__ava" aria-hidden="true" data-ui>H</span><span class="lx-msg__who" lang="de">Henning</span><p class="lx-msg__tr" lang="de" data-say="Hoch genug für gestern. Nach der Sturmflut von 1962 wurden die Deiche deutlich erhöht.">Hoch genug für gestern. Nach der Sturmflut von 1962 wurden die Deiche deutlich erhöht.</p><p class="lx-msg__ru">High enough for yesterday. After the storm surge of 1962 the dikes were raised considerably.</p></div>
+          <div class="lx-msg lx-msg--me" data-line="3" data-who="2"><span class="lx-msg__ava" aria-hidden="true" data-ui>S</span><span class="lx-msg__who" lang="de">Stella</span><p class="lx-msg__tr" lang="de" data-say="Und jetzt steigt der Meeresspiegel weiter. Also müssen sie wieder höher werden?">Und jetzt steigt der Meeresspiegel weiter. Also müssen sie wieder höher werden?</p><p class="lx-msg__ru">And now the sea level keeps rising. So they have to get higher again?</p></div>
+          <div class="lx-msg" data-line="4" data-who="0"><span class="lx-msg__ava" aria-hidden="true" data-ui>H</span><span class="lx-msg__who" lang="de">Henning</span><p class="lx-msg__tr" lang="de" data-say="Genau. Das eine passiert von selbst, das andere kostet Geld.">Genau. Das eine passiert von selbst, das andere kostet Geld.</p><p class="lx-msg__ru">Exactly. One happens by itself, the other costs money.</p></div>
+          <div class="lx-msg" data-line="5" data-who="1"><span class="lx-msg__ava" aria-hidden="true" data-ui>S</span><span class="lx-msg__who" lang="de">Svea</span><p class="lx-msg__tr" lang="de" data-say="Das ist Anpassung. Mir wäre lieber, wir würden zuerst den Ausstoß senken.">Das ist Anpassung. Mir wäre lieber, wir würden zuerst den Ausstoß senken.</p><p class="lx-msg__ru">That’s adaptation. I’d rather we cut emissions first.</p></div>
+          <div class="lx-msg" data-line="6" data-who="0"><span class="lx-msg__ava" aria-hidden="true" data-ui>H</span><span class="lx-msg__who" lang="de">Henning</span><p class="lx-msg__tr" lang="de" data-say="Das eine tun, das andere nicht lassen. Der Fluss wartet nicht, bis wir uns einig sind.">Das eine tun, das andere nicht lassen. Der Fluss wartet nicht, bis wir uns einig sind.</p><p class="lx-msg__ru">Do the one without dropping the other. The river won’t wait until we agree.</p></div>
+          <div class="lx-msg lx-msg--me" data-line="7" data-who="2"><span class="lx-msg__ava" aria-hidden="true" data-ui>S</span><span class="lx-msg__who" lang="de">Stella</span><p class="lx-msg__tr" lang="de" data-say="Entschuldigung, das Schaf frisst gerade meine Argumente.">Entschuldigung, das Schaf frisst gerade meine Argumente.</p><p class="lx-msg__ru">Excuse me, the sheep is eating my arguments.</p></div>
+          <div class="lx-msg" data-line="8" data-who="1"><span class="lx-msg__ava" aria-hidden="true" data-ui>S</span><span class="lx-msg__who" lang="de">Svea</span><p class="lx-msg__tr" lang="de" data-say="Lass es. Endlich nimmt sie jemand ernst.">Lass es. Endlich nimmt sie jemand ernst.</p><p class="lx-msg__ru">Let it. At last somebody takes them seriously.</p></div>
+        </div>
+        <div class="lx-chat__ctrl" data-ui><button type="button" class="lx-btn" data-next>Next line</button><button type="button" class="lx-btn lx-btn--ghost" data-all>Show all</button><label class="lx-switch"><input type="checkbox" data-ru checked> Translation</label></div>
+      </div>
+      <div class="lx-dlg" data-dlg-box="2">
+        <div class="lx-dlg__head"><h3>Water in the basement</h3><span class="lx-badge lx-badge--long">long</span></div>
+        <p class="lx-place"><span class="lx-ico"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M20 10c0 4.993-5.539 10.193-7.399 11.799a1 1 0 0 1-1.202 0C9.539 20.193 4 14.993 4 10a8 8 0 0 1 16 0" /> <circle cx="12" cy="10" r="3" /> </svg></span><span>courtyard, residents’ meeting</span></p>
+        <div class="lx-chat" data-chat="2">
+          <div class="lx-msg" data-line="0" data-who="0"><span class="lx-msg__ava" aria-hidden="true" data-ui>HO</span><span class="lx-msg__who" lang="de">Herr Ohlsen</span><p class="lx-msg__tr" lang="de" data-say="Guten Abend zusammen. Sie wissen, warum wir hier stehen: Der Keller war zum dritten Mal unter Wasser.">Guten Abend zusammen. Sie wissen, warum wir hier stehen: Der Keller war zum dritten Mal unter Wasser.</p><p class="lx-msg__ru">Good evening, everyone. You know why we’re here: the basement was under water for the third time.</p></div>
+          <div class="lx-msg lx-msg--me" data-line="1" data-who="1"><span class="lx-msg__ava" aria-hidden="true" data-ui>S</span><span class="lx-msg__who" lang="de">Stella</span><p class="lx-msg__tr" lang="de" data-say="Mein Fahrrad weiß es auch. Woran liegt das denn?">Mein Fahrrad weiß es auch. Woran liegt das denn?</p><p class="lx-msg__ru">My bike knows it too. So what’s the reason?</p></div>
+          <div class="lx-msg" data-line="2" data-who="0"><span class="lx-msg__ava" aria-hidden="true" data-ui>HO</span><span class="lx-msg__who" lang="de">Herr Ohlsen</span><p class="lx-msg__tr" lang="de" data-say="Der Starkregen hat zugenommen, und der Hof ist komplett asphaltiert. Das Wasser kann nirgendwohin.">Der Starkregen hat zugenommen, und der Hof ist komplett asphaltiert. Das Wasser kann nirgendwohin.</p><p class="lx-msg__ru">Heavy rain has increased, and the courtyard is all asphalt. The water has nowhere to go.</p></div>
+          <div class="lx-msg" data-line="3" data-who="2"><span class="lx-msg__ava" aria-hidden="true" data-ui>FP</span><span class="lx-msg__who" lang="de">Frau Petersen</span><p class="lx-msg__tr" lang="de" data-say="Haben Sie dafür Zahlen? Wie viel Wasser kam denn herunter?">Haben Sie dafür Zahlen? Wie viel Wasser kam denn herunter?</p><p class="lx-msg__ru">Do you have figures for that? How much water came down?</p></div>
+          <div class="lx-msg" data-line="4" data-who="0"><span class="lx-msg__ava" aria-hidden="true" data-ui>HO</span><span class="lx-msg__who" lang="de">Herr Ohlsen</span><p class="lx-msg__tr" lang="de" data-say="Vierzig Liter pro Quadratmeter in einer Stunde. Das schafft der Abfluss nicht.">Vierzig Liter pro Quadratmeter in einer Stunde. Das schafft der Abfluss nicht.</p><p class="lx-msg__ru">Forty liters per square meter in one hour. The drain can’t handle that.</p></div>
+          <div class="lx-msg lx-msg--me" data-line="5" data-who="1"><span class="lx-msg__ava" aria-hidden="true" data-ui>S</span><span class="lx-msg__who" lang="de">Stella</span><p class="lx-msg__tr" lang="de" data-say="Und wenn wir einen Teil des Asphalts entfernen? Dann könnte der Boden das Wasser aufnehmen.">Und wenn wir einen Teil des Asphalts entfernen? Dann könnte der Boden das Wasser aufnehmen.</p><p class="lx-msg__ru">What if we remove part of the asphalt? Then the soil could absorb the water.</p></div>
+          <div class="lx-msg" data-line="6" data-who="3"><span class="lx-msg__ava" aria-hidden="true" data-ui>M</span><span class="lx-msg__who" lang="de">Marek</span><p class="lx-msg__tr" lang="de" data-say="Moment. Und wo parke ich dann?">Moment. Und wo parke ich dann?</p><p class="lx-msg__ru">Hang on. And where do I park then?</p></div>
+          <div class="lx-msg lx-msg--me" data-line="7" data-who="1"><span class="lx-msg__ava" aria-hidden="true" data-ui>S</span><span class="lx-msg__who" lang="de">Stella</span><p class="lx-msg__tr" lang="de" data-say="Wo du jetzt parkst, stand gestern das Wasser bis zu den Knien.">Wo du jetzt parkst, stand gestern das Wasser bis zu den Knien.</p><p class="lx-msg__ru">Where you park now, the water was knee-deep yesterday.</p></div>
+          <div class="lx-msg" data-line="8" data-who="0"><span class="lx-msg__ava" aria-hidden="true" data-ui>HO</span><span class="lx-msg__who" lang="de">Herr Ohlsen</span><p class="lx-msg__tr" lang="de" data-say="Die Stadt fördert solche Umbauten. Allerdings dauert der Antrag.">Die Stadt fördert solche Umbauten. Allerdings dauert der Antrag.</p><p class="lx-msg__ru">The city subsidizes conversions like that. The application does take a while, though.</p></div>
+          <div class="lx-msg" data-line="9" data-who="2"><span class="lx-msg__ava" aria-hidden="true" data-ui>FP</span><span class="lx-msg__who" lang="de">Frau Petersen</span><p class="lx-msg__tr" lang="de" data-say="Bäume würden außerdem Schatten spenden. Bei der letzten Hitzewelle waren es in meiner Küche 34 Grad.">Bäume würden außerdem Schatten spenden. Bei der letzten Hitzewelle waren es in meiner Küche 34 Grad.</p><p class="lx-msg__ru">Trees would also give shade. In the last heat wave it was 34 degrees in my kitchen.</p></div>
+          <div class="lx-msg" data-line="10" data-who="3"><span class="lx-msg__ava" aria-hidden="true" data-ui>M</span><span class="lx-msg__who" lang="de">Marek</span><p class="lx-msg__tr" lang="de" data-say="Und bis die Bäume groß sind?">Und bis die Bäume groß sind?</p><p class="lx-msg__ru">And until the trees are big?</p></div>
+          <div class="lx-msg" data-line="11" data-who="0"><span class="lx-msg__ava" aria-hidden="true" data-ui>HO</span><span class="lx-msg__who" lang="de">Herr Ohlsen</span><p class="lx-msg__tr" lang="de" data-say="Bis dahin erhöhen wir die Schwelle an der Kellertür um zwanzig Zentimeter.">Bis dahin erhöhen wir die Schwelle an der Kellertür um zwanzig Zentimeter.</p><p class="lx-msg__ru">Until then we’ll raise the step at the basement door by twenty centimeters.</p></div>
+          <div class="lx-msg lx-msg--me" data-line="12" data-who="1"><span class="lx-msg__ava" aria-hidden="true" data-ui>S</span><span class="lx-msg__who" lang="de">Stella</span><p class="lx-msg__tr" lang="de" data-say="Also kurzfristig die Schwelle, langfristig die Bäume.">Also kurzfristig die Schwelle, langfristig die Bäume.</p><p class="lx-msg__ru">So the step for now, and the trees for the long run.</p></div>
+          <div class="lx-msg" data-line="13" data-who="3"><span class="lx-msg__ava" aria-hidden="true" data-ui>M</span><span class="lx-msg__who" lang="de">Marek</span><p class="lx-msg__tr" lang="de" data-say="Na gut. Aber ich nehme den Platz unter dem größten Baum.">Na gut. Aber ich nehme den Platz unter dem größten Baum.</p><p class="lx-msg__ru">Fine. But I get the spot under the biggest tree.</p></div>
+        </div>
+        <div class="lx-chat__ctrl" data-ui><button type="button" class="lx-btn" data-next>Next line</button><button type="button" class="lx-btn lx-btn--ghost" data-all>Show all</button><label class="lx-switch"><input type="checkbox" data-ru checked> Translation</label></div>
+      </div>
+      <div class="lx-foot" data-ui><button type="button" class="lx-btn lx-foot__next" data-tab-go="uebung">Next: practice</button></div>
+  </section>
 
-<section id="q"><div class="sh"><span class="n">6</span><h2>Quiz</h2><span class="ln"></span></div><p class="ssub">8 questions, level B2–C1, with answers</p>
-<div class="quiz"><div class="qp"><i id="qbar"></i></div><div id="qbody"><div class="qt" id="qt"></div><div id="qo"></div><div class="exp" id="qe"></div></div>
-<div class="qf"><span class="qs" id="qs">0 / 8</span><button class="qn" id="qn" disabled>Weiter ›</button></div></div></section>
+  <section data-section="uebung" data-words="1" id="p-uebung" class="lx-panel" role="tabpanel" aria-labelledby="t-uebung">
+      <div class="lx-ph">
+        <h2>Practice</h2>
+        <p class="lx-kicker"><span class="lx-kicker__ico"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M17.596 12.768a2 2 0 1 0 2.829-2.829l-1.768-1.767a2 2 0 0 0 2.828-2.829l-2.828-2.828a2 2 0 0 0-2.829 2.828l-1.767-1.768a2 2 0 1 0-2.829 2.829z" /> <path d="m2.5 21.5 1.4-1.4" /> <path d="m20.1 3.9 1.4-1.4" /> <path d="M5.343 21.485a2 2 0 1 0 2.829-2.828l1.767 1.768a2 2 0 1 0 2.829-2.829l-6.364-6.364a2 2 0 1 0-2.829 2.829l1.768 1.767a2 2 0 0 0-2.828 2.829z" /> <path d="m9.6 14.4 4.8-4.8" /> </svg></span><span lang="de">Übung</span></p>
+        <ol class="lx-steps" data-ui><li data-step="l-214.ex1">Listen</li><li data-step="l-214.ex2">Match</li><li data-step="l-214.ex3">Fill in the word</li></ol>
+      </div>
+      <a-exercise ref="l-214.ex1"></a-exercise>
+      <a-exercise ref="l-214.ex2"></a-exercise>
+      <a-exercise ref="l-214.ex3"></a-exercise>
+      <div class="lx-foot" data-ui><button type="button" class="lx-btn lx-foot__next" data-tab-go="quest">Next: quest</button></div>
+  </section>
 
-<footer>Wortschatz · Klima &amp; Klimawandel · B1–C1</footer>
-</div>
+  <section data-section="quest" data-words="12" id="p-quest" class="lx-panel" role="tabpanel" aria-labelledby="t-quest">
+      <div class="lx-ph">
+        <h2>A call from the radio</h2>
+        <p class="lx-kicker"><span class="lx-kicker__ico"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <line x1="6" x2="10" y1="11" y2="11" /> <line x1="8" x2="8" y1="9" y2="13" /> <line x1="15" x2="15.01" y1="12" y2="12" /> <line x1="18" x2="18.01" y1="10" y2="10" /> <path d="M17.32 5H6.68a4 4 0 0 0-3.978 3.59c-.006.052-.01.101-.017.152C2.604 9.416 2 14.456 2 16a3 3 0 0 0 3 3c1 0 1.5-.5 2-1l1.414-1.414A2 2 0 0 1 9.828 16h4.344a2 2 0 0 1 1.414.586L17 18c.5.5 1 1 2 1a3 3 0 0 0 3-3c0-1.545-.604-6.584-.685-7.258-.007-.05-.011-.1-.017-.151A4 4 0 0 0 17.32 5z" /> </svg></span><span lang="de">Quest</span></p>
+        <p class="lx-hint">A chat with a character. Pick your lines: if you slip, you get a hint.</p>
+      </div>
+      <a-exercise ref="l-214.ex4" data-sim></a-exercise>
+      <div class="lx-foot" data-ui><button type="button" class="lx-btn lx-foot__next" data-tab-go="test">Next: test</button></div>
+  </section>
 
-<script>
-const vocab=[
-{lvl:1,ic:'globe',art:'das',w:'Klima',tr:'KLEE-mah',ru:'climate',ex:'Das Klima verändert sich.'},
-{lvl:1,ic:'temp',art:'die',w:'Temperatur',tr:'tem-peh-rah-TOOR',ru:'temperature',ex:'Die Temperatur steigt jedes Jahr.'},
-{lvl:1,ic:'sun',art:'die',w:'Hitze',tr:'HIT-suh',ru:'heat',ex:'Die Hitze war unerträglich.'},
-{lvl:1,ic:'cloud',art:'das',w:'Wetter',tr:'VET-ah',ru:'weather',ex:'Das Wetter ist heute schön.'},
-{lvl:1,ic:'water',art:'der',w:'Regen',tr:'RAY-gen',ru:'rain',ex:'Es gibt immer weniger Regen.'},
-{lvl:1,ic:'sun',art:'die',w:'Sonne',tr:'ZON-uh',ru:'sun',ex:'Die Sonne scheint sehr stark.'},
-{lvl:1,ic:'ice',art:'der',w:'Schnee',tr:'shnay',ru:'snow',ex:'Es gibt weniger Schnee als früher.'},
-{lvl:1,ic:'wind',art:'der',w:'Wind',tr:'vint',ru:'wind',ex:'Der Wind ist sehr stark.'},
-{lvl:1,ic:'tree',art:'der',w:'Wald',tr:'vahlt',ru:'forest',ex:'Der Wald brennt im Sommer oft.'},
-{lvl:1,ic:'globe',art:'die',w:'Erde',tr:'AIR-duh',ru:'Earth',ex:'Die Erde wird wärmer.'},
-{lvl:1,ic:'up',art:'',w:'steigen',tr:'SHTY-gen',ru:'to rise',ex:'Die Temperaturen steigen.'},
-{lvl:1,ic:'down',art:'',w:'sinken',tr:'ZIN-ken',ru:'to fall, to drop',ex:'Die Emissionen müssen sinken.'},
-{lvl:1,ic:'ice',art:'',w:'schmelzen',tr:'SHMEL-tsen',ru:'to melt',ex:'Das Eis schmilzt schnell.'},
-{lvl:1,ic:'warn',art:'',w:'warm',tr:'varm',ru:'warm',ex:'Die Winter werden immer wärmer.'},
-{lvl:1,ic:'ice',art:'',w:'kalt',tr:'kahlt',ru:'cold',ex:'Früher waren die Winter kälter.'},
-{lvl:1,ic:'water',art:'das',w:'Meer',tr:'mair',ru:'sea',ex:'Das Meer wird wärmer.'},
-{lvl:1,ic:'factory',art:'',w:'verändern',tr:'fer-EN-dern',ru:'to change',ex:'Das Klima verändert sich rasch.'},
-{lvl:1,ic:'tree',art:'',w:'trocken',tr:'TROK-en',ru:'dry',ex:'Der Sommer war sehr trocken.'},
-{lvl:1,ic:'cloud',art:'',w:'feucht',tr:'foykht',ru:'damp, humid',ex:'Die Luft ist feucht und warm.'},
-{lvl:1,ic:'globe',art:'die',w:'Natur',tr:'nah-TOOR',ru:'nature',ex:'Die Natur leidet unter der Hitze.'},
-{lvl:2,ic:'temp',art:'der',w:'Klimawandel',tr:'KLEE-mah-vahn-del',ru:'climate change',ex:'Der Klimawandel ist real.'},
-{lvl:2,ic:'sun',art:'die',w:'Erderwärmung',tr:'AIRT-er-vair-moong',ru:'global warming',ex:'Die Erderwärmung beschleunigt sich.'},
-{lvl:2,ic:'co2',art:'das',w:'Treibhausgas',tr:'TRYP-hows-gahs',ru:'greenhouse gas',ex:'CO₂ ist ein Treibhausgas.'},
-{lvl:2,ic:'factory',art:'die',w:'Emission',tr:'ay-mee-SYOHN',ru:'emission',ex:'Die Emissionen müssen sinken.'},
-{lvl:2,ic:'drought',art:'die',w:'Dürre',tr:'DÜR-uh',ru:'drought',ex:'Die Dürre zerstörte die Ernte.'},
-{lvl:2,ic:'flood',art:'die',w:'Überschwemmung',tr:'ü-bah-SHVEM-oong',ru:'flood',ex:'Die Überschwemmung traf die Stadt.'},
-{lvl:2,ic:'storm',art:'die',w:'Naturkatastrophe',tr:'nah-TOOR-kah-tah-stroh-fuh',ru:'natural disaster',ex:'Naturkatastrophen werden häufiger.'},
-{lvl:2,ic:'water',art:'der',w:'Meeresspiegel',tr:'MAIR-es-shpee-gel',ru:'sea level',ex:'Der Meeresspiegel steigt an.'},
-{lvl:2,ic:'shield',art:'der',w:'Klimaschutz',tr:'KLEE-mah-shoots',ru:'climate protection',ex:'Klimaschutz ist dringend nötig.'},
-{lvl:2,ic:'energy',art:'',w:'erneuerbar',tr:'er-NOY-ah-bar',ru:'renewable',ex:'Erneuerbare Energien sind die Zukunft.'},
-{lvl:2,ic:'factory',art:'',w:'ausstoßen',tr:'OWS-shtoh-sen',ru:'to emit (gases)',ex:'Autos stoßen viel CO₂ aus.'},
-{lvl:2,ic:'down',art:'',w:'reduzieren',tr:'ray-doo-TSEE-ren',ru:'to reduce',ex:'Wir müssen den Verbrauch reduzieren.'},
-{lvl:2,ic:'car',art:'',w:'fossil',tr:'fos-EEL',ru:'fossil',ex:'Fossile Brennstoffe schaden dem Klima.'},
-{lvl:2,ic:'shield',art:'',w:'verhindern',tr:'fer-HIN-dern',ru:'to prevent',ex:'Wir müssen das Schlimmste verhindern.'},
-{lvl:2,ic:'storm',art:'das',w:'Wetterereignis',tr:'VET-ah-er-eyeg-niss',ru:'weather event',ex:'Extreme Wetterereignisse nehmen zu.'},
-{lvl:3,ic:'warn',art:'die',w:'Klimakrise',tr:'KLEE-mah-kree-zuh',ru:'climate crisis',ex:'Die Klimakrise spitzt sich zu.'},
-{lvl:3,ic:'temp',art:'die',w:'Durchschnittstemperatur',tr:'',ru:'average temperature',ex:'Die Durchschnittstemperatur steigt.'},
-{lvl:3,ic:'co2',art:'der',w:'CO₂-Ausstoß',tr:'tsay-oh-TSVY-ows-shtohs',ru:'CO₂ emissions',ex:'Der CO₂-Ausstoß muss sinken.'},
-{lvl:3,ic:'globe',art:'die',w:'Klimaneutralität',tr:'KLEE-mah-noy-trah-lee-tayt',ru:'climate neutrality',ex:'Das Ziel ist Klimaneutralität bis 2045.'},
-{lvl:3,ic:'leaf',art:'der',w:'CO₂-Fußabdruck',tr:'',ru:'carbon footprint',ex:'Verkleinere deinen CO₂-Fußabdruck.'},
-{lvl:3,ic:'factory',art:'die',w:'Klimaerwärmung',tr:'KLEE-mah-er-vair-moong',ru:'warming of the climate',ex:'Die Klimaerwärmung ist messbar.'},
-{lvl:3,ic:'tree',art:'die',w:'Abholzung',tr:'AHP-hol-tsoong',ru:'deforestation',ex:'Die Abholzung verschärft das Problem.'},
-{lvl:3,ic:'warn',art:'der',w:'Kipppunkt',tr:'KIP-poonkt',ru:'tipping point',ex:'Manche Kipppunkte sind schon erreicht.'},
-{lvl:3,ic:'energy',art:'die',w:'Energiewende',tr:'eh-nair-GEE-ven-duh',ru:'energy transition',ex:'Die Energiewende ist unausweichlich.'},
-{lvl:3,ic:'shield',art:'',w:'eindämmen',tr:'EYEN-dem-en',ru:'to curb, to contain',ex:'Wir müssen die Erwärmung eindämmen.'}
-];
-const phrases=[
-{de:'der Klimawandel schreitet voran',tr:'',ru:'climate change is advancing'},
-{de:'die Temperatur steigt an',tr:'',ru:'the temperature is rising'},
-{de:'das Klima schützen',tr:'dahs KLEE-mah SHÜT-sen',ru:'to protect the climate'},
-{de:'CO₂ ausstoßen',tr:'tsay-oh-TSVY OWS-shtoh-sen',ru:'to emit CO₂'},
-{de:'Emissionen reduzieren',tr:'',ru:'to reduce emissions'},
-{de:'Treibhausgase verursachen',tr:'',ru:'to cause greenhouse gases'},
-{de:'auf erneuerbare Energien umsteigen',tr:'',ru:'to switch to renewables'},
-{de:'den Klimawandel bekämpfen',tr:'',ru:'to fight climate change'},
-{de:'die Erderwärmung begrenzen',tr:'',ru:'to limit global warming'},
-{de:'das Eis schmilzt',tr:'dahs ice shmiltst',ru:'the ice is melting'},
-{de:'der Meeresspiegel steigt',tr:'',ru:'the sea level is rising'},
-{de:'fossile Brennstoffe verbrennen',tr:'',ru:'to burn fossil fuels'},
-{de:'die Folgen spüren',tr:'dee FOL-gen SHPÜ-ren',ru:'to feel the consequences'},
-{de:'Verantwortung übernehmen',tr:'',ru:'to take on responsibility'},
-{de:'klimaneutral werden',tr:'KLEE-mah-noy-trahl VAIR-den',ru:'to become climate-neutral'},
-{de:'die Natur zerstören',tr:'dee nah-TOOR tser-SHTÖ-ren',ru:'to destroy nature'},
-{de:'einen Beitrag leisten',tr:'',ru:'to do your part'},
-{de:'das Schlimmste verhindern',tr:'',ru:'to prevent the worst'},
-{de:'unter Wassermangel leiden',tr:'',ru:'to suffer from water shortages'},
-{de:'extreme Wetterereignisse nehmen zu',tr:'',ru:'extreme weather events are on the increase'},
-{de:'es ist höchste Zeit',tr:'es ist HÖKH-stuh tsite',ru:'it\'s high time'},
-{de:'die Welt retten',tr:'dee velt RET-en',ru:'to save the world'}
-];
-const redemittel=[
-{de:'Der Klimawandel ist meiner Meinung nach die größte Bedrohung, weil …',ru:'In my opinion, climate change is the greatest threat because …'},
-{de:'Eine der Hauptursachen ist der Ausstoß von …',ru:'One of the main causes is the emission of …'},
-{de:'Die Folgen sind bereits deutlich spürbar, zum Beispiel …',ru:'The consequences can already be clearly felt, for example …'},
-{de:'Einerseits ist das Problem global, andererseits …',ru:'On the one hand the problem is global, on the other hand …'},
-{de:'Es ist höchste Zeit, dass wir entschlossen handeln.',ru:'It\'s high time we took determined action.'},
-{de:'Nicht nur die Politik, sondern auch jeder Einzelne muss …',ru:'Not only politicians but also every individual has to …'},
-{de:'Man sollte unbedingt auf erneuerbare Energien umsteigen.',ru:'We should definitely switch to renewables.'},
-{de:'Wenn wir nicht handeln, werden die Folgen katastrophal sein.',ru:'If we don\'t act, the consequences will be catastrophic.'},
-{de:'Im Vergleich zu früher sind die Sommer heute viel heißer.',ru:'Compared to the past, summers today are much hotter.'},
-{de:'Letztlich geht es um die Zukunft unseres Planeten.',ru:'In the end, it\'s about the future of our planet.'}
-];
-const wordbuild=[
-{root:'das Klima (climate)',d:'der <b>Klima</b>wandel · der <b>Klima</b>schutz · die <b>Klima</b>krise · <b>klima</b>neutral · die <b>Klima</b>politik'},
-{root:'warm (warm)',d:'die Er<b>wärm</b>ung · die <b>Wärme</b> · er<b>wärm</b>en · die Klima<b>erwärmung</b> · <b>wärm</b>er'},
-{root:'die Umwelt (environment)',d:'der <b>Umwelt</b>schutz · <b>umwelt</b>freundlich · die <b>Umwelt</b>katastrophe · das <b>Umwelt</b>amt'},
-{root:'die Energie (energy)',d:'die <b>Energie</b>wende · <b>energie</b>effizient · der <b>Energie</b>verbrauch · die <b>Energie</b>quelle'},
-{root:'stoßen (to push)',d:'der Aus<b>stoß</b> · aus<b>stoßen</b> · der CO₂-Aus<b>stoß</b> · der Zusammen<b>stoß</b>'}
-];
-const pairs=[
-{a:'steigen',b:'sinken',t:'opp',ru:'to rise / to fall'},
-{a:'warm',b:'kalt',t:'opp',ru:'warm / cold'},
-{a:'erneuerbar',b:'fossil',t:'opp',ru:'renewable / fossil'},
-{a:'die Dürre',b:'die Überschwemmung',t:'opp',ru:'drought / flood'},
-{a:'die Erderwärmung',b:'die Klimaerwärmung',t:'syn',ru:'global warming'},
-{a:'ausstoßen',b:'reduzieren',t:'opp',ru:'to emit / to reduce'},
-{a:'trocken',b:'feucht',t:'opp',ru:'dry / damp'},
-{a:'schützen',b:'zerstören',t:'opp',ru:'to protect / to destroy'},
-{a:'die Folge',b:'die Auswirkung',t:'syn',ru:'consequence / effect'}
-];
-const quiz=[
-{q:'“The summer was so hot that there were droughts”:',o:['Der Sommer war so heiß, dass es Dürren gab','Der Sommer war so heiß, dass es gab Dürren','Der Sommer war zu heiß, dass es Dürren gab'],a:0,ex:'so + adj. + dass; the verb (gab) goes to the end of the subordinate clause.'},
-{q:'“Emissions are rising, so the Earth is getting warmer”:',o:['…, deshalb die Erde erwärmt sich','…, deshalb erwärmt sich die Erde','…, deshalb sich die Erde erwärmt'],a:1,ex:'After deshalb comes inversion (V2): deshalb erwärmt sich…'},
-{q:'The article of “Klima”:',o:['der','die','das'],a:2,ex:'das Klima (climate).'},
-{q:'The opposite of “erneuerbar”:',o:['fossil','sauber','warm'],a:0,ex:'erneuerbar (renewable) ↔ fossil (fossil).'},
-{q:'“To reduce emissions”:',o:['Emissionen reduzieren','Emissionen ausstoßen','Emissionen steigen'],a:0,ex:'Emissionen reduzieren: a fixed collocation.'},
-{q:'The verb “schmelzen” means:',o:['to freeze','to melt','to emit'],a:1,ex:'schmelzen: to melt (ice, snow).'},
-{q:'A synonym for “deshalb”:',o:['obwohl','folglich','während'],a:1,ex:'deshalb = folglich/daher (result).'},
-{q:'“Treibhausgas” is:',o:['renewable energy','greenhouse gas','sea level'],a:1,ex:'Treibhausgas (e.g. CO₂) makes the greenhouse effect stronger.'}
-];
-const vc=document.getElementById('vocab');let cur=0;
-vocab.forEach(v=>{if(v.lvl!==cur){cur=v.lvl;const h=document.createElement('div');h.className='lvl l'+cur;h.textContent=cur===1?'B1 · Grundwortschatz':cur===2?'B2 · Aufbauwortschatz':'C1 · Oberstufe';vc.appendChild(h);}
-const a=v.art?'<span class="art '+v.art+'">'+v.art+'</span> ':'';
-const d=document.createElement('div');d.className='w l'+v.lvl;d.innerHTML='<div class="ic"><svg><use href="#ic-'+v.ic+'"/></svg></div><div class="b"><div class="t">'+a+v.w+'</div><div class="tr">'+v.tr+'</div><div class="ru">'+v.ru+'</div><div class="ex">'+v.ex+'</div></div>';vc.appendChild(d);});
-const pc=document.getElementById('phr');phrases.forEach(p=>{const d=document.createElement('div');d.className='p';d.innerHTML='<div class="de">'+p.de+'</div>'+(p.tr?'<div class="tr">['+p.tr+']</div>':'')+'<div class="ru">'+p.ru+'</div>';pc.appendChild(d);});
-const rc=document.getElementById('red');redemittel.forEach(r=>{const d=document.createElement('div');d.className='red';d.innerHTML='<div class="de">'+r.de+'</div><div class="ru">'+r.ru+'</div>';rc.appendChild(d);});
-const wbc=document.getElementById('wb');wordbuild.forEach(w=>{const d=document.createElement('div');d.className='wbi';d.innerHTML='<div class="root">'+w.root+'</div><div class="deriv">'+w.d+'</div>';wbc.appendChild(d);});
-const prc=document.getElementById('pairs');pairs.forEach(p=>{const d=document.createElement('div');d.className='pair';d.innerHTML='<span class="l">'+p.a+'</span><span class="sym">'+(p.t==='opp'?'≠':'=')+'</span><span class="r">'+p.b+'</span><span class="pru">'+p.ru+'</span>';prc.appendChild(d);});
-let qi=0,sc=0,ans=false;const qt=document.getElementById('qt'),qo=document.getElementById('qo'),qe=document.getElementById('qe'),qbar=document.getElementById('qbar'),qs=document.getElementById('qs'),qn=document.getElementById('qn'),qbody=document.getElementById('qbody');
-function rq(){ans=false;qn.disabled=true;qe.className='exp';const it=quiz[qi];qt.textContent=(qi+1)+'. '+it.q;qo.innerHTML='';qbar.style.width=(qi/quiz.length*100)+'%';it.o.forEach((o,i)=>{const b=document.createElement('button');b.className='opt';b.textContent=o;b.onclick=()=>pick(i,b,it);qo.appendChild(b);});}
-function pick(i,b,it){if(ans)return;ans=true;[...qo.children].forEach((x,j)=>{x.disabled=true;if(j===it.a)x.classList.add('ok');});if(i!==it.a)b.classList.add('no');if(i===it.a)sc++;qs.textContent=sc+' / '+quiz.length;qe.textContent='✔ '+it.ex;qe.className='exp show';qn.disabled=false;}
-qn.onclick=()=>{if(qi<quiz.length-1){qi++;rq();}else{qbar.style.width='100%';const p=Math.round(sc/quiz.length*100);qbody.innerHTML='<div class="qr"><div class="big">'+sc+' / '+quiz.length+'</div><p>'+(p>=80?'Ausgezeichnet!':p>=50?'Gut gemacht!':'Weiter üben!')+' ('+p+'%)</p></div>';qn.textContent='Neu';qn.onclick=()=>location.reload();}};
-rq();
+  <section data-section="test" data-words="11" id="p-test" class="lx-panel" role="tabpanel" aria-labelledby="t-test">
+      <div class="lx-ph">
+        <h2>Test</h2>
+        <p class="lx-kicker"><span class="lx-kicker__ico"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M21.801 10A10 10 0 1 1 17 3.335" /> <path d="m9 11 3 3L22 4" /> </svg></span><span lang="de">Test</span></p>
+        <p>Questions on the words and phrases of the lesson. You need 80% to pass.</p>
+      </div>
+      <a-quiz ref="l-214.check1"></a-quiz>
+      <div class="lx-res" data-ui hidden></div>
+      <div class="lx-foot" data-ui><button type="button" class="lx-btn lx-foot__next" data-tab-go="merkzettel">Next: summary</button></div>
+  </section>
+
+  <section data-section="merkzettel" data-words="55" id="p-merkzettel" class="lx-panel" role="tabpanel" aria-labelledby="t-merkzettel">
+      <div class="lx-ph">
+        <h2>Lesson summary</h2>
+        <p class="lx-kicker"><span class="lx-kicker__ico"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M13.4 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-7.4" /> <path d="M2 6h4" /> <path d="M2 10h4" /> <path d="M2 14h4" /> <path d="M2 18h4" /> <path d="M21.378 5.626a1 1 0 1 0-3.004-3.004l-5.01 5.012a2 2 0 0 0-.506.854l-.837 2.87a.5.5 0 0 0 .62.62l2.87-.837a2 2 0 0 0 .854-.506z" /> </svg></span><span lang="de">Merkzettel</span></p>
+        <div class="lx-cheat__ctrl" data-ui><label class="lx-switch"><input type="checkbox" data-hide-ru> Hide translation</label></div>
+      </div>
+      <table class="lx-table"><tbody>
+        <tr><td lang="de" data-say="der Klimawandel"><i class="lx-art lx-art--der">der</i> Klimawandel<small data-ui><span>singular only</span></small></td><td>climate change</td></tr>
+        <tr><td lang="de" data-say="die Erderwärmung"><i class="lx-art lx-art--die">die</i> Erderwärmung<small data-ui><span>singular only</span></small></td><td>global warming</td></tr>
+        <tr><td lang="de" data-say="das Treibhausgas"><i class="lx-art lx-art--das">das</i> Treibhausgas<small data-ui><span>pl.</span> die Treibhausgase</small></td><td>greenhouse gas</td></tr>
+        <tr><td lang="de" data-say="der Ausstoß"><i class="lx-art lx-art--der">der</i> Ausstoß<small data-ui><span>singular only</span></small></td><td>emission, output</td></tr>
+        <tr><td lang="de" data-say="verursachen">verursachen<small data-ui>er verursacht, hat verursacht</small></td><td>to cause</td></tr>
+        <tr><td lang="de" data-say="freisetzen">freisetzen<small data-ui>er setzt frei, hat freigesetzt</small></td><td>to release</td></tr>
+        <tr><td lang="de" data-say="die Folge"><i class="lx-art lx-art--die">die</i> Folge<small data-ui><span>pl.</span> die Folgen</small></td><td>consequence</td></tr>
+        <tr><td lang="de" data-say="der Gletscher"><i class="lx-art lx-art--der">der</i> Gletscher<small data-ui><span>pl.</span> die Gletscher</small></td><td>glacier</td></tr>
+        <tr><td lang="de" data-say="der Meeresspiegel"><i class="lx-art lx-art--der">der</i> Meeresspiegel<small data-ui><span>singular only</span></small></td><td>sea level</td></tr>
+        <tr><td lang="de" data-say="die Dürre"><i class="lx-art lx-art--die">die</i> Dürre<small data-ui><span>pl.</span> die Dürren</small></td><td>drought</td></tr>
+        <tr><td lang="de" data-say="die Überschwemmung"><i class="lx-art lx-art--die">die</i> Überschwemmung<small data-ui><span>pl.</span> die Überschwemmungen</small></td><td>flood, flooding</td></tr>
+        <tr><td lang="de" data-say="die Hitzewelle"><i class="lx-art lx-art--die">die</i> Hitzewelle<small data-ui><span>pl.</span> die Hitzewellen</small></td><td>heat wave</td></tr>
+        <tr><td lang="de" data-say="der Waldbrand"><i class="lx-art lx-art--der">der</i> Waldbrand<small data-ui><span>pl.</span> die Waldbrände</small></td><td>forest fire</td></tr>
+        <tr><td lang="de" data-say="der Niederschlag"><i class="lx-art lx-art--der">der</i> Niederschlag<small data-ui><span>pl.</span> die Niederschläge</small></td><td>precipitation</td></tr>
+        <tr><td lang="de" data-say="die Ernte"><i class="lx-art lx-art--die">die</i> Ernte<small data-ui><span>pl.</span> die Ernten</small></td><td>harvest</td></tr>
+        <tr><td lang="de" data-say="drohen">drohen<small data-ui>er droht, hat gedroht</small></td><td>to threaten, to loom</td></tr>
+        <tr><td lang="de" data-say="zunehmen">zunehmen<small data-ui>er nimmt zu, hat zugenommen</small></td><td>to increase, to grow</td></tr>
+        <tr><td lang="de" data-say="erhöhen">erhöhen<small data-ui>er erhöht, hat erhöht</small></td><td>to raise, to make higher</td></tr>
+        <tr><td lang="de" data-say="senken">senken<small data-ui>er senkt, hat gesenkt</small></td><td>to lower, to cut</td></tr>
+        <tr><td lang="de" data-say="sich erwärmen">sich erwärmen<small data-ui>er erwärmt sich, hat sich erwärmt</small></td><td>to warm up</td></tr>
+        <tr><td lang="de" data-say="aufgrund">aufgrund</td><td>due to, owing to</td></tr>
+        <tr><td lang="de" data-say="der Deich"><i class="lx-art lx-art--der">der</i> Deich<small data-ui><span>pl.</span> die Deiche</small></td><td>dike, sea wall</td></tr>
+        <tr><td lang="de" data-say="die Anpassung"><i class="lx-art lx-art--die">die</i> Anpassung<small data-ui><span>pl.</span> die Anpassungen</small></td><td>adaptation</td></tr>
+        <tr><td lang="de" data-say="der Klimaschutz"><i class="lx-art lx-art--der">der</i> Klimaschutz<small data-ui><span>singular only</span></small></td><td>climate protection</td></tr>
+        <tr><td lang="de" data-say="das Abkommen"><i class="lx-art lx-art--das">das</i> Abkommen<small data-ui><span>pl.</span> die Abkommen</small></td><td>agreement between countries</td></tr>
+        <tr><td lang="de" data-say="klimaneutral">klimaneutral</td><td>climate-neutral</td></tr>
+        <tr><td lang="de" data-say="langfristig">langfristig<small data-ui>langfristiger, am langfristigsten</small></td><td>long-term</td></tr>
+      </tbody></table>
+      
+      
+  </section>
+</main>
+
+<template data-achievement data-title="+27 words saved" data-kicker="Lesson complete" data-text="Climate and climate change. These words are yours now.">
+  <svg class="lx-stamp" viewBox="0 0 160 160" aria-hidden="true">
+    <defs><path id="lx-ring" d="M80 80m-57 0a57 57 0 1 1 114 0a57 57 0 1 1-114 0"/></defs>
+    <circle cx="80" cy="80" r="74" fill="var(--lx-paper)" stroke="var(--lx-accent)" stroke-width="5"/>
+    <circle cx="80" cy="80" r="45" fill="none" stroke="var(--lx-accent)" stroke-width="1.5" stroke-dasharray="3 4"/>
+    <text font-size="14" font-weight="800" fill="var(--lx-accent)"><textPath href="#lx-ring" textLength="352" lengthAdjust="spacing">Hamburg · B2 · Hamburg · B2 · Hamburg · B2 · </textPath></text>
+    <text class="lx-stamp__n" x="80" y="88" text-anchor="middle" font-size="34" font-weight="900" fill="var(--lx-accent)">+27</text>
+    <text x="80" y="107" text-anchor="middle" font-size="13" font-weight="800" fill="var(--lx-ink)">Wörter</text>
+  </svg>
+</template>
+
+<script src="../kit/v1/gsap.min.js"></script>
+<script type="module" src="../kit/v1/kit.js"></script>
+<script src="../kit/v1/tracker.js" defer></script>
+<script src="../kit/v1/lexicon.js" defer></script>
+<script type="module">
+/* l-214: weather or climate widget, water gauge (steigen / erhöhen, um / auf), D or T at the start of a word, on-air bar */
+(function () {
+  const $ = (s, r = document) => r.querySelector(s);
+  const $$ = (s, r = document) => [...r.querySelectorAll(s)];
+  const gsap = window.gsap;
+  const calm = matchMedia('(prefers-reduced-motion: reduce)').matches || !gsap;
+  const el = (tag, cls, html) => { const e = document.createElement(tag); if (cls) e.className = cls; if (html) e.innerHTML = html; return e; };
+  const say = (t) => window.LessonKit?.speak(t);
+  $$('.lx-tw').forEach((w) => w.after(document.createElement('i')));
+  const SEAM = ['Über-schwemmung', 'Treibhaus-gas', 'Erd-erwärmung', 'Klima-wandel', 'Meeres-spiegel', 'Nieder-schlag', 'Nieder-schläge', 'Hitze-welle', 'Klima-schutz', 'Klima-neutral', 'klima-neutral', 'An-passung', 'Ab-kommen', 'lang-fristig'];
+  $$('.lx-card__tr, .lx-card__sub b, .lx-card dd, .lx-table td[lang]').forEach((e) => { const w = document.createTreeWalker(e, NodeFilter.SHOW_TEXT); while (w.nextNode()) SEAM.forEach((m) => { w.currentNode.data = w.currentNode.data.replace(m.replace('-', ''), m.replace('-', '\u00ad')); }); });
+
+  /* ---------- first screen ---------- */
+  const h1 = $('.lx-hero h1');
+  if (h1) h1.innerHTML = h1.innerHTML.replace(/Klimawandel/, '<mark>Klimawandel</mark>');
+  const scene = $('.lx-scene');
+  if (scene && $('.kw-w')) {
+    const mode = el('div', 'kw-mode', '<button type="button" aria-pressed="true">Wetter</button><button type="button" aria-pressed="false">Klima</button>'); mode.lang = 'de'; mode.dataset.ui = ''; mode.setAttribute('role', 'group'); mode.setAttribute('aria-label', 'Wetter oder Klima');
+    scene.after(mode);
+    const [bw, bk] = $$('button', mode); let auto = true; let tl = null;
+    const set = (k, hand) => {
+      if (hand) auto = false;
+      bw.setAttribute('aria-pressed', String(!k)); bk.setAttribute('aria-pressed', String(k)); tl?.kill();
+      const face = () => { scene.dataset.m = k ? 'k' : 'w'; };
+      if (calm) { face(); return; }
+      gsap.set('.kw-w, .kw-k', { clearProps: 'opacity' });
+      if (k) {
+        /* one day shrinks into the last of thirty bars */
+        const last = $$('.kw-b').at(-1); const x = +last.getAttribute('x'); const y = +last.getAttribute('y'); const h = +last.getAttribute('height');
+        gsap.set('.kw-k', { opacity: 1 }); gsap.set('.kw-w', { opacity: 1 }); $('.kw-w').parentNode.append($('.kw-w'));
+        tl = gsap.timeline()
+          .set('.kw-b', { scaleY: 0, transformOrigin: '50% 100%' }).set('.kw-line', { strokeDashoffset: 100 }).set('.kw-tip', { opacity: 0 }).set('.kw-k text', { opacity: 0 })
+          .to('.kw-w', { attr: { transform: `translate(${x} ${y}) scale(${9.4 / 440} ${h / 262})` }, duration: 0.8, ease: 'power3.inOut' }, 0)
+          .call(face, null, 0.35)
+          .to('.kw-b', { scaleY: 1, duration: 0.6, stagger: { each: 0.022, from: 'end' }, ease: 'back.out(1.5)' }, 0.55)
+          .to('.kw-w', { opacity: 0, duration: 0.2 }, 0.9)
+          .to('.kw-k text', { opacity: 1, duration: 0.35, stagger: 0.1 }, 0.9)
+          .to('.kw-line', { strokeDashoffset: 0, duration: 0.9, ease: 'power2.inOut' }, 1.25).to('.kw-tip', { opacity: 1, duration: 0.15 }, 2.05);
+      } else {
+        const w = $('.kw-w'); gsap.set(w, { opacity: 1 });
+        tl = gsap.timeline().call(face).to(w, { attr: { transform: 'translate(0 0) scale(1 1)' }, duration: 0.7, ease: 'power3.inOut' }, 0).set('.kw-w, .kw-k', { clearProps: 'opacity' });
+      }
+      tl.fromTo('.kw-stamp', { scale: 2.1, opacity: 0, rotation: -14 }, { scale: 1, opacity: 1, rotation: 0, duration: 0.45, ease: 'back.out(1.8)', clearProps: 'transform,opacity' }, k ? 1.5 : 0.5)
+        .fromTo('.kw-st > div', { y: 8 }, { y: 0, duration: 0.4, stagger: 0.07, ease: 'back.out(2)', clearProps: 'transform' }, 0.35);
+    };
+    bw.addEventListener('click', () => { set(false, true); say('das Wetter'); }); bk.addEventListener('click', () => { set(true, true); say('das Klima'); });
+    new IntersectionObserver(([e]) => scene.classList.toggle('kw-still', !e.isIntersecting)).observe(scene);
+    if (!calm) {
+      gsap.timeline({ defaults: { ease: 'power3.out' } })
+        .from('.lx-hero h1', { y: 24, opacity: 0, duration: 0.6, clearProps: 'transform,opacity' }, 0)
+        .from('.lx-hero mark', { scaleX: 0.55, transformOrigin: '0 50%', duration: 0.6, ease: 'back.out(1.8)', clearProps: 'transform' }, 0.3)
+        .from('.kw-card, .kw-mode', { y: 44, opacity: 0, duration: 0.75, clearProps: 'transform,opacity' }, 0.1)
+        .from('.kw-sheep', { x: -60, duration: 1.1, ease: 'power2.out' }, 0.5)
+        .from('.kw-stamp', { scale: 2.4, opacity: 0, duration: 0.45, ease: 'back.out(1.8)', clearProps: 'transform,opacity' }, 1.05);
+      gsap.delayedCall(3.4, () => auto && set(true)); gsap.delayedCall(9, () => auto && set(false));
+    }
+  }
+  const bar = $('.lx-gbar');
+  if (bar) {
+    const elbe = el('div', 'kw-elbe', '<i></i><svg viewBox="0 0 168 68" aria-hidden="true"><path d="M4 40h160l-14 24H20z" fill="#2D3142"/><path d="M14 46h138" stroke="#FFC857" stroke-width="5"/><path d="M28 20h96v20H28z" fill="#fff"/><path d="M36 25h12v8H36zM54 25h12v8H54zM72 25h12v8H72zM90 25h12v8H90z" fill="#8EC5FC"/><path d="M100 6h28v14h-28z" fill="#fff"/><path d="M106 9h18v7h-18z" fill="#3A6EA5"/><path d="M58 4h14v16H58z" fill="#B83F34"/><path d="M58 8h14v4H58z" fill="#fff"/></svg><i></i>');
+    elbe.setAttribute('aria-hidden', 'true'); elbe.dataset.ui = ''; bar.after(elbe);
+    if (!calm) {
+      const boat = $('svg', elbe); const [a, b] = $$('i', elbe);
+      const go = gsap.timeline({ paused: true, repeat: -1, repeatDelay: 1 }).fromTo(boat, { x: () => -innerWidth * 0.12 - 180 }, { x: () => innerWidth * 0.9, duration: 38, ease: 'none' }).fromTo(a, { backgroundPositionX: 0 }, { backgroundPositionX: 224, duration: 38, ease: 'none' }, 0).fromTo(b, { backgroundPositionX: 34 }, { backgroundPositionX: -302, duration: 38, ease: 'none' }, 0);
+      go.progress(0.2); new IntersectionObserver(([e]) => (e.isIntersecting ? go.play() : go.pause())).observe(elbe);
+    }
+  }
+
+  /* ---------- water gauge ---------- */
+  const ph = $('#p-woerter .lx-ph');
+  if (ph) {
+    const N = ['', 'einen', 'zwei', 'drei', 'vier', 'fünf', 'sechs', 'sieben']; const RU = ['', 'one meter', 'two meters', 'three meters', 'four meters', 'five meters', 'six meters', 'seven meters'];
+    const Y = (m) => 268 - m * 30; let water = 3; let dike = 5;
+    const ticks = [1, 2, 3, 4, 5, 6, 7].map((m) => `<path d="M34 ${Y(m)}h${m % 2 ? 9 : 14}" stroke="#2D3142" stroke-width="2.4"/><text class="sm" x="28" y="${Y(m) + 5}" text-anchor="end">${m}</text>`).join('');
+    const duck = '<g fill="#fff"><path d="M0 0q10 8 22 0 3-6-3-6-6 1-9-1 1-8-5-9-6 0-6 7l-5 2 5 1z"/></g>';
+    const box = el('div', 'kw-pegel', `<div class="kw-pegel__win"><svg viewBox="0 0 520 330" role="img" aria-label="Pegel und Deich"><rect width="520" height="330" fill="#E6F1FE"/><path d="M360 62a13 13 0 0 1 0-26 20 20 0 0 1 38-2 15 15 0 0 1 5 28z" fill="#fff"/><path d="M300 330V256q110-10 220 0v74z" fill="#8BCBAA"/><g class="flood" style="opacity:0"><path d="M330 262q14-8 28 0t28 0 28 0 28 0 28 0 28 0 28 0v70H300z" fill="#3A6EA5"/></g><g class="house"><path d="M414 216h64v46h-64z" fill="#fff"/><path d="M404 220l42-34 42 34z" fill="#B83F34"/><path d="M436 236h18v26h-18z" fill="#2D3142"/><path d="M420 226h11v11h-11zM460 226h11v11h-11z" fill="#FFC857"/><path d="M462 192v-16h9v24z" fill="#8f332a"/></g><rect class="wat" x="0" y="0" width="300" height="330" fill="#3A6EA5"/><path class="wav" d="M-56 8q14-12 28 0t28 0 28 0 28 0 28 0 28 0 28 0 28 0 28 0 28 0 28 0 28 0v12H-56z" fill="#3A6EA5"/><g class="buoy" ><path d="M150-34l12 30h-24z" fill="#FFC857"/><path d="M134-6h32l-5 12h-22z" fill="#2D3142"/></g><path class="dik" fill="#5FB28A"/><path class="dik2" fill="none" stroke="#3E8F68" stroke-width="5" stroke-linecap="round"/><path class="spill" fill="none" stroke="#3A6EA5" stroke-width="13" stroke-linecap="round" stroke-linejoin="round" pathLength="100" stroke-dasharray="100"/><g class="shp"><path d="M10 22v9M17 23v8M29 23v8M35 22v9" stroke="#2D3142" stroke-width="3" stroke-linecap="round"/><path d="M8 22a8 8 0 0 1-1-14 9 9 0 0 1 13-5 10 10 0 0 1 14 1 9 9 0 0 1 6 14 8 8 0 0 1-8 6H12a7 7 0 0 1-4-2z" fill="#fff"/><path d="M38 8q9-3 11 4 1 7-5 9-7 0-8-7z" fill="#2D3142"/></g><path d="M0 40h58v290H0z" fill="#fff"/><path d="M58 40v290" stroke="#2D3142" stroke-width="2.4"/>${ticks}<text class="sm" x="12" y="30">Meter</text><g class="tag"><path d="M62 0l12-15h84a7 7 0 0 1 7 7v16a7 7 0 0 1-7 7H74z" fill="#2D3142"/><text class="wt" x="80" y="6"></text></g></svg><p class="kw-pegel__stamp" lang="de" hidden>Überschwemmung!</p></div>
+      <div class="kw-pegel__side"><h3 lang="de">Wer bewegt was?</h3><small>Water rises by itself: steigen. The city raises the dike: erhöhen. Tap the arrows and watch um and auf.</small>
+      <div class="kw-ctl"><div><b lang="de">das Wasser</b><span>by itself</span></div><button type="button" data-w="1" aria-label="Das Wasser steigt"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M12 19V5M5 12l7-7 7 7"/></svg></button><button type="button" data-w="-1" aria-label="Das Wasser sinkt"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14M5 12l7 7 7-7"/></svg></button></div>
+      <div class="kw-ctl kw-ctl--d"><div><b lang="de">der Deich</b><span>somebody does it</span></div><button type="button" data-d="1" aria-label="Die Stadt erhöht den Deich"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M12 19V5M5 12l7-7 7 7"/></svg></button><button type="button" data-d="-1" aria-label="Die Stadt senkt den Deich"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14M5 12l7 7 7-7"/></svg></button></div>
+      <div class="kw-pegel__say" aria-live="polite"><p lang="de"></p><small></small></div></div>`);
+    box.dataset.ui = ''; ph.after(box);
+    const q = (s) => $(s, box); const st = { w: water, d: dike, f: 0 };
+    const draw = () => {
+      const y = Y(st.w); q('.wat').setAttribute('y', y + 8); q('.wav').setAttribute('transform', `translate(0 ${y - 2})`); q('.buoy').setAttribute('transform', `translate(42 ${y + 2})`); q('.tag').setAttribute('transform', `translate(0 ${Math.max(20, y)})`);
+      const t = Y(st.d); q('.dik').setAttribute('d', `M196 330L276 ${t + 5}q4-5 10-5h30q6 0 10 5L404 262v68z`); q('.dik2').setAttribute('d', `M282 ${t + 3}h38`); q('.spill').setAttribute('d', `M268 ${t + 4}q12-7 24-5h34l68 ${262 - t}`); q('.spill').style.strokeDashoffset = 100 - st.f * 100; q('.spill').style.opacity = st.f > 0.02 ? 1 : 0; q('.shp').setAttribute('transform', `translate(279 ${t - 29}) scale(.95)`);
+      q('.flood').style.opacity = st.f; q('.house').setAttribute('transform', `rotate(${st.f * -5} 446 262) translate(0 ${st.f * 6})`);
+    };
+    const text = () => { q('.tag text').textContent = `${water},00 m`; };
+    const show = () => {
+      const flood = water >= dike; q('.kw-pegel__stamp').hidden = !flood; text();
+      q('[data-w="1"]').disabled = water >= 6; q('[data-w="-1"]').disabled = water <= 1; q('[data-d="1"]').disabled = dike >= 7; q('[data-d="-1"]').disabled = dike <= 3;
+      if (calm) { Object.assign(st, { w: water, d: dike, f: +flood }); draw(); return; }
+      gsap.to(st, { w: water, d: dike, duration: 0.8, ease: 'back.out(1.6)', onUpdate: draw, overwrite: 'auto' }); gsap.to(st, { f: +flood, duration: 0.6, delay: flood ? 0.45 : 0, onUpdate: draw });
+      if (flood) gsap.fromTo(q('.kw-pegel__stamp'), { scale: 2, opacity: 0 }, { scale: 1, opacity: 1, duration: 0.4, delay: 0.6, ease: 'back.out(2)' });
+    };
+    const tell = (k, by) => {
+      const up = by > 0; const n = k === 'w' ? water : dike; const verb = k === 'w' ? (up ? 'steigt' : 'sinkt') : (up ? 'erhöht' : 'senkt');
+      const m = `<mark>um</mark> einen Meter <mark class="a">auf</mark> ${n === 1 ? 'einen' : N[n]} Meter`;
+      q('.kw-pegel__say p').innerHTML = k === 'w' ? `Das Wasser <mark class="v">${verb}</mark> ${m}.` : `Die Stadt <mark class="v">${verb}</mark> den Deich ${m}.`;
+      q('.kw-pegel__say small').textContent = k === 'w' ? `The water ${up ? 'rises' : 'falls'} by one meter, to ${RU[n]}.` : up ? `The city raises the dike by one meter, to ${RU[n]}.` : `The city lowers the dike by one meter, to ${RU[n]}. Nobody does that, but the grammar is right.`;
+      if (!calm) gsap.fromTo($$('mark', box), { scale: 0.6 }, { scale: 1, duration: 0.45, stagger: 0.1, ease: 'back.out(3)', clearProps: 'transform' });
+    };
+    $$('button', box).forEach((b) => b.addEventListener('click', () => {
+      const k = b.dataset.w ? 'w' : 'd'; const by = +(b.dataset.w || b.dataset.d);
+      if (k === 'w') water += by; else dike += by;
+      tell(k, by); show(); say(q('.kw-pegel__say p').textContent);
+    }));
+    tell('w', 1); draw(); show();
+    if (!calm) { const io = new IntersectionObserver(([e]) => { if (e.isIntersecting) { io.disconnect(); st.w = 1; draw(); show(); } }, { threshold: 0.4 }); io.observe(box); }
+  }
+
+  /* ---------- one letter: D holds the sea, T keeps the ducks ---------- */
+  const p4 = $$('.lx-story > p')[3];
+  if (p4) {
+    const d = el('div', 'kw-dt', `<svg viewBox="0 0 520 260" aria-hidden="true"><rect width="520" height="260" fill="#CFE5FD"/><path d="M60 66a13 13 0 0 1 0-26 20 20 0 0 1 38-2 15 15 0 0 1 5 28z" fill="#fff"/><path d="M0 200q130-22 260-8t260-6v74H0z" fill="#8BCBAA"/><g class="sea"><path d="M0 96q14-10 28 0t28 0 28 0 28 0 28 0 28 0 28 0 28 0v164H0z" fill="#3A6EA5"/><path d="M20 130h36M90 156h40M30 188h30" stroke="#6FA0D2" stroke-width="4" stroke-linecap="round"/><path d="M118 260L214 76q4-6 11-6h42q7 0 11 6l100 184z" fill="#5FB28A"/><path d="M222 73h50" stroke="#3E8F68" stroke-width="6" stroke-linecap="round"/><g transform="translate(224 39)"><path d="M10 22v10M17 23v9M29 23v9M35 22v10" stroke="#2D3142" stroke-width="3" stroke-linecap="round"/><path d="M8 22a8 8 0 0 1-1-14 9 9 0 0 1 13-5 10 10 0 0 1 14 1 9 9 0 0 1 6 14 8 8 0 0 1-8 6H12a7 7 0 0 1-4-2z" fill="#fff"/><path d="M38 8q9-3 11 4 1 7-5 9-7 0-8-7z" fill="#2D3142"/></g><path d="M418 172h60v42h-60z" fill="#fff"/><path d="M408 176l40-32 40 32z" fill="#B83F34"/><path d="M440 190h16v24h-16z" fill="#2D3142"/></g><g class="pond"><ellipse cx="260" cy="206" rx="168" ry="36" fill="#6DBB95"/><ellipse cx="260" cy="203" rx="154" ry="30" fill="#3A6EA5"/><path d="M170 198h40M300 214h46M236 186h26" stroke="#6FA0D2" stroke-width="4" stroke-linecap="round"/><path d="M108 206v-54M118 208v-40M98 206v-34" stroke="#3E8F68" stroke-width="4" stroke-linecap="round"/><path d="M108 156v-18M118 172v-14M98 176v-14" stroke="#7A4B2A" stroke-width="8" stroke-linecap="round"/><g class="duck" transform="translate(196 196)"><path d="M0 0q22 16 46-2 5-13-7-12-12 3-18-3 2-16-10-18-13 0-13 14z" fill="#fff"/><path d="M-2-20l-13 4 13 4z" fill="#FFC857"/><circle cx="6" cy="-25" r="2.400" fill="#2D3142"/></g><g class="duck" transform="translate(300 202) scale(.72)"><path d="M0 0q22 16 46-2 5-13-7-12-12 3-18-3 2-16-10-18-13 0-13 14z" fill="#FFE7AE"/><path d="M-2-20l-13 4 13 4z" fill="#F2935C"/><circle cx="6" cy="-25" r="2.400" fill="#2D3142"/></g><path d="M430 200v-44" stroke="#2D3142" stroke-width="6"/><circle cx="430" cy="130" r="36" fill="#5FB28A"/></g></svg><div class="kw-dt__w"><p lang="de"><b>D</b>eich</p><button type="button" aria-pressed="true">D</button><button type="button" aria-pressed="false">T</button><small></small></div>`);
+    d.dataset.ui = ''; const b = $('p b', d); const [bd, bt] = $$('button', d); const sea = $('.sea', d); const pond = $('.pond', d);
+    const put = (t, quick) => {
+      bd.setAttribute('aria-pressed', String(!t)); bt.setAttribute('aria-pressed', String(t)); $('small', d).textContent = t ? 'der Teich: a pond, holds ducks' : 'der Deich: a dike, holds back the sea';
+      const [on, off] = t ? [pond, sea] : [sea, pond];
+      if (quick || calm) { b.textContent = t ? 'T' : 'D'; on.style.opacity = 1; off.style.opacity = 0; return; }
+      gsap.timeline().to(b, { rotationX: 90, duration: 0.14 }).call(() => { b.textContent = t ? 'T' : 'D'; }).to(b, { rotationX: 0, duration: 0.3, ease: 'back.out(3)' })
+        .to(off, { y: 190, opacity: 0, duration: 0.38, ease: 'power2.in' }, 0).fromTo(on, { y: 190, opacity: 0 }, { y: 0, opacity: 1, duration: 0.6, ease: 'back.out(1.3)' }, 0.3);
+      if (t) gsap.fromTo($$('.duck path', d), { rotation: -5 }, { rotation: 5, transformOrigin: '50% 100%', duration: 0.5, yoyo: true, repeat: 5, ease: 'sine.inOut', clearProps: 'transform' });
+    };
+    bd.addEventListener('click', () => { put(false); say('der Deich'); }); bt.addEventListener('click', () => { put(true); say('der Teich'); });
+    bd.setAttribute('aria-label', 'Deich'); bt.setAttribute('aria-label', 'Teich'); put(false, true); p4.after(d);
+  }
+
+  /* ---------- on air ---------- */
+  const sim = $('a-exercise[data-sim]');
+  if (sim) { const a = el('div', 'kw-air', '<u></u><span lang="de">Live auf Sendung</span><svg viewBox="0 0 92 30" aria-hidden="true" stroke="#8EC5FC" stroke-width="4" stroke-linecap="round"><path d="M4 12v6M14 7v16M24 11v8M34 3v24M44 9v12M54 5v20M64 11v8M74 7v16M84 12v6"/></svg>'); a.dataset.ui = ''; sim.before(a);
+    if (!calm) sim.addEventListener('click', (e) => { if (e.target.closest('.lx-sim__opt')) gsap.fromTo($('svg', a), { scaleY: 0.3 }, { scaleY: 1, duration: 0.8, ease: 'elastic.out(1.4, .3)' }); }); }
+
+  /* ---------- weekly forecast ---------- */
+  const table = $('.lx-table');
+  if (table) {
+    const S = ['<path d="M7 16a4 4 0 0 1 0-8 6 6 0 0 1 11-1 4.500 4.500 0 0 1 1 9zM8 19v2M12 19v2M16 19v2"/>', '<path d="M3 9h11a2.500 2.500 0 1 0-2.500-2.500M3 14h16M3 19h9"/>', '<circle cx="12" cy="12" r="4"/><path d="M12 3v1M12 20v1M3 12h1M20 12h1M6 6l.7.7M17.300 17.300l.7.7M18 6l-.7.7M6.700 17.300l-.7.700"/>'];
+    const w = el('div', 'kw-week', `<div class="kw-week__d" lang="de" aria-hidden="true">${['Mo', 'Di', 'Mi', 'Do', 'Fr', 'Sa', 'So'].map((x, i) => `<span>${x}<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.400" stroke-linecap="round" stroke-linejoin="round">${S[i % 3]}</svg></span>`).join('')}</div>`);
+    w.firstChild.dataset.ui = ''; table.before(w); w.append(table);
+  }
+})();
 </script>
-</body></html>
+</body>
+</html>

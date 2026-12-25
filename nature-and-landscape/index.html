@@ -1,336 +1,777 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="ru">
 <head>
-<script src="conf.js"></script>
-<script src="../app-kit/shim.min.js"></script>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>Natur & Landschaft · B2–C1</title>
-<link href="../app-kit/fonts/818e0932c7.css" rel="stylesheet">
-<style>
-:root{--bg:#eef0e8;--paper:#f9faf4;--ink:#2a2e26;--soft:#5e6555;--line:#d7dccb;
---moss:#5a7d4f;--moss2:#436038;--stone:#7a7363;--stone2:#5b5547;--lake:#3d8298;--lake2:#2a6275;--terra:#c07a47;
---mossbg:#dde7d4;--stonebg:#e6e2d6;--lakebg:#d6e8ed;
---der:#3d8298;--die:#c07a47;--das:#5a7d4f;
---soft:#5e6555;}
-*{margin:0;padding:0;box-sizing:border-box}
-body{font-family:"Hanken Grotesk",sans-serif;color:var(--ink);line-height:1.55;-webkit-font-smoothing:antialiased;padding-bottom:40px;background:var(--bg);
-background-image:repeating-radial-gradient(circle at 30% 18%,transparent 0,transparent 26px,rgba(90,125,79,.07) 26px,rgba(90,125,79,.07) 27px),repeating-radial-gradient(circle at 78% 72%,transparent 0,transparent 30px,rgba(122,115,99,.06) 30px,rgba(122,115,99,.06) 31px)}
-.wrap{max-width:580px;margin:0 auto;padding:0 16px}
-nav{position:sticky;top:0;z-index:5;background:rgba(238,240,232,.95);backdrop-filter:blur(9px);margin:0 -16px;padding:11px 16px;display:flex;gap:7px;overflow-x:auto;scrollbar-width:none;border-bottom:2px solid var(--moss)}
-nav::-webkit-scrollbar{display:none}
-nav a{flex:0 0 auto;font-family:"Space Mono";font-size:12px;font-weight:700;text-decoration:none;color:var(--moss2);background:var(--paper);padding:6px 12px;border-radius:4px;white-space:nowrap;border:1px solid var(--line)}
-nav a:active{background:var(--moss);color:#fff}
-header{padding:30px 0 0}
-.map{background:var(--paper);border:2px solid var(--moss);border-radius:14px;padding:22px 20px;position:relative;overflow:hidden}
-.map::before{content:"";position:absolute;inset:0;background:repeating-radial-gradient(circle at 70% 30%,transparent 0,transparent 18px,rgba(90,125,79,.08) 18px,rgba(90,125,79,.08) 19px);pointer-events:none}
-.coord{position:relative;font-family:"Space Mono";font-size:10px;letter-spacing:.08em;color:var(--soft);display:flex;justify-content:space-between;margin-bottom:10px}
-.kick{position:relative;display:inline-flex;align-items:center;gap:7px;font-family:"Space Mono";font-size:11px;letter-spacing:.08em;text-transform:uppercase;font-weight:700;color:var(--terra);margin-bottom:8px}
-.kick svg{width:14px;height:14px}
-h1{position:relative;font-family:"Fraunces";font-weight:700;font-size:clamp(2.5rem,12vw,4rem);line-height:.96;letter-spacing:-.01em}
-h1 .a{color:var(--moss2)}h1 .b{color:var(--lake2)}
-.sub{position:relative;font-size:1.02rem;color:var(--soft);margin-top:8px;font-weight:500}
-.elev{position:relative;margin-top:16px;display:flex;gap:7px;flex-wrap:wrap}
-.elev span{display:inline-flex;align-items:center;gap:5px;font-family:"Space Mono";font-size:11px;font-weight:700;padding:5px 11px;border-radius:4px;background:var(--mossbg);color:var(--moss2)}
-.elev span svg{width:13px;height:13px}
-.tags{display:flex;flex-wrap:wrap;gap:6px;margin-top:18px}
-.tag{font-family:"Space Mono";font-size:11px;font-weight:700;padding:6px 11px;border-radius:4px;background:var(--paper);color:var(--soft);border:1px solid var(--line)}
-.tag.on{background:var(--moss);color:#fff;border-color:var(--moss)}
-.tag.t{background:var(--terra);color:#fff;border-color:var(--terra)}
-.intro{font-size:.97rem;color:var(--soft);margin:18px 0;background:var(--paper);border:2px solid var(--line);border-left:6px solid var(--terra);border-radius:10px;padding:14px 16px}
-.intro b{color:var(--ink)}
-.leg{display:flex;flex-wrap:wrap;gap:14px;margin:14px 0;padding:13px 16px;background:var(--paper);border:2px solid var(--line);border-radius:10px}
-.leg span{display:flex;align-items:center;gap:6px;font-size:.84rem;font-weight:700}
-.sw{width:13px;height:13px;border-radius:50%}
-.art{font-weight:800;font-family:"Space Mono"}.art.der{color:var(--der)}.art.die{color:var(--die)}.art.das{color:var(--das)}
-.sh{display:flex;align-items:center;gap:11px;margin:46px 0 6px}
-.sh .n{flex:0 0 auto;width:42px;height:42px;background:var(--moss);color:#fff;display:grid;place-items:center;font-family:"Fraunces";font-weight:700;font-size:1.3rem;clip-path:polygon(50% 0,100% 75%,0 75%);border-radius:0}
-.sh .nn{flex:0 0 auto;width:44px;height:44px;background:var(--moss);color:#fff;display:grid;place-items:center;font-family:"Fraunces";font-weight:700;font-size:1.3rem;border-radius:12px}
-.sh h2{font-family:"Fraunces";font-size:1.6rem;font-weight:700;letter-spacing:-.01em;line-height:1.02}
-.sh .ln{flex:1;height:2px;background:var(--moss);opacity:.35;border-radius:2px}
-.ssub{color:var(--soft);font-size:.9rem;margin-bottom:14px}
-.lvl{margin:24px 0 9px;font-family:"Space Mono";font-weight:700;font-size:.72rem;letter-spacing:.04em;text-transform:uppercase;color:#fff;background:var(--der);padding:6px 12px;border-radius:4px;display:inline-block}
-.lvl.l2{background:var(--terra)}.lvl.l3{background:var(--moss2)}
-.w{display:flex;gap:13px;align-items:flex-start;background:var(--paper);border:2px solid var(--line);border-radius:13px;padding:13px 15px;margin-bottom:8px}
-.w .ic{flex:0 0 46px;width:46px;height:46px;border-radius:12px;display:grid;place-items:center;background:var(--lakebg);color:var(--lake2)}
-.w.l2 .ic{background:#f1e0d0;color:var(--terra)}
-.w.l3 .ic{background:var(--mossbg);color:var(--moss2)}
-.w .ic svg{width:25px;height:25px}
-.w .t{font-size:1.09rem;font-weight:800;line-height:1.16}
-.w .tr{font-family:"Space Mono";font-size:.74rem;color:var(--lake2);font-weight:400;margin-top:3px}.w .tr::before{content:"["}.w .tr::after{content:"]"}
-.w.l2 .tr{color:var(--terra)}.w.l3 .tr{color:var(--moss2)}
-.w .ru{font-size:.93rem;font-weight:700;margin-top:1px}
-.w .ex{font-size:.86rem;color:var(--soft);font-style:italic;margin-top:5px}
-.p{background:var(--paper);border:2px solid var(--line);border-radius:11px;padding:12px 15px;margin-bottom:7px;border-left:6px solid var(--terra)}
-.p .de{font-weight:800;font-size:1.01rem}
-.p .tr{font-family:"Space Mono";font-size:.73rem;color:var(--terra);font-weight:400;margin-top:2px}
-.p .ru{font-size:.87rem;color:var(--soft);margin-top:1px}
-.booster{background:var(--moss2);color:#e3ecdd;border-radius:14px;padding:22px 18px;margin-top:6px}
-.booster .bh{font-family:"Fraunces";font-weight:700;font-size:1.1rem;color:#e8c4a0;margin:24px 0 12px;display:flex;align-items:center;gap:9px}
-.booster .bh:first-child{margin-top:0}
-.booster .bh svg{width:19px;height:19px}
-.booster .bh.lk{color:#9fcdd9}.booster .bh.te{color:#eab48f}
-.red{background:rgba(255,255,255,.08);border-left:3px solid #e8c4a0;padding:10px 13px;margin-bottom:7px;border-radius:0 8px 8px 0}
-.red .de{font-weight:600;font-size:.98rem;color:#fff}
-.red .ru{font-size:.85rem;color:#bccfb5;margin-top:1px}
-.gram{background:var(--paper);color:var(--ink);padding:15px 16px;border-radius:11px}
-.gram p{font-size:.91rem;line-height:1.58;margin-bottom:6px}
-.gram .ex{font-family:"Space Mono";font-size:.83rem;background:var(--lakebg);padding:9px 12px;margin:7px 0;border-radius:8px;line-height:1.5}
-.gram b{color:var(--lake2)}.gram .o{color:var(--terra);font-weight:700}.gram u{color:var(--terra);text-decoration:none;font-weight:700}
-.wb{display:grid;gap:7px;margin-top:4px}
-.wbi{background:var(--paper);color:var(--ink);padding:11px 14px;border-radius:11px;border:2px solid var(--line)}
-.wbi .root{font-family:"Fraunces";font-weight:700;font-size:.98rem;color:var(--moss2)}
-.wbi .deriv{font-size:.86rem;color:var(--soft);margin-top:3px;line-height:1.55}
-.wbi .deriv b{color:var(--ink);font-weight:700}
-.pair{display:flex;align-items:center;gap:8px;padding:9px 0;border-bottom:1px solid rgba(255,255,255,.14);font-size:.93rem}
-.pair .l,.pair .r{font-weight:600;color:#fff}
-.pair .sym{font-family:"Space Mono";font-weight:700;color:#e8c4a0;width:18px;text-align:center;flex:0 0 18px}
-.pair .pru{margin-left:auto;font-size:.79rem;color:#bccfb5;text-align:right}
-.chat{background:var(--paper);border:2px solid var(--line);border-radius:14px;overflow:hidden}
-.chat .top{background:var(--moss);color:#fff;padding:15px;font-family:"Fraunces";font-weight:700;text-align:center;font-size:1.1rem}
-.chat .body{padding:15px}
-.msg{max-width:85%;margin-bottom:9px;padding:11px 14px;font-size:.92rem;line-height:1.45;border-radius:13px}
-.msg.l{background:var(--lakebg);border-bottom-left-radius:3px}
-.msg.r{background:var(--moss);color:#fff;margin-left:auto;border-bottom-right-radius:3px}
-.msg b{font-weight:800;text-decoration:underline;text-underline-offset:2px}
-.msg .who{display:block;font-family:"Space Mono";font-size:.64rem;text-transform:uppercase;letter-spacing:.04em;opacity:.7;font-weight:700;margin-bottom:2px}
-.read{background:var(--paper);border:2px solid var(--line);border-top:6px solid var(--terra);border-radius:14px;padding:20px 18px}
-.read h3{font-family:"Fraunces";font-weight:700;font-size:1.5rem;margin-bottom:10px;color:var(--moss2)}
-.read p{font-size:1rem;line-height:1.76}.read b{font-weight:700;color:var(--lake2)}
-.read .ru{margin-top:14px;padding-top:13px;border-top:2px dashed var(--line);font-size:.92rem;color:var(--soft);line-height:1.62}
-.read .ru b{color:var(--soft);font-weight:700}
-.tgl{margin-top:13px;background:var(--moss);color:#fff;border:none;padding:11px 24px;border-radius:8px;font-family:"Space Mono";font-weight:700;cursor:pointer}
-.quiz{background:var(--paper);border:2px solid var(--line);border-radius:14px;padding:20px 18px}
-.qp{height:8px;background:var(--line);border-radius:999px;overflow:hidden;margin-bottom:16px}.qp i{display:block;height:100%;background:linear-gradient(90deg,var(--lake),var(--moss),var(--terra));width:0;transition:.4s}
-.qt{font-family:"Fraunces";font-size:1.3rem;font-weight:700;margin-bottom:13px;line-height:1.22;color:var(--moss2)}
-.opt{display:block;width:100%;text-align:left;background:var(--bg);border:2px solid var(--line);padding:12px 15px;margin-bottom:8px;border-radius:11px;font-family:inherit;font-size:.95rem;font-weight:700;color:var(--ink);cursor:pointer}
-.opt.ok{background:var(--mossbg);border-color:var(--moss);color:var(--moss2)}
-.opt.no{background:#f1e0d0;border-color:var(--terra);color:var(--terra)}
-.exp{font-size:.86rem;color:var(--soft);margin-top:2px;padding:12px 14px;background:var(--stonebg);border-radius:8px;display:none}.exp.show{display:block}
-.qf{display:flex;justify-content:space-between;align-items:center;margin-top:13px;gap:10px}.qs{font-family:"Space Mono";font-weight:700;font-size:.95rem;color:var(--terra)}
-.qn{background:var(--moss);color:#fff;border:none;padding:11px 24px;border-radius:8px;font-family:"Space Mono";font-weight:700;cursor:pointer}.qn:disabled{opacity:.3}
-.qr{text-align:center;padding:14px}.qr .big{font-family:"Fraunces";font-size:2.9rem;font-weight:700;color:var(--moss2)}
-footer{margin-top:46px;padding:18px 0;text-align:center;font-family:"Space Mono";font-weight:400;font-size:.8rem;color:var(--soft);border-top:2px solid var(--moss)}
-</style><style>[data-cut]{display:none!important}footer{display:none!important}img.fe{display:inline-block;width:1em;height:1em;vertical-align:-.12em}html,body{overflow-x:clip}h1,h2,h3{overflow-wrap:anywhere}h3.truncate{white-space:normal;overflow:visible;text-overflow:clip}@media (max-width:640px){.flex>.flex-1{min-width:0}}@media (max-width:480px){.w-max:has(>button){width:auto;max-width:100%;flex-wrap:wrap}.flex:has(>input):has(>button){flex-wrap:wrap}.flex:has(>input):has(>button)>input{min-width:0;max-width:100%}}@media (max-width:360px){body{-webkit-hyphens:auto;hyphens:auto;hyphenate-limit-chars:11 4 4}:is(nav,header) :is(button,a):not(:has(svg)){font-size:12px;padding-inline:8px}}:lang(de){-webkit-hyphens:auto;hyphens:auto;hyphenate-limit-chars:12 4 4}@media (max-width:640px){:is(nav,header):is(.sticky,.fixed) :is(.text-xl,.text-lg,.text-2xl).font-bold{font-size:1rem;line-height:1.2;white-space:nowrap}:is(nav,header):is(.sticky,.fixed) .tracking-widest{display:none}}@media (max-width:640px){nav{flex-wrap:wrap;overflow-x:visible!important}}@media (max-width:360px){:has(>.pru){flex-wrap:wrap}.pru{min-width:0;overflow-wrap:break-word;hyphens:auto}}</style>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light">
+<meta name="lesson:topic" content="l-207">
+<meta name="lesson:version" content="1">
+<meta name="lesson:lesson" content="1">
+<title>Natur und Landschaft · Stellas B1</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="../kit/v1/kit.css">
+<link rel="stylesheet" href="../kit/v1/lexicon.css">
+<link rel="stylesheet" href="../kit/v1/lexicon-fonts.css">
+<link rel="stylesheet" href="media/design.css">
 </head>
-<body>
-<svg width="0" height="0" style="position:absolute"><defs>
-<symbol id="ic-mountain" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"><path d="M3 20l6-12 4 7 2-3 6 8H3ZM9 8l2 3"/></g></symbol>
-<symbol id="ic-tree" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"><path d="M12 3l5 7h-3l4 6H6l4-6H7l5-7ZM12 16v5"/></g></symbol>
-<symbol id="ic-forest" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"><path d="M8 3l3 5H9l2.5 4H6l3-4H7l1-5ZM16 7l2.5 4H17l2 3h-5l2-3h-1.5L16 7ZM8 16v5M16 14v7"/></g></symbol>
-<symbol id="ic-river" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="M4 4c2 3-2 5 0 8s-2 5 0 8M12 4c2 3-2 5 0 8s-2 5 0 8M20 4c2 3-2 5 0 8s-2 5 0 8"/></g></symbol>
-<symbol id="ic-lake" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"><ellipse cx="12" cy="14" rx="9" ry="5"/><path d="M7 10l2-3M15 9l2-3"/></g></symbol>
-<symbol id="ic-sea" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="M3 9c2 0 2 1.5 4.5 1.5S10 9 12 9s2 1.5 4.5 1.5S19 9 21 9M3 14c2 0 2 1.5 4.5 1.5S10 14 12 14s2 1.5 4.5 1.5S19 14 21 14M3 19c2 0 2 1.5 4.5 1.5S10 19 12 19s2 1.5 4.5 1.5S19 19 21 19"/></g></symbol>
-<symbol id="ic-field" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3 20h18M5 20v-6M9 20v-8M13 20v-6M17 20v-8M5 14c0-2 1-3 1-3M13 14c0-2 1-3 1-3"/></g></symbol>
-<symbol id="ic-valley" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"><path d="M3 5l5 10 4-5 4 5 5-10M3 20h18"/></g></symbol>
-<symbol id="ic-sun" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2M5 5l1.5 1.5M17.5 17.5L19 19M19 5l-1.5 1.5M6.5 17.5L5 19"/></g></symbol>
-<symbol id="ic-flower" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"><circle cx="12" cy="9" r="2"/><path d="M12 7c0-2-2-3-2-3s-1 2 0 3M12 7c0-2 2-3 2-3s1 2 0 3M10 9c-2 0-3-2-3-2s2-1 3 0M14 9c2 0 3-2 3-2s-2-1-3 0M12 11v10"/></g></symbol>
-<symbol id="ic-rock" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"><path d="M5 20l3-9 5-2 6 5-2 6H5ZM8 11l5 3M13 9l6 5"/></g></symbol>
-<symbol id="ic-path" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M6 21c0-4 3-4 3-8s-3-4-3-8M14 3c2 2 4 2 4 6s-3 5-3 8 2 3 2 4"/></g></symbol>
-<symbol id="ic-island" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3 19h18M7 19c0-3 2-5 5-5s5 2 5 5M12 14V8M12 8c-2 0-3-2-3-2M12 8c2 0 3-2 3-2"/></g></symbol>
-<symbol id="ic-cave" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"><path d="M3 20a9 9 0 0 1 18 0M9 20c0-2 1-3 3-3s3 1 3 3"/></g></symbol>
-<symbol id="ic-coast" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3 14l5-2 4 1 4-3 5 2M3 18c2 0 2 1 4.5 1S10 18 12 18s2 1 4.5 1S19 18 21 18"/></g></symbol>
-<symbol id="ic-bird" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="M3 8c3 0 5 2 9 2s6-4 9-4c-2 5-5 9-9 9S5 12 3 8Z"/></g></symbol>
-<symbol id="ic-globe" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 3 2.5 15 0 18M12 3c-2.5 3-2.5 15 0 18"/></g></symbol>
-<symbol id="ic-leaf" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 21c0-9 5-14 14-14 0 9-5 14-14 14ZM5 21c2-6 5-9 10-11"/></g></symbol>
-<symbol id="ic-shield" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"><path d="M12 3l8 3v6c0 5-4 8-8 9-4-1-8-4-8-9V6l8-3Z"/><path d="M9 12l2 2 4-4"/></g></symbol>
-<symbol id="ic-view" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"><path d="M2 12s4-7 10-7 10 7 10 7-4 7-10 7-10-7-10-7Z"/><circle cx="12" cy="12" r="3"/></g></symbol>
-<symbol id="ic-stack" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"><path d="M12 3l9 5-9 5-9-5 9-5ZM3 13l9 5 9-5M3 17l9 5 9-5"/></g></symbol>
-<symbol id="ic-doc" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"><path d="M6 3h8l4 4v14H6V3ZM14 3v4h4"/></g></symbol>
-<symbol id="ic-swap" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 8h13l-3-3M20 16H7l3 3"/></g></symbol>
-<symbol id="ic-talk" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"><path d="M4 5h16v11H8l-4 4V5Z"/><path d="M8 9h8M8 12h5"/></g></symbol>
-<symbol id="ic-clock" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></g></symbol>
-</defs></svg>
-
-<div class="wrap">
-<nav><a href="#w">Wörter</a><a href="#s">Sätze</a><a href="#c">Chat</a><a href="#t">Text</a><a href="#b">Prüfung</a><a href="#q">Quiz</a></nav>
-<header>
-<div class="map">
-<div class="coord"><span>47°25′N</span><span>BLATT 22</span><span>11°50′O</span></div>
-<span class="kick"><svg><use href="#ic-mountain"/></svg>Wortschatz · Thema 22</span>
-<h1><span class="a">Natur</span> &amp;<br><span class="b">Landschaft</span></h1>
-<div class="sub">Природа и ландшафт – горы, реки, леса, побережья</div>
-<div class="elev"><span><svg><use href="#ic-mountain"/></svg>Gebirge</span><span><svg><use href="#ic-river"/></svg>Gewässer</span><span><svg><use href="#ic-forest"/></svg>Wald</span></div>
-</div>
-<div class="tags"><span class="tag on">B1</span><span class="tag on">B2</span><span class="tag on">C1</span><span class="tag">45 Wörter</span><span class="tag">22 Wendungen</span><span class="tag t">+ Prüfung</span></div>
+<body class="lx" data-city="koeln" data-type="lexik" data-design="l-207">
+<!-- Собрано pnpm build l-207. Руками не править: содержание в lessons/l-207/lesson.json, оформление в media/. -->
+<header class="lx-app">
+  <span class="lx-app__logo"><span class="lx-app__ico"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="m5 8 6 6" /> <path d="m4 14 6-6 2-3" /> <path d="M2 5h12" /> <path d="M7 2h1" /> <path d="m22 22-5-10-5 10" /> <path d="M14 18h6" /> </svg></span></span>
+  <div class="lx-app__t"><b>Stellas · B1</b><small lang="de">Natur und Landschaft</small></div>
+  
+  <div class="lx-app__prog" title="Пройдено разделов урока"><svg class="lx-ring lx-app__ring" viewBox="0 0 36 36" aria-hidden="true"><circle class="lx-ring__bg" cx="18" cy="18" r="15.9155"/><circle class="lx-ring__fg" cx="18" cy="18" r="15.9155" pathLength="100" stroke-dasharray="0 100"/><text x="18" y="21" text-anchor="middle">0%</text></svg></div>
 </header>
-<p class="intro">Природа и ландшафт – благодатная тема для описаний и рассказа о путешествиях. <b>45 слов + 22 выражения</b>, диалог, текст с переводом и расширенный <b>Prüfungs-Booster</b>: Redemittel, словообразование, коллокации, пары и грамматика (местные предлоги и Wechselpräpositionen).</p>
-<div class="leg"><span><i class="sw" style="background:var(--der)"></i><span class="art der">der</span></span><span><i class="sw" style="background:var(--die)"></i><span class="art die">die</span></span><span><i class="sw" style="background:var(--das)"></i><span class="art das">das</span></span></div>
+<main>
+  <section data-section="intro" data-words="40" class="lx-hero">
+      <div class="lx-scene" aria-hidden="true" data-ui><svg class="nl-land" viewBox="0 0 1600 720" preserveAspectRatio="xMidYMid slice" focusable="false"><rect width="1600" height="720" fill="#7E9CB6"/><path d="M-20 93.6L20 93.7L60 94.7L100 95.7L140 96.1L180 96.1L220 96L260 95.9L300 93.8L340 90.2L380 87.6L420 86.9L460 85.9L500 85.2L540 84.3L580 83.4L620 83.4L660 84L700 85L740 86.7L780 87.2L820 87.2L860 87.5L900 86.6L940 85.3L980 85.4L1020 85.1L1060 84.7L1100 85.3L1140 85.7L1180 84.8L1220 84.2L1260 84.5L1300 84.8L1340 85.7L1380 87.4L1420 88.9L1460 90.9L1500 93.6L1540 96L1580 98.5L1620 99.7V1040H-20z" fill="#9BB1C1"/><path d="M-20 171.4L20 171.8L60 173.6L100 173.9L140 171.9L180 169.5L220 168L260 167L300 165.5L340 164L380 162.9L420 161.8L460 161.3L500 162.9L540 165.5L580 167.4L620 169.1L660 170.6L700 171.3L740 172L780 172.3L820 172.1L860 171.6L900 170.2L940 168.5L980 167.4L1020 166.2L1060 165.2L1100 165.1L1140 164.9L1180 163.9L1220 163.1L1260 163.3L1300 163.6L1340 165.2L1380 168L1420 170.6L1460 173.5L1500 177.2L1540 179.8L1580 181.6L1620 182.9V1040H-20z" fill="#BFC6C6"/><path d="M-20 237.7L20 237.6L60 238.3L100 238.3L140 238L180 238L220 237.8L260 238.4L300 239.6L340 239.5L380 239.4L420 239.8L460 240.2L500 240.7L540 242.2L580 242.7L620 241.2L660 238.7L700 237.9L740 238.1L780 237.3L820 236.3L860 236.6L900 238.4L940 240.3L980 241.8L1020 242.5L1060 243.5L1100 245.2L1140 246.8L1180 247.4L1220 247.5L1260 246.3L1300 243.3L1340 240.3L1380 238.7L1420 237.9L1460 237.1L1500 236.5L1540 236.7L1580 237.7L1620 237.6V1040H-20z" fill="#E2D0B2"/><path d="M-20 301.4L20 301.8L60 304.1L100 304.9L140 303.5L180 301.7L220 299.9L260 297.8L300 296.2L340 294.3L380 292.9L420 293.7L460 295.4L500 295.5L540 294.6L580 294.8L620 296.8L660 298.2L700 298.4L740 298.7L780 298.4L820 297L860 296.1L900 297.7L940 299.7L980 299.8L1020 299.1L1060 299.4L1100 301.1L1140 302.6L1180 301.6L1220 299.6L1260 300.6L1300 304.1L1340 306L1380 305.7L1420 304.6L1460 303.3L1500 301.5L1540 300.6L1580 300.7L1620 300.4V1040H-20z" fill="#F6DDA6"/><g class="nl-sun"><circle cx="1345" cy="300" r="84" fill="#FBE8BB"/><circle cx="1345" cy="300" r="50" fill="#FFF7DF"/></g><g class="nl-cloud" fill="#F4E6CC"><path transform="translate(380 150) scale(1)" d="M0 0c18-14 44-12 56-4 22-20 66-18 80 2 24-6 50 2 58 12 6 10-190 12-206 2-6-4 2-10 12-12z"/><path transform="translate(840 92) scale(0.8)" d="M0 0c18-14 44-12 56-4 22-20 66-18 80 2 24-6 50 2 58 12 6 10-190 12-206 2-6-4 2-10 12-12z"/><path transform="translate(1480 140) scale(0.9)" d="M0 0c18-14 44-12 56-4 22-20 66-18 80 2 24-6 50 2 58 12 6 10-190 12-206 2-6-4 2-10 12-12z"/></g><path class="nl-birds" d="M930 170q9-9 16 0q8-9 17 0M975 190q7-7 12 0q6-7 13 0M905 200q6-6 10 0q5-6 11 0" fill="none" stroke="#3E4F5E" stroke-width="3" stroke-linecap="round"/><g class="nl-l" data-d=".12"><path d="M-20 287.2L-11 282.1L-2 274L7 267.7L16 264.9L25 262.3L34 258.4L43 254.4L52 254.9L61 255.6L70 255.6L79 257.4L88 260.2L97 263.1L106 266.1L115 268.3L124 271.2L133 275.6L142 279.5L151 284L160 293.1L169 302.1L178 305.4L187 306.1L196 307.1L205 307.8L214 307.6L223 306.1L232 305.2L241 305.6L250 305.8L259 303.5L268 301.7L277 299.4L286 294.8L295 288L304 279.4L313 270.1L322 263.5L331 260.9L340 259.4L349 254.6L358 252.8L367 263.4L376 269.9L385 267.6L394 260.7L403 255L412 253.7L421 254.9L430 254.8L439 253.4L448 251.1L457 248.5L466 246.9L475 245.4L484 242.4L493 238L502 231.8L511 233.2L520 242.8L529 250.1L538 254.7L547 259.6L556 264.3L565 269.6L574 276.4L583 284L592 287.8L601 288.6L610 290.4L619 291.9L628 292.8L637 290.4L646 285.2L655 281.2L664 276.7L673 269.6L682 262L691 256.3L700 251.9L709 248.6L718 246.7L727 247.7L736 252.2L745 257.9L754 259.3L763 255.6L772 250.2L781 247.9L790 247.4L799 245.1L808 240.3L817 234.2L826 240.1L835 248.7L844 252.2L853 252.1L862 251L871 251L880 253.2L889 256.5L898 257.8L907 256.6L916 254.8L925 254.3L934 254.7L943 251.6L952 245.9L961 238.1L970 228.6L979 232.4L988 241.3L997 251.7L1006 257.8L1015 259.7L1024 260.3L1033 261.8L1042 262.7L1051 261.7L1060 260.4L1069 260.4L1078 260.7L1087 261.4L1096 267.2L1105 277.7L1114 287.6L1123 295.8L1132 301.3L1141 303.1L1150 301.7L1159 300.8L1168 300.6L1177 297.6L1186 289.6L1195 276.9L1204 263.6L1213 256L1222 254.9L1231 257.3L1240 259.7L1249 263.2L1258 269.6L1267 278L1276 289.8L1285 303.4L1294 318.8L1303 340.7L1312 377.3L1321 414.1L1330 448.7L1339 479.3L1348 505.8L1357 531.1L1366 556.3L1375 579.9L1384 600.5L1393 617.1L1402 629.4L1411 637.2L1420 640L1429 640L1438 640L1447 640L1456 640L1465 640L1474 640L1483 640L1492 640L1501 640L1510 640L1519 640L1528 640L1537 640L1546 640L1555 640L1564 640L1573 640L1582 640L1591 640L1600 640L1609 640L1618 640V1040H-20z" fill="#AAB7C3"/></g><g class="nl-l" data-d=".2"><path d="M-20 349.6L-11 355.1L-2 359.9L7 361.2L16 360L25 357.6L34 353.6L43 349.3L52 343.3L61 334.3L70 322.5L79 312.1L88 307.9L97 309.1L106 311.7L115 312.3L124 312.2L133 313.4L142 313.1L151 312.2L160 313.8L169 319.2L178 325.3L187 329.6L196 331.8L205 334.8L214 338.4L223 343.1L232 347.7L241 350.9L250 352.8L259 353.9L268 354.6L277 353.5L286 350.1L295 344.5L304 339.2L313 336.1L322 333.4L331 327.7L340 325.7L349 337.1L358 346.7L367 351.1L376 351.7L385 353L394 354L403 351.8L412 344.7L421 335.5L430 328L439 325.5L448 328.1L457 332.4L466 336.2L475 339L484 340.5L493 340.6L502 339.4L511 336.8L520 332.1L529 328.3L538 333.4L547 338.1L556 340L565 337.9L574 334.1L583 331.8L592 332.9L601 335.1L610 336.6L619 336.6L628 336.6L637 338.5L646 341.2L655 343.1L664 343.2L673 344.3L682 347.2L691 350.4L700 353L709 355.2L718 356.9L727 357.8L736 355.7L745 349.8L754 341.1L763 330L772 331.1L781 340.2L790 349.1L799 354.9L808 356.4L817 355.9L826 354.2L835 351.2L844 347L853 343.4L862 342.4L871 344.5L880 346L889 345.7L898 344.6L907 345.3L916 349.3L925 354L934 357L943 358.4L952 360.7L961 364.7L970 369.5L979 374.6L988 378.7L997 382.1L1006 385.4L1015 390.3L1024 398L1033 405.4L1042 408.4L1051 406.4L1060 402.3L1069 399.1L1078 395.7L1087 391.8L1096 387.6L1105 385.1L1114 384.1L1123 383.1L1132 379.6L1141 373.8L1150 367.5L1159 361.6L1168 356.4L1177 352.3L1186 348.7L1195 344.2L1204 336.9L1213 327.5L1222 319.9L1231 315.2L1240 316L1249 322.3L1258 332.3L1267 343L1276 352.9L1285 363.6L1294 376.8L1303 393.2L1312 412.3L1321 433.7L1330 456.1L1339 476.8L1348 494.9L1357 511.2L1366 526.2L1375 542.1L1384 556.6L1393 567.6L1402 576.4L1411 582.7L1420 586.1L1429 587.4L1438 587L1447 586.6L1456 587.3L1465 588.2L1474 589.3L1483 589.3L1492 591L1501 596.6L1510 605L1519 612.5L1528 614.8L1537 611.4L1546 606.2L1555 603L1564 604.2L1573 607.7L1582 611.7L1591 613.7L1600 612.7L1609 611.1L1618 611.5V1040H-20z" fill="#8C9FB1"/></g><g class="nl-l" data-d=".3"><path d="M640 744.7L648 730.2L656 719.2L664 705.4L672 686.2L680 667.1L688 655.3L696 647.2L704 633.2L712 616L720 605.3L728 591L736 585.5L744 575.1L752 556.9L760 535.4L768 524.2L776 512.8L784 499.2L792 486.9L800 469.1L808 455L816 442L824 432.2L832 422L840 415.5L848 405.1L856 395.6L864 387.1L872 377.4L880 370.1L888 361.5L896 357L904 343.7L912 326.2L920 310.4L928 300.3L936 290.6L944 285L952 291.3L960 298.1L968 294.6L976 290.6L984 286.1L992 277.7L1000 278.8L1008 267.8L1016 266.4L1024 265.5L1032 262.4L1040 259.9L1048 256.4L1056 252.6L1064 248.7L1072 241.6L1080 234.4L1088 227.7L1096 230.6L1104 235.3L1112 239.6L1120 244.2L1128 248.5L1136 249.2L1144 253.7L1152 258.4L1160 264.4L1168 268.5L1176 274.5L1184 280.2L1192 282.6L1200 288.5L1208 292.3L1216 292.3L1224 293.9L1232 299L1240 299.7L1248 309L1256 317.1L1264 322.7L1272 331.2L1280 343.8L1288 356.6L1296 369.5L1304 368.6L1312 373.1L1320 375.9L1328 392.8L1336 408.2L1344 423.1L1352 437.8L1360 449.1L1368 454.1L1376 463.7L1384 475.2L1392 494.2L1400 515.8L1408 533.1L1416 543.8L1424 554.8L1432 569.3L1440 579.2L1448 593.3L1456 604.4L1464 615.3L1472 628L1480 639.5L1488 647.7L1496 653.6V1040H640z" fill="#6A8096"/><path d="M1090 226L1084.7 238L1084.3 252L1089.2 266L1099.5 280L1105.3 294L1102.1 308L1105.3 322L1101.2 336L1107.2 350L1106.3 364L1093.7 378L1093.9 392L1101.8 406L1111 420L1111.4 434L1103.6 448L1102.1 462L1100.9 476L1105.9 490L1111.3 504L1118.8 518L1123.2 532L1126.7 546V900L1500 656.2L1492 651.3L1484 644L1476 633.6L1468 621.7L1460 609.7L1452 600L1444 585.1L1436 573.7L1428 563.1L1420 547.1L1412 539.4L1404 524.9L1396 506.1L1388 483.2L1380 469L1372 459.3L1364 450.3L1356 444.5L1348 430.8L1340 413.8L1332 401.5L1324 383.6L1316 375.6L1308 370L1300 369.2L1292 366L1284 348.7L1276 338L1268 327.2L1260 319.4L1252 315.4L1244 303.4L1236 300L1228 298.7L1220 290.9L1212 292.9L1204 291.6L1196 283.9L1188 282.2L1180 277.5L1172 271.4L1164 266.6L1156 262L1148 254.7L1140 251.6L1132 247.9L1124 245.9L1116 242.1L1108 237.2L1100 233.1L1092 227.7z" fill="#546A81"/><path d="M1026 263.8L1034 262.2L1042 259.1L1050 255.6L1058 251.6L1066 247L1074 239.8L1082 232.6L1090 226L1098 231.9L1106 236.2L1114 240.8L1122 244.8L1130 248.3L1138 250.4L1146 253.8L1148 261.6L1137 265.3L1126 255.5L1115 264.6L1104 244.6L1093 259.4L1082 242.2L1071 267.9L1060 259.3L1049 273.6L1038 267.7L1027 272.8z" fill="#F7F1E4"/><path d="M1090 229v-34M1081 204h18" stroke="#2B2A24" stroke-width="4" stroke-linecap="round"/></g><g class="nl-sea"><path d="M1330 470H1620V1040H1330z" fill="#6F9DB4"/><path d="M1330 470H1620v14H1330z" fill="#8FB6C6"/><g class="nl-wave" fill="none" stroke="#D8E8EA" stroke-width="3" stroke-linecap="round"><path d="M1440 505h34M1520 498h46M1492 524h60M1400 535h30M1580 520h30M1450 552h44M1540 548h40"/></g>
+<g class="nl-boat"><path d="M1512 478h38l-7 12h-24z" fill="#2B2A24"/><path d="M1530 474V440l18 30z" fill="#F7F5F0"/><path d="M1527 474V448l-13 24z" fill="#FFCB05"/></g></g><g class="nl-l" data-d=".45"><path d="M-20 495.5L-11 496.2L-2 496.5L7 496.4L16 496.2L25 495.9L34 495.5L43 495.3L52 495.5L61 496.1L70 497.1L79 498L88 498.8L97 499.6L106 500.5L115 501.5L124 502.2L133 502.7L142 502.9L151 503L160 503.1L169 502.8L178 501.9L187 499.8L196 497.1L205 494.6L214 493.3L223 493.1L232 493.6L241 493.9L250 493.6L259 493L268 492.4L277 492.3L286 493.1L295 494.2L304 495.1L313 495.1L322 494L331 492.6L340 491.5L349 491.2L358 491.9L367 493.1L376 494.1L385 494.3L394 494L403 493.5L412 493.1L421 493.3L430 494.1L439 495.1L448 496.5L457 498.3L466 500.6L475 502.9L484 504.7L493 505.9L502 506.5L511 506.6L520 506.3L529 505.6L538 504.2L547 502.6L556 501.5L565 501L574 501.3L583 502.1L592 503.1L601 503.9L610 504.5L619 504.9L628 505.6L637 506.2L646 506.6L655 506.4L664 505.5L673 504.2L682 502.8L691 501.7L700 501.3L709 501.4L718 501.5L727 501.3L736 501L745 500.9L754 500.9L763 501.3L772 501.5L781 501.6L790 501.7L799 501.9L808 502.3L817 502.6L826 502.6L835 502L844 501.3L853 500.5L862 499.5L871 498.7L880 498.6L889 498.9L898 499.1L907 498.6L916 497.2L925 495.7L934 494.7L943 495.6L952 496.8L961 497.7L970 498.8L979 500.1L988 501.6L997 503L1006 504.2L1015 506L1024 508.2L1033 510.1L1042 511.3L1051 511.7L1060 511.6L1069 511.5L1078 511.8L1087 511.9L1096 511.7L1105 510.9L1114 509.4L1123 507.4L1132 505.1L1141 502.9L1150 500.8L1159 498.2L1168 495.1L1177 492L1186 489.9L1195 488.6L1204 487.4L1213 485.8L1222 484.2L1231 482.9L1240 482.2L1249 483L1258 484.8L1267 487L1276 490L1285 493.9L1294 498.7L1303 503.8L1312 509.1L1321 514.4L1330 519.5L1339 524.5L1348 529.4L1357 534.4L1366 539.3L1375 544.3L1384 549.2L1393 554.2L1402 559.1L1411 564.1L1420 569L1429 574L1438 578.9L1447 583.9L1456 588.8L1465 593.8L1474 598.7L1483 603.7L1492 608.6L1501 613.6L1510 618.5L1519 623.5L1528 628.4L1537 633.4L1546 638.3L1555 643.3L1564 648.2L1573 653.2L1582 658.1L1591 663.1L1600 668L1609 673L1618 677.9L1627 682.9L1636 687.8V1040H-20z" fill="#5B7F72"/></g><g class="nl-l" data-d=".6"><path transform="translate(471.9 516.6) scale(1.5588771609356629)" d="M0-40L-9-24h5L-13-9h6L-16 4H-2v7h4V4h14L7-9h6L4-24h5z" fill="#3D6355"/><path transform="translate(481.4 515.3) scale(1.6676538545871153)" d="M0-40L-9-24h5L-13-9h6L-16 4H-2v7h4V4h14L7-9h6L4-24h5z" fill="#2F5148"/><path transform="translate(494.7 513.4) scale(1.2243256403831766)" d="M0-40L-9-24h5L-13-9h6L-16 4H-2v7h4V4h14L7-9h6L4-24h5z" fill="#2F5148"/><path transform="translate(502.5 513.1) scale(1.0987203759374098)" d="M0-40L-9-24h5L-13-9h6L-16 4H-2v7h4V4h14L7-9h6L4-24h5z" fill="#3D6355"/><path transform="translate(508.4 512.9) scale(1.6821360125904903)" d="M0-40L-9-24h5L-13-9h6L-16 4H-2v7h4V4h14L7-9h6L4-24h5z" fill="#2F5148"/><path transform="translate(518 512.1) scale(1.0454638025024905)" d="M0-40L-9-24h5L-13-9h6L-16 4H-2v7h4V4h14L7-9h6L4-24h5z" fill="#2F5148"/><path transform="translate(531 510.3) scale(1.4797837347490712)" d="M0-40L-9-24h5L-13-9h6L-16 4H-2v7h4V4h14L7-9h6L4-24h5z" fill="#3D6355"/><path transform="translate(537.7 510) scale(1.6607041730778294)" d="M0-40L-9-24h5L-13-9h6L-16 4H-2v7h4V4h14L7-9h6L4-24h5z" fill="#2F5148"/><path transform="translate(549.8 509.9) scale(1.248909074231051)" d="M0-40L-9-24h5L-13-9h6L-16 4H-2v7h4V4h14L7-9h6L4-24h5z" fill="#2F5148"/><path transform="translate(562.5 507.4) scale(0.9707238219911233)" d="M0-40L-9-24h5L-13-9h6L-16 4H-2v7h4V4h14L7-9h6L4-24h5z" fill="#3D6355"/><path transform="translate(572.8 507) scale(1.2202646183548496)" d="M0-40L-9-24h5L-13-9h6L-16 4H-2v7h4V4h14L7-9h6L4-24h5z" fill="#2F5148"/><path transform="translate(580.5 508.3) scale(1.4451465294929222)" d="M0-40L-9-24h5L-13-9h6L-16 4H-2v7h4V4h14L7-9h6L4-24h5z" fill="#2F5148"/><path transform="translate(588.8 509.6) scale(1.3270416904008016)" d="M0-40L-9-24h5L-13-9h6L-16 4H-2v7h4V4h14L7-9h6L4-24h5z" fill="#3D6355"/><path transform="translate(601.3 509.7) scale(1.3028518283972517)" d="M0-40L-9-24h5L-13-9h6L-16 4H-2v7h4V4h14L7-9h6L4-24h5z" fill="#2F5148"/><path transform="translate(607 509.2) scale(1.0981381718767806)" d="M0-40L-9-24h5L-13-9h6L-16 4H-2v7h4V4h14L7-9h6L4-24h5z" fill="#2F5148"/><path transform="translate(614.7 508.7) scale(1.6179869669722393)" d="M0-40L-9-24h5L-13-9h6L-16 4H-2v7h4V4h14L7-9h6L4-24h5z" fill="#3D6355"/><path transform="translate(623.5 507.7) scale(1.2679302310338243)" d="M0-40L-9-24h5L-13-9h6L-16 4H-2v7h4V4h14L7-9h6L4-24h5z" fill="#2F5148"/><path transform="translate(639.3 507) scale(1.1151390280807392)" d="M0-40L-9-24h5L-13-9h6L-16 4H-2v7h4V4h14L7-9h6L4-24h5z" fill="#2F5148"/><path transform="translate(648.1 509.6) scale(1.1541104576317593)" d="M0-40L-9-24h5L-13-9h6L-16 4H-2v7h4V4h14L7-9h6L4-24h5z" fill="#3D6355"/><path transform="translate(654.3 510.4) scale(1.1677297045709565)" d="M0-40L-9-24h5L-13-9h6L-16 4H-2v7h4V4h14L7-9h6L4-24h5z" fill="#2F5148"/><path transform="translate(667.1 511) scale(1.3801549039548262)" d="M0-40L-9-24h5L-13-9h6L-16 4H-2v7h4V4h14L7-9h6L4-24h5z" fill="#2F5148"/><path transform="translate(672.6 511.1) scale(1.438695230917074)" d="M0-40L-9-24h5L-13-9h6L-16 4H-2v7h4V4h14L7-9h6L4-24h5z" fill="#3D6355"/><path transform="translate(679.8 510.1) scale(1.043981532077305)" d="M0-40L-9-24h5L-13-9h6L-16 4H-2v7h4V4h14L7-9h6L4-24h5z" fill="#2F5148"/><path transform="translate(689.1 509.4) scale(1.0275139711098746)" d="M0-40L-9-24h5L-13-9h6L-16 4H-2v7h4V4h14L7-9h6L4-24h5z" fill="#2F5148"/><path transform="translate(704.3 513.2) scale(1.1593625673791395)" d="M0-40L-9-24h5L-13-9h6L-16 4H-2v7h4V4h14L7-9h6L4-24h5z" fill="#3D6355"/><path transform="translate(708.3 514.9) scale(1.312644162797369)" d="M0-40L-9-24h5L-13-9h6L-16 4H-2v7h4V4h14L7-9h6L4-24h5z" fill="#2F5148"/><path transform="translate(718.2 517.4) scale(1.2216532583115622)" d="M0-40L-9-24h5L-13-9h6L-16 4H-2v7h4V4h14L7-9h6L4-24h5z" fill="#2F5148"/><path transform="translate(726.5 517.1) scale(1.5034343176754192)" d="M0-40L-9-24h5L-13-9h6L-16 4H-2v7h4V4h14L7-9h6L4-24h5z" fill="#3D6355"/><path transform="translate(738 516.3) scale(1.1743995424127207)" d="M0-40L-9-24h5L-13-9h6L-16 4H-2v7h4V4h14L7-9h6L4-24h5z" fill="#2F5148"/><path transform="translate(750 517.1) scale(1.5405687781283632)" d="M0-40L-9-24h5L-13-9h6L-16 4H-2v7h4V4h14L7-9h6L4-24h5z" fill="#2F5148"/><path transform="translate(758.2 516.6) scale(1.4783871185733006)" d="M0-40L-9-24h5L-13-9h6L-16 4H-2v7h4V4h14L7-9h6L4-24h5z" fill="#3D6355"/><path transform="translate(765.7 515.9) scale(1.1091109301196411)" d="M0-40L-9-24h5L-13-9h6L-16 4H-2v7h4V4h14L7-9h6L4-24h5z" fill="#2F5148"/><path transform="translate(774.7 515.5) scale(1.4096944255521522)" d="M0-40L-9-24h5L-13-9h6L-16 4H-2v7h4V4h14L7-9h6L4-24h5z" fill="#2F5148"/><path transform="translate(790.8 515.4) scale(1.7532065723324195)" d="M0-40L-9-24h5L-13-9h6L-16 4H-2v7h4V4h14L7-9h6L4-24h5z" fill="#3D6355"/><path d="M-20 514.9L-11 515.7L-2 516.1L7 517.3L16 519.9L25 521.4L34 522.6L43 524.3L52 526.4L61 527.3L70 527.1L79 528.1L88 527.8L97 527.7L106 529L115 530.6L124 533.7L133 534.2L142 534.5L151 535.9L160 537.3L169 537.9L178 537.7L187 536.9L196 537.2L205 537.4L214 537.5L223 538.5L232 537L241 536.7L250 536.7L259 535.4L268 533.8L277 533.2L286 533L295 531.9L304 530L313 529.8L322 531.9L331 532L340 530.6L349 529.1L358 529.3L367 527.6L376 524.7L385 522.5L394 519.8L403 516.6L412 514.9L421 513.8L430 512L439 510.5L448 509.7L457 509.9L466 510.5L475 510.4L484 508.8L493 507.6L502 507.1L511 506.7L520 505.9L529 504.6L538 504.1L547 504.2L556 503.1L565 501.1L574 501.1L583 502.8L592 503.7L601 503.7L610 502.9L619 502.3L628 500.5L637 500.6L646 503L655 504.4L664 504.9L673 505.1L682 503.9L691 503.5L700 505.4L709 509.1L718 511.4L727 511.1L736 510.4L745 510.9L754 510.9L763 510.1L772 509.6L781 509.3L790 509.3L799 511.3L808 513.8L817 516.9L826 520.5L835 524.1L844 527.1L853 529.1L862 532.4L871 535L880 537.2L889 539.6L898 541.7L907 543.3L916 544.9L925 546.1L934 548L943 549.7L952 551.2L961 552.9L970 554.4L979 556.1L988 557.6L997 559.2L1006 560.5L1015 561.8L1024 562.9L1033 564L1042 565L1051 566.1L1060 567.2L1069 568.3L1078 569.4L1087 570.4L1096 571.5L1105 572.6L1114 573.7L1123 574.8L1132 575.8L1141 576.9L1150 578L1159 579.1L1168 580.2L1177 581.2L1186 582.3L1195 583.4L1204 584.5L1213 585.6L1222 586.6L1231 587.7L1240 588.8L1249 589.9L1258 591L1267 592L1276 593.1L1285 594.2L1294 595.3L1303 596.4L1312 597.4L1321 598.5L1330 599.6L1339 600.7L1348 601.8L1357 602.8L1366 603.9L1375 605L1384 606.1L1393 607.2L1402 608.2L1411 609.3L1420 610.4L1429 611.5L1438 612.6L1447 613.6L1456 614.7L1465 615.8L1474 616.9L1483 618L1492 619L1501 620.1L1510 621.2L1519 622.3L1528 623.4L1537 624.4L1546 625.5L1555 626.6L1564 627.7L1573 628.8L1582 629.8L1591 630.9L1600 632L1609 633.1L1618 634.2L1627 635.2L1636 636.3V1040H-20z" fill="#77995F"/><g><path d="M836 596h26v-18H836z" fill="#F4EBD9"/><path d="M832 578h34l-17 -14.4z" fill="#B4483F"/><path d="M872 604h30v-20H872z" fill="#F4EBD9"/><path d="M868 584h38l-19 -16z" fill="#8E3A33"/><path d="M940 598h24v-16H940z" fill="#F4EBD9"/><path d="M936 582h32l-16 -12.8z" fill="#B4483F"/><path d="M914 600v-46l8-24 8 24v46z" fill="#F4EBD9"/><path d="M912 556l10-32 10 32z" fill="#3E4F5E"/></g><path d="M1040 505c-30 40 26 56-18 88s-120 40-170 130" fill="none" stroke="#A9C9D2" stroke-width="9" stroke-linecap="round"/></g><g class="nl-l" data-d=".7"><path d="M1128 640c10-34 84-46 150-44s128 22 126 48-70 48-150 48-134-26-126-52z" fill="#5E8A4C"/><path d="M1146 640c10-26 74-36 132-34s108 18 106 38-60 38-128 38-118-20-110-42z" fill="#BFD8DE"/><path d="M1190 634h52M1270 626h70M1210 654h84M1310 650h40" stroke="#F1F7F5" stroke-width="3" stroke-linecap="round"/><g class="nl-row"><path d="M1290 640h40l-8 11h-25z" fill="#B4483F"/><path d="M1300 638l-16 14M1318 638l18 14" stroke="#2B2A24" stroke-width="3" stroke-linecap="round"/></g><path transform="translate(1138 652) scale(1.3)" d="M0-40L-9-24h5L-13-9h6L-16 4H-2v7h4V4h14L7-9h6L4-24h5z" fill="#2F5148"/><path transform="translate(1116 660) scale(1.7)" d="M0-40L-9-24h5L-13-9h6L-16 4H-2v7h4V4h14L7-9h6L4-24h5z" fill="#274840"/><path transform="translate(1156 660) scale(1)" d="M0-40L-9-24h5L-13-9h6L-16 4H-2v7h4V4h14L7-9h6L4-24h5z" fill="#2F5148"/></g><g class="nl-l" data-d=".85"><path d="M-20 685.5L-11 685.4L-2 686.2L7 685.8L16 684.7L25 683.2L34 682.6L43 682.6L52 682.3L61 682.8L70 684.2L79 684.8L88 684.4L97 684.8L106 684.8L115 684.3L124 684.8L133 683.9L142 683.5L151 684.9L160 685.1L169 684.4L178 683L187 682.9L196 684.1L205 683.8L214 682.5L223 681.6L232 683.4L241 683.9L250 682.1L259 681.3L268 679.5L277 677.5L286 675.5L295 675.2L304 675.9L313 676.9L322 677.9L331 677.6L340 678.8L349 678.9L358 679.2L367 678.7L376 677.1L385 676.9L394 675.6L403 675L412 673.9L421 673.3L430 673.9L439 673.9L448 673.7L457 673.7L466 673.8L475 674.5L484 674.3L493 671L502 670.2L511 668.7L520 666.7L529 663.9L538 662.8L547 663.6L556 663.4L565 664.7L574 665.1L583 666.6L592 667.8L601 667.2L610 667.8L619 667.9L628 667.4L637 666.1L646 664.9L655 665.2L664 666L673 666.7L682 666.2L691 665.8L700 666.6L709 666.7L718 668.2L727 670L736 669.4L745 668.4L754 667.5L763 668.5L772 669.3L781 669.5L790 670.1L799 670.5L808 669.9L817 670.3L826 671.3L835 672.3L844 673.5L853 675.2L862 676.8L871 677.9L880 679L889 679.3L898 678.9L907 678.8L916 679.6L925 681.4L934 681.6L943 681.7L952 680.7L961 680.5L970 681.3L979 682.1L988 682.4L997 684.1L1006 684.8L1015 686.2L1024 685L1033 684.4L1042 683.6L1051 682L1060 682L1069 681.9L1078 681.1L1087 682.2L1096 683.1L1105 683.5L1114 684.5L1123 685.4L1132 686.4L1141 687.2L1150 688.3L1159 687.7L1168 686.8L1177 684.7L1186 684.5L1195 683.8L1204 682.6L1213 682.7L1222 682.5L1231 682.5L1240 680.7L1249 680.9L1258 680.3L1267 681.1L1276 681L1285 680.8L1294 680.8L1303 680.7L1312 680.6L1321 680.5L1330 681.5L1339 681.2L1348 680.2L1357 680.2L1366 680.5L1375 680.1L1384 679.3L1393 679.6L1402 678.1L1411 677.3L1420 676.8L1429 677L1438 677L1447 678.3L1456 676.7L1465 675.3L1474 675L1483 673.9L1492 674.3L1501 674.3L1510 673.6L1519 673.9L1528 673.5L1537 671.9L1546 670.1L1555 668.9L1564 668.1L1573 668.4L1582 670.1L1591 670.8L1600 670.9L1609 669.6L1618 669.2V1040H-20z" fill="#48703F"/><circle cx="561.3" cy="687" r="4" fill="#FFCB05"/><circle cx="588.2" cy="689.5" r="3" fill="#F7F5F0"/><circle cx="613.1" cy="694" r="3" fill="#D9695E"/><circle cx="649.1" cy="694.4" r="4" fill="#FFCB05"/><circle cx="667.9" cy="691.3" r="3" fill="#F7F5F0"/><circle cx="703.1" cy="678.3" r="3" fill="#D9695E"/><circle cx="725.6" cy="703.2" r="4" fill="#FFCB05"/><circle cx="742.6" cy="693.5" r="3" fill="#F7F5F0"/><circle cx="781.7" cy="688.1" r="3" fill="#D9695E"/><circle cx="807.8" cy="687.3" r="4" fill="#FFCB05"/><circle cx="822.9" cy="706.1" r="3" fill="#F7F5F0"/><circle cx="848.9" cy="687.2" r="3" fill="#D9695E"/><circle cx="882.1" cy="705" r="4" fill="#FFCB05"/><circle cx="906" cy="709.8" r="3" fill="#F7F5F0"/><circle cx="926.5" cy="694.1" r="3" fill="#D9695E"/><circle cx="961.6" cy="700.7" r="4" fill="#FFCB05"/><circle cx="980.9" cy="701.3" r="3" fill="#F7F5F0"/><circle cx="1011" cy="703.1" r="3" fill="#D9695E"/><circle cx="1029.8" cy="708.6" r="4" fill="#FFCB05"/><circle cx="1062.2" cy="697.3" r="3" fill="#F7F5F0"/><circle cx="1081.9" cy="699.7" r="3" fill="#D9695E"/><circle cx="1115.3" cy="705.6" r="4" fill="#FFCB05"/><circle cx="1140" cy="703" r="3" fill="#F7F5F0"/><circle cx="1160.8" cy="704.4" r="3" fill="#D9695E"/><circle cx="1188" cy="717.9" r="4" fill="#FFCB05"/><circle cx="1212.1" cy="708.7" r="3" fill="#F7F5F0"/><circle cx="1241.4" cy="697.7" r="3" fill="#D9695E"/><circle cx="1264.6" cy="715.1" r="4" fill="#FFCB05"/><circle cx="1296.9" cy="692.9" r="3" fill="#F7F5F0"/><circle cx="1315.5" cy="694.8" r="3" fill="#D9695E"/><circle cx="1347.1" cy="707.3" r="4" fill="#FFCB05"/><circle cx="1372.1" cy="699.9" r="3" fill="#F7F5F0"/><circle cx="1402.8" cy="695" r="3" fill="#D9695E"/><circle cx="1421.3" cy="687.8" r="4" fill="#FFCB05"/><circle cx="1455.9" cy="711.2" r="3" fill="#F7F5F0"/><circle cx="1477.6" cy="694.8" r="3" fill="#D9695E"/><circle cx="1501.3" cy="693.2" r="4" fill="#FFCB05"/><circle cx="1534.9" cy="687.4" r="3" fill="#F7F5F0"/><circle cx="1557.1" cy="680.8" r="3" fill="#D9695E"/><circle cx="1574.2" cy="699.2" r="4" fill="#FFCB05"/></g><g><path d="M1392 560c40-20 90-6 120 30l-10 50h-130z" fill="#D9C79C"/><path d="M1424 560l6-70h18l6 70z" fill="#F7F5F0"/><path d="M1427 530l2-18h20l2 18zM1424 560l2-14h26l2 14z" fill="#B4483F"/><path d="M1428 490h22v-12h-22z" fill="#FFCB05"/><path d="M1425 478h28l-14-12z" fill="#2B2A24"/></g><path class="nl-road" d="M600,526Q653 549 690 560Q732 577 790 606Q853 620 900 622Q932 588 980 566Q1016 532 1036 486Q1013 452 1006 430Q1048 407 1074 372Q1052 339 1046 318Q1076 281 1090 232Q1102 275 1130 330Q1129 381 1112 420Q1133 454 1170 500Q1168 546 1150 580Q1167 595 1200 622Q1258 620 1300 606Q1342 603 1400 612Q1450 612 1484 600" fill="none" stroke="#2B2A24" stroke-opacity=".28" stroke-width="4" stroke-dasharray="2 10" stroke-linecap="round"/><path class="nl-trace" fill="none" stroke="#FFCB05" stroke-width="7" stroke-dasharray="14 11" stroke-linecap="round"/><ellipse class="nl-ring" rx="66" ry="17" fill="none" stroke="#FFCB05" stroke-width="6" stroke-dasharray="14 10"/><g class="nl-pair" transform="translate(900 622)"><g transform="scale(.82) translate(-54 -80)" fill="none" stroke="#14140F" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><g transform="translate(6 0)"><g class="nl-hk"><g class="nl-leg la"><path stroke-width="8" d="M18 52 16 79h6"/><path stroke="#F7F5F0" stroke-width="3.6" d="M18 52 16 79h6"/></g><g class="nl-leg lb"><path stroke-width="8" d="M23 52 26 79h6"/><path stroke="#F7F5F0" stroke-width="3.6" d="M23 52 26 79h6"/></g><path fill="#F7F5F0" d="M12 28q8-5 16 0l2 26H11z"/><path fill="#FFCB05" d="M12 26H3q-4 2-4 8v12q0 5 5 5h8z"/><path d="M24 32 34 44M35 36v44"/><circle fill="#F7F5F0" cx="21" cy="15" r="8.5"/><path fill="#B4483F" d="M10 12h24l-3-3h-3q-1-6-7-6t-7 6h-2z"/></g></g><g transform="translate(56 0)"><g class="nl-hk"><g class="nl-leg la"><path stroke-width="8" d="M18 52 16 79h6"/><path stroke="#F7F5F0" stroke-width="3.6" d="M18 52 16 79h6"/></g><g class="nl-leg lb"><path stroke-width="8" d="M23 52 26 79h6"/><path stroke="#F7F5F0" stroke-width="3.6" d="M23 52 26 79h6"/></g><path fill="#F7F5F0" d="M12 28q8-5 16 0l2 26H11z"/><path fill="#B4483F" d="M12 26H3q-4 2-4 8v12q0 5 5 5h8z"/><path d="M24 32 34 44M35 36v44"/><circle fill="#F7F5F0" cx="21" cy="15" r="8.5"/><path fill="#FFCB05" d="M10 12h24l-3-3h-3q-1-6-7-6t-7 6h-2z"/></g></g></g></g></svg>
+<svg class="nl-front" viewBox="0 0 1200 460" focusable="false"><path d="M-10 242.7L2 238.4L14 236.4L26 231.3L38 226.7L50 222.4L62 221L74 222.2L86 220.4L98 219.8L110 218.1L122 216.7L134 217.9L146 215.7L158 211.9L170 208.8L182 207.5L194 208.7L206 212.8L218 213.2L230 213.7L242 212.7L254 213.6L266 217.7L278 223.2L290 228.6L302 231.3L314 235.7L326 238L338 246.2L350 249.2L362 253.5L374 252.9L386 253.8L398 259.1L410 265.8L422 271.7L434 274.3L446 278L458 283.7L470 288.6L482 287.3L494 282.2L506 280.5L518 279.1L530 280L542 284.3L554 286L566 292.5L578 297.9L590 301.8L602 307.2L614 309L626 311.5L638 313.6L650 316.7L662 319.7L674 326.1L686 329.5L698 332.6L710 341.3L722 346L734 350.5L746 357.7L758 366L770 374L782 379.5L794 382.9L806 385.4L818 388.6L830 391.4L842 393.7L854 395.7L866 399.7L878 403.6L890 408.6L902 412.5L914 413L926 418.8L938 426L950 431.8L962 439.5L974 445.9L986 448.9L998 451L1010 447.5L1022 447L1034 443.8L1046 446.5L1058 454.6L1070 456.5L1082 454.3L1094 457.6L1106 456.6L1118 456L1130 454.9L1142 454.8L1154 453.5L1166 451.9L1178 451.7L1190 450.4L1202 447V470H-10z" fill="#14211E"/><path transform="translate(9.4 246.8) scale(2.745786529104225)" d="M0-40L-9-24h5L-13-9h6L-16 4H-2v7h4V4h14L7-9h6L4-24h5z" fill="#14211E"/><path transform="translate(22.6 243.5) scale(2.3096707235323266)" d="M0-40L-9-24h5L-13-9h6L-16 4H-2v7h4V4h14L7-9h6L4-24h5z" fill="#14211E"/><path transform="translate(50.7 232.2) scale(1.8871887447079643)" d="M0-40L-9-24h5L-13-9h6L-16 4H-2v7h4V4h14L7-9h6L4-24h5z" fill="#14211E"/><path transform="translate(85.3 230.6) scale(2.028765731700696)" d="M0-40L-9-24h5L-13-9h6L-16 4H-2v7h4V4h14L7-9h6L4-24h5z" fill="#14211E"/><path transform="translate(127.4 226.1) scale(2.3863130534766244)" d="M0-40L-9-24h5L-13-9h6L-16 4H-2v7h4V4h14L7-9h6L4-24h5z" fill="#14211E"/><path transform="translate(140.4 227.2) scale(1.6541014549555257)" d="M0-40L-9-24h5L-13-9h6L-16 4H-2v7h4V4h14L7-9h6L4-24h5z" fill="#14211E"/><path class="nl-far" transform="translate(189.1 217.9) scale(2.620658678165637)" d="M0-40L-9-24h5L-13-9h6L-16 4H-2v7h4V4h14L7-9h6L4-24h5z" fill="#14211E"/><path class="nl-far" transform="translate(208.1 223) scale(1.6322408749023452)" d="M0-40L-9-24h5L-13-9h6L-16 4H-2v7h4V4h14L7-9h6L4-24h5z" fill="#14211E"/><path class="nl-far" transform="translate(241.1 222.7) scale(2.5982122835470363)" d="M0-40L-9-24h5L-13-9h6L-16 4H-2v7h4V4h14L7-9h6L4-24h5z" fill="#14211E"/><path class="nl-far" transform="translate(268.3 228.7) scale(2.502359048952348)" d="M0-40L-9-24h5L-13-9h6L-16 4H-2v7h4V4h14L7-9h6L4-24h5z" fill="#14211E"/><path class="nl-far" transform="translate(298.2 240.5) scale(2.778010720550083)" d="M0-40L-9-24h5L-13-9h6L-16 4H-2v7h4V4h14L7-9h6L4-24h5z" fill="#14211E"/><path class="nl-far" transform="translate(337.6 255.9) scale(2.6650968700880187)" d="M0-40L-9-24h5L-13-9h6L-16 4H-2v7h4V4h14L7-9h6L4-24h5z" fill="#14211E"/><path class="nl-far" transform="translate(355.5 261.7) scale(1.7501764266518876)" d="M0-40L-9-24h5L-13-9h6L-16 4H-2v7h4V4h14L7-9h6L4-24h5z" fill="#14211E"/><path class="nl-far" transform="translate(381.4 262.2) scale(2.302293732878752)" d="M0-40L-9-24h5L-13-9h6L-16 4H-2v7h4V4h14L7-9h6L4-24h5z" fill="#14211E"/><path class="nl-far" transform="translate(429.7 284.2) scale(1.5144879825180397)" d="M0-40L-9-24h5L-13-9h6L-16 4H-2v7h4V4h14L7-9h6L4-24h5z" fill="#14211E"/><path class="nl-far" transform="translate(457.8 293.6) scale(2.8491616057464855)" d="M0-40L-9-24h5L-13-9h6L-16 4H-2v7h4V4h14L7-9h6L4-24h5z" fill="#14211E"/><path class="nl-far" transform="translate(470.3 298.7) scale(2.3215483248932287)" d="M0-40L-9-24h5L-13-9h6L-16 4H-2v7h4V4h14L7-9h6L4-24h5z" fill="#14211E"/><path class="nl-far" transform="translate(515.6 289.2) scale(2.045463009481318)" d="M0-40L-9-24h5L-13-9h6L-16 4H-2v7h4V4h14L7-9h6L4-24h5z" fill="#14211E"/><path class="nl-far" transform="translate(544.3 295.1) scale(1.7656131157418713)" d="M0-40L-9-24h5L-13-9h6L-16 4H-2v7h4V4h14L7-9h6L4-24h5z" fill="#14211E"/><path transform="translate(572.6 306.2) scale(2.01725540200714)" d="M0-40L-9-24h5L-13-9h6L-16 4H-2v7h4V4h14L7-9h6L4-24h5z" fill="#14211E"/><path transform="translate(604.7 317.9) scale(3.043141767638735)" d="M0-40L-9-24h5L-13-9h6L-16 4H-2v7h4V4h14L7-9h6L4-24h5z" fill="#14211E"/><path transform="translate(625.3 321.3) scale(2.3657644693972544)" d="M0-40L-9-24h5L-13-9h6L-16 4H-2v7h4V4h14L7-9h6L4-24h5z" fill="#14211E"/></svg></div>
+      <h1 lang="de">Natur und Landschaft</h1>
+      <p class="lx-hero__tr">Природа и пейзаж</p>
+      <p class="lx-tag">B1 · <span lang="de">Köln</span> · лексика</p>
+      
+      <p class="lx-hero__intro">От Северного моря до Альп много пейзажа, и немцы ходят по нему пешком. Соберём слова для гор, воды и тропы. По дороге встретим See два раза: один раз это озеро, другой раз море, и решает всё артикль.</p>
+      <ul class="lx-stats" data-ui>
+        <li><b>28</b><span>слов и фраз</span></li><li><b>3</b><span>диалога</span></li><li><b>28</b><span>заданий</span></li><li><b>19</b><span>минут</span></li>
+      </ul>
+      <p class="lx-gbar" data-ui aria-label="Группы слов"><span class="lx-gbar__s" data-g="0" style="--w:7" title="Горы и долины: 7"></span><span class="lx-gbar__s" data-g="1" style="--w:8" title="Вода: 8"></span><span class="lx-gbar__s" data-g="2" style="--w:4" title="Луг, тропа, земля: 4"></span><span class="lx-gbar__s" data-g="3" style="--w:9" title="В пути: 9"></span></p>
+  </section>
 
-<section id="w"><div class="sh"><span class="nn">1</span><h2>Wortschatz</h2><span class="ln"></span></div><p class="ssub">45 слов по уровням B1 → C1</p><div id="vocab"></div></section>
-<section id="s"><div class="sh"><span class="nn">2</span><h2>Sätze &amp; Wendungen</h2><span class="ln"></span></div><p class="ssub">22 выражения о природе</p><div id="phr"></div></section>
+  <nav class="lx-tabs" data-scrollbar role="tablist" aria-label="Разделы урока">
+    <button type="button" class="lx-tab" role="tab" id="t-woerter" aria-controls="p-woerter" aria-selected="true" tabindex="0" data-tab="woerter"><span class="lx-tab__ico"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M12 5v16" /> <path d="M20.001 19A2 2 0 0022 17V5a2 2 0 00-1.999-2L16 3.002A5 5 0 0012 5a5 5 0 00-4-2H4a2 2 0 00-2 2v12a2 2 0 001.999 2H8a5 5 0 014 2 5 5 0 014-2z" /> </svg></span><b lang="de">Wörter</b><small>слова</small><span class="lx-tab__ok" aria-hidden="true"></span></button>
+    <button type="button" class="lx-tab" role="tab" id="t-geschichte" aria-controls="p-geschichte" aria-selected="false" tabindex="-1" data-tab="geschichte"><span class="lx-tab__ico"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M15 12h-5" /> <path d="M15 8h-5" /> <path d="M19 17V5a2 2 0 0 0-2-2H4" /> <path d="M8 21h12a2 2 0 0 0 2-2v-1a1 1 0 0 0-1-1H11a1 1 0 0 0-1 1v1a2 2 0 1 1-4 0V5a2 2 0 1 0-4 0v2a1 1 0 0 0 1 1h3" /> </svg></span><b lang="de">Geschichte</b><small>история</small><span class="lx-tab__ok" aria-hidden="true"></span></button>
+    <button type="button" class="lx-tab" role="tab" id="t-dialoge" aria-controls="p-dialoge" aria-selected="false" tabindex="-1" data-tab="dialoge"><span class="lx-tab__ico"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M16 10a2 2 0 0 1-2 2H6.828a2 2 0 0 0-1.414.586l-2.202 2.202A.71.71 0 0 1 2 14.286V4a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z" /> <path d="M20 9a2 2 0 0 1 2 2v10.286a.71.71 0 0 1-1.212.502l-2.202-2.202A2 2 0 0 0 17.172 19H10a2 2 0 0 1-2-2v-1" /> </svg></span><b lang="de">Dialoge</b><small>диалоги</small><span class="lx-tab__ok" aria-hidden="true"></span></button>
+    <button type="button" class="lx-tab" role="tab" id="t-uebung" aria-controls="p-uebung" aria-selected="false" tabindex="-1" data-tab="uebung"><span class="lx-tab__ico"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M17.596 12.768a2 2 0 1 0 2.829-2.829l-1.768-1.767a2 2 0 0 0 2.828-2.829l-2.828-2.828a2 2 0 0 0-2.829 2.828l-1.767-1.768a2 2 0 1 0-2.829 2.829z" /> <path d="m2.5 21.5 1.4-1.4" /> <path d="m20.1 3.9 1.4-1.4" /> <path d="M5.343 21.485a2 2 0 1 0 2.829-2.828l1.767 1.768a2 2 0 1 0 2.829-2.829l-6.364-6.364a2 2 0 1 0-2.829 2.829l1.768 1.767a2 2 0 0 0-2.828 2.829z" /> <path d="m9.6 14.4 4.8-4.8" /> </svg></span><b lang="de">Übung</b><small>практика</small><span class="lx-tab__ok" aria-hidden="true"></span></button>
+    <button type="button" class="lx-tab" role="tab" id="t-quest" aria-controls="p-quest" aria-selected="false" tabindex="-1" data-tab="quest"><span class="lx-tab__ico"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <line x1="6" x2="10" y1="11" y2="11" /> <line x1="8" x2="8" y1="9" y2="13" /> <line x1="15" x2="15.01" y1="12" y2="12" /> <line x1="18" x2="18.01" y1="10" y2="10" /> <path d="M17.32 5H6.68a4 4 0 0 0-3.978 3.59c-.006.052-.01.101-.017.152C2.604 9.416 2 14.456 2 16a3 3 0 0 0 3 3c1 0 1.5-.5 2-1l1.414-1.414A2 2 0 0 1 9.828 16h4.344a2 2 0 0 1 1.414.586L17 18c.5.5 1 1 2 1a3 3 0 0 0 3-3c0-1.545-.604-6.584-.685-7.258-.007-.05-.011-.1-.017-.151A4 4 0 0 0 17.32 5z" /> </svg></span><b lang="de">Quest</b><small>квест</small><span class="lx-tab__ok" aria-hidden="true"></span></button>
+    <button type="button" class="lx-tab" role="tab" id="t-test" aria-controls="p-test" aria-selected="false" tabindex="-1" data-tab="test"><span class="lx-tab__ico"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M21.801 10A10 10 0 1 1 17 3.335" /> <path d="m9 11 3 3L22 4" /> </svg></span><b lang="de">Test</b><small>тест</small><span class="lx-tab__ok" aria-hidden="true"></span></button>
+    <button type="button" class="lx-tab" role="tab" id="t-merkzettel" aria-controls="p-merkzettel" aria-selected="false" tabindex="-1" data-tab="merkzettel"><span class="lx-tab__ico"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M13.4 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-7.4" /> <path d="M2 6h4" /> <path d="M2 10h4" /> <path d="M2 14h4" /> <path d="M2 18h4" /> <path d="M21.378 5.626a1 1 0 1 0-3.004-3.004l-5.01 5.012a2 2 0 0 0-.506.854l-.837 2.87a.5.5 0 0 0 .62.62l2.87-.837a2 2 0 0 0 .854-.506z" /> </svg></span><b lang="de">Merkzettel</b><small>итог</small><span class="lx-tab__ok" aria-hidden="true"></span></button>
+    <span class="lx-tabs__line" aria-hidden="true"></span>
+  </nav>
 
-<section id="c"><div class="sh"><span class="nn">3</span><h2>Chat-Dialog</h2><span class="ln"></span></div><p class="ssub">Эмма и Пауль планируют поход в горы</p>
-<div class="chat"><div class="top">Emma &amp; Paul · Wandern in den Bergen</div><div class="body">
-<div class="msg l"><span class="who">Emma</span>Am Wochenende wandern wir in den <b>Alpen</b>! Die <b>Aussicht</b> vom <b>Gipfel</b> soll atemberaubend sein.</div>
-<div class="msg r"><span class="who">Paul</span>Super! Der <b>Wanderweg</b> führt durch ein wunderschönes <b>Tal</b> und an einem <b>See</b> vorbei.</div>
-<div class="msg l"><span class="who">Emma</span>Klingt traumhaft. Hoffentlich ist das <b>Wetter</b> gut – in den Bergen kann es schnell umschlagen.</div>
-<div class="msg r"><span class="who">Paul</span>Stimmt. Oben auf dem <b>Berg</b> ist es kälter. Wir sollten warme Kleidung in den Rucksack packen.</div>
-<div class="msg l"><span class="who">Emma</span>Mache ich. Ich freue mich so auf die unberührte <b>Natur</b> – Wald, <b>Wiesen</b> und frische <b>Luft</b>.</div>
-<div class="msg r"><span class="who">Paul</span>Ich auch. Solche <b>Landschaften</b> sind selten geworden. Wir müssen sie unbedingt <b>schützen</b>.</div>
-<div class="msg l"><span class="who">Emma</span>Auf jeden Fall. Wir hinterlassen keinen Müll und bleiben schön auf dem <b>Pfad</b>.</div>
-<div class="msg r"><span class="who">Paul</span>Genau so. Dann auf in die Berge – die <b>Gipfel</b> warten auf uns! ⛰️🥾</div>
-</div></div></section>
+  <section data-section="woerter" data-words="499" id="p-woerter" class="lx-panel" role="tabpanel" aria-labelledby="t-woerter">
+      <div class="lx-ph">
+        <h2>Словарь</h2>
+        <p class="lx-kicker"><span class="lx-kicker__ico"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M12 5v16" /> <path d="M20.001 19A2 2 0 0022 17V5a2 2 0 00-1.999-2L16 3.002A5 5 0 0012 5a5 5 0 00-4-2H4a2 2 0 00-2 2v12a2 2 0 001.999 2H8a5 5 0 014 2 5 5 0 014-2z" /> </svg></span><span lang="de">Wörter</span></p>
+        <p class="lx-hint">Нажми на карточку: она перевернётся и покажет произношение, формы и примеры.</p>
+        <div class="lx-tools" data-ui><button type="button" class="lx-chip" data-filter="all" aria-pressed="true">Все слова</button><button type="button" class="lx-chip" data-filter="0" aria-pressed="false">Горы и долины</button><button type="button" class="lx-chip" data-filter="1" aria-pressed="false">Вода</button><button type="button" class="lx-chip" data-filter="2" aria-pressed="false">Луг, тропа, земля</button><button type="button" class="lx-chip" data-filter="3" aria-pressed="false">В пути</button><input type="search" class="lx-search" placeholder="Поиск слова или перевода" aria-label="Поиск слова или перевода" autocomplete="off" spellcheck="false"></div>
+        <div class="lx-learn" data-ui><svg class="lx-ring lx-learn__ring" viewBox="0 0 36 36" aria-hidden="true"><circle class="lx-ring__bg" cx="18" cy="18" r="15.9155"/><circle class="lx-ring__fg" cx="18" cy="18" r="15.9155" pathLength="100" stroke-dasharray="0 100"/><text x="18" y="21" text-anchor="middle">0</text></svg><p>Выучено <b data-known>0</b> из <b>28</b></p><label class="lx-switch"><input type="checkbox" data-hide-ru> Скрыть перевод</label></div>
+      </div>
+      <p class="lx-empty" data-ui hidden>Ничего не нашлось</p>
+      <h3 class="lx-group" data-g="0"><span class="lx-group__ico"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="m8 3 4 8 5-5 5 15H2L8 3z" /> </svg></span><span>Горы и долины</span></h3>
+      <div class="lx-cards" data-g="0">
+        <article class="lx-card" data-word="das Gebirge" data-g="0" tabindex="0">
+          <div class="lx-card__face">
+            <div class="lx-card__top"><span class="lx-ico"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="m8 3 4 8 5-5 5 15H2L8 3z" /> </svg></span><div class="lx-card__w"><b class="lx-card__tr" lang="de"><i class="lx-art lx-art--das">das</i> Gebirge</b><span class="lx-card__ru">горы, горный массив</span></div><button type="button" class="lx-say" data-say="das Gebirge" aria-label="Послушать: das Gebirge" data-ui><span class="lx-say__ico"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M11 4.702a.705.705 0 0 0-1.203-.498L6.413 7.587A1.4 1.4 0 0 1 5.416 8H3a1 1 0 0 0-1 1v6a1 1 0 0 0 1 1h2.416a1.4 1.4 0 0 1 .997.413l3.383 3.384A.705.705 0 0 0 11 19.298z" /> <path d="M16 9a5 5 0 0 1 0 6" /> <path d="M19.364 18.364a9 9 0 0 0 0-12.728" /> </svg></span></button></div>
+            <p class="lx-card__sub" data-ui><span>мн. ч.</span> <b lang="de">die Gebirge</b></p>
+            <p class="lx-card__tags" data-ui><span class="lx-card__pos">сущ.</span></p>
+          </div>
+          <div class="lx-card__back">
+            
+            <dl class="lx-card__forms" data-ui><div><dt>сочетание</dt><dd lang="de">im Gebirge wandern, ins Gebirge fahren</dd></div></dl>
+            <div class="lx-ex"><p class="lx-ex__tr" lang="de"><a-say>Im Gebirge ändert sich das Wetter sehr schnell.</a-say></p><p class="lx-ex__ru">В горах погода меняется очень быстро.</p></div>
+            <div class="lx-ex"><p class="lx-ex__tr" lang="de"><a-say>Im Sommer fahren meine Nachbarn immer ins Gebirge.</a-say></p><p class="lx-ex__ru">Летом мои соседи всегда ездят в горы.</p></div>
+            <p class="lx-card__note">Ge- собирает много в одно: Berg это гора, Gebirge это все горы вместе.</p>
+          </div>
+          <div class="lx-card__acts" data-ui><button type="button" class="lx-card__flip" aria-expanded="false">Примеры</button><button type="button" class="lx-card__know" aria-pressed="false">Знаю</button></div>
+        </article>
+        <article class="lx-card" data-word="der Gipfel" data-g="0" tabindex="0">
+          <div class="lx-card__face">
+            <div class="lx-card__top"><span class="lx-ico"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="m8 3 4 8 5-5 5 15H2L8 3z" /> <path d="M4.14 15.08c2.62-1.57 5.24-1.43 7.86.42 2.74 1.94 5.49 2 8.23.19" /> </svg></span><div class="lx-card__w"><b class="lx-card__tr" lang="de"><i class="lx-art lx-art--der">der</i> Gipfel</b><span class="lx-card__ru">вершина</span></div><button type="button" class="lx-say" data-say="der Gipfel" aria-label="Послушать: der Gipfel" data-ui><span class="lx-say__ico"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M11 4.702a.705.705 0 0 0-1.203-.498L6.413 7.587A1.4 1.4 0 0 1 5.416 8H3a1 1 0 0 0-1 1v6a1 1 0 0 0 1 1h2.416a1.4 1.4 0 0 1 .997.413l3.383 3.384A.705.705 0 0 0 11 19.298z" /> <path d="M16 9a5 5 0 0 1 0 6" /> <path d="M19.364 18.364a9 9 0 0 0 0-12.728" /> </svg></span></button></div>
+            <p class="lx-card__sub" data-ui><span>мн. ч.</span> <b lang="de">die Gipfel</b></p>
+            <p class="lx-card__tags" data-ui><span class="lx-card__pos">сущ.</span></p>
+          </div>
+          <div class="lx-card__back">
+            
+            <dl class="lx-card__forms" data-ui><div><dt>сочетание</dt><dd lang="de">auf den Gipfel steigen, auf dem Gipfel stehen</dd></div></dl>
+            <div class="lx-ex"><p class="lx-ex__tr" lang="de"><a-say>Nach vier Stunden standen wir endlich auf dem Gipfel.</a-say></p><p class="lx-ex__ru">Через четыре часа мы наконец стояли на вершине.</p></div>
+            <div class="lx-ex"><p class="lx-ex__tr" lang="de"><a-say>Auf dem Gipfel essen alle Käsebrot und sagen nichts.</a-say></p><p class="lx-ex__ru">На вершине все едят бутерброды с сыром и молчат.</p></div>
+            
+          </div>
+          <div class="lx-card__acts" data-ui><button type="button" class="lx-card__flip" aria-expanded="false">Примеры</button><button type="button" class="lx-card__know" aria-pressed="false">Знаю</button></div>
+        </article>
+        <article class="lx-card" data-word="der Hügel" data-g="0" tabindex="0">
+          <div class="lx-card__face">
+            <div class="lx-card__top"><span class="lx-ico"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="m8 3 4 8 5-5 5 15H2L8 3z" /> </svg></span><div class="lx-card__w"><b class="lx-card__tr" lang="de"><i class="lx-art lx-art--der">der</i> Hügel</b><span class="lx-card__ru">холм</span></div><button type="button" class="lx-say" data-say="der Hügel" aria-label="Послушать: der Hügel" data-ui><span class="lx-say__ico"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M11 4.702a.705.705 0 0 0-1.203-.498L6.413 7.587A1.4 1.4 0 0 1 5.416 8H3a1 1 0 0 0-1 1v6a1 1 0 0 0 1 1h2.416a1.4 1.4 0 0 1 .997.413l3.383 3.384A.705.705 0 0 0 11 19.298z" /> <path d="M16 9a5 5 0 0 1 0 6" /> <path d="M19.364 18.364a9 9 0 0 0 0-12.728" /> </svg></span></button></div>
+            <p class="lx-card__sub" data-ui><span>мн. ч.</span> <b lang="de">die Hügel</b></p>
+            <p class="lx-card__tags" data-ui><span class="lx-card__pos">сущ.</span></p>
+          </div>
+          <div class="lx-card__back">
+            
+            <dl class="lx-card__forms" data-ui><div><dt>сочетание</dt><dd lang="de">ein sanfter Hügel, auf einem Hügel</dd></div></dl>
+            <div class="lx-ex"><p class="lx-ex__tr" lang="de"><a-say>Das Dorf liegt auf einem kleinen Hügel.</a-say></p><p class="lx-ex__ru">Деревня стоит на небольшом холме.</p></div>
+            <div class="lx-ex"><p class="lx-ex__tr" lang="de"><a-say>Hinter dem dritten Hügel hatte Lew keine Lust mehr.</a-say></p><p class="lx-ex__ru">За третьим холмом Льву расхотелось идти.</p></div>
+            
+          </div>
+          <div class="lx-card__acts" data-ui><button type="button" class="lx-card__flip" aria-expanded="false">Примеры</button><button type="button" class="lx-card__know" aria-pressed="false">Знаю</button></div>
+        </article>
+        <article class="lx-card" data-word="das Tal" data-g="0" tabindex="0">
+          <div class="lx-card__face">
+            <div class="lx-card__top"><span class="lx-ico"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="m8 3 4 8 5-5 5 15H2L8 3z" /> </svg></span><div class="lx-card__w"><b class="lx-card__tr" lang="de"><i class="lx-art lx-art--das">das</i> Tal</b><span class="lx-card__ru">долина</span></div><button type="button" class="lx-say" data-say="das Tal" aria-label="Послушать: das Tal" data-ui><span class="lx-say__ico"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M11 4.702a.705.705 0 0 0-1.203-.498L6.413 7.587A1.4 1.4 0 0 1 5.416 8H3a1 1 0 0 0-1 1v6a1 1 0 0 0 1 1h2.416a1.4 1.4 0 0 1 .997.413l3.383 3.384A.705.705 0 0 0 11 19.298z" /> <path d="M16 9a5 5 0 0 1 0 6" /> <path d="M19.364 18.364a9 9 0 0 0 0-12.728" /> </svg></span></button></div>
+            <p class="lx-card__sub" data-ui><span>мн. ч.</span> <b lang="de">die Täler</b></p>
+            <p class="lx-card__tags" data-ui><span class="lx-card__pos">сущ.</span></p>
+          </div>
+          <div class="lx-card__back">
+            
+            <dl class="lx-card__forms" data-ui><div><dt>сочетание</dt><dd lang="de">im Tal, ins Tal hinuntergehen</dd></div></dl>
+            <div class="lx-ex"><p class="lx-ex__tr" lang="de"><a-say>Unten im Tal fließt ein kleiner Fluss.</a-say></p><p class="lx-ex__ru">Внизу в долине течёт речка.</p></div>
+            <div class="lx-ex"><p class="lx-ex__tr" lang="de"><a-say>Vom Turm aus sieht man zwei Täler.</a-say></p><p class="lx-ex__ru">С башни видно две долины.</p></div>
+            
+          </div>
+          <div class="lx-card__acts" data-ui><button type="button" class="lx-card__flip" aria-expanded="false">Примеры</button><button type="button" class="lx-card__know" aria-pressed="false">Знаю</button></div>
+        </article>
+        <article class="lx-card" data-word="der Felsen" data-g="0" tabindex="0">
+          <div class="lx-card__face">
+            <div class="lx-card__top"><span class="lx-ico"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="m8 3 4 8 5-5 5 15H2L8 3z" /> </svg></span><div class="lx-card__w"><b class="lx-card__tr" lang="de"><i class="lx-art lx-art--der">der</i> Felsen</b><span class="lx-card__ru">скала</span></div><button type="button" class="lx-say" data-say="der Felsen" aria-label="Послушать: der Felsen" data-ui><span class="lx-say__ico"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M11 4.702a.705.705 0 0 0-1.203-.498L6.413 7.587A1.4 1.4 0 0 1 5.416 8H3a1 1 0 0 0-1 1v6a1 1 0 0 0 1 1h2.416a1.4 1.4 0 0 1 .997.413l3.383 3.384A.705.705 0 0 0 11 19.298z" /> <path d="M16 9a5 5 0 0 1 0 6" /> <path d="M19.364 18.364a9 9 0 0 0 0-12.728" /> </svg></span></button></div>
+            <p class="lx-card__sub" data-ui><span>мн. ч.</span> <b lang="de">die Felsen</b></p>
+            <p class="lx-card__tags" data-ui><span class="lx-card__pos">сущ.</span></p>
+          </div>
+          <div class="lx-card__back">
+            
+            <dl class="lx-card__forms" data-ui><div><dt>сочетание</dt><dd lang="de">an einem Felsen vorbeigehen</dd></div></dl>
+            <div class="lx-ex"><p class="lx-ex__tr" lang="de"><a-say>Der Weg führt zwischen zwei hohen Felsen durch.</a-say></p><p class="lx-ex__ru">Дорога проходит между двумя высокими скалами.</p></div>
+            <div class="lx-ex"><p class="lx-ex__tr" lang="de"><a-say>Setz dich nicht auf den nassen Felsen!</a-say></p><p class="lx-ex__ru">Не садись на мокрую скалу!</p></div>
+            
+          </div>
+          <div class="lx-card__acts" data-ui><button type="button" class="lx-card__flip" aria-expanded="false">Примеры</button><button type="button" class="lx-card__know" aria-pressed="false">Знаю</button></div>
+        </article>
+        <article class="lx-card" data-passive data-word="die Höhle" data-g="0" tabindex="0">
+          <div class="lx-card__face">
+            <div class="lx-card__top"><span class="lx-ico"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="m8 3 4 8 5-5 5 15H2L8 3z" /> </svg></span><div class="lx-card__w"><b class="lx-card__tr" lang="de"><i class="lx-art lx-art--die">die</i> Höhle</b><span class="lx-card__ru">пещера</span></div><button type="button" class="lx-say" data-say="die Höhle" aria-label="Послушать: die Höhle" data-ui><span class="lx-say__ico"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M11 4.702a.705.705 0 0 0-1.203-.498L6.413 7.587A1.4 1.4 0 0 1 5.416 8H3a1 1 0 0 0-1 1v6a1 1 0 0 0 1 1h2.416a1.4 1.4 0 0 1 .997.413l3.383 3.384A.705.705 0 0 0 11 19.298z" /> <path d="M16 9a5 5 0 0 1 0 6" /> <path d="M19.364 18.364a9 9 0 0 0 0-12.728" /> </svg></span></button></div>
+            <p class="lx-card__sub" data-ui><span>мн. ч.</span> <b lang="de">die Höhlen</b></p>
+            <p class="lx-card__tags" data-ui><span class="lx-card__pos">сущ.</span><span class="lx-card__pos lx-card__pos--passive">только узнавать</span></p>
+          </div>
+          <div class="lx-card__back">
+            
+            <dl class="lx-card__forms" data-ui><div><dt>сочетание</dt><dd lang="de">eine dunkle Höhle, in einer Höhle</dd></div></dl>
+            <div class="lx-ex"><p class="lx-ex__tr" lang="de"><a-say>In der Höhle ist es das ganze Jahr neun Grad kalt.</a-say></p><p class="lx-ex__ru">В пещере круглый год девять градусов.</p></div>
+            <div class="lx-ex"><p class="lx-ex__tr" lang="de"><a-say>Lew wollte unbedingt in die Höhle hineingehen.</a-say></p><p class="lx-ex__ru">Лев непременно хотел зайти в пещеру.</p></div>
+            <p class="lx-card__note">Созвучно с die Hölle, “ад”. Там одна гласная короче и l две.</p>
+          </div>
+          <div class="lx-card__acts" data-ui><button type="button" class="lx-card__flip" aria-expanded="false">Примеры</button><button type="button" class="lx-card__know" aria-pressed="false">Знаю</button></div>
+        </article>
+        <article class="lx-card" data-passive data-word="die Ebene" data-g="0" tabindex="0">
+          <div class="lx-card__face">
+            <div class="lx-card__top"><span class="lx-ico"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="m8 3 4 8 5-5 5 15H2L8 3z" /> </svg></span><div class="lx-card__w"><b class="lx-card__tr" lang="de"><i class="lx-art lx-art--die">die</i> Ebene</b><span class="lx-card__ru">равнина</span></div><button type="button" class="lx-say" data-say="die Ebene" aria-label="Послушать: die Ebene" data-ui><span class="lx-say__ico"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M11 4.702a.705.705 0 0 0-1.203-.498L6.413 7.587A1.4 1.4 0 0 1 5.416 8H3a1 1 0 0 0-1 1v6a1 1 0 0 0 1 1h2.416a1.4 1.4 0 0 1 .997.413l3.383 3.384A.705.705 0 0 0 11 19.298z" /> <path d="M16 9a5 5 0 0 1 0 6" /> <path d="M19.364 18.364a9 9 0 0 0 0-12.728" /> </svg></span></button></div>
+            <p class="lx-card__sub" data-ui><span>мн. ч.</span> <b lang="de">die Ebenen</b></p>
+            <p class="lx-card__tags" data-ui><span class="lx-card__pos">сущ.</span><span class="lx-card__pos lx-card__pos--passive">только узнавать</span></p>
+          </div>
+          <div class="lx-card__back">
+            
+            <dl class="lx-card__forms" data-ui><div><dt>сочетание</dt><dd lang="de">eine weite Ebene</dd></div></dl>
+            <div class="lx-ex"><p class="lx-ex__tr" lang="de"><a-say>Nördlich von Köln beginnt eine große Ebene.</a-say></p><p class="lx-ex__ru">К северу от Кёльна начинается большая равнина.</p></div>
+            <div class="lx-ex"><p class="lx-ex__tr" lang="de"><a-say>In der Ebene sieht man heute schon, wer morgen zu Besuch kommt.</a-say></p><p class="lx-ex__ru">На равнине уже сегодня видно, кто завтра придёт в гости.</p></div>
+            
+          </div>
+          <div class="lx-card__acts" data-ui><button type="button" class="lx-card__flip" aria-expanded="false">Примеры</button><button type="button" class="lx-card__know" aria-pressed="false">Знаю</button></div>
+        </article>
+      </div>
+      <h3 class="lx-group" data-g="1"><span class="lx-group__ico"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M2 12q2.5 2 5 0t5 0 5 0 5 0" /> <path d="M2 19q2.5 2 5 0t5 0 5 0 5 0" /> <path d="M2 5q2.5 2 5 0t5 0 5 0 5 0" /> </svg></span><span>Вода</span></h3>
+      <div class="lx-cards" data-g="1">
+        <article class="lx-card" data-word="der See" data-g="1" tabindex="0">
+          <div class="lx-card__face">
+            <div class="lx-card__top"><span class="lx-ico"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M2 12q2.5 2 5 0t5 0 5 0 5 0" /> <path d="M2 19q2.5 2 5 0t5 0 5 0 5 0" /> <path d="M2 5q2.5 2 5 0t5 0 5 0 5 0" /> </svg></span><div class="lx-card__w"><b class="lx-card__tr" lang="de"><i class="lx-art lx-art--der">der</i> See</b><span class="lx-card__ru">озеро</span></div><button type="button" class="lx-say" data-say="der See" aria-label="Послушать: der See" data-ui><span class="lx-say__ico"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M11 4.702a.705.705 0 0 0-1.203-.498L6.413 7.587A1.4 1.4 0 0 1 5.416 8H3a1 1 0 0 0-1 1v6a1 1 0 0 0 1 1h2.416a1.4 1.4 0 0 1 .997.413l3.383 3.384A.705.705 0 0 0 11 19.298z" /> <path d="M16 9a5 5 0 0 1 0 6" /> <path d="M19.364 18.364a9 9 0 0 0 0-12.728" /> </svg></span></button></div>
+            <p class="lx-card__sub" data-ui><span>мн. ч.</span> <b lang="de">die Seen</b></p>
+            <p class="lx-card__tags" data-ui><span class="lx-card__pos">сущ.</span></p>
+          </div>
+          <div class="lx-card__back">
+            
+            <dl class="lx-card__forms" data-ui><div><dt>сочетание</dt><dd lang="de">an den See fahren, am See sitzen</dd></div></dl>
+            <div class="lx-ex"><p class="lx-ex__tr" lang="de"><a-say>Der See ist so klar, dass man die Fische zählen kann.</a-say></p><p class="lx-ex__ru">Озеро такое прозрачное, что можно пересчитать рыб.</p></div>
+            <div class="lx-ex"><p class="lx-ex__tr" lang="de"><a-say>Am Samstag fahren wir an den See und grillen.</a-say></p><p class="lx-ex__ru">В субботу едем на озеро, будут шашлыки.</p></div>
+            <p class="lx-card__note">der See: озеро, его можно обойти. die See: море, обойти не получится.</p>
+          </div>
+          <div class="lx-card__acts" data-ui><button type="button" class="lx-card__flip" aria-expanded="false">Примеры</button><button type="button" class="lx-card__know" aria-pressed="false">Знаю</button></div>
+        </article>
+        <article class="lx-card" data-word="die See" data-g="1" tabindex="0">
+          <div class="lx-card__face">
+            <div class="lx-card__top"><span class="lx-ico"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M12 2v2" /> <path d="M12 9.189V13" /> <path d="M19 12V6a2 2 0 00-2-2H7a2 2 0 00-2 2v6" /> <path d="M19.38 19A11.6 11.6 0 0021 13l-8.188-3.639a2 2 0 00-1.624 0L3 13.001a11.6 11.6 0 002.81 7.76" /> <path d="M2 20c.6.5 1.2 1 2.5 1 2.5 0 2.5-2 5-2 1.3 0 1.9.5 2.5 1s1.2 1 2.5 1c2.5 0 2.5-2 5-2 1.3 0 1.9.5 2.5 1" /> </svg></span><div class="lx-card__w"><b class="lx-card__tr" lang="de"><i class="lx-art lx-art--die">die</i> See</b><span class="lx-card__ru">море</span></div><button type="button" class="lx-say" data-say="die See" aria-label="Послушать: die See" data-ui><span class="lx-say__ico"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M11 4.702a.705.705 0 0 0-1.203-.498L6.413 7.587A1.4 1.4 0 0 1 5.416 8H3a1 1 0 0 0-1 1v6a1 1 0 0 0 1 1h2.416a1.4 1.4 0 0 1 .997.413l3.383 3.384A.705.705 0 0 0 11 19.298z" /> <path d="M16 9a5 5 0 0 1 0 6" /> <path d="M19.364 18.364a9 9 0 0 0 0-12.728" /> </svg></span></button></div>
+            <p class="lx-card__sub" data-ui><span>только ед. ч.</span></p>
+            <p class="lx-card__tags" data-ui><span class="lx-card__pos">сущ.</span></p>
+          </div>
+          <div class="lx-card__back">
+            
+            <dl class="lx-card__forms" data-ui><div><dt>сочетание</dt><dd lang="de">an die See fahren, an der See wohnen, die Nordsee</dd></div></dl>
+            <div class="lx-ex"><p class="lx-ex__tr" lang="de"><a-say>Wir fahren an die See, Lew will endlich richtige Wellen sehen.</a-say></p><p class="lx-ex__ru">Мы едем на море, Лев хочет наконец увидеть настоящие волны.</p></div>
+            <div class="lx-ex"><p class="lx-ex__tr" lang="de"><a-say>Meine Tante wohnt an der See, direkt hinter dem Deich.</a-say></p><p class="lx-ex__ru">Моя тётя живёт у моря, сразу за дамбой.</p></div>
+            <p class="lx-card__note">То же, что das Meer. Поэтому и die Nordsee, и die Ostsee женского рода.</p>
+          </div>
+          <div class="lx-card__acts" data-ui><button type="button" class="lx-card__flip" aria-expanded="false">Примеры</button><button type="button" class="lx-card__know" aria-pressed="false">Знаю</button></div>
+        </article>
+        <article class="lx-card" data-word="das Ufer" data-g="1" tabindex="0">
+          <div class="lx-card__face">
+            <div class="lx-card__top"><span class="lx-ico"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M2 12q2.5 2 5 0t5 0 5 0 5 0" /> <path d="M2 19q2.5 2 5 0t5 0 5 0 5 0" /> <path d="M2 5q2.5 2 5 0t5 0 5 0 5 0" /> </svg></span><div class="lx-card__w"><b class="lx-card__tr" lang="de"><i class="lx-art lx-art--das">das</i> Ufer</b><span class="lx-card__ru">берег (реки, озера)</span></div><button type="button" class="lx-say" data-say="das Ufer" aria-label="Послушать: das Ufer" data-ui><span class="lx-say__ico"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M11 4.702a.705.705 0 0 0-1.203-.498L6.413 7.587A1.4 1.4 0 0 1 5.416 8H3a1 1 0 0 0-1 1v6a1 1 0 0 0 1 1h2.416a1.4 1.4 0 0 1 .997.413l3.383 3.384A.705.705 0 0 0 11 19.298z" /> <path d="M16 9a5 5 0 0 1 0 6" /> <path d="M19.364 18.364a9 9 0 0 0 0-12.728" /> </svg></span></button></div>
+            <p class="lx-card__sub" data-ui><span>мн. ч.</span> <b lang="de">die Ufer</b></p>
+            <p class="lx-card__tags" data-ui><span class="lx-card__pos">сущ.</span></p>
+          </div>
+          <div class="lx-card__back">
+            
+            <dl class="lx-card__forms" data-ui><div><dt>сочетание</dt><dd lang="de">am Ufer sitzen, das andere Ufer</dd></div></dl>
+            <div class="lx-ex"><p class="lx-ex__tr" lang="de"><a-say>Am anderen Ufer brennt noch ein Feuer.</a-say></p><p class="lx-ex__ru">На том берегу ещё горит костёр.</p></div>
+            <div class="lx-ex"><p class="lx-ex__tr" lang="de"><a-say>Das Boot liegt oben am Ufer.</a-say></p><p class="lx-ex__ru">Лодка лежит на берегу.</p></div>
+            
+          </div>
+          <div class="lx-card__acts" data-ui><button type="button" class="lx-card__flip" aria-expanded="false">Примеры</button><button type="button" class="lx-card__know" aria-pressed="false">Знаю</button></div>
+        </article>
+        <article class="lx-card" data-word="der Bach" data-g="1" tabindex="0">
+          <div class="lx-card__face">
+            <div class="lx-card__top"><span class="lx-ico"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M2 12q2.5 2 5 0t5 0 5 0 5 0" /> <path d="M2 19q2.5 2 5 0t5 0 5 0 5 0" /> <path d="M2 5q2.5 2 5 0t5 0 5 0 5 0" /> </svg></span><div class="lx-card__w"><b class="lx-card__tr" lang="de"><i class="lx-art lx-art--der">der</i> Bach</b><span class="lx-card__ru">ручей</span></div><button type="button" class="lx-say" data-say="der Bach" aria-label="Послушать: der Bach" data-ui><span class="lx-say__ico"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M11 4.702a.705.705 0 0 0-1.203-.498L6.413 7.587A1.4 1.4 0 0 1 5.416 8H3a1 1 0 0 0-1 1v6a1 1 0 0 0 1 1h2.416a1.4 1.4 0 0 1 .997.413l3.383 3.384A.705.705 0 0 0 11 19.298z" /> <path d="M16 9a5 5 0 0 1 0 6" /> <path d="M19.364 18.364a9 9 0 0 0 0-12.728" /> </svg></span></button></div>
+            <p class="lx-card__sub" data-ui><span>мн. ч.</span> <b lang="de">die Bäche</b></p>
+            <p class="lx-card__tags" data-ui><span class="lx-card__pos">сущ.</span></p>
+          </div>
+          <div class="lx-card__back">
+            
+            <dl class="lx-card__forms" data-ui><div><dt>сочетание</dt><dd lang="de">am Bach entlang, über den Bach springen</dd></div></dl>
+            <div class="lx-ex"><p class="lx-ex__tr" lang="de"><a-say>Als Kinder haben wir im Bach kleine Dämme gebaut.</a-say></p><p class="lx-ex__ru">В детстве мы строили на ручье маленькие плотины.</p></div>
+            <div class="lx-ex"><p class="lx-ex__tr" lang="de"><a-say>Spring über den Bach, er ist ganz schmal!</a-say></p><p class="lx-ex__ru">Прыгай через ручей, он совсем узкий!</p></div>
+            
+          </div>
+          <div class="lx-card__acts" data-ui><button type="button" class="lx-card__flip" aria-expanded="false">Примеры</button><button type="button" class="lx-card__know" aria-pressed="false">Знаю</button></div>
+        </article>
+        <article class="lx-card" data-word="die Küste" data-g="1" tabindex="0">
+          <div class="lx-card__face">
+            <div class="lx-card__top"><span class="lx-ico"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M2 12q2.5 2 5 0t5 0 5 0 5 0" /> <path d="M2 19q2.5 2 5 0t5 0 5 0 5 0" /> <path d="M2 5q2.5 2 5 0t5 0 5 0 5 0" /> </svg></span><div class="lx-card__w"><b class="lx-card__tr" lang="de"><i class="lx-art lx-art--die">die</i> Küste</b><span class="lx-card__ru">морской берег, побережье</span></div><button type="button" class="lx-say" data-say="die Küste" aria-label="Послушать: die Küste" data-ui><span class="lx-say__ico"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M11 4.702a.705.705 0 0 0-1.203-.498L6.413 7.587A1.4 1.4 0 0 1 5.416 8H3a1 1 0 0 0-1 1v6a1 1 0 0 0 1 1h2.416a1.4 1.4 0 0 1 .997.413l3.383 3.384A.705.705 0 0 0 11 19.298z" /> <path d="M16 9a5 5 0 0 1 0 6" /> <path d="M19.364 18.364a9 9 0 0 0 0-12.728" /> </svg></span></button></div>
+            <p class="lx-card__sub" data-ui><span>мн. ч.</span> <b lang="de">die Küsten</b></p>
+            <p class="lx-card__tags" data-ui><span class="lx-card__pos">сущ.</span></p>
+          </div>
+          <div class="lx-card__back">
+            
+            <dl class="lx-card__forms" data-ui><div><dt>сочетание</dt><dd lang="de">an der Küste, eine steile Küste</dd></div></dl>
+            <div class="lx-ex"><p class="lx-ex__tr" lang="de"><a-say>An der Küste weht fast immer Wind.</a-say></p><p class="lx-ex__ru">На побережье почти всегда ветер.</p></div>
+            <div class="lx-ex"><p class="lx-ex__tr" lang="de"><a-say>Von der Küste bis zur Insel braucht die Fähre eine Stunde.</a-say></p><p class="lx-ex__ru">От берега до острова паром идёт час.</p></div>
+            
+          </div>
+          <div class="lx-card__acts" data-ui><button type="button" class="lx-card__flip" aria-expanded="false">Примеры</button><button type="button" class="lx-card__know" aria-pressed="false">Знаю</button></div>
+        </article>
+        <article class="lx-card" data-word="die Welle" data-g="1" tabindex="0">
+          <div class="lx-card__face">
+            <div class="lx-card__top"><span class="lx-ico"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M2 12q2.5 2 5 0t5 0 5 0 5 0" /> <path d="M2 19q2.5 2 5 0t5 0 5 0 5 0" /> <path d="M2 5q2.5 2 5 0t5 0 5 0 5 0" /> </svg></span><div class="lx-card__w"><b class="lx-card__tr" lang="de"><i class="lx-art lx-art--die">die</i> Welle</b><span class="lx-card__ru">волна</span></div><button type="button" class="lx-say" data-say="die Welle" aria-label="Послушать: die Welle" data-ui><span class="lx-say__ico"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M11 4.702a.705.705 0 0 0-1.203-.498L6.413 7.587A1.4 1.4 0 0 1 5.416 8H3a1 1 0 0 0-1 1v6a1 1 0 0 0 1 1h2.416a1.4 1.4 0 0 1 .997.413l3.383 3.384A.705.705 0 0 0 11 19.298z" /> <path d="M16 9a5 5 0 0 1 0 6" /> <path d="M19.364 18.364a9 9 0 0 0 0-12.728" /> </svg></span></button></div>
+            <p class="lx-card__sub" data-ui><span>мн. ч.</span> <b lang="de">die Wellen</b></p>
+            <p class="lx-card__tags" data-ui><span class="lx-card__pos">сущ.</span></p>
+          </div>
+          <div class="lx-card__back">
+            
+            <dl class="lx-card__forms" data-ui><div><dt>сочетание</dt><dd lang="de">hohe Wellen</dd></div></dl>
+            <div class="lx-ex"><p class="lx-ex__tr" lang="de"><a-say>Die Wellen waren höher als Lew mit seinem Eimer.</a-say></p><p class="lx-ex__ru">Волны были выше Льва с ведром на голове.</p></div>
+            <div class="lx-ex"><p class="lx-ex__tr" lang="de"><a-say>Eine große Welle hat meine Schuhe mitgenommen.</a-say></p><p class="lx-ex__ru">Большая волна унесла мои туфли.</p></div>
+            
+          </div>
+          <div class="lx-card__acts" data-ui><button type="button" class="lx-card__flip" aria-expanded="false">Примеры</button><button type="button" class="lx-card__know" aria-pressed="false">Знаю</button></div>
+        </article>
+        <article class="lx-card" data-word="die Insel" data-g="1" tabindex="0">
+          <div class="lx-card__face">
+            <div class="lx-card__top"><span class="lx-ico"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M13 8c0-2.76-2.46-5-5.5-5S2 5.24 2 8h2l1-1 1 1h4" /> <path d="M13 7.14A5.82 5.82 0 0 1 16.5 6c3.04 0 5.5 2.24 5.5 5h-3l-1-1-1 1h-3" /> <path d="M5.89 9.71c-2.15 2.15-2.3 5.47-.35 7.43l4.24-4.25.7-.7.71-.71 2.12-2.12c-1.95-1.96-5.27-1.8-7.42.35" /> <path d="M11 15.5c.5 2.5-.17 4.5-1 6.5h4c2-5.5-.5-12-1-14" /> </svg></span><div class="lx-card__w"><b class="lx-card__tr" lang="de"><i class="lx-art lx-art--die">die</i> Insel</b><span class="lx-card__ru">остров</span></div><button type="button" class="lx-say" data-say="die Insel" aria-label="Послушать: die Insel" data-ui><span class="lx-say__ico"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M11 4.702a.705.705 0 0 0-1.203-.498L6.413 7.587A1.4 1.4 0 0 1 5.416 8H3a1 1 0 0 0-1 1v6a1 1 0 0 0 1 1h2.416a1.4 1.4 0 0 1 .997.413l3.383 3.384A.705.705 0 0 0 11 19.298z" /> <path d="M16 9a5 5 0 0 1 0 6" /> <path d="M19.364 18.364a9 9 0 0 0 0-12.728" /> </svg></span></button></div>
+            <p class="lx-card__sub" data-ui><span>мн. ч.</span> <b lang="de">die Inseln</b></p>
+            <p class="lx-card__tags" data-ui><span class="lx-card__pos">сущ.</span></p>
+          </div>
+          <div class="lx-card__back">
+            
+            <dl class="lx-card__forms" data-ui><div><dt>сочетание</dt><dd lang="de">auf einer Insel, auf die Insel fahren</dd></div></dl>
+            <div class="lx-ex"><p class="lx-ex__tr" lang="de"><a-say>Auf der Insel gibt es keine Autos, nur Pferde.</a-say></p><p class="lx-ex__ru">На острове нет машин, только лошади.</p></div>
+            <div class="lx-ex"><p class="lx-ex__tr" lang="de"><a-say>Welche drei Dinge nimmst du auf eine einsame Insel mit?</a-say></p><p class="lx-ex__ru">Какие три вещи ты возьмёшь на необитаемый остров?</p></div>
+            
+          </div>
+          <div class="lx-card__acts" data-ui><button type="button" class="lx-card__flip" aria-expanded="false">Примеры</button><button type="button" class="lx-card__know" aria-pressed="false">Знаю</button></div>
+        </article>
+        <article class="lx-card" data-passive data-word="die Quelle" data-g="1" tabindex="0">
+          <div class="lx-card__face">
+            <div class="lx-card__top"><span class="lx-ico"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M7 16.3c2.2 0 4-1.83 4-4.05 0-1.16-.57-2.26-1.71-3.19S7.29 6.75 7 5.3c-.29 1.45-1.14 2.84-2.29 3.76S3 11.1 3 12.25c0 2.22 1.8 4.05 4 4.05z" /> <path d="M12.56 6.6A10.97 10.97 0 0 0 14 3.02c.5 2.5 2 4.9 4 6.5s3 3.5 3 5.5a6.98 6.98 0 0 1-11.91 4.97" /> </svg></span><div class="lx-card__w"><b class="lx-card__tr" lang="de"><i class="lx-art lx-art--die">die</i> Quelle</b><span class="lx-card__ru">родник, источник</span></div><button type="button" class="lx-say" data-say="die Quelle" aria-label="Послушать: die Quelle" data-ui><span class="lx-say__ico"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M11 4.702a.705.705 0 0 0-1.203-.498L6.413 7.587A1.4 1.4 0 0 1 5.416 8H3a1 1 0 0 0-1 1v6a1 1 0 0 0 1 1h2.416a1.4 1.4 0 0 1 .997.413l3.383 3.384A.705.705 0 0 0 11 19.298z" /> <path d="M16 9a5 5 0 0 1 0 6" /> <path d="M19.364 18.364a9 9 0 0 0 0-12.728" /> </svg></span></button></div>
+            <p class="lx-card__sub" data-ui><span>мн. ч.</span> <b lang="de">die Quellen</b></p>
+            <p class="lx-card__tags" data-ui><span class="lx-card__pos">сущ.</span><span class="lx-card__pos lx-card__pos--passive">только узнавать</span></p>
+          </div>
+          <div class="lx-card__back">
+            
+            <dl class="lx-card__forms" data-ui><div><dt>сочетание</dt><dd lang="de">das Wasser aus der Quelle</dd></div></dl>
+            <div class="lx-ex"><p class="lx-ex__tr" lang="de"><a-say>Das Wasser aus dieser Quelle kann man trinken.</a-say></p><p class="lx-ex__ru">Воду из этого родника можно пить.</p></div>
+            <div class="lx-ex"><p class="lx-ex__tr" lang="de"><a-say>Die Quelle der Donau liegt im Schwarzwald.</a-say></p><p class="lx-ex__ru">Исток Дуная находится в Шварцвальде.</p></div>
+            <p class="lx-card__note">Источник в статье это тоже die Quelle.</p>
+          </div>
+          <div class="lx-card__acts" data-ui><button type="button" class="lx-card__flip" aria-expanded="false">Примеры</button><button type="button" class="lx-card__know" aria-pressed="false">Знаю</button></div>
+        </article>
+      </div>
+      <h3 class="lx-group" data-g="2"><span class="lx-group__ico"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M10 10v.2A3 3 0 0 1 8.9 16H5a3 3 0 0 1-1-5.8V10a3 3 0 0 1 6 0Z" /> <path d="M7 16v6" /> <path d="M13 19v3" /> <path d="M12 19h8.3a1 1 0 0 0 .7-1.7L18 14h.3a1 1 0 0 0 .7-1.7L16 9h.2a1 1 0 0 0 .8-1.7L13 3l-1.4 1.5" /> </svg></span><span>Луг, тропа, земля</span></h3>
+      <div class="lx-cards" data-g="2">
+        <article class="lx-card" data-word="die Landschaft" data-g="2" tabindex="0">
+          <div class="lx-card__face">
+            <div class="lx-card__top"><span class="lx-ico"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M10 10v.2A3 3 0 0 1 8.9 16H5a3 3 0 0 1-1-5.8V10a3 3 0 0 1 6 0Z" /> <path d="M7 16v6" /> <path d="M13 19v3" /> <path d="M12 19h8.3a1 1 0 0 0 .7-1.7L18 14h.3a1 1 0 0 0 .7-1.7L16 9h.2a1 1 0 0 0 .8-1.7L13 3l-1.4 1.5" /> </svg></span><div class="lx-card__w"><b class="lx-card__tr" lang="de"><i class="lx-art lx-art--die">die</i> Landschaft</b><span class="lx-card__ru">пейзаж, ландшафт</span></div><button type="button" class="lx-say" data-say="die Landschaft" aria-label="Послушать: die Landschaft" data-ui><span class="lx-say__ico"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M11 4.702a.705.705 0 0 0-1.203-.498L6.413 7.587A1.4 1.4 0 0 1 5.416 8H3a1 1 0 0 0-1 1v6a1 1 0 0 0 1 1h2.416a1.4 1.4 0 0 1 .997.413l3.383 3.384A.705.705 0 0 0 11 19.298z" /> <path d="M16 9a5 5 0 0 1 0 6" /> <path d="M19.364 18.364a9 9 0 0 0 0-12.728" /> </svg></span></button></div>
+            <p class="lx-card__sub" data-ui><span>мн. ч.</span> <b lang="de">die Landschaften</b></p>
+            <p class="lx-card__tags" data-ui><span class="lx-card__pos">сущ.</span></p>
+          </div>
+          <div class="lx-card__back">
+            
+            <dl class="lx-card__forms" data-ui><div><dt>сочетание</dt><dd lang="de">eine flache Landschaft</dd></div></dl>
+            <div class="lx-ex"><p class="lx-ex__tr" lang="de"><a-say>Die Landschaft in der Eifel erinnert mich an ein Kinderbuch.</a-say></p><p class="lx-ex__ru">Пейзаж в Айфеле напоминает мне детскую книжку.</p></div>
+            <div class="lx-ex"><p class="lx-ex__tr" lang="de"><a-say>Aus dem Zug sieht man die schönste Landschaft.</a-say></p><p class="lx-ex__ru">Самый красивый пейзаж видно из поезда.</p></div>
+            
+          </div>
+          <div class="lx-card__acts" data-ui><button type="button" class="lx-card__flip" aria-expanded="false">Примеры</button><button type="button" class="lx-card__know" aria-pressed="false">Знаю</button></div>
+        </article>
+        <article class="lx-card" data-word="die Wiese" data-g="2" tabindex="0">
+          <div class="lx-card__face">
+            <div class="lx-card__top"><span class="lx-ico"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M12 5a3 3 0 1 1 3 3m-3-3a3 3 0 1 0-3 3m3-3v1M9 8a3 3 0 1 0 3 3M9 8h1m5 0a3 3 0 1 1-3 3m3-3h-1m-2 3v-1" /> <circle cx="12" cy="8" r="2" /> <path d="M12 10v12" /> <path d="M12 22c4.2 0 7-1.667 7-5-4.2 0-7 1.667-7 5Z" /> <path d="M12 22c-4.2 0-7-1.667-7-5 4.2 0 7 1.667 7 5Z" /> </svg></span><div class="lx-card__w"><b class="lx-card__tr" lang="de"><i class="lx-art lx-art--die">die</i> Wiese</b><span class="lx-card__ru">луг</span></div><button type="button" class="lx-say" data-say="die Wiese" aria-label="Послушать: die Wiese" data-ui><span class="lx-say__ico"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M11 4.702a.705.705 0 0 0-1.203-.498L6.413 7.587A1.4 1.4 0 0 1 5.416 8H3a1 1 0 0 0-1 1v6a1 1 0 0 0 1 1h2.416a1.4 1.4 0 0 1 .997.413l3.383 3.384A.705.705 0 0 0 11 19.298z" /> <path d="M16 9a5 5 0 0 1 0 6" /> <path d="M19.364 18.364a9 9 0 0 0 0-12.728" /> </svg></span></button></div>
+            <p class="lx-card__sub" data-ui><span>мн. ч.</span> <b lang="de">die Wiesen</b></p>
+            <p class="lx-card__tags" data-ui><span class="lx-card__pos">сущ.</span></p>
+          </div>
+          <div class="lx-card__back">
+            
+            <dl class="lx-card__forms" data-ui><div><dt>сочетание</dt><dd lang="de">auf der Wiese liegen, eine Wiese voller Blumen</dd></div></dl>
+            <div class="lx-ex"><p class="lx-ex__tr" lang="de"><a-say>Die Schafe stehen auf der Wiese und kauen.</a-say></p><p class="lx-ex__ru">Овцы стоят на лугу и жуют.</p></div>
+            <div class="lx-ex"><p class="lx-ex__tr" lang="de"><a-say>Im Mai ist die ganze Wiese gelb.</a-say></p><p class="lx-ex__ru">В мае весь луг жёлтый.</p></div>
+            
+          </div>
+          <div class="lx-card__acts" data-ui><button type="button" class="lx-card__flip" aria-expanded="false">Примеры</button><button type="button" class="lx-card__know" aria-pressed="false">Знаю</button></div>
+        </article>
+        <article class="lx-card" data-word="der Pfad" data-g="2" tabindex="0">
+          <div class="lx-card__face">
+            <div class="lx-card__top"><span class="lx-ico"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M4 16v-2.38C4 11.5 2.97 10.5 3 8c.03-2.72 1.49-6 4.5-6C9.37 2 10 3.8 10 5.5c0 3.11-2 5.66-2 8.68V16a2 2 0 1 1-4 0Z" /> <path d="M20 20v-2.38c0-2.12 1.03-3.12 1-5.62-.03-2.72-1.49-6-4.5-6C14.63 6 14 7.8 14 9.5c0 3.11 2 5.66 2 8.68V20a2 2 0 1 0 4 0Z" /> <path d="M16 17h4" /> <path d="M4 13h4" /> </svg></span><div class="lx-card__w"><b class="lx-card__tr" lang="de"><i class="lx-art lx-art--der">der</i> Pfad</b><span class="lx-card__ru">тропа</span></div><button type="button" class="lx-say" data-say="der Pfad" aria-label="Послушать: der Pfad" data-ui><span class="lx-say__ico"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M11 4.702a.705.705 0 0 0-1.203-.498L6.413 7.587A1.4 1.4 0 0 1 5.416 8H3a1 1 0 0 0-1 1v6a1 1 0 0 0 1 1h2.416a1.4 1.4 0 0 1 .997.413l3.383 3.384A.705.705 0 0 0 11 19.298z" /> <path d="M16 9a5 5 0 0 1 0 6" /> <path d="M19.364 18.364a9 9 0 0 0 0-12.728" /> </svg></span></button></div>
+            <p class="lx-card__sub" data-ui><span>мн. ч.</span> <b lang="de">die Pfade</b></p>
+            <p class="lx-card__tags" data-ui><span class="lx-card__pos">сущ.</span></p>
+          </div>
+          <div class="lx-card__back">
+            
+            <dl class="lx-card__forms" data-ui><div><dt>сочетание</dt><dd lang="de">ein schmaler Pfad</dd></div></dl>
+            <div class="lx-ex"><p class="lx-ex__tr" lang="de"><a-say>Der Pfad ist so schmal, dass man hintereinander gehen muss.</a-say></p><p class="lx-ex__ru">Тропа такая узкая, что идти надо друг за другом.</p></div>
+            <div class="lx-ex"><p class="lx-ex__tr" lang="de"><a-say>Nach der Brücke beginnt links ein schmaler Pfad.</a-say></p><p class="lx-ex__ru">После моста слева начинается узкая тропа.</p></div>
+            
+          </div>
+          <div class="lx-card__acts" data-ui><button type="button" class="lx-card__flip" aria-expanded="false">Примеры</button><button type="button" class="lx-card__know" aria-pressed="false">Знаю</button></div>
+        </article>
+        <article class="lx-card" data-passive data-word="der Boden" data-g="2" tabindex="0">
+          <div class="lx-card__face">
+            <div class="lx-card__top"><span class="lx-ico"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M14 9.536V7a4 4 0 0 1 4-4h1.5a.5.5 0 0 1 .5.5V5a4 4 0 0 1-4 4 4 4 0 0 0-4 4c0 2 1 3 1 5a5 5 0 0 1-1 3" /> <path d="M4 9a5 5 0 0 1 8 4 5 5 0 0 1-8-4" /> <path d="M5 21h14" /> </svg></span><div class="lx-card__w"><b class="lx-card__tr" lang="de"><i class="lx-art lx-art--der">der</i> Boden</b><span class="lx-card__ru">земля, почва</span></div><button type="button" class="lx-say" data-say="der Boden" aria-label="Послушать: der Boden" data-ui><span class="lx-say__ico"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M11 4.702a.705.705 0 0 0-1.203-.498L6.413 7.587A1.4 1.4 0 0 1 5.416 8H3a1 1 0 0 0-1 1v6a1 1 0 0 0 1 1h2.416a1.4 1.4 0 0 1 .997.413l3.383 3.384A.705.705 0 0 0 11 19.298z" /> <path d="M16 9a5 5 0 0 1 0 6" /> <path d="M19.364 18.364a9 9 0 0 0 0-12.728" /> </svg></span></button></div>
+            <p class="lx-card__sub" data-ui><span>мн. ч.</span> <b lang="de">die Böden</b></p>
+            <p class="lx-card__tags" data-ui><span class="lx-card__pos">сущ.</span><span class="lx-card__pos lx-card__pos--passive">только узнавать</span></p>
+          </div>
+          <div class="lx-card__back">
+            
+            <dl class="lx-card__forms" data-ui><div><dt>сочетание</dt><dd lang="de">auf dem Boden, trockener Boden</dd></div></dl>
+            <div class="lx-ex"><p class="lx-ex__tr" lang="de"><a-say>Der Boden ist noch nass, wir brauchen eine Decke.</a-say></p><p class="lx-ex__ru">Земля ещё мокрая, нам нужно одеяло.</p></div>
+            <div class="lx-ex"><p class="lx-ex__tr" lang="de"><a-say>Auf diesem Boden wächst nur Gras.</a-say></p><p class="lx-ex__ru">На такой почве растёт только трава.</p></div>
+            <p class="lx-card__note">Дома der Boden это пол.</p>
+          </div>
+          <div class="lx-card__acts" data-ui><button type="button" class="lx-card__flip" aria-expanded="false">Примеры</button><button type="button" class="lx-card__know" aria-pressed="false">Знаю</button></div>
+        </article>
+      </div>
+      <h3 class="lx-group" data-g="3"><span class="lx-group__ico"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M4 16v-2.38C4 11.5 2.97 10.5 3 8c.03-2.72 1.49-6 4.5-6C9.37 2 10 3.8 10 5.5c0 3.11-2 5.66-2 8.68V16a2 2 0 1 1-4 0Z" /> <path d="M20 20v-2.38c0-2.12 1.03-3.12 1-5.62-.03-2.72-1.49-6-4.5-6C14.63 6 14 7.8 14 9.5c0 3.11 2 5.66 2 8.68V20a2 2 0 1 0 4 0Z" /> <path d="M16 17h4" /> <path d="M4 13h4" /> </svg></span><span>В пути</span></h3>
+      <div class="lx-cards" data-g="3">
+        <article class="lx-card" data-word="wandern" data-g="3" tabindex="0">
+          <div class="lx-card__face">
+            <div class="lx-card__top"><span class="lx-ico"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M4 16v-2.38C4 11.5 2.97 10.5 3 8c.03-2.72 1.49-6 4.5-6C9.37 2 10 3.8 10 5.5c0 3.11-2 5.66-2 8.68V16a2 2 0 1 1-4 0Z" /> <path d="M20 20v-2.38c0-2.12 1.03-3.12 1-5.62-.03-2.72-1.49-6-4.5-6C14.63 6 14 7.8 14 9.5c0 3.11 2 5.66 2 8.68V20a2 2 0 1 0 4 0Z" /> <path d="M16 17h4" /> <path d="M4 13h4" /> </svg></span><div class="lx-card__w"><b class="lx-card__tr" lang="de">wandern</b><span class="lx-card__ru">ходить в поход</span></div><button type="button" class="lx-say" data-say="wandern" aria-label="Послушать: wandern" data-ui><span class="lx-say__ico"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M11 4.702a.705.705 0 0 0-1.203-.498L6.413 7.587A1.4 1.4 0 0 1 5.416 8H3a1 1 0 0 0-1 1v6a1 1 0 0 0 1 1h2.416a1.4 1.4 0 0 1 .997.413l3.383 3.384A.705.705 0 0 0 11 19.298z" /> <path d="M16 9a5 5 0 0 1 0 6" /> <path d="M19.364 18.364a9 9 0 0 0 0-12.728" /> </svg></span></button></div>
+            <p class="lx-card__sub" data-ui><b lang="de">er wandert, ist gewandert</b></p>
+            <p class="lx-card__tags" data-ui><span class="lx-card__pos">глагол</span></p>
+          </div>
+          <div class="lx-card__back">
+            
+            <dl class="lx-card__forms" data-ui><div><dt>er, sie, es</dt><dd lang="de">wandert</dd></div><div><dt>Präteritum</dt><dd lang="de">wanderte</dd></div><div><dt>Perfekt</dt><dd lang="de">ist gewandert</dd></div><div><dt>управление</dt><dd lang="de">durch den Wald wandern, auf einen Berg wandern</dd></div></dl>
+            <div class="lx-ex"><p class="lx-ex__tr" lang="de"><a-say>Wir sind sechs Stunden gewandert und haben niemanden getroffen.</a-say></p><p class="lx-ex__ru">Мы шли шесть часов и никого не встретили.</p></div>
+            <div class="lx-ex"><p class="lx-ex__tr" lang="de"><a-say>Wanderst du gern allein oder mit anderen?</a-say></p><p class="lx-ex__ru">Ты любишь ходить в походы одна или с компанией?</p></div>
+            <p class="lx-card__note">spazieren gehen это погулять у дома, wandern требует ботинок и плана.</p>
+          </div>
+          <div class="lx-card__acts" data-ui><button type="button" class="lx-card__flip" aria-expanded="false">Примеры</button><button type="button" class="lx-card__know" aria-pressed="false">Знаю</button></div>
+        </article>
+        <article class="lx-card" data-passive data-word="klettern" data-g="3" tabindex="0">
+          <div class="lx-card__face">
+            <div class="lx-card__top"><span class="lx-ico"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="m8 3 4 8 5-5 5 15H2L8 3z" /> </svg></span><div class="lx-card__w"><b class="lx-card__tr" lang="de">klettern</b><span class="lx-card__ru">лазать, карабкаться</span></div><button type="button" class="lx-say" data-say="klettern" aria-label="Послушать: klettern" data-ui><span class="lx-say__ico"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M11 4.702a.705.705 0 0 0-1.203-.498L6.413 7.587A1.4 1.4 0 0 1 5.416 8H3a1 1 0 0 0-1 1v6a1 1 0 0 0 1 1h2.416a1.4 1.4 0 0 1 .997.413l3.383 3.384A.705.705 0 0 0 11 19.298z" /> <path d="M16 9a5 5 0 0 1 0 6" /> <path d="M19.364 18.364a9 9 0 0 0 0-12.728" /> </svg></span></button></div>
+            <p class="lx-card__sub" data-ui><b lang="de">er klettert, ist geklettert</b></p>
+            <p class="lx-card__tags" data-ui><span class="lx-card__pos">глагол</span><span class="lx-card__pos lx-card__pos--passive">только узнавать</span></p>
+          </div>
+          <div class="lx-card__back">
+            
+            <dl class="lx-card__forms" data-ui><div><dt>er, sie, es</dt><dd lang="de">klettert</dd></div><div><dt>Präteritum</dt><dd lang="de">kletterte</dd></div><div><dt>Perfekt</dt><dd lang="de">ist geklettert</dd></div><div><dt>управление</dt><dd lang="de">auf einen Felsen klettern</dd></div></dl>
+            <div class="lx-ex"><p class="lx-ex__tr" lang="de"><a-say>Paulina klettert jeden Dienstag in der Halle.</a-say></p><p class="lx-ex__ru">Паулина каждый вторник лазает в зале.</p></div>
+            <div class="lx-ex"><p class="lx-ex__tr" lang="de"><a-say>Zuletzt mussten wir über Steine klettern.</a-say></p><p class="lx-ex__ru">Под конец нам пришлось карабкаться по камням.</p></div>
+            
+          </div>
+          <div class="lx-card__acts" data-ui><button type="button" class="lx-card__flip" aria-expanded="false">Примеры</button><button type="button" class="lx-card__know" aria-pressed="false">Знаю</button></div>
+        </article>
+        <article class="lx-card" data-word="sich verlaufen" data-g="3" tabindex="0">
+          <div class="lx-card__face">
+            <div class="lx-card__top"><span class="lx-ico"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M14.106 5.553a2 2 0 0 0 1.788 0l3.659-1.83A1 1 0 0 1 21 4.619v12.764a1 1 0 0 1-.553.894l-4.553 2.277a2 2 0 0 1-1.788 0l-4.212-2.106a2 2 0 0 0-1.788 0l-3.659 1.83A1 1 0 0 1 3 19.381V6.618a1 1 0 0 1 .553-.894l4.553-2.277a2 2 0 0 1 1.788 0z" /> <path d="M15 5.764v15" /> <path d="M9 3.236v15" /> </svg></span><div class="lx-card__w"><b class="lx-card__tr" lang="de">sich verlaufen</b><span class="lx-card__ru">заблудиться (пешком)</span></div><button type="button" class="lx-say" data-say="sich verlaufen" aria-label="Послушать: sich verlaufen" data-ui><span class="lx-say__ico"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M11 4.702a.705.705 0 0 0-1.203-.498L6.413 7.587A1.4 1.4 0 0 1 5.416 8H3a1 1 0 0 0-1 1v6a1 1 0 0 0 1 1h2.416a1.4 1.4 0 0 1 .997.413l3.383 3.384A.705.705 0 0 0 11 19.298z" /> <path d="M16 9a5 5 0 0 1 0 6" /> <path d="M19.364 18.364a9 9 0 0 0 0-12.728" /> </svg></span></button></div>
+            <p class="lx-card__sub" data-ui><b lang="de">er verläuft sich, hat sich verlaufen</b></p>
+            <p class="lx-card__tags" data-ui><span class="lx-card__pos">глагол</span></p>
+          </div>
+          <div class="lx-card__back">
+            
+            <dl class="lx-card__forms" data-ui><div><dt>er, sie, es</dt><dd lang="de">verläuft sich</dd></div><div><dt>Präteritum</dt><dd lang="de">verlief sich</dd></div><div><dt>Perfekt</dt><dd lang="de">hat sich verlaufen</dd></div><div><dt>управление</dt><dd lang="de">sich im Wald (Dat.) verlaufen</dd></div></dl>
+            <div class="lx-ex"><p class="lx-ex__tr" lang="de"><a-say>Ohne Schild haben wir uns sofort verlaufen.</a-say></p><p class="lx-ex__ru">Без указателя мы сразу заблудились.</p></div>
+            <div class="lx-ex"><p class="lx-ex__tr" lang="de"><a-say>In diesem Wald verläuft man sich leicht.</a-say></p><p class="lx-ex__ru">В этом лесу легко заблудиться.</p></div>
+            <p class="lx-card__note">На машине или велосипеде: sich verfahren.</p>
+          </div>
+          <div class="lx-card__acts" data-ui><button type="button" class="lx-card__flip" aria-expanded="false">Примеры</button><button type="button" class="lx-card__know" aria-pressed="false">Знаю</button></div>
+        </article>
+        <article class="lx-card" data-word="die Aussicht" data-g="3" tabindex="0">
+          <div class="lx-card__face">
+            <div class="lx-card__top"><span class="lx-ico"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M10 10h4" /> <path d="M19 7V4a1 1 0 0 0-1-1h-2a1 1 0 0 0-1 1v3" /> <path d="M20 21a2 2 0 0 0 2-2v-3.851c0-1.39-2-2.962-2-4.829V8a1 1 0 0 0-1-1h-4a1 1 0 0 0-1 1v11a2 2 0 0 0 2 2z" /> <path d="M 22 16 L 2 16" /> <path d="M4 21a2 2 0 0 1-2-2v-3.851c0-1.39 2-2.962 2-4.829V8a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v11a2 2 0 0 1-2 2z" /> <path d="M9 7V4a1 1 0 0 0-1-1H6a1 1 0 0 0-1 1v3" /> </svg></span><div class="lx-card__w"><b class="lx-card__tr" lang="de"><i class="lx-art lx-art--die">die</i> Aussicht</b><span class="lx-card__ru">вид</span></div><button type="button" class="lx-say" data-say="die Aussicht" aria-label="Послушать: die Aussicht" data-ui><span class="lx-say__ico"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M11 4.702a.705.705 0 0 0-1.203-.498L6.413 7.587A1.4 1.4 0 0 1 5.416 8H3a1 1 0 0 0-1 1v6a1 1 0 0 0 1 1h2.416a1.4 1.4 0 0 1 .997.413l3.383 3.384A.705.705 0 0 0 11 19.298z" /> <path d="M16 9a5 5 0 0 1 0 6" /> <path d="M19.364 18.364a9 9 0 0 0 0-12.728" /> </svg></span></button></div>
+            <p class="lx-card__sub" data-ui><span>мн. ч.</span> <b lang="de">die Aussichten</b></p>
+            <p class="lx-card__tags" data-ui><span class="lx-card__pos">сущ.</span></p>
+          </div>
+          <div class="lx-card__back">
+            
+            <dl class="lx-card__forms" data-ui><div><dt>сочетание</dt><dd lang="de">eine Aussicht auf den See, die Aussicht genießen</dd></div></dl>
+            <div class="lx-ex"><p class="lx-ex__tr" lang="de"><a-say>Oben haben wir eine halbe Stunde nur die Aussicht genossen.</a-say></p><p class="lx-ex__ru">Наверху мы полчаса просто наслаждались видом.</p></div>
+            <div class="lx-ex"><p class="lx-ex__tr" lang="de"><a-say>Das Zimmer hat eine schöne Aussicht auf das Tal.</a-say></p><p class="lx-ex__ru">Из комнаты красивый вид на долину.</p></div>
+            
+          </div>
+          <div class="lx-card__acts" data-ui><button type="button" class="lx-card__flip" aria-expanded="false">Примеры</button><button type="button" class="lx-card__know" aria-pressed="false">Знаю</button></div>
+        </article>
+        <article class="lx-card" data-word="die Hütte" data-g="3" tabindex="0">
+          <div class="lx-card__face">
+            <div class="lx-card__top"><span class="lx-ico"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M15 21v-8a1 1 0 0 0-1-1h-4a1 1 0 0 0-1 1v8" /> <path d="M3 10a2 2 0 0 1 .709-1.528l7-6a2 2 0 0 1 2.582 0l7 6A2 2 0 0 1 21 10v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z" /> </svg></span><div class="lx-card__w"><b class="lx-card__tr" lang="de"><i class="lx-art lx-art--die">die</i> Hütte</b><span class="lx-card__ru">хижина, горный приют</span></div><button type="button" class="lx-say" data-say="die Hütte" aria-label="Послушать: die Hütte" data-ui><span class="lx-say__ico"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M11 4.702a.705.705 0 0 0-1.203-.498L6.413 7.587A1.4 1.4 0 0 1 5.416 8H3a1 1 0 0 0-1 1v6a1 1 0 0 0 1 1h2.416a1.4 1.4 0 0 1 .997.413l3.383 3.384A.705.705 0 0 0 11 19.298z" /> <path d="M16 9a5 5 0 0 1 0 6" /> <path d="M19.364 18.364a9 9 0 0 0 0-12.728" /> </svg></span></button></div>
+            <p class="lx-card__sub" data-ui><span>мн. ч.</span> <b lang="de">die Hütten</b></p>
+            <p class="lx-card__tags" data-ui><span class="lx-card__pos">сущ.</span></p>
+          </div>
+          <div class="lx-card__back">
+            
+            <dl class="lx-card__forms" data-ui><div><dt>сочетание</dt><dd lang="de">in einer Hütte übernachten</dd></div></dl>
+            <div class="lx-ex"><p class="lx-ex__tr" lang="de"><a-say>In der Hütte gab es Suppe und Apfelkuchen.</a-say></p><p class="lx-ex__ru">В хижине кормили супом и яблочным пирогом.</p></div>
+            <div class="lx-ex"><p class="lx-ex__tr" lang="de"><a-say>Wir übernachten in einer kleinen Hütte ohne Strom.</a-say></p><p class="lx-ex__ru">Мы ночуем в маленькой хижине без электричества.</p></div>
+            
+          </div>
+          <div class="lx-card__acts" data-ui><button type="button" class="lx-card__flip" aria-expanded="false">Примеры</button><button type="button" class="lx-card__know" aria-pressed="false">Знаю</button></div>
+        </article>
+        <article class="lx-card" data-word="steil" data-g="3" tabindex="0">
+          <div class="lx-card__face">
+            <div class="lx-card__top"><span class="lx-ico"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M16 7h6v6" /> <path d="m22 7-8.5 8.5-5-5L2 17" /> </svg></span><div class="lx-card__w"><b class="lx-card__tr" lang="de">steil</b><span class="lx-card__ru">крутой (о склоне)</span></div><button type="button" class="lx-say" data-say="steil" aria-label="Послушать: steil" data-ui><span class="lx-say__ico"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M11 4.702a.705.705 0 0 0-1.203-.498L6.413 7.587A1.4 1.4 0 0 1 5.416 8H3a1 1 0 0 0-1 1v6a1 1 0 0 0 1 1h2.416a1.4 1.4 0 0 1 .997.413l3.383 3.384A.705.705 0 0 0 11 19.298z" /> <path d="M16 9a5 5 0 0 1 0 6" /> <path d="M19.364 18.364a9 9 0 0 0 0-12.728" /> </svg></span></button></div>
+            <p class="lx-card__sub" data-ui><b lang="de">steiler, am steilsten</b></p>
+            <p class="lx-card__tags" data-ui><span class="lx-card__pos">прил.</span></p>
+          </div>
+          <div class="lx-card__back">
+            
+            <dl class="lx-card__forms" data-ui><div><dt>сравнение</dt><dd lang="de">steiler</dd></div><div><dt>превосх.</dt><dd lang="de">am steilsten</dd></div><div><dt>сочетание</dt><dd lang="de">ein steiler Weg</dd></div></dl>
+            <div class="lx-ex"><p class="lx-ex__tr" lang="de"><a-say>Der letzte Teil des Weges ist richtig steil.</a-say></p><p class="lx-ex__ru">Последняя часть пути по-настоящему крутая.</p></div>
+            <div class="lx-ex"><p class="lx-ex__tr" lang="de"><a-say>Mit dem Kinderwagen ist die Straße zu steil.</a-say></p><p class="lx-ex__ru">С коляской эта улица слишком крутая.</p></div>
+            
+          </div>
+          <div class="lx-card__acts" data-ui><button type="button" class="lx-card__flip" aria-expanded="false">Примеры</button><button type="button" class="lx-card__know" aria-pressed="false">Знаю</button></div>
+        </article>
+        <article class="lx-card" data-word="flach" data-g="3" tabindex="0">
+          <div class="lx-card__face">
+            <div class="lx-card__top"><span class="lx-ico"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M5 12h14" /> </svg></span><div class="lx-card__w"><b class="lx-card__tr" lang="de">flach</b><span class="lx-card__ru">плоский, ровный</span></div><button type="button" class="lx-say" data-say="flach" aria-label="Послушать: flach" data-ui><span class="lx-say__ico"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M11 4.702a.705.705 0 0 0-1.203-.498L6.413 7.587A1.4 1.4 0 0 1 5.416 8H3a1 1 0 0 0-1 1v6a1 1 0 0 0 1 1h2.416a1.4 1.4 0 0 1 .997.413l3.383 3.384A.705.705 0 0 0 11 19.298z" /> <path d="M16 9a5 5 0 0 1 0 6" /> <path d="M19.364 18.364a9 9 0 0 0 0-12.728" /> </svg></span></button></div>
+            <p class="lx-card__sub" data-ui><b lang="de">flacher, am flachsten</b></p>
+            <p class="lx-card__tags" data-ui><span class="lx-card__pos">прил.</span></p>
+          </div>
+          <div class="lx-card__back">
+            
+            <dl class="lx-card__forms" data-ui><div><dt>сравнение</dt><dd lang="de">flacher</dd></div><div><dt>превосх.</dt><dd lang="de">am flachsten</dd></div><div><dt>сочетание</dt><dd lang="de">flaches Land, ein flacher See</dd></div></dl>
+            <div class="lx-ex"><p class="lx-ex__tr" lang="de"><a-say>Bei uns zu Hause ist das Land flach wie ein Tisch.</a-say></p><p class="lx-ex__ru">У нас дома земля плоская, как стол.</p></div>
+            <div class="lx-ex"><p class="lx-ex__tr" lang="de"><a-say>Am Ufer ist das Wasser flach, da können Kinder spielen.</a-say></p><p class="lx-ex__ru">У берега вода мелкая, там могут играть дети.</p></div>
+            <p class="lx-card__note">О воде flach значит “мелкий”.</p>
+          </div>
+          <div class="lx-card__acts" data-ui><button type="button" class="lx-card__flip" aria-expanded="false">Примеры</button><button type="button" class="lx-card__know" aria-pressed="false">Знаю</button></div>
+        </article>
+        <article class="lx-card" data-word="einsam" data-g="3" tabindex="0">
+          <div class="lx-card__face">
+            <div class="lx-card__top"><span class="lx-ico"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M8 19a4 4 0 0 1-2.24-7.32A3.5 3.5 0 0 1 9 6.03V6a3 3 0 1 1 6 0v.04a3.5 3.5 0 0 1 3.24 5.65A4 4 0 0 1 16 19Z" /> <path d="M12 19v3" /> </svg></span><div class="lx-card__w"><b class="lx-card__tr" lang="de">einsam</b><span class="lx-card__ru">безлюдный, одинокий</span></div><button type="button" class="lx-say" data-say="einsam" aria-label="Послушать: einsam" data-ui><span class="lx-say__ico"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M11 4.702a.705.705 0 0 0-1.203-.498L6.413 7.587A1.4 1.4 0 0 1 5.416 8H3a1 1 0 0 0-1 1v6a1 1 0 0 0 1 1h2.416a1.4 1.4 0 0 1 .997.413l3.383 3.384A.705.705 0 0 0 11 19.298z" /> <path d="M16 9a5 5 0 0 1 0 6" /> <path d="M19.364 18.364a9 9 0 0 0 0-12.728" /> </svg></span></button></div>
+            <p class="lx-card__sub" data-ui><b lang="de">einsamer, am einsamsten</b></p>
+            <p class="lx-card__tags" data-ui><span class="lx-card__pos">прил.</span></p>
+          </div>
+          <div class="lx-card__back">
+            
+            <dl class="lx-card__forms" data-ui><div><dt>сравнение</dt><dd lang="de">einsamer</dd></div><div><dt>превосх.</dt><dd lang="de">am einsamsten</dd></div><div><dt>сочетание</dt><dd lang="de">ein einsamer Strand, sich einsam fühlen</dd></div></dl>
+            <div class="lx-ex"><p class="lx-ex__tr" lang="de"><a-say>Hier ist es so einsam, dass sogar das Handy schweigt.</a-say></p><p class="lx-ex__ru">Тут так безлюдно, что даже телефон молчит.</p></div>
+            <div class="lx-ex"><p class="lx-ex__tr" lang="de"><a-say>In den ersten Wochen in Köln habe ich mich einsam gefühlt.</a-say></p><p class="lx-ex__ru">В первые недели в Кёльне мне было одиноко.</p></div>
+            
+          </div>
+          <div class="lx-card__acts" data-ui><button type="button" class="lx-card__flip" aria-expanded="false">Примеры</button><button type="button" class="lx-card__know" aria-pressed="false">Знаю</button></div>
+        </article>
+        <article class="lx-card" data-word="am Fluss entlang" data-g="3" tabindex="0">
+          <div class="lx-card__face">
+            <div class="lx-card__top"><span class="lx-ico"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M2 12q2.5 2 5 0t5 0 5 0 5 0" /> <path d="M2 19q2.5 2 5 0t5 0 5 0 5 0" /> <path d="M2 5q2.5 2 5 0t5 0 5 0 5 0" /> </svg></span><div class="lx-card__w"><b class="lx-card__tr" lang="de">am Fluss entlang</b><span class="lx-card__ru">вдоль реки</span></div><button type="button" class="lx-say" data-say="am Fluss entlang" aria-label="Послушать: am Fluss entlang" data-ui><span class="lx-say__ico"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M11 4.702a.705.705 0 0 0-1.203-.498L6.413 7.587A1.4 1.4 0 0 1 5.416 8H3a1 1 0 0 0-1 1v6a1 1 0 0 0 1 1h2.416a1.4 1.4 0 0 1 .997.413l3.383 3.384A.705.705 0 0 0 11 19.298z" /> <path d="M16 9a5 5 0 0 1 0 6" /> <path d="M19.364 18.364a9 9 0 0 0 0-12.728" /> </svg></span></button></div>
+            
+            <p class="lx-card__tags" data-ui><span class="lx-card__pos">фраза</span></p>
+          </div>
+          <div class="lx-card__back">
+            
+            
+            <div class="lx-ex"><p class="lx-ex__tr" lang="de"><a-say>Der Radweg führt immer am Fluss entlang.</a-say></p><p class="lx-ex__ru">Велодорожка всё время идёт вдоль реки.</p></div>
+            <div class="lx-ex"><p class="lx-ex__tr" lang="de"><a-say>Geh am Fluss entlang, dann kommst du zur Brücke.</a-say></p><p class="lx-ex__ru">Иди вдоль реки и выйдешь к мосту.</p></div>
+            <p class="lx-card__note">entlang стоит в конце: am Bach entlang, am Ufer entlang.</p>
+          </div>
+          <div class="lx-card__acts" data-ui><button type="button" class="lx-card__flip" aria-expanded="false">Примеры</button><button type="button" class="lx-card__know" aria-pressed="false">Знаю</button></div>
+        </article>
+      </div>
+      <div class="lx-foot" data-ui><button type="button" class="lx-btn lx-foot__next" data-tab-go="geschichte">Дальше: история</button></div>
+  </section>
 
-<section id="t"><div class="sh"><span class="nn">4</span><h2>Lesetext</h2><span class="ln"></span></div><p class="ssub">Многообразие природы – текст уровня B2–C1 + перевод</p>
-<div class="read"><h3>Die Vielfalt der Landschaften</h3>
-<p>Unsere Erde besticht durch eine unglaubliche Vielfalt an <b>Landschaften</b>. Im Norden erstrecken sich weite <b>Ebenen</b> und flache <b>Küsten</b>, während sich im Süden mächtige <b>Gebirge</b> in den Himmel türmen. Zwischen den <b>Bergen</b> liegen grüne <b>Täler</b>, durch die klare <b>Flüsse</b> fließen. An ihren Ufern wachsen dichte <b>Wälder</b>, und auf den <b>Wiesen</b> blühen im Frühling unzählige <b>Blumen</b>. Wer auf einen <b>Gipfel</b> steigt, wird mit einer atemberaubenden <b>Aussicht</b> belohnt. Doch diese <b>Natur</b> ist verletzlich. Durch Bebauung, Tourismus und <b>Umweltverschmutzung</b> geraten viele <b>Ökosysteme</b> unter Druck. Seltene Tier- und Pflanzenarten verlieren ihren <b>Lebensraum</b>. Deshalb ist es wichtig, schützenswerte Gebiete als <b>Naturschutzgebiete</b> auszuweisen und die <b>Landschaft</b> zu bewahren. Denn die unberührte Natur ist nicht nur Erholungsraum für den Menschen, sondern auch die Lebensgrundlage zahlloser Lebewesen. Wir sollten sie achten und für kommende Generationen <b>erhalten</b>.</p>
-<button class="tgl" onclick="this.nextElementSibling.style.display='block';this.style.display='none'">Перевод ↓</button>
-<div class="ru" style="display:none">Наша Земля поражает невероятным разнообразием <b>ландшафтов</b>. На севере простираются широкие <b>равнины</b> и плоские <b>побережья</b>, тогда как на юге могучие <b>горы</b> вздымаются в небо. Между <b>горами</b> лежат зелёные <b>долины</b>, по которым текут прозрачные <b>реки</b>. На их берегах растут густые <b>леса</b>, а на <b>лугах</b> весной цветут бесчисленные <b>цветы</b>. Кто поднимется на <b>вершину</b>, будет вознаграждён захватывающим <b>видом</b>. Но эта <b>природа</b> уязвима. Из-за застройки, туризма и <b>загрязнения</b> многие <b>экосистемы</b> оказываются под давлением. Редкие виды животных и растений теряют свою <b>среду обитания</b>. Поэтому важно объявлять ценные территории <b>заповедниками</b> и сохранять <b>ландшафт</b>. Ведь нетронутая природа – не только пространство отдыха для человека, но и основа жизни бесчисленных существ. Мы должны уважать её и <b>сохранить</b> для будущих поколений.</div>
-</div></section>
+  <section data-section="geschichte" data-words="210" id="p-geschichte" class="lx-panel" role="tabpanel" aria-labelledby="t-geschichte">
+      <div class="lx-ph">
+        <h2>Одно озеро и ни одной волны</h2>
+        <p class="lx-kicker"><span class="lx-kicker__ico"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M15 12h-5" /> <path d="M15 8h-5" /> <path d="M19 17V5a2 2 0 0 0-2-2H4" /> <path d="M8 21h12a2 2 0 0 0 2-2v-1a1 1 0 0 0-1-1H11a1 1 0 0 0-1 1v1a2 2 0 1 1-4 0V5a2 2 0 1 0-4 0v2a1 1 0 0 0 1 1h3" /> </svg></span><span lang="de">Geschichte</span></p>
+        <p class="lx-hint">Немецкие слова нажимаются: звучат и показывают перевод.</p>
+        <div class="lx-found" data-ui><span class="lx-found__bar"><i></i></span><span>Открыто <b data-found>0</b> из <b>19</b></span></div>
+      </div>
+      <div class="lx-story">
+        <p>Лука прислал голосовое: в субботу едем на See. Артикль он, как всегда, проглотил, и я услышала то, что хотела: <span role="button" tabindex="0" class="lx-tw" lang="de" data-say="die See" data-ru="море">die See</span>. “Едем на море!”, объявила я Льву. Мы собрали пляжный зонт, ведро, ласты и надувного фламинго ростом со Льва. Лука посмотрел на наш багаж, сказал “hm” и погрузил всё в машину.</p>
+        <p>Через час машина остановилась у леса в Айфеле. Я искала глазами <span role="button" tabindex="0" class="lx-tw" lang="de" data-say="die Küste" data-ru="побережье">die Küste</span>, а видела справа <span role="button" tabindex="0" class="lx-tw" lang="de" data-say="eine Wiese" data-ru="луг">eine Wiese</span>, слева <span role="button" tabindex="0" class="lx-tw" lang="de" data-say="einen Bach" data-ru="ручей">einen Bach</span> и впереди <span role="button" tabindex="0" class="lx-tw" lang="de" data-say="einen Pfad" data-ru="тропу">einen Pfad</span>, причём она шла вверх. “<span role="button" tabindex="0" class="lx-tw" lang="de" data-say="Nur eine kleine Wanderung" data-ru="просто небольшой поход">Nur eine kleine Wanderung</span>”, сказал Лука. Запомни: маленький поход по-немецки это два часа в гору. Тропа становилась всё <span role="button" tabindex="0" class="lx-tw" lang="de" data-say="steiler" data-ru="круче">steiler</span>, фламинго цеплялся за <span role="button" tabindex="0" class="lx-tw" lang="de" data-say="die Felsen" data-ru="скалы">die Felsen</span>.</p>
+        <p>На развилке не было указателя, и <span role="button" tabindex="0" class="lx-tw" lang="de" data-say="wir haben uns verlaufen" data-ru="мы заблудились">wir haben uns verlaufen</span>. Навигатор показывал, что мы стоим посреди зелёного пятна. Выручила пожилая женщина с собакой. “<span role="button" tabindex="0" class="lx-tw" lang="de" data-say="Immer am Bach entlang" data-ru="всё время вдоль ручья">Immer am Bach entlang</span>”, сказала она и махнула рукой. Потом посмотрела на фламинго и вежливо спросила: “<span role="button" tabindex="0" class="lx-tw" lang="de" data-say="Und der wandert auch?" data-ru="а этот тоже идёт в поход?">Und der wandert auch?</span>”</p>
+        <p>Ещё полчаса, и мы стояли <span role="button" tabindex="0" class="lx-tw" lang="de" data-say="auf dem Gipfel" data-ru="на вершине">auf dem Gipfel</span>. Отсюда была видна вся <span role="button" tabindex="0" class="lx-tw" lang="de" data-say="Landschaft" data-ru="местность">Landschaft</span>: <span role="button" tabindex="0" class="lx-tw" lang="de" data-say="das Tal" data-ru="долина">das Tal</span>, лес, зелёные <span role="button" tabindex="0" class="lx-tw" lang="de" data-say="Hügel" data-ru="холмы">Hügel</span>, а внизу совсем круглая вода с одной лодкой. “Da ist <span role="button" tabindex="0" class="lx-tw" lang="de" data-say="der See" data-ru="озеро">der See</span>!”, сказал Лука. Der. Не die. Лев посмотрел на воду, потом на меня: “Мама, а где <span role="button" tabindex="0" class="lx-tw" lang="de" data-say="die Wellen" data-ru="волны">die Wellen</span>?”</p>
+        <p><span role="button" tabindex="0" class="lx-tw" lang="de" data-say="Am Ufer" data-ru="на берегу">Am Ufer</span> было <span role="button" tabindex="0" class="lx-tw" lang="de" data-say="einsam" data-ru="безлюдно">einsam</span> и очень тихо. Мы сидели под единственным пляжным зонтом на весь Айфель и ели бутерброды. Фламинго пригодился: на нём по очереди плавали Лука, Лев и собака той самой женщины. Вечером я записала в блокнот. Der See: озеро, час на машине. Die See: море, полдня на поезде. Один артикль, а разница триста километров.</p>
+      </div>
+      <p class="lx-chips" data-ui><button type="button" class="lx-chip lx-chip--de" lang="de" data-find="die See">die See</button><button type="button" class="lx-chip lx-chip--de" lang="de" data-find="die Küste">die Küste</button><button type="button" class="lx-chip lx-chip--de" lang="de" data-find="eine Wiese">eine Wiese</button><button type="button" class="lx-chip lx-chip--de" lang="de" data-find="einen Bach">einen Bach</button><button type="button" class="lx-chip lx-chip--de" lang="de" data-find="einen Pfad">einen Pfad</button><button type="button" class="lx-chip lx-chip--de" lang="de" data-find="Nur eine kleine Wanderung">Nur eine kleine Wanderung</button><button type="button" class="lx-chip lx-chip--de" lang="de" data-find="steiler">steiler</button><button type="button" class="lx-chip lx-chip--de" lang="de" data-find="die Felsen">die Felsen</button><button type="button" class="lx-chip lx-chip--de" lang="de" data-find="wir haben uns verlaufen">wir haben uns verlaufen</button><button type="button" class="lx-chip lx-chip--de" lang="de" data-find="Immer am Bach entlang">Immer am Bach entlang</button><button type="button" class="lx-chip lx-chip--de" lang="de" data-find="Und der wandert auch?">Und der wandert auch?</button><button type="button" class="lx-chip lx-chip--de" lang="de" data-find="auf dem Gipfel">auf dem Gipfel</button><button type="button" class="lx-chip lx-chip--de" lang="de" data-find="Landschaft">Landschaft</button><button type="button" class="lx-chip lx-chip--de" lang="de" data-find="das Tal">das Tal</button><button type="button" class="lx-chip lx-chip--de" lang="de" data-find="Hügel">Hügel</button><button type="button" class="lx-chip lx-chip--de" lang="de" data-find="der See">der See</button><button type="button" class="lx-chip lx-chip--de" lang="de" data-find="die Wellen">die Wellen</button><button type="button" class="lx-chip lx-chip--de" lang="de" data-find="Am Ufer">Am Ufer</button><button type="button" class="lx-chip lx-chip--de" lang="de" data-find="einsam">einsam</button></p>
+      <div class="lx-foot" data-ui><button type="button" class="lx-btn lx-foot__next" data-tab-go="dialoge">Дальше: диалоги</button></div>
+  </section>
 
-<section id="b"><div class="sh"><span class="nn">5</span><h2>Prüfungs-Booster</h2><span class="ln"></span></div><p class="ssub">Redemittel, словообразование, коллокации и пары</p>
-<div class="booster">
-<div class="bh"><svg><use href="#ic-talk"/></svg>Redemittel · Sprechen &amp; Schreiben</div>
-<div id="red"></div>
-<div class="bh lk"><svg><use href="#ic-stack"/></svg>Wortbildung · корни и производные</div>
-<div class="wb" id="wb"></div>
-<div class="bh te"><svg><use href="#ic-clock"/></svg>Mini-Grammatik · место: Wechselpräpositionen</div>
-<div class="gram">
-<p><b>Wechselpräpositionen</b> (in, an, auf, über, unter, vor, hinter, neben, zwischen): “где?” → <span class="o">Dativ</span>, “куда?” → <span class="o">Akkusativ</span>.</p>
-<div class="ex">Wo? Wir wandern <b>in den</b> Bergen (Dat.). · Wohin? Wir fahren <b>in die</b> Berge (Akk.).</div>
-<p>Покой/местоположение: <u>auf <b>dem</b> Gipfel, an <b>dem</b> See, im (= in dem) Wald</u>. Движение к цели: <u>auf <b>den</b> Gipfel, an <b>den</b> See, in <b>den</b> Wald.</u></p>
-</div>
-<div class="bh lk"><svg><use href="#ic-doc"/></svg>Kollokationen · “слово + слово”</div>
-<div class="gram">
-<p><b>einen Berg</b> besteigen · <b>auf einen Gipfel</b> steigen · <b>eine Wanderung</b> machen · <b>die Aussicht</b> genießen · <b>durch den Wald</b> wandern · <b>an einem Fluss</b> entlanggehen · <b>die Natur</b> erleben / schützen · <b>einen Lebensraum</b> bewahren · <b>die Landschaft</b> erhalten.</p>
-</div>
-<div class="bh"><svg><use href="#ic-swap"/></svg>Synonyme &amp; Gegenteile</div>
-<div id="pairs"></div>
-</div></section>
+  <section data-section="dialoge" data-words="236" id="p-dialoge" class="lx-panel" role="tabpanel" aria-labelledby="t-dialoge">
+      <div class="lx-ph">
+        <h2>Диалоги</h2>
+        <p class="lx-kicker"><span class="lx-kicker__ico"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M16 10a2 2 0 0 1-2 2H6.828a2 2 0 0 0-1.414.586l-2.202 2.202A.71.71 0 0 1 2 14.286V4a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z" /> <path d="M20 9a2 2 0 0 1 2 2v10.286a.71.71 0 0 1-1.212.502l-2.202-2.202A2 2 0 0 0 17.172 19H10a2 2 0 0 1-2-2v-1" /> </svg></span><span lang="de">Dialoge</span></p>
+        <p class="lx-hint">Реплики появляются по одной, как в мессенджере. Нажми на немецкую фразу, чтобы услышать её.</p>
+        <div class="lx-dsel" data-ui role="group" aria-label="Диалог"><button type="button" class="lx-chip" data-dlg="0" aria-pressed="true">Куда летом?</button><button type="button" class="lx-chip" data-dlg="1" aria-pressed="false">Маленький поход</button><button type="button" class="lx-chip" data-dlg="2" aria-pressed="false">Третий раз у той же скалы</button></div>
+      </div>
+      <div class="lx-dlg" data-dlg-box="0">
+        <div class="lx-dlg__head"><h3>Куда летом?</h3><span class="lx-badge lx-badge--short">короткий</span></div>
+        <p class="lx-place"><span class="lx-ico"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M20 10c0 4.993-5.539 10.193-7.399 11.799a1 1 0 0 1-1.202 0C9.539 20.193 4 14.993 4 10a8 8 0 0 1 16 0" /> <circle cx="12" cy="10" r="3" /> </svg></span><span>бассейн в Кёльне, после тренировки</span></p>
+        <div class="lx-chat" data-chat="0">
+          <div class="lx-msg" data-line="0" data-who="0"><span class="lx-msg__ava" aria-hidden="true" data-ui>P</span><span class="lx-msg__who" lang="de">Paulina</span><p class="lx-msg__tr" lang="de" data-say="Und, wohin fahrt ihr im Sommer?">Und, wohin fahrt ihr im Sommer?</p><p class="lx-msg__ru">Ну что, куда вы летом?</p></div>
+          <div class="lx-msg lx-msg--me" data-line="1" data-who="1"><span class="lx-msg__ava" aria-hidden="true" data-ui>S</span><span class="lx-msg__who" lang="de">Stella</span><p class="lx-msg__tr" lang="de" data-say="An die See. Lew möchte endlich richtige Wellen sehen.">An die See. Lew möchte endlich richtige Wellen sehen.</p><p class="lx-msg__ru">На море. Лев хочет наконец увидеть настоящие волны.</p></div>
+          <div class="lx-msg" data-line="2" data-who="0"><span class="lx-msg__ava" aria-hidden="true" data-ui>P</span><span class="lx-msg__who" lang="de">Paulina</span><p class="lx-msg__tr" lang="de" data-say="An die Nordsee oder an die Ostsee?">An die Nordsee oder an die Ostsee?</p><p class="lx-msg__ru">На Северное или на Балтийское?</p></div>
+          <div class="lx-msg lx-msg--me" data-line="3" data-who="1"><span class="lx-msg__ava" aria-hidden="true" data-ui>S</span><span class="lx-msg__who" lang="de">Stella</span><p class="lx-msg__tr" lang="de" data-say="An die Nordsee, auf eine kleine Insel.">An die Nordsee, auf eine kleine Insel.</p><p class="lx-msg__ru">На Северное, на маленький остров.</p></div>
+          <div class="lx-msg" data-line="4" data-who="0"><span class="lx-msg__ava" aria-hidden="true" data-ui>P</span><span class="lx-msg__who" lang="de">Paulina</span><p class="lx-msg__tr" lang="de" data-say="Schön! Aber bei Ebbe ist das Wasser dort einfach weg.">Schön! Aber bei Ebbe ist das Wasser dort einfach weg.</p><p class="lx-msg__ru">Красиво! Но в отлив вода там просто исчезает.</p></div>
+          <div class="lx-msg lx-msg--me" data-line="5" data-who="1"><span class="lx-msg__ava" aria-hidden="true" data-ui>S</span><span class="lx-msg__who" lang="de">Stella</span><p class="lx-msg__tr" lang="de" data-say="Dann gehen wir eben auf dem Meeresboden spazieren.">Dann gehen wir eben auf dem Meeresboden spazieren.</p><p class="lx-msg__ru">Тогда погуляем по дну.</p></div>
+        </div>
+        <div class="lx-chat__ctrl" data-ui><button type="button" class="lx-btn" data-next>Следующая реплика</button><button type="button" class="lx-btn lx-btn--ghost" data-all>Показать всё</button><label class="lx-switch"><input type="checkbox" data-ru checked> Перевод</label></div>
+      </div>
+      <div class="lx-dlg" data-dlg-box="1">
+        <div class="lx-dlg__head"><h3>Маленький поход</h3><span class="lx-badge lx-badge--medium">средний</span></div>
+        <p class="lx-place"><span class="lx-ico"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M20 10c0 4.993-5.539 10.193-7.399 11.799a1 1 0 0 1-1.202 0C9.539 20.193 4 14.993 4 10a8 8 0 0 1 16 0" /> <circle cx="12" cy="10" r="3" /> </svg></span><span>бухгалтерия веломастерской, пятница</span></p>
+        <div class="lx-chat" data-chat="1">
+          <div class="lx-msg" data-line="0" data-who="0"><span class="lx-msg__ava" aria-hidden="true" data-ui>K</span><span class="lx-msg__who" lang="de">Katrin</span><p class="lx-msg__tr" lang="de" data-say="Kommst du am Sonntag mit? Wir machen eine kleine Wanderung.">Kommst du am Sonntag mit? Wir machen eine kleine Wanderung.</p><p class="lx-msg__ru">Пойдёшь в воскресенье с нами? У нас небольшой поход.</p></div>
+          <div class="lx-msg lx-msg--me" data-line="1" data-who="1"><span class="lx-msg__ava" aria-hidden="true" data-ui>S</span><span class="lx-msg__who" lang="de">Stella</span><p class="lx-msg__tr" lang="de" data-say="Wie klein ist klein?">Wie klein ist klein?</p><p class="lx-msg__ru">Небольшой это сколько?</p></div>
+          <div class="lx-msg" data-line="2" data-who="0"><span class="lx-msg__ava" aria-hidden="true" data-ui>K</span><span class="lx-msg__who" lang="de">Katrin</span><p class="lx-msg__tr" lang="de" data-say="Achtzehn Kilometer. Aber das meiste ist flach.">Achtzehn Kilometer. Aber das meiste ist flach.</p><p class="lx-msg__ru">Восемнадцать километров. Но в основном по ровному.</p></div>
+          <div class="lx-msg lx-msg--me" data-line="3" data-who="1"><span class="lx-msg__ava" aria-hidden="true" data-ui>S</span><span class="lx-msg__who" lang="de">Stella</span><p class="lx-msg__tr" lang="de" data-say="Und der Rest?">Und der Rest?</p><p class="lx-msg__ru">А остальное?</p></div>
+          <div class="lx-msg" data-line="4" data-who="0"><span class="lx-msg__ava" aria-hidden="true" data-ui>K</span><span class="lx-msg__who" lang="de">Katrin</span><p class="lx-msg__tr" lang="de" data-say="Der Rest ist ein bisschen steil. Dafür ist die Aussicht vom Drachenfels herrlich.">Der Rest ist ein bisschen steil. Dafür ist die Aussicht vom Drachenfels herrlich.</p><p class="lx-msg__ru">Остальное чуть-чуть в гору. Зато вид с Драхенфельса чудесный.</p></div>
+          <div class="lx-msg lx-msg--me" data-line="5" data-who="1"><span class="lx-msg__ava" aria-hidden="true" data-ui>S</span><span class="lx-msg__who" lang="de">Stella</span><p class="lx-msg__tr" lang="de" data-say="Fährt da nicht eine Zahnradbahn hoch?">Fährt da nicht eine Zahnradbahn hoch?</p><p class="lx-msg__ru">А разве туда не ходит зубчатая железная дорога?</p></div>
+          <div class="lx-msg" data-line="6" data-who="0"><span class="lx-msg__ava" aria-hidden="true" data-ui>K</span><span class="lx-msg__who" lang="de">Katrin</span><p class="lx-msg__tr" lang="de" data-say="Doch. Aber die ist für Touristen.">Doch. Aber die ist für Touristen.</p><p class="lx-msg__ru">Ходит. Но она для туристов.</p></div>
+          <div class="lx-msg lx-msg--me" data-line="7" data-who="1"><span class="lx-msg__ava" aria-hidden="true" data-ui>S</span><span class="lx-msg__who" lang="de">Stella</span><p class="lx-msg__tr" lang="de" data-say="Katrin, ich bin sehr gern Touristin.">Katrin, ich bin sehr gern Touristin.</p><p class="lx-msg__ru">Катрин, я с огромным удовольствием побуду туристкой.</p></div>
+          <div class="lx-msg" data-line="8" data-who="0"><span class="lx-msg__ava" aria-hidden="true" data-ui>K</span><span class="lx-msg__who" lang="de">Katrin</span><p class="lx-msg__tr" lang="de" data-say="Na gut. Du fährst, ich laufe, und wir treffen uns auf dem Gipfel.">Na gut. Du fährst, ich laufe, und wir treffen uns auf dem Gipfel.</p><p class="lx-msg__ru">Ну ладно. Ты едешь, я иду, встречаемся на вершине.</p></div>
+          <div class="lx-msg lx-msg--me" data-line="9" data-who="1"><span class="lx-msg__ava" aria-hidden="true" data-ui>S</span><span class="lx-msg__who" lang="de">Stella</span><p class="lx-msg__tr" lang="de" data-say="Abgemacht. Wer zuerst oben ist, bestellt den Kuchen.">Abgemacht. Wer zuerst oben ist, bestellt den Kuchen.</p><p class="lx-msg__ru">Договорились. Кто первый наверху, тот заказывает торт.</p></div>
+        </div>
+        <div class="lx-chat__ctrl" data-ui><button type="button" class="lx-btn" data-next>Следующая реплика</button><button type="button" class="lx-btn lx-btn--ghost" data-all>Показать всё</button><label class="lx-switch"><input type="checkbox" data-ru checked> Перевод</label></div>
+      </div>
+      <div class="lx-dlg" data-dlg-box="2">
+        <div class="lx-dlg__head"><h3>Третий раз у той же скалы</h3><span class="lx-badge lx-badge--long">длинный</span></div>
+        <p class="lx-place"><span class="lx-ico"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M20 10c0 4.993-5.539 10.193-7.399 11.799a1 1 0 0 1-1.202 0C9.539 20.193 4 14.993 4 10a8 8 0 0 1 16 0" /> <circle cx="12" cy="10" r="3" /> </svg></span><span>лес в Айфеле, субботний полдень</span></p>
+        <div class="lx-chat" data-chat="2">
+          <div class="lx-msg" data-line="0" data-who="0"><span class="lx-msg__ava" aria-hidden="true" data-ui>L</span><span class="lx-msg__who" lang="de">Luca</span><p class="lx-msg__tr" lang="de" data-say="Ganz ruhig, ich kenne den Weg.">Ganz ruhig, ich kenne den Weg.</p><p class="lx-msg__ru">Спокойно, я знаю дорогу.</p></div>
+          <div class="lx-msg lx-msg--me" data-line="1" data-who="1"><span class="lx-msg__ava" aria-hidden="true" data-ui>S</span><span class="lx-msg__who" lang="de">Stella</span><p class="lx-msg__tr" lang="de" data-say="Luca, an diesem Felsen waren wir schon zweimal.">Luca, an diesem Felsen waren wir schon zweimal.</p><p class="lx-msg__ru">Лука, у этой скалы мы были уже два раза.</p></div>
+          <div class="lx-msg" data-line="2" data-who="0"><span class="lx-msg__ava" aria-hidden="true" data-ui>L</span><span class="lx-msg__who" lang="de">Luca</span><p class="lx-msg__tr" lang="de" data-say="Alle Felsen sehen gleich aus.">Alle Felsen sehen gleich aus.</p><p class="lx-msg__ru">Все скалы одинаковые.</p></div>
+          <div class="lx-msg lx-msg--me" data-line="3" data-who="1"><span class="lx-msg__ava" aria-hidden="true" data-ui>S</span><span class="lx-msg__who" lang="de">Stella</span><p class="lx-msg__tr" lang="de" data-say="Aber nur auf diesem liegt meine Sonnenbrille.">Aber nur auf diesem liegt meine Sonnenbrille.</p><p class="lx-msg__ru">Но только на этой лежат мои тёмные очки.</p></div>
+          <div class="lx-msg" data-line="4" data-who="0"><span class="lx-msg__ava" aria-hidden="true" data-ui>L</span><span class="lx-msg__who" lang="de">Luca</span><p class="lx-msg__tr" lang="de" data-say="Na gut. Dann haben wir uns wohl verlaufen.">Na gut. Dann haben wir uns wohl verlaufen.</p><p class="lx-msg__ru">Ну ладно. Значит, мы, похоже, заблудились.</p></div>
+          <div class="lx-msg lx-msg--me" data-line="5" data-who="1"><span class="lx-msg__ava" aria-hidden="true" data-ui>S</span><span class="lx-msg__who" lang="de">Stella</span><p class="lx-msg__tr" lang="de" data-say="Entschuldigung! Kennen Sie sich hier aus? Wir suchen den See.">Entschuldigung! Kennen Sie sich hier aus? Wir suchen den See.</p><p class="lx-msg__ru">Извините! Вы тут ориентируетесь? Мы ищем озеро.</p></div>
+          <div class="lx-msg" data-line="6" data-who="2"><span class="lx-msg__ava" aria-hidden="true" data-ui>W</span><span class="lx-msg__who" lang="de">Wanderin</span><p class="lx-msg__tr" lang="de" data-say="Den See? Da sind Sie an der Kreuzung falsch abgebogen.">Den See? Da sind Sie an der Kreuzung falsch abgebogen.</p><p class="lx-msg__ru">Озеро? Тогда вы на развилке свернули не туда.</p></div>
+          <div class="lx-msg" data-line="7" data-who="0"><span class="lx-msg__ava" aria-hidden="true" data-ui>L</span><span class="lx-msg__who" lang="de">Luca</span><p class="lx-msg__tr" lang="de" data-say="Da war aber kein Schild!">Da war aber kein Schild!</p><p class="lx-msg__ru">Но там не было указателя!</p></div>
+          <div class="lx-msg" data-line="8" data-who="2"><span class="lx-msg__ava" aria-hidden="true" data-ui>W</span><span class="lx-msg__who" lang="de">Wanderin</span><p class="lx-msg__tr" lang="de" data-say="Das liegt seit dem letzten Sturm im Bach.">Das liegt seit dem letzten Sturm im Bach.</p><p class="lx-msg__ru">Он с последней бури лежит в ручье.</p></div>
+          <div class="lx-msg lx-msg--me" data-line="9" data-who="1"><span class="lx-msg__ava" aria-hidden="true" data-ui>S</span><span class="lx-msg__who" lang="de">Stella</span><p class="lx-msg__tr" lang="de" data-say="Und wie kommen wir jetzt dorthin?">Und wie kommen wir jetzt dorthin?</p><p class="lx-msg__ru">И как нам теперь туда попасть?</p></div>
+          <div class="lx-msg" data-line="10" data-who="2"><span class="lx-msg__ava" aria-hidden="true" data-ui>W</span><span class="lx-msg__who" lang="de">Wanderin</span><p class="lx-msg__tr" lang="de" data-say="Gehen Sie den Pfad hinunter ins Tal und dann immer am Bach entlang.">Gehen Sie den Pfad hinunter ins Tal und dann immer am Bach entlang.</p><p class="lx-msg__ru">Спуститесь по тропе в долину, а потом всё время вдоль ручья.</p></div>
+          <div class="lx-msg lx-msg--me" data-line="11" data-who="1"><span class="lx-msg__ava" aria-hidden="true" data-ui>S</span><span class="lx-msg__who" lang="de">Stella</span><p class="lx-msg__tr" lang="de" data-say="Also ins Tal und am Bach entlang. Ist es noch weit?">Also ins Tal und am Bach entlang. Ist es noch weit?</p><p class="lx-msg__ru">Значит, в долину и вдоль ручья. Ещё далеко?</p></div>
+          <div class="lx-msg" data-line="12" data-who="2"><span class="lx-msg__ava" aria-hidden="true" data-ui>W</span><span class="lx-msg__who" lang="de">Wanderin</span><p class="lx-msg__tr" lang="de" data-say="Eine halbe Stunde. Mit dem Flamingo vielleicht vierzig Minuten.">Eine halbe Stunde. Mit dem Flamingo vielleicht vierzig Minuten.</p><p class="lx-msg__ru">Полчаса. С фламинго, может, минут сорок.</p></div>
+          <div class="lx-msg" data-line="13" data-who="0"><span class="lx-msg__ava" aria-hidden="true" data-ui>L</span><span class="lx-msg__who" lang="de">Luca</span><p class="lx-msg__tr" lang="de" data-say="Sag ich doch: Ich kenne den Weg.">Sag ich doch: Ich kenne den Weg.</p><p class="lx-msg__ru">Я же говорю: дорогу я знаю.</p></div>
+        </div>
+        <div class="lx-chat__ctrl" data-ui><button type="button" class="lx-btn" data-next>Следующая реплика</button><button type="button" class="lx-btn lx-btn--ghost" data-all>Показать всё</button><label class="lx-switch"><input type="checkbox" data-ru checked> Перевод</label></div>
+      </div>
+      <div class="lx-foot" data-ui><button type="button" class="lx-btn lx-foot__next" data-tab-go="uebung">Дальше: практика</button></div>
+  </section>
 
-<section id="q"><div class="sh"><span class="nn">6</span><h2>Quiz</h2><span class="ln"></span></div><p class="ssub">8 вопросов – уровень B2–C1 – с ответами</p>
-<div class="quiz"><div class="qp"><i id="qbar"></i></div><div id="qbody"><div class="qt" id="qt"></div><div id="qo"></div><div class="exp" id="qe"></div></div>
-<div class="qf"><span class="qs" id="qs">0 / 8</span><button class="qn" id="qn" disabled>Weiter ›</button></div></div></section>
+  <section data-section="uebung" data-words="1" id="p-uebung" class="lx-panel" role="tabpanel" aria-labelledby="t-uebung">
+      <div class="lx-ph">
+        <h2>Практика</h2>
+        <p class="lx-kicker"><span class="lx-kicker__ico"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M17.596 12.768a2 2 0 1 0 2.829-2.829l-1.768-1.767a2 2 0 0 0 2.828-2.829l-2.828-2.828a2 2 0 0 0-2.829 2.828l-1.767-1.768a2 2 0 1 0-2.829 2.829z" /> <path d="m2.5 21.5 1.4-1.4" /> <path d="m20.1 3.9 1.4-1.4" /> <path d="M5.343 21.485a2 2 0 1 0 2.829-2.828l1.767 1.768a2 2 0 1 0 2.829-2.829l-6.364-6.364a2 2 0 1 0-2.829 2.829l1.768 1.767a2 2 0 0 0-2.828 2.829z" /> <path d="m9.6 14.4 4.8-4.8" /> </svg></span><span lang="de">Übung</span></p>
+        <ol class="lx-steps" data-ui><li data-step="l-207.ex1">Послушай</li><li data-step="l-207.ex2">Соедини</li><li data-step="l-207.ex3">Вставь слово</li></ol>
+      </div>
+      <a-exercise ref="l-207.ex1"></a-exercise>
+      <a-exercise ref="l-207.ex2"></a-exercise>
+      <a-exercise ref="l-207.ex3"></a-exercise>
+      <div class="lx-foot" data-ui><button type="button" class="lx-btn lx-foot__next" data-tab-go="quest">Дальше: квест</button></div>
+  </section>
 
-<footer>Wortschatz · Natur &amp; Landschaft · B1–C1</footer>
-</div>
+  <section data-section="quest" data-words="11" id="p-quest" class="lx-panel" role="tabpanel" aria-labelledby="t-quest">
+      <div class="lx-ph">
+        <h2>Последняя хижина</h2>
+        <p class="lx-kicker"><span class="lx-kicker__ico"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <line x1="6" x2="10" y1="11" y2="11" /> <line x1="8" x2="8" y1="9" y2="13" /> <line x1="15" x2="15.01" y1="12" y2="12" /> <line x1="18" x2="18.01" y1="10" y2="10" /> <path d="M17.32 5H6.68a4 4 0 0 0-3.978 3.59c-.006.052-.01.101-.017.152C2.604 9.416 2 14.456 2 16a3 3 0 0 0 3 3c1 0 1.5-.5 2-1l1.414-1.414A2 2 0 0 1 9.828 16h4.344a2 2 0 0 1 1.414.586L17 18c.5.5 1 1 2 1a3 3 0 0 0 3-3c0-1.545-.604-6.584-.685-7.258-.007-.05-.011-.1-.017-.151A4 4 0 0 0 17.32 5z" /> </svg></span><span lang="de">Quest</span></p>
+        <p class="lx-hint">Переписка с персонажем. Выбирай реплики: если ошибёшься, будет подсказка.</p>
+      </div>
+      <a-exercise ref="l-207.ex4" data-sim></a-exercise>
+      <div class="lx-foot" data-ui><button type="button" class="lx-btn lx-foot__next" data-tab-go="test">Дальше: тест</button></div>
+  </section>
 
-<script>
-const vocab=[
-{lvl:1,ic:'leaf',art:'die',w:'Natur',tr:'натУр',ru:'природа',ex:'Ich liebe die Natur.'},
-{lvl:1,ic:'mountain',art:'der',w:'Berg',tr:'берг',ru:'гора',ex:'Der Berg ist sehr hoch.'},
-{lvl:1,ic:'river',art:'der',w:'Fluss',tr:'флус',ru:'река',ex:'Der Fluss fließt durch die Stadt.'},
-{lvl:1,ic:'lake',art:'der',w:'See',tr:'зэ',ru:'озеро',ex:'Wir baden im See.'},
-{lvl:1,ic:'sea',art:'das',w:'Meer',tr:'мэр',ru:'море',ex:'Das Meer ist heute ruhig.'},
-{lvl:1,ic:'forest',art:'der',w:'Wald',tr:'вальд',ru:'лес',ex:'Wir gehen im Wald spazieren.'},
-{lvl:1,ic:'tree',art:'der',w:'Baum',tr:'баум',ru:'дерево',ex:'Der Baum spendet Schatten.'},
-{lvl:1,ic:'flower',art:'die',w:'Blume',tr:'блУме',ru:'цветок',ex:'Auf der Wiese blühen Blumen.'},
-{lvl:1,ic:'field',art:'die',w:'Wiese',tr:'вИзе',ru:'луг',ex:'Die Wiese ist saftig grün.'},
-{lvl:1,ic:'sun',art:'der',w:'Himmel',tr:'хИммель',ru:'небо',ex:'Der Himmel ist wolkenlos.'},
-{lvl:1,ic:'field',art:'das',w:'Feld',tr:'фельд',ru:'поле',ex:'Auf dem Feld wächst Weizen.'},
-{lvl:1,ic:'sun',art:'die',w:'Sonne',tr:'зОнне',ru:'солнце',ex:'Die Sonne geht unter.'},
-{lvl:1,ic:'leaf',art:'',w:'grün',tr:'грюн',ru:'зелёный',ex:'Die Landschaft ist sattgrün.'},
-{lvl:1,ic:'mountain',art:'',w:'hoch',tr:'хох',ru:'высокий',ex:'Die Berge sind sehr hoch.'},
-{lvl:1,ic:'view',art:'',w:'schön',tr:'шён',ru:'красивый',ex:'Die Aussicht ist wunderschön.'},
-{lvl:1,ic:'path',art:'der',w:'Weg',tr:'вэк',ru:'дорога, тропа',ex:'Der Weg führt zum Gipfel.'},
-{lvl:1,ic:'forest',art:'',w:'wandern',tr:'вАндерн',ru:'ходить в поход',ex:'Wir wandern gern in den Bergen.'},
-{lvl:1,ic:'river',art:'das',w:'Wasser',tr:'вАссер',ru:'вода',ex:'Das Wasser ist kristallklar.'},
-{lvl:1,ic:'island',art:'die',w:'Insel',tr:'Инзель',ru:'остров',ex:'Die Insel liegt im Meer.'},
-{lvl:1,ic:'coast',art:'der',w:'Strand',tr:'штранд',ru:'пляж',ex:'Der Strand ist menschenleer.'},
-{lvl:2,ic:'valley',art:'das',w:'Tal',tr:'таль',ru:'долина',ex:'Im Tal liegt ein kleines Dorf.'},
-{lvl:2,ic:'mountain',art:'der',w:'Gipfel',tr:'гИпфель',ru:'вершина',ex:'Vom Gipfel hat man einen tollen Blick.'},
-{lvl:2,ic:'mountain',art:'das',w:'Gebirge',tr:'гебИрге',ru:'горный массив',ex:'Das Gebirge ist schneebedeckt.'},
-{lvl:2,ic:'coast',art:'die',w:'Küste',tr:'кЮсте',ru:'побережье',ex:'Die Küste ist felsig.'},
-{lvl:2,ic:'field',art:'die',w:'Ebene',tr:'Эбене',ru:'равнина',ex:'Die Ebene erstreckt sich weit.'},
-{lvl:2,ic:'view',art:'die',w:'Aussicht',tr:'Аусзихт',ru:'вид, панорама',ex:'Die Aussicht ist atemberaubend.'},
-{lvl:2,ic:'view',art:'die',w:'Landschaft',tr:'лАндшафт',ru:'ландшафт',ex:'Die Landschaft ist hügelig.'},
-{lvl:2,ic:'path',art:'der',w:'Wanderweg',tr:'вАндервек',ru:'туристическая тропа',ex:'Der Wanderweg ist gut markiert.'},
-{lvl:2,ic:'rock',art:'der',w:'Felsen',tr:'фЭльзен',ru:'скала',ex:'Der Felsen ragt steil empor.'},
-{lvl:2,ic:'river',art:'das',w:'Ufer',tr:'Уфер',ru:'берег',ex:'Wir sitzen am Ufer des Sees.'},
-{lvl:2,ic:'valley',art:'der',w:'Hügel',tr:'хЮгель',ru:'холм',ex:'Hinter dem Hügel liegt ein Wald.'},
-{lvl:2,ic:'sun',art:'',w:'malerisch',tr:'мАлериш',ru:'живописный',ex:'Das Dorf ist malerisch gelegen.'},
-{lvl:2,ic:'forest',art:'',w:'erleben',tr:'эрлЕбен',ru:'переживать, познавать',ex:'Man kann die Natur hautnah erleben.'},
-{lvl:2,ic:'shield',art:'',w:'unberührt',tr:'УнберЮрт',ru:'нетронутый',ex:'Die unberührte Natur ist selten.'},
-{lvl:2,ic:'view',art:'',w:'genießen',tr:'генИсен',ru:'наслаждаться',ex:'Wir genießen die Ruhe der Natur.'},
-{lvl:3,ic:'leaf',art:'das',w:'Ökosystem',tr:'Экозюстем',ru:'экосистема',ex:'Jedes Ökosystem ist empfindlich.'},
-{lvl:3,ic:'shield',art:'das',w:'Naturschutzgebiet',tr:'натУршуцгебит',ru:'заповедник',ex:'Das Gebiet ist ein Naturschutzgebiet.'},
-{lvl:3,ic:'bird',art:'der',w:'Lebensraum',tr:'лЕбенсраум',ru:'среда обитания',ex:'Viele Arten verlieren ihren Lebensraum.'},
-{lvl:3,ic:'leaf',art:'die',w:'Artenvielfalt',tr:'Артенфильфальт',ru:'биоразнообразие',ex:'Die Artenvielfalt nimmt ab.'},
-{lvl:3,ic:'globe',art:'die',w:'Vegetation',tr:'вегетацьОн',ru:'растительность',ex:'Die Vegetation ist üppig.'},
-{lvl:3,ic:'shield',art:'',w:'bewahren',tr:'бевАрен',ru:'сохранять, беречь',ex:'Wir müssen die Natur bewahren.'},
-{lvl:3,ic:'globe',art:'die',w:'Wildnis',tr:'вИльднис',ru:'дикая природа',ex:'Echte Wildnis gibt es kaum noch.'},
-{lvl:3,ic:'river',art:'das',w:'Gewässer',tr:'гевЭссер',ru:'водоём',ex:'Das Gewässer ist sauber.'},
-{lvl:3,ic:'mountain',art:'',w:'zerklüftet',tr:'церклЮфтет',ru:'изрезанный, скалистый',ex:'Die Küste ist stark zerklüftet.'},
-{lvl:3,ic:'valley',art:'die',w:'Schlucht',tr:'шлухт',ru:'ущелье',ex:'Durch die Schlucht fließt ein Bach.'},
-{lvl:3,ic:'shield',art:'',w:'erhalten',tr:'эрхАльтен',ru:'сохранять',ex:'Wir müssen die Landschaft erhalten.'}
-];
-const phrases=[
-{de:'in die Berge fahren',tr:'ин ди бЭрге фАрен',ru:'ехать в горы'},
-{de:'einen Berg besteigen',tr:'',ru:'восходить на гору'},
-{de:'eine Wanderung machen',tr:'',ru:'совершить поход'},
-{de:'die Aussicht genießen',tr:'',ru:'наслаждаться видом'},
-{de:'durch den Wald wandern',tr:'',ru:'идти через лес'},
-{de:'am Ufer entlanggehen',tr:'',ru:'идти вдоль берега'},
-{de:'die Natur erleben',tr:'ди натУр эрлЕбен',ru:'познавать природу'},
-{de:'die Natur genießen',tr:'',ru:'наслаждаться природой'},
-{de:'in der Natur sein',tr:'',ru:'быть на природе'},
-{de:'auf dem Gipfel stehen',tr:'',ru:'стоять на вершине'},
-{de:'die Landschaft bewundern',tr:'',ru:'любоваться ландшафтом'},
-{de:'die Natur schützen',tr:'ди натУр шЮтцен',ru:'защищать природу'},
-{de:'einen Lebensraum bewahren',tr:'',ru:'сохранять среду обитания'},
-{de:'die Stille genießen',tr:'ди штИлле генИсен',ru:'наслаждаться тишиной'},
-{de:'frische Luft schnappen',tr:'',ru:'подышать свежим воздухом'},
-{de:'zum Gipfel aufsteigen',tr:'',ru:'подниматься к вершине'},
-{de:'unter freiem Himmel',tr:'Унтер фрАйем хИммель',ru:'под открытым небом'},
-{de:'die Artenvielfalt erhalten',tr:'',ru:'сохранять биоразнообразие'},
-{de:'eine atemberaubende Aussicht',tr:'',ru:'захватывающий вид'},
-{de:'sich in der Natur erholen',tr:'',ru:'отдыхать на природе'},
-{de:'querfeldein gehen',tr:'кверфельдАйн гЕен',ru:'идти напрямик'},
-{de:'die Schönheit der Natur',tr:'',ru:'красота природы'}
-];
-const redemittel=[
-{de:'Die Landschaft ist geprägt von … (Bergen, Wäldern, Seen).',ru:'Ландшафт характеризуется … (горами, лесами, озёрами).'},
-{de:'Besonders beeindruckend finde ich …',ru:'Особенно впечатляющим я нахожу …'},
-{de:'Im Vordergrund sieht man …, im Hintergrund …',ru:'На переднем плане видно …, на заднем …'},
-{de:'Was mir an der Natur am besten gefällt, ist …',ru:'Больше всего в природе мне нравится …'},
-{de:'Die unberührte Natur sollte unbedingt geschützt werden.',ru:'Нетронутую природу обязательно нужно защищать.'},
-{de:'Einerseits zieht der Tourismus viele an, andererseits schadet er …',ru:'С одной стороны туризм привлекает многих, с другой вредит …'},
-{de:'Solche Landschaften sind selten geworden, weil …',ru:'Такие ландшафты стали редкими, потому что …'},
-{de:'Meiner Meinung nach ist Naturschutz wichtiger als …',ru:'На мой взгляд, охрана природы важнее, чем …'},
-{de:'In der Natur kann man wunderbar entspannen und …',ru:'На природе можно прекрасно расслабиться и …'},
-{de:'Letztlich tragen wir Verantwortung für den Erhalt der Natur.',ru:'В итоге мы отвечаем за сохранение природы.'}
-];
-const wordbuild=[
-{root:'die Natur (природа)',d:'der <b>Natur</b>schutz · das <b>Natur</b>schutzgebiet · <b>natür</b>lich · die <b>Natur</b>katastrophe · das <b>Natur</b>denkmal'},
-{root:'der Berg (гора)',d:'das Ge<b>birge</b> · <b>berg</b>ig · der <b>Berg</b>steiger · die <b>Berg</b>wanderung · der <b>Berg</b>gipfel'},
-{root:'der Wald (лес)',d:'<b>wald</b>ig · die <b>Wald</b>lichtung · der <b>Wald</b>brand · der Ur<b>wald</b> · der <b>Wald</b>weg'},
-{root:'das Land (земля)',d:'die <b>Land</b>schaft · <b>länd</b>lich · die <b>Land</b>karte · das <b>Land</b>gut · die <b>Land</b>zunge'},
-{root:'das Wasser (вода)',d:'das Ge<b>wässer</b> · <b>wässer</b>ig · der <b>Wasser</b>fall · die <b>Wasser</b>quelle · <b>wasser</b>reich'}
-];
-const pairs=[
-{a:'der Berg',b:'das Tal',t:'opp',ru:'гора / долина'},
-{a:'hoch',b:'tief',t:'opp',ru:'высокий / глубокий'},
-{a:'der Gipfel',b:'der Fuß',t:'opp',ru:'вершина / подножие'},
-{a:'die Landschaft',b:'die Gegend',t:'syn',ru:'ландшафт / местность'},
-{a:'unberührt',b:'bebaut',t:'opp',ru:'нетронутый / застроенный'},
-{a:'der Fluss',b:'der Strom',t:'syn',ru:'река / большая река'},
-{a:'das Land',b:'die Stadt',t:'opp',ru:'деревня / город'},
-{a:'der See',b:'das Gewässer',t:'syn',ru:'озеро / водоём'},
-{a:'trocken',b:'feucht',t:'opp',ru:'сухой / влажный'}
-];
-const quiz=[
-{q:'“Куда?”: “Мы едем в горы” –',o:['Wir fahren in den Bergen','Wir fahren in die Berge','Wir fahren im Berge'],a:1,ex:'Направление (wohin?) → Akkusativ: in die Berge.'},
-{q:'“Где?”: “Мы ходим в поход в горах” –',o:['Wir wandern in die Berge','Wir wandern in den Bergen','Wir wandern in der Berge'],a:1,ex:'Местоположение (wo?) → Dativ: in den Bergen.'},
-{q:'“На вершине” (где?) –',o:['auf dem Gipfel','auf den Gipfel','auf der Gipfel'],a:0,ex:'wo? → Dativ; Gipfel м. р. → auf dem Gipfel.'},
-{q:'Артикль слова „Tal“ –',o:['der','die','das'],a:2,ex:'das Tal (долина).'},
-{q:'Противоположность „der Gipfel“ –',o:['der Fuß','der Hügel','der Felsen'],a:0,ex:'Gipfel (вершина) ↔ Fuß (подножие горы).'},
-{q:'“Наслаждаться видом” –',o:['die Aussicht genießen','die Aussicht machen','die Aussicht steigen'],a:0,ex:'die Aussicht genießen – устойчивая коллокация.'},
-{q:'„Lebensraum“ означает –',o:['комната отдыха','среда обитания','смотровая площадка'],a:1,ex:'Lebensraum – естественная среда обитания вида.'},
-{q:'“У озера” (где?) – am See, где am = –',o:['an dem','an das','auf dem'],a:0,ex:'am = an + dem (Dativ, местоположение).'}
-];
-const vc=document.getElementById('vocab');let cur=0;
-vocab.forEach(v=>{if(v.lvl!==cur){cur=v.lvl;const h=document.createElement('div');h.className='lvl l'+cur;h.textContent=cur===1?'B1 · Grundwortschatz':cur===2?'B2 · Aufbauwortschatz':'C1 · Oberstufe';vc.appendChild(h);}
-const a=v.art?'<span class="art '+v.art+'">'+v.art+'</span> ':'';
-const d=document.createElement('div');d.className='w l'+v.lvl;d.innerHTML='<div class="ic"><svg><use href="#ic-'+v.ic+'"/></svg></div><div class="b"><div class="t">'+a+v.w+'</div><div class="tr">'+v.tr+'</div><div class="ru">'+v.ru+'</div><div class="ex">'+v.ex+'</div></div>';vc.appendChild(d);});
-const pc=document.getElementById('phr');phrases.forEach(p=>{const d=document.createElement('div');d.className='p';d.innerHTML='<div class="de">'+p.de+'</div>'+(p.tr?'<div class="tr">['+p.tr+']</div>':'')+'<div class="ru">'+p.ru+'</div>';pc.appendChild(d);});
-const rc=document.getElementById('red');redemittel.forEach(r=>{const d=document.createElement('div');d.className='red';d.innerHTML='<div class="de">'+r.de+'</div><div class="ru">'+r.ru+'</div>';rc.appendChild(d);});
-const wbc=document.getElementById('wb');wordbuild.forEach(w=>{const d=document.createElement('div');d.className='wbi';d.innerHTML='<div class="root">'+w.root+'</div><div class="deriv">'+w.d+'</div>';wbc.appendChild(d);});
-const prc=document.getElementById('pairs');pairs.forEach(p=>{const d=document.createElement('div');d.className='pair';d.innerHTML='<span class="l">'+p.a+'</span><span class="sym">'+(p.t==='opp'?'≠':'=')+'</span><span class="r">'+p.b+'</span><span class="pru">'+p.ru+'</span>';prc.appendChild(d);});
-let qi=0,sc=0,ans=false;const qt=document.getElementById('qt'),qo=document.getElementById('qo'),qe=document.getElementById('qe'),qbar=document.getElementById('qbar'),qs=document.getElementById('qs'),qn=document.getElementById('qn'),qbody=document.getElementById('qbody');
-function rq(){ans=false;qn.disabled=true;qe.className='exp';const it=quiz[qi];qt.textContent=(qi+1)+'. '+it.q;qo.innerHTML='';qbar.style.width=(qi/quiz.length*100)+'%';it.o.forEach((o,i)=>{const b=document.createElement('button');b.className='opt';b.textContent=o;b.onclick=()=>pick(i,b,it);qo.appendChild(b);});}
-function pick(i,b,it){if(ans)return;ans=true;[...qo.children].forEach((x,j)=>{x.disabled=true;if(j===it.a)x.classList.add('ok');});if(i!==it.a)b.classList.add('no');if(i===it.a)sc++;qs.textContent=sc+' / '+quiz.length;qe.textContent='✔ '+it.ex;qe.className='exp show';qn.disabled=false;}
-qn.onclick=()=>{if(qi<quiz.length-1){qi++;rq();}else{qbar.style.width='100%';const p=Math.round(sc/quiz.length*100);qbody.innerHTML='<div class="qr"><div class="big">'+sc+' / '+quiz.length+'</div><p>'+(p>=80?'Ausgezeichnet!':p>=50?'Gut gemacht!':'Weiter üben!')+' ('+p+'%)</p></div>';qn.textContent='Neu';qn.onclick=()=>location.reload();}};
-rq();
+  <section data-section="test" data-words="11" id="p-test" class="lx-panel" role="tabpanel" aria-labelledby="t-test">
+      <div class="lx-ph">
+        <h2>Тест</h2>
+        <p class="lx-kicker"><span class="lx-kicker__ico"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M21.801 10A10 10 0 1 1 17 3.335" /> <path d="m9 11 3 3L22 4" /> </svg></span><span lang="de">Test</span></p>
+        <p>Вопросы по словам и фразам урока. Нужно 80%, чтобы урок засчитался.</p>
+      </div>
+      <a-quiz ref="l-207.check1"></a-quiz>
+      <div class="lx-res" data-ui hidden></div>
+      <div class="lx-foot" data-ui><button type="button" class="lx-btn lx-foot__next" data-tab-go="merkzettel">Дальше: итог</button></div>
+  </section>
+
+  <section data-section="merkzettel" data-words="50" id="p-merkzettel" class="lx-panel" role="tabpanel" aria-labelledby="t-merkzettel">
+      <div class="lx-ph">
+        <h2>Итог урока</h2>
+        <p class="lx-kicker"><span class="lx-kicker__ico"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M13.4 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-7.4" /> <path d="M2 6h4" /> <path d="M2 10h4" /> <path d="M2 14h4" /> <path d="M2 18h4" /> <path d="M21.378 5.626a1 1 0 1 0-3.004-3.004l-5.01 5.012a2 2 0 0 0-.506.854l-.837 2.87a.5.5 0 0 0 .62.62l2.87-.837a2 2 0 0 0 .854-.506z" /> </svg></span><span lang="de">Merkzettel</span></p>
+        <div class="lx-cheat__ctrl" data-ui><label class="lx-switch"><input type="checkbox" data-hide-ru> Скрыть перевод</label></div>
+      </div>
+      <table class="lx-table"><tbody>
+        <tr><td lang="de" data-say="das Gebirge"><i class="lx-art lx-art--das">das</i> Gebirge<small data-ui><span>мн. ч.</span> die Gebirge</small></td><td>горы, горный массив</td></tr>
+        <tr><td lang="de" data-say="der Gipfel"><i class="lx-art lx-art--der">der</i> Gipfel<small data-ui><span>мн. ч.</span> die Gipfel</small></td><td>вершина</td></tr>
+        <tr><td lang="de" data-say="der Hügel"><i class="lx-art lx-art--der">der</i> Hügel<small data-ui><span>мн. ч.</span> die Hügel</small></td><td>холм</td></tr>
+        <tr><td lang="de" data-say="das Tal"><i class="lx-art lx-art--das">das</i> Tal<small data-ui><span>мн. ч.</span> die Täler</small></td><td>долина</td></tr>
+        <tr><td lang="de" data-say="der Felsen"><i class="lx-art lx-art--der">der</i> Felsen<small data-ui><span>мн. ч.</span> die Felsen</small></td><td>скала</td></tr>
+        <tr><td lang="de" data-say="die Höhle"><i class="lx-art lx-art--die">die</i> Höhle<small data-ui><span>мн. ч.</span> die Höhlen</small></td><td>пещера</td></tr>
+        <tr><td lang="de" data-say="die Ebene"><i class="lx-art lx-art--die">die</i> Ebene<small data-ui><span>мн. ч.</span> die Ebenen</small></td><td>равнина</td></tr>
+        <tr><td lang="de" data-say="der See"><i class="lx-art lx-art--der">der</i> See<small data-ui><span>мн. ч.</span> die Seen</small></td><td>озеро</td></tr>
+        <tr><td lang="de" data-say="die See"><i class="lx-art lx-art--die">die</i> See<small data-ui><span>только ед. ч.</span></small></td><td>море</td></tr>
+        <tr><td lang="de" data-say="das Ufer"><i class="lx-art lx-art--das">das</i> Ufer<small data-ui><span>мн. ч.</span> die Ufer</small></td><td>берег (реки, озера)</td></tr>
+        <tr><td lang="de" data-say="der Bach"><i class="lx-art lx-art--der">der</i> Bach<small data-ui><span>мн. ч.</span> die Bäche</small></td><td>ручей</td></tr>
+        <tr><td lang="de" data-say="die Küste"><i class="lx-art lx-art--die">die</i> Küste<small data-ui><span>мн. ч.</span> die Küsten</small></td><td>морской берег, побережье</td></tr>
+        <tr><td lang="de" data-say="die Welle"><i class="lx-art lx-art--die">die</i> Welle<small data-ui><span>мн. ч.</span> die Wellen</small></td><td>волна</td></tr>
+        <tr><td lang="de" data-say="die Insel"><i class="lx-art lx-art--die">die</i> Insel<small data-ui><span>мн. ч.</span> die Inseln</small></td><td>остров</td></tr>
+        <tr><td lang="de" data-say="die Quelle"><i class="lx-art lx-art--die">die</i> Quelle<small data-ui><span>мн. ч.</span> die Quellen</small></td><td>родник, источник</td></tr>
+        <tr><td lang="de" data-say="die Landschaft"><i class="lx-art lx-art--die">die</i> Landschaft<small data-ui><span>мн. ч.</span> die Landschaften</small></td><td>пейзаж, ландшафт</td></tr>
+        <tr><td lang="de" data-say="die Wiese"><i class="lx-art lx-art--die">die</i> Wiese<small data-ui><span>мн. ч.</span> die Wiesen</small></td><td>луг</td></tr>
+        <tr><td lang="de" data-say="der Pfad"><i class="lx-art lx-art--der">der</i> Pfad<small data-ui><span>мн. ч.</span> die Pfade</small></td><td>тропа</td></tr>
+        <tr><td lang="de" data-say="der Boden"><i class="lx-art lx-art--der">der</i> Boden<small data-ui><span>мн. ч.</span> die Böden</small></td><td>земля, почва</td></tr>
+        <tr><td lang="de" data-say="wandern">wandern<small data-ui>er wandert, ist gewandert</small></td><td>ходить в поход</td></tr>
+        <tr><td lang="de" data-say="klettern">klettern<small data-ui>er klettert, ist geklettert</small></td><td>лазать, карабкаться</td></tr>
+        <tr><td lang="de" data-say="sich verlaufen">sich verlaufen<small data-ui>er verläuft sich, hat sich verlaufen</small></td><td>заблудиться (пешком)</td></tr>
+        <tr><td lang="de" data-say="die Aussicht"><i class="lx-art lx-art--die">die</i> Aussicht<small data-ui><span>мн. ч.</span> die Aussichten</small></td><td>вид</td></tr>
+        <tr><td lang="de" data-say="die Hütte"><i class="lx-art lx-art--die">die</i> Hütte<small data-ui><span>мн. ч.</span> die Hütten</small></td><td>хижина, горный приют</td></tr>
+        <tr><td lang="de" data-say="steil">steil<small data-ui>steiler, am steilsten</small></td><td>крутой (о склоне)</td></tr>
+        <tr><td lang="de" data-say="flach">flach<small data-ui>flacher, am flachsten</small></td><td>плоский, ровный</td></tr>
+        <tr><td lang="de" data-say="einsam">einsam<small data-ui>einsamer, am einsamsten</small></td><td>безлюдный, одинокий</td></tr>
+        <tr><td lang="de" data-say="am Fluss entlang">am Fluss entlang</td><td>вдоль реки</td></tr>
+      </tbody></table>
+      
+      
+  </section>
+</main>
+
+<template data-achievement data-title="+28 слов в копилке" data-kicker="Урок пройден" data-text="Природа и пейзаж. Эти слова теперь твои.">
+  <svg class="lx-stamp" viewBox="0 0 160 160" aria-hidden="true">
+    <defs><path id="lx-ring" d="M80 80m-57 0a57 57 0 1 1 114 0a57 57 0 1 1-114 0"/></defs>
+    <circle cx="80" cy="80" r="74" fill="var(--lx-paper)" stroke="var(--lx-accent)" stroke-width="5"/>
+    <circle cx="80" cy="80" r="45" fill="none" stroke="var(--lx-accent)" stroke-width="1.5" stroke-dasharray="3 4"/>
+    <text font-size="14" font-weight="800" fill="var(--lx-accent)"><textPath href="#lx-ring" textLength="352" lengthAdjust="spacing">Köln · B1 · Köln · B1 · Köln · B1 · </textPath></text>
+    <text class="lx-stamp__n" x="80" y="88" text-anchor="middle" font-size="34" font-weight="900" fill="var(--lx-accent)">+28</text>
+    <text x="80" y="107" text-anchor="middle" font-size="13" font-weight="800" fill="var(--lx-ink)">Wörter</text>
+  </svg>
+</template>
+
+<script src="../kit/v1/gsap.min.js"></script>
+<script type="module" src="../kit/v1/kit.js"></script>
+<script src="../kit/v1/tracker.js" defer></script>
+<script src="../kit/v1/lexicon.js" defer></script>
+<script type="module">
+/* l-207: two hikers walk through the landscape (wohin, Akkusativ) and arrive (wo, Dativ); lake or sea slider; field-guide photos */
+(function () {
+  const $ = (s, r = document) => r.querySelector(s);
+  const $$ = (s, r = document) => [...r.querySelectorAll(s)];
+  const gsap = window.gsap;
+  const calm = matchMedia('(prefers-reduced-motion: reduce)').matches || !gsap;
+  const el = (tag, cls, html) => { const e = document.createElement(tag); if (cls) e.className = cls; if (html) e.innerHTML = html; return e; };
+  const say = (t) => window.LessonKit?.speak(t);
+  const HORN = $('.lx-say__ico')?.outerHTML || '';
+  $$('.lx-tw').forEach((w) => w.after(document.createElement('i')));
+
+  /* drop caps */
+  [$('.lx-hero__intro'), $('.lx-story p')].forEach((p) => { const n = p?.firstChild; if (!n || n.nodeType !== 3 || !/^\p{Lu}/u.test(n.data)) return; const s = el('span', 'nl-cap'); s.textContent = n.data[0]; n.data = n.data.slice(1); p.prepend(s); });
+
+  /* photos of the field guide */
+  const PH = { 'das Gebirge': 'gebirge', 'der Gipfel': 'gipfel', 'der Hügel': 'huegel', 'das Tal': 'tal', 'der Felsen': 'felsen', 'die Höhle': 'hoehle', 'die Ebene': 'ebene', 'der See': 'see', 'die See': 'meer', 'das Ufer': 'ufer', 'der Bach': 'bach', 'die Küste': 'kueste', 'die Welle': 'welle', 'die Insel': 'insel', 'die Quelle': 'quelle', 'die Landschaft': 'landschaft', 'die Wiese': 'wiese', 'der Pfad': 'pfad', 'der Boden': 'boden', wandern: 'wandern', klettern: 'klettern', 'sich verlaufen': 'verlaufen', 'die Aussicht': 'aussicht', 'die Hütte': 'huette', steil: 'steil', flach: 'flach', einsam: 'einsam', 'am Fluss entlang': 'fluss' };
+  $$('.lx-card').forEach((c) => { const f = PH[c.dataset.word]; const i = $('.lx-ico', c); if (f && i) i.innerHTML = `<img src="media/${f}.webp" width="384" height="256" alt="" loading="lazy" decoding="async">`; });
+
+  const h1 = $('.lx-hero h1');
+  if (h1) h1.innerHTML = h1.innerHTML.replace(/ und /, ' <mark>und</mark> ');
+
+  /* ---------- cover ---------- */
+  const scene = $('.lx-scene');
+  const land = $('.nl-land');
+  if (scene && land && h1) {
+    const cover = el('div', 'nl-cover'); const fig = el('div', 'nl-fig');
+    scene.before(cover); cover.append(fig); fig.append(scene, h1);
+    const line = (d) => `<svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${d}</svg>`;
+    const FIR = 'M0 0 L-3 5 L-1.5 5 L-4 9 L-2 9 L-5 13 L5 13 L2 9 L4 9 L1.5 5 L3 5 Z';
+    const ST = [
+      { n: 'Wald', a: ['in den', 'Wald'], b: ['im', 'Wald'], p: [690, 560], i: `<path d="M2 28h28"/><path transform="translate(9 11) scale(.9)" d="${FIR}"/><path transform="translate(20 6) scale(1.3)" d="${FIR}"/>` },
+      { n: 'Tal', a: ['ins', 'Tal'], b: ['im', 'Tal'], p: [900, 622], i: '<path d="M1 9 12 27h8L31 9"/><path d="M12 27c1-7 3-11 4-16M20 27c-1-7-3-11-4-16"/>' },
+      { n: 'Gipfel', a: ['auf den', 'Gipfel'], b: ['auf dem', 'Gipfel'], p: [1090, 232], i: '<path d="M1 28 12 7l6 11 4-7 8 17z"/><path d="M8.5 15.5 12 18l3.5-2.5"/>' },
+      { n: 'der See', a: ['an den', 'See'], b: ['am', 'See'], p: [1300, 606], i: '<path d="M2 15 10 5l5 6 3-3 12 7"/><ellipse cx="16" cy="22" rx="13" ry="6"/><path d="M7 20h5M18 24h6"/>' },
+      { n: 'die See', a: ['an die', 'See'], b: ['an der', 'See'], p: [1484, 600], i: '<path d="M1 20c3-2 5 2 8 0s5 2 8 0 5 2 8 0 5 2 6 1M1 27c3-2 5 2 8 0s5 2 8 0 5 2 8 0 5 2 6 1"/><path d="M9 14h14l-3 3h-8zM16 13V4l6 7"/>' },
+    ];
+    const hud = el('div', 'nl-hud', `<div class="nl-say"><button type="button" class="nl-cell"><small>Wohin?</small><b></b>${HORN}</button><button type="button" class="nl-cell"><small>Wo?</small><b></b>${HORN}</button></div><div class="nl-spots" role="group" aria-label="Orte">${ST.map((s) => `<button type="button" class="nl-spot" aria-pressed="false">${line(s.i)}<span>${s.n}</span></button>`).join('')}</div>`);
+    hud.lang = 'de'; hud.dataset.ui = ''; cover.append(hud);
+    const cell = $$('.nl-cell', hud); const spot = $$('.nl-spot', hud);
+    const road = $('.nl-road', land); const trace = $('.nl-trace', land); const ring = $('.nl-ring', land); const pair = $('.nl-pair', land); const inner = pair.firstElementChild;
+    const L = road.getTotalLength(); const N = 260; const P = Array.from({ length: N + 1 }, (_, i) => road.getPointAtLength((L * i) / N));
+    ST.forEach((s) => { let m = 1e9; P.forEach((q, i) => { const d = Math.hypot(q.x - s.p[0], q.y - s.p[1]); if (d < m) { m = d; s.i = i; } }); });
+    let at = 1; let pos = ST[1].i; let cam = 800; let tl = 0; let touched = false;
+    const view = () => { const r = fig.getBoundingClientRect(); const wide = r.width >= 700; const h = wide ? 720 : 860; const y = wide ? 0 : 96; const w = h * (r.width / r.height); if (wide && w >= 1580) { const v = 1600 * (r.height / r.width); land.setAttribute('viewBox', `0 ${Math.min(124, Math.max(0, 720 - v)).toFixed(1)} 1600 ${v.toFixed(1)}`); return; } const x = Math.max(0, Math.min(1600 - w, wide ? 1600 - w : cam - w / 2)); land.setAttribute('viewBox', `${x.toFixed(1)} ${y} ${w.toFixed(1)} ${h}`); };
+    const put = (i, dir) => { const k = Math.floor(i); const a = P[k]; const b = P[Math.min(N, k + 1)]; const f = i - k; const x = a.x + (b.x - a.x) * f; const y = a.y + (b.y - a.y) * f; pair.setAttribute('transform', `translate(${x.toFixed(1)} ${y.toFixed(1)})${dir < 0 ? ' scale(-1 1)' : ''}`); return [x, y]; };
+    const tell = (s) => { cell[0].children[1].innerHTML = `Wir wandern <mark>${s.a[0]}</mark> ${s.a[1]}.`; cell[1].children[1].innerHTML = `Wir sind <mark>${s.b[0]}</mark> ${s.b[1]}.`; };
+    const state = (k) => { cover.dataset.at = k; cell[0].classList.toggle('is-lit', k === 'wohin'); cell[1].classList.toggle('is-lit', k === 'wo'); };
+    const arrive = (s) => { const [x, y] = put(pos, 1); ring.setAttribute('cx', x); ring.setAttribute('cy', y); state('wo'); };
+    const go = (k) => {
+      const s = ST[k]; const from = pos; const to = s.i; at = k; tell(s); spot.forEach((b, i) => b.setAttribute('aria-pressed', String(i === k)));
+      if (tl) tl.kill();
+      if (calm || from === to) { pos = to; cam = s.p[0]; view(); arrive(s); return; }
+      const o = { i: from, c: cam }; const dir = to > from ? 1 : -1; const d = Math.min(3, 0.9 + (Math.abs(to - from) / N) * 4);
+      state('wohin');
+      tl = gsap.timeline().to(o, { i: to, duration: d, ease: 'sine.inOut', onUpdate: () => { pos = o.i; put(o.i, dir); const a = Math.round(Math.min(from, o.i)); const b = Math.round(Math.max(from, o.i)); let p = ''; for (let j = a; j <= b; j += 2) p += `${p ? 'L' : 'M'}${P[j].x.toFixed(0)} ${P[j].y.toFixed(0)}`; trace.setAttribute('d', p); } }, 0)
+        .to(o, { c: s.p[0], duration: d, ease: 'power2.inOut', onUpdate: () => { cam = o.c; view(); } }, 0)
+        .call(() => { pos = to; arrive(s); })
+        .fromTo(ring, { attr: { rx: 130, ry: 34 } }, { attr: { rx: 66, ry: 17 }, duration: 0.5, ease: 'power3.out' })
+        .fromTo(cell[1].children[1], { x: 12 }, { x: 0, duration: 0.4, ease: 'power3.out', clearProps: 'transform' }, '<');
+    };
+    spot.forEach((b, k) => b.addEventListener('click', () => { touched = true; go(k); }));
+    scene.addEventListener('click', () => { touched = true; go((at + 1) % 5); });
+    cell.forEach((c) => c.addEventListener('click', () => { touched = true; say(c.children[1].textContent); }));
+    addEventListener('resize', view);
+    cam = ST[calm ? 2 : 1].p[0]; pos = ST[calm ? 2 : 1].i; view(); at = calm ? 2 : 1; tell(ST[at]); spot[at].setAttribute('aria-pressed', 'true'); arrive(ST[at]);
+    if (!calm) {
+      gsap.timeline({ defaults: { ease: 'power3.out' } })
+        .from('.nl-sun', { y: 190, duration: 2.2, ease: 'power2.out' }, 0)
+        .from($$('.nl-l', land), { y: (i) => 60 + i * 26, duration: 1.1, stagger: 0.05 }, 0)
+        .from('.nl-front', { y: 90, duration: 1, clearProps: 'transform' }, 0.1)
+        .from(h1, { y: 40, opacity: 0, duration: 0.8, clearProps: 'transform,opacity' }, 0.35)
+        .from($$('mark', h1), { scaleX: 0, transformOrigin: '0 50%', duration: 0.5 }, 0.8)
+        .fromTo('.nl-birds', { x: -260, y: 60 }, { x: 0, y: 0, duration: 4, ease: 'sine.out' }, 0.4);
+      gsap.delayedCall(2.2, () => !touched && go(2));
+      gsap.delayedCall(8, () => !touched && go(3));
+      gsap.delayedCall(12.5, () => !touched && go(4));
+      if (matchMedia('(hover: hover)').matches) fig.addEventListener('pointermove', (e) => { const r = fig.getBoundingClientRect(); const x = (e.clientX - r.left) / r.width - 0.5; $$('.nl-l', land).forEach((g, i) => gsap.to(g, { x: -x * (6 + i * 5), duration: 0.9, overwrite: 'auto' })); });
+    }
+  }
+
+  /* ---------- lake or sea ---------- */
+  const cards = $('.lx-cards[data-g="1"]');
+  if (cards) {
+    const box = el('div', 'nl-split', '<div class="nl-split__pic"><img src="media/split-see.webp" width="720" height="460" alt="" loading="lazy" decoding="async"><img src="media/split-meer.webp" width="720" height="460" alt="" loading="lazy" decoding="async"><i class="nl-split__bar"></i></div><div class="nl-split__two"><button type="button" class="nl-side"><b><i>der</i> See</b><span><mark>an den</mark> See fahren</span><span><mark>am</mark> See sitzen</span><span>der Bodensee</span></button><button type="button" class="nl-side"><b><i>die</i> See</b><span><mark>an die</mark> See fahren</span><span><mark>an der</mark> See wohnen</span><span>die Nordsee</span></button></div>');
+    box.lang = 'de'; box.dataset.ui = ''; cards.prepend(box);
+    const pic = $('.nl-split__pic', box); const side = $$('.nl-side', box); const o = { s: 50 };
+    const draw = () => { pic.style.setProperty('--s', `${o.s}%`); side[0].classList.toggle('is-lit', o.s > 55); side[1].classList.toggle('is-lit', o.s < 45); };
+    const to = (s) => { if (calm) { o.s = s; draw(); } else gsap.to(o, { s, duration: 0.7, ease: 'power3.inOut', onUpdate: draw, overwrite: true }); };
+    const at = (e) => { const r = pic.getBoundingClientRect(); o.s = Math.max(4, Math.min(96, ((e.clientX - r.left) / r.width) * 100)); draw(); };
+    pic.addEventListener('pointerdown', (e) => { gsap?.killTweensOf(o); pic.setPointerCapture(e.pointerId); at(e); });
+    pic.addEventListener('pointermove', (e) => { if (e.buttons || e.pointerType === 'touch') at(e); });
+    side[0].addEventListener('click', () => { to(88); say('der See. Wir fahren an den See.'); });
+    side[1].addEventListener('click', () => { to(12); say('die See. Wir fahren an die See.'); });
+    draw();
+    if (!calm) new IntersectionObserver(([e], io) => { if (!e.isIntersecting) return; io.disconnect(); gsap.timeline().to(o, { s: 82, duration: 0.9, ease: 'power2.inOut', onUpdate: draw }).to(o, { s: 18, duration: 1.3, ease: 'power2.inOut', onUpdate: draw }, '+=.5').to(o, { s: 50, duration: 0.8, ease: 'power2.inOut', onUpdate: draw }, '+=.5'); }, { threshold: 0.6 }).observe(pic);
+  }
+
+  /* ---------- magazine spread: photo and pull quote with the flamingo ---------- */
+  const st = $('.lx-story');
+  if (st) {
+    const ps = $$('p', st);
+    const ph = el('div', 'nl-photo', '<img src="media/split-see.webp" width="720" height="460" alt="" loading="lazy" decoding="async">'); ph.setAttribute('aria-hidden', 'true'); st.prepend(ph);
+    const q = el('div', 'nl-quote', '<svg viewBox="0 0 100 100" fill="none" stroke="#14140F" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path fill="#F48FA5" d="M8 74c0-10 18-16 42-16s42 6 42 16-18 16-42 16S8 84 8 74z"/><path fill="#FFCB05" d="M30 72c0-4 9-6 20-6s20 2 20 6-9 6-20 6-20-2-20-6z"/><g class="nl-neck"><path fill="#F48FA5" d="M66 62c-2-14-18-16-18-32 0-12 8-20 18-20 9 0 14 6 14 13 0 5-3 8-6 9-3-8-13-8-14 0-1 9 20 14 20 30z"/><path fill="#14140F" d="M80 24c6 1 8 5 7 11-3-4-7-4-12-3 3-2 5-5 5-8z"/><circle cx="69" cy="20" r="1.800" fill="#14140F"/></g><path d="M18 80l-6 6M82 80l6 6"/></svg><span>Und der wandert auch?</span>');
+    q.lang = 'de'; q.dataset.ui = ''; ps[2]?.after(q);
+    if (!calm) {
+      const n = $('.nl-neck', q);
+      new IntersectionObserver(([e]) => { if (e.isIntersecting) gsap.fromTo(n, { rotation: 0, transformOrigin: '60% 100%' }, { rotation: 9, duration: 0.5, yoyo: true, repeat: 5, ease: 'sine.inOut' }); }, { threshold: 0.7 }).observe(q);
+    }
+  }
+})();
 </script>
-</body></html>
+</body>
+</html>

@@ -1,241 +1,838 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="ru">
 <head>
-<script src="conf.js"></script>
-<script src="../app-kit/shim.min.js"></script>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>Aussehen & Mode · B1–C1</title>
-<link href="../app-kit/fonts/c4c99a3f93.css" rel="stylesheet">
-<style>
-:root{--bg:#f4f0ea;--paper:#ffffff;--ink:#0b0b0b;--soft:#5c5c5c;--line:#dcdcdc;--sand:#eeeae1;
---mag:#d6006c;--mag2:#a30052;--der:#1a3fc4;--die:#d6006c;--das:#1f7a45;}
-*{margin:0;padding:0;box-sizing:border-box}
-html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
-body{font-family:"Mulish",sans-serif;color:var(--ink);line-height:1.5;-webkit-font-smoothing:antialiased;background:var(--bg)}
-.wrap{max-width:560px;margin:0 auto;padding:0 18px 48px;background:var(--paper)}
-nav{position:sticky;top:0;z-index:5;background:var(--ink);margin:0 -18px;padding:0 12px;display:flex;flex-wrap:wrap}
-nav a{flex:0 0 auto;font-size:11.5px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;text-decoration:none;color:#fff;padding:16px 14px;border-right:1px solid #2b2b2b;white-space:nowrap;transition:background .2s,color .2s}
-nav a:hover{background:var(--mag);color:#fff}
-nav a:focus-visible,button:focus-visible{outline:3px solid var(--mag);outline-offset:2px}
-section{scroll-margin-top:78px}
-.mast{display:flex;justify-content:space-between;gap:12px;padding:18px 0 14px;border-bottom:1px solid var(--line);font-size:.68rem;font-weight:800;letter-spacing:.16em;text-transform:uppercase}
-.mast b{color:var(--mag);font-weight:800}
-h1{font-family:"Playfair Display",serif;font-weight:900;font-size:clamp(3.7rem,19.5vw,6.3rem);line-height:.92;letter-spacing:-.025em;margin:18px 0 14px -.03em}
-h1 .b{color:var(--mag);font-style:italic;letter-spacing:-.01em}
-.sub{font-family:"Playfair Display",serif;font-style:italic;font-weight:500;font-size:1.16rem;line-height:1.4;color:var(--soft)}
-.tags{display:flex;flex-wrap:wrap;margin:18px 0 0;border-top:1px solid var(--line)}
-.tag{font-size:.7rem;font-weight:800;letter-spacing:.07em;text-transform:uppercase;padding:9px 12px;border:1px solid var(--line);border-top:0;border-left:0}
-.tag.on{background:var(--ink);color:#fff;border-color:#3a3a3a}
-.bar{margin:20px -18px 0;border-top:2px solid var(--ink)}
-.intro{font-family:"Playfair Display",serif;font-weight:500;font-size:1.12rem;line-height:1.62;padding:24px 0 22px}
-.intro::first-letter{float:left;font-weight:900;font-size:3.7rem;line-height:.76;color:var(--mag);padding:7px 11px 0 0}
-.intro b{font-style:italic;font-weight:700}
-.leg{display:flex;flex-wrap:wrap;gap:16px;margin:0 -18px;padding:16px 18px;border-top:1px solid var(--line);border-bottom:2px solid var(--ink)}
-.leg span{display:flex;align-items:center;gap:8px;font-size:.9rem}
-.sw{width:14px;height:14px}
-.art{font-style:italic;font-weight:700}.art.der{color:var(--der)}.art.die{color:var(--die)}.art.das{color:var(--das)}
-.sh{margin:40px 0 0;border-bottom:3px solid var(--ink);padding-bottom:7px}
-.sh .n{display:flex;align-items:center;gap:8px;font-family:"Playfair Display",serif;font-style:italic;font-weight:700;font-size:1.08rem;color:var(--mag);line-height:1.2}
-.sh .n::after{content:"";width:17px;height:2px;background:var(--mag)}
-.sh h2{font-family:"Playfair Display",serif;font-weight:900;font-size:2.35rem;letter-spacing:-.015em;line-height:1.1}
-.ssub{font-family:"Playfair Display",serif;font-style:italic;font-weight:500;color:var(--soft);font-size:.96rem;margin:14px 0 18px}
-.lvl{display:flex;justify-content:space-between;align-items:baseline;margin:36px 0 0;padding-bottom:7px;border-bottom:1.5px solid var(--ink);font-family:"Playfair Display",serif;font-weight:900;font-size:1rem;letter-spacing:.06em}
-.lvl i{font-weight:700;color:var(--mag);letter-spacing:.01em;font-size:1.02rem}
-.w{display:flex;gap:14px;align-items:flex-start;padding:18px 0 14px;border-bottom:1px solid var(--line)}
-.w .ic{flex:0 0 40px;width:40px;height:40px;border:1.5px solid var(--ink);display:grid;place-items:center;transition:background .2s,color .2s}
-.w:hover .ic{background:var(--ink);color:#fff}
-.w .ic svg{width:22px;height:22px}
-.w .t{font-family:"Playfair Display",serif;font-size:1.3rem;font-weight:700;line-height:1.2}
-.w .t .art{font-weight:700}
-.w .tr,.p .tr{font-size:.82rem;color:var(--mag2);font-weight:800;margin-top:3px}
-.w .ru{font-size:.94rem;font-weight:700;margin-top:3px}
-.w .ex{font-family:"Playfair Display",serif;font-style:italic;font-weight:500;font-size:.96rem;color:var(--soft);margin-top:7px;line-height:1.4}
-.p{display:flex;gap:12px;padding:15px 0 14px;border-bottom:1px solid var(--line)}
-.p .no{flex:0 0 26px;font-family:"Playfair Display",serif;font-style:italic;font-weight:900;font-size:1.05rem;color:var(--mag);line-height:1.35;transition:color .2s}
-.p:hover .no{color:var(--ink)}
-.p .de{font-family:"Playfair Display",serif;font-weight:700;font-size:1.14rem;line-height:1.3}
-.p .ru{font-size:.93rem;color:var(--soft);margin-top:3px}
-.chat{border:2px solid var(--ink)}
-.chat .top{background:var(--ink);color:#fff;padding:13px;font-family:"Playfair Display",serif;font-style:italic;font-weight:500;letter-spacing:.04em;text-align:center;font-size:1.02rem}
-.chat .body{padding:16px 16px 14px}
-.msg{max-width:84%;margin-bottom:11px;padding:11px 14px 12px 16px;font-size:.96rem;line-height:1.42}
-.msg.l{background:var(--sand);border-left:3px solid var(--ink)}
-.msg.r{background:var(--mag);color:#fff;margin-left:auto}
-.msg b{font-weight:800;text-decoration:underline;text-decoration-thickness:1.5px;text-underline-offset:3px}
-.msg .who{display:block;font-size:.68rem;letter-spacing:.1em;text-transform:uppercase;font-weight:800;margin-bottom:2px;color:var(--soft)}
-.msg.r .who{color:#ffe3f0}
-.read{border:1.5px solid var(--line);padding:22px 20px 20px}
-.read h3{font-family:"Playfair Display",serif;font-weight:900;font-size:1.5rem;letter-spacing:-.01em;margin-bottom:10px}
-.read p{font-family:"Playfair Display",serif;font-weight:500;font-size:1.08rem;line-height:1.68;hyphens:auto}
-.read p b{font-weight:700;font-style:italic;color:var(--mag2)}
-.read .ru{margin-top:18px;padding-top:16px;border-top:1.5px solid var(--ink);font-size:.97rem;line-height:1.65;color:#3b3b3b}
-.read .ru b{color:var(--ink);font-weight:800}
-.tgl,.qn{font-family:inherit;font-size:.78rem;font-weight:800;letter-spacing:.08em;text-transform:uppercase;border:0;border-radius:0;color:#fff;cursor:pointer;padding:13px 20px;line-height:1.2;transition:background .2s}
-.tgl{background:var(--ink);margin-top:16px}
-.tgl:hover{background:var(--mag)}
-.quiz{border:2px solid var(--ink);padding:20px 18px}
-.qp{height:4px;background:#cfcac0;margin-bottom:22px}.qp i{display:block;height:100%;background:var(--mag);width:0;transition:width .4s}
-.qt{font-family:"Playfair Display",serif;font-size:1.24rem;font-weight:700;margin-bottom:15px;line-height:1.35}
-.opt{display:block;width:100%;text-align:left;background:var(--paper);border:1.5px solid var(--ink);border-radius:0;padding:13px 16px;margin-bottom:9px;font-family:inherit;font-size:.96rem;font-weight:700;line-height:1.35;color:var(--ink);cursor:pointer;transition:background .2s,color .2s}
-.opt:not(:disabled):hover{background:var(--ink);color:#fff}
-.opt.ok{background:#e3f1e8;border-color:var(--das);color:#155a32}
-.opt.no{background:#fbe3ee;border-color:var(--mag);color:var(--mag2)}
-.exp{font-size:.93rem;color:#3b3b3b;margin-top:4px;padding:12px 15px;background:var(--sand);display:none}.exp.show{display:block}
-.qf{display:flex;justify-content:space-between;align-items:center;margin-top:16px;gap:10px}
-.qs{font-family:"Playfair Display",serif;font-style:italic;font-weight:900;font-size:1.05rem}
-.qn{background:var(--mag)}.qn:not(:disabled):hover{background:var(--ink)}.qn:disabled{opacity:.3;cursor:default}
-.qr{text-align:center;padding:12px 10px}.qr .big{font-family:"Playfair Display",serif;font-style:italic;font-size:3.2rem;font-weight:900;line-height:1.2;color:var(--mag)}
-footer{margin-top:42px;padding:18px 0;text-align:center;font-family:"Playfair Display",serif;font-style:italic;font-size:.9rem;color:var(--soft)}
-@media (max-width:400px){nav{padding:0 4px}nav a{padding:15px 11px;letter-spacing:.07em}}
-@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
-</style><style>[data-cut]{display:none!important}footer{display:none!important}img.fe{display:inline-block;width:1em;height:1em;vertical-align:-.12em}html,body{overflow-x:clip}h1,h2,h3{overflow-wrap:anywhere}h3.truncate{white-space:normal;overflow:visible;text-overflow:clip}@media (max-width:640px){.flex>.flex-1{min-width:0}}@media (max-width:480px){.w-max:has(>button){width:auto;max-width:100%;flex-wrap:wrap}.flex:has(>input):has(>button){flex-wrap:wrap}.flex:has(>input):has(>button)>input{min-width:0;max-width:100%}}@media (max-width:360px){body{-webkit-hyphens:auto;hyphens:auto;hyphenate-limit-chars:11 4 4}:is(nav,header) :is(button,a):not(:has(svg)){font-size:12px;padding-inline:8px}}:lang(de){-webkit-hyphens:auto;hyphens:auto;hyphenate-limit-chars:12 4 4}@media (max-width:640px){:is(nav,header):is(.sticky,.fixed) :is(.text-xl,.text-lg,.text-2xl).font-bold{font-size:1rem;line-height:1.2;white-space:nowrap}:is(nav,header):is(.sticky,.fixed) .tracking-widest{display:none}}@media (max-width:640px){nav{flex-wrap:wrap;overflow-x:visible!important}}@media (max-width:360px){:has(>.pru){flex-wrap:wrap}.pru{min-width:0;overflow-wrap:break-word;hyphens:auto}}</style>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light">
+<meta name="lesson:topic" content="l-202">
+<meta name="lesson:version" content="1">
+<meta name="lesson:lesson" content="1">
+<title>Aussehen und Mode · Stellas B1</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="../kit/v1/kit.css">
+<link rel="stylesheet" href="../kit/v1/lexicon.css">
+<link rel="stylesheet" href="../kit/v1/lexicon-fonts.css">
+<link rel="stylesheet" href="media/design.css">
 </head>
-<body>
-<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
-<symbol id="ic-person" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><circle cx="12" cy="8" r="3.4"/><path d="M5.5 20c.3-4 2.800-6.200 6.500-6.200s6.200 2.200 6.500 6.200"/></g></symbol>
-<symbol id="ic-star" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" d="M12 3l2.600 5.600 6 .700-4.500 4.100 1.200 6L12 16.900 6.700 19.400l1.200-6L3.400 9.300l6-.700Z"/></symbol>
-<symbol id="ic-spark" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" d="M12 3.500c.700 5 3.500 7.800 8.500 8.500-5 .700-7.800 3.500-8.500 8.500-.700-5-3.500-7.800-8.500-8.500 5-.700 7.800-3.500 8.500-8.500Z"/></symbol>
-<symbol id="ic-hair" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19v-6a8 8 0 0 1 16 0v6h-4v-5M4 19h4v-5"/><path d="M8 14c2.500 0 4.500-1 5.500-3 .700 1.800 1.500 2.700 2.500 3M12 19v-1.500"/></g></symbol>
-<symbol id="ic-tee" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" d="M9 4 4 6.500 5.500 11 8 10.200V20h8v-9.800l2.500.800L20 6.500 15 4a3 3 0 0 1-6 0Z"/></symbol>
-<symbol id="ic-pants" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" d="M7 3.500h10l1 17h-4.500L12 9.500l-1.500 11H6l1-17ZM7 7h10"/></symbol>
-<symbol id="ic-dress" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round" d="M9 3v3l-1 2 1.800 4L6 20.500h12L14.200 12 16 8l-1-2V3M9 6c1.800 1.600 4.200 1.600 6 0M9.800 12h4.400"/></symbol>
-<symbol id="ic-shoe" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round" d="M3 7v10.500h18c0-3-2-4-5-4.500-3-.600-5-2.500-6.500-5C7.500 9.500 5 9 3 7ZM3 15h12M11.500 11.500 13 10"/></symbol>
-<symbol id="ic-jacket" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" d="M9 3.500 5 6v14.500h6V8L9 3.500ZM15 3.500 19 6v14.500h-6V8l2-4.500ZM9 3.500h6M7.500 14H9M15 14h1.500"/></symbol>
-<symbol id="ic-tag" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"><path d="M4 5.500V12l8.500 8.500 8-8L12 4H5.500A1.500 1.500 0 0 0 4 5.500Z"/><circle cx="8.300" cy="8.300" r="1.300"/></g></symbol>
-<symbol id="ic-mirror" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><ellipse cx="12" cy="9" rx="5.500" ry="6"/><path d="M12 15v6M9 21h6M10 8.500 12.500 6"/></g></symbol>
-<symbol id="ic-crown" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" d="M4 8l4 3.500L12 6l4 5.500L20 8l-1.500 10h-13L4 8Z"/></symbol>
-<symbol id="ic-bag" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round"><path d="M5.500 8.500h13L19.500 20h-15l1-11.500Z"/><path d="M8.500 11V7a3.500 3.500 0 0 1 7 0v4"/></g></symbol>
-<symbol id="ic-hanger" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round" d="M9.500 6.500A2.500 2.500 0 1 1 12 9v2l8.500 5.500c1 .700.600 2-.600 2H4.100c-1.200 0-1.600-1.300-.600-2L12 11"/></symbol>
-<symbol id="ic-ring" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"><circle cx="12" cy="15" r="6"/><path d="M9.500 3.500h5L16.500 6 12 9.200 7.500 6Z"/></g></symbol>
-<symbol id="ic-scissors" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><circle cx="6" cy="6.500" r="2.700"/><circle cx="6" cy="17.500" r="2.700"/><path d="M8.300 8 20 17M8.300 16 20 7"/></g></symbol>
-</defs></svg>
-
-<div class="wrap">
-<nav><a href="#w">Wörter</a><a href="#s">Sätze</a><a href="#c">Chat</a><a href="#t">Text</a><a href="#q">Quiz</a></nav>
-<header>
-<div class="mast"><span>Wortschatz <b>№ 04</b></span><span>B1–C1</span></div>
-<h1><span class="a">Aussehen</span><br><span class="b">&amp; Mode</span></h1>
-<div class="sub">Внешность и мода: как описать человека и стиль</div>
-<div class="tags"><span class="tag on">B1</span><span class="tag on">B2</span><span class="tag on">C1</span><span class="tag">40 Wörter</span><span class="tag">20 Wendungen</span></div>
+<body class="lx" data-city="koeln" data-type="lexik" data-design="l-202">
+<!-- Собрано pnpm build l-202. Руками не править: содержание в lessons/l-202/lesson.json, оформление в media/. -->
+<header class="lx-app">
+  <span class="lx-app__logo"><span class="lx-app__ico"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="m5 8 6 6" /> <path d="m4 14 6-6 2-3" /> <path d="M2 5h12" /> <path d="M7 2h1" /> <path d="m22 22-5-10-5 10" /> <path d="M14 18h6" /> </svg></span></span>
+  <div class="lx-app__t"><b>Stellas · B1</b><small lang="de">Aussehen und Mode</small></div>
+  
+  <div class="lx-app__prog" title="Пройдено разделов урока"><svg class="lx-ring lx-app__ring" viewBox="0 0 36 36" aria-hidden="true"><circle class="lx-ring__bg" cx="18" cy="18" r="15.9155"/><circle class="lx-ring__fg" cx="18" cy="18" r="15.9155" pathLength="100" stroke-dasharray="0 100"/><text x="18" y="21" text-anchor="middle">0%</text></svg></div>
 </header>
-<div class="bar"></div>
-<p class="intro">Описание внешности и одежды считается классической темой устной части и описания картинок. Здесь 40 слов о внешности, одежде и <b>моде</b> плюс 20 выражений, диалог и текст с переводом.</p>
-<div class="leg"><span><i class="sw" style="background:var(--der)"></i><span class="art der">der</span></span><span><i class="sw" style="background:var(--die)"></i><span class="art die">die</span></span><span><i class="sw" style="background:var(--das)"></i><span class="art das">das</span></span></div>
+<main>
+  <section data-section="intro" data-words="37" class="lx-hero">
+      <div class="lx-scene" aria-hidden="true" data-ui><div class="mo-rack">
+<svg class="mo-svg" viewBox="0 0 360 330" focusable="false"><defs><pattern id="mo-st" width="13" height="13" patternUnits="userSpaceOnUse"><path d="M0 0h13v6.500H0z" fill="#fff" opacity=".9"/></pattern><pattern id="mo-ka" width="18" height="18" patternUnits="userSpaceOnUse"><path d="M0 0h9v18H0zM0 0h18v9H0z" fill="#1F2A30" opacity=".22"/><path d="M13.500 0v18M0 13.500h18" stroke="#FBE38E" stroke-width="1.600"/></pattern></defs>
+<ellipse cx="180" cy="322" rx="172" ry="7" fill="#DCEBF0"/>
+<path d="M34 44 16 318M326 44l18 274" stroke="#C7B8A4" stroke-width="6" stroke-linecap="round"/><path d="M4 318h44M312 318h44" stroke="#C7B8A4" stroke-width="7" stroke-linecap="round"/><path d="M22 44h316" stroke="#B5A48D" stroke-width="7" stroke-linecap="round"/><path d="M28 286h304" stroke="#C7B8A4" stroke-width="5"/>
+<g transform="translate(34 36)"><g class="mo-d" data-k="0" style="--sw:3.8s"><path d="M50 6c5 0 7 3 7 6s-3 5-7 7" fill="none" stroke="#9C9186" stroke-width="3" stroke-linecap="round"/><path d="M50 19 18 36h64z" fill="none" stroke="#9C9186" stroke-width="3" stroke-linejoin="round"/><path d="M37 34h7q6 11 12 0h7l4 38q18 58 20 118-37 9-74 0 2-60 20-118z" fill="#4F7CFF"/><path d="M56 40q4-2 7-6l4 38q18 58 20 118-14 4-28 4.500Q66 110 56 40z" opacity=".13"/><path d="M33 70q17 5 34 0l1 7q-18 5-36 0z" opacity=".2"/></g></g><g transform="translate(130 36)"><g class="mo-d" data-k="1" style="--sw:4.4s"><path d="M50 6c5 0 7 3 7 6s-3 5-7 7" fill="none" stroke="#9C9186" stroke-width="3" stroke-linecap="round"/><path d="M50 19 18 36h64z" fill="none" stroke="#9C9186" stroke-width="3" stroke-linejoin="round"/><path d="M37 34h7q6 11 12 0h7l4 38q18 58 20 118-37 9-74 0 2-60 20-118z" fill="#EF4F6A"/><path d="M37 34h7q6 11 12 0h7l4 38q18 58 20 118-37 9-74 0 2-60 20-118z" fill="url(#mo-ka)"/><path d="M56 40q4-2 7-6l4 38q18 58 20 118-14 4-28 4.500Q66 110 56 40z" opacity=".13"/><path d="M33 70q17 5 34 0l1 7q-18 5-36 0z" opacity=".2"/></g></g><g transform="translate(226 36)"><g class="mo-d" data-k="2" style="--sw:4s"><path d="M50 6c5 0 7 3 7 6s-3 5-7 7" fill="none" stroke="#9C9186" stroke-width="3" stroke-linecap="round"/><path d="M50 19 18 36h64z" fill="none" stroke="#9C9186" stroke-width="3" stroke-linejoin="round"/><path d="M37 34h7q6 11 12 0h7l4 38q18 58 20 118-37 9-74 0 2-60 20-118z" fill="#27B98A"/><path d="M37 34h7q6 11 12 0h7l4 38q18 58 20 118-37 9-74 0 2-60 20-118z" fill="url(#mo-st)"/><path d="M56 40q4-2 7-6l4 38q18 58 20 118-14 4-28 4.500Q66 110 56 40z" opacity=".13"/><path d="M33 70q17 5 34 0l1 7q-18 5-36 0z" opacity=".2"/></g></g>
+<g fill="#1F2A30"><path d="M70 284q2-18 14-18 4 10 18 12 8 2 8 6z"/><path d="M116 284q2-18 14-18 4 10 18 12 8 2 8 6z"/></g><path d="M214 246h62l6 38h-74z" fill="#FBE38E"/><path d="M245 246h31l6 38h-37z" fill="#F0C94E"/><path d="M230 248q0-18 15-18t15 18" fill="none" stroke="#A8967F" stroke-width="3.500"/>
+</svg>
+<div class="mo-bub">Sitzt es?</div><div class="mo-tag" lang="de"><b>schlicht</b></div>
+</div></div>
+      <h1 lang="de">Aussehen und Mode</h1>
+      <p class="lx-hero__tr">Внешность и мода</p>
+      <p class="lx-tag">B1 · <span lang="de">Köln</span> · лексика</p>
+      
+      <p class="lx-hero__intro">Кёльн, секонд-хенд, концерт через два дня. За шторкой спросили “Sitzt es?”, я ответила: “Нет, я стою”. Собираем слова про лицо, ткань и размер. В конце опишешь человека на вокзале и поймёшь, почему платье тебе “стоит”.</p>
+      <ul class="lx-stats" data-ui>
+        <li><b>28</b><span>слов и фраз</span></li><li><b>3</b><span>диалога</span></li><li><b>28</b><span>заданий</span></li><li><b>19</b><span>минут</span></li>
+      </ul>
+      <p class="lx-gbar" data-ui aria-label="Группы слов"><span class="lx-gbar__s" data-g="0" style="--w:8" title="Внешность: 8"></span><span class="lx-gbar__s" data-g="1" style="--w:10" title="Вещь и ткань: 10"></span><span class="lx-gbar__s" data-g="2" style="--w:5" title="Примерка: 5"></span><span class="lx-gbar__s" data-g="3" style="--w:5" title="Стиль: 5"></span></p>
+  </section>
 
-<section id="w"><div class="sh"><span class="n">Teil eins</span><h2>Wortschatz</h2></div><p class="ssub">40 слов по уровням</p><div id="vocab"></div></section>
-<section id="s"><div class="sh"><span class="n">Teil zwei</span><h2>Wendungen</h2></div><p class="ssub">20 выражений о стиле и моде</p><div id="phr"></div></section>
+  <nav class="lx-tabs" data-scrollbar role="tablist" aria-label="Разделы урока">
+    <button type="button" class="lx-tab" role="tab" id="t-woerter" aria-controls="p-woerter" aria-selected="true" tabindex="0" data-tab="woerter"><span class="lx-tab__ico"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M12 5v16" /> <path d="M20.001 19A2 2 0 0022 17V5a2 2 0 00-1.999-2L16 3.002A5 5 0 0012 5a5 5 0 00-4-2H4a2 2 0 00-2 2v12a2 2 0 001.999 2H8a5 5 0 014 2 5 5 0 014-2z" /> </svg></span><b lang="de">Wörter</b><small>слова</small><span class="lx-tab__ok" aria-hidden="true"></span></button>
+    <button type="button" class="lx-tab" role="tab" id="t-geschichte" aria-controls="p-geschichte" aria-selected="false" tabindex="-1" data-tab="geschichte"><span class="lx-tab__ico"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M15 12h-5" /> <path d="M15 8h-5" /> <path d="M19 17V5a2 2 0 0 0-2-2H4" /> <path d="M8 21h12a2 2 0 0 0 2-2v-1a1 1 0 0 0-1-1H11a1 1 0 0 0-1 1v1a2 2 0 1 1-4 0V5a2 2 0 1 0-4 0v2a1 1 0 0 0 1 1h3" /> </svg></span><b lang="de">Geschichte</b><small>история</small><span class="lx-tab__ok" aria-hidden="true"></span></button>
+    <button type="button" class="lx-tab" role="tab" id="t-dialoge" aria-controls="p-dialoge" aria-selected="false" tabindex="-1" data-tab="dialoge"><span class="lx-tab__ico"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M16 10a2 2 0 0 1-2 2H6.828a2 2 0 0 0-1.414.586l-2.202 2.202A.71.71 0 0 1 2 14.286V4a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z" /> <path d="M20 9a2 2 0 0 1 2 2v10.286a.71.71 0 0 1-1.212.502l-2.202-2.202A2 2 0 0 0 17.172 19H10a2 2 0 0 1-2-2v-1" /> </svg></span><b lang="de">Dialoge</b><small>диалоги</small><span class="lx-tab__ok" aria-hidden="true"></span></button>
+    <button type="button" class="lx-tab" role="tab" id="t-uebung" aria-controls="p-uebung" aria-selected="false" tabindex="-1" data-tab="uebung"><span class="lx-tab__ico"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M17.596 12.768a2 2 0 1 0 2.829-2.829l-1.768-1.767a2 2 0 0 0 2.828-2.829l-2.828-2.828a2 2 0 0 0-2.829 2.828l-1.767-1.768a2 2 0 1 0-2.829 2.829z" /> <path d="m2.5 21.5 1.4-1.4" /> <path d="m20.1 3.9 1.4-1.4" /> <path d="M5.343 21.485a2 2 0 1 0 2.829-2.828l1.767 1.768a2 2 0 1 0 2.829-2.829l-6.364-6.364a2 2 0 1 0-2.829 2.829l1.768 1.767a2 2 0 0 0-2.828 2.829z" /> <path d="m9.6 14.4 4.8-4.8" /> </svg></span><b lang="de">Übung</b><small>практика</small><span class="lx-tab__ok" aria-hidden="true"></span></button>
+    <button type="button" class="lx-tab" role="tab" id="t-quest" aria-controls="p-quest" aria-selected="false" tabindex="-1" data-tab="quest"><span class="lx-tab__ico"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <line x1="6" x2="10" y1="11" y2="11" /> <line x1="8" x2="8" y1="9" y2="13" /> <line x1="15" x2="15.01" y1="12" y2="12" /> <line x1="18" x2="18.01" y1="10" y2="10" /> <path d="M17.32 5H6.68a4 4 0 0 0-3.978 3.59c-.006.052-.01.101-.017.152C2.604 9.416 2 14.456 2 16a3 3 0 0 0 3 3c1 0 1.5-.5 2-1l1.414-1.414A2 2 0 0 1 9.828 16h4.344a2 2 0 0 1 1.414.586L17 18c.5.5 1 1 2 1a3 3 0 0 0 3-3c0-1.545-.604-6.584-.685-7.258-.007-.05-.011-.1-.017-.151A4 4 0 0 0 17.32 5z" /> </svg></span><b lang="de">Quest</b><small>квест</small><span class="lx-tab__ok" aria-hidden="true"></span></button>
+    <button type="button" class="lx-tab" role="tab" id="t-test" aria-controls="p-test" aria-selected="false" tabindex="-1" data-tab="test"><span class="lx-tab__ico"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M21.801 10A10 10 0 1 1 17 3.335" /> <path d="m9 11 3 3L22 4" /> </svg></span><b lang="de">Test</b><small>тест</small><span class="lx-tab__ok" aria-hidden="true"></span></button>
+    <button type="button" class="lx-tab" role="tab" id="t-merkzettel" aria-controls="p-merkzettel" aria-selected="false" tabindex="-1" data-tab="merkzettel"><span class="lx-tab__ico"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M13.4 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-7.4" /> <path d="M2 6h4" /> <path d="M2 10h4" /> <path d="M2 14h4" /> <path d="M2 18h4" /> <path d="M21.378 5.626a1 1 0 1 0-3.004-3.004l-5.01 5.012a2 2 0 0 0-.506.854l-.837 2.87a.5.5 0 0 0 .62.62l2.87-.837a2 2 0 0 0 .854-.506z" /> </svg></span><b lang="de">Merkzettel</b><small>итог</small><span class="lx-tab__ok" aria-hidden="true"></span></button>
+    <span class="lx-tabs__line" aria-hidden="true"></span>
+  </nav>
 
-<section id="c"><div class="sh"><span class="n">Teil drei</span><h2>Dialog</h2></div><p class="ssub">Нина и Клара собираются на вечеринку</p>
-<div class="chat"><div class="top">Nina &amp; Klara · vor der Party</div><div class="body">
-<div class="msg l"><span class="who">Nina</span>Hilfe, ich habe nichts anzuziehen! Was trägst du heute Abend?</div>
-<div class="msg r"><span class="who">Klara</span>Ich ziehe mein schwarzes <b>Kleid</b> an, das ist <b>elegant</b> und <b>zeitlos</b>.</div>
-<div class="msg l"><span class="who">Nina</span>Schick! Ich kann mich nicht entscheiden – <b>modisch</b> oder eher <b>lässig</b>?</div>
-<div class="msg r"><span class="who">Klara</span>Nimm die enge <b>Hose</b> und das <b>Hemd</b>. Der <b>Schnitt</b> steht dir super.</div>
-<div class="msg l"><span class="who">Nina</span>Gute Idee. Und welche <b>Schuhe</b> <b>passen</b> dazu?</div>
-<div class="msg r"><span class="who">Klara</span>Die weißen Sneaker – <b>auffällig</b>, aber nicht zu viel. Dazu ein <b>dezentes</b> <b>Accessoire</b>.</div>
-<div class="msg l"><span class="who">Nina</span>Perfekt, du hast echt einen tollen <b>Geschmack</b>&nbsp;😍</div>
-<div class="msg r"><span class="who">Klara</span>Danke! Hauptsache, wir fühlen uns wohl. <b>Kleider machen Leute</b>&nbsp;😉</div>
-<div class="msg l"><span class="who">Nina</span>So true. Ich mach mich schnell <b>zurecht</b>, dann komme ich!</div>
-</div></div></section>
+  <section data-section="woerter" data-words="547" id="p-woerter" class="lx-panel" role="tabpanel" aria-labelledby="t-woerter">
+      <div class="lx-ph">
+        <h2>Словарь</h2>
+        <p class="lx-kicker"><span class="lx-kicker__ico"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M12 5v16" /> <path d="M20.001 19A2 2 0 0022 17V5a2 2 0 00-1.999-2L16 3.002A5 5 0 0012 5a5 5 0 00-4-2H4a2 2 0 00-2 2v12a2 2 0 001.999 2H8a5 5 0 014 2 5 5 0 014-2z" /> </svg></span><span lang="de">Wörter</span></p>
+        <p class="lx-hint">Нажми на карточку: она перевернётся и покажет произношение, формы и примеры.</p>
+        <div class="lx-tools" data-ui><button type="button" class="lx-chip" data-filter="all" aria-pressed="true">Все слова</button><button type="button" class="lx-chip" data-filter="0" aria-pressed="false">Внешность</button><button type="button" class="lx-chip" data-filter="1" aria-pressed="false">Вещь и ткань</button><button type="button" class="lx-chip" data-filter="2" aria-pressed="false">Примерка</button><button type="button" class="lx-chip" data-filter="3" aria-pressed="false">Стиль</button><input type="search" class="lx-search" placeholder="Поиск слова или перевода" aria-label="Поиск слова или перевода" autocomplete="off" spellcheck="false"></div>
+        <div class="lx-learn" data-ui><svg class="lx-ring lx-learn__ring" viewBox="0 0 36 36" aria-hidden="true"><circle class="lx-ring__bg" cx="18" cy="18" r="15.9155"/><circle class="lx-ring__fg" cx="18" cy="18" r="15.9155" pathLength="100" stroke-dasharray="0 100"/><text x="18" y="21" text-anchor="middle">0</text></svg><p>Выучено <b data-known>0</b> из <b>28</b></p><label class="lx-switch"><input type="checkbox" data-hide-ru> Скрыть перевод</label></div>
+      </div>
+      <p class="lx-empty" data-ui hidden>Ничего не нашлось</p>
+      <h3 class="lx-group" data-g="0"><span class="lx-group__ico"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <circle cx="12" cy="8" r="5" /> <path d="M20 21a8 8 0 0 0-16 0" /> </svg></span><span>Внешность</span></h3>
+      <div class="lx-cards" data-g="0">
+        <article class="lx-card" data-word="das Aussehen" data-g="0" tabindex="0">
+          <div class="lx-card__face">
+            <div class="lx-card__top"><span class="lx-ico"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M3 7V5a2 2 0 0 1 2-2h2" /> <path d="M17 3h2a2 2 0 0 1 2 2v2" /> <path d="M21 17v2a2 2 0 0 1-2 2h-2" /> <path d="M7 21H5a2 2 0 0 1-2-2v-2" /> <path d="M8 14s1.5 2 4 2 4-2 4-2" /> <path d="M9 9h.01" /> <path d="M15 9h.01" /> </svg></span><div class="lx-card__w"><b class="lx-card__tr" lang="de"><i class="lx-art lx-art--das">das</i> Aussehen</b><span class="lx-card__ru">внешность</span></div><button type="button" class="lx-say" data-say="das Aussehen" aria-label="Послушать: das Aussehen" data-ui><span class="lx-say__ico"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M11 4.702a.705.705 0 0 0-1.203-.498L6.413 7.587A1.4 1.4 0 0 1 5.416 8H3a1 1 0 0 0-1 1v6a1 1 0 0 0 1 1h2.416a1.4 1.4 0 0 1 .997.413l3.383 3.384A.705.705 0 0 0 11 19.298z" /> <path d="M16 9a5 5 0 0 1 0 6" /> <path d="M19.364 18.364a9 9 0 0 0 0-12.728" /> </svg></span></button></div>
+            <p class="lx-card__sub" data-ui><span>только ед. ч.</span></p>
+            <p class="lx-card__tags" data-ui><span class="lx-card__pos">сущ.</span></p>
+          </div>
+          <div class="lx-card__back">
+            
+            <dl class="lx-card__forms" data-ui><div><dt>сочетание</dt><dd lang="de">auf das Aussehen achten</dd></div></dl>
+            <div class="lx-ex"><p class="lx-ex__tr" lang="de"><a-say>Das Aussehen ist mir nicht so wichtig wie der Humor.</a-say></p><p class="lx-ex__ru">Внешность мне не так важна, как чувство юмора.</p></div>
+            <div class="lx-ex"><p class="lx-ex__tr" lang="de"><a-say>Auf sein Aussehen hat Ferhat noch nie geachtet.</a-say></p><p class="lx-ex__ru">За своей внешностью Ферхат никогда не следил.</p></div>
+            
+          </div>
+          <div class="lx-card__acts" data-ui><button type="button" class="lx-card__flip" aria-expanded="false">Примеры</button><button type="button" class="lx-card__know" aria-pressed="false">Знаю</button></div>
+        </article>
+        <article class="lx-card" data-word="die Frisur" data-g="0" tabindex="0">
+          <div class="lx-card__face">
+            <div class="lx-card__top"><span class="lx-ico"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <circle cx="6" cy="6" r="3" /> <path d="M8.12 8.12 12 12" /> <path d="M20 4 8.12 15.88" /> <circle cx="6" cy="18" r="3" /> <path d="M14.8 14.8 20 20" /> </svg></span><div class="lx-card__w"><b class="lx-card__tr" lang="de"><i class="lx-art lx-art--die">die</i> Frisur</b><span class="lx-card__ru">причёска</span></div><button type="button" class="lx-say" data-say="die Frisur" aria-label="Послушать: die Frisur" data-ui><span class="lx-say__ico"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M11 4.702a.705.705 0 0 0-1.203-.498L6.413 7.587A1.4 1.4 0 0 1 5.416 8H3a1 1 0 0 0-1 1v6a1 1 0 0 0 1 1h2.416a1.4 1.4 0 0 1 .997.413l3.383 3.384A.705.705 0 0 0 11 19.298z" /> <path d="M16 9a5 5 0 0 1 0 6" /> <path d="M19.364 18.364a9 9 0 0 0 0-12.728" /> </svg></span></button></div>
+            <p class="lx-card__sub" data-ui><span>мн. ч.</span> <b lang="de">die Frisuren</b></p>
+            <p class="lx-card__tags" data-ui><span class="lx-card__pos">сущ.</span></p>
+          </div>
+          <div class="lx-card__back">
+            
+            <dl class="lx-card__forms" data-ui><div><dt>сочетание</dt><dd lang="de">eine neue Frisur haben</dd></div></dl>
+            <div class="lx-ex"><p class="lx-ex__tr" lang="de"><a-say>Deine neue Frisur sieht toll aus!</a-say></p><p class="lx-ex__ru">Новая причёска выглядит классно!</p></div>
+            <div class="lx-ex"><p class="lx-ex__tr" lang="de"><a-say>Mit dieser Frisur erkennt mich mein eigener Sohn nicht.</a-say></p><p class="lx-ex__ru">С такой причёской меня родной сын не узнаёт.</p></div>
+            <p class="lx-card__note">“Причёсываться” по-немецки sich kämmen. От Frisur глагола в быту нет.</p>
+          </div>
+          <div class="lx-card__acts" data-ui><button type="button" class="lx-card__flip" aria-expanded="false">Примеры</button><button type="button" class="lx-card__know" aria-pressed="false">Знаю</button></div>
+        </article>
+        <article class="lx-card" data-word="die Locke" data-g="0" tabindex="0">
+          <div class="lx-card__face">
+            <div class="lx-card__top"><span class="lx-ico"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <circle cx="19" cy="5" r="2" /> <circle cx="5" cy="19" r="2" /> <path d="M5 17A12 12 0 0 1 17 5" /> </svg></span><div class="lx-card__w"><b class="lx-card__tr" lang="de"><i class="lx-art lx-art--die">die</i> Locke</b><span class="lx-card__ru">кудряшка, локон</span></div><button type="button" class="lx-say" data-say="die Locke" aria-label="Послушать: die Locke" data-ui><span class="lx-say__ico"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M11 4.702a.705.705 0 0 0-1.203-.498L6.413 7.587A1.4 1.4 0 0 1 5.416 8H3a1 1 0 0 0-1 1v6a1 1 0 0 0 1 1h2.416a1.4 1.4 0 0 1 .997.413l3.383 3.384A.705.705 0 0 0 11 19.298z" /> <path d="M16 9a5 5 0 0 1 0 6" /> <path d="M19.364 18.364a9 9 0 0 0 0-12.728" /> </svg></span></button></div>
+            <p class="lx-card__sub" data-ui><span>мн. ч.</span> <b lang="de">die Locken</b></p>
+            <p class="lx-card__tags" data-ui><span class="lx-card__pos">сущ.</span></p>
+          </div>
+          <div class="lx-card__back">
+            
+            <dl class="lx-card__forms" data-ui><div><dt>сочетание</dt><dd lang="de">dunkle Locken haben</dd></div></dl>
+            <div class="lx-ex"><p class="lx-ex__tr" lang="de"><a-say>Bei Regen werden aus meinen Haaren Locken.</a-say></p><p class="lx-ex__ru">В дождь мои волосы превращаются в кудри.</p></div>
+            <div class="lx-ex"><p class="lx-ex__tr" lang="de"><a-say>Das Mädchen mit den roten Locken singt im Chor.</a-say></p><p class="lx-ex__ru">Девочка с рыжими кудряшками поёт в хоре.</p></div>
+            <p class="lx-card__note">Обычно во множественном: Sie hat Locken, у неё кудри.</p>
+          </div>
+          <div class="lx-card__acts" data-ui><button type="button" class="lx-card__flip" aria-expanded="false">Примеры</button><button type="button" class="lx-card__know" aria-pressed="false">Знаю</button></div>
+        </article>
+        <article class="lx-card" data-word="der Bart" data-g="0" tabindex="0">
+          <div class="lx-card__face">
+            <div class="lx-card__top"><span class="lx-ico"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M17.925 20.056a6 6 0 0 0-11.851.001" /> <circle cx="12" cy="11" r="4" /> <circle cx="12" cy="12" r="10" /> </svg></span><div class="lx-card__w"><b class="lx-card__tr" lang="de"><i class="lx-art lx-art--der">der</i> Bart</b><span class="lx-card__ru">борода</span></div><button type="button" class="lx-say" data-say="der Bart" aria-label="Послушать: der Bart" data-ui><span class="lx-say__ico"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M11 4.702a.705.705 0 0 0-1.203-.498L6.413 7.587A1.4 1.4 0 0 1 5.416 8H3a1 1 0 0 0-1 1v6a1 1 0 0 0 1 1h2.416a1.4 1.4 0 0 1 .997.413l3.383 3.384A.705.705 0 0 0 11 19.298z" /> <path d="M16 9a5 5 0 0 1 0 6" /> <path d="M19.364 18.364a9 9 0 0 0 0-12.728" /> </svg></span></button></div>
+            <p class="lx-card__sub" data-ui><span>мн. ч.</span> <b lang="de">die Bärte</b></p>
+            <p class="lx-card__tags" data-ui><span class="lx-card__pos">сущ.</span></p>
+          </div>
+          <div class="lx-card__back">
+            
+            <dl class="lx-card__forms" data-ui><div><dt>сочетание</dt><dd lang="de">einen Bart tragen</dd></div></dl>
+            <div class="lx-ex"><p class="lx-ex__tr" lang="de"><a-say>Seit wann trägst du einen Bart?</a-say></p><p class="lx-ex__ru">С каких пор ты носишь бороду?</p></div>
+            <div class="lx-ex"><p class="lx-ex__tr" lang="de"><a-say>Ohne Bart sieht er zehn Jahre jünger aus.</a-say></p><p class="lx-ex__ru">Без бороды он выглядит на десять лет моложе.</p></div>
+            <p class="lx-card__note">Бороду по-немецки “носят”, как шляпу: einen Bart tragen.</p>
+          </div>
+          <div class="lx-card__acts" data-ui><button type="button" class="lx-card__flip" aria-expanded="false">Примеры</button><button type="button" class="lx-card__know" aria-pressed="false">Знаю</button></div>
+        </article>
+        <article class="lx-card" data-passive data-word="die Falte" data-g="0" tabindex="0">
+          <div class="lx-card__face">
+            <div class="lx-card__top"><span class="lx-ico"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M2 12q2.5 2 5 0t5 0 5 0 5 0" /> <path d="M2 19q2.5 2 5 0t5 0 5 0 5 0" /> <path d="M2 5q2.5 2 5 0t5 0 5 0 5 0" /> </svg></span><div class="lx-card__w"><b class="lx-card__tr" lang="de"><i class="lx-art lx-art--die">die</i> Falte</b><span class="lx-card__ru">морщина, складка</span></div><button type="button" class="lx-say" data-say="die Falte" aria-label="Послушать: die Falte" data-ui><span class="lx-say__ico"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M11 4.702a.705.705 0 0 0-1.203-.498L6.413 7.587A1.4 1.4 0 0 1 5.416 8H3a1 1 0 0 0-1 1v6a1 1 0 0 0 1 1h2.416a1.4 1.4 0 0 1 .997.413l3.383 3.384A.705.705 0 0 0 11 19.298z" /> <path d="M16 9a5 5 0 0 1 0 6" /> <path d="M19.364 18.364a9 9 0 0 0 0-12.728" /> </svg></span></button></div>
+            <p class="lx-card__sub" data-ui><span>мн. ч.</span> <b lang="de">die Falten</b></p>
+            <p class="lx-card__tags" data-ui><span class="lx-card__pos">сущ.</span><span class="lx-card__pos lx-card__pos--passive">только узнавать</span></p>
+          </div>
+          <div class="lx-card__back">
+            
+            <dl class="lx-card__forms" data-ui><div><dt>сочетание</dt><dd lang="de">Falten bekommen</dd></div></dl>
+            <div class="lx-ex"><p class="lx-ex__tr" lang="de"><a-say>Beim Lachen bekommt Oma Hilde tausend Falten.</a-say></p><p class="lx-ex__ru">Когда бабушка Хильда смеётся, у неё тысяча морщинок.</p></div>
+            <div class="lx-ex"><p class="lx-ex__tr" lang="de"><a-say>Dein Hemd hat hinten eine Falte.</a-say></p><p class="lx-ex__ru">У тебя сзади на рубашке складка.</p></div>
+            <p class="lx-card__note">Одно слово и для лица, и для рубашки. С рубашки её можно убрать утюгом.</p>
+          </div>
+          <div class="lx-card__acts" data-ui><button type="button" class="lx-card__flip" aria-expanded="false">Примеры</button><button type="button" class="lx-card__know" aria-pressed="false">Знаю</button></div>
+        </article>
+        <article class="lx-card" data-word="schlank" data-g="0" tabindex="0">
+          <div class="lx-card__face">
+            <div class="lx-card__top"><span class="lx-ico"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M21.3 15.3a2.4 2.4 0 0 1 0 3.4l-2.6 2.6a2.4 2.4 0 0 1-3.4 0L2.7 8.7a2.41 2.41 0 0 1 0-3.4l2.6-2.6a2.41 2.41 0 0 1 3.4 0Z" /> <path d="m14.5 12.5 2-2" /> <path d="m11.5 9.5 2-2" /> <path d="m8.5 6.5 2-2" /> <path d="m17.5 15.5 2-2" /> </svg></span><div class="lx-card__w"><b class="lx-card__tr" lang="de">schlank</b><span class="lx-card__ru">стройный</span></div><button type="button" class="lx-say" data-say="schlank" aria-label="Послушать: schlank" data-ui><span class="lx-say__ico"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M11 4.702a.705.705 0 0 0-1.203-.498L6.413 7.587A1.4 1.4 0 0 1 5.416 8H3a1 1 0 0 0-1 1v6a1 1 0 0 0 1 1h2.416a1.4 1.4 0 0 1 .997.413l3.383 3.384A.705.705 0 0 0 11 19.298z" /> <path d="M16 9a5 5 0 0 1 0 6" /> <path d="M19.364 18.364a9 9 0 0 0 0-12.728" /> </svg></span></button></div>
+            <p class="lx-card__sub" data-ui><b lang="de">schlanker, am schlanksten</b></p>
+            <p class="lx-card__tags" data-ui><span class="lx-card__pos">прил.</span></p>
+          </div>
+          <div class="lx-card__back">
+            
+            <dl class="lx-card__forms" data-ui><div><dt>сравнение</dt><dd lang="de">schlanker</dd></div><div><dt>превосх.</dt><dd lang="de">am schlanksten</dd></div></dl>
+            <div class="lx-ex"><p class="lx-ex__tr" lang="de"><a-say>Er ist groß und schlank und passt durch jede Tür.</a-say></p><p class="lx-ex__ru">Он высокий и стройный и пройдёт в любую дверь.</p></div>
+            <div class="lx-ex"><p class="lx-ex__tr" lang="de"><a-say>Paulina ist schlank, weil sie jeden Tag schwimmt.</a-say></p><p class="lx-ex__ru">Паулина стройная, потому что каждый день плавает.</p></div>
+            
+          </div>
+          <div class="lx-card__acts" data-ui><button type="button" class="lx-card__flip" aria-expanded="false">Примеры</button><button type="button" class="lx-card__know" aria-pressed="false">Знаю</button></div>
+        </article>
+        <article class="lx-card" data-passive data-word="gepflegt" data-g="0" tabindex="0">
+          <div class="lx-card__face">
+            <div class="lx-card__top"><span class="lx-ico"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M11.017 2.814a1 1 0 0 1 1.966 0l1.051 5.558a2 2 0 0 0 1.594 1.594l5.558 1.051a1 1 0 0 1 0 1.966l-5.558 1.051a2 2 0 0 0-1.594 1.594l-1.051 5.558a1 1 0 0 1-1.966 0l-1.051-5.558a2 2 0 0 0-1.594-1.594l-5.558-1.051a1 1 0 0 1 0-1.966l5.558-1.051a2 2 0 0 0 1.594-1.594z" /> <path d="M20 2v4" /> <path d="M22 4h-4" /> <circle cx="4" cy="20" r="2" /> </svg></span><div class="lx-card__w"><b class="lx-card__tr" lang="de">gepflegt</b><span class="lx-card__ru">ухоженный</span></div><button type="button" class="lx-say" data-say="gepflegt" aria-label="Послушать: gepflegt" data-ui><span class="lx-say__ico"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M11 4.702a.705.705 0 0 0-1.203-.498L6.413 7.587A1.4 1.4 0 0 1 5.416 8H3a1 1 0 0 0-1 1v6a1 1 0 0 0 1 1h2.416a1.4 1.4 0 0 1 .997.413l3.383 3.384A.705.705 0 0 0 11 19.298z" /> <path d="M16 9a5 5 0 0 1 0 6" /> <path d="M19.364 18.364a9 9 0 0 0 0-12.728" /> </svg></span></button></div>
+            <p class="lx-card__sub" data-ui><b lang="de">gepflegter, am gepflegtesten</b></p>
+            <p class="lx-card__tags" data-ui><span class="lx-card__pos">прил.</span><span class="lx-card__pos lx-card__pos--passive">только узнавать</span></p>
+          </div>
+          <div class="lx-card__back">
+            
+            <dl class="lx-card__forms" data-ui><div><dt>сравнение</dt><dd lang="de">gepflegter</dd></div><div><dt>превосх.</dt><dd lang="de">am gepflegtesten</dd></div><div><dt>сочетание</dt><dd lang="de">gepflegt aussehen</dd></div></dl>
+            <div class="lx-ex"><p class="lx-ex__tr" lang="de"><a-say>Für das Foto wollte ich gepflegt aussehen.</a-say></p><p class="lx-ex__ru">Для фото мне хотелось выглядеть ухоженной.</p></div>
+            <div class="lx-ex"><p class="lx-ex__tr" lang="de"><a-say>Der alte Herr hat einen sehr gepflegten Bart.</a-say></p><p class="lx-ex__ru">У пожилого господина очень ухоженная борода.</p></div>
+            <p class="lx-card__note">От pflegen, ухаживать. Говорят о людях, руках и даже о садах.</p>
+          </div>
+          <div class="lx-card__acts" data-ui><button type="button" class="lx-card__flip" aria-expanded="false">Примеры</button><button type="button" class="lx-card__know" aria-pressed="false">Знаю</button></div>
+        </article>
+        <article class="lx-card" data-word="ähnlich sehen" data-g="0" tabindex="0">
+          <div class="lx-card__face">
+            <div class="lx-card__top"><span class="lx-ico"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M18 21a8 8 0 0 0-16 0" /> <circle cx="10" cy="8" r="5" /> <path d="M22 20c0-3.37-2-6.5-4-8a5 5 0 0 0-.45-8.3" /> </svg></span><div class="lx-card__w"><b class="lx-card__tr" lang="de">ähnlich sehen</b><span class="lx-card__ru">быть похожим</span></div><button type="button" class="lx-say" data-say="ähnlich sehen" aria-label="Послушать: ähnlich sehen" data-ui><span class="lx-say__ico"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M11 4.702a.705.705 0 0 0-1.203-.498L6.413 7.587A1.4 1.4 0 0 1 5.416 8H3a1 1 0 0 0-1 1v6a1 1 0 0 0 1 1h2.416a1.4 1.4 0 0 1 .997.413l3.383 3.384A.705.705 0 0 0 11 19.298z" /> <path d="M16 9a5 5 0 0 1 0 6" /> <path d="M19.364 18.364a9 9 0 0 0 0-12.728" /> </svg></span></button></div>
+            <p class="lx-card__sub" data-ui><b lang="de">er sieht ähnlich, hat ähnlich gesehen</b></p>
+            <p class="lx-card__tags" data-ui><span class="lx-card__pos">глагол</span></p>
+          </div>
+          <div class="lx-card__back">
+            
+            <dl class="lx-card__forms" data-ui><div><dt>er, sie, es</dt><dd lang="de">sieht ähnlich</dd></div><div><dt>Präteritum</dt><dd lang="de">sah ähnlich</dd></div><div><dt>Perfekt</dt><dd lang="de">hat ähnlich gesehen</dd></div><div><dt>управление</dt><dd lang="de">jmdm. (Dat.) ähnlich sehen</dd></div></dl>
+            <div class="lx-ex"><p class="lx-ex__tr" lang="de"><a-say>Lew sieht seinem Opa sehr ähnlich.</a-say></p><p class="lx-ex__ru">Лев очень похож на дедушку.</p></div>
+            <div class="lx-ex"><p class="lx-ex__tr" lang="de"><a-say>Die beiden Schwestern sehen sich überhaupt nicht ähnlich.</a-say></p><p class="lx-ex__ru">Сёстры совсем не похожи друг на друга.</p></div>
+            <p class="lx-card__note">Похож “кому”, а не “на кого”: дательный падеж и без предлога.</p>
+          </div>
+          <div class="lx-card__acts" data-ui><button type="button" class="lx-card__flip" aria-expanded="false">Примеры</button><button type="button" class="lx-card__know" aria-pressed="false">Знаю</button></div>
+        </article>
+      </div>
+      <h3 class="lx-group" data-g="1"><span class="lx-group__ico"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M20.38 3.46 16 2a4 4 0 0 1-8 0L3.62 3.46a2 2 0 0 0-1.34 2.23l.58 3.47a1 1 0 0 0 .99.84H6v10c0 1.1.9 2 2 2h8a2 2 0 0 0 2-2V10h2.15a1 1 0 0 0 .99-.84l.58-3.47a2 2 0 0 0-1.34-2.23z" /> </svg></span><span>Вещь и ткань</span></h3>
+      <div class="lx-cards" data-g="1">
+        <article class="lx-card" data-word="der Ärmel" data-g="1" tabindex="0">
+          <div class="lx-card__face">
+            <div class="lx-card__top"><span class="lx-ico"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M20.38 3.46 16 2a4 4 0 0 1-8 0L3.62 3.46a2 2 0 0 0-1.34 2.23l.58 3.47a1 1 0 0 0 .99.84H6v10c0 1.1.9 2 2 2h8a2 2 0 0 0 2-2V10h2.15a1 1 0 0 0 .99-.84l.58-3.47a2 2 0 0 0-1.34-2.23z" /> </svg></span><div class="lx-card__w"><b class="lx-card__tr" lang="de"><i class="lx-art lx-art--der">der</i> Ärmel</b><span class="lx-card__ru">рукав</span></div><button type="button" class="lx-say" data-say="der Ärmel" aria-label="Послушать: der Ärmel" data-ui><span class="lx-say__ico"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M11 4.702a.705.705 0 0 0-1.203-.498L6.413 7.587A1.4 1.4 0 0 1 5.416 8H3a1 1 0 0 0-1 1v6a1 1 0 0 0 1 1h2.416a1.4 1.4 0 0 1 .997.413l3.383 3.384A.705.705 0 0 0 11 19.298z" /> <path d="M16 9a5 5 0 0 1 0 6" /> <path d="M19.364 18.364a9 9 0 0 0 0-12.728" /> </svg></span></button></div>
+            <p class="lx-card__sub" data-ui><span>мн. ч.</span> <b lang="de">die Ärmel</b></p>
+            <p class="lx-card__tags" data-ui><span class="lx-card__pos">сущ.</span></p>
+          </div>
+          <div class="lx-card__back">
+            
+            <dl class="lx-card__forms" data-ui><div><dt>сочетание</dt><dd lang="de">mit kurzen Ärmeln</dd></div></dl>
+            <div class="lx-ex"><p class="lx-ex__tr" lang="de"><a-say>Die Ärmel sind mir viel zu lang.</a-say></p><p class="lx-ex__ru">Рукава мне сильно длинны.</p></div>
+            <div class="lx-ex"><p class="lx-ex__tr" lang="de"><a-say>Ich suche ein Hemd mit kurzen Ärmeln.</a-say></p><p class="lx-ex__ru">Я ищу рубашку с коротким рукавом.</p></div>
+            
+          </div>
+          <div class="lx-card__acts" data-ui><button type="button" class="lx-card__flip" aria-expanded="false">Примеры</button><button type="button" class="lx-card__know" aria-pressed="false">Знаю</button></div>
+        </article>
+        <article class="lx-card" data-word="der Stoff" data-g="1" tabindex="0">
+          <div class="lx-card__face">
+            <div class="lx-card__top"><span class="lx-ico"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M12.83 2.18a2 2 0 0 0-1.66 0L2.6 6.08a1 1 0 0 0 0 1.83l8.58 3.91a2 2 0 0 0 1.66 0l8.58-3.9a1 1 0 0 0 0-1.83z" /> <path d="M2 12a1 1 0 0 0 .58.91l8.6 3.91a2 2 0 0 0 1.65 0l8.58-3.9A1 1 0 0 0 22 12" /> <path d="M2 17a1 1 0 0 0 .58.91l8.6 3.91a2 2 0 0 0 1.65 0l8.58-3.9A1 1 0 0 0 22 17" /> </svg></span><div class="lx-card__w"><b class="lx-card__tr" lang="de"><i class="lx-art lx-art--der">der</i> Stoff</b><span class="lx-card__ru">ткань</span></div><button type="button" class="lx-say" data-say="der Stoff" aria-label="Послушать: der Stoff" data-ui><span class="lx-say__ico"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M11 4.702a.705.705 0 0 0-1.203-.498L6.413 7.587A1.4 1.4 0 0 1 5.416 8H3a1 1 0 0 0-1 1v6a1 1 0 0 0 1 1h2.416a1.4 1.4 0 0 1 .997.413l3.383 3.384A.705.705 0 0 0 11 19.298z" /> <path d="M16 9a5 5 0 0 1 0 6" /> <path d="M19.364 18.364a9 9 0 0 0 0-12.728" /> </svg></span></button></div>
+            <p class="lx-card__sub" data-ui><span>мн. ч.</span> <b lang="de">die Stoffe</b></p>
+            <p class="lx-card__tags" data-ui><span class="lx-card__pos">сущ.</span></p>
+          </div>
+          <div class="lx-card__back">
+            
+            <dl class="lx-card__forms" data-ui><div><dt>сочетание</dt><dd lang="de">ein weicher Stoff</dd></div></dl>
+            <div class="lx-ex"><p class="lx-ex__tr" lang="de"><a-say>Der Stoff fühlt sich angenehm weich an.</a-say></p><p class="lx-ex__ru">Ткань приятно мягкая на ощупь.</p></div>
+            <div class="lx-ex"><p class="lx-ex__tr" lang="de"><a-say>Aus diesem Stoff hat Oma früher Kleider genäht.</a-say></p><p class="lx-ex__ru">Из этой ткани бабушка раньше шила платья.</p></div>
+            <p class="lx-card__note">Не “стафф” и не “штоф”: ткань. Ещё Stoff это материал для учёбы или рассказа.</p>
+          </div>
+          <div class="lx-card__acts" data-ui><button type="button" class="lx-card__flip" aria-expanded="false">Примеры</button><button type="button" class="lx-card__know" aria-pressed="false">Знаю</button></div>
+        </article>
+        <article class="lx-card" data-passive data-word="die Baumwolle" data-g="1" tabindex="0">
+          <div class="lx-card__face">
+            <div class="lx-card__top"><span class="lx-ico"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M17.5 19H9a7 7 0 1 1 6.71-9h1.79a4.5 4.5 0 1 1 0 9Z" /> </svg></span><div class="lx-card__w"><b class="lx-card__tr" lang="de"><i class="lx-art lx-art--die">die</i> Baumwolle</b><span class="lx-card__ru">хлопок</span></div><button type="button" class="lx-say" data-say="die Baumwolle" aria-label="Послушать: die Baumwolle" data-ui><span class="lx-say__ico"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M11 4.702a.705.705 0 0 0-1.203-.498L6.413 7.587A1.4 1.4 0 0 1 5.416 8H3a1 1 0 0 0-1 1v6a1 1 0 0 0 1 1h2.416a1.4 1.4 0 0 1 .997.413l3.383 3.384A.705.705 0 0 0 11 19.298z" /> <path d="M16 9a5 5 0 0 1 0 6" /> <path d="M19.364 18.364a9 9 0 0 0 0-12.728" /> </svg></span></button></div>
+            <p class="lx-card__sub" data-ui><span>только ед. ч.</span></p>
+            <p class="lx-card__tags" data-ui><span class="lx-card__pos">сущ.</span><span class="lx-card__pos lx-card__pos--passive">только узнавать</span></p>
+          </div>
+          <div class="lx-card__back">
+            
+            <dl class="lx-card__forms" data-ui><div><dt>сочетание</dt><dd lang="de">aus Baumwolle</dd></div></dl>
+            <div class="lx-ex"><p class="lx-ex__tr" lang="de"><a-say>Das T-Shirt ist aus reiner Baumwolle.</a-say></p><p class="lx-ex__ru">Футболка из чистого хлопка.</p></div>
+            <div class="lx-ex"><p class="lx-ex__tr" lang="de"><a-say>Baumwolle darf man heiß waschen.</a-say></p><p class="lx-ex__ru">Хлопок можно стирать в горячей воде.</p></div>
+            <p class="lx-card__note">der Baum - дерево, die Wolle - шерсть. Шерсть, которая растёт на дереве.</p>
+          </div>
+          <div class="lx-card__acts" data-ui><button type="button" class="lx-card__flip" aria-expanded="false">Примеры</button><button type="button" class="lx-card__know" aria-pressed="false">Знаю</button></div>
+        </article>
+        <article class="lx-card" data-passive data-word="das Leder" data-g="1" tabindex="0">
+          <div class="lx-card__face">
+            <div class="lx-card__top"><span class="lx-ico"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M16 20V4a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16" /> <rect width="20" height="14" x="2" y="6" rx="2" /> </svg></span><div class="lx-card__w"><b class="lx-card__tr" lang="de"><i class="lx-art lx-art--das">das</i> Leder</b><span class="lx-card__ru">кожа (материал)</span></div><button type="button" class="lx-say" data-say="das Leder" aria-label="Послушать: das Leder" data-ui><span class="lx-say__ico"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M11 4.702a.705.705 0 0 0-1.203-.498L6.413 7.587A1.4 1.4 0 0 1 5.416 8H3a1 1 0 0 0-1 1v6a1 1 0 0 0 1 1h2.416a1.4 1.4 0 0 1 .997.413l3.383 3.384A.705.705 0 0 0 11 19.298z" /> <path d="M16 9a5 5 0 0 1 0 6" /> <path d="M19.364 18.364a9 9 0 0 0 0-12.728" /> </svg></span></button></div>
+            <p class="lx-card__sub" data-ui><span>только ед. ч.</span></p>
+            <p class="lx-card__tags" data-ui><span class="lx-card__pos">сущ.</span><span class="lx-card__pos lx-card__pos--passive">только узнавать</span></p>
+          </div>
+          <div class="lx-card__back">
+            
+            <dl class="lx-card__forms" data-ui><div><dt>сочетание</dt><dd lang="de">aus Leder</dd></div></dl>
+            <div class="lx-ex"><p class="lx-ex__tr" lang="de"><a-say>Die Schuhe sind aus echtem Leder.</a-say></p><p class="lx-ex__ru">Обувь из натуральной кожи.</p></div>
+            <div class="lx-ex"><p class="lx-ex__tr" lang="de"><a-say>Eine Jacke aus Leder hält zwanzig Jahre.</a-say></p><p class="lx-ex__ru">Куртка из кожи живёт двадцать лет.</p></div>
+            <p class="lx-card__note">Только материал. Кожа человека это die Haut.</p>
+          </div>
+          <div class="lx-card__acts" data-ui><button type="button" class="lx-card__flip" aria-expanded="false">Примеры</button><button type="button" class="lx-card__know" aria-pressed="false">Знаю</button></div>
+        </article>
+        <article class="lx-card" data-word="das Muster" data-g="1" tabindex="0">
+          <div class="lx-card__face">
+            <div class="lx-card__top"><span class="lx-ico"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M12 3v18" /> <path d="M3 12h18" /> <rect x="3" y="3" width="18" height="18" rx="2" /> </svg></span><div class="lx-card__w"><b class="lx-card__tr" lang="de"><i class="lx-art lx-art--das">das</i> Muster</b><span class="lx-card__ru">узор</span></div><button type="button" class="lx-say" data-say="das Muster" aria-label="Послушать: das Muster" data-ui><span class="lx-say__ico"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M11 4.702a.705.705 0 0 0-1.203-.498L6.413 7.587A1.4 1.4 0 0 1 5.416 8H3a1 1 0 0 0-1 1v6a1 1 0 0 0 1 1h2.416a1.4 1.4 0 0 1 .997.413l3.383 3.384A.705.705 0 0 0 11 19.298z" /> <path d="M16 9a5 5 0 0 1 0 6" /> <path d="M19.364 18.364a9 9 0 0 0 0-12.728" /> </svg></span></button></div>
+            <p class="lx-card__sub" data-ui><span>мн. ч.</span> <b lang="de">die Muster</b></p>
+            <p class="lx-card__tags" data-ui><span class="lx-card__pos">сущ.</span></p>
+          </div>
+          <div class="lx-card__back">
+            
+            <dl class="lx-card__forms" data-ui><div><dt>сочетание</dt><dd lang="de">ein auffälliges Muster</dd></div></dl>
+            <div class="lx-ex"><p class="lx-ex__tr" lang="de"><a-say>Das Muster erinnert mich an die Vorhänge meiner Tante.</a-say></p><p class="lx-ex__ru">Узор напоминает мне шторы моей тёти.</p></div>
+            <div class="lx-ex"><p class="lx-ex__tr" lang="de"><a-say>Gibt es das Kleid auch ohne Muster?</a-say></p><p class="lx-ex__ru">А такое платье есть без узора?</p></div>
+            
+          </div>
+          <div class="lx-card__acts" data-ui><button type="button" class="lx-card__flip" aria-expanded="false">Примеры</button><button type="button" class="lx-card__know" aria-pressed="false">Знаю</button></div>
+        </article>
+        <article class="lx-card" data-word="gestreift" data-g="1" tabindex="0">
+          <div class="lx-card__face">
+            <div class="lx-card__top"><span class="lx-ico"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M3 5h18" /> <path d="M3 12h18" /> <path d="M3 19h18" /> </svg></span><div class="lx-card__w"><b class="lx-card__tr" lang="de">gestreift</b><span class="lx-card__ru">в полоску</span></div><button type="button" class="lx-say" data-say="gestreift" aria-label="Послушать: gestreift" data-ui><span class="lx-say__ico"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M11 4.702a.705.705 0 0 0-1.203-.498L6.413 7.587A1.4 1.4 0 0 1 5.416 8H3a1 1 0 0 0-1 1v6a1 1 0 0 0 1 1h2.416a1.4 1.4 0 0 1 .997.413l3.383 3.384A.705.705 0 0 0 11 19.298z" /> <path d="M16 9a5 5 0 0 1 0 6" /> <path d="M19.364 18.364a9 9 0 0 0 0-12.728" /> </svg></span></button></div>
+            
+            <p class="lx-card__tags" data-ui><span class="lx-card__pos">прил.</span></p>
+          </div>
+          <div class="lx-card__back">
+            
+            
+            <div class="lx-ex"><p class="lx-ex__tr" lang="de"><a-say>Er trägt ein blau gestreiftes Hemd.</a-say></p><p class="lx-ex__ru">На нём рубашка в синюю полоску.</p></div>
+            <div class="lx-ex"><p class="lx-ex__tr" lang="de"><a-say>Gestreift oder lieber einfarbig?</a-say></p><p class="lx-ex__ru">В полоску или лучше однотонное?</p></div>
+            <p class="lx-card__note">От der Streifen, полоска.</p>
+          </div>
+          <div class="lx-card__acts" data-ui><button type="button" class="lx-card__flip" aria-expanded="false">Примеры</button><button type="button" class="lx-card__know" aria-pressed="false">Знаю</button></div>
+        </article>
+        <article class="lx-card" data-word="kariert" data-g="1" tabindex="0">
+          <div class="lx-card__face">
+            <div class="lx-card__top"><span class="lx-ico"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <rect width="18" height="18" x="3" y="3" rx="2" /> <path d="M3 9h18" /> <path d="M3 15h18" /> <path d="M9 3v18" /> <path d="M15 3v18" /> </svg></span><div class="lx-card__w"><b class="lx-card__tr" lang="de">kariert</b><span class="lx-card__ru">в клетку</span></div><button type="button" class="lx-say" data-say="kariert" aria-label="Послушать: kariert" data-ui><span class="lx-say__ico"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M11 4.702a.705.705 0 0 0-1.203-.498L6.413 7.587A1.4 1.4 0 0 1 5.416 8H3a1 1 0 0 0-1 1v6a1 1 0 0 0 1 1h2.416a1.4 1.4 0 0 1 .997.413l3.383 3.384A.705.705 0 0 0 11 19.298z" /> <path d="M16 9a5 5 0 0 1 0 6" /> <path d="M19.364 18.364a9 9 0 0 0 0-12.728" /> </svg></span></button></div>
+            
+            <p class="lx-card__tags" data-ui><span class="lx-card__pos">прил.</span></p>
+          </div>
+          <div class="lx-card__back">
+            
+            
+            <div class="lx-ex"><p class="lx-ex__tr" lang="de"><a-say>Die karierte Hose kann nur Luca tragen.</a-say></p><p class="lx-ex__ru">Клетчатые брюки может носить только Лука.</p></div>
+            <div class="lx-ex"><p class="lx-ex__tr" lang="de"><a-say>Kariert passt nicht zu gestreift, sagt Paulina.</a-say></p><p class="lx-ex__ru">Клетка не сочетается с полоской, говорит Паулина.</p></div>
+            <p class="lx-card__note">От das Karo, клетка. Тетрадь в клетку тоже kariert.</p>
+          </div>
+          <div class="lx-card__acts" data-ui><button type="button" class="lx-card__flip" aria-expanded="false">Примеры</button><button type="button" class="lx-card__know" aria-pressed="false">Знаю</button></div>
+        </article>
+        <article class="lx-card" data-word="die Größe" data-g="1" tabindex="0">
+          <div class="lx-card__face">
+            <div class="lx-card__top"><span class="lx-ico"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M12 2v20" /> <path d="m8 18 4 4 4-4" /> <path d="m8 6 4-4 4 4" /> </svg></span><div class="lx-card__w"><b class="lx-card__tr" lang="de"><i class="lx-art lx-art--die">die</i> Größe</b><span class="lx-card__ru">размер, рост</span></div><button type="button" class="lx-say" data-say="die Größe" aria-label="Послушать: die Größe" data-ui><span class="lx-say__ico"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M11 4.702a.705.705 0 0 0-1.203-.498L6.413 7.587A1.4 1.4 0 0 1 5.416 8H3a1 1 0 0 0-1 1v6a1 1 0 0 0 1 1h2.416a1.4 1.4 0 0 1 .997.413l3.383 3.384A.705.705 0 0 0 11 19.298z" /> <path d="M16 9a5 5 0 0 1 0 6" /> <path d="M19.364 18.364a9 9 0 0 0 0-12.728" /> </svg></span></button></div>
+            <p class="lx-card__sub" data-ui><span>мн. ч.</span> <b lang="de">die Größen</b></p>
+            <p class="lx-card__tags" data-ui><span class="lx-card__pos">сущ.</span></p>
+          </div>
+          <div class="lx-card__back">
+            
+            <dl class="lx-card__forms" data-ui><div><dt>сочетание</dt><dd lang="de">in Größe 40</dd></div></dl>
+            <div class="lx-ex"><p class="lx-ex__tr" lang="de"><a-say>Welche Größe tragen Sie?</a-say></p><p class="lx-ex__ru">Какой у вас размер?</p></div>
+            <div class="lx-ex"><p class="lx-ex__tr" lang="de"><a-say>Haben Sie das auch in Größe 40?</a-say></p><p class="lx-ex__ru">А сороковой размер есть?</p></div>
+            <p class="lx-card__note">И размер одежды, и рост человека. Отвечают без артикля: Größe 40.</p>
+          </div>
+          <div class="lx-card__acts" data-ui><button type="button" class="lx-card__flip" aria-expanded="false">Примеры</button><button type="button" class="lx-card__know" aria-pressed="false">Знаю</button></div>
+        </article>
+        <article class="lx-card" data-word="weit" data-g="1" tabindex="0">
+          <div class="lx-card__face">
+            <div class="lx-card__top"><span class="lx-ico"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="m18 8 4 4-4 4" /> <path d="M2 12h20" /> <path d="m6 8-4 4 4 4" /> </svg></span><div class="lx-card__w"><b class="lx-card__tr" lang="de">weit</b><span class="lx-card__ru">широкий, свободный</span></div><button type="button" class="lx-say" data-say="weit" aria-label="Послушать: weit" data-ui><span class="lx-say__ico"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M11 4.702a.705.705 0 0 0-1.203-.498L6.413 7.587A1.4 1.4 0 0 1 5.416 8H3a1 1 0 0 0-1 1v6a1 1 0 0 0 1 1h2.416a1.4 1.4 0 0 1 .997.413l3.383 3.384A.705.705 0 0 0 11 19.298z" /> <path d="M16 9a5 5 0 0 1 0 6" /> <path d="M19.364 18.364a9 9 0 0 0 0-12.728" /> </svg></span></button></div>
+            <p class="lx-card__sub" data-ui><b lang="de">weiter, am weitesten</b></p>
+            <p class="lx-card__tags" data-ui><span class="lx-card__pos">прил.</span></p>
+          </div>
+          <div class="lx-card__back">
+            
+            <dl class="lx-card__forms" data-ui><div><dt>сравнение</dt><dd lang="de">weiter</dd></div><div><dt>превосх.</dt><dd lang="de">am weitesten</dd></div></dl>
+            <div class="lx-ex"><p class="lx-ex__tr" lang="de"><a-say>Weite Hosen sind wieder in Mode.</a-say></p><p class="lx-ex__ru">Широкие брюки снова в моде.</p></div>
+            <div class="lx-ex"><p class="lx-ex__tr" lang="de"><a-say>Der Mantel ist zu weit, da passe ich zweimal hinein.</a-say></p><p class="lx-ex__ru">Пальто слишком широкое, я в нём помещусь дважды.</p></div>
+            
+          </div>
+          <div class="lx-card__acts" data-ui><button type="button" class="lx-card__flip" aria-expanded="false">Примеры</button><button type="button" class="lx-card__know" aria-pressed="false">Знаю</button></div>
+        </article>
+        <article class="lx-card" data-word="eng" data-g="1" tabindex="0">
+          <div class="lx-card__face">
+            <div class="lx-card__top"><span class="lx-ico"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="m14 10 7-7" /> <path d="M20 10h-6V4" /> <path d="m3 21 7-7" /> <path d="M4 14h6v6" /> </svg></span><div class="lx-card__w"><b class="lx-card__tr" lang="de">eng</b><span class="lx-card__ru">узкий, тесный</span></div><button type="button" class="lx-say" data-say="eng" aria-label="Послушать: eng" data-ui><span class="lx-say__ico"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M11 4.702a.705.705 0 0 0-1.203-.498L6.413 7.587A1.4 1.4 0 0 1 5.416 8H3a1 1 0 0 0-1 1v6a1 1 0 0 0 1 1h2.416a1.4 1.4 0 0 1 .997.413l3.383 3.384A.705.705 0 0 0 11 19.298z" /> <path d="M16 9a5 5 0 0 1 0 6" /> <path d="M19.364 18.364a9 9 0 0 0 0-12.728" /> </svg></span></button></div>
+            <p class="lx-card__sub" data-ui><b lang="de">enger, am engsten</b></p>
+            <p class="lx-card__tags" data-ui><span class="lx-card__pos">прил.</span></p>
+          </div>
+          <div class="lx-card__back">
+            
+            <dl class="lx-card__forms" data-ui><div><dt>сравнение</dt><dd lang="de">enger</dd></div><div><dt>превосх.</dt><dd lang="de">am engsten</dd></div></dl>
+            <div class="lx-ex"><p class="lx-ex__tr" lang="de"><a-say>Die Jeans ist so eng, dass ich nicht sitzen kann.</a-say></p><p class="lx-ex__ru">Джинсы такие узкие, что я не могу сидеть.</p></div>
+            <div class="lx-ex"><p class="lx-ex__tr" lang="de"><a-say>Können Sie das Kleid etwas enger machen?</a-say></p><p class="lx-ex__ru">Можете немного ушить платье?</p></div>
+            
+          </div>
+          <div class="lx-card__acts" data-ui><button type="button" class="lx-card__flip" aria-expanded="false">Примеры</button><button type="button" class="lx-card__know" aria-pressed="false">Знаю</button></div>
+        </article>
+      </div>
+      <h3 class="lx-group" data-g="2"><span class="lx-group__ico"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M10 21H2" /> <path d="M10 3H7a2 2 0 00-2 2v16" /> <path d="M14 12h.01" /> <path d="M19 21V5a2 2 0 00-1.675-1.974l-6.163-1.013A1 1 0 0010 3v18a1 1 0 001.124.992z" /> <path d="M22 21h-3" /> </svg></span><span>Примерка</span></h3>
+      <div class="lx-cards" data-g="2">
+        <article class="lx-card" data-word="anprobieren" data-g="2" tabindex="0">
+          <div class="lx-card__face">
+            <div class="lx-card__top"><span class="lx-ico"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M10 21H2" /> <path d="M10 3H7a2 2 0 00-2 2v16" /> <path d="M14 12h.01" /> <path d="M19 21V5a2 2 0 00-1.675-1.974l-6.163-1.013A1 1 0 0010 3v18a1 1 0 001.124.992z" /> <path d="M22 21h-3" /> </svg></span><div class="lx-card__w"><b class="lx-card__tr" lang="de">anprobieren</b><span class="lx-card__ru">примерить</span></div><button type="button" class="lx-say" data-say="anprobieren" aria-label="Послушать: anprobieren" data-ui><span class="lx-say__ico"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M11 4.702a.705.705 0 0 0-1.203-.498L6.413 7.587A1.4 1.4 0 0 1 5.416 8H3a1 1 0 0 0-1 1v6a1 1 0 0 0 1 1h2.416a1.4 1.4 0 0 1 .997.413l3.383 3.384A.705.705 0 0 0 11 19.298z" /> <path d="M16 9a5 5 0 0 1 0 6" /> <path d="M19.364 18.364a9 9 0 0 0 0-12.728" /> </svg></span></button></div>
+            <p class="lx-card__sub" data-ui><b lang="de">er probiert an, hat anprobiert</b></p>
+            <p class="lx-card__tags" data-ui><span class="lx-card__pos">глагол</span></p>
+          </div>
+          <div class="lx-card__back">
+            
+            <dl class="lx-card__forms" data-ui><div><dt>er, sie, es</dt><dd lang="de">probiert an</dd></div><div><dt>Präteritum</dt><dd lang="de">probierte an</dd></div><div><dt>Perfekt</dt><dd lang="de">hat anprobiert</dd></div><div><dt>управление</dt><dd lang="de">etw. (Akk.) anprobieren</dd></div></dl>
+            <div class="lx-ex"><p class="lx-ex__tr" lang="de"><a-say>Kann ich die Jacke kurz anprobieren?</a-say></p><p class="lx-ex__ru">Можно быстро примерить куртку?</p></div>
+            <div class="lx-ex"><p class="lx-ex__tr" lang="de"><a-say>Sie hat elf Kleider anprobiert und das erste gekauft.</a-say></p><p class="lx-ex__ru">Она примерила одиннадцать платьев и купила первое.</p></div>
+            <p class="lx-card__note">Без приставки probieren это пробовать на вкус. Приставка an - на себя.</p>
+          </div>
+          <div class="lx-card__acts" data-ui><button type="button" class="lx-card__flip" aria-expanded="false">Примеры</button><button type="button" class="lx-card__know" aria-pressed="false">Знаю</button></div>
+        </article>
+        <article class="lx-card" data-word="passen" data-g="2" tabindex="0">
+          <div class="lx-card__face">
+            <div class="lx-card__top"><span class="lx-ico"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M10 15v-3" /> <path d="M14 15v-3" /> <path d="M18 15v-3" /> <path d="M2 8V4" /> <path d="M22 6H2" /> <path d="M22 8V4" /> <path d="M6 15v-3" /> <rect x="2" y="12" width="20" height="8" rx="2" /> </svg></span><div class="lx-card__w"><b class="lx-card__tr" lang="de">passen</b><span class="lx-card__ru">подходить по размеру</span></div><button type="button" class="lx-say" data-say="passen" aria-label="Послушать: passen" data-ui><span class="lx-say__ico"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M11 4.702a.705.705 0 0 0-1.203-.498L6.413 7.587A1.4 1.4 0 0 1 5.416 8H3a1 1 0 0 0-1 1v6a1 1 0 0 0 1 1h2.416a1.4 1.4 0 0 1 .997.413l3.383 3.384A.705.705 0 0 0 11 19.298z" /> <path d="M16 9a5 5 0 0 1 0 6" /> <path d="M19.364 18.364a9 9 0 0 0 0-12.728" /> </svg></span></button></div>
+            <p class="lx-card__sub" data-ui><b lang="de">er passt, hat gepasst</b></p>
+            <p class="lx-card__tags" data-ui><span class="lx-card__pos">глагол</span></p>
+          </div>
+          <div class="lx-card__back">
+            
+            <dl class="lx-card__forms" data-ui><div><dt>er, sie, es</dt><dd lang="de">passt</dd></div><div><dt>Präteritum</dt><dd lang="de">passte</dd></div><div><dt>Perfekt</dt><dd lang="de">hat gepasst</dd></div><div><dt>управление</dt><dd lang="de">jmdm. (Dat.) passen</dd></div></dl>
+            <div class="lx-ex"><p class="lx-ex__tr" lang="de"><a-say>Die Hose passt mir nicht mehr.</a-say></p><p class="lx-ex__ru">Брюки мне больше не лезут.</p></div>
+            <div class="lx-ex"><p class="lx-ex__tr" lang="de"><a-say>Die Schuhe haben sofort gepasst.</a-say></p><p class="lx-ex__ru">Туфли сразу подошли.</p></div>
+            <p class="lx-card__note">Вопрос один: влезла или нет. Красиво ли, решает другой глагол.</p>
+          </div>
+          <div class="lx-card__acts" data-ui><button type="button" class="lx-card__flip" aria-expanded="false">Примеры</button><button type="button" class="lx-card__know" aria-pressed="false">Знаю</button></div>
+        </article>
+        <article class="lx-card" data-word="stehen" data-g="2" tabindex="0">
+          <div class="lx-card__face">
+            <div class="lx-card__top"><span class="lx-ico"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M12 5a3 3 0 1 1 3 3m-3-3a3 3 0 1 0-3 3m3-3v1M9 8a3 3 0 1 0 3 3M9 8h1m5 0a3 3 0 1 1-3 3m3-3h-1m-2 3v-1" /> <circle cx="12" cy="8" r="2" /> <path d="M12 10v12" /> <path d="M12 22c4.2 0 7-1.667 7-5-4.2 0-7 1.667-7 5Z" /> <path d="M12 22c-4.2 0-7-1.667-7-5 4.2 0 7 1.667 7 5Z" /> </svg></span><div class="lx-card__w"><b class="lx-card__tr" lang="de">stehen</b><span class="lx-card__ru">идти, быть к лицу</span></div><button type="button" class="lx-say" data-say="stehen" aria-label="Послушать: stehen" data-ui><span class="lx-say__ico"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M11 4.702a.705.705 0 0 0-1.203-.498L6.413 7.587A1.4 1.4 0 0 1 5.416 8H3a1 1 0 0 0-1 1v6a1 1 0 0 0 1 1h2.416a1.4 1.4 0 0 1 .997.413l3.383 3.384A.705.705 0 0 0 11 19.298z" /> <path d="M16 9a5 5 0 0 1 0 6" /> <path d="M19.364 18.364a9 9 0 0 0 0-12.728" /> </svg></span></button></div>
+            <p class="lx-card__sub" data-ui><b lang="de">er steht, hat gestanden</b></p>
+            <p class="lx-card__tags" data-ui><span class="lx-card__pos">глагол</span></p>
+          </div>
+          <div class="lx-card__back">
+            
+            <dl class="lx-card__forms" data-ui><div><dt>er, sie, es</dt><dd lang="de">steht</dd></div><div><dt>Präteritum</dt><dd lang="de">stand</dd></div><div><dt>Perfekt</dt><dd lang="de">hat gestanden</dd></div><div><dt>управление</dt><dd lang="de">jmdm. (Dat.) stehen</dd></div></dl>
+            <div class="lx-ex"><p class="lx-ex__tr" lang="de"><a-say>Blau steht dir wirklich gut.</a-say></p><p class="lx-ex__ru">Синий тебе правда идёт.</p></div>
+            <div class="lx-ex"><p class="lx-ex__tr" lang="de"><a-say>Kurze Haare haben ihr immer gestanden.</a-say></p><p class="lx-ex__ru">Короткая стрижка ей всегда шла.</p></div>
+            <p class="lx-card__note">Вещь идёт тебе, а по-немецки она тебе “стоит”: Das steht dir!</p>
+          </div>
+          <div class="lx-card__acts" data-ui><button type="button" class="lx-card__flip" aria-expanded="false">Примеры</button><button type="button" class="lx-card__know" aria-pressed="false">Знаю</button></div>
+        </article>
+        <article class="lx-card" data-word="gefallen" data-g="2" tabindex="0">
+          <div class="lx-card__face">
+            <div class="lx-card__top"><span class="lx-ico"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M2 9.5a5.5 5.5 0 0 1 9.591-3.676.56.56 0 0 0 .818 0A5.49 5.49 0 0 1 22 9.5c0 2.29-1.5 4-3 5.5l-5.492 5.313a2 2 0 0 1-3 .019L5 15c-1.5-1.5-3-3.2-3-5.5" /> </svg></span><div class="lx-card__w"><b class="lx-card__tr" lang="de">gefallen</b><span class="lx-card__ru">нравиться</span></div><button type="button" class="lx-say" data-say="gefallen" aria-label="Послушать: gefallen" data-ui><span class="lx-say__ico"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M11 4.702a.705.705 0 0 0-1.203-.498L6.413 7.587A1.4 1.4 0 0 1 5.416 8H3a1 1 0 0 0-1 1v6a1 1 0 0 0 1 1h2.416a1.4 1.4 0 0 1 .997.413l3.383 3.384A.705.705 0 0 0 11 19.298z" /> <path d="M16 9a5 5 0 0 1 0 6" /> <path d="M19.364 18.364a9 9 0 0 0 0-12.728" /> </svg></span></button></div>
+            <p class="lx-card__sub" data-ui><b lang="de">er gefällt, hat gefallen</b></p>
+            <p class="lx-card__tags" data-ui><span class="lx-card__pos">глагол</span></p>
+          </div>
+          <div class="lx-card__back">
+            
+            <dl class="lx-card__forms" data-ui><div><dt>er, sie, es</dt><dd lang="de">gefällt</dd></div><div><dt>Präteritum</dt><dd lang="de">gefiel</dd></div><div><dt>Perfekt</dt><dd lang="de">hat gefallen</dd></div><div><dt>управление</dt><dd lang="de">jmdm. (Dat.) gefallen</dd></div></dl>
+            <div class="lx-ex"><p class="lx-ex__tr" lang="de"><a-say>Der Mantel gefällt mir, aber der Preis nicht.</a-say></p><p class="lx-ex__ru">Пальто мне нравится, а цена нет.</p></div>
+            <div class="lx-ex"><p class="lx-ex__tr" lang="de"><a-say>Die Farbe hat meiner Mutter nicht gefallen.</a-say></p><p class="lx-ex__ru">Цвет маме не понравился.</p></div>
+            
+          </div>
+          <div class="lx-card__acts" data-ui><button type="button" class="lx-card__flip" aria-expanded="false">Примеры</button><button type="button" class="lx-card__know" aria-pressed="false">Знаю</button></div>
+        </article>
+        <article class="lx-card" data-passive data-word="umtauschen" data-g="2" tabindex="0">
+          <div class="lx-card__face">
+            <div class="lx-card__top"><span class="lx-ico"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M8 3 4 7l4 4" /> <path d="M4 7h16" /> <path d="m16 21 4-4-4-4" /> <path d="M20 17H4" /> </svg></span><div class="lx-card__w"><b class="lx-card__tr" lang="de">umtauschen</b><span class="lx-card__ru">обменять</span></div><button type="button" class="lx-say" data-say="umtauschen" aria-label="Послушать: umtauschen" data-ui><span class="lx-say__ico"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M11 4.702a.705.705 0 0 0-1.203-.498L6.413 7.587A1.4 1.4 0 0 1 5.416 8H3a1 1 0 0 0-1 1v6a1 1 0 0 0 1 1h2.416a1.4 1.4 0 0 1 .997.413l3.383 3.384A.705.705 0 0 0 11 19.298z" /> <path d="M16 9a5 5 0 0 1 0 6" /> <path d="M19.364 18.364a9 9 0 0 0 0-12.728" /> </svg></span></button></div>
+            <p class="lx-card__sub" data-ui><b lang="de">er tauscht um, hat umgetauscht</b></p>
+            <p class="lx-card__tags" data-ui><span class="lx-card__pos">глагол</span><span class="lx-card__pos lx-card__pos--passive">только узнавать</span></p>
+          </div>
+          <div class="lx-card__back">
+            
+            <dl class="lx-card__forms" data-ui><div><dt>er, sie, es</dt><dd lang="de">tauscht um</dd></div><div><dt>Präteritum</dt><dd lang="de">tauschte um</dd></div><div><dt>Perfekt</dt><dd lang="de">hat umgetauscht</dd></div><div><dt>управление</dt><dd lang="de">etw. (Akk.) gegen etw. (Akk.) umtauschen</dd></div></dl>
+            <div class="lx-ex"><p class="lx-ex__tr" lang="de"><a-say>Ich möchte das Hemd gegen eine andere Größe umtauschen.</a-say></p><p class="lx-ex__ru">Я хочу обменять рубашку на другой размер.</p></div>
+            <div class="lx-ex"><p class="lx-ex__tr" lang="de"><a-say>Ohne Kassenbon konnten wir nichts umtauschen.</a-say></p><p class="lx-ex__ru">Без чека мы ничего не смогли обменять.</p></div>
+            
+          </div>
+          <div class="lx-card__acts" data-ui><button type="button" class="lx-card__flip" aria-expanded="false">Примеры</button><button type="button" class="lx-card__know" aria-pressed="false">Знаю</button></div>
+        </article>
+      </div>
+      <h3 class="lx-group" data-g="3"><span class="lx-group__ico"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M10.5 3 8 9l4 13 4-13-2.5-6" /> <path d="M17 3a2 2 0 0 1 1.6.8l3 4a2 2 0 0 1 .013 2.382l-7.99 10.986a2 2 0 0 1-3.247 0l-7.99-10.986A2 2 0 0 1 2.4 7.8l2.998-3.997A2 2 0 0 1 7 3z" /> <path d="M2 9h20" /> </svg></span><span>Стиль</span></h3>
+      <div class="lx-cards" data-g="3">
+        <article class="lx-card" data-word="der Geschmack" data-g="3" tabindex="0">
+          <div class="lx-card__face">
+            <div class="lx-card__top"><span class="lx-ico"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M12 22a1 1 0 0 1 0-20 10 9 0 0 1 10 9 5 5 0 0 1-5 5h-2.25a1.75 1.75 0 0 0-1.4 2.8l.3.4a1.75 1.75 0 0 1-1.4 2.8z" /> <circle cx="13.5" cy="6.5" r=".5" fill="currentColor" /> <circle cx="17.5" cy="10.5" r=".5" fill="currentColor" /> <circle cx="6.5" cy="12.5" r=".5" fill="currentColor" /> <circle cx="8.5" cy="7.5" r=".5" fill="currentColor" /> </svg></span><div class="lx-card__w"><b class="lx-card__tr" lang="de"><i class="lx-art lx-art--der">der</i> Geschmack</b><span class="lx-card__ru">вкус</span></div><button type="button" class="lx-say" data-say="der Geschmack" aria-label="Послушать: der Geschmack" data-ui><span class="lx-say__ico"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M11 4.702a.705.705 0 0 0-1.203-.498L6.413 7.587A1.4 1.4 0 0 1 5.416 8H3a1 1 0 0 0-1 1v6a1 1 0 0 0 1 1h2.416a1.4 1.4 0 0 1 .997.413l3.383 3.384A.705.705 0 0 0 11 19.298z" /> <path d="M16 9a5 5 0 0 1 0 6" /> <path d="M19.364 18.364a9 9 0 0 0 0-12.728" /> </svg></span></button></div>
+            <p class="lx-card__sub" data-ui><span>только ед. ч.</span></p>
+            <p class="lx-card__tags" data-ui><span class="lx-card__pos">сущ.</span></p>
+          </div>
+          <div class="lx-card__back">
+            
+            <dl class="lx-card__forms" data-ui><div><dt>сочетание</dt><dd lang="de">einen guten Geschmack haben</dd></div></dl>
+            <div class="lx-ex"><p class="lx-ex__tr" lang="de"><a-say>Wir haben einen völlig verschiedenen Geschmack.</a-say></p><p class="lx-ex__ru">У нас совершенно разный вкус.</p></div>
+            <div class="lx-ex"><p class="lx-ex__tr" lang="de"><a-say>Das ist nicht mein Geschmack, aber dir steht es.</a-say></p><p class="lx-ex__ru">Это не в моём вкусе, но тебе идёт.</p></div>
+            <p class="lx-card__note">И в моде, и в супе. Über Geschmack lässt sich nicht streiten: о вкусах не спорят.</p>
+          </div>
+          <div class="lx-card__acts" data-ui><button type="button" class="lx-card__flip" aria-expanded="false">Примеры</button><button type="button" class="lx-card__know" aria-pressed="false">Знаю</button></div>
+        </article>
+        <article class="lx-card" data-passive data-word="der Schmuck" data-g="3" tabindex="0">
+          <div class="lx-card__face">
+            <div class="lx-card__top"><span class="lx-ico"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M10.5 3 8 9l4 13 4-13-2.5-6" /> <path d="M17 3a2 2 0 0 1 1.6.8l3 4a2 2 0 0 1 .013 2.382l-7.99 10.986a2 2 0 0 1-3.247 0l-7.99-10.986A2 2 0 0 1 2.4 7.8l2.998-3.997A2 2 0 0 1 7 3z" /> <path d="M2 9h20" /> </svg></span><div class="lx-card__w"><b class="lx-card__tr" lang="de"><i class="lx-art lx-art--der">der</i> Schmuck</b><span class="lx-card__ru">украшения</span></div><button type="button" class="lx-say" data-say="der Schmuck" aria-label="Послушать: der Schmuck" data-ui><span class="lx-say__ico"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M11 4.702a.705.705 0 0 0-1.203-.498L6.413 7.587A1.4 1.4 0 0 1 5.416 8H3a1 1 0 0 0-1 1v6a1 1 0 0 0 1 1h2.416a1.4 1.4 0 0 1 .997.413l3.383 3.384A.705.705 0 0 0 11 19.298z" /> <path d="M16 9a5 5 0 0 1 0 6" /> <path d="M19.364 18.364a9 9 0 0 0 0-12.728" /> </svg></span></button></div>
+            <p class="lx-card__sub" data-ui><span>только ед. ч.</span></p>
+            <p class="lx-card__tags" data-ui><span class="lx-card__pos">сущ.</span><span class="lx-card__pos lx-card__pos--passive">только узнавать</span></p>
+          </div>
+          <div class="lx-card__back">
+            
+            <dl class="lx-card__forms" data-ui><div><dt>сочетание</dt><dd lang="de">Schmuck tragen</dd></div></dl>
+            <div class="lx-ex"><p class="lx-ex__tr" lang="de"><a-say>Sie trägt nie Schmuck, nur eine alte Uhr.</a-say></p><p class="lx-ex__ru">Она не носит украшений, только старые часы.</p></div>
+            <div class="lx-ex"><p class="lx-ex__tr" lang="de"><a-say>Der Schmuck lag in einer kleinen Dose.</a-say></p><p class="lx-ex__ru">Украшения лежали в маленькой коробочке.</p></div>
+            <p class="lx-card__note">Только единственное число, даже если надето пять колец.</p>
+          </div>
+          <div class="lx-card__acts" data-ui><button type="button" class="lx-card__flip" aria-expanded="false">Примеры</button><button type="button" class="lx-card__know" aria-pressed="false">Знаю</button></div>
+        </article>
+        <article class="lx-card" data-word="auffällig" data-g="3" tabindex="0">
+          <div class="lx-card__face">
+            <div class="lx-card__top"><span class="lx-ico"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M11 6a13 13 0 0 0 8.4-2.8A1 1 0 0 1 21 4v12a1 1 0 0 1-1.6.8A13 13 0 0 0 11 14H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2z" /> <path d="M6 14a12 12 0 0 0 2.4 7.2 2 2 0 0 0 3.2-2.4A8 8 0 0 1 10 14" /> <path d="M8 6v8" /> </svg></span><div class="lx-card__w"><b class="lx-card__tr" lang="de">auffällig</b><span class="lx-card__ru">броский, заметный</span></div><button type="button" class="lx-say" data-say="auffällig" aria-label="Послушать: auffällig" data-ui><span class="lx-say__ico"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M11 4.702a.705.705 0 0 0-1.203-.498L6.413 7.587A1.4 1.4 0 0 1 5.416 8H3a1 1 0 0 0-1 1v6a1 1 0 0 0 1 1h2.416a1.4 1.4 0 0 1 .997.413l3.383 3.384A.705.705 0 0 0 11 19.298z" /> <path d="M16 9a5 5 0 0 1 0 6" /> <path d="M19.364 18.364a9 9 0 0 0 0-12.728" /> </svg></span></button></div>
+            <p class="lx-card__sub" data-ui><b lang="de">auffälliger, am auffälligsten</b></p>
+            <p class="lx-card__tags" data-ui><span class="lx-card__pos">прил.</span></p>
+          </div>
+          <div class="lx-card__back">
+            
+            <dl class="lx-card__forms" data-ui><div><dt>сравнение</dt><dd lang="de">auffälliger</dd></div><div><dt>превосх.</dt><dd lang="de">am auffälligsten</dd></div></dl>
+            <div class="lx-ex"><p class="lx-ex__tr" lang="de"><a-say>Das Kleid ist mir zu auffällig fürs Büro.</a-say></p><p class="lx-ex__ru">Для офиса это платье слишком броское.</p></div>
+            <div class="lx-ex"><p class="lx-ex__tr" lang="de"><a-say>Im Karneval ist nichts zu auffällig.</a-say></p><p class="lx-ex__ru">В карнавал ничего не бывает слишком броским.</p></div>
+            <p class="lx-card__note">auf-fallen - бросаться в глаза, дословно “падать на”.</p>
+          </div>
+          <div class="lx-card__acts" data-ui><button type="button" class="lx-card__flip" aria-expanded="false">Примеры</button><button type="button" class="lx-card__know" aria-pressed="false">Знаю</button></div>
+        </article>
+        <article class="lx-card" data-word="schlicht" data-g="3" tabindex="0">
+          <div class="lx-card__face">
+            <div class="lx-card__top"><span class="lx-ico"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M5 12h14" /> </svg></span><div class="lx-card__w"><b class="lx-card__tr" lang="de">schlicht</b><span class="lx-card__ru">простой, неброский</span></div><button type="button" class="lx-say" data-say="schlicht" aria-label="Послушать: schlicht" data-ui><span class="lx-say__ico"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M11 4.702a.705.705 0 0 0-1.203-.498L6.413 7.587A1.4 1.4 0 0 1 5.416 8H3a1 1 0 0 0-1 1v6a1 1 0 0 0 1 1h2.416a1.4 1.4 0 0 1 .997.413l3.383 3.384A.705.705 0 0 0 11 19.298z" /> <path d="M16 9a5 5 0 0 1 0 6" /> <path d="M19.364 18.364a9 9 0 0 0 0-12.728" /> </svg></span></button></div>
+            <p class="lx-card__sub" data-ui><b lang="de">schlichter, am schlichtesten</b></p>
+            <p class="lx-card__tags" data-ui><span class="lx-card__pos">прил.</span></p>
+          </div>
+          <div class="lx-card__back">
+            
+            <dl class="lx-card__forms" data-ui><div><dt>сравнение</dt><dd lang="de">schlichter</dd></div><div><dt>превосх.</dt><dd lang="de">am schlichtesten</dd></div></dl>
+            <div class="lx-ex"><p class="lx-ex__tr" lang="de"><a-say>Ich mag es schlicht: Jeans, weißes Hemd, fertig.</a-say></p><p class="lx-ex__ru">Люблю просто: джинсы, белая рубашка, готово.</p></div>
+            <div class="lx-ex"><p class="lx-ex__tr" lang="de"><a-say>Ein schlichtes Kleid kann man überall tragen.</a-say></p><p class="lx-ex__ru">Простое платье можно надеть куда угодно.</p></div>
+            <p class="lx-card__note">Не путай с schlecht, плохой. Schlicht это комплимент.</p>
+          </div>
+          <div class="lx-card__acts" data-ui><button type="button" class="lx-card__flip" aria-expanded="false">Примеры</button><button type="button" class="lx-card__know" aria-pressed="false">Знаю</button></div>
+        </article>
+        <article class="lx-card" data-passive data-word="altmodisch" data-g="3" tabindex="0">
+          <div class="lx-card__face">
+            <div class="lx-card__top"><span class="lx-ico"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M12 6v6l2 1" /> <path d="M12.337 21.994a10 10 0 1 1 9.588-8.767" /> <path d="m14 18 4 4 4-4" /> <path d="M18 14v8" /> </svg></span><div class="lx-card__w"><b class="lx-card__tr" lang="de">altmodisch</b><span class="lx-card__ru">старомодный</span></div><button type="button" class="lx-say" data-say="altmodisch" aria-label="Послушать: altmodisch" data-ui><span class="lx-say__ico"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M11 4.702a.705.705 0 0 0-1.203-.498L6.413 7.587A1.4 1.4 0 0 1 5.416 8H3a1 1 0 0 0-1 1v6a1 1 0 0 0 1 1h2.416a1.4 1.4 0 0 1 .997.413l3.383 3.384A.705.705 0 0 0 11 19.298z" /> <path d="M16 9a5 5 0 0 1 0 6" /> <path d="M19.364 18.364a9 9 0 0 0 0-12.728" /> </svg></span></button></div>
+            <p class="lx-card__sub" data-ui><b lang="de">altmodischer, am altmodischsten</b></p>
+            <p class="lx-card__tags" data-ui><span class="lx-card__pos">прил.</span><span class="lx-card__pos lx-card__pos--passive">только узнавать</span></p>
+          </div>
+          <div class="lx-card__back">
+            
+            <dl class="lx-card__forms" data-ui><div><dt>сравнение</dt><dd lang="de">altmodischer</dd></div><div><dt>превосх.</dt><dd lang="de">am altmodischsten</dd></div></dl>
+            <div class="lx-ex"><p class="lx-ex__tr" lang="de"><a-say>Die Brille ist altmodisch, also bald wieder modern.</a-say></p><p class="lx-ex__ru">Очки старомодные, значит, скоро снова будут модными.</p></div>
+            <div class="lx-ex"><p class="lx-ex__tr" lang="de"><a-say>Er hat altmodische Hüte gesammelt.</a-say></p><p class="lx-ex__ru">Он собирал старомодные шляпы.</p></div>
+            
+          </div>
+          <div class="lx-card__acts" data-ui><button type="button" class="lx-card__flip" aria-expanded="false">Примеры</button><button type="button" class="lx-card__know" aria-pressed="false">Знаю</button></div>
+        </article>
+      </div>
+      <div class="lx-foot" data-ui><button type="button" class="lx-btn lx-foot__next" data-tab-go="geschichte">Дальше: история</button></div>
+  </section>
 
-<section id="t"><div class="sh"><span class="n">Teil vier</span><h2>Lesetext</h2></div><p class="ssub">О личном стиле: текст + перевод</p>
-<div class="read"><h3>Mein Stil</h3>
-<p lang="de">Mode bedeutet für mich nicht, jedem Trend zu folgen. Mir ist wichtig, dass meine <b>Kleidung</b> bequem ist und gut <b>sitzt</b>. Ich lege Wert auf einen <b>gepflegten</b> Eindruck, aber mein <b>Stil</b> ist eher <b>lässig</b> als <b>auffällig</b>. Statt teurer <b>Marken</b> kaufe ich lieber <b>zeitlose</b> Teile mit gutem <b>Schnitt</b>, die jahrelang halten. Ein gutes <b>Outfit</b> muss zur Situation passen: im Büro <b>elegant</b>, in der Freizeit bequem. Am Ende finde ich: Das <b>Erscheinungsbild</b> ist wichtig, aber man sollte sich vor allem <b>wohl in seiner Haut fühlen</b>. Echte <b>Schönheit</b> kommt von innen.</p>
-<button class="tgl" onclick="this.nextElementSibling.style.display='block';this.style.display='none'">Перевод ↓</button>
-<div class="ru" style="display:none">Мода для меня не значит следовать каждому тренду. Мне важно, чтобы <b>одежда</b> была удобной и хорошо <b>сидела</b>. Я слежу за тем, чтобы выглядеть <b>ухоженной</b>, но мой <b>стиль</b> скорее <b>непринуждённый</b>, чем <b>броский</b>. Вместо дорогих <b>брендов</b> я лучше куплю вещи <b>вне времени</b> с хорошим <b>кроем</b>, которые прослужат годами. Хороший <b>образ</b> должен подходить к ситуации: в офисе <b>элегантный</b>, в свободное время удобный. В конце концов я считаю так: <b>внешний облик</b> важен, но прежде всего нужно <b>комфортно чувствовать себя в своей коже</b>. Настоящая <b>красота</b> идёт изнутри.</div>
-</div></section>
+  <section data-section="geschichte" data-words="192" id="p-geschichte" class="lx-panel" role="tabpanel" aria-labelledby="t-geschichte">
+      <div class="lx-ph">
+        <h2>Сидит, стоит и висит</h2>
+        <p class="lx-kicker"><span class="lx-kicker__ico"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M15 12h-5" /> <path d="M15 8h-5" /> <path d="M19 17V5a2 2 0 0 0-2-2H4" /> <path d="M8 21h12a2 2 0 0 0 2-2v-1a1 1 0 0 0-1-1H11a1 1 0 0 0-1 1v1a2 2 0 1 1-4 0V5a2 2 0 1 0-4 0v2a1 1 0 0 0 1 1h3" /> </svg></span><span lang="de">Geschichte</span></p>
+        <p class="lx-hint">Немецкие слова нажимаются: звучат и показывают перевод.</p>
+        <div class="lx-found" data-ui><span class="lx-found__bar"><i></i></span><span>Открыто <b data-found>0</b> из <b>21</b></span></div>
+      </div>
+      <div class="lx-story">
+        <p>Хор бабушки Хильды готовил концерт, и Паулина сказала: в худи на концерт не ходят. Мы поехали в секонд-хенд в Эренфельде. Три вешалки, сорок лет моды: <span role="button" tabindex="0" class="lx-tw" lang="de" data-say="der Ärmel" data-ru="рукав">der Ärmel</span> шире моего дивана, <span role="button" tabindex="0" class="lx-tw" lang="de" data-say="das Muster" data-ru="узор">das Muster</span> как обои, куртка из кожи, которая помнит дискотеки. Паулина одевается <span role="button" tabindex="0" class="lx-tw" lang="de" data-say="schlicht" data-ru="просто, неброско">schlicht</span>. У меня <span role="button" tabindex="0" class="lx-tw" lang="de" data-say="der Geschmack" data-ru="вкус">der Geschmack</span> бухгалтера: всё серое, чтобы сходилось.</p>
+        <p>Я взяла синее платье, <span role="button" tabindex="0" class="lx-tw" lang="de" data-say="weit" data-ru="широкий, свободный">weit</span> внизу и <span role="button" tabindex="0" class="lx-tw" lang="de" data-say="eng" data-ru="узкий, тесный">eng</span> в талии, и пошла <span role="button" tabindex="0" class="lx-tw" lang="de" data-say="anprobieren" data-ru="примерять">anprobieren</span>. Из-за шторки слышу: “<span role="button" tabindex="0" class="lx-tw" lang="de" data-say="Sitzt es?" data-ru="Сидит? Хорошо сидит?">Sitzt es?</span>” Я честно ответила: “<span role="button" tabindex="0" class="lx-tw" lang="de" data-say="Nein, ich stehe." data-ru="Нет, я стою.">Nein, ich stehe.</span>” Стало тихо. Потом засмеялась вся очередь в примерочную. Спрашивали про платье: сидит ли оно по фигуре.</p>
+        <p>Я вышла. Продавщица наклонила голову: “<span role="button" tabindex="0" class="lx-tw" lang="de" data-say="Das steht Ihnen!" data-ru="Вам это идёт!">Das steht Ihnen!</span>” Паулина стала переводить. У немцев хорошая вещь на тебе сидит, красивый цвет тебе “стоит”, а если <span role="button" tabindex="0" class="lx-tw" lang="de" data-say="die Größe" data-ru="размер">die Größe</span> не твой, всё возвращается на вешалку и висит. И везде вопрос “кому”: <span role="button" tabindex="0" class="lx-tw" lang="de" data-say="es passt mir" data-ru="мне подходит по размеру">es passt mir</span>, <span role="button" tabindex="0" class="lx-tw" lang="de" data-say="es gefällt mir" data-ru="мне нравится">es gefällt mir</span>.</p>
+        <p>В день концерта дождь сделал из моих волос <span role="button" tabindex="0" class="lx-tw" lang="de" data-say="die Locken" data-ru="кудри">die Locken</span>, и я объявила, что это <span role="button" tabindex="0" class="lx-tw" lang="de" data-say="die Frisur" data-ru="причёска">die Frisur</span>. Чувствовала себя слегка <span role="button" tabindex="0" class="lx-tw" lang="de" data-say="auffällig" data-ru="броский, заметный">auffällig</span>. В антракте подошла бабушка Хильда, потрогала <span role="button" tabindex="0" class="lx-tw" lang="de" data-say="der Stoff" data-ru="ткань">der Stoff</span> и сказала: “<span role="button" tabindex="0" class="lx-tw" lang="de" data-say="Das Kleid kenne ich." data-ru="Это платье я знаю.">Das Kleid kenne ich.</span>” Она танцевала в нём в семьдесят восьмом, а весной отнесла в секонд-хенд.</p>
+        <p>Я уже хотела отдать его прямо там. Она покачала головой: “<span role="button" tabindex="0" class="lx-tw" lang="de" data-say="Dir steht es besser." data-ru="Тебе оно идёт больше.">Dir steht es besser.</span>” И достала из сумки бусы: к этому платью полагается <span role="button" tabindex="0" class="lx-tw" lang="de" data-say="der Schmuck" data-ru="украшения">der Schmuck</span>. Дома Лев посмотрел на фото: “Мама, ты похожа на бабушку Хильду. <span role="button" tabindex="0" class="lx-tw" lang="de" data-say="Du siehst ihr ähnlich." data-ru="Ты на неё похожа.">Du siehst ihr ähnlich.</span>” Я решила, что это комплимент.</p>
+      </div>
+      <p class="lx-chips" data-ui><button type="button" class="lx-chip lx-chip--de" lang="de" data-find="der Ärmel">der Ärmel</button><button type="button" class="lx-chip lx-chip--de" lang="de" data-find="das Muster">das Muster</button><button type="button" class="lx-chip lx-chip--de" lang="de" data-find="schlicht">schlicht</button><button type="button" class="lx-chip lx-chip--de" lang="de" data-find="der Geschmack">der Geschmack</button><button type="button" class="lx-chip lx-chip--de" lang="de" data-find="weit">weit</button><button type="button" class="lx-chip lx-chip--de" lang="de" data-find="eng">eng</button><button type="button" class="lx-chip lx-chip--de" lang="de" data-find="anprobieren">anprobieren</button><button type="button" class="lx-chip lx-chip--de" lang="de" data-find="Sitzt es?">Sitzt es?</button><button type="button" class="lx-chip lx-chip--de" lang="de" data-find="Nein, ich stehe.">Nein, ich stehe.</button><button type="button" class="lx-chip lx-chip--de" lang="de" data-find="Das steht Ihnen!">Das steht Ihnen!</button><button type="button" class="lx-chip lx-chip--de" lang="de" data-find="die Größe">die Größe</button><button type="button" class="lx-chip lx-chip--de" lang="de" data-find="es passt mir">es passt mir</button><button type="button" class="lx-chip lx-chip--de" lang="de" data-find="es gefällt mir">es gefällt mir</button><button type="button" class="lx-chip lx-chip--de" lang="de" data-find="die Locken">die Locken</button><button type="button" class="lx-chip lx-chip--de" lang="de" data-find="die Frisur">die Frisur</button><button type="button" class="lx-chip lx-chip--de" lang="de" data-find="auffällig">auffällig</button><button type="button" class="lx-chip lx-chip--de" lang="de" data-find="der Stoff">der Stoff</button><button type="button" class="lx-chip lx-chip--de" lang="de" data-find="Das Kleid kenne ich.">Das Kleid kenne ich.</button><button type="button" class="lx-chip lx-chip--de" lang="de" data-find="Dir steht es besser.">Dir steht es besser.</button><button type="button" class="lx-chip lx-chip--de" lang="de" data-find="der Schmuck">der Schmuck</button><button type="button" class="lx-chip lx-chip--de" lang="de" data-find="Du siehst ihr ähnlich.">Du siehst ihr ähnlich.</button></p>
+      <div class="lx-foot" data-ui><button type="button" class="lx-btn lx-foot__next" data-tab-go="dialoge">Дальше: диалоги</button></div>
+  </section>
 
-<section id="q"><div class="sh"><span class="n">Teil fünf</span><h2>Quiz</h2></div><p class="ssub">6 вопросов с ответами</p>
-<div class="quiz"><div class="qp"><i id="qbar"></i></div><div id="qbody"><div class="qt" id="qt"></div><div id="qo"></div><div class="exp" id="qe"></div></div>
-<div class="qf"><span class="qs" id="qs">0 / 6</span><button class="qn" id="qn" disabled>Weiter ›</button></div></div></section>
+  <section data-section="dialoge" data-words="202" id="p-dialoge" class="lx-panel" role="tabpanel" aria-labelledby="t-dialoge">
+      <div class="lx-ph">
+        <h2>Диалоги</h2>
+        <p class="lx-kicker"><span class="lx-kicker__ico"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M16 10a2 2 0 0 1-2 2H6.828a2 2 0 0 0-1.414.586l-2.202 2.202A.71.71 0 0 1 2 14.286V4a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z" /> <path d="M20 9a2 2 0 0 1 2 2v10.286a.71.71 0 0 1-1.212.502l-2.202-2.202A2 2 0 0 0 17.172 19H10a2 2 0 0 1-2-2v-1" /> </svg></span><span lang="de">Dialoge</span></p>
+        <p class="lx-hint">Реплики появляются по одной, как в мессенджере. Нажми на немецкую фразу, чтобы услышать её.</p>
+        <div class="lx-dsel" data-ui role="group" aria-label="Диалог"><button type="button" class="lx-chip" data-dlg="0" aria-pressed="true">Что надеть на концерт</button><button type="button" class="lx-chip" data-dlg="1" aria-pressed="false">За шторкой</button><button type="button" class="lx-chip" data-dlg="2" aria-pressed="false">Мужчина с бородой</button></div>
+      </div>
+      <div class="lx-dlg" data-dlg-box="0">
+        <div class="lx-dlg__head"><h3>Что надеть на концерт</h3><span class="lx-badge lx-badge--short">короткий</span></div>
+        <p class="lx-place"><span class="lx-ico"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M20 10c0 4.993-5.539 10.193-7.399 11.799a1 1 0 0 1-1.202 0C9.539 20.193 4 14.993 4 10a8 8 0 0 1 16 0" /> <circle cx="12" cy="10" r="3" /> </svg></span><span>телефон, вечер четверга</span></p>
+        <div class="lx-chat" data-chat="0">
+          <div class="lx-msg lx-msg--me" data-line="0" data-who="0"><span class="lx-msg__ava" aria-hidden="true" data-ui>S</span><span class="lx-msg__who" lang="de">Stella</span><p class="lx-msg__tr" lang="de" data-say="Was ziehst du zum Konzert an?">Was ziehst du zum Konzert an?</p><p class="lx-msg__ru">Что ты наденешь на концерт?</p></div>
+          <div class="lx-msg" data-line="1" data-who="1"><span class="lx-msg__ava" aria-hidden="true" data-ui>P</span><span class="lx-msg__who" lang="de">Paulina</span><p class="lx-msg__tr" lang="de" data-say="Etwas Schlichtes. Schwarz geht immer.">Etwas Schlichtes. Schwarz geht immer.</p><p class="lx-msg__ru">Что-нибудь простое. Чёрное всегда годится.</p></div>
+          <div class="lx-msg lx-msg--me" data-line="2" data-who="0"><span class="lx-msg__ava" aria-hidden="true" data-ui>S</span><span class="lx-msg__who" lang="de">Stella</span><p class="lx-msg__tr" lang="de" data-say="Ich habe nur Kapuzenpullis.">Ich habe nur Kapuzenpullis.</p><p class="lx-msg__ru">У меня одни худи.</p></div>
+          <div class="lx-msg" data-line="3" data-who="1"><span class="lx-msg__ava" aria-hidden="true" data-ui>P</span><span class="lx-msg__who" lang="de">Paulina</span><p class="lx-msg__tr" lang="de" data-say="Dann gehen wir morgen zusammen einkaufen.">Dann gehen wir morgen zusammen einkaufen.</p><p class="lx-msg__ru">Тогда завтра идём вместе по магазинам.</p></div>
+          <div class="lx-msg lx-msg--me" data-line="4" data-who="0"><span class="lx-msg__ava" aria-hidden="true" data-ui>S</span><span class="lx-msg__who" lang="de">Stella</span><p class="lx-msg__tr" lang="de" data-say="Gut, aber bitte nichts Auffälliges!">Gut, aber bitte nichts Auffälliges!</p><p class="lx-msg__ru">Хорошо, только ничего броского!</p></div>
+          <div class="lx-msg" data-line="5" data-who="1"><span class="lx-msg__ava" aria-hidden="true" data-ui>P</span><span class="lx-msg__who" lang="de">Paulina</span><p class="lx-msg__tr" lang="de" data-say="Keine Sorge, du musst nur anprobieren.">Keine Sorge, du musst nur anprobieren.</p><p class="lx-msg__ru">Не волнуйся, с тебя только примерка.</p></div>
+        </div>
+        <div class="lx-chat__ctrl" data-ui><button type="button" class="lx-btn" data-next>Следующая реплика</button><button type="button" class="lx-btn lx-btn--ghost" data-all>Показать всё</button><label class="lx-switch"><input type="checkbox" data-ru checked> Перевод</label></div>
+      </div>
+      <div class="lx-dlg" data-dlg-box="1">
+        <div class="lx-dlg__head"><h3>За шторкой</h3><span class="lx-badge lx-badge--medium">средний</span></div>
+        <p class="lx-place"><span class="lx-ico"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M20 10c0 4.993-5.539 10.193-7.399 11.799a1 1 0 0 1-1.202 0C9.539 20.193 4 14.993 4 10a8 8 0 0 1 16 0" /> <circle cx="12" cy="10" r="3" /> </svg></span><span>секонд-хенд в Эренфельде, примерочная</span></p>
+        <div class="lx-chat" data-chat="1">
+          <div class="lx-msg" data-line="0" data-who="0"><span class="lx-msg__ava" aria-hidden="true" data-ui>V</span><span class="lx-msg__who" lang="de">Verkäuferin</span><p class="lx-msg__tr" lang="de" data-say="Kommen Sie zurecht? Welche Größe haben Sie?">Kommen Sie zurecht? Welche Größe haben Sie?</p><p class="lx-msg__ru">Справляетесь? Какой у вас размер?</p></div>
+          <div class="lx-msg lx-msg--me" data-line="1" data-who="1"><span class="lx-msg__ava" aria-hidden="true" data-ui>S</span><span class="lx-msg__who" lang="de">Stella</span><p class="lx-msg__tr" lang="de" data-say="Normalerweise 40, aber dieses hier ist zu eng.">Normalerweise 40, aber dieses hier ist zu eng.</p><p class="lx-msg__ru">Обычно сороковой, но это тесное.</p></div>
+          <div class="lx-msg" data-line="2" data-who="0"><span class="lx-msg__ava" aria-hidden="true" data-ui>V</span><span class="lx-msg__who" lang="de">Verkäuferin</span><p class="lx-msg__tr" lang="de" data-say="Alte Größen fallen klein aus. Probieren Sie die 42 an.">Alte Größen fallen klein aus. Probieren Sie die 42 an.</p><p class="lx-msg__ru">Старые размеры маломерят. Примерьте сорок второй.</p></div>
+          <div class="lx-msg lx-msg--me" data-line="3" data-who="1"><span class="lx-msg__ava" aria-hidden="true" data-ui>S</span><span class="lx-msg__who" lang="de">Stella</span><p class="lx-msg__tr" lang="de" data-say="Die passt. Nur die Ärmel sind ein bisschen lang.">Die passt. Nur die Ärmel sind ein bisschen lang.</p><p class="lx-msg__ru">Этот подходит. Только рукава чуть длинноваты.</p></div>
+          <div class="lx-msg" data-line="4" data-who="2"><span class="lx-msg__ava" aria-hidden="true" data-ui>P</span><span class="lx-msg__who" lang="de">Paulina</span><p class="lx-msg__tr" lang="de" data-say="Komm mal raus! Oh, das steht dir richtig gut.">Komm mal raus! Oh, das steht dir richtig gut.</p><p class="lx-msg__ru">Выйди-ка! Ого, тебе очень идёт.</p></div>
+          <div class="lx-msg lx-msg--me" data-line="5" data-who="1"><span class="lx-msg__ava" aria-hidden="true" data-ui>S</span><span class="lx-msg__who" lang="de">Stella</span><p class="lx-msg__tr" lang="de" data-say="Ist das Muster nicht zu auffällig?">Ist das Muster nicht zu auffällig?</p><p class="lx-msg__ru">А узор не слишком броский?</p></div>
+          <div class="lx-msg" data-line="6" data-who="2"><span class="lx-msg__ava" aria-hidden="true" data-ui>P</span><span class="lx-msg__who" lang="de">Paulina</span><p class="lx-msg__tr" lang="de" data-say="Nein. Auffällig ist nur der Preis: zwölf Euro.">Nein. Auffällig ist nur der Preis: zwölf Euro.</p><p class="lx-msg__ru">Нет. Бросается в глаза только цена: двенадцать евро.</p></div>
+          <div class="lx-msg lx-msg--me" data-line="7" data-who="1"><span class="lx-msg__ava" aria-hidden="true" data-ui>S</span><span class="lx-msg__who" lang="de">Stella</span><p class="lx-msg__tr" lang="de" data-say="Dann gefällt es mir noch besser.">Dann gefällt es mir noch besser.</p><p class="lx-msg__ru">Тогда оно мне нравится ещё больше.</p></div>
+        </div>
+        <div class="lx-chat__ctrl" data-ui><button type="button" class="lx-btn" data-next>Следующая реплика</button><button type="button" class="lx-btn lx-btn--ghost" data-all>Показать всё</button><label class="lx-switch"><input type="checkbox" data-ru checked> Перевод</label></div>
+      </div>
+      <div class="lx-dlg" data-dlg-box="2">
+        <div class="lx-dlg__head"><h3>Мужчина с бородой</h3><span class="lx-badge lx-badge--long">длинный</span></div>
+        <p class="lx-place"><span class="lx-ico"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M20 10c0 4.993-5.539 10.193-7.399 11.799a1 1 0 0 1-1.202 0C9.539 20.193 4 14.993 4 10a8 8 0 0 1 16 0" /> <circle cx="12" cy="10" r="3" /> </svg></span><span>мастерская, телефон, до поезда двадцать минут</span></p>
+        <div class="lx-chat" data-chat="2">
+          <div class="lx-msg" data-line="0" data-who="0"><span class="lx-msg__ava" aria-hidden="true" data-ui>F</span><span class="lx-msg__who" lang="de">Ferhat</span><p class="lx-msg__tr" lang="de" data-say="Stella, kannst du meinen Bruder vom Hauptbahnhof abholen?">Stella, kannst du meinen Bruder vom Hauptbahnhof abholen?</p><p class="lx-msg__ru">Стелла, можешь встретить моего брата на главном вокзале?</p></div>
+          <div class="lx-msg lx-msg--me" data-line="1" data-who="1"><span class="lx-msg__ava" aria-hidden="true" data-ui>S</span><span class="lx-msg__who" lang="de">Stella</span><p class="lx-msg__tr" lang="de" data-say="Klar. Wie sieht er denn aus?">Klar. Wie sieht er denn aus?</p><p class="lx-msg__ru">Конечно. А как он выглядит?</p></div>
+          <div class="lx-msg" data-line="2" data-who="0"><span class="lx-msg__ava" aria-hidden="true" data-ui>F</span><span class="lx-msg__who" lang="de">Ferhat</span><p class="lx-msg__tr" lang="de" data-say="Ganz normal. Groß, schlank, dunkle Haare, Bart.">Ganz normal. Groß, schlank, dunkle Haare, Bart.</p><p class="lx-msg__ru">Обычно. Высокий, стройный, тёмные волосы, борода.</p></div>
+          <div class="lx-msg lx-msg--me" data-line="3" data-who="1"><span class="lx-msg__ava" aria-hidden="true" data-ui>S</span><span class="lx-msg__who" lang="de">Stella</span><p class="lx-msg__tr" lang="de" data-say="Ferhat, so sieht dort jeder zweite Mann aus.">Ferhat, so sieht dort jeder zweite Mann aus.</p><p class="lx-msg__ru">Ферхат, там так выглядит каждый второй мужчина.</p></div>
+          <div class="lx-msg" data-line="4" data-who="0"><span class="lx-msg__ava" aria-hidden="true" data-ui>F</span><span class="lx-msg__who" lang="de">Ferhat</span><p class="lx-msg__tr" lang="de" data-say="Er sieht mir ähnlich, nur mit Frisur.">Er sieht mir ähnlich, nur mit Frisur.</p><p class="lx-msg__ru">Он похож на меня, только с причёской.</p></div>
+          <div class="lx-msg lx-msg--me" data-line="5" data-who="1"><span class="lx-msg__ava" aria-hidden="true" data-ui>S</span><span class="lx-msg__who" lang="de">Stella</span><p class="lx-msg__tr" lang="de" data-say="Das hilft wenig. Was hat er an?">Das hilft wenig. Was hat er an?</p><p class="lx-msg__ru">Это мало помогает. Что на нём надето?</p></div>
+          <div class="lx-msg" data-line="6" data-who="0"><span class="lx-msg__ava" aria-hidden="true" data-ui>F</span><span class="lx-msg__who" lang="de">Ferhat</span><p class="lx-msg__tr" lang="de" data-say="Eine karierte Jacke, glaube ich. Oder eine gestreifte.">Eine karierte Jacke, glaube ich. Oder eine gestreifte.</p><p class="lx-msg__ru">Куртка в клетку, кажется. Или в полоску.</p></div>
+          <div class="lx-msg lx-msg--me" data-line="7" data-who="1"><span class="lx-msg__ava" aria-hidden="true" data-ui>S</span><span class="lx-msg__who" lang="de">Stella</span><p class="lx-msg__tr" lang="de" data-say="Du hast vor fünf Minuten mit ihm telefoniert!">Du hast vor fünf Minuten mit ihm telefoniert!</p><p class="lx-msg__ru">Ты пять минут назад говорил с ним по телефону!</p></div>
+          <div class="lx-msg" data-line="8" data-who="0"><span class="lx-msg__ava" aria-hidden="true" data-ui>F</span><span class="lx-msg__who" lang="de">Ferhat</span><p class="lx-msg__tr" lang="de" data-say="Am Telefon sieht man keine Jacken.">Am Telefon sieht man keine Jacken.</p><p class="lx-msg__ru">По телефону курток не видно.</p></div>
+          <div class="lx-msg lx-msg--me" data-line="9" data-who="1"><span class="lx-msg__ava" aria-hidden="true" data-ui>S</span><span class="lx-msg__who" lang="de">Stella</span><p class="lx-msg__tr" lang="de" data-say="Hat er wenigstens etwas Auffälliges dabei?">Hat er wenigstens etwas Auffälliges dabei?</p><p class="lx-msg__ru">У него с собой хоть что-нибудь приметное?</p></div>
+          <div class="lx-msg" data-line="10" data-who="0"><span class="lx-msg__ava" aria-hidden="true" data-ui>F</span><span class="lx-msg__who" lang="de">Ferhat</span><p class="lx-msg__tr" lang="de" data-say="Ach so, ja. Er bringt mir ein rotes Tandem mit.">Ach so, ja. Er bringt mir ein rotes Tandem mit.</p><p class="lx-msg__ru">А, да. Он везёт мне красный тандем.</p></div>
+          <div class="lx-msg lx-msg--me" data-line="11" data-who="1"><span class="lx-msg__ava" aria-hidden="true" data-ui>S</span><span class="lx-msg__who" lang="de">Stella</span><p class="lx-msg__tr" lang="de" data-say="Einen Mann mit einem Tandem! Warum sagst du das nicht gleich?">Einen Mann mit einem Tandem! Warum sagst du das nicht gleich?</p><p class="lx-msg__ru">Мужчина с тандемом! Почему сразу не сказать?</p></div>
+          <div class="lx-msg" data-line="12" data-who="0"><span class="lx-msg__ava" aria-hidden="true" data-ui>F</span><span class="lx-msg__who" lang="de">Ferhat</span><p class="lx-msg__tr" lang="de" data-say="Du hast nach dem Aussehen gefragt.">Du hast nach dem Aussehen gefragt.</p><p class="lx-msg__ru">Ты спросила про внешность.</p></div>
+        </div>
+        <div class="lx-chat__ctrl" data-ui><button type="button" class="lx-btn" data-next>Следующая реплика</button><button type="button" class="lx-btn lx-btn--ghost" data-all>Показать всё</button><label class="lx-switch"><input type="checkbox" data-ru checked> Перевод</label></div>
+      </div>
+      <div class="lx-foot" data-ui><button type="button" class="lx-btn lx-foot__next" data-tab-go="uebung">Дальше: практика</button></div>
+  </section>
 
-<footer>Wortschatz · Aussehen &amp; Mode · B1–C1</footer>
-</div>
+  <section data-section="uebung" data-words="1" id="p-uebung" class="lx-panel" role="tabpanel" aria-labelledby="t-uebung">
+      <div class="lx-ph">
+        <h2>Практика</h2>
+        <p class="lx-kicker"><span class="lx-kicker__ico"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M17.596 12.768a2 2 0 1 0 2.829-2.829l-1.768-1.767a2 2 0 0 0 2.828-2.829l-2.828-2.828a2 2 0 0 0-2.829 2.828l-1.767-1.768a2 2 0 1 0-2.829 2.829z" /> <path d="m2.5 21.5 1.4-1.4" /> <path d="m20.1 3.9 1.4-1.4" /> <path d="M5.343 21.485a2 2 0 1 0 2.829-2.828l1.767 1.768a2 2 0 1 0 2.829-2.829l-6.364-6.364a2 2 0 1 0-2.829 2.829l1.768 1.767a2 2 0 0 0-2.828 2.829z" /> <path d="m9.6 14.4 4.8-4.8" /> </svg></span><span lang="de">Übung</span></p>
+        <ol class="lx-steps" data-ui><li data-step="l-202.ex1">Послушай</li><li data-step="l-202.ex2">Соедини</li><li data-step="l-202.ex3">Вставь слово</li></ol>
+      </div>
+      <a-exercise ref="l-202.ex1"></a-exercise>
+      <a-exercise ref="l-202.ex2"></a-exercise>
+      <a-exercise ref="l-202.ex3"></a-exercise>
+      <div class="lx-foot" data-ui><button type="button" class="lx-btn lx-foot__next" data-tab-go="quest">Дальше: квест</button></div>
+  </section>
 
-<script>
-const vocab=[
-{lvl:1,ic:'person',art:'das',w:'Aussehen',tr:'Аусзеен',ru:'внешность',ex:'Sein Aussehen ist ihm sehr wichtig.'},
-{lvl:1,ic:'star',art:'',w:'schön',tr:'шён',ru:'красивый',ex:'Sie hat ein schönes Lächeln.'},
-{lvl:1,ic:'spark',art:'',w:'hübsch',tr:'хюпш',ru:'симпатичный',ex:'Das ist ein hübsches Mädchen.'},
-{lvl:1,ic:'person',art:'',w:'groß',tr:'грос',ru:'высокий, большой',ex:'Mein Bruder ist sehr groß.'},
-{lvl:1,ic:'person',art:'',w:'klein',tr:'кляйн',ru:'маленький, невысокий',ex:'Sie ist eher klein.'},
-{lvl:1,ic:'person',art:'',w:'schlank',tr:'шланк',ru:'стройный',ex:'Er ist groß und schlank.'},
-{lvl:1,ic:'person',art:'',w:'dick',tr:'дик',ru:'полный, толстый',ex:'Der Mantel macht mich dick.'},
-{lvl:1,ic:'person',art:'',w:'jung',tr:'юнг',ru:'молодой',ex:'Sie sieht sehr jung aus.'},
-{lvl:1,ic:'person',art:'',w:'alt',tr:'альт',ru:'старый',ex:'Mein Opa ist 80 Jahre alt.'},
-{lvl:1,ic:'hair',art:'die',w:'Haare',tr:'хАаре',ru:'волосы (мн.)',ex:'Sie hat lange blonde Haare.'},
-{lvl:1,ic:'tee',art:'die',w:'Kleidung',tr:'клАйдунг',ru:'одежда',ex:'Bequeme Kleidung ist mir wichtig.'},
-{lvl:1,ic:'tee',art:'das',w:'Hemd',tr:'хэмт',ru:'рубашка',ex:'Er trägt ein weißes Hemd.'},
-{lvl:1,ic:'pants',art:'die',w:'Hose',tr:'хОзе',ru:'брюки',ex:'Die Hose ist zu eng.'},
-{lvl:1,ic:'dress',art:'das',w:'Kleid',tr:'кляйт',ru:'платье',ex:'Das rote Kleid steht dir gut.'},
-{lvl:1,ic:'shoe',art:'die',w:'Schuhe',tr:'шУе',ru:'обувь (мн.)',ex:'Diese Schuhe sind sehr bequem.'},
-{lvl:1,ic:'jacket',art:'die',w:'Jacke',tr:'Якке',ru:'куртка',ex:'Zieh eine warme Jacke an.'},
-{lvl:1,ic:'tee',art:'',w:'tragen',tr:'трАген',ru:'носить',ex:'Im Sommer trage ich gern T-Shirts.'},
-{lvl:1,ic:'spark',art:'die',w:'Mode',tr:'мОде',ru:'мода',ex:'Sie interessiert sich für Mode.'},
-{lvl:2,ic:'person',art:'die',w:'Figur',tr:'фигУр',ru:'фигура',ex:'Sport hilft, die Figur zu halten.'},
-{lvl:2,ic:'star',art:'',w:'attraktiv',tr:'атрактИф',ru:'привлекательный',ex:'Er findet sie sehr attraktiv.'},
-{lvl:2,ic:'mirror',art:'',w:'gepflegt',tr:'гепфлЕгт',ru:'ухоженный',ex:'Sie wirkt immer gepflegt.'},
-{lvl:2,ic:'hair',art:'',w:'lockig',tr:'лОких',ru:'кудрявый',ex:'Als Kind hatte ich lockige Haare.'},
-{lvl:2,ic:'hair',art:'',w:'glatt',tr:'глат',ru:'прямой (о волосах)',ex:'Sie hat lange glatte Haare.'},
-{lvl:2,ic:'tag',art:'der',w:'Stil',tr:'штиль',ru:'стиль',ex:'Sie hat einen eigenen Stil.'},
-{lvl:2,ic:'spark',art:'',w:'modisch',tr:'мОдиш',ru:'модный',ex:'Diese Jacke ist sehr modisch.'},
-{lvl:2,ic:'tag',art:'',w:'altmodisch',tr:'Альтмодиш',ru:'старомодный',ex:'Der Hut sieht etwas altmodisch aus.'},
-{lvl:2,ic:'crown',art:'',w:'elegant',tr:'элегАнт',ru:'элегантный',ex:'Sie war elegant gekleidet.'},
-{lvl:2,ic:'tee',art:'',w:'lässig',tr:'лЭссих',ru:'непринуждённый, casual',ex:'Im Alltag mag ich es lässig.'},
-{lvl:2,ic:'tag',art:'die',w:'Marke',tr:'мАрке',ru:'бренд, марка',ex:'Die Marke ist mir nicht wichtig.'},
-{lvl:2,ic:'bag',art:'das',w:'Outfit',tr:'Аутфит',ru:'наряд, образ',ex:'Dein Outfit sieht toll aus.'},
-{lvl:2,ic:'hanger',art:'',w:'anprobieren',tr:'Анпробирен',ru:'примерять',ex:'Darf ich das mal anprobieren?'},
-{lvl:2,ic:'shoe',art:'',w:'passen',tr:'пАссен',ru:'подходить (по размеру)',ex:'Die Hose passt mir perfekt.'},
-{lvl:2,ic:'ring',art:'das',w:'Accessoire',tr:'аксесуАр',ru:'аксессуар',ex:'Ein Schal ist ein schönes Accessoire.'},
-{lvl:3,ic:'person',art:'die',w:'Erscheinung',tr:'эршАйнунг',ru:'облик, внешний вид',ex:'Sie ist eine elegante Erscheinung.'},
-{lvl:3,ic:'spark',art:'',w:'auffällig',tr:'Ауффэллих',ru:'броский, заметный',ex:'Die Farbe ist sehr auffällig.'},
-{lvl:3,ic:'mirror',art:'',w:'dezent',tr:'децЭнт',ru:'сдержанный, неброский',ex:'Sie schminkt sich nur dezent.'},
-{lvl:3,ic:'crown',art:'',w:'zeitlos',tr:'цАйтлос',ru:'вне времени, классический',ex:'Ein schwarzer Mantel ist zeitlos.'},
-{lvl:3,ic:'scissors',art:'der',w:'Schnitt',tr:'шнит',ru:'крой',ex:'Der Schnitt des Mantels ist modern.'},
-{lvl:3,ic:'person',art:'das',w:'Erscheinungsbild',tr:'эршАйнунгсбильт',ru:'внешний облик, имидж',ex:'Ein gepflegtes Erscheinungsbild wirkt professionell.'},
-{lvl:3,ic:'crown',art:'die',w:'Schönheitsideale',tr:'шЁнхайтсидэале',ru:'идеалы красоты (мн.)',ex:'Schönheitsideale ändern sich ständig.'}
-];
-const phrases=[
-{de:'gut aussehen',tr:'гут Аусзеен',ru:'хорошо выглядеть'},
-{de:'Wert auf sein Äußeres legen',tr:'верт ауф зайн Ойсерес лЕген',ru:'придавать значение внешности'},
-{de:'sich schick machen',tr:'зих шик мАхен',ru:'принарядиться'},
-{de:'in Mode sein',tr:'ин мОде зайн',ru:'быть в моде'},
-{de:'aus der Mode kommen',tr:'аус дэр мОде кОммен',ru:'выходить из моды'},
-{de:'gut sitzen',tr:'гут зИтцен',ru:'хорошо сидеть (об одежде)'},
-{de:'etwas anprobieren',tr:'Этвас Анпробирен',ru:'что-то примерять'},
-{de:'einen guten Geschmack haben',tr:'Айнен гУтен гешмАк хАбен',ru:'иметь хороший вкус'},
-{de:'sich wohl in seiner Haut fühlen',tr:'зих воль ин зАйнер хаут фЮлен',ru:'комфортно чувствовать себя в своей коже'},
-{de:'mit der Mode gehen',tr:'мит дэр мОде гЕен',ru:'идти в ногу с модой'},
-{de:'modebewusst sein',tr:'мОдебэвуст зайн',ru:'следить за модой'},
-{de:'einen bleibenden Eindruck hinterlassen',tr:'Айнен блАйбенден Айндрук хинтерлАссен',ru:'оставить неизгладимое впечатление'},
-{de:'wie aus dem Ei gepellt',tr:'ви аус дэм ай гепЭльт',ru:'одет с иголочки'},
-{de:'auf den ersten Blick',tr:'ауф дэн Эрстен блик',ru:'на первый взгляд'},
-{de:'Kleider machen Leute',tr:'клАйдер мАхен лОйте',ru:'встречают по одёжке'},
-{de:'sich zurechtmachen',tr:'зих цурЭхтмахен',ru:'приводить себя в порядок'},
-{de:'nichts anzuziehen haben',tr:'нихтс Анцуциэн хАбен',ru:'нечего надеть'},
-{de:'im Trend liegen',tr:'им трэнд лИген',ru:'быть в тренде'},
-{de:'sich (nicht) verkleiden',tr:'зих нихт фэрклАйден',ru:'(не) наряжаться, переодеваться'},
-{de:'großen Wert auf Kleidung legen',tr:'грОсен верт ауф клАйдунг лЕген',ru:'придавать большое значение одежде'}
-];
-const quiz=[
-{q:'“Хорошо сидит” об одежде:',o:['gut passen / sitzen','altmodisch sein','dezent sein'],a:0,ex:'Die Hose passt gut. Die Hose sitzt gut. И то и другое: брюки хорошо сидят.'},
-{q:'Что значит „zeitlos“?',o:['старомодный','вне времени, классический','броский'],a:1,ex:'zeitlos = вне времени: Ein schwarzer Mantel ist zeitlos.'},
-{q:'Артикль слова „Stil“:',o:['der','die','das'],a:0,ex:'der Stil, мужской род: Sie hat einen eigenen Stil.'},
-{q:'Противоположность „auffällig“:',o:['modisch','lässig','dezent'],a:2,ex:'auffällig = броский, dezent = сдержанный, неброский.'},
-{q:'„Die Hose passt mir.“ О чём речь?',o:['о цвете','о размере','о цене'],a:1,ex:'passen + Dativ = подходить по размеру. А если вещь к лицу, говорят stehen: Das rote Kleid steht dir gut.'},
-{q:'„Wie aus dem Ei gepellt“ говорят о человеке, который …',o:['только что проснулся','одет не по погоде','одет с иголочки'],a:2,ex:'wie aus dem Ei gepellt = безупречно одет, с иголочки. Дословно: как очищенное яйцо.'}
-];
-const LV=['','Grundwortschatz','Aufbauwortschatz','Oberstufe'],LN=['','B1','B2','C1'];
-const vc=document.getElementById('vocab');let cur=0;
-vocab.forEach(v=>{if(v.lvl!==cur){cur=v.lvl;const h=document.createElement('div');h.className='lvl l'+cur;h.innerHTML='<span>'+LN[cur]+'</span><i>'+LV[cur]+'</i>';vc.appendChild(h);}
-const a=v.art?'<span class="art '+v.art+'">'+v.art+'</span> ':'';
-const d=document.createElement('div');d.className='w l'+v.lvl;d.innerHTML='<div class="ic"><svg aria-hidden="true"><use href="#ic-'+v.ic+'"/></svg></div><div class="b"><div class="t">'+a+v.w+'</div><div class="tr">['+v.tr+']</div><div class="ru">'+v.ru+'</div><div class="ex">'+v.ex+'</div></div>';vc.appendChild(d);});
-const pc=document.getElementById('phr');phrases.forEach((p,i)=>{const d=document.createElement('div');d.className='p';d.innerHTML='<div class="no">'+(i+1)+'</div><div><div class="de">'+p.de+'</div><div class="tr">['+p.tr+']</div><div class="ru">'+p.ru+'</div></div>';pc.appendChild(d);});
-let qi=0,sc=0,ans=false;const qt=document.getElementById('qt'),qo=document.getElementById('qo'),qe=document.getElementById('qe'),qbar=document.getElementById('qbar'),qs=document.getElementById('qs'),qn=document.getElementById('qn'),qbody=document.getElementById('qbody');
-function rq(){ans=false;qn.disabled=true;qe.className='exp';const it=quiz[qi];qt.textContent=(qi+1)+'. '+it.q;qo.innerHTML='';qbar.style.width=(qi/quiz.length*100)+'%';it.o.forEach((o,i)=>{const b=document.createElement('button');b.className='opt';b.textContent=o;b.onclick=()=>pick(i,b,it);qo.appendChild(b);});}
-function pick(i,b,it){if(ans)return;ans=true;[...qo.children].forEach((x,j)=>{x.disabled=true;if(j===it.a)x.classList.add('ok');});if(i!==it.a)b.classList.add('no');if(i===it.a)sc++;qs.textContent=sc+' / '+quiz.length;qe.textContent=it.ex;qe.className='exp show';qn.disabled=false;}
-qn.onclick=()=>{if(qi<quiz.length-1){qi++;rq();}else{qbar.style.width='100%';const p=Math.round(sc/quiz.length*100);qbody.innerHTML='<div class="qr"><div class="big">'+sc+' / '+quiz.length+'</div><p>'+(p>=80?'Ausgezeichnet!':p>=50?'Gut gemacht!':'Weiter üben!')+' ('+p+'%)</p></div>';qn.textContent='Neu';qn.onclick=()=>location.reload();}};
-rq();
+  <section data-section="quest" data-words="13" id="p-quest" class="lx-panel" role="tabpanel" aria-labelledby="t-quest">
+      <div class="lx-ph">
+        <h2>Рубашка для школьного фото</h2>
+        <p class="lx-kicker"><span class="lx-kicker__ico"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <line x1="6" x2="10" y1="11" y2="11" /> <line x1="8" x2="8" y1="9" y2="13" /> <line x1="15" x2="15.01" y1="12" y2="12" /> <line x1="18" x2="18.01" y1="10" y2="10" /> <path d="M17.32 5H6.68a4 4 0 0 0-3.978 3.59c-.006.052-.01.101-.017.152C2.604 9.416 2 14.456 2 16a3 3 0 0 0 3 3c1 0 1.5-.5 2-1l1.414-1.414A2 2 0 0 1 9.828 16h4.344a2 2 0 0 1 1.414.586L17 18c.5.5 1 1 2 1a3 3 0 0 0 3-3c0-1.545-.604-6.584-.685-7.258-.007-.05-.011-.1-.017-.151A4 4 0 0 0 17.32 5z" /> </svg></span><span lang="de">Quest</span></p>
+        <p class="lx-hint">Переписка с персонажем. Выбирай реплики: если ошибёшься, будет подсказка.</p>
+      </div>
+      <a-exercise ref="l-202.ex4" data-sim></a-exercise>
+      <div class="lx-foot" data-ui><button type="button" class="lx-btn lx-foot__next" data-tab-go="test">Дальше: тест</button></div>
+  </section>
+
+  <section data-section="test" data-words="11" id="p-test" class="lx-panel" role="tabpanel" aria-labelledby="t-test">
+      <div class="lx-ph">
+        <h2>Тест</h2>
+        <p class="lx-kicker"><span class="lx-kicker__ico"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M21.801 10A10 10 0 1 1 17 3.335" /> <path d="m9 11 3 3L22 4" /> </svg></span><span lang="de">Test</span></p>
+        <p>Вопросы по словам и фразам урока. Нужно 80%, чтобы урок засчитался.</p>
+      </div>
+      <a-quiz ref="l-202.check1"></a-quiz>
+      <div class="lx-res" data-ui hidden></div>
+      <div class="lx-foot" data-ui><button type="button" class="lx-btn lx-foot__next" data-tab-go="merkzettel">Дальше: итог</button></div>
+  </section>
+
+  <section data-section="merkzettel" data-words="46" id="p-merkzettel" class="lx-panel" role="tabpanel" aria-labelledby="t-merkzettel">
+      <div class="lx-ph">
+        <h2>Итог урока</h2>
+        <p class="lx-kicker"><span class="lx-kicker__ico"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M13.4 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-7.4" /> <path d="M2 6h4" /> <path d="M2 10h4" /> <path d="M2 14h4" /> <path d="M2 18h4" /> <path d="M21.378 5.626a1 1 0 1 0-3.004-3.004l-5.01 5.012a2 2 0 0 0-.506.854l-.837 2.87a.5.5 0 0 0 .62.62l2.87-.837a2 2 0 0 0 .854-.506z" /> </svg></span><span lang="de">Merkzettel</span></p>
+        <div class="lx-cheat__ctrl" data-ui><label class="lx-switch"><input type="checkbox" data-hide-ru> Скрыть перевод</label></div>
+      </div>
+      <table class="lx-table"><tbody>
+        <tr><td lang="de" data-say="das Aussehen"><i class="lx-art lx-art--das">das</i> Aussehen<small data-ui><span>только ед. ч.</span></small></td><td>внешность</td></tr>
+        <tr><td lang="de" data-say="die Frisur"><i class="lx-art lx-art--die">die</i> Frisur<small data-ui><span>мн. ч.</span> die Frisuren</small></td><td>причёска</td></tr>
+        <tr><td lang="de" data-say="die Locke"><i class="lx-art lx-art--die">die</i> Locke<small data-ui><span>мн. ч.</span> die Locken</small></td><td>кудряшка, локон</td></tr>
+        <tr><td lang="de" data-say="der Bart"><i class="lx-art lx-art--der">der</i> Bart<small data-ui><span>мн. ч.</span> die Bärte</small></td><td>борода</td></tr>
+        <tr><td lang="de" data-say="die Falte"><i class="lx-art lx-art--die">die</i> Falte<small data-ui><span>мн. ч.</span> die Falten</small></td><td>морщина, складка</td></tr>
+        <tr><td lang="de" data-say="schlank">schlank<small data-ui>schlanker, am schlanksten</small></td><td>стройный</td></tr>
+        <tr><td lang="de" data-say="gepflegt">gepflegt<small data-ui>gepflegter, am gepflegtesten</small></td><td>ухоженный</td></tr>
+        <tr><td lang="de" data-say="ähnlich sehen">ähnlich sehen<small data-ui>er sieht ähnlich, hat ähnlich gesehen</small></td><td>быть похожим</td></tr>
+        <tr><td lang="de" data-say="der Ärmel"><i class="lx-art lx-art--der">der</i> Ärmel<small data-ui><span>мн. ч.</span> die Ärmel</small></td><td>рукав</td></tr>
+        <tr><td lang="de" data-say="der Stoff"><i class="lx-art lx-art--der">der</i> Stoff<small data-ui><span>мн. ч.</span> die Stoffe</small></td><td>ткань</td></tr>
+        <tr><td lang="de" data-say="die Baumwolle"><i class="lx-art lx-art--die">die</i> Baumwolle<small data-ui><span>только ед. ч.</span></small></td><td>хлопок</td></tr>
+        <tr><td lang="de" data-say="das Leder"><i class="lx-art lx-art--das">das</i> Leder<small data-ui><span>только ед. ч.</span></small></td><td>кожа (материал)</td></tr>
+        <tr><td lang="de" data-say="das Muster"><i class="lx-art lx-art--das">das</i> Muster<small data-ui><span>мн. ч.</span> die Muster</small></td><td>узор</td></tr>
+        <tr><td lang="de" data-say="gestreift">gestreift</td><td>в полоску</td></tr>
+        <tr><td lang="de" data-say="kariert">kariert</td><td>в клетку</td></tr>
+        <tr><td lang="de" data-say="die Größe"><i class="lx-art lx-art--die">die</i> Größe<small data-ui><span>мн. ч.</span> die Größen</small></td><td>размер, рост</td></tr>
+        <tr><td lang="de" data-say="weit">weit<small data-ui>weiter, am weitesten</small></td><td>широкий, свободный</td></tr>
+        <tr><td lang="de" data-say="eng">eng<small data-ui>enger, am engsten</small></td><td>узкий, тесный</td></tr>
+        <tr><td lang="de" data-say="anprobieren">anprobieren<small data-ui>er probiert an, hat anprobiert</small></td><td>примерить</td></tr>
+        <tr><td lang="de" data-say="passen">passen<small data-ui>er passt, hat gepasst</small></td><td>подходить по размеру</td></tr>
+        <tr><td lang="de" data-say="stehen">stehen<small data-ui>er steht, hat gestanden</small></td><td>идти, быть к лицу</td></tr>
+        <tr><td lang="de" data-say="gefallen">gefallen<small data-ui>er gefällt, hat gefallen</small></td><td>нравиться</td></tr>
+        <tr><td lang="de" data-say="umtauschen">umtauschen<small data-ui>er tauscht um, hat umgetauscht</small></td><td>обменять</td></tr>
+        <tr><td lang="de" data-say="der Geschmack"><i class="lx-art lx-art--der">der</i> Geschmack<small data-ui><span>только ед. ч.</span></small></td><td>вкус</td></tr>
+        <tr><td lang="de" data-say="der Schmuck"><i class="lx-art lx-art--der">der</i> Schmuck<small data-ui><span>только ед. ч.</span></small></td><td>украшения</td></tr>
+        <tr><td lang="de" data-say="auffällig">auffällig<small data-ui>auffälliger, am auffälligsten</small></td><td>броский, заметный</td></tr>
+        <tr><td lang="de" data-say="schlicht">schlicht<small data-ui>schlichter, am schlichtesten</small></td><td>простой, неброский</td></tr>
+        <tr><td lang="de" data-say="altmodisch">altmodisch<small data-ui>altmodischer, am altmodischsten</small></td><td>старомодный</td></tr>
+      </tbody></table>
+      
+      
+  </section>
+</main>
+
+<template data-achievement data-title="+28 слов в копилке" data-kicker="Урок пройден" data-text="Внешность и мода. Эти слова теперь твои.">
+  <svg class="lx-stamp" viewBox="0 0 160 160" aria-hidden="true">
+    <defs><path id="lx-ring" d="M80 80m-57 0a57 57 0 1 1 114 0a57 57 0 1 1-114 0"/></defs>
+    <circle cx="80" cy="80" r="74" fill="var(--lx-paper)" stroke="var(--lx-accent)" stroke-width="5"/>
+    <circle cx="80" cy="80" r="45" fill="none" stroke="var(--lx-accent)" stroke-width="1.5" stroke-dasharray="3 4"/>
+    <text font-size="14" font-weight="800" fill="var(--lx-accent)"><textPath href="#lx-ring" textLength="352" lengthAdjust="spacing">Köln · B1 · Köln · B1 · Köln · B1 · </textPath></text>
+    <text class="lx-stamp__n" x="80" y="88" text-anchor="middle" font-size="34" font-weight="900" fill="var(--lx-accent)">+28</text>
+    <text x="80" y="107" text-anchor="middle" font-size="13" font-weight="800" fill="var(--lx-ink)">Wörter</text>
+  </svg>
+</template>
+
+<script src="../kit/v1/gsap.min.js"></script>
+<script type="module" src="../kit/v1/kit.js"></script>
+<script src="../kit/v1/tracker.js" defer></script>
+<script src="../kit/v1/lexicon.js" defer></script>
+<script type="module">
+/* l-202: dresses on the rail, fitting room for passen, stehen, gefallen, a needle that sews on adjective endings, one dress in two photos */
+(function () {
+  const $ = (s, r = document) => r.querySelector(s);
+  const $$ = (s, r = document) => [...r.querySelectorAll(s)];
+  const gsap = window.gsap;
+  const calm = matchMedia('(prefers-reduced-motion: reduce)').matches || !gsap;
+  const el = (tag, cls, html) => { const e = document.createElement(tag); if (cls) e.className = cls; if (html) e.innerHTML = html; return e; };
+  const btn = (cls, html, de) => { const b = el('button', cls, html); b.type = 'button'; if (de) b.lang = 'de'; return b; };
+  const say = (t) => window.LessonKit?.speak(t);
+  const seen = (e, fn, at = 0.45) => new IntersectionObserver((es, o) => { if (es[0].isIntersecting) { o.disconnect(); fn(); } }, { threshold: at }).observe(e);
+  const press = (list, i) => list.forEach((b, k) => b.setAttribute('aria-pressed', String(k === i)));
+  const onOpen = (k, fn) => {
+    const p = $(`#p-${k}`); if (!p) return;
+    let was = false;
+    const look = () => { const on = p.classList.contains('is-active'); if (on && !was) fn(); was = on; };
+    new MutationObserver(look).observe(p, { attributes: true, attributeFilter: ['class'] });
+    look();
+  };
+  /* a short word never stays alone at the end of a line */
+  const nb = (r) => { const w = document.createTreeWalker(r, NodeFilter.SHOW_TEXT); while (w.nextNode()) { const n = w.currentNode; if (/[\u0400-\u04ff]/.test(n.data)) n.data = n.data.replace(/(^|[\s\u00a0“(])([\u0400-\u04ff]{1,2}) /g, '$1$2\u00a0').replace(/(^|[\s\u00a0“(])([\u0400-\u04ff]{1,2}) /g, '$1$2\u00a0'); } return r; };
+  /* picture of a word: column and row in the sprite */
+  const sprite = (cols) => {
+    const at = {};
+    const set = (e, i) => { if (!e || !(i >= 0)) return; e.style.setProperty('--x', i % cols); e.style.setProperty('--y', Math.floor(i / cols)); };
+    $$('.lx-card').forEach((c, i) => { at[c.dataset.word] = i; set($('.lx-ico', c), i); });
+    $$('.lx-table td[data-say]').forEach((d) => set(d, at[d.dataset.say]));
+    return set;
+  };
+  const mean = (w) => $(`.lx-card[data-word="${w}"] .lx-card__ru`)?.textContent || '';
+  sprite(7);
+  /* titles of the parent site: the last word is bold italic */
+  const two = (h) => { const t = h.textContent.trim(); const m = t.match(/^(.*?)[\s\u00a0]+((?:und |and |& )?\S+)$/); h.textContent = ''; if (!m) { h.append(el('em', '', t)); return; } const a = el('span'); a.textContent = m[1] + ' '; const b = el('em'); b.textContent = m[2]; h.append(a, b); };
+  $$('h1, .lx-panel h2').forEach(two);
+
+  /* ---------- first screen ---------- */
+  const hero = $('.lx-hero');
+  hero.append(Object.assign(el('i', 'mo-palm'), { ariaHidden: 'true' }));
+  const go = btn('mo-go', 'Anprobieren', true); go.dataset.ui = ''; go.addEventListener('click', () => $('.lx-tab')?.click()); $('.lx-scene', hero).after(go);
+  const rack = $('.mo-rack'); const tag = $('.mo-tag'); const ds = $$('.mo-d');
+  const LOOK = [['schlicht', 25, 47], ['kariert', 47, 56], ['gestreift', 60, 42]];
+  const label = (i) => { tag.innerHTML = `<b>${LOOK[i][0]}</b><span></span>`; $('span', tag).textContent = mean(LOOK[i][0]); $('span', tag).lang = document.documentElement.lang; tag.style.left = `${LOOK[i][1]}%`; tag.style.top = `${LOOK[i][2]}%`; };
+  const pick = (i, loud) => {
+    label(i);
+    if (loud) say(LOOK[i][0]);
+    if (calm) return;
+    gsap.fromTo(tag, { rotation: 26, scale: 0.3, opacity: 0 }, { rotation: -4, scale: 1, opacity: 1, duration: 0.7, ease: 'elastic.out(1, .55)', transformOrigin: '0 50%' });
+    if (loud) gsap.timeline().to(ds[i].parentNode, { y: '-=12', duration: 0.18, ease: 'power2.out' }).to(ds[i].parentNode, { y: '+=12', duration: 0.7, ease: 'bounce.out' });
+  };
+  ds.forEach((d, i) => d.addEventListener('click', () => pick(i, true)));
+  label(2);
+  new IntersectionObserver(([e]) => hero.classList.toggle('mo-still', !e.isIntersecting)).observe(rack);
+  if (!calm) {
+    gsap.timeline({ defaults: { ease: 'power3.out' } })
+      .from('h1 > *', { y: 34, opacity: 0, duration: 0.7, stagger: 0.12 }, 0)
+      .from(ds.map((d) => d.parentNode), { x: '+=420', duration: 1, stagger: 0.12, ease: 'back.out(1.1)' }, 0.1)
+      .from('.mo-palm', { rotation: -24, x: -80, duration: 1.2 }, 0)
+      .from('.mo-bub', { scale: 0, transformOrigin: '20% 100%', duration: 0.5, ease: 'back.out(2)' }, 0.8)
+      .call(() => pick(2), [], 1);
+    gsap.set(tag, { opacity: 0 });
+  } else tag.style.rotate = '-4deg';
+
+  /* ---------- fitting room ---------- */
+  const DR = 'M137 116h14q9 14 18 0h14l7 48q26 44 32 84-62 16-124 0 6-40 32-84z';
+  const face = (sick) => `<path d="M136 92c-14-62 62-62 48 0z" fill="#7A4A32"/><path d="M152 92h16v26h-16z" fill="#E0A982"/><ellipse cx="160" cy="74" rx="19" ry="23" fill="${sick ? '#DCD9A8' : '#F3C7A6'}"/><path d="M139 72c-2-30 44-30 42 0-6-10-14-13-24-12-8 1-14 4-18 12z" fill="#7A4A32"/><circle cx="153" cy="74" r="2.200" fill="#2B2B2F"/><circle cx="167" cy="74" r="2.200" fill="#2B2B2F"/>`;
+  const cabin = `<svg viewBox="0 0 320 300" aria-hidden="true"><defs><pattern id="mo-pk" width="16" height="16" patternUnits="userSpaceOnUse"><path d="M0 0h8v16H0zM0 0h16v8H0z" fill="#1F2A30" opacity=".22"/><path d="M12 0v16M0 12h16" stroke="#FBE38E" stroke-width="1.500"/></pattern></defs>
+    <path d="M40 22h240v262H40z" fill="#EAF6F9"/><path d="M28 284h264v10H28z" fill="#C7B8A4"/><ellipse cx="160" cy="284" rx="64" ry="7" fill="#CFE4EA"/>
+    <path d="M144 240v40M176 240v40" stroke="#F3C7A6" stroke-width="9" stroke-linecap="round"/><path d="M134 284h16M170 284h16" stroke="#2B2B2F" stroke-width="9" stroke-linecap="round"/>
+    <g class="mo-f"></g><path class="mo-mouth" d="M153 85q7 7 14 0" fill="none" stroke="#2B2B2F" stroke-width="2.400" stroke-linecap="round"/>
+    <g class="mo-dr"><path d="${DR}"/><path class="mo-pat" d="${DR}" fill="none"/><path d="M171 116h12l7 48q26 44 32 84-20 5-40 7 2-90-11-139z" opacity=".13"/><path d="M129 160q31 8 62 0l1 8q-32 9-64 0z" opacity=".2"/></g>
+    <path d="M138 120l-24 40 14 22M182 120l24 40-14 22" fill="none" stroke="#F3C7A6" stroke-width="9" stroke-linecap="round" stroke-linejoin="round" class="mo-arm"/>
+    <g class="mo-bag"><path d="M196 190h38l5 32h-48z"/><path d="M196 190h38l5 32h-48z" fill="none"/><path d="M204 191q0-16 11-16t11 16" fill="none" stroke="#8C7A62" stroke-width="3.500"/></g>
+    <g class="mo-s mo-s--size"><path d="M72 116v132M62 116h20M62 248h20M66 149h12M66 182h12M66 215h12" stroke="#2B2B2F" stroke-width="3.500" stroke-linecap="round" fill="none"/></g>
+    <g class="mo-s mo-s--mirror"><ellipse cx="244" cy="150" rx="32" ry="86" fill="#B5A48D"/><ellipse cx="244" cy="150" rx="26" ry="79" fill="#fff"/><path d="M230 196l26-90M238 212l14-48" stroke="#DCEBF0" stroke-width="7" stroke-linecap="round"/><path class="mo-star" d="M86 74q3-18 0-18 3 18 18 18-15 0-18 18 0-18-18-18 15 0 18-18zM84 148q2-10 0-10 2 10 10 10-8 0-10 10 0-10-10-10 8 0 10-10z" fill="#F0C94E"/></g>
+    <g class="mo-s mo-s--heart"><path class="mo-hl" d="M238 128c-34-22-24-50-7-48 6 0 7 6 7 9z" fill="#EF4F6A"/><path class="mo-hr" d="M238 128c34-22 24-50 7-48-6 0-7 6-7 9z" fill="#CF3452"/></g>
+    <g class="mo-cu"><path class="mo-c mo-c--l" d="M44 24h118q-6 130 0 258H44z" fill="#EF4F6A"/><path class="mo-c mo-c--l" d="M64 24q-4 130 0 258M90 24q4 130-2 258M116 24q-4 130 2 258M142 24q3 130-2 258" stroke="#CF3452" stroke-width="5" fill="none"/><path class="mo-c mo-c--r" d="M276 24H158q6 130 0 258h118z" fill="#EF4F6A"/><path class="mo-c mo-c--r" d="M256 24q4 130 0 258M230 24q-4 130 2 258M204 24q4 130-2 258M178 24q-3 130 2 258" stroke="#CF3452" stroke-width="5" fill="none"/></g>
+    <path d="M30 16h260" stroke="#B5A48D" stroke-width="10" stroke-linecap="round"/></svg>`;
+  const V = [
+    ['passen', 'размер', ['Das Kleid <b>passt</b> <mark>mir</mark>.', 'Платье мне по размеру: не жмёт и не висит. Кому? Dativ, mir.'], ['Das Kleid <b>passt</b> <mark>mir</mark> nicht.', 'Не мой размер: в это платье меня поместится две.']],
+    ['stehen', 'к лицу', ['Das Kleid <b>steht</b> <mark>mir</mark>.', 'Платье мне идёт. Дословно оно мне “стоит”, хотя висит на мне.'], ['Das Kleid <b>steht</b> <mark>mir</mark> nicht.', 'Размер верный, а цвет не мой: лицо в нём зелёное.']],
+    ['gefallen', 'нравится', ['Das Kleid <b>gefällt</b> <mark>mir</mark>.', 'Платье мне нравится. Решает сердце, зеркало молчит.'], ['Das Kleid <b>gefällt</b> <mark>mir</mark> nicht.', 'Мне не нравится, и спорить не о чем.']],
+    ['passen zu', 'сочетается', ['Die Tasche <b>passt zu</b> <mark>dem</mark> Kleid.', 'Сумка подходит к платью. Две вещи дружат через zu и Dativ.'], ['Die Tasche <b>passt</b> nicht <b>zu</b> <mark>dem</mark> Kleid.', 'Красное платье и зелёная клетка спорят. Сумку оставляем в магазине.']],
+  ];
+  const anchor = $('#p-woerter .lx-ph');
+  if (anchor) {
+    const box = el('div', 'mo-box', `<h3 class="mo-h">Один наряд, <em>четыре вопроса</em></h3><p class="mo-p">По-русски всё “подходит”. В немецком размер, цвет и сердце проверяют разные глаголы. Выбери глагол и ответ.</p><div class="mo-cab">${cabin}</div><div class="mo-out" aria-live="polite"></div><div class="mo-yn" lang="de"></div><div class="mo-row"></div>`);
+    box.dataset.ui = '';
+    let v = 0; let ok = 0;
+    const row = $('.mo-row', box); const yn = $('.mo-yn', box); const out = $('.mo-out', box);
+    const dr = $('.mo-dr', box); const cu = [$$('.mo-c--l', box), $$('.mo-c--r', box)];
+    const show = (e, on) => { e.style.display = on ? '' : 'none'; };
+    const draw = () => {
+      const no = ok === 1; const sick = v === 1 && no;
+      $('.mo-f', box).innerHTML = face(sick);
+      $('.mo-mouth', box).setAttribute('d', no ? 'M153 88q7-6 14 0' : 'M152 84q8 8 16 0');
+      dr.setAttribute('fill', sick ? '#B9B23A' : v === 2 ? '#8B6CF0' : v === 3 ? '#EF4F6A' : '#4F7CFF');
+      $('.mo-pat', box).setAttribute('fill', 'none');
+      dr.style.transform = v === 0 && no ? 'scaleX(1.5)' : ''; dr.style.transformOrigin = '160px 116px';
+      show($('.mo-s--size', box), v === 0); show($('.mo-s--mirror', box), v === 1); show($('.mo-star', box), v === 1 && !no); show($('.mo-s--heart', box), v === 2); show($('.mo-bag', box), v === 3);
+      const bag = $('.mo-bag path', box); bag.setAttribute('fill', no ? '#27B98A' : '#FBE38E'); bag.nextElementSibling.setAttribute('fill', no ? 'url(#mo-pk)' : 'none'); bag.style.stroke = no ? '#1B9670' : '#F0C94E'; bag.style.strokeWidth = 2.5; 
+      $('.mo-hl', box).style.transform = no ? 'translate(-7px, 8px) rotate(-9deg)' : ''; $('.mo-hr', box).style.transform = no ? 'translate(6px, -4px) rotate(8deg)' : '';
+      ['.mo-hl', '.mo-hr'].forEach((s) => { $(s, box).style.transformOrigin = '238px 128px'; });
+      const [d, r] = V[v][2 + ok]; out.innerHTML = `<p lang="de">${d}</p><small>${r}</small>`; nb(out);
+      press($$('button', row), v); press($$('button', yn), ok);
+    };
+    const open = 0.13;
+    cu.forEach((h, i) => h.forEach((c) => { if (calm) c.setAttribute('transform', `translate(${i ? 278 : 42} 0) scale(${open} 1) translate(${i ? -278 : -42} 0)`); else gsap.set(c, { scaleX: open, svgOrigin: i ? '278 0' : '42 0' }); }));
+    let tl;
+    const turn = (loud) => {
+      if (calm) { draw(); if (loud) say(V[v][2 + ok][0].replace(/<[^>]+>/g, '')); return; }
+      tl?.kill();
+      tl = gsap.timeline()
+        .to(cu.flat(), { scaleX: 1, duration: 0.28, ease: 'power2.in' })
+        .call(() => { draw(); if (loud) say(V[v][2 + ok][0].replace(/<[^>]+>/g, '')); })
+        .to(cu.flat(), { scaleX: open, duration: 0.6, ease: 'power3.out' }, '+=0.06')
+        .fromTo($$('.mo-s, .mo-bag', box), { opacity: 0 }, { opacity: 1, duration: 0.3 }, '-=0.35');
+      if (v === 1) tl.fromTo($('.mo-star', box), { scale: 0, transformOrigin: '86px 100px' }, { scale: 1, duration: 0.5, ease: 'back.out(2.4)' }, '-=0.2');
+      if (v === 2) tl.fromTo($('.mo-s--heart', box), { scale: 0.5, svgOrigin: '238 104' }, { scale: 1, svgOrigin: '238 104', duration: 0.7, ease: 'elastic.out(1.2, .4)' }, '-=0.3');
+      tl.fromTo($$('mark', out), { y: -14 }, { y: 0, duration: 0.5, ease: 'bounce.out', display: 'inline-block' }, '-=0.5');
+    };
+    V.forEach(([w, r], i) => { const b = btn('', `<span lang="de">${w}</span><small>${r}</small>`); b.addEventListener('click', () => { v = i; turn(true); }); row.append(b); });
+    ['ja', 'nein'].forEach((t, i) => { const b = btn('', t); b.addEventListener('click', () => { ok = i; turn(true); }); yn.append(b); });
+    draw(); anchor.after(nb(box)); if (!calm) seen(box, () => turn(false), 0.4);
+  }
+
+  /* ---------- the needle sews an ending on ---------- */
+  const second = $$('#p-woerter .lx-cards')[1];
+  if (second) {
+    const N = [['Mantel', 'einen', 'en', 'der', 'мужской род в Akkusativ: и артикль, и прилагательное получают -en', 'M70 44h60l16 8 30 98-22 6-14-46v76H60v-76l-14 46-22-6 30-98z', '<path d="M82 44l18 50 18-50" fill="#fff"/><path d="M82 44l18 50-26-22 4-28zM118 44l-18 50 26-22-4-28z" fill="#000" opacity=".22"/><path d="M66 140h18M116 140h18" stroke="#fff" stroke-width="4" stroke-linecap="round"/><circle cx="100" cy="112" r="4" fill="#fff"/><circle cx="100" cy="134" r="4" fill="#fff"/><circle cx="100" cy="156" r="4" fill="#fff"/>'], ['Hemd', 'ein', 'es', 'das', 'средний род: у ein окончания нет, поэтому -es берёт прилагательное', 'M74 46l-18 6-34 36 20 20 16-14v90h84V94l16 14 20-20-34-36-18-6q-26 16-52 0z', '<path d="M74 46l26 22 26-22 6 14-18 18-14-10-14 10-18-18z" fill="#fff"/><path d="M100 72v112" stroke="#fff" stroke-width="3"/><circle cx="100" cy="96" r="3.5" fill="#fff"/><circle cx="100" cy="120" r="3.5" fill="#fff"/><circle cx="100" cy="144" r="3.5" fill="#fff"/><path d="M114 98h18v14l-9 6-9-6z" fill="#000" opacity=".16"/>'], ['Hose', 'eine', 'e', 'die', 'женский род: тихое -e у артикля и у прилагательного', 'M64 44h72l14 142h-38l-12-94-12 94H50z', '<path d="M64 44h72l1.500 13h-75z" fill="#000" opacity=".22"/><path d="M66 62q14 2 16-5M134 62q-14 2-16-5M100 57v24" stroke="#fff" stroke-width="3" stroke-linecap="round" fill="none"/><circle cx="100" cy="50" r="3.500" fill="#fff"/>'], ['Schuhe', '', 'e', 'die', 'множественное число без артикля: остаётся -e', 'M14 104q2-32 10-42 16 8 32 2 12 22 38 28 12 4 12 16zM84 164q2-32 10-42 16 8 32 2 12 22 38 28 12 4 12 16z', '<path d="M12 100h96v10q0 4-5 4H17q-5 0-5-5zM82 160h96v10q0 4-5 4H87q-5 0-5-5z" fill="#fff"/><path d="M52 78l12-7M60 86l12-7M122 138l12-7M130 146l12-7" stroke="#fff" stroke-width="4" stroke-linecap="round"/>']];
+    const A = [['weit', '#25ABC0', ''], ['schlicht', '#8D9195', ''], ['gestreift', '#4F7CFF', 'url(#mo-s2)'], ['kariert', '#EF4F6A', 'url(#mo-k2)']];
+    const box = el('div', 'mo-box mo-sew', `<h3 class="mo-h">Пришей <em>окончание</em></h3><p class="mo-p">Прилагательное перед вещью ходит с хвостиком. Какой он, решает род вещи. Одень меня: выбери вещь и фасон.</p><div class="mo-wear"><svg viewBox="-12 0 224 196" aria-hidden="true"><defs><pattern id="mo-s2" width="16" height="16" patternUnits="userSpaceOnUse"><path d="M0 0h16v8H0z" fill="#fff" opacity=".9"/></pattern><pattern id="mo-k2" width="20" height="20" patternUnits="userSpaceOnUse"><path d="M0 0h10v20H0zM0 0h20v10H0z" fill="#1F2A30" opacity=".22"/><path d="M15 0v20M0 15h20" stroke="#FBE38E" stroke-width="2"/></pattern></defs><path d="M100 4c8 0 11 5 11 10s-4 9-11 11v7M100 32L58 48h84z" fill="none" stroke="#9C9186" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" class="mo-hk"/><g class="mo-it"><path/><path class="mo-pp"/><g class="mo-sh"></g></g></svg></div><p class="mo-line" lang="de"></p><p class="mo-ru" aria-live="polite"></p><div class="mo-row" lang="de"></div><div class="mo-row" lang="de"></div>`);
+    box.dataset.ui = ''; let n = 0; let a = 0; const [r1, r2] = $$('.mo-row', box); const line = $('.mo-line', box);
+    const text = () => `Ich trage ${N[n][1] ? N[n][1] + ' ' : ''}${A[a][0]}${N[n][2]} ${N[n][0]}.`;
+    const put = (loud) => {
+      const [w, e, end, art, ru, d, more] = N[n];
+      line.innerHTML = `Ich trage ${e ? `${e} ` : ''}<span style="white-space:nowrap">${A[a][0]}<i>${end}<svg viewBox="0 0 40 4" preserveAspectRatio="none" aria-hidden="true"><path d="M0 2h40" stroke="#B02A4A" stroke-width="3" stroke-dasharray="6 4" vector-effect="non-scaling-stroke"/></svg></i></span> ${w}.`;
+      $('.mo-ru', box).innerHTML = `<b lang="de">${art} ${w}</b>: ${ru}.`; nb($('.mo-ru', box));
+      const [p1, p2] = $$('.mo-it > path', box); [p1, p2].forEach((p) => p.setAttribute('d', d)); p1.setAttribute('fill', A[a][1]); p2.setAttribute('fill', A[a][2] || 'none'); $('.mo-sh', box).innerHTML = more;
+      $('.mo-hk', box).style.display = n === 3 ? 'none' : ''; $('.mo-it', box).style.transform = a === 0 && n < 3 ? 'scaleX(1.16)' : ''; $('.mo-it', box).style.transformOrigin = '100px 40px';
+      press($$('button', r1), n); press($$('button', r2), a);
+      if (loud) say(text());
+      if (calm || !loud) return;
+      const i = $('i', line);
+      const nd = el('span', 'mo-needle', '<svg viewBox="0 0 40 40" style="position:static;width:100%;height:100%"><path d="M4 36L32 8" stroke="#62696E" stroke-width="3.500" stroke-linecap="round"/><circle cx="33" cy="7" r="4" fill="none" stroke="#62696E" stroke-width="2.500"/></svg>'); i.append(nd);
+      gsap.timeline().fromTo('.mo-it', { y: -26, opacity: 0 }, { y: 0, opacity: 1, duration: 0.45, ease: 'back.out(1.6)', overwrite: true }, 0).from(i, { y: 34, rotation: 14, opacity: 0, duration: 0.45, ease: 'back.out(1.7)' }, 0.1)
+        .from($('path', i), { scaleX: 0, transformOrigin: '0 50%', duration: 0.7, ease: 'none' }, 0.5).fromTo(nd, { x: -i.offsetWidth }, { x: -6, duration: 0.7, ease: 'none' }, 0.5).fromTo(nd, { y: 4 }, { y: -8, duration: 0.09, repeat: 7, yoyo: true, ease: 'sine.inOut' }, 0.5).to(nd, { x: 26, y: -26, opacity: 0, duration: 0.35 }, 1.25).call(() => nd.remove());
+    };
+    N.forEach(([w], i) => { const b = btn('', w); b.addEventListener('click', () => { n = i; put(true); }); r1.append(b); });
+    A.forEach(([w], i) => { const b = btn('', w); b.addEventListener('click', () => { a = i; put(true); }); r2.append(b); });
+    put(false); second.after(nb(box));
+  }
+
+  /* ---------- a card touched on the rail sways ---------- */
+  if (!calm) $$('.lx-card').forEach((c) => c.addEventListener('pointerenter', () => { c.classList.remove('mo-sway'); void c.offsetWidth; c.classList.add('mo-sway'); }));
+
+  /* ---------- story: the same dress twice ---------- */
+  const p4 = $$('.lx-story p')[3];
+  if (p4) {
+    const fig = (hair, bg, extra) => `<svg viewBox="0 0 200 220" aria-hidden="true"><path d="M0 0h200v220H0z" fill="${bg}"/>${extra}<path d="M88 186v22M112 186v22" stroke="#F3C7A6" stroke-width="9" stroke-linecap="round"/><path d="M82 211h14M104 211h14" stroke="#2B2B2F" stroke-width="8" stroke-linecap="round"/><path d="M73 76c-12-60 66-60 54 0z" fill="${hair}"/><path d="M93 62h14v24H93z" fill="#E0A982"/><ellipse cx="100" cy="50" rx="17" ry="20" fill="#F3C7A6"/><path d="M81 48c-2-28 40-28 38 0-6-9-12-11-20-10-8 0-14 3-18 10z" fill="${hair}"/><circle cx="94" cy="50" r="2"/><circle cx="106" cy="50" r="2"/><path d="M94 58q6 6 12 0" fill="none" stroke="#2B2B2F" stroke-width="2.200" stroke-linecap="round"/><path d="M80 84h12q8 11 16 0h12l5 36q22 40 28 70-53 13-106 0 6-30 28-70z" fill="#4F7CFF"/><path d="M110 84h10l5 36q22 40 28 70-16 4-34 6 4-70-9-112z" opacity=".14"/><path d="M75 116q25 7 50 0l1 7q-26 8-52 0z" fill="#FBE38E"/>`;
+    const old = fig('#5E3523', '#FBE38E', '<circle cx="160" cy="36" r="22" fill="#DCEBF0"/><path d="M160 14V0M138 36h44M160 14v44M144 22q16 8 32 0M144 50q16-8 32 0" stroke="#8D9195" stroke-width="2" fill="none"/><path d="M14 40l12 8M20 90l14 2M176 90l-12 6M182 130l-14-2" stroke="#EF4F6A" stroke-width="5" stroke-linecap="round"/>') + '<path d="M82 88L48 58M118 88l34 22-8-34" fill="none" stroke="#F3C7A6" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+    const now = fig('#B5562B', '#DDF4EB', '<path d="M0 0h42q10 90 0 220H0zM200 0h-42q-10 90 0 220h42z" fill="#EF4F6A"/><path d="M20 0v220M180 0v220" stroke="#CF3452" stroke-width="5"/>') + '<path d="M82 88L58 122l22 16M118 88l24 34-22 16" fill="none" stroke="#F3C7A6" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/><path d="M84 88q16 22 32 0" fill="none" stroke="#FBE38E" stroke-width="5" stroke-dasharray="1 7" stroke-linecap="round"/></svg>';
+    const w = el('div', 'mo-pol'); w.dataset.ui = '';
+    [[old, 'Köln, 1978', 'Das Kleid kenne ich.'], [now, 'Köln, heute', 'Dir steht es besser.']].forEach(([g, c, s]) => { const b = btn('', `${g}${c}`, true); b.addEventListener('click', () => { say(s); if (!calm) gsap.fromTo(b, { rotationY: 180 }, { rotationY: 0, duration: 0.8, ease: 'back.out(1.3)', transformPerspective: 700, clearProps: 'transform' }); }); w.append(b); });
+    (matchMedia('(min-width: 768px)').matches ? $$('.lx-story p')[1] : p4).before(w); if (!matchMedia('(min-width: 768px)').matches) p4.after(w);
+    if (!calm) seen(w, () => gsap.from(w.children, { y: -70, rotation: 24, opacity: 0, duration: 0.7, stagger: 0.18, ease: 'back.out(1.4)', clearProps: 'transform,opacity' }), 0.3);
+  }
+
+  onOpen('merkzettel', () => { if (!calm) gsap.from($$('.lx-table tr').slice(0, 9), { rotation: 5, y: -16, opacity: 0, transformOrigin: '20px 50%', duration: 0.5, stagger: 0.05, ease: 'back.out(1.8)', clearProps: 'all' }); });
+})();
 </script>
-</body></html>
+</body>
+</html>

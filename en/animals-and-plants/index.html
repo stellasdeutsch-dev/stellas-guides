@@ -1,348 +1,778 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
-<script src="conf.js"></script>
-<script src="../app-kit/shim.min.js"></script>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>Tiere & Pflanzen · B2–C1</title>
-<link href="../app-kit/fonts/364be9d67c.css" rel="stylesheet">
-<style>
-:root{--bg:#f3ecdc;--paper:#fbf6ea;--ink:#2f2a20;--soft:#6e6552;--line:#ddd2b8;
---emerald:#3a7d54;--emerald2:#2a6040;--terra:#bd6440;--terra2:#9a4e2e;--gold:#c79a3e;--plum:#8a5a6e;--sky:#5a8aa0;
---emeraldbg:#dbe8dc;--terrabg:#f0ddd0;--goldbg:#efe4c6;
---der:#5a8aa0;--die:#bd6440;--das:#3a7d54;}
-*{margin:0;padding:0;box-sizing:border-box}
-body{font-family:"Spectral",Georgia,serif;color:var(--ink);line-height:1.55;-webkit-font-smoothing:antialiased;padding-bottom:40px;background:var(--bg);
-background-image:radial-gradient(circle at 12% 8%,rgba(58,125,84,.07),transparent 32%),radial-gradient(circle at 88% 90%,rgba(189,100,64,.07),transparent 34%)}
-.wrap{max-width:580px;margin:0 auto;padding:0 16px}
-nav{position:sticky;top:0;z-index:5;background:rgba(243,236,220,.96);backdrop-filter:blur(9px);margin:0 -16px;padding:11px 16px;display:flex;gap:7px;overflow-x:auto;scrollbar-width:none;border-bottom:2px solid var(--emerald)}
-nav::-webkit-scrollbar{display:none}
-nav a{flex:0 0 auto;font-family:"Hanken Grotesk";font-size:12px;font-weight:700;letter-spacing:.03em;text-decoration:none;color:var(--emerald2);background:var(--paper);padding:6px 12px;border-radius:3px;white-space:nowrap;border:1px solid var(--line)}
-nav a:active{background:var(--emerald);color:#fff}
-header{padding:26px 0 0}
-.plate{background:var(--paper);border:1px solid var(--emerald);border-radius:6px;padding:8px;position:relative}
-.plate .inner{border:1px solid var(--line);border-radius:4px;padding:24px 20px;position:relative;overflow:hidden}
-.corner{position:absolute;width:16px;height:16px;border:2px solid var(--terra);opacity:.6}
-.corner.tl{top:7px;left:7px;border-right:0;border-bottom:0}
-.corner.tr{top:7px;right:7px;border-left:0;border-bottom:0}
-.corner.bl{bottom:7px;left:7px;border-right:0;border-top:0}
-.corner.br{bottom:7px;right:7px;border-left:0;border-top:0}
-.tax{font-family:"Hanken Grotesk";font-size:10px;letter-spacing:.18em;text-transform:uppercase;color:var(--soft);display:flex;justify-content:space-between;margin-bottom:10px}
-.kick{display:inline-flex;align-items:center;gap:7px;font-family:"Hanken Grotesk";font-size:11px;letter-spacing:.1em;text-transform:uppercase;font-weight:700;color:var(--terra2);margin-bottom:6px}
-.kick svg{width:14px;height:14px}
-h1{font-family:"Playfair Display";font-weight:800;font-size:clamp(2.4rem,12vw,3.9rem);line-height:.98;letter-spacing:-.01em}
-h1 .a{color:var(--emerald2)}h1 .b{color:var(--terra2);font-style:italic}
-.bin{font-family:"Spectral";font-style:italic;font-size:.95rem;color:var(--soft);margin-top:6px}
-.sub{font-size:1.02rem;color:var(--soft);margin-top:8px;font-weight:500;font-family:"Hanken Grotesk"}
-.spec{margin-top:16px;display:flex;gap:7px;flex-wrap:wrap}
-.spec span{display:inline-flex;align-items:center;gap:6px;font-family:"Hanken Grotesk";font-size:11px;font-weight:700;padding:5px 11px;border-radius:3px;background:var(--emeraldbg);color:var(--emerald2)}
-.spec span svg{width:14px;height:14px}
-.tags{display:flex;flex-wrap:wrap;gap:6px;margin-top:18px}
-.tag{font-family:"Hanken Grotesk";font-size:11px;font-weight:700;padding:6px 11px;border-radius:3px;background:var(--paper);color:var(--soft);border:1px solid var(--line)}
-.tag.on{background:var(--emerald);color:#fff;border-color:var(--emerald)}
-.tag.t{background:var(--terra);color:#fff;border-color:var(--terra)}
-.intro{font-size:.99rem;color:var(--soft);margin:18px 0;background:var(--paper);border:1px solid var(--line);border-left:5px solid var(--gold);border-radius:5px;padding:14px 16px}
-.intro b{color:var(--ink)}
-.leg{display:flex;flex-wrap:wrap;gap:14px;margin:14px 0;padding:13px 16px;background:var(--paper);border:1px solid var(--line);border-radius:5px}
-.leg span{display:flex;align-items:center;gap:6px;font-size:.84rem;font-weight:700;font-family:"Hanken Grotesk"}
-.sw{width:13px;height:13px;border-radius:50%}
-.art{font-weight:800;font-family:"Hanken Grotesk"}.art.der{color:var(--der)}.art.die{color:var(--die)}.art.das{color:var(--das)}
-.sh{display:flex;align-items:center;gap:11px;margin:46px 0 6px}
-.sh .n{flex:0 0 auto;width:42px;height:42px;border-radius:50%;background:var(--emerald);color:#fff;display:grid;place-items:center;font-family:"Playfair Display";font-weight:700;font-size:1.3rem;border:2px solid var(--gold)}
-.sh h2{font-family:"Playfair Display";font-size:1.65rem;font-weight:700;letter-spacing:-.01em;line-height:1.02}
-.sh .ln{flex:1;height:2px;background:var(--emerald);opacity:.3}
-.ssub{color:var(--soft);font-size:.9rem;margin-bottom:14px;font-style:italic}
-.lvl{margin:24px 0 9px;font-family:"Hanken Grotesk";font-weight:700;font-size:.72rem;letter-spacing:.06em;text-transform:uppercase;color:#fff;background:var(--der);padding:6px 13px;border-radius:3px;display:inline-block}
-.lvl.l2{background:var(--terra)}.lvl.l3{background:var(--emerald2)}
-.w{display:flex;gap:13px;align-items:flex-start;background:var(--paper);border:1px solid var(--line);border-radius:8px;padding:13px 15px;margin-bottom:8px}
-.w .ic{flex:0 0 46px;width:46px;height:46px;border-radius:50%;display:grid;place-items:center;background:#dde8ee;color:var(--sky);border:1px solid var(--der)}
-.w.l2 .ic{background:var(--terrabg);color:var(--terra2);border-color:var(--terra)}
-.w.l3 .ic{background:var(--emeraldbg);color:var(--emerald2);border-color:var(--emerald)}
-.w .ic svg{width:25px;height:25px}
-.w .t{font-family:"Playfair Display";font-size:1.12rem;font-weight:700;line-height:1.16}
-.w .tr{font-family:"Hanken Grotesk";font-size:.74rem;color:var(--sky);font-weight:600;margin-top:3px}.w .tr::before{content:"["}.w .tr::after{content:"]"}
-.w.l2 .tr{color:var(--terra2)}.w.l3 .tr{color:var(--emerald2)}
-.w .ru{font-size:.93rem;font-weight:600;margin-top:1px;font-family:"Hanken Grotesk"}
-.w .ex{font-size:.88rem;color:var(--soft);font-style:italic;margin-top:5px}
-.p{background:var(--paper);border:1px solid var(--line);border-radius:6px;padding:12px 15px;margin-bottom:7px;border-left:5px solid var(--gold)}
-.p .de{font-family:"Playfair Display";font-weight:700;font-size:1.03rem}
-.p .tr{font-family:"Hanken Grotesk";font-size:.73rem;color:var(--terra2);font-weight:600;margin-top:2px}
-.p .ru{font-size:.88rem;color:var(--soft);margin-top:1px;font-family:"Hanken Grotesk"}
-.booster{background:var(--emerald2);color:#e2ece2;border-radius:8px;padding:22px 18px;margin-top:6px}
-.booster .bh{font-family:"Playfair Display";font-weight:700;font-size:1.15rem;color:#e6c98a;margin:24px 0 12px;display:flex;align-items:center;gap:9px}
-.booster .bh:first-child{margin-top:0}
-.booster .bh svg{width:19px;height:19px}
-.booster .bh.sk{color:#a3c6d4}.booster .bh.te{color:#e3a585}
-.red{background:rgba(255,255,255,.08);border-left:3px solid #e6c98a;padding:10px 13px;margin-bottom:7px;border-radius:0 6px 6px 0}
-.red .de{font-weight:600;font-size:.99rem;color:#fff}
-.red .ru{font-size:.85rem;color:#bcd0bc;margin-top:1px;font-family:"Hanken Grotesk"}
-.gram{background:var(--paper);color:var(--ink);padding:15px 16px;border-radius:6px}
-.gram p{font-size:.92rem;line-height:1.6;margin-bottom:6px}
-.gram .ex{font-family:"Hanken Grotesk";font-size:.85rem;background:var(--emeraldbg);padding:9px 12px;margin:7px 0;border-radius:6px;line-height:1.5}
-.gram b{color:var(--emerald2)}.gram .o{color:var(--terra2);font-weight:700}.gram u{color:var(--terra2);text-decoration:none;font-weight:700}
-.gram table{width:100%;border-collapse:collapse;margin:8px 0;font-family:"Hanken Grotesk";font-size:.82rem}
-.gram th,.gram td{border:1px solid var(--line);padding:5px 7px;text-align:left}
-.gram th{background:var(--emeraldbg);color:var(--emerald2);font-weight:700}
-.gram td b{color:var(--terra2)}
-.wb{display:grid;gap:7px;margin-top:4px}
-.wbi{background:var(--paper);color:var(--ink);padding:11px 14px;border-radius:6px;border:1px solid var(--line)}
-.wbi .root{font-family:"Playfair Display";font-weight:700;font-size:1rem;color:var(--emerald2)}
-.wbi .deriv{font-size:.86rem;color:var(--soft);margin-top:3px;line-height:1.55;font-family:"Hanken Grotesk"}
-.wbi .deriv b{color:var(--ink);font-weight:700}
-.pair{display:flex;align-items:center;gap:8px;padding:9px 0;border-bottom:1px solid rgba(255,255,255,.14);font-size:.93rem;font-family:"Hanken Grotesk"}
-.pair .l,.pair .r{font-weight:600;color:#fff}
-.pair .sym{font-weight:700;color:#e6c98a;width:18px;text-align:center;flex:0 0 18px}
-.pair .pru{margin-left:auto;font-size:.79rem;color:#bcd0bc;text-align:right}
-.chat{background:var(--paper);border:1px solid var(--line);border-radius:8px;overflow:hidden}
-.chat .top{background:var(--emerald);color:#fff;padding:14px;font-family:"Playfair Display";font-weight:700;text-align:center;font-size:1.1rem}
-.chat .body{padding:15px}
-.msg{max-width:85%;margin-bottom:9px;padding:11px 14px;font-size:.92rem;line-height:1.45;border-radius:8px}
-.msg.l{background:var(--emeraldbg);border-bottom-left-radius:2px}
-.msg.r{background:var(--emerald);color:#fff;margin-left:auto;border-bottom-right-radius:2px}
-.msg b{font-weight:800;text-decoration:underline;text-underline-offset:2px}
-.msg .who{display:block;font-family:"Hanken Grotesk";font-size:.64rem;text-transform:uppercase;letter-spacing:.05em;opacity:.7;font-weight:700;margin-bottom:2px}
-.read{background:var(--paper);border:1px solid var(--line);border-top:5px solid var(--gold);border-radius:8px;padding:20px 18px}
-.read h3{font-family:"Playfair Display";font-weight:700;font-size:1.55rem;margin-bottom:10px;color:var(--emerald2)}
-.read p{font-size:1.02rem;line-height:1.78}.read b{font-weight:700;color:var(--terra2)}
-.read .ru{margin-top:14px;padding-top:13px;border-top:1px dashed var(--line);font-size:.92rem;color:var(--soft);line-height:1.62;font-family:"Hanken Grotesk"}
-.read .ru b{color:var(--soft);font-weight:700}
-.tgl{margin-top:13px;background:var(--emerald);color:#fff;border:none;padding:11px 24px;border-radius:5px;font-family:"Hanken Grotesk";font-weight:700;cursor:pointer}
-.quiz{background:var(--paper);border:1px solid var(--line);border-radius:8px;padding:20px 18px}
-.qp{height:8px;background:var(--line);border-radius:999px;overflow:hidden;margin-bottom:16px}.qp i{display:block;height:100%;background:linear-gradient(90deg,var(--emerald),var(--terra));width:0;transition:.4s}
-.qt{font-family:"Playfair Display";font-size:1.3rem;font-weight:700;margin-bottom:13px;line-height:1.22;color:var(--emerald2)}
-.opt{display:block;width:100%;text-align:left;background:var(--bg);border:1px solid var(--line);padding:12px 15px;margin-bottom:8px;border-radius:6px;font-family:"Hanken Grotesk";font-size:.95rem;font-weight:600;color:var(--ink);cursor:pointer}
-.opt.ok{background:var(--emeraldbg);border-color:var(--emerald);color:var(--emerald2)}
-.opt.no{background:var(--terrabg);border-color:var(--terra);color:var(--terra2)}
-.exp{font-size:.86rem;color:var(--soft);margin-top:2px;padding:12px 14px;background:var(--goldbg);border-radius:6px;display:none;font-family:"Hanken Grotesk"}.exp.show{display:block}
-.qf{display:flex;justify-content:space-between;align-items:center;margin-top:13px;gap:10px}.qs{font-family:"Playfair Display";font-weight:700;font-size:1.3rem;color:var(--terra2)}
-.qn{background:var(--emerald);color:#fff;border:none;padding:11px 26px;border-radius:5px;font-family:"Hanken Grotesk";font-weight:700;cursor:pointer}.qn:disabled{opacity:.3}
-.qr{text-align:center;padding:14px}.qr .big{font-family:"Playfair Display";font-size:3.2rem;font-weight:800;color:var(--emerald2)}
-footer{margin-top:46px;padding:18px 0;text-align:center;font-family:"Playfair Display";font-style:italic;font-weight:600;font-size:1.1rem;color:var(--soft)}
-</style><style>[data-cut]{display:none!important}footer{display:none!important}img.fe{display:inline-block;width:1em;height:1em;vertical-align:-.12em}html,body{overflow-x:clip}h1,h2,h3{overflow-wrap:anywhere}h3.truncate{white-space:normal;overflow:visible;text-overflow:clip}@media (max-width:640px){.flex>.flex-1{min-width:0}}@media (max-width:480px){.w-max:has(>button){width:auto;max-width:100%;flex-wrap:wrap}.flex:has(>input):has(>button){flex-wrap:wrap}.flex:has(>input):has(>button)>input{min-width:0;max-width:100%}}@media (max-width:360px){body{-webkit-hyphens:auto;hyphens:auto;hyphenate-limit-chars:11 4 4}:is(nav,header) :is(button,a):not(:has(svg)){font-size:12px;padding-inline:8px}}:lang(de){-webkit-hyphens:auto;hyphens:auto;hyphenate-limit-chars:12 4 4}@media (max-width:640px){:is(nav,header):is(.sticky,.fixed) :is(.text-xl,.text-lg,.text-2xl).font-bold{font-size:1rem;line-height:1.2;white-space:nowrap}:is(nav,header):is(.sticky,.fixed) .tracking-widest{display:none}}@media (max-width:640px){nav{flex-wrap:wrap;overflow-x:visible!important}}@media (max-width:360px){:has(>.pru){flex-wrap:wrap}.pru{min-width:0;overflow-wrap:break-word;hyphens:auto}}</style>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light">
+<meta name="lesson:topic" content="l-222">
+<meta name="lesson:version" content="1">
+<meta name="lesson:lesson" content="1">
+<title>Tiere und Pflanzen · Stellas C1</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="../kit/v1/kit.css">
+<link rel="stylesheet" href="../kit/v1/lexicon.css">
+<link rel="stylesheet" href="../kit/v1/lexicon-fonts.css">
+<link rel="stylesheet" href="media/design.css">
 </head>
-<body>
-<svg width="0" height="0" style="position:absolute"><defs>
-<symbol id="ic-paw" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"><ellipse cx="12" cy="16" rx="4" ry="3.5"/><circle cx="6" cy="11" r="1.8"/><circle cx="18" cy="11" r="1.8"/><circle cx="9" cy="7" r="1.8"/><circle cx="15" cy="7" r="1.8"/></g></symbol>
-<symbol id="ic-leaf" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 21c0-9 5-14 14-14 0 9-5 14-14 14ZM5 21c2-6 5-9 10-11"/></g></symbol>
-<symbol id="ic-flower" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"><circle cx="12" cy="9" r="2.2"/><path d="M12 6.8c0-2.2-2-3.3-2-3.3s-1.2 2 0 3.3M12 6.8c0-2.2 2-3.3 2-3.3s1.2 2 0 3.3M9.8 9c-2.2 0-3.3-2-3.3-2s2-1.2 3.3 0M14.2 9c2.2 0 3.3-2 3.3-2s-2-1.2-3.3 0M12 11.2V21"/></g></symbol>
-<symbol id="ic-tree" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"><path d="M12 3l5 7h-3l4 6H6l4-6H7l5-7ZM12 16v5"/></g></symbol>
-<symbol id="ic-bird" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M16 7a2 2 0 1 0-2-2M14 5c-5 0-8 4-8 8 0 3 2 5 4 6M14 5l6-1-3 4 1 5c-2 3-6 4-9 3M9 9h.01"/></g></symbol>
-<symbol id="ic-fish" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"><path d="M3 12c3-5 9-6 13-3 2 1.5 3 3 5 3-2 0-3 1.5-5 3-4 3-10 2-13-3ZM18 10v4M7 11h.01"/></g></symbol>
-<symbol id="ic-bug" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"><ellipse cx="12" cy="13" rx="4" ry="6"/><path d="M12 7V4M10 5L8 3M14 5l2-2M8 11H4M8 15H4M16 11h4M16 15h4M12 7v12"/></g></symbol>
-<symbol id="ic-dog" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"><path d="M10 5L7 4 5 6v4l2 2M14 5l3-1 2 2v4l-2 2M7 12v5a2 2 0 0 0 2 2h6a2 2 0 0 0 2-2v-5M10 16h.01M14 16h.01M11 18h2"/></g></symbol>
-<symbol id="ic-cat" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"><path d="M5 4l2 5M19 4l-2 5M5 4v8a7 7 0 0 0 14 0V4M9 13h.01M15 13h.01M11 15h2M12 15v2"/></g></symbol>
-<symbol id="ic-root" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v9M12 12c-2 2-3 4-5 5M12 12c2 2 3 4 5 5M12 12c0 3-1 6-1 9M9 7h6"/></g></symbol>
-<symbol id="ic-seed" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21c0-5 0-9 4-13M12 21c0-5 0-9-4-13M12 8c4-4 8-4 8-4s0 4-4 6M12 8C8 4 4 4 4 4s0 4 4 6"/></g></symbol>
-<symbol id="ic-grass" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="M12 21V9M12 12c-2-1-3-3-3-6M12 12c2-1 3-3 3-6M7 21c0-3 0-6 2-8M17 21c0-3 0-6-2-8"/></g></symbol>
-<symbol id="ic-wild" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"><path d="M4 11l2-2 2 1 2-3 2 3 2-1 2 2M5 11c0 4 3 8 7 8s7-4 7-8M9 15h.01M15 15h.01"/></g></symbol>
-<symbol id="ic-mammal" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"><path d="M4 14c0-3 2-5 5-5h4c3 0 5 2 5 5v3h-3v-2H7v2H4v-3ZM7 9V6M17 9V6"/></g></symbol>
-<symbol id="ic-globe" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 3 2.5 15 0 18M12 3c-2.5 3-2.5 15 0 18"/></g></symbol>
-<symbol id="ic-shield" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"><path d="M12 3l8 3v6c0 5-4 8-8 9-4-1-8-4-8-9V6l8-3Z"/><path d="M9 12l2 2 4-4"/></g></symbol>
-<symbol id="ic-warn" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4l9 16H3L12 4ZM12 10v4M12 17h.01"/></g></symbol>
-<symbol id="ic-water" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"><path d="M12 3c4 5 6 8 6 11a6 6 0 0 1-12 0c0-3 2-6 6-11Z"/></g></symbol>
-<symbol id="ic-chain" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="6" cy="6" r="3"/><circle cx="18" cy="18" r="3"/><path d="M8 8l8 8M9 6h6M6 9v6"/></g></symbol>
-<symbol id="ic-sun" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2M5 5l1.5 1.5M17.5 17.5L19 19M19 5l-1.5 1.5M6.5 17.5L5 19"/></g></symbol>
-<symbol id="ic-stack" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"><path d="M12 3l9 5-9 5-9-5 9-5ZM3 13l9 5 9-5M3 17l9 5 9-5"/></g></symbol>
-<symbol id="ic-doc" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"><path d="M6 3h8l4 4v14H6V3ZM14 3v4h4"/></g></symbol>
-<symbol id="ic-swap" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 8h13l-3-3M20 16H7l3 3"/></g></symbol>
-<symbol id="ic-talk" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"><path d="M4 5h16v11H8l-4 4V5Z"/><path d="M8 9h8M8 12h5"/></g></symbol>
-<symbol id="ic-clock" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></g></symbol>
-</defs></svg>
-
-<div class="wrap">
-<nav><a href="#w">Wörter</a><a href="#s">Sätze</a><a href="#c">Chat</a><a href="#t">Text</a><a href="#b">Prüfung</a><a href="#q">Quiz</a></nav>
-<header>
-<div class="plate"><div class="inner">
-<span class="corner tl"></span><span class="corner tr"></span><span class="corner bl"></span><span class="corner br"></span>
-<div class="tax"><span>Flora &amp; Fauna</span><span>Tafel XXIV</span></div>
-<span class="kick"><svg><use href="#ic-leaf"/></svg>Wortschatz · Thema 24</span>
-<h1><span class="a">Tiere</span> &amp; <span class="b">Pflanzen</span></h1>
-<div class="bin">Flora et Fauna · a botanical atlas</div>
-<div class="sub">Animals and plants: species, habitat, protection</div>
-<div class="spec"><span><svg><use href="#ic-paw"/></svg>Tiere</span><span><svg><use href="#ic-flower"/></svg>Pflanzen</span><span><svg><use href="#ic-shield"/></svg>Artenschutz</span></div>
-</div></div>
-<div class="tags"><span class="tag on">B1</span><span class="tag on">B2</span><span class="tag on">C1</span><span class="tag">45 Wörter</span><span class="tag">22 Wendungen</span><span class="tag t">+ Prüfung</span></div>
+<body class="lx" data-city="wien" data-type="lexik" data-design="l-222">
+<!-- Собрано pnpm build l-222. Руками не править: содержание в lessons/l-222/lesson.json, оформление в media/. -->
+<header class="lx-app">
+  <span class="lx-app__logo"><span class="lx-app__ico"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="m5 8 6 6" /> <path d="m4 14 6-6 2-3" /> <path d="M2 5h12" /> <path d="M7 2h1" /> <path d="m22 22-5-10-5 10" /> <path d="M14 18h6" /> </svg></span></span>
+  <div class="lx-app__t"><b>Stellas · C1</b><small lang="de">Tiere und Pflanzen</small></div>
+  
+  <div class="lx-app__prog" title="Lesson sections done"><svg class="lx-ring lx-app__ring" viewBox="0 0 36 36" aria-hidden="true"><circle class="lx-ring__bg" cx="18" cy="18" r="15.9155"/><circle class="lx-ring__fg" cx="18" cy="18" r="15.9155" pathLength="100" stroke-dasharray="0 100"/><text x="18" y="21" text-anchor="middle">0%</text></svg></div>
 </header>
-<p class="intro">Animals and plants is a rewarding topic for descriptions and discussions about the environment: species, habitats, extinction, protection. <b>45 words + 22 phrases</b>, a dialogue, a text with translation, and an expanded <b>Prüfungs-Booster</b>: Redemittel, word formation, collocations, pairs, and grammar (adjective endings).</p>
-<div class="leg"><span><i class="sw" style="background:var(--der)"></i><span class="art der">der</span></span><span><i class="sw" style="background:var(--die)"></i><span class="art die">die</span></span><span><i class="sw" style="background:var(--das)"></i><span class="art das">das</span></span></div>
-
-<section id="w"><div class="sh"><span class="n">1</span><h2>Wortschatz</h2><span class="ln"></span></div><p class="ssub">45 words by level, B1 → C1</p><div id="vocab"></div></section>
-<section id="s"><div class="sh"><span class="n">2</span><h2>Sätze &amp; Wendungen</h2><span class="ln"></span></div><p class="ssub">22 phrases about flora and fauna</p><div id="phr"></div></section>
-
-<section id="c"><div class="sh"><span class="n">3</span><h2>Chat-Dialog</h2><span class="ln"></span></div><p class="ssub">Ida and Leo on species extinction</p>
-<div class="chat"><div class="top">Ida &amp; Leo · Artensterben</div><div class="body">
-<div class="msg l"><span class="who">Ida</span>Hast du gelesen? Immer mehr <b>Tierarten</b> sind <b>vom Aussterben bedroht</b>. Das ist wirklich alarmierend.</div>
-<div class="msg r"><span class="who">Leo</span>Ja, das <b>Artensterben</b> beschleunigt sich. Viele <b>Lebewesen</b> verlieren ihren <b>Lebensraum</b>.</div>
-<div class="msg l"><span class="who">Ida</span>Vor allem durch die Abholzung. Wenn der <b>Wald</b> verschwindet, sterben auch die <b>seltenen Pflanzen</b>.</div>
-<div class="msg r"><span class="who">Leo</span>Genau. Und alles hängt zusammen: Jede Art hat ihren Platz in der <b>Nahrungskette</b>.</div>
-<div class="msg l"><span class="who">Ida</span>Stimmt. Verschwindet ein <b>Insekt</b>, fehlt es den <b>Vögeln</b> als Nahrung. Ein gefährlicher Kreislauf.</div>
-<div class="msg r"><span class="who">Leo</span>Deshalb ist <b>Artenschutz</b> so wichtig. Wir müssen die <b>bedrohten Arten</b> und ihre Lebensräume schützen.</div>
-<div class="msg l"><span class="who">Ida</span>Auf jeden Fall. Eine hohe <b>Artenvielfalt</b> ist die Grundlage für ein gesundes <b>Ökosystem</b>.</div>
-<div class="msg r"><span class="who">Leo</span>Sehr wahr. Schützen wir die kleine Biene genauso wie den großen Wald! 🐝🌳</div>
-</div></div></section>
-
-<section id="t"><div class="sh"><span class="n">4</span><h2>Lesetext</h2><span class="ln"></span></div><p class="ssub">Biodiversity: a B2–C1 text + translation</p>
-<div class="read"><h3>Die Vielfalt des Lebens</h3>
-<p>Auf unserem Planeten leben Millionen verschiedener <b>Tierarten</b> und <b>Pflanzenarten</b>. Diese <b>Artenvielfalt</b> ist ein kostbarer Schatz, denn jedes <b>Lebewesen</b> erfüllt eine wichtige Aufgabe im <b>Ökosystem</b>. <b>Pflanzen</b> produzieren Sauerstoff, <b>Insekten</b> bestäuben die Blüten, und <b>Raubtiere</b> halten die Bestände im Gleichgewicht. Alles ist über die <b>Nahrungskette</b> miteinander verbunden. Doch dieses empfindliche Gleichgewicht ist in Gefahr. Durch die Zerstörung der <b>Lebensräume</b>, die Umweltverschmutzung und den Klimawandel sind heute unzählige Arten <b>vom Aussterben bedroht</b>. Das <b>Artensterben</b> verläuft schneller als je zuvor. Wenn eine einzige Art verschwindet, kann das den gesamten Lebensraum aus dem Gleichgewicht bringen. Deshalb ist konsequenter <b>Artenschutz</b> dringend nötig: <b>bedrohte Tiere</b> müssen geschützt, <b>wertvolle Wälder</b> bewahrt und <b>natürliche Lebensräume</b> wiederhergestellt werden. Denn der Schutz der <b>biologischen Vielfalt</b> ist nicht nur eine Frage der Ethik, sondern auch die Grundlage für unser eigenes Überleben.</p>
-<button class="tgl" onclick="this.nextElementSibling.style.display='block';this.style.display='none'">Translation ↓</button>
-<div class="ru" style="display:none">Millions of different <b>animal species</b> and <b>plant species</b> live on our planet. This <b>species diversity</b> is a precious treasure, because every <b>living thing</b> has an important job in the <b>ecosystem</b>. <b>Plants</b> produce oxygen, <b>insects</b> pollinate the blossoms, and <b>predators</b> keep populations in balance. Everything is connected through the <b>food chain</b>. But this fragile balance is in danger. Because of the destruction of <b>habitats</b>, pollution, and climate change, countless species are now <b>threatened with extinction</b>. <b>Species extinction</b> is happening faster than ever before. If a single species disappears, it can throw a whole habitat off balance. That's why consistent <b>species protection</b> is urgently needed: <b>endangered animals</b> have to be protected, <b>valuable forests</b> preserved, and <b>natural habitats</b> restored. Because protecting <b>biodiversity</b> is not only a question of ethics but also the basis of our own survival.</div>
-</div></section>
-
-<section id="b"><div class="sh"><span class="n">5</span><h2>Prüfungs-Booster</h2><span class="ln"></span></div><p class="ssub">Redemittel, word formation, collocations, and pairs</p>
-<div class="booster">
-<div class="bh"><svg><use href="#ic-talk"/></svg>Redemittel · Sprechen &amp; Schreiben</div>
-<div id="red"></div>
-<div class="bh sk"><svg><use href="#ic-stack"/></svg>Wortbildung · roots and derivatives</div>
-<div class="wb" id="wb"></div>
-<div class="bh te"><svg><use href="#ic-clock"/></svg>Mini-Grammatik · adjective endings</div>
-<div class="gram">
-<p>The ending of an adjective depends on the article. After the <span class="o">definite</span> article: “weak” declension (-e / -en):</p>
-<table><tr><th></th><th>m</th><th>f</th><th>n</th><th>Pl</th></tr>
-<tr><td>Nom.</td><td>der <b>-e</b></td><td>die <b>-e</b></td><td>das <b>-e</b></td><td>die <b>-en</b></td></tr>
-<tr><td>Akk.</td><td>den <b>-en</b></td><td>die <b>-e</b></td><td>das <b>-e</b></td><td>die <b>-en</b></td></tr></table>
-<p>Without an article (“strong”), ending = gender/case: <u><b>kaltes</b> Wasser, <b>seltene</b> Tiere</u>. After <span class="o">ein/kein/mein</span>, it's mixed: <u>ein <b>seltenes</b> Tier, eine <b>bedrohte</b> Art.</u></p>
-<div class="ex">die <b>bedrohten</b> Arten · ein <b>seltener</b> Vogel · <b>wertvolle</b> Wälder · den <b>großen</b> Wald</div>
+<main>
+  <section data-section="intro" data-words="38" class="lx-hero">
+      <div class="lx-scene" aria-hidden="true" data-ui><picture><source media="(min-width: 768px)" srcset="media/beach.webp" width="1280" height="720"><img class="tp-beach" src="media/beach-s.webp" width="640" height="528" alt="" decoding="async" fetchpriority="high"></picture>
+<div class="tp-stage">
+  <span class="tp-a tp-a--topf" data-w="die Pflanze"><img src="media/topf.webp" width="256" height="256" alt="" decoding="async"><b lang="de">die Pflanze</b></span>
+  <span class="tp-a tp-a--pinguin" data-w="der Pinguin"><img src="media/pinguin.webp" width="300" height="327" alt="" decoding="async"><b lang="de">der Pinguin</b></span>
+  <span class="tp-a tp-a--fuchs" data-w="der Fuchs"><img src="media/fuchs.webp" width="300" height="352" alt="" decoding="async"><b lang="de">der Fuchs</b></span>
 </div>
-<div class="bh sk"><svg><use href="#ic-doc"/></svg>Kollokationen · “word + word”</div>
-<div class="gram">
-<p><b>eine Art</b> schützen ↔ ausrotten · <b>vom Aussterben</b> bedroht sein · <b>einen Lebensraum</b> bewahren / zerstören · <b>die Artenvielfalt</b> erhalten · <b>Pflanzen</b> bestäuben · <b>im Gleichgewicht</b> halten · <b>eine Tierart</b> entdecken · <b>bedrohte Arten</b> retten · <b>in freier Wildbahn</b> leben.</p>
-</div>
-<div class="bh"><svg><use href="#ic-swap"/></svg>Synonyme &amp; Gegenteile</div>
-<div id="pairs"></div>
-</div></section>
+<svg class="tp-wave tp-wave--back" viewBox="0 0 2400 90" preserveAspectRatio="none" focusable="false"><path d="M0 34c100-34 200-34 300 0s200 34 300 0 200-34 300 0 200 34 300 0 200-34 300 0 200 34 300 0 200-34 300 0 200 34 300 0v56H0z"/></svg>
+<svg class="tp-wave tp-wave--foam" viewBox="0 0 2400 90" preserveAspectRatio="none" focusable="false"><path d="M0 40c75 26 150 26 225 0s150-26 225 0 150 26 225 0 150-26 225 0 150 26 225 0 150-26 225 0 150 26 225 0 150-26 225 0 150 26 225 0 150-26 225 0 100 26 150 12v38H0z"/></svg>
+<svg class="tp-wave tp-wave--front" viewBox="0 0 2400 90" preserveAspectRatio="none" focusable="false"><path d="M0 46c75 26 150 26 225 0s150-26 225 0 150 26 225 0 150-26 225 0 150 26 225 0 150-26 225 0 150 26 225 0 150-26 225 0 150 26 225 0 150-26 225 0 100 26 150 12v32H0z"/></svg></div>
+      <h1 lang="de">Tiere und Pflanzen</h1>
+      <p class="lx-hero__tr">Packs, roots and a dog that lies buried</p>
+      <p class="lx-tag">C1 · <span lang="de">Wien</span> · vocabulary</p>
+      
+      <p class="lx-hero__intro">I'm writing a column on wildlife in Vienna and order two ostriches for the magazine instead of two bouquets. We collect words for packs, roots and weeds, then feed the animals the ending -en. Not all of them take it.</p>
+      <ul class="lx-stats" data-ui>
+        <li><b>27</b><span>words and phrases</span></li><li><b>3</b><span>dialogues</span></li><li><b>33</b><span>tasks</span></li><li><b>18</b><span>minutes</span></li>
+      </ul>
+      <p class="lx-gbar" data-ui aria-label="Word groups"><span class="lx-gbar__s" data-g="0" style="--w:8" title="Animals and habits: 8"></span><span class="lx-gbar__s" data-g="1" style="--w:7" title="Plants: 7"></span><span class="lx-gbar__s" data-g="2" style="--w:7" title="Life together: 7"></span><span class="lx-gbar__s" data-g="3" style="--w:5" title="Idioms with fur and leaves: 5"></span></p>
+  </section>
 
-<section id="q"><div class="sh"><span class="n">6</span><h2>Quiz</h2><span class="ln"></span></div><p class="ssub">8 questions, level B2–C1, with answers</p>
-<div class="quiz"><div class="qp"><i id="qbar"></i></div><div id="qbody"><div class="qt" id="qt"></div><div id="qo"></div><div class="exp" id="qe"></div></div>
-<div class="qf"><span class="qs" id="qs">0 / 8</span><button class="qn" id="qn" disabled>Weiter ›</button></div></div></section>
+  <nav class="lx-tabs" data-scrollbar role="tablist" aria-label="Lesson sections">
+    <button type="button" class="lx-tab" role="tab" id="t-woerter" aria-controls="p-woerter" aria-selected="true" tabindex="0" data-tab="woerter"><span class="lx-tab__ico"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M12 5v16" /> <path d="M20.001 19A2 2 0 0022 17V5a2 2 0 00-1.999-2L16 3.002A5 5 0 0012 5a5 5 0 00-4-2H4a2 2 0 00-2 2v12a2 2 0 001.999 2H8a5 5 0 014 2 5 5 0 014-2z" /> </svg></span><b lang="de">Wörter</b><small>words</small><span class="lx-tab__ok" aria-hidden="true"></span></button>
+    <button type="button" class="lx-tab" role="tab" id="t-geschichte" aria-controls="p-geschichte" aria-selected="false" tabindex="-1" data-tab="geschichte"><span class="lx-tab__ico"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M15 12h-5" /> <path d="M15 8h-5" /> <path d="M19 17V5a2 2 0 0 0-2-2H4" /> <path d="M8 21h12a2 2 0 0 0 2-2v-1a1 1 0 0 0-1-1H11a1 1 0 0 0-1 1v1a2 2 0 1 1-4 0V5a2 2 0 1 0-4 0v2a1 1 0 0 0 1 1h3" /> </svg></span><b lang="de">Geschichte</b><small>story</small><span class="lx-tab__ok" aria-hidden="true"></span></button>
+    <button type="button" class="lx-tab" role="tab" id="t-dialoge" aria-controls="p-dialoge" aria-selected="false" tabindex="-1" data-tab="dialoge"><span class="lx-tab__ico"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M16 10a2 2 0 0 1-2 2H6.828a2 2 0 0 0-1.414.586l-2.202 2.202A.71.71 0 0 1 2 14.286V4a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z" /> <path d="M20 9a2 2 0 0 1 2 2v10.286a.71.71 0 0 1-1.212.502l-2.202-2.202A2 2 0 0 0 17.172 19H10a2 2 0 0 1-2-2v-1" /> </svg></span><b lang="de">Dialoge</b><small>dialogues</small><span class="lx-tab__ok" aria-hidden="true"></span></button>
+    <button type="button" class="lx-tab" role="tab" id="t-uebung" aria-controls="p-uebung" aria-selected="false" tabindex="-1" data-tab="uebung"><span class="lx-tab__ico"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M17.596 12.768a2 2 0 1 0 2.829-2.829l-1.768-1.767a2 2 0 0 0 2.828-2.829l-2.828-2.828a2 2 0 0 0-2.829 2.828l-1.767-1.768a2 2 0 1 0-2.829 2.829z" /> <path d="m2.5 21.5 1.4-1.4" /> <path d="m20.1 3.9 1.4-1.4" /> <path d="M5.343 21.485a2 2 0 1 0 2.829-2.828l1.767 1.768a2 2 0 1 0 2.829-2.829l-6.364-6.364a2 2 0 1 0-2.829 2.829l1.768 1.767a2 2 0 0 0-2.828 2.829z" /> <path d="m9.6 14.4 4.8-4.8" /> </svg></span><b lang="de">Übung</b><small>practice</small><span class="lx-tab__ok" aria-hidden="true"></span></button>
+    <button type="button" class="lx-tab" role="tab" id="t-quest" aria-controls="p-quest" aria-selected="false" tabindex="-1" data-tab="quest"><span class="lx-tab__ico"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <line x1="6" x2="10" y1="11" y2="11" /> <line x1="8" x2="8" y1="9" y2="13" /> <line x1="15" x2="15.01" y1="12" y2="12" /> <line x1="18" x2="18.01" y1="10" y2="10" /> <path d="M17.32 5H6.68a4 4 0 0 0-3.978 3.59c-.006.052-.01.101-.017.152C2.604 9.416 2 14.456 2 16a3 3 0 0 0 3 3c1 0 1.5-.5 2-1l1.414-1.414A2 2 0 0 1 9.828 16h4.344a2 2 0 0 1 1.414.586L17 18c.5.5 1 1 2 1a3 3 0 0 0 3-3c0-1.545-.604-6.584-.685-7.258-.007-.05-.011-.1-.017-.151A4 4 0 0 0 17.32 5z" /> </svg></span><b lang="de">Quest</b><small>quest</small><span class="lx-tab__ok" aria-hidden="true"></span></button>
+    <button type="button" class="lx-tab" role="tab" id="t-test" aria-controls="p-test" aria-selected="false" tabindex="-1" data-tab="test"><span class="lx-tab__ico"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M21.801 10A10 10 0 1 1 17 3.335" /> <path d="m9 11 3 3L22 4" /> </svg></span><b lang="de">Test</b><small>test</small><span class="lx-tab__ok" aria-hidden="true"></span></button>
+    <button type="button" class="lx-tab" role="tab" id="t-merkzettel" aria-controls="p-merkzettel" aria-selected="false" tabindex="-1" data-tab="merkzettel"><span class="lx-tab__ico"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M13.4 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-7.4" /> <path d="M2 6h4" /> <path d="M2 10h4" /> <path d="M2 14h4" /> <path d="M2 18h4" /> <path d="M21.378 5.626a1 1 0 1 0-3.004-3.004l-5.01 5.012a2 2 0 0 0-.506.854l-.837 2.87a.5.5 0 0 0 .62.62l2.87-.837a2 2 0 0 0 .854-.506z" /> </svg></span><b lang="de">Merkzettel</b><small>summary</small><span class="lx-tab__ok" aria-hidden="true"></span></button>
+    <span class="lx-tabs__line" aria-hidden="true"></span>
+  </nav>
 
-<footer>Wortschatz · Tiere &amp; Pflanzen · B1–C1</footer>
-</div>
+  <section data-section="woerter" data-words="501" id="p-woerter" class="lx-panel" role="tabpanel" aria-labelledby="t-woerter">
+      <div class="lx-ph">
+        <h2>Vocabulary</h2>
+        <p class="lx-kicker"><span class="lx-kicker__ico"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M12 5v16" /> <path d="M20.001 19A2 2 0 0022 17V5a2 2 0 00-1.999-2L16 3.002A5 5 0 0012 5a5 5 0 00-4-2H4a2 2 0 00-2 2v12a2 2 0 001.999 2H8a5 5 0 014 2 5 5 0 014-2z" /> </svg></span><span lang="de">Wörter</span></p>
+        <p class="lx-hint">Tap a card: it flips over and shows the forms and examples.</p>
+        <div class="lx-tools" data-ui><button type="button" class="lx-chip" data-filter="all" aria-pressed="true">All words</button><button type="button" class="lx-chip" data-filter="0" aria-pressed="false">Animals and habits</button><button type="button" class="lx-chip" data-filter="1" aria-pressed="false">Plants</button><button type="button" class="lx-chip" data-filter="2" aria-pressed="false">Life together</button><button type="button" class="lx-chip" data-filter="3" aria-pressed="false">Idioms with fur and leaves</button><input type="search" class="lx-search" placeholder="Search for a word or translation" aria-label="Search for a word or translation" autocomplete="off" spellcheck="false"></div>
+        <div class="lx-learn" data-ui><svg class="lx-ring lx-learn__ring" viewBox="0 0 36 36" aria-hidden="true"><circle class="lx-ring__bg" cx="18" cy="18" r="15.9155"/><circle class="lx-ring__fg" cx="18" cy="18" r="15.9155" pathLength="100" stroke-dasharray="0 100"/><text x="18" y="21" text-anchor="middle">0</text></svg><p>Learned <b data-known>0</b> of <b>27</b></p><label class="lx-switch"><input type="checkbox" data-hide-ru> Hide translation</label></div>
+      </div>
+      <p class="lx-empty" data-ui hidden>Nothing found</p>
+      <h3 class="lx-group" data-g="0"><span class="lx-group__ico"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <circle cx="11" cy="4" r="2" /> <circle cx="18" cy="8" r="2" /> <circle cx="20" cy="16" r="2" /> <path d="M9 10a5 5 0 0 1 5 5v3.5a3.5 3.5 0 0 1-6.84 1.045Q6.52 17.48 4.46 16.84A3.5 3.5 0 0 1 5.5 10Z" /> </svg></span><span>Animals and habits</span></h3>
+      <div class="lx-cards" data-g="0">
+        <article class="lx-card" data-passive data-word="das Raubtier" data-g="0" tabindex="0">
+          <div class="lx-card__face">
+            <div class="lx-card__top"><span class="lx-ico"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <circle cx="11" cy="4" r="2" /> <circle cx="18" cy="8" r="2" /> <circle cx="20" cy="16" r="2" /> <path d="M9 10a5 5 0 0 1 5 5v3.5a3.5 3.5 0 0 1-6.84 1.045Q6.52 17.48 4.46 16.84A3.5 3.5 0 0 1 5.5 10Z" /> </svg></span><div class="lx-card__w"><b class="lx-card__tr" lang="de"><i class="lx-art lx-art--das">das</i> Raubtier</b><span class="lx-card__ru">predator</span></div><button type="button" class="lx-say" data-say="das Raubtier" aria-label="Listen: das Raubtier" data-ui><span class="lx-say__ico"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M11 4.702a.705.705 0 0 0-1.203-.498L6.413 7.587A1.4 1.4 0 0 1 5.416 8H3a1 1 0 0 0-1 1v6a1 1 0 0 0 1 1h2.416a1.4 1.4 0 0 1 .997.413l3.383 3.384A.705.705 0 0 0 11 19.298z" /> <path d="M16 9a5 5 0 0 1 0 6" /> <path d="M19.364 18.364a9 9 0 0 0 0-12.728" /> </svg></span></button></div>
+            <p class="lx-card__sub" data-ui><span>pl.</span> <b lang="de">die Raubtiere</b></p>
+            <p class="lx-card__tags" data-ui><span class="lx-card__pos">noun</span><span class="lx-card__pos lx-card__pos--passive">just recognize</span></p>
+          </div>
+          <div class="lx-card__back">
+            
+            <dl class="lx-card__forms" data-ui><div><dt>goes with</dt><dd lang="de">ein nachtaktives Raubtier</dd></div></dl>
+            <div class="lx-ex"><p class="lx-ex__tr" lang="de"><a-say>Der Luchs ist ein Raubtier, das man fast nie zu Gesicht bekommt.</a-say></p><p class="lx-ex__ru">The lynx is a predator you almost never get to see.</p></div>
+            <div class="lx-ex"><p class="lx-ex__tr" lang="de"><a-say>Vor dem Gehege der Raubtiere war es auffallend still.</a-say></p><p class="lx-ex__ru">It was strikingly quiet in front of the predators' enclosure.</p></div>
+            
+          </div>
+          <div class="lx-card__acts" data-ui><button type="button" class="lx-card__flip" aria-expanded="false">Examples</button><button type="button" class="lx-card__know" aria-pressed="false">Got it</button></div>
+        </article>
+        <article class="lx-card" data-word="die Beute" data-g="0" tabindex="0">
+          <div class="lx-card__face">
+            <div class="lx-card__top"><span class="lx-ico"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <circle cx="12" cy="12" r="10" /> <circle cx="12" cy="12" r="6" /> <circle cx="12" cy="12" r="2" /> </svg></span><div class="lx-card__w"><b class="lx-card__tr" lang="de"><i class="lx-art lx-art--die">die</i> Beute</b><span class="lx-card__ru">prey</span></div><button type="button" class="lx-say" data-say="die Beute" aria-label="Listen: die Beute" data-ui><span class="lx-say__ico"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M11 4.702a.705.705 0 0 0-1.203-.498L6.413 7.587A1.4 1.4 0 0 1 5.416 8H3a1 1 0 0 0-1 1v6a1 1 0 0 0 1 1h2.416a1.4 1.4 0 0 1 .997.413l3.383 3.384A.705.705 0 0 0 11 19.298z" /> <path d="M16 9a5 5 0 0 1 0 6" /> <path d="M19.364 18.364a9 9 0 0 0 0-12.728" /> </svg></span></button></div>
+            <p class="lx-card__sub" data-ui><span>singular only</span></p>
+            <p class="lx-card__tags" data-ui><span class="lx-card__pos">noun</span></p>
+          </div>
+          <div class="lx-card__back">
+            
+            <dl class="lx-card__forms" data-ui><div><dt>goes with</dt><dd lang="de">auf Beute lauern</dd></div></dl>
+            <div class="lx-ex"><p class="lx-ex__tr" lang="de"><a-say>Die Eule hört ihre Beute, lange bevor sie sie sieht.</a-say></p><p class="lx-ex__ru">The owl hears its prey long before it sees it.</p></div>
+            <div class="lx-ex"><p class="lx-ex__tr" lang="de"><a-say>Der Kater lauert stundenlang auf Beute und fängt dann eine Socke.</a-say></p><p class="lx-ex__ru">The tomcat lies in wait for prey for hours and then catches a sock.</p></div>
+            
+          </div>
+          <div class="lx-card__acts" data-ui><button type="button" class="lx-card__flip" aria-expanded="false">Examples</button><button type="button" class="lx-card__know" aria-pressed="false">Got it</button></div>
+        </article>
+        <article class="lx-card" data-passive data-word="das Nagetier" data-g="0" tabindex="0">
+          <div class="lx-card__face">
+            <div class="lx-card__top"><span class="lx-ico"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M13 22H4a2 2 0 0 1 0-4h12" /> <path d="M13.236 18a3 3 0 0 0-2.2-5" /> <path d="M16 9h.01" /> <path d="M16.82 3.94a3 3 0 1 1 3.237 4.868l1.815 2.587a1.5 1.5 0 0 1-1.5 2.1l-2.872-.453a3 3 0 0 0-3.5 3" /> <path d="M17 4.988a3 3 0 1 0-5.2 2.052A7 7 0 0 0 4 14.015 4 4 0 0 0 8 18" /> </svg></span><div class="lx-card__w"><b class="lx-card__tr" lang="de"><i class="lx-art lx-art--das">das</i> Nagetier</b><span class="lx-card__ru">rodent</span></div><button type="button" class="lx-say" data-say="das Nagetier" aria-label="Listen: das Nagetier" data-ui><span class="lx-say__ico"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M11 4.702a.705.705 0 0 0-1.203-.498L6.413 7.587A1.4 1.4 0 0 1 5.416 8H3a1 1 0 0 0-1 1v6a1 1 0 0 0 1 1h2.416a1.4 1.4 0 0 1 .997.413l3.383 3.384A.705.705 0 0 0 11 19.298z" /> <path d="M16 9a5 5 0 0 1 0 6" /> <path d="M19.364 18.364a9 9 0 0 0 0-12.728" /> </svg></span></button></div>
+            <p class="lx-card__sub" data-ui><span>pl.</span> <b lang="de">die Nagetiere</b></p>
+            <p class="lx-card__tags" data-ui><span class="lx-card__pos">noun</span><span class="lx-card__pos lx-card__pos--passive">just recognize</span></p>
+          </div>
+          <div class="lx-card__back">
+            
+            <dl class="lx-card__forms" data-ui><div><dt>goes with</dt><dd lang="de">zu den Nagetieren gehören</dd></div></dl>
+            <div class="lx-ex"><p class="lx-ex__tr" lang="de"><a-say>Der Biber ist das größte Nagetier Europas.</a-say></p><p class="lx-ex__ru">The beaver is the largest rodent in Europe.</p></div>
+            <div class="lx-ex"><p class="lx-ex__tr" lang="de"><a-say>Dass Hasen keine Nagetiere sind, hat mir Lew am Frühstückstisch erklärt.</a-say></p><p class="lx-ex__ru">It was Lew who explained to me at breakfast that hares are not rodents.</p></div>
+            
+          </div>
+          <div class="lx-card__acts" data-ui><button type="button" class="lx-card__flip" aria-expanded="false">Examples</button><button type="button" class="lx-card__know" aria-pressed="false">Got it</button></div>
+        </article>
+        <article class="lx-card" data-word="der Schwarm" data-g="0" tabindex="0">
+          <div class="lx-card__face">
+            <div class="lx-card__top"><span class="lx-ico"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M6.5 12c.94-3.46 4.94-6 8.5-6 3.56 0 6.06 2.54 7 6-.94 3.47-3.44 6-7 6s-7.56-2.53-8.5-6Z" /> <path d="M18 12v.5" /> <path d="M16 17.93a9.77 9.77 0 0 1 0-11.86" /> <path d="M7 10.67C7 8 5.58 5.97 2.73 5.5c-1 1.5-1 5 .23 6.5-1.24 1.5-1.24 5-.23 6.5C5.58 18.03 7 16 7 13.33" /> <path d="M10.46 7.26C10.2 5.88 9.17 4.24 8 3h5.8a2 2 0 0 1 1.98 1.67l.23 1.4" /> <path d="m16.01 17.93-.23 1.4A2 2 0 0 1 13.8 21H9.5a5.96 5.96 0 0 0 1.49-3.98" /> </svg></span><div class="lx-card__w"><b class="lx-card__tr" lang="de"><i class="lx-art lx-art--der">der</i> Schwarm</b><span class="lx-card__ru">flock, swarm, school</span></div><button type="button" class="lx-say" data-say="der Schwarm" aria-label="Listen: der Schwarm" data-ui><span class="lx-say__ico"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M11 4.702a.705.705 0 0 0-1.203-.498L6.413 7.587A1.4 1.4 0 0 1 5.416 8H3a1 1 0 0 0-1 1v6a1 1 0 0 0 1 1h2.416a1.4 1.4 0 0 1 .997.413l3.383 3.384A.705.705 0 0 0 11 19.298z" /> <path d="M16 9a5 5 0 0 1 0 6" /> <path d="M19.364 18.364a9 9 0 0 0 0-12.728" /> </svg></span></button></div>
+            <p class="lx-card__sub" data-ui><span>pl.</span> <b lang="de">die Schwärme</b></p>
+            <p class="lx-card__tags" data-ui><span class="lx-card__pos">noun</span></p>
+          </div>
+          <div class="lx-card__back">
+            
+            <dl class="lx-card__forms" data-ui><div><dt>goes with</dt><dd lang="de">ein Schwarm Stare</dd></div></dl>
+            <div class="lx-ex"><p class="lx-ex__tr" lang="de"><a-say>Ein Schwarm Stare zog über die Donauinsel.</a-say></p><p class="lx-ex__ru">A flock of starlings passed over the Donauinsel.</p></div>
+            <div class="lx-ex"><p class="lx-ex__tr" lang="de"><a-say>Im Schwarm schützt jeder Fisch den anderen.</a-say></p><p class="lx-ex__ru">In a school each fish protects the next.</p></div>
+            <p class="lx-card__note">der Schwarm is also a crush: Er war mein Schwarm in der achten Klasse.</p>
+          </div>
+          <div class="lx-card__acts" data-ui><button type="button" class="lx-card__flip" aria-expanded="false">Examples</button><button type="button" class="lx-card__know" aria-pressed="false">Got it</button></div>
+        </article>
+        <article class="lx-card" data-word="das Rudel" data-g="0" tabindex="0">
+          <div class="lx-card__face">
+            <div class="lx-card__top"><span class="lx-ico"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <circle cx="11" cy="4" r="2" /> <circle cx="18" cy="8" r="2" /> <circle cx="20" cy="16" r="2" /> <path d="M9 10a5 5 0 0 1 5 5v3.5a3.5 3.5 0 0 1-6.84 1.045Q6.52 17.48 4.46 16.84A3.5 3.5 0 0 1 5.5 10Z" /> </svg></span><div class="lx-card__w"><b class="lx-card__tr" lang="de"><i class="lx-art lx-art--das">das</i> Rudel</b><span class="lx-card__ru">pack of wolves, herd of deer</span></div><button type="button" class="lx-say" data-say="das Rudel" aria-label="Listen: das Rudel" data-ui><span class="lx-say__ico"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M11 4.702a.705.705 0 0 0-1.203-.498L6.413 7.587A1.4 1.4 0 0 1 5.416 8H3a1 1 0 0 0-1 1v6a1 1 0 0 0 1 1h2.416a1.4 1.4 0 0 1 .997.413l3.383 3.384A.705.705 0 0 0 11 19.298z" /> <path d="M16 9a5 5 0 0 1 0 6" /> <path d="M19.364 18.364a9 9 0 0 0 0-12.728" /> </svg></span></button></div>
+            <p class="lx-card__sub" data-ui><span>pl.</span> <b lang="de">die Rudel</b></p>
+            <p class="lx-card__tags" data-ui><span class="lx-card__pos">noun</span></p>
+          </div>
+          <div class="lx-card__back">
+            
+            <dl class="lx-card__forms" data-ui><div><dt>goes with</dt><dd lang="de">im Rudel leben</dd></div></dl>
+            <div class="lx-ex"><p class="lx-ex__tr" lang="de"><a-say>Wölfe leben und jagen im Rudel.</a-say></p><p class="lx-ex__ru">Wolves live and hunt in packs.</p></div>
+            <div class="lx-ex"><p class="lx-ex__tr" lang="de"><a-say>Das Rudel folgt meist den Elterntieren.</a-say></p><p class="lx-ex__ru">The pack usually follows the parent animals.</p></div>
+            
+          </div>
+          <div class="lx-card__acts" data-ui><button type="button" class="lx-card__flip" aria-expanded="false">Examples</button><button type="button" class="lx-card__know" aria-pressed="false">Got it</button></div>
+        </article>
+        <article class="lx-card" data-passive data-word="das Gefieder" data-g="0" tabindex="0">
+          <div class="lx-card__face">
+            <div class="lx-card__top"><span class="lx-ico"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M14.086 18.412A2 2 0 0112.67 19H5v-7.672a2 2 0 01.586-1.414L11.75 3.75a6 6 0 118.49 8.49z" /> <path d="M16 8 2 22" /> <path d="M17.488 15H9" /> </svg></span><div class="lx-card__w"><b class="lx-card__tr" lang="de"><i class="lx-art lx-art--das">das</i> Gefieder</b><span class="lx-card__ru">plumage</span></div><button type="button" class="lx-say" data-say="das Gefieder" aria-label="Listen: das Gefieder" data-ui><span class="lx-say__ico"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M11 4.702a.705.705 0 0 0-1.203-.498L6.413 7.587A1.4 1.4 0 0 1 5.416 8H3a1 1 0 0 0-1 1v6a1 1 0 0 0 1 1h2.416a1.4 1.4 0 0 1 .997.413l3.383 3.384A.705.705 0 0 0 11 19.298z" /> <path d="M16 9a5 5 0 0 1 0 6" /> <path d="M19.364 18.364a9 9 0 0 0 0-12.728" /> </svg></span></button></div>
+            <p class="lx-card__sub" data-ui><span>pl.</span> <b lang="de">die Gefieder</b></p>
+            <p class="lx-card__tags" data-ui><span class="lx-card__pos">noun</span><span class="lx-card__pos lx-card__pos--passive">just recognize</span></p>
+          </div>
+          <div class="lx-card__back">
+            
+            <dl class="lx-card__forms" data-ui><div><dt>goes with</dt><dd lang="de">glänzendes Gefieder</dd></div></dl>
+            <div class="lx-ex"><p class="lx-ex__tr" lang="de"><a-say>Das Gefieder der Krähe schimmert in der Sonne blau.</a-say></p><p class="lx-ex__ru">The crow's plumage shimmers blue in the sun.</p></div>
+            <div class="lx-ex"><p class="lx-ex__tr" lang="de"><a-say>Pinguine fetten ihr Gefieder ein, damit kein Wasser eindringt.</a-say></p><p class="lx-ex__ru">Penguins grease their plumage so that no water gets in.</p></div>
+            
+          </div>
+          <div class="lx-card__acts" data-ui><button type="button" class="lx-card__flip" aria-expanded="false">Examples</button><button type="button" class="lx-card__know" aria-pressed="false">Got it</button></div>
+        </article>
+        <article class="lx-card" data-passive data-word="der Winterschlaf" data-g="0" tabindex="0">
+          <div class="lx-card__face">
+            <div class="lx-card__top"><span class="lx-ico"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M20.985 12.486a9 9 0 1 1-9.473-9.472c.405-.022.617.46.402.803a6 6 0 0 0 8.268 8.268c.344-.215.825-.004.803.401" /> </svg></span><div class="lx-card__w"><b class="lx-card__tr" lang="de"><i class="lx-art lx-art--der">der</i> Winterschlaf</b><span class="lx-card__ru">hibernation</span></div><button type="button" class="lx-say" data-say="der Winterschlaf" aria-label="Listen: der Winterschlaf" data-ui><span class="lx-say__ico"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M11 4.702a.705.705 0 0 0-1.203-.498L6.413 7.587A1.4 1.4 0 0 1 5.416 8H3a1 1 0 0 0-1 1v6a1 1 0 0 0 1 1h2.416a1.4 1.4 0 0 1 .997.413l3.383 3.384A.705.705 0 0 0 11 19.298z" /> <path d="M16 9a5 5 0 0 1 0 6" /> <path d="M19.364 18.364a9 9 0 0 0 0-12.728" /> </svg></span></button></div>
+            <p class="lx-card__sub" data-ui><span>singular only</span></p>
+            <p class="lx-card__tags" data-ui><span class="lx-card__pos">noun</span><span class="lx-card__pos lx-card__pos--passive">just recognize</span></p>
+          </div>
+          <div class="lx-card__back">
+            
+            <dl class="lx-card__forms" data-ui><div><dt>goes with</dt><dd lang="de">Winterschlaf halten</dd></div></dl>
+            <div class="lx-ex"><p class="lx-ex__tr" lang="de"><a-say>Igel halten Winterschlaf und dürfen dabei nicht gestört werden.</a-say></p><p class="lx-ex__ru">Hedgehogs hibernate and must not be disturbed while they do.</p></div>
+            <div class="lx-ex"><p class="lx-ex__tr" lang="de"><a-say>Im Januar würde ich am liebsten auch Winterschlaf halten.</a-say></p><p class="lx-ex__ru">In January I'd love to hibernate too.</p></div>
+            
+          </div>
+          <div class="lx-card__acts" data-ui><button type="button" class="lx-card__flip" aria-expanded="false">Examples</button><button type="button" class="lx-card__know" aria-pressed="false">Got it</button></div>
+        </article>
+        <article class="lx-card" data-word="scheu" data-g="0" tabindex="0">
+          <div class="lx-card__face">
+            <div class="lx-card__top"><span class="lx-ico"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M10.733 5.076a10.744 10.744 0 0 1 11.205 6.575 1 1 0 0 1 0 .696 10.747 10.747 0 0 1-1.444 2.49" /> <path d="M14.084 14.158a3 3 0 0 1-4.242-4.242" /> <path d="M17.479 17.499a10.75 10.75 0 0 1-15.417-5.151 1 1 0 0 1 0-.696 10.75 10.75 0 0 1 4.446-5.143" /> <path d="m2 2 20 20" /> </svg></span><div class="lx-card__w"><b class="lx-card__tr" lang="de">scheu</b><span class="lx-card__ru">shy, timid</span></div><button type="button" class="lx-say" data-say="scheu" aria-label="Listen: scheu" data-ui><span class="lx-say__ico"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M11 4.702a.705.705 0 0 0-1.203-.498L6.413 7.587A1.4 1.4 0 0 1 5.416 8H3a1 1 0 0 0-1 1v6a1 1 0 0 0 1 1h2.416a1.4 1.4 0 0 1 .997.413l3.383 3.384A.705.705 0 0 0 11 19.298z" /> <path d="M16 9a5 5 0 0 1 0 6" /> <path d="M19.364 18.364a9 9 0 0 0 0-12.728" /> </svg></span></button></div>
+            
+            <p class="lx-card__tags" data-ui><span class="lx-card__pos">adj.</span></p>
+          </div>
+          <div class="lx-card__back">
+            
+            <dl class="lx-card__forms" data-ui><div><dt>goes with</dt><dd lang="de">ein scheues Tier</dd></div></dl>
+            <div class="lx-ex"><p class="lx-ex__tr" lang="de"><a-say>Die Rehe im Prater sind scheuer als die Jogger.</a-say></p><p class="lx-ex__ru">The deer in the Prater are shyer than the joggers.</p></div>
+            <div class="lx-ex"><p class="lx-ex__tr" lang="de"><a-say>Das scheue Tier zeigte sich erst in der Dämmerung.</a-say></p><p class="lx-ex__ru">The timid animal only appeared at dusk.</p></div>
+            
+          </div>
+          <div class="lx-card__acts" data-ui><button type="button" class="lx-card__flip" aria-expanded="false">Examples</button><button type="button" class="lx-card__know" aria-pressed="false">Got it</button></div>
+        </article>
+      </div>
+      <h3 class="lx-group" data-g="1"><span class="lx-group__ico"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M14 9.536V7a4 4 0 0 1 4-4h1.5a.5.5 0 0 1 .5.5V5a4 4 0 0 1-4 4 4 4 0 0 0-4 4c0 2 1 3 1 5a5 5 0 0 1-1 3" /> <path d="M4 9a5 5 0 0 1 8 4 5 5 0 0 1-8-4" /> <path d="M5 21h14" /> </svg></span><span>Plants</span></h3>
+      <div class="lx-cards" data-g="1">
+        <article class="lx-card" data-word="die Wurzel" data-g="1" tabindex="0">
+          <div class="lx-card__face">
+            <div class="lx-card__top"><span class="lx-ico"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M14 9.536V7a4 4 0 0 1 4-4h1.5a.5.5 0 0 1 .5.5V5a4 4 0 0 1-4 4 4 4 0 0 0-4 4c0 2 1 3 1 5a5 5 0 0 1-1 3" /> <path d="M4 9a5 5 0 0 1 8 4 5 5 0 0 1-8-4" /> <path d="M5 21h14" /> </svg></span><div class="lx-card__w"><b class="lx-card__tr" lang="de"><i class="lx-art lx-art--die">die</i> Wurzel</b><span class="lx-card__ru">root</span></div><button type="button" class="lx-say" data-say="die Wurzel" aria-label="Listen: die Wurzel" data-ui><span class="lx-say__ico"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M11 4.702a.705.705 0 0 0-1.203-.498L6.413 7.587A1.4 1.4 0 0 1 5.416 8H3a1 1 0 0 0-1 1v6a1 1 0 0 0 1 1h2.416a1.4 1.4 0 0 1 .997.413l3.383 3.384A.705.705 0 0 0 11 19.298z" /> <path d="M16 9a5 5 0 0 1 0 6" /> <path d="M19.364 18.364a9 9 0 0 0 0-12.728" /> </svg></span></button></div>
+            <p class="lx-card__sub" data-ui><span>pl.</span> <b lang="de">die Wurzeln</b></p>
+            <p class="lx-card__tags" data-ui><span class="lx-card__pos">noun</span></p>
+          </div>
+          <div class="lx-card__back">
+            
+            <dl class="lx-card__forms" data-ui><div><dt>goes with</dt><dd lang="de">mit der Wurzel ausreißen</dd></div></dl>
+            <div class="lx-ex"><p class="lx-ex__tr" lang="de"><a-say>Löwenzahn muss man mit der ganzen Wurzel ausreißen.</a-say></p><p class="lx-ex__ru">You have to pull dandelions out with the whole root.</p></div>
+            <div class="lx-ex"><p class="lx-ex__tr" lang="de"><a-say>Die Wurzeln der Platane haben den Gehsteig angehoben.</a-say></p><p class="lx-ex__ru">The roots of the plane tree have lifted the sidewalk.</p></div>
+            
+          </div>
+          <div class="lx-card__acts" data-ui><button type="button" class="lx-card__flip" aria-expanded="false">Examples</button><button type="button" class="lx-card__know" aria-pressed="false">Got it</button></div>
+        </article>
+        <article class="lx-card" data-passive data-word="der Stängel" data-g="1" tabindex="0">
+          <div class="lx-card__face">
+            <div class="lx-card__top"><span class="lx-ico"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M12 5a3 3 0 1 1 3 3m-3-3a3 3 0 1 0-3 3m3-3v1M9 8a3 3 0 1 0 3 3M9 8h1m5 0a3 3 0 1 1-3 3m3-3h-1m-2 3v-1" /> <circle cx="12" cy="8" r="2" /> <path d="M12 10v12" /> <path d="M12 22c4.2 0 7-1.667 7-5-4.2 0-7 1.667-7 5Z" /> <path d="M12 22c-4.2 0-7-1.667-7-5 4.2 0 7 1.667 7 5Z" /> </svg></span><div class="lx-card__w"><b class="lx-card__tr" lang="de"><i class="lx-art lx-art--der">der</i> Stängel</b><span class="lx-card__ru">stem</span></div><button type="button" class="lx-say" data-say="der Stängel" aria-label="Listen: der Stängel" data-ui><span class="lx-say__ico"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M11 4.702a.705.705 0 0 0-1.203-.498L6.413 7.587A1.4 1.4 0 0 1 5.416 8H3a1 1 0 0 0-1 1v6a1 1 0 0 0 1 1h2.416a1.4 1.4 0 0 1 .997.413l3.383 3.384A.705.705 0 0 0 11 19.298z" /> <path d="M16 9a5 5 0 0 1 0 6" /> <path d="M19.364 18.364a9 9 0 0 0 0-12.728" /> </svg></span></button></div>
+            <p class="lx-card__sub" data-ui><span>pl.</span> <b lang="de">die Stängel</b></p>
+            <p class="lx-card__tags" data-ui><span class="lx-card__pos">noun</span><span class="lx-card__pos lx-card__pos--passive">just recognize</span></p>
+          </div>
+          <div class="lx-card__back">
+            
+            <dl class="lx-card__forms" data-ui><div><dt>goes with</dt><dd lang="de">den Stängel anschneiden</dd></div></dl>
+            <div class="lx-ex"><p class="lx-ex__tr" lang="de"><a-say>Schneiden Sie die Stängel schräg an, dann ziehen sie mehr Wasser.</a-say></p><p class="lx-ex__ru">Cut the stems at an angle, then they draw more water.</p></div>
+            <div class="lx-ex"><p class="lx-ex__tr" lang="de"><a-say>An jedem Stängel sitzen drei bis vier Blüten.</a-say></p><p class="lx-ex__ru">Each stem carries three to four blossoms.</p></div>
+            
+          </div>
+          <div class="lx-card__acts" data-ui><button type="button" class="lx-card__flip" aria-expanded="false">Examples</button><button type="button" class="lx-card__know" aria-pressed="false">Got it</button></div>
+        </article>
+        <article class="lx-card" data-word="die Knospe" data-g="1" tabindex="0">
+          <div class="lx-card__face">
+            <div class="lx-card__top"><span class="lx-ico"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <circle cx="12" cy="12" r="3" /> <path d="M12 16.5A4.5 4.5 0 1 1 7.5 12 4.5 4.5 0 1 1 12 7.5a4.5 4.5 0 1 1 4.5 4.5 4.5 4.5 0 1 1-4.5 4.5" /> <path d="M12 7.5V9" /> <path d="M7.5 12H9" /> <path d="M16.5 12H15" /> <path d="M12 16.5V15" /> <path d="m8 8 1.88 1.88" /> <path d="M14.12 9.88 16 8" /> <path d="m8 16 1.88-1.88" /> <path d="M14.12 14.12 16 16" /> </svg></span><div class="lx-card__w"><b class="lx-card__tr" lang="de"><i class="lx-art lx-art--die">die</i> Knospe</b><span class="lx-card__ru">bud</span></div><button type="button" class="lx-say" data-say="die Knospe" aria-label="Listen: die Knospe" data-ui><span class="lx-say__ico"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M11 4.702a.705.705 0 0 0-1.203-.498L6.413 7.587A1.4 1.4 0 0 1 5.416 8H3a1 1 0 0 0-1 1v6a1 1 0 0 0 1 1h2.416a1.4 1.4 0 0 1 .997.413l3.383 3.384A.705.705 0 0 0 11 19.298z" /> <path d="M16 9a5 5 0 0 1 0 6" /> <path d="M19.364 18.364a9 9 0 0 0 0-12.728" /> </svg></span></button></div>
+            <p class="lx-card__sub" data-ui><span>pl.</span> <b lang="de">die Knospen</b></p>
+            <p class="lx-card__tags" data-ui><span class="lx-card__pos">noun</span></p>
+          </div>
+          <div class="lx-card__back">
+            
+            <dl class="lx-card__forms" data-ui><div><dt>goes with</dt><dd lang="de">Knospen treiben</dd></div></dl>
+            <div class="lx-ex"><p class="lx-ex__tr" lang="de"><a-say>Über Nacht ist die erste Knospe aufgegangen.</a-say></p><p class="lx-ex__ru">The first bud opened overnight.</p></div>
+            <div class="lx-ex"><p class="lx-ex__tr" lang="de"><a-say>Der Kirschbaum treibt schon im Februar Knospen.</a-say></p><p class="lx-ex__ru">The cherry tree is putting out buds as early as February.</p></div>
+            
+          </div>
+          <div class="lx-card__acts" data-ui><button type="button" class="lx-card__flip" aria-expanded="false">Examples</button><button type="button" class="lx-card__know" aria-pressed="false">Got it</button></div>
+        </article>
+        <article class="lx-card" data-passive data-word="die Rinde" data-g="1" tabindex="0">
+          <div class="lx-card__face">
+            <div class="lx-card__top"><span class="lx-ico"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M10 10v.2A3 3 0 0 1 8.9 16H5a3 3 0 0 1-1-5.8V10a3 3 0 0 1 6 0Z" /> <path d="M7 16v6" /> <path d="M13 19v3" /> <path d="M12 19h8.3a1 1 0 0 0 .7-1.7L18 14h.3a1 1 0 0 0 .7-1.7L16 9h.2a1 1 0 0 0 .8-1.7L13 3l-1.4 1.5" /> </svg></span><div class="lx-card__w"><b class="lx-card__tr" lang="de"><i class="lx-art lx-art--die">die</i> Rinde</b><span class="lx-card__ru">bark</span></div><button type="button" class="lx-say" data-say="die Rinde" aria-label="Listen: die Rinde" data-ui><span class="lx-say__ico"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M11 4.702a.705.705 0 0 0-1.203-.498L6.413 7.587A1.4 1.4 0 0 1 5.416 8H3a1 1 0 0 0-1 1v6a1 1 0 0 0 1 1h2.416a1.4 1.4 0 0 1 .997.413l3.383 3.384A.705.705 0 0 0 11 19.298z" /> <path d="M16 9a5 5 0 0 1 0 6" /> <path d="M19.364 18.364a9 9 0 0 0 0-12.728" /> </svg></span></button></div>
+            <p class="lx-card__sub" data-ui><span>pl.</span> <b lang="de">die Rinden</b></p>
+            <p class="lx-card__tags" data-ui><span class="lx-card__pos">noun</span><span class="lx-card__pos lx-card__pos--passive">just recognize</span></p>
+          </div>
+          <div class="lx-card__back">
+            
+            <dl class="lx-card__forms" data-ui><div><dt>goes with</dt><dd lang="de">die raue Rinde</dd></div></dl>
+            <div class="lx-ex"><p class="lx-ex__tr" lang="de"><a-say>Unter der Rinde überwintern Hunderte von Käfern.</a-say></p><p class="lx-ex__ru">Hundreds of beetles spend the winter under the bark.</p></div>
+            <div class="lx-ex"><p class="lx-ex__tr" lang="de"><a-say>Die Rinde der Birke löst sich in dünnen Streifen.</a-say></p><p class="lx-ex__ru">Birch bark comes off in thin strips.</p></div>
+            <p class="lx-card__note">Bread has one too, the crust: Lew isst das Brot nur ohne Rinde.</p>
+          </div>
+          <div class="lx-card__acts" data-ui><button type="button" class="lx-card__flip" aria-expanded="false">Examples</button><button type="button" class="lx-card__know" aria-pressed="false">Got it</button></div>
+        </article>
+        <article class="lx-card" data-word="das Unkraut" data-g="1" tabindex="0">
+          <div class="lx-card__face">
+            <div class="lx-card__top"><span class="lx-ico"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M11 20a10 10 0 0010-10 25.9 25.9 0 00-1.04-7.281 1 1 0 00-1.755-.325C15.833 5.5 13 5.5 9.8 6.1A7 7 0 0011 20" /> <path d="M2 21a5 5 0 012.911-4.544C7.613 15.212 8.351 15.24 11 13" /> </svg></span><div class="lx-card__w"><b class="lx-card__tr" lang="de"><i class="lx-art lx-art--das">das</i> Unkraut</b><span class="lx-card__ru">weed</span></div><button type="button" class="lx-say" data-say="das Unkraut" aria-label="Listen: das Unkraut" data-ui><span class="lx-say__ico"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M11 4.702a.705.705 0 0 0-1.203-.498L6.413 7.587A1.4 1.4 0 0 1 5.416 8H3a1 1 0 0 0-1 1v6a1 1 0 0 0 1 1h2.416a1.4 1.4 0 0 1 .997.413l3.383 3.384A.705.705 0 0 0 11 19.298z" /> <path d="M16 9a5 5 0 0 1 0 6" /> <path d="M19.364 18.364a9 9 0 0 0 0-12.728" /> </svg></span></button></div>
+            <p class="lx-card__sub" data-ui><span>pl.</span> <b lang="de">die Unkräuter</b></p>
+            <p class="lx-card__tags" data-ui><span class="lx-card__pos">noun</span></p>
+          </div>
+          <div class="lx-card__back">
+            
+            <dl class="lx-card__forms" data-ui><div><dt>goes with</dt><dd lang="de">Unkraut jäten</dd></div></dl>
+            <div class="lx-ex"><p class="lx-ex__tr" lang="de"><a-say>Ob etwas Unkraut ist, hängt vom Gärtner ab.</a-say></p><p class="lx-ex__ru">Whether something is a weed depends on the gardener.</p></div>
+            <div class="lx-ex"><p class="lx-ex__tr" lang="de"><a-say>Am Wochenende jäten wir im Gemeinschaftsgarten Unkraut.</a-say></p><p class="lx-ex__ru">On the weekend we pull weeds in the community garden.</p></div>
+            
+          </div>
+          <div class="lx-card__acts" data-ui><button type="button" class="lx-card__flip" aria-expanded="false">Examples</button><button type="button" class="lx-card__know" aria-pressed="false">Got it</button></div>
+        </article>
+        <article class="lx-card" data-word="gedeihen" data-g="1" tabindex="0">
+          <div class="lx-card__face">
+            <div class="lx-card__top"><span class="lx-ico"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M16 7h6v6" /> <path d="m22 7-8.5 8.5-5-5L2 17" /> </svg></span><div class="lx-card__w"><b class="lx-card__tr" lang="de">gedeihen</b><span class="lx-card__ru">to thrive</span></div><button type="button" class="lx-say" data-say="gedeihen" aria-label="Listen: gedeihen" data-ui><span class="lx-say__ico"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M11 4.702a.705.705 0 0 0-1.203-.498L6.413 7.587A1.4 1.4 0 0 1 5.416 8H3a1 1 0 0 0-1 1v6a1 1 0 0 0 1 1h2.416a1.4 1.4 0 0 1 .997.413l3.383 3.384A.705.705 0 0 0 11 19.298z" /> <path d="M16 9a5 5 0 0 1 0 6" /> <path d="M19.364 18.364a9 9 0 0 0 0-12.728" /> </svg></span></button></div>
+            <p class="lx-card__sub" data-ui><b lang="de">er gedeiht, ist gediehen</b></p>
+            <p class="lx-card__tags" data-ui><span class="lx-card__pos">verb</span></p>
+          </div>
+          <div class="lx-card__back">
+            
+            <dl class="lx-card__forms" data-ui><div><dt>er, sie, es</dt><dd lang="de">gedeiht</dd></div><div><dt>Präteritum</dt><dd lang="de">gedieh</dd></div><div><dt>Perfekt</dt><dd lang="de">ist gediehen</dd></div><div><dt>pattern</dt><dd lang="de">auf sandigem Boden gedeihen</dd></div></dl>
+            <div class="lx-ex"><p class="lx-ex__tr" lang="de"><a-say>Lavendel gedeiht auch auf kargem Boden.</a-say></p><p class="lx-ex__ru">Lavender thrives even in poor soil.</p></div>
+            <div class="lx-ex"><p class="lx-ex__tr" lang="de"><a-say>Unter ihrer Pflege ist sogar die Zitrone gediehen.</a-say></p><p class="lx-ex__ru">Under her care even the lemon tree has thrived.</p></div>
+            <p class="lx-card__note">Also used for people and projects: Das Projekt gedeiht prächtig.</p>
+          </div>
+          <div class="lx-card__acts" data-ui><button type="button" class="lx-card__flip" aria-expanded="false">Examples</button><button type="button" class="lx-card__know" aria-pressed="false">Got it</button></div>
+        </article>
+        <article class="lx-card" data-word="verwelken" data-g="1" tabindex="0">
+          <div class="lx-card__face">
+            <div class="lx-card__top"><span class="lx-ico"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M12 5a3 3 0 1 1 3 3m-3-3a3 3 0 1 0-3 3m3-3v1M9 8a3 3 0 1 0 3 3M9 8h1m5 0a3 3 0 1 1-3 3m3-3h-1m-2 3v-1" /> <circle cx="12" cy="8" r="2" /> <path d="M12 10v12" /> <path d="M12 22c4.2 0 7-1.667 7-5-4.2 0-7 1.667-7 5Z" /> <path d="M12 22c-4.2 0-7-1.667-7-5 4.2 0 7 1.667 7 5Z" /> </svg></span><div class="lx-card__w"><b class="lx-card__tr" lang="de">verwelken</b><span class="lx-card__ru">to wilt</span></div><button type="button" class="lx-say" data-say="verwelken" aria-label="Listen: verwelken" data-ui><span class="lx-say__ico"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M11 4.702a.705.705 0 0 0-1.203-.498L6.413 7.587A1.4 1.4 0 0 1 5.416 8H3a1 1 0 0 0-1 1v6a1 1 0 0 0 1 1h2.416a1.4 1.4 0 0 1 .997.413l3.383 3.384A.705.705 0 0 0 11 19.298z" /> <path d="M16 9a5 5 0 0 1 0 6" /> <path d="M19.364 18.364a9 9 0 0 0 0-12.728" /> </svg></span></button></div>
+            <p class="lx-card__sub" data-ui><b lang="de">er verwelkt, ist verwelkt</b></p>
+            <p class="lx-card__tags" data-ui><span class="lx-card__pos">verb</span></p>
+          </div>
+          <div class="lx-card__back">
+            
+            <dl class="lx-card__forms" data-ui><div><dt>er, sie, es</dt><dd lang="de">verwelkt</dd></div><div><dt>Präteritum</dt><dd lang="de">verwelkte</dd></div><div><dt>Perfekt</dt><dd lang="de">ist verwelkt</dd></div><div><dt>pattern</dt><dd lang="de">in der Hitze verwelken</dd></div></dl>
+            <div class="lx-ex"><p class="lx-ex__tr" lang="de"><a-say>Ohne Wasser verwelken die Tulpen innerhalb eines Tages.</a-say></p><p class="lx-ex__ru">Without water the tulips wilt within a day.</p></div>
+            <div class="lx-ex"><p class="lx-ex__tr" lang="de"><a-say>Als ich aus dem Urlaub kam, war das Basilikum verwelkt.</a-say></p><p class="lx-ex__ru">When I came back from vacation, the basil had wilted.</p></div>
+            
+          </div>
+          <div class="lx-card__acts" data-ui><button type="button" class="lx-card__flip" aria-expanded="false">Examples</button><button type="button" class="lx-card__know" aria-pressed="false">Got it</button></div>
+        </article>
+      </div>
+      <h3 class="lx-group" data-g="2"><span class="lx-group__ico"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2" /> <path d="M16 3.128a4 4 0 0 1 0 7.744" /> <path d="M22 21v-2a4 4 0 0 0-3-3.87" /> <circle cx="9" cy="7" r="4" /> </svg></span><span>Life together</span></h3>
+      <div class="lx-cards" data-g="2">
+        <article class="lx-card" data-word="die Art" data-g="2" tabindex="0">
+          <div class="lx-card__face">
+            <div class="lx-card__top"><span class="lx-ico"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="m10 16 1.5 1.5" /> <path d="m14 8-1.5-1.5" /> <path d="M15 2c-1.798 1.998-2.518 3.995-2.807 5.993" /> <path d="m16.5 10.5 1 1" /> <path d="m17 6-2.891-2.891" /> <path d="M2 15c6.667-6 13.333 0 20-6" /> <path d="m20 9 .891.891" /> <path d="M3.109 14.109 4 15" /> <path d="m6.5 12.5 1 1" /> <path d="m7 18 2.891 2.891" /> <path d="M9 22c1.798-1.998 2.518-3.995 2.807-5.993" /> </svg></span><div class="lx-card__w"><b class="lx-card__tr" lang="de"><i class="lx-art lx-art--die">die</i> Art</b><span class="lx-card__ru">species</span></div><button type="button" class="lx-say" data-say="die Art" aria-label="Listen: die Art" data-ui><span class="lx-say__ico"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M11 4.702a.705.705 0 0 0-1.203-.498L6.413 7.587A1.4 1.4 0 0 1 5.416 8H3a1 1 0 0 0-1 1v6a1 1 0 0 0 1 1h2.416a1.4 1.4 0 0 1 .997.413l3.383 3.384A.705.705 0 0 0 11 19.298z" /> <path d="M16 9a5 5 0 0 1 0 6" /> <path d="M19.364 18.364a9 9 0 0 0 0-12.728" /> </svg></span></button></div>
+            <p class="lx-card__sub" data-ui><span>pl.</span> <b lang="de">die Arten</b></p>
+            <p class="lx-card__tags" data-ui><span class="lx-card__pos">noun</span></p>
+          </div>
+          <div class="lx-card__back">
+            
+            <dl class="lx-card__forms" data-ui><div><dt>goes with</dt><dd lang="de">eine bedrohte Art</dd></div></dl>
+            <div class="lx-ex"><p class="lx-ex__tr" lang="de"><a-say>Allein in dieser Wiese wachsen über sechzig Arten.</a-say></p><p class="lx-ex__ru">More than sixty species grow in this meadow alone.</p></div>
+            <div class="lx-ex"><p class="lx-ex__tr" lang="de"><a-say>Jede Art besetzt ihre eigene Nische.</a-say></p><p class="lx-ex__ru">Each species occupies its own niche.</p></div>
+            <p class="lx-card__note">Art also means “way”: auf diese Art. And artig describes a well-behaved child.</p>
+          </div>
+          <div class="lx-card__acts" data-ui><button type="button" class="lx-card__flip" aria-expanded="false">Examples</button><button type="button" class="lx-card__know" aria-pressed="false">Got it</button></div>
+        </article>
+        <article class="lx-card" data-word="der Artgenosse" data-g="2" tabindex="0">
+          <div class="lx-card__face">
+            <div class="lx-card__top"><span class="lx-ico"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2" /> <path d="M16 3.128a4 4 0 0 1 0 7.744" /> <path d="M22 21v-2a4 4 0 0 0-3-3.87" /> <circle cx="9" cy="7" r="4" /> </svg></span><div class="lx-card__w"><b class="lx-card__tr" lang="de"><i class="lx-art lx-art--der">der</i> Artgenosse</b><span class="lx-card__ru">member of the same species</span></div><button type="button" class="lx-say" data-say="der Artgenosse" aria-label="Listen: der Artgenosse" data-ui><span class="lx-say__ico"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M11 4.702a.705.705 0 0 0-1.203-.498L6.413 7.587A1.4 1.4 0 0 1 5.416 8H3a1 1 0 0 0-1 1v6a1 1 0 0 0 1 1h2.416a1.4 1.4 0 0 1 .997.413l3.383 3.384A.705.705 0 0 0 11 19.298z" /> <path d="M16 9a5 5 0 0 1 0 6" /> <path d="M19.364 18.364a9 9 0 0 0 0-12.728" /> </svg></span></button></div>
+            <p class="lx-card__sub" data-ui><span>pl.</span> <b lang="de">die Artgenossen</b></p>
+            <p class="lx-card__tags" data-ui><span class="lx-card__pos">noun</span></p>
+          </div>
+          <div class="lx-card__back">
+            
+            <dl class="lx-card__forms" data-ui><div><dt>goes with</dt><dd lang="de">die Artgenossen warnen</dd></div></dl>
+            <div class="lx-ex"><p class="lx-ex__tr" lang="de"><a-say>Mit einem lauten Ruf warnt die Krähe ihre Artgenossen.</a-say></p><p class="lx-ex__ru">With a loud call the crow warns its fellow crows.</p></div>
+            <div class="lx-ex"><p class="lx-ex__tr" lang="de"><a-say>Papageien verkümmern ohne den Kontakt zu einem Artgenossen.</a-say></p><p class="lx-ex__ru">Parrots waste away without contact with another of their kind.</p></div>
+            <p class="lx-card__note">Weak noun: den, dem, des Artgenossen. Bär, Hase, Affe and Löwe work the same way.</p>
+          </div>
+          <div class="lx-card__acts" data-ui><button type="button" class="lx-card__flip" aria-expanded="false">Examples</button><button type="button" class="lx-card__know" aria-pressed="false">Got it</button></div>
+        </article>
+        <article class="lx-card" data-passive data-word="die Bestäubung" data-g="2" tabindex="0">
+          <div class="lx-card__face">
+            <div class="lx-card__top"><span class="lx-ico"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <circle cx="12" cy="12" r="3" /> <path d="M12 16.5A4.5 4.5 0 1 1 7.5 12 4.5 4.5 0 1 1 12 7.5a4.5 4.5 0 1 1 4.5 4.5 4.5 4.5 0 1 1-4.5 4.5" /> <path d="M12 7.5V9" /> <path d="M7.5 12H9" /> <path d="M16.5 12H15" /> <path d="M12 16.5V15" /> <path d="m8 8 1.88 1.88" /> <path d="M14.12 9.88 16 8" /> <path d="m8 16 1.88-1.88" /> <path d="M14.12 14.12 16 16" /> </svg></span><div class="lx-card__w"><b class="lx-card__tr" lang="de"><i class="lx-art lx-art--die">die</i> Bestäubung</b><span class="lx-card__ru">pollination</span></div><button type="button" class="lx-say" data-say="die Bestäubung" aria-label="Listen: die Bestäubung" data-ui><span class="lx-say__ico"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M11 4.702a.705.705 0 0 0-1.203-.498L6.413 7.587A1.4 1.4 0 0 1 5.416 8H3a1 1 0 0 0-1 1v6a1 1 0 0 0 1 1h2.416a1.4 1.4 0 0 1 .997.413l3.383 3.384A.705.705 0 0 0 11 19.298z" /> <path d="M16 9a5 5 0 0 1 0 6" /> <path d="M19.364 18.364a9 9 0 0 0 0-12.728" /> </svg></span></button></div>
+            <p class="lx-card__sub" data-ui><span>singular only</span></p>
+            <p class="lx-card__tags" data-ui><span class="lx-card__pos">noun</span><span class="lx-card__pos lx-card__pos--passive">just recognize</span></p>
+          </div>
+          <div class="lx-card__back">
+            
+            <dl class="lx-card__forms" data-ui><div><dt>goes with</dt><dd lang="de">die Bestäubung durch Bienen</dd></div></dl>
+            <div class="lx-ex"><p class="lx-ex__tr" lang="de"><a-say>Ohne die Bestäubung durch Insekten gäbe es kaum Äpfel.</a-say></p><p class="lx-ex__ru">Without pollination by insects there would hardly be any apples.</p></div>
+            <div class="lx-ex"><p class="lx-ex__tr" lang="de"><a-say>Nachtfalter übernehmen die Bestäubung, wenn die Bienen schlafen.</a-say></p><p class="lx-ex__ru">Moths take over the pollination while the bees are asleep.</p></div>
+            
+          </div>
+          <div class="lx-card__acts" data-ui><button type="button" class="lx-card__flip" aria-expanded="false">Examples</button><button type="button" class="lx-card__know" aria-pressed="false">Got it</button></div>
+        </article>
+        <article class="lx-card" data-passive data-word="der Schädling" data-g="2" tabindex="0">
+          <div class="lx-card__face">
+            <div class="lx-card__top"><span class="lx-ico"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M12 20v-9" /> <path d="M14 7a4 4 0 0 1 4 4v3a6 6 0 0 1-12 0v-3a4 4 0 0 1 4-4z" /> <path d="M14.12 3.88 16 2" /> <path d="M21 21a4 4 0 0 0-3.81-4" /> <path d="M21 5a4 4 0 0 1-3.55 3.97" /> <path d="M22 13h-4" /> <path d="M3 21a4 4 0 0 1 3.81-4" /> <path d="M3 5a4 4 0 0 0 3.55 3.97" /> <path d="M6 13H2" /> <path d="m8 2 1.88 1.88" /> <path d="M9 7.13V6a3 3 0 1 1 6 0v1.13" /> </svg></span><div class="lx-card__w"><b class="lx-card__tr" lang="de"><i class="lx-art lx-art--der">der</i> Schädling</b><span class="lx-card__ru">pest</span></div><button type="button" class="lx-say" data-say="der Schädling" aria-label="Listen: der Schädling" data-ui><span class="lx-say__ico"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M11 4.702a.705.705 0 0 0-1.203-.498L6.413 7.587A1.4 1.4 0 0 1 5.416 8H3a1 1 0 0 0-1 1v6a1 1 0 0 0 1 1h2.416a1.4 1.4 0 0 1 .997.413l3.383 3.384A.705.705 0 0 0 11 19.298z" /> <path d="M16 9a5 5 0 0 1 0 6" /> <path d="M19.364 18.364a9 9 0 0 0 0-12.728" /> </svg></span></button></div>
+            <p class="lx-card__sub" data-ui><span>pl.</span> <b lang="de">die Schädlinge</b></p>
+            <p class="lx-card__tags" data-ui><span class="lx-card__pos">noun</span><span class="lx-card__pos lx-card__pos--passive">just recognize</span></p>
+          </div>
+          <div class="lx-card__back">
+            
+            <dl class="lx-card__forms" data-ui><div><dt>goes with</dt><dd lang="de">Schädlinge bekämpfen</dd></div></dl>
+            <div class="lx-ex"><p class="lx-ex__tr" lang="de"><a-say>Gegen diesen Schädling hilft einfaches Seifenwasser.</a-say></p><p class="lx-ex__ru">Plain soapy water helps against this pest.</p></div>
+            <div class="lx-ex"><p class="lx-ex__tr" lang="de"><a-say>Marienkäfer fressen Schädlinge und kosten nichts.</a-say></p><p class="lx-ex__ru">Ladybugs eat pests and work for free.</p></div>
+            <p class="lx-card__note">Its helpful counterpart is der Nützling. The roots are schaden and nützen.</p>
+          </div>
+          <div class="lx-card__acts" data-ui><button type="button" class="lx-card__flip" aria-expanded="false">Examples</button><button type="button" class="lx-card__know" aria-pressed="false">Got it</button></div>
+        </article>
+        <article class="lx-card" data-word="züchten" data-g="2" tabindex="0">
+          <div class="lx-card__face">
+            <div class="lx-card__top"><span class="lx-ico"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M13 16a3 3 0 0 1 2.24 5" /> <path d="M18 12h.01" /> <path d="M18 21h-8a4 4 0 0 1-4-4 7 7 0 0 1 7-7h.2L9.6 6.4a1 1 0 1 1 2.8-2.8L15.8 7h.2c3.3 0 6 2.7 6 6v1a2 2 0 0 1-2 2h-1a3 3 0 0 0-3 3" /> <path d="M20 8.54V4a2 2 0 1 0-4 0v3" /> <path d="M7.612 12.524a3 3 0 1 0-1.6 4.3" /> </svg></span><div class="lx-card__w"><b class="lx-card__tr" lang="de">züchten</b><span class="lx-card__ru">to breed</span></div><button type="button" class="lx-say" data-say="züchten" aria-label="Listen: züchten" data-ui><span class="lx-say__ico"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M11 4.702a.705.705 0 0 0-1.203-.498L6.413 7.587A1.4 1.4 0 0 1 5.416 8H3a1 1 0 0 0-1 1v6a1 1 0 0 0 1 1h2.416a1.4 1.4 0 0 1 .997.413l3.383 3.384A.705.705 0 0 0 11 19.298z" /> <path d="M16 9a5 5 0 0 1 0 6" /> <path d="M19.364 18.364a9 9 0 0 0 0-12.728" /> </svg></span></button></div>
+            <p class="lx-card__sub" data-ui><b lang="de">er züchtet, hat gezüchtet</b></p>
+            <p class="lx-card__tags" data-ui><span class="lx-card__pos">verb</span></p>
+          </div>
+          <div class="lx-card__back">
+            
+            <dl class="lx-card__forms" data-ui><div><dt>er, sie, es</dt><dd lang="de">züchtet</dd></div><div><dt>Präteritum</dt><dd lang="de">züchtete</dd></div><div><dt>Perfekt</dt><dd lang="de">hat gezüchtet</dd></div><div><dt>pattern</dt><dd lang="de">etw. (Akk.) züchten</dd></div></dl>
+            <div class="lx-ex"><p class="lx-ex__tr" lang="de"><a-say>Herr Novaks Vater hat Brieftauben gezüchtet.</a-say></p><p class="lx-ex__ru">Herr Novak's father bred carrier pigeons.</p></div>
+            <div class="lx-ex"><p class="lx-ex__tr" lang="de"><a-say>In dieser Gärtnerei werden seltene Rosen gezüchtet.</a-say></p><p class="lx-ex__ru">Rare roses are bred at this nursery.</p></div>
+            <p class="lx-card__note">Crops take anbauen. Children take erziehen, and so do dogs, with mixed results.</p>
+          </div>
+          <div class="lx-card__acts" data-ui><button type="button" class="lx-card__flip" aria-expanded="false">Examples</button><button type="button" class="lx-card__know" aria-pressed="false">Got it</button></div>
+        </article>
+        <article class="lx-card" data-word="heimisch" data-g="2" tabindex="0">
+          <div class="lx-card__face">
+            <div class="lx-card__top"><span class="lx-ico"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M20 10c0 4.993-5.539 10.193-7.399 11.799a1 1 0 0 1-1.202 0C9.539 20.193 4 14.993 4 10a8 8 0 0 1 16 0" /> <circle cx="12" cy="10" r="3" /> </svg></span><div class="lx-card__w"><b class="lx-card__tr" lang="de">heimisch</b><span class="lx-card__ru">native</span></div><button type="button" class="lx-say" data-say="heimisch" aria-label="Listen: heimisch" data-ui><span class="lx-say__ico"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M11 4.702a.705.705 0 0 0-1.203-.498L6.413 7.587A1.4 1.4 0 0 1 5.416 8H3a1 1 0 0 0-1 1v6a1 1 0 0 0 1 1h2.416a1.4 1.4 0 0 1 .997.413l3.383 3.384A.705.705 0 0 0 11 19.298z" /> <path d="M16 9a5 5 0 0 1 0 6" /> <path d="M19.364 18.364a9 9 0 0 0 0-12.728" /> </svg></span></button></div>
+            
+            <p class="lx-card__tags" data-ui><span class="lx-card__pos">adj.</span></p>
+          </div>
+          <div class="lx-card__back">
+            
+            <dl class="lx-card__forms" data-ui><div><dt>goes with</dt><dd lang="de">in Mitteleuropa heimisch</dd></div></dl>
+            <div class="lx-ex"><p class="lx-ex__tr" lang="de"><a-say>Heimische Sträucher ernähren deutlich mehr Vögel.</a-say></p><p class="lx-ex__ru">Native shrubs feed considerably more birds.</p></div>
+            <div class="lx-ex"><p class="lx-ex__tr" lang="de"><a-say>Der Waschbär ist hier eigentlich nicht heimisch.</a-say></p><p class="lx-ex__ru">The raccoon isn't actually native here.</p></div>
+            
+          </div>
+          <div class="lx-card__acts" data-ui><button type="button" class="lx-card__flip" aria-expanded="false">Examples</button><button type="button" class="lx-card__know" aria-pressed="false">Got it</button></div>
+        </article>
+        <article class="lx-card" data-word="artgerecht" data-g="2" tabindex="0">
+          <div class="lx-card__face">
+            <div class="lx-card__top"><span class="lx-ico"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M3.85 8.62a4 4 0 0 1 4.78-4.77 4 4 0 0 1 6.74 0 4 4 0 0 1 4.78 4.78 4 4 0 0 1 0 6.74 4 4 0 0 1-4.77 4.78 4 4 0 0 1-6.75 0 4 4 0 0 1-4.78-4.77 4 4 0 0 1 0-6.76Z" /> <path d="m16 9-5.5 5.5L8 12" /> </svg></span><div class="lx-card__w"><b class="lx-card__tr" lang="de">artgerecht</b><span class="lx-card__ru">appropriate to the species</span></div><button type="button" class="lx-say" data-say="artgerecht" aria-label="Listen: artgerecht" data-ui><span class="lx-say__ico"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M11 4.702a.705.705 0 0 0-1.203-.498L6.413 7.587A1.4 1.4 0 0 1 5.416 8H3a1 1 0 0 0-1 1v6a1 1 0 0 0 1 1h2.416a1.4 1.4 0 0 1 .997.413l3.383 3.384A.705.705 0 0 0 11 19.298z" /> <path d="M16 9a5 5 0 0 1 0 6" /> <path d="M19.364 18.364a9 9 0 0 0 0-12.728" /> </svg></span></button></div>
+            
+            <p class="lx-card__tags" data-ui><span class="lx-card__pos">adj.</span></p>
+          </div>
+          <div class="lx-card__back">
+            
+            <dl class="lx-card__forms" data-ui><div><dt>goes with</dt><dd lang="de">Tiere artgerecht halten</dd></div></dl>
+            <div class="lx-ex"><p class="lx-ex__tr" lang="de"><a-say>Ein Aquarium auf der Fensterbank ist kaum artgerecht.</a-say></p><p class="lx-ex__ru">An aquarium on the windowsill is hardly appropriate for fish.</p></div>
+            <div class="lx-ex"><p class="lx-ex__tr" lang="de"><a-say>Artgerecht gehaltene Hühner legen nicht unbedingt mehr Eier.</a-say></p><p class="lx-ex__ru">Hens kept as nature intended don't necessarily lay more eggs.</p></div>
+            
+          </div>
+          <div class="lx-card__acts" data-ui><button type="button" class="lx-card__flip" aria-expanded="false">Examples</button><button type="button" class="lx-card__know" aria-pressed="false">Got it</button></div>
+        </article>
+      </div>
+      <h3 class="lx-group" data-g="3"><span class="lx-group__ico"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M16 3a2 2 0 0 0-2 2v6a2 2 0 0 0 2 2 1 1 0 0 1 1 1v1a2 2 0 0 1-2 2 1 1 0 0 0-1 1v2a1 1 0 0 0 1 1 6 6 0 0 0 6-6V5a2 2 0 0 0-2-2z" /> <path d="M5 3a2 2 0 0 0-2 2v6a2 2 0 0 0 2 2 1 1 0 0 1 1 1v1a2 2 0 0 1-2 2 1 1 0 0 0-1 1v2a1 1 0 0 0 1 1 6 6 0 0 0 6-6V5a2 2 0 0 0-2-2z" /> </svg></span><span>Idioms with fur and leaves</span></h3>
+      <div class="lx-cards" data-g="3">
+        <article class="lx-card" data-word="Wurzeln schlagen" data-g="3" tabindex="0">
+          <div class="lx-card__face">
+            <div class="lx-card__top"><span class="lx-ico"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M8 19a4 4 0 0 1-2.24-7.32A3.5 3.5 0 0 1 9 6.03V6a3 3 0 1 1 6 0v.04a3.5 3.5 0 0 1 3.24 5.65A4 4 0 0 1 16 19Z" /> <path d="M12 19v3" /> </svg></span><div class="lx-card__w"><b class="lx-card__tr" lang="de">Wurzeln schlagen</b><span class="lx-card__ru">to put down roots</span></div><button type="button" class="lx-say" data-say="Wurzeln schlagen" aria-label="Listen: Wurzeln schlagen" data-ui><span class="lx-say__ico"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M11 4.702a.705.705 0 0 0-1.203-.498L6.413 7.587A1.4 1.4 0 0 1 5.416 8H3a1 1 0 0 0-1 1v6a1 1 0 0 0 1 1h2.416a1.4 1.4 0 0 1 .997.413l3.383 3.384A.705.705 0 0 0 11 19.298z" /> <path d="M16 9a5 5 0 0 1 0 6" /> <path d="M19.364 18.364a9 9 0 0 0 0-12.728" /> </svg></span></button></div>
+            
+            <p class="lx-card__tags" data-ui><span class="lx-card__pos">phrase</span></p>
+          </div>
+          <div class="lx-card__back">
+            
+            
+            <div class="lx-ex"><p class="lx-ex__tr" lang="de"><a-say>Der Ableger hat schon nach einer Woche Wurzeln geschlagen.</a-say></p><p class="lx-ex__ru">The cutting took root after just one week.</p></div>
+            <div class="lx-ex"><p class="lx-ex__tr" lang="de"><a-say>In Wien habe ich schneller Wurzeln geschlagen als gedacht.</a-say></p><p class="lx-ex__ru">I put down roots in Vienna faster than I expected.</p></div>
+            
+          </div>
+          <div class="lx-card__acts" data-ui><button type="button" class="lx-card__flip" aria-expanded="false">Examples</button><button type="button" class="lx-card__know" aria-pressed="false">Got it</button></div>
+        </article>
+        <article class="lx-card" data-passive data-word="vom Aussterben bedroht sein" data-g="3" tabindex="0">
+          <div class="lx-card__face">
+            <div class="lx-card__top"><span class="lx-ico"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3" /> <path d="M12 9v4" /> <path d="M12 17h.01" /> </svg></span><div class="lx-card__w"><b class="lx-card__tr" lang="de">vom Aussterben bedroht sein</b><span class="lx-card__ru">to be threatened with extinction</span></div><button type="button" class="lx-say" data-say="vom Aussterben bedroht sein" aria-label="Listen: vom Aussterben bedroht sein" data-ui><span class="lx-say__ico"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M11 4.702a.705.705 0 0 0-1.203-.498L6.413 7.587A1.4 1.4 0 0 1 5.416 8H3a1 1 0 0 0-1 1v6a1 1 0 0 0 1 1h2.416a1.4 1.4 0 0 1 .997.413l3.383 3.384A.705.705 0 0 0 11 19.298z" /> <path d="M16 9a5 5 0 0 1 0 6" /> <path d="M19.364 18.364a9 9 0 0 0 0-12.728" /> </svg></span></button></div>
+            
+            <p class="lx-card__tags" data-ui><span class="lx-card__pos">phrase</span><span class="lx-card__pos lx-card__pos--passive">just recognize</span></p>
+          </div>
+          <div class="lx-card__back">
+            
+            
+            <div class="lx-ex"><p class="lx-ex__tr" lang="de"><a-say>Das Spitzmaulnashorn ist seit Jahrzehnten vom Aussterben bedroht.</a-say></p><p class="lx-ex__ru">The black rhino has been threatened with extinction for decades.</p></div>
+            <div class="lx-ex"><p class="lx-ex__tr" lang="de"><a-say>Handgeschriebene Briefe sind offenbar ebenfalls vom Aussterben bedroht.</a-say></p><p class="lx-ex__ru">Handwritten letters are apparently threatened with extinction as well.</p></div>
+            
+          </div>
+          <div class="lx-card__acts" data-ui><button type="button" class="lx-card__flip" aria-expanded="false">Examples</button><button type="button" class="lx-card__know" aria-pressed="false">Got it</button></div>
+        </article>
+        <article class="lx-card" data-word="kein Blatt vor den Mund nehmen" data-g="3" tabindex="0">
+          <div class="lx-card__face">
+            <div class="lx-card__top"><span class="lx-ico"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M11 20a10 10 0 0010-10 25.9 25.9 0 00-1.04-7.281 1 1 0 00-1.755-.325C15.833 5.5 13 5.5 9.8 6.1A7 7 0 0011 20" /> <path d="M2 21a5 5 0 012.911-4.544C7.613 15.212 8.351 15.24 11 13" /> </svg></span><div class="lx-card__w"><b class="lx-card__tr" lang="de">kein Blatt vor den Mund nehmen</b><span class="lx-card__ru">to speak bluntly</span></div><button type="button" class="lx-say" data-say="kein Blatt vor den Mund nehmen" aria-label="Listen: kein Blatt vor den Mund nehmen" data-ui><span class="lx-say__ico"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M11 4.702a.705.705 0 0 0-1.203-.498L6.413 7.587A1.4 1.4 0 0 1 5.416 8H3a1 1 0 0 0-1 1v6a1 1 0 0 0 1 1h2.416a1.4 1.4 0 0 1 .997.413l3.383 3.384A.705.705 0 0 0 11 19.298z" /> <path d="M16 9a5 5 0 0 1 0 6" /> <path d="M19.364 18.364a9 9 0 0 0 0-12.728" /> </svg></span></button></div>
+            
+            <p class="lx-card__tags" data-ui><span class="lx-card__pos">phrase</span></p>
+          </div>
+          <div class="lx-card__back">
+            
+            
+            <div class="lx-ex"><p class="lx-ex__tr" lang="de"><a-say>Magdalena nimmt kein Blatt vor den Mund, auch nicht beim Chef.</a-say></p><p class="lx-ex__ru">Magdalena doesn't mince words, not even with the boss.</p></div>
+            <div class="lx-ex"><p class="lx-ex__tr" lang="de"><a-say>Nehmen Sie bitte kein Blatt vor den Mund: Was stört Sie an dem Text?</a-say></p><p class="lx-ex__ru">Please speak plainly: what bothers you about the text?</p></div>
+            
+          </div>
+          <div class="lx-card__acts" data-ui><button type="button" class="lx-card__flip" aria-expanded="false">Examples</button><button type="button" class="lx-card__know" aria-pressed="false">Got it</button></div>
+        </article>
+        <article class="lx-card" data-word="Da liegt der Hund begraben." data-g="3" tabindex="0">
+          <div class="lx-card__face">
+            <div class="lx-card__top"><span class="lx-ico"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M17 10c.7-.7 1.69 0 2.5 0a2.5 2.5 0 1 0 0-5 .5.5 0 0 1-.5-.5 2.5 2.5 0 1 0-5 0c0 .81.7 1.8 0 2.5l-7 7c-.7.7-1.69 0-2.5 0a2.5 2.5 0 0 0 0 5c.28 0 .5.22.5.5a2.5 2.5 0 1 0 5 0c0-.81-.7-1.8 0-2.5Z" /> </svg></span><div class="lx-card__w"><b class="lx-card__tr" lang="de">Da liegt der Hund begraben.</b><span class="lx-card__ru">that's the crux of the matter</span></div><button type="button" class="lx-say" data-say="Da liegt der Hund begraben." aria-label="Listen: Da liegt der Hund begraben." data-ui><span class="lx-say__ico"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M11 4.702a.705.705 0 0 0-1.203-.498L6.413 7.587A1.4 1.4 0 0 1 5.416 8H3a1 1 0 0 0-1 1v6a1 1 0 0 0 1 1h2.416a1.4 1.4 0 0 1 .997.413l3.383 3.384A.705.705 0 0 0 11 19.298z" /> <path d="M16 9a5 5 0 0 1 0 6" /> <path d="M19.364 18.364a9 9 0 0 0 0-12.728" /> </svg></span></button></div>
+            
+            <p class="lx-card__tags" data-ui><span class="lx-card__pos">phrase</span></p>
+          </div>
+          <div class="lx-card__back">
+            
+            
+            <div class="lx-ex"><p class="lx-ex__tr" lang="de"><a-say>Der Topf hat gar kein Loch? Da liegt der Hund begraben!</a-say></p><p class="lx-ex__ru">The pot has no hole? That's the crux of the matter!</p></div>
+            <div class="lx-ex"><p class="lx-ex__tr" lang="de"><a-say>Niemand fühlt sich zuständig, und genau da liegt der Hund begraben.</a-say></p><p class="lx-ex__ru">Nobody feels responsible, and that's exactly where the problem lies.</p></div>
+            
+          </div>
+          <div class="lx-card__acts" data-ui><button type="button" class="lx-card__flip" aria-expanded="false">Examples</button><button type="button" class="lx-card__know" aria-pressed="false">Got it</button></div>
+        </article>
+        <article class="lx-card" data-word="Tomaten auf den Augen haben" data-g="3" tabindex="0">
+          <div class="lx-card__face">
+            <div class="lx-card__top"><span class="lx-ico"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M2.062 12.348a1 1 0 0 1 0-.696 10.75 10.75 0 0 1 19.876 0 1 1 0 0 1 0 .696 10.75 10.75 0 0 1-19.876 0" /> <circle cx="12" cy="12" r="3" /> </svg></span><div class="lx-card__w"><b class="lx-card__tr" lang="de">Tomaten auf den Augen haben</b><span class="lx-card__ru">to miss what's right in front of you</span></div><button type="button" class="lx-say" data-say="Tomaten auf den Augen haben" aria-label="Listen: Tomaten auf den Augen haben" data-ui><span class="lx-say__ico"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M11 4.702a.705.705 0 0 0-1.203-.498L6.413 7.587A1.4 1.4 0 0 1 5.416 8H3a1 1 0 0 0-1 1v6a1 1 0 0 0 1 1h2.416a1.4 1.4 0 0 1 .997.413l3.383 3.384A.705.705 0 0 0 11 19.298z" /> <path d="M16 9a5 5 0 0 1 0 6" /> <path d="M19.364 18.364a9 9 0 0 0 0-12.728" /> </svg></span></button></div>
+            
+            <p class="lx-card__tags" data-ui><span class="lx-card__pos">phrase</span></p>
+          </div>
+          <div class="lx-card__back">
+            
+            
+            <div class="lx-ex"><p class="lx-ex__tr" lang="de"><a-say>Hast du Tomaten auf den Augen? Die Katze sitzt direkt vor dir!</a-say></p><p class="lx-ex__ru">Are you blind? The cat is sitting right in front of you!</p></div>
+            <div class="lx-ex"><p class="lx-ex__tr" lang="de"><a-say>Beim Korrigieren hatte ich offenbar Tomaten auf den Augen.</a-say></p><p class="lx-ex__ru">When I was proofreading, I clearly missed what was right in front of me.</p></div>
+            <p class="lx-card__note">About yourself it's self-irony, about others it sounds rude. Don't try it on your boss.</p>
+          </div>
+          <div class="lx-card__acts" data-ui><button type="button" class="lx-card__flip" aria-expanded="false">Examples</button><button type="button" class="lx-card__know" aria-pressed="false">Got it</button></div>
+        </article>
+      </div>
+      <div class="lx-foot" data-ui><button type="button" class="lx-btn lx-foot__next" data-tab-go="geschichte">Next: story</button></div>
+  </section>
 
-<script>
-const vocab=[
-{lvl:1,ic:'paw',art:'das',w:'Tier',tr:'teer',ru:'animal',ex:'Welches Tier magst du am liebsten?'},
-{lvl:1,ic:'flower',art:'die',w:'Pflanze',tr:'PFLAHN-tsuh',ru:'plant',ex:'Diese Pflanze braucht viel Wasser.'},
-{lvl:1,ic:'dog',art:'der',w:'Hund',tr:'hoont',ru:'dog',ex:'Der Hund bellt laut.'},
-{lvl:1,ic:'cat',art:'die',w:'Katze',tr:'KAHT-suh',ru:'cat',ex:'Die Katze schläft auf dem Sofa.'},
-{lvl:1,ic:'bird',art:'der',w:'Vogel',tr:'FOH-gel',ru:'bird',ex:'Der Vogel singt am Morgen.'},
-{lvl:1,ic:'fish',art:'der',w:'Fisch',tr:'fish',ru:'fish',ex:'Der Fisch schwimmt im Teich.'},
-{lvl:1,ic:'tree',art:'der',w:'Baum',tr:'bowm',ru:'tree',ex:'Der Baum ist sehr alt.'},
-{lvl:1,ic:'flower',art:'die',w:'Blume',tr:'BLOO-muh',ru:'flower',ex:'Die Blume blüht im Frühling.'},
-{lvl:1,ic:'grass',art:'das',w:'Gras',tr:'grahs',ru:'grass',ex:'Das Gras ist frisch gemäht.'},
-{lvl:1,ic:'leaf',art:'das',w:'Blatt',tr:'blaht',ru:'leaf',ex:'Im Herbst fällt das Blatt vom Baum.'},
-{lvl:1,ic:'tree',art:'der',w:'Wald',tr:'vahlt',ru:'forest',ex:'Im Wald leben viele Tiere.'},
-{lvl:1,ic:'bug',art:'das',w:'Insekt',tr:'in-ZEKT',ru:'insect',ex:'Das Insekt krabbelt über das Blatt.'},
-{lvl:1,ic:'paw',art:'',w:'leben',tr:'LAY-ben',ru:'to live',ex:'Diese Tiere leben im Wasser.'},
-{lvl:1,ic:'flower',art:'',w:'wachsen',tr:'VAHK-sen',ru:'to grow',ex:'Die Pflanze wächst sehr schnell.'},
-{lvl:1,ic:'flower',art:'',w:'blühen',tr:'BLÜ-en',ru:'to bloom',ex:'Die Rosen blühen im Juni.'},
-{lvl:1,ic:'paw',art:'',w:'füttern',tr:'FÜT-ern',ru:'to feed',ex:'Wir füttern die Vögel im Winter.'},
-{lvl:1,ic:'water',art:'',w:'gießen',tr:'GEE-sen',ru:'to water',ex:'Vergiss nicht, die Blumen zu gießen.'},
-{lvl:1,ic:'paw',art:'',w:'wild',tr:'vilt',ru:'wild',ex:'Wilde Tiere sind selten zahm.'},
-{lvl:1,ic:'cat',art:'das',w:'Haustier',tr:'HOWS-teer',ru:'pet',ex:'Hast du ein Haustier?'},
-{lvl:1,ic:'tree',art:'die',w:'Wurzel',tr:'VOOR-tsel',ru:'root',ex:'Die Wurzel reicht tief in die Erde.'},
-{lvl:2,ic:'mammal',art:'das',w:'Säugetier',tr:'ZOY-guh-teer',ru:'mammal',ex:'Der Wal ist das größte Säugetier.'},
-{lvl:2,ic:'wild',art:'das',w:'Raubtier',tr:'ROWP-teer',ru:'predator',ex:'Der Löwe ist ein Raubtier.'},
-{lvl:2,ic:'paw',art:'die',w:'Art',tr:'art',ru:'species',ex:'Diese Art ist sehr selten.'},
-{lvl:2,ic:'paw',art:'die',w:'Tierart',tr:'TEER-art',ru:'animal species',ex:'Viele Tierarten sind bedroht.'},
-{lvl:2,ic:'globe',art:'das',w:'Lebewesen',tr:'LAY-buh-vay-zen',ru:'living thing',ex:'Jedes Lebewesen ist wichtig.'},
-{lvl:2,ic:'bird',art:'der',w:'Lebensraum',tr:'LAY-bens-rowm',ru:'habitat',ex:'Der Lebensraum vieler Arten schrumpft.'},
-{lvl:2,ic:'shield',art:'',w:'bedroht',tr:'buh-DROHT',ru:'endangered, threatened',ex:'Viele Arten sind stark bedroht.'},
-{lvl:2,ic:'warn',art:'',w:'aussterben',tr:'OWS-shtair-ben',ru:'to die out',ex:'Diese Art droht auszusterben.'},
-{lvl:2,ic:'shield',art:'der',w:'Artenschutz',tr:'AR-ten-shoots',ru:'species protection',ex:'Artenschutz ist sehr wichtig.'},
-{lvl:2,ic:'seed',art:'der',w:'Samen',tr:'ZAH-men',ru:'seed',ex:'Aus dem Samen wächst eine Pflanze.'},
-{lvl:2,ic:'paw',art:'',w:'jagen',tr:'YAH-gen',ru:'to hunt',ex:'Füchse jagen meist nachts.'},
-{lvl:2,ic:'shield',art:'',w:'schützen',tr:'SHÜT-sen',ru:'to protect',ex:'Wir müssen bedrohte Tiere schützen.'},
-{lvl:2,ic:'bug',art:'',w:'bestäuben',tr:'buh-SHTOY-ben',ru:'to pollinate',ex:'Bienen bestäuben die Blüten.'},
-{lvl:2,ic:'flower',art:'die',w:'Blüte',tr:'BLÜ-tuh',ru:'blossom',ex:'Die Blüte duftet wunderbar.'},
-{lvl:2,ic:'wild',art:'',w:'heimisch',tr:'HY-mish',ru:'native (to a place)',ex:'Der Storch ist hier heimisch.'},
-{lvl:3,ic:'warn',art:'das',w:'Artensterben',tr:'AR-ten-shtair-ben',ru:'species extinction',ex:'Das Artensterben nimmt zu.'},
-{lvl:3,ic:'globe',art:'die',w:'Artenvielfalt',tr:'AR-ten-feel-fahlt',ru:'species diversity',ex:'Die Artenvielfalt muss erhalten bleiben.'},
-{lvl:3,ic:'leaf',art:'das',w:'Ökosystem',tr:'Ö-koh-züs-taym',ru:'ecosystem',ex:'Ein Ökosystem ist fein abgestimmt.'},
-{lvl:3,ic:'chain',art:'die',w:'Nahrungskette',tr:'NAH-roongs-ket-uh',ru:'food chain',ex:'Jede Art hat ihren Platz in der Nahrungskette.'},
-{lvl:3,ic:'globe',art:'die',w:'Biodiversität',tr:'bee-oh-dee-vair-zee-TAYT',ru:'biodiversity',ex:'Biodiversität sichert das Gleichgewicht.'},
-{lvl:3,ic:'warn',art:'',w:'ausrotten',tr:'OWS-rot-en',ru:'to wipe out',ex:'Der Mensch hat viele Arten ausgerottet.'},
-{lvl:3,ic:'wild',art:'die',w:'Wildbahn',tr:'VILT-bahn',ru:'the wild',ex:'In freier Wildbahn sind sie selten.'},
-{lvl:3,ic:'leaf',art:'',w:'einheimisch',tr:'EYEN-hy-mish',ru:'local, indigenous',ex:'Einheimische Arten sind oft empfindlich.'},
-{lvl:3,ic:'shield',art:'',w:'bewahren',tr:'buh-VAH-ren',ru:'to preserve',ex:'Wir müssen die Vielfalt bewahren.'},
-{lvl:3,ic:'globe',art:'das',w:'Gleichgewicht',tr:'GLYKH-guh-vikht',ru:'balance',ex:'Das ökologische Gleichgewicht ist fragil.'}
-];
-const phrases=[
-{de:'eine Art schützen',tr:'EYE-nuh art SHÜT-sen',ru:'to protect a species'},
-{de:'vom Aussterben bedroht sein',tr:'',ru:'to be threatened with extinction'},
-{de:'einen Lebensraum bewahren',tr:'',ru:'to preserve a habitat'},
-{de:'die Artenvielfalt erhalten',tr:'',ru:'to preserve species diversity'},
-{de:'bedrohte Arten retten',tr:'',ru:'to save endangered species'},
-{de:'die Pflanzen gießen',tr:'dee PFLAHN-tsen GEE-sen',ru:'to water the plants'},
-{de:'Tiere füttern',tr:'TEE-ruh FÜT-ern',ru:'to feed animals'},
-{de:'in freier Wildbahn leben',tr:'',ru:'to live in the wild'},
-{de:'das Gleichgewicht halten',tr:'',ru:'to keep the balance'},
-{de:'Blüten bestäuben',tr:'BLÜ-ten buh-SHTOY-ben',ru:'to pollinate blossoms'},
-{de:'eine neue Art entdecken',tr:'',ru:'to discover a new species'},
-{de:'die Natur beobachten',tr:'dee nah-TOOR buh-OH-bahkh-ten',ru:'to observe nature'},
-{de:'einen Wald aufforsten',tr:'',ru:'to replant a forest'},
-{de:'Wurzeln schlagen',tr:'VOOR-tseln SHLAH-gen',ru:'to put down roots'},
-{de:'aus dem Samen wachsen',tr:'',ru:'to grow from a seed'},
-{de:'eine Art ausrotten',tr:'EYE-nuh art OWS-rot-en',ru:'to wipe out a species'},
-{de:'unter Naturschutz stehen',tr:'',ru:'to be under protection'},
-{de:'Teil der Nahrungskette sein',tr:'',ru:'to be part of the food chain'},
-{de:'die biologische Vielfalt fördern',tr:'',ru:'to promote biodiversity'},
-{de:'Lebensräume zerstören',tr:'',ru:'to destroy habitats'},
-{de:'sich an die Umwelt anpassen',tr:'',ru:'to adapt to the environment'},
-{de:'eine seltene Pflanze finden',tr:'',ru:'to find a rare plant'}
-];
-const redemittel=[
-{de:'Der Schutz der Artenvielfalt ist meiner Meinung nach entscheidend, weil …',ru:'In my opinion, protecting species diversity is crucial because …'},
-{de:'Ein großes Problem ist, dass immer mehr Arten aussterben.',ru:'A big problem is that more and more species are dying out.'},
-{de:'Jede Art erfüllt eine wichtige Funktion im Ökosystem.',ru:'Every species has an important function in the ecosystem.'},
-{de:'Einerseits braucht der Mensch Platz, andererseits zerstört er Lebensräume.',ru:'On the one hand people need space, on the other hand they destroy habitats.'},
-{de:'Es ist höchste Zeit, bedrohte Arten zu schützen.',ru:'It\'s high time to protect endangered species.'},
-{de:'Nicht nur große Tiere, sondern auch kleine Insekten sind wichtig.',ru:'Not only large animals but also small insects are important.'},
-{de:'Man sollte natürliche Lebensräume unbedingt bewahren.',ru:'Natural habitats should definitely be preserved.'},
-{de:'Im Vergleich zu früher gibt es heute viel weniger Arten.',ru:'Compared to the past, there are far fewer species today.'},
-{de:'Wenn wir die Natur zerstören, schaden wir letztlich uns selbst.',ru:'If we destroy nature, we end up harming ourselves.'},
-{de:'Letztlich hängt unser Überleben von einer intakten Natur ab.',ru:'In the end, our survival depends on nature being intact.'}
-];
-const wordbuild=[
-{root:'das Tier (animal)',d:'die <b>Tier</b>art · das <b>Tier</b>reich · <b>tier</b>isch · das Säuge<b>tier</b> · der <b>Tier</b>schutz · das Raub<b>tier</b>'},
-{root:'die Pflanze (plant)',d:'die <b>Pflanz</b>enart · <b>pflanz</b>lich · an<b>pflanz</b>en · die <b>Pflanz</b>ung · die Heil<b>pflanze</b>'},
-{root:'die Art (species)',d:'die <b>Arten</b>vielfalt · der <b>Arten</b>schutz · das <b>Arten</b>sterben · <b>art</b>gerecht · <b>art</b>eigen'},
-{root:'leben (to live)',d:'das <b>Lebe</b>wesen · der <b>Lebens</b>raum · <b>lebend</b>ig · der <b>Lebens</b>zyklus · die <b>Lebens</b>grundlage'},
-{root:'schützen (to protect)',d:'der <b>Schutz</b> · das <b>Schutz</b>gebiet · der Arten<b>schutz</b> · die <b>Schutz</b>maßnahme · <b>schützen</b>swert'}
-];
-const pairs=[
-{a:'das Tier',b:'die Pflanze',t:'opp',ru:'animal / plant'},
-{a:'wild',b:'zahm',t:'opp',ru:'wild / tame'},
-{a:'das Raubtier',b:'das Beutetier',t:'opp',ru:'predator / prey'},
-{a:'die Art',b:'die Spezies',t:'syn',ru:'species'},
-{a:'schützen',b:'ausrotten',t:'opp',ru:'to protect / to wipe out'},
-{a:'das Lebewesen',b:'der Organismus',t:'syn',ru:'living thing / organism'},
-{a:'heimisch',b:'fremd',t:'opp',ru:'native / non-native'},
-{a:'wachsen',b:'verwelken',t:'opp',ru:'to grow / to wilt'},
-{a:'das Haustier',b:'das Wildtier',t:'opp',ru:'pet / wild animal'}
-];
-const quiz=[
-{q:'After the definite article (Nom., Pl.): “die ___ Arten” (bedroht):',o:['bedrohte','bedrohten','bedrohter'],a:1,ex:'After die in the plural, the weak ending is -en: die bedrohten Arten.'},
-{q:'Without an article: “___ Wasser” (kalt, Nom., n):',o:['kaltes','kalte','kalten'],a:0,ex:'Strong declension: ending = gender/case → kaltes (n, Nom.).'},
-{q:'After “ein”: “ein ___ Vogel” (selten, Nom., m):',o:['seltener','seltene','seltenen'],a:0,ex:'Mixed: ein has no ending → the adjective takes -er (m, Nom.).'},
-{q:'The article of “Tier”:',o:['der','die','das'],a:2,ex:'das Tier (animal).'},
-{q:'The opposite of “wild”:',o:['zahm','heimisch','klein'],a:0,ex:'wild (wild) ↔ zahm (tame).'},
-{q:'“To pollinate blossoms”:',o:['Blüten bestäuben','Blüten gießen','Blüten jagen'],a:0,ex:'Blüten bestäuben: a fixed collocation (said of bees).'},
-{q:'“Nahrungskette” is:',o:['a nature reserve','food chain','biodiversity'],a:1,ex:'Nahrungskette: who eats whom in the ecosystem.'},
-{q:'Akkusativ, m: “den ___ Wald” (groß) –',o:['große','großen','großer'],a:1,ex:'After den (Akk., m), the weak ending is -en: den großen Wald.'}
-];
-const vc=document.getElementById('vocab');let cur=0;
-vocab.forEach(v=>{if(v.lvl!==cur){cur=v.lvl;const h=document.createElement('div');h.className='lvl l'+cur;h.textContent=cur===1?'B1 · Grundwortschatz':cur===2?'B2 · Aufbauwortschatz':'C1 · Oberstufe';vc.appendChild(h);}
-const a=v.art?'<span class="art '+v.art+'">'+v.art+'</span> ':'';
-const d=document.createElement('div');d.className='w l'+v.lvl;d.innerHTML='<div class="ic"><svg><use href="#ic-'+v.ic+'"/></svg></div><div class="b"><div class="t">'+a+v.w+'</div><div class="tr">'+v.tr+'</div><div class="ru">'+v.ru+'</div><div class="ex">'+v.ex+'</div></div>';vc.appendChild(d);});
-const pc=document.getElementById('phr');phrases.forEach(p=>{const d=document.createElement('div');d.className='p';d.innerHTML='<div class="de">'+p.de+'</div>'+(p.tr?'<div class="tr">['+p.tr+']</div>':'')+'<div class="ru">'+p.ru+'</div>';pc.appendChild(d);});
-const rc=document.getElementById('red');redemittel.forEach(r=>{const d=document.createElement('div');d.className='red';d.innerHTML='<div class="de">'+r.de+'</div><div class="ru">'+r.ru+'</div>';rc.appendChild(d);});
-const wbc=document.getElementById('wb');wordbuild.forEach(w=>{const d=document.createElement('div');d.className='wbi';d.innerHTML='<div class="root">'+w.root+'</div><div class="deriv">'+w.d+'</div>';wbc.appendChild(d);});
-const prc=document.getElementById('pairs');pairs.forEach(p=>{const d=document.createElement('div');d.className='pair';d.innerHTML='<span class="l">'+p.a+'</span><span class="sym">'+(p.t==='opp'?'≠':'=')+'</span><span class="r">'+p.b+'</span><span class="pru">'+p.ru+'</span>';prc.appendChild(d);});
-let qi=0,sc=0,ans=false;const qt=document.getElementById('qt'),qo=document.getElementById('qo'),qe=document.getElementById('qe'),qbar=document.getElementById('qbar'),qs=document.getElementById('qs'),qn=document.getElementById('qn'),qbody=document.getElementById('qbody');
-function rq(){ans=false;qn.disabled=true;qe.className='exp';const it=quiz[qi];qt.textContent=(qi+1)+'. '+it.q;qo.innerHTML='';qbar.style.width=(qi/quiz.length*100)+'%';it.o.forEach((o,i)=>{const b=document.createElement('button');b.className='opt';b.textContent=o;b.onclick=()=>pick(i,b,it);qo.appendChild(b);});}
-function pick(i,b,it){if(ans)return;ans=true;[...qo.children].forEach((x,j)=>{x.disabled=true;if(j===it.a)x.classList.add('ok');});if(i!==it.a)b.classList.add('no');if(i===it.a)sc++;qs.textContent=sc+' / '+quiz.length;qe.textContent='✔ '+it.ex;qe.className='exp show';qn.disabled=false;}
-qn.onclick=()=>{if(qi<quiz.length-1){qi++;rq();}else{qbar.style.width='100%';const p=Math.round(sc/quiz.length*100);qbody.innerHTML='<div class="qr"><div class="big">'+sc+' / '+quiz.length+'</div><p>'+(p>=80?'Ausgezeichnet!':p>=50?'Gut gemacht!':'Weiter üben!')+' ('+p+'%)</p></div>';qn.textContent='Neu';qn.onclick=()=>location.reload();}};
-rq();
+  <section data-section="geschichte" data-words="213" id="p-geschichte" class="lx-panel" role="tabpanel" aria-labelledby="t-geschichte">
+      <div class="lx-ph">
+        <h2>Two ostriches for the magazine</h2>
+        <p class="lx-kicker"><span class="lx-kicker__ico"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M15 12h-5" /> <path d="M15 8h-5" /> <path d="M19 17V5a2 2 0 0 0-2-2H4" /> <path d="M8 21h12a2 2 0 0 0 2-2v-1a1 1 0 0 0-1-1H11a1 1 0 0 0-1 1v1a2 2 0 1 1-4 0V5a2 2 0 1 0-4 0v2a1 1 0 0 0 1 1h3" /> </svg></span><span lang="de">Geschichte</span></p>
+        <p class="lx-hint">Tap the German words: you hear them and see the translation.</p>
+        <div class="lx-found" data-ui><span class="lx-found__bar"><i></i></span><span>Opened <b data-found>0</b> of <b>21</b></span></div>
+      </div>
+      <div class="lx-story">
+        <p>Magdalena commissioned a column from me on <span role="button" tabindex="0" class="lx-tw" lang="de" data-say="die Artenvielfalt" data-ru="biodiversity">die Artenvielfalt</span> in the big city, on one condition: no phrases like “nature is beautiful.” I decided to write from life. On my balcony a struggle for survival had been going on for a month: the basil <span role="button" tabindex="0" class="lx-tw" lang="de" data-say="war verwelkt" data-ru="had wilted">war verwelkt</span>, the only <span role="button" tabindex="0" class="lx-tw" lang="de" data-say="Knospe" data-ru="bud">Knospe</span> on the rose had dried up, and nothing but <span role="button" tabindex="0" class="lx-tw" lang="de" data-say="das Unkraut" data-ru="the weeds">das Unkraut</span> felt at home.</p>
+        <p>For the animals, Lew and I went to the zoo. The wolves there live <span role="button" tabindex="0" class="lx-tw" lang="de" data-say="im Rudel" data-ru="in a pack">im Rudel</span>, and the whole pack was lying with its back to the visitors. “Sie sind <span role="button" tabindex="0" class="lx-tw" lang="de" data-say="scheu" data-ru="shy">scheu</span>,” I guessed. “No,” said the keeper, “we simply keep them <span role="button" tabindex="0" class="lx-tw" lang="de" data-say="artgerecht" data-ru="the way their species needs">artgerecht</span>, so they're free not to look at you.” Lew remarked that his room could really use a rule like that.</p>
+        <p>When the issue was due, I wanted to treat the team to flowers and wrote to a nursery: “<span role="button" tabindex="0" class="lx-tw" lang="de" data-say="Ich hätte gern zwei Strauße" data-ru="I'd like two ostriches">Ich hätte gern zwei Strauße</span>, möglichst farbenfroh.” In my hurry I left out two dots above a letter. The answer came an hour later: “<span role="button" tabindex="0" class="lx-tw" lang="de" data-say="Strauße führen wir leider nicht" data-ru="unfortunately we don't stock ostriches">Strauße führen wir leider nicht</span>. They don't <span role="button" tabindex="0" class="lx-tw" lang="de" data-say="gedeihen" data-ru="thrive">gedeihen</span> all that well in Vienna either. Could it be that you need <span role="button" tabindex="0" class="lx-tw" lang="de" data-say="Sträuße" data-ru="bouquets">Sträuße</span>?”</p>
+        <p>I showed the email at the coffeehouse. Herr Novak put on his glasses and read it aloud in full detail. “<span role="button" tabindex="0" class="lx-tw" lang="de" data-say="Da liegt der Hund begraben" data-ru="that's the crux of the matter">Da liegt der Hund begraben</span>,” he announced to the whole room. <span role="button" tabindex="0" class="lx-tw" lang="de" data-say="Auf den ersten Blick" data-ru="at first glance">Auf den ersten Blick</span> it's two dots, in fact it's <span role="button" tabindex="0" class="lx-tw" lang="de" data-say="Gefieder" data-ru="plumage">Gefieder</span>, a beak and a hundred kilos of live weight. Resi brought me some water and asked whether I needed <span role="button" tabindex="0" class="lx-tw" lang="de" data-say="ein größeres Gehege" data-ru="a bigger enclosure">ein größeres Gehege</span>.</p>
+        <p>I opened the column with that email. Magdalena, who <span role="button" tabindex="0" class="lx-tw" lang="de" data-say="nimmt kein Blatt vor den Mund" data-ru="doesn't mince words">nimmt kein Blatt vor den Mund</span>, crossed out just one adjective and said: “Endlich etwas <span role="button" tabindex="0" class="lx-tw" lang="de" data-say="Lebendiges" data-ru="something alive">Lebendiges</span>.” On the balcony I now plant only <span role="button" tabindex="0" class="lx-tw" lang="de" data-say="heimische Kräuter" data-ru="native herbs">heimische Kräuter</span>. They <span role="button" tabindex="0" class="lx-tw" lang="de" data-say="haben Wurzeln geschlagen" data-ru="have put down roots">haben Wurzeln geschlagen</span>, and the first <span role="button" tabindex="0" class="lx-tw" lang="de" data-say="Hummel" data-ru="bumblebee">Hummel</span> has come by. As for the bouquet at the office, it had a tag written by Lew: “<span role="button" tabindex="0" class="lx-tw" lang="de" data-say="Bitte nicht füttern" data-ru="please do not feed">Bitte nicht füttern</span>.”</p>
+      </div>
+      <p class="lx-chips" data-ui><button type="button" class="lx-chip lx-chip--de" lang="de" data-find="die Artenvielfalt">die Artenvielfalt</button><button type="button" class="lx-chip lx-chip--de" lang="de" data-find="war verwelkt">war verwelkt</button><button type="button" class="lx-chip lx-chip--de" lang="de" data-find="Knospe">Knospe</button><button type="button" class="lx-chip lx-chip--de" lang="de" data-find="das Unkraut">das Unkraut</button><button type="button" class="lx-chip lx-chip--de" lang="de" data-find="im Rudel">im Rudel</button><button type="button" class="lx-chip lx-chip--de" lang="de" data-find="scheu">scheu</button><button type="button" class="lx-chip lx-chip--de" lang="de" data-find="artgerecht">artgerecht</button><button type="button" class="lx-chip lx-chip--de" lang="de" data-find="Ich hätte gern zwei Strauße">Ich hätte gern zwei Strauße</button><button type="button" class="lx-chip lx-chip--de" lang="de" data-find="Strauße führen wir leider nicht">Strauße führen wir leider nicht</button><button type="button" class="lx-chip lx-chip--de" lang="de" data-find="gedeihen">gedeihen</button><button type="button" class="lx-chip lx-chip--de" lang="de" data-find="Sträuße">Sträuße</button><button type="button" class="lx-chip lx-chip--de" lang="de" data-find="Da liegt der Hund begraben">Da liegt der Hund begraben</button><button type="button" class="lx-chip lx-chip--de" lang="de" data-find="Auf den ersten Blick">Auf den ersten Blick</button><button type="button" class="lx-chip lx-chip--de" lang="de" data-find="Gefieder">Gefieder</button><button type="button" class="lx-chip lx-chip--de" lang="de" data-find="ein größeres Gehege">ein größeres Gehege</button><button type="button" class="lx-chip lx-chip--de" lang="de" data-find="nimmt kein Blatt vor den Mund">nimmt kein Blatt vor den Mund</button><button type="button" class="lx-chip lx-chip--de" lang="de" data-find="Lebendiges">Lebendiges</button><button type="button" class="lx-chip lx-chip--de" lang="de" data-find="heimische Kräuter">heimische Kräuter</button><button type="button" class="lx-chip lx-chip--de" lang="de" data-find="haben Wurzeln geschlagen">haben Wurzeln geschlagen</button><button type="button" class="lx-chip lx-chip--de" lang="de" data-find="Hummel">Hummel</button><button type="button" class="lx-chip lx-chip--de" lang="de" data-find="Bitte nicht füttern">Bitte nicht füttern</button></p>
+      <div class="lx-foot" data-ui><button type="button" class="lx-btn lx-foot__next" data-tab-go="dialoge">Next: dialogues</button></div>
+  </section>
+
+  <section data-section="dialoge" data-words="326" id="p-dialoge" class="lx-panel" role="tabpanel" aria-labelledby="t-dialoge">
+      <div class="lx-ph">
+        <h2>Dialogues</h2>
+        <p class="lx-kicker"><span class="lx-kicker__ico"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M16 10a2 2 0 0 1-2 2H6.828a2 2 0 0 0-1.414.586l-2.202 2.202A.71.71 0 0 1 2 14.286V4a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z" /> <path d="M20 9a2 2 0 0 1 2 2v10.286a.71.71 0 0 1-1.212.502l-2.202-2.202A2 2 0 0 0 17.172 19H10a2 2 0 0 1-2-2v-1" /> </svg></span><span lang="de">Dialoge</span></p>
+        <p class="lx-hint">The lines appear one by one, like in a messenger. Tap a German line to hear it.</p>
+        <div class="lx-dsel" data-ui role="group" aria-label="Dialogue"><button type="button" class="lx-chip" data-dlg="0" aria-pressed="true">No feathers, please</button><button type="button" class="lx-chip" data-dlg="1" aria-pressed="false">Do elephants like fences?</button><button type="button" class="lx-chip" data-dlg="2" aria-pressed="false">The crow forgets nothing</button></div>
+      </div>
+      <div class="lx-dlg" data-dlg-box="0">
+        <div class="lx-dlg__head"><h3>No feathers, please</h3><span class="lx-badge lx-badge--short">short</span></div>
+        <p class="lx-place"><span class="lx-ico"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M20 10c0 4.993-5.539 10.193-7.399 11.799a1 1 0 0 1-1.202 0C9.539 20.193 4 14.993 4 10a8 8 0 0 1 16 0" /> <circle cx="12" cy="10" r="3" /> </svg></span><span>on the phone with a nursery on the edge of Vienna</span></p>
+        <div class="lx-chat" data-chat="0">
+          <div class="lx-msg" data-line="0" data-who="0"><span class="lx-msg__ava" aria-hidden="true" data-ui>G</span><span class="lx-msg__who" lang="de">Gärtner</span><p class="lx-msg__tr" lang="de" data-say="Gärtnerei Huber, grüß Gott! Sind Sie die Dame mit den Straußen?">Gärtnerei Huber, grüß Gott! Sind Sie die Dame mit den Straußen?</p><p class="lx-msg__ru">Huber's nursery, hello! Are you the lady with the ostriches?</p></div>
+          <div class="lx-msg lx-msg--me" data-line="1" data-who="1"><span class="lx-msg__ava" aria-hidden="true" data-ui>S</span><span class="lx-msg__who" lang="de">Stella</span><p class="lx-msg__tr" lang="de" data-say="Mit den Sträußen, bitte. Zwei Stück, und beide ohne Federn.">Mit den Sträußen, bitte. Zwei Stück, und beide ohne Federn.</p><p class="lx-msg__ru">With the bouquets, please. Two of them, both without feathers.</p></div>
+          <div class="lx-msg" data-line="2" data-who="0"><span class="lx-msg__ava" aria-hidden="true" data-ui>G</span><span class="lx-msg__who" lang="de">Gärtner</span><p class="lx-msg__tr" lang="de" data-say="Schade, wir hatten das Gehege schon geplant. Was darf es denn sein?">Schade, wir hatten das Gehege schon geplant. Was darf es denn sein?</p><p class="lx-msg__ru">Too bad, we had already planned the enclosure. What would you like, then?</p></div>
+          <div class="lx-msg lx-msg--me" data-line="3" data-who="1"><span class="lx-msg__ava" aria-hidden="true" data-ui>S</span><span class="lx-msg__who" lang="de">Stella</span><p class="lx-msg__tr" lang="de" data-say="Etwas Heimisches, das nicht nach zwei Tagen verwelkt.">Etwas Heimisches, das nicht nach zwei Tagen verwelkt.</p><p class="lx-msg__ru">Something native that doesn't wilt after two days.</p></div>
+          <div class="lx-msg" data-line="4" data-who="0"><span class="lx-msg__ava" aria-hidden="true" data-ui>G</span><span class="lx-msg__who" lang="de">Gärtner</span><p class="lx-msg__tr" lang="de" data-say="Dann nehme ich Zweige mit geschlossenen Knospen. Die gehen erst in der Vase auf.">Dann nehme ich Zweige mit geschlossenen Knospen. Die gehen erst in der Vase auf.</p><p class="lx-msg__ru">Then I'll take branches with closed buds. They only open once they're in the vase.</p></div>
+          <div class="lx-msg lx-msg--me" data-line="5" data-who="1"><span class="lx-msg__ava" aria-hidden="true" data-ui>S</span><span class="lx-msg__who" lang="de">Stella</span><p class="lx-msg__tr" lang="de" data-say="Wunderbar. Muss ich dabei etwas beachten?">Wunderbar. Muss ich dabei etwas beachten?</p><p class="lx-msg__ru">Wonderful. Is there anything I should keep in mind?</p></div>
+          <div class="lx-msg" data-line="6" data-who="0"><span class="lx-msg__ava" aria-hidden="true" data-ui>G</span><span class="lx-msg__who" lang="de">Gärtner</span><p class="lx-msg__tr" lang="de" data-say="Die Stängel schräg anschneiden und jeden zweiten Tag frisches Wasser.">Die Stängel schräg anschneiden und jeden zweiten Tag frisches Wasser.</p><p class="lx-msg__ru">Cut the stems at an angle and change the water every other day.</p></div>
+          <div class="lx-msg lx-msg--me" data-line="7" data-who="1"><span class="lx-msg__ava" aria-hidden="true" data-ui>S</span><span class="lx-msg__who" lang="de">Stella</span><p class="lx-msg__tr" lang="de" data-say="Danke. Die zwei Punkte auf dem U liefere ich hiermit nach.">Danke. Die zwei Punkte auf dem U liefere ich hiermit nach.</p><p class="lx-msg__ru">Thank you. I hereby deliver the two missing dots on the U.</p></div>
+        </div>
+        <div class="lx-chat__ctrl" data-ui><button type="button" class="lx-btn" data-next>Next line</button><button type="button" class="lx-btn lx-btn--ghost" data-all>Show all</button><label class="lx-switch"><input type="checkbox" data-ru checked> Translation</label></div>
+      </div>
+      <div class="lx-dlg" data-dlg-box="1">
+        <div class="lx-dlg__head"><h3>Do elephants like fences?</h3><span class="lx-badge lx-badge--medium">medium</span></div>
+        <p class="lx-place"><span class="lx-ico"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M20 10c0 4.993-5.539 10.193-7.399 11.799a1 1 0 0 1-1.202 0C9.539 20.193 4 14.993 4 10a8 8 0 0 1 16 0" /> <circle cx="12" cy="10" r="3" /> </svg></span><span>a university office, Stella's column on the desk</span></p>
+        <div class="lx-chat" data-chat="1">
+          <div class="lx-msg" data-line="0" data-who="0"><span class="lx-msg__ava" aria-hidden="true" data-ui>DO</span><span class="lx-msg__who" lang="de">Dr. Obi</span><p class="lx-msg__tr" lang="de" data-say="Sie waren also im Zoo. Haben Sie dort Tiere beobachtet oder Besucher?">Sie waren also im Zoo. Haben Sie dort Tiere beobachtet oder Besucher?</p><p class="lx-msg__ru">So you went to the zoo. Did you watch the animals or the visitors?</p></div>
+          <div class="lx-msg lx-msg--me" data-line="1" data-who="1"><span class="lx-msg__ava" aria-hidden="true" data-ui>S</span><span class="lx-msg__who" lang="de">Stella</span><p class="lx-msg__tr" lang="de" data-say="Beides. Die Tiere wirkten deutlich entspannter.">Beides. Die Tiere wirkten deutlich entspannter.</p><p class="lx-msg__ru">Both. The animals seemed considerably more relaxed.</p></div>
+          <div class="lx-msg" data-line="2" data-who="0"><span class="lx-msg__ava" aria-hidden="true" data-ui>DO</span><span class="lx-msg__who" lang="de">Dr. Obi</span><p class="lx-msg__tr" lang="de" data-say="Und woran machen Sie fest, dass eine Haltung artgerecht ist?">Und woran machen Sie fest, dass eine Haltung artgerecht ist?</p><p class="lx-msg__ru">And how do you determine that animals are kept appropriately?</p></div>
+          <div class="lx-msg lx-msg--me" data-line="3" data-who="1"><span class="lx-msg__ava" aria-hidden="true" data-ui>S</span><span class="lx-msg__who" lang="de">Stella</span><p class="lx-msg__tr" lang="de" data-say="Daran, dass sich die Tiere zurückziehen können. Das Rudel hat uns eine halbe Stunde lang den Rücken gezeigt.">Daran, dass sich die Tiere zurückziehen können. Das Rudel hat uns eine halbe Stunde lang den Rücken gezeigt.</p><p class="lx-msg__ru">By whether the animals can withdraw. The pack showed us its back for half an hour.</p></div>
+          <div class="lx-msg" data-line="4" data-who="0"><span class="lx-msg__ava" aria-hidden="true" data-ui>DO</span><span class="lx-msg__who" lang="de">Dr. Obi</span><p class="lx-msg__tr" lang="de" data-say="Rechtfertigt das denn den Zaun?">Rechtfertigt das denn den Zaun?</p><p class="lx-msg__ru">But does that justify the fence?</p></div>
+          <div class="lx-msg lx-msg--me" data-line="5" data-who="1"><span class="lx-msg__ava" aria-hidden="true" data-ui>S</span><span class="lx-msg__who" lang="de">Stella</span><p class="lx-msg__tr" lang="de" data-say="Reine Unterhaltung rechtfertigt ihn nicht. Manche Arten sind allerdings vom Aussterben bedroht, und für sie ist das Gehege die letzte Reserve.">Reine Unterhaltung rechtfertigt ihn nicht. Manche Arten sind allerdings vom Aussterben bedroht, und für sie ist das Gehege die letzte Reserve.</p><p class="lx-msg__ru">Mere entertainment doesn't justify it. But some species are threatened with extinction, and for them the enclosure is the last reserve.</p></div>
+          <div class="lx-msg" data-line="6" data-who="0"><span class="lx-msg__ava" aria-hidden="true" data-ui>DO</span><span class="lx-msg__who" lang="de">Dr. Obi</span><p class="lx-msg__tr" lang="de" data-say="Angenommen, die Art ist gerettet. Öffnen wir dann das Tor?">Angenommen, die Art ist gerettet. Öffnen wir dann das Tor?</p><p class="lx-msg__ru">Suppose the species is saved. Do we open the gate then?</p></div>
+          <div class="lx-msg lx-msg--me" data-line="7" data-who="1"><span class="lx-msg__ava" aria-hidden="true" data-ui>S</span><span class="lx-msg__who" lang="de">Stella</span><p class="lx-msg__tr" lang="de" data-say="Das hat Lew auch gefragt. Ich habe ihm versprochen, einen Soziologen um Rat zu bitten.">Das hat Lew auch gefragt. Ich habe ihm versprochen, einen Soziologen um Rat zu bitten.</p><p class="lx-msg__ru">Lew asked the same thing. I promised him I'd consult a sociologist.</p></div>
+        </div>
+        <div class="lx-chat__ctrl" data-ui><button type="button" class="lx-btn" data-next>Next line</button><button type="button" class="lx-btn lx-btn--ghost" data-all>Show all</button><label class="lx-switch"><input type="checkbox" data-ru checked> Translation</label></div>
+      </div>
+      <div class="lx-dlg" data-dlg-box="2">
+        <div class="lx-dlg__head"><h3>The crow forgets nothing</h3><span class="lx-badge lx-badge--long">long</span></div>
+        <p class="lx-place"><span class="lx-ico"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M20 10c0 4.993-5.539 10.193-7.399 11.799a1 1 0 0 1-1.202 0C9.539 20.193 4 14.993 4 10a8 8 0 0 1 16 0" /> <circle cx="12" cy="10" r="3" /> </svg></span><span>the coffeehouse, a table by the window, early morning</span></p>
+        <div class="lx-chat" data-chat="2">
+          <div class="lx-msg" data-line="0" data-who="0"><span class="lx-msg__ava" aria-hidden="true" data-ui>HN</span><span class="lx-msg__who" lang="de">Herr Novak</span><p class="lx-msg__tr" lang="de" data-say="Sie sehen müde aus. Hat Magdalena wieder drei Absätze gestrichen?">Sie sehen müde aus. Hat Magdalena wieder drei Absätze gestrichen?</p><p class="lx-msg__ru">You look tired. Has Magdalena cut three paragraphs again?</p></div>
+          <div class="lx-msg lx-msg--me" data-line="1" data-who="1"><span class="lx-msg__ava" aria-hidden="true" data-ui>S</span><span class="lx-msg__who" lang="de">Stella</span><p class="lx-msg__tr" lang="de" data-say="Schlimmer. Seit einer Woche weckt mich um fünf Uhr eine Krähe. Immer dieselbe.">Schlimmer. Seit einer Woche weckt mich um fünf Uhr eine Krähe. Immer dieselbe.</p><p class="lx-msg__ru">Worse. For a week a crow has been waking me at five. Always the same one.</p></div>
+          <div class="lx-msg" data-line="2" data-who="0"><span class="lx-msg__ava" aria-hidden="true" data-ui>HN</span><span class="lx-msg__who" lang="de">Herr Novak</span><p class="lx-msg__tr" lang="de" data-say="Haben Sie sie etwa verärgert?">Haben Sie sie etwa verärgert?</p><p class="lx-msg__ru">You haven't annoyed her by any chance?</p></div>
+          <div class="lx-msg lx-msg--me" data-line="3" data-who="1"><span class="lx-msg__ava" aria-hidden="true" data-ui>S</span><span class="lx-msg__who" lang="de">Stella</span><p class="lx-msg__tr" lang="de" data-say="Sie hat meine Setzlinge aus dem Topf gezogen. Da habe ich mit der Zeitung gewedelt.">Sie hat meine Setzlinge aus dem Topf gezogen. Da habe ich mit der Zeitung gewedelt.</p><p class="lx-msg__ru">She pulled my seedlings out of the pot. So I waved a newspaper at her.</p></div>
+          <div class="lx-msg" data-line="4" data-who="0"><span class="lx-msg__ava" aria-hidden="true" data-ui>HN</span><span class="lx-msg__who" lang="de">Herr Novak</span><p class="lx-msg__tr" lang="de" data-say="Da haben wir es. Krähen prägen sich Gesichter ein, angeblich auf Jahre hinaus.">Da haben wir es. Krähen prägen sich Gesichter ein, angeblich auf Jahre hinaus.</p><p class="lx-msg__ru">There we have it. Crows memorize faces, supposedly for years.</p></div>
+          <div class="lx-msg lx-msg--me" data-line="5" data-who="1"><span class="lx-msg__ava" aria-hidden="true" data-ui>S</span><span class="lx-msg__who" lang="de">Stella</span><p class="lx-msg__tr" lang="de" data-say="Sie nimmt mir das also persönlich übel?">Sie nimmt mir das also persönlich übel?</p><p class="lx-msg__ru">So she holds it against me personally?</p></div>
+          <div class="lx-msg" data-line="6" data-who="0"><span class="lx-msg__ava" aria-hidden="true" data-ui>HN</span><span class="lx-msg__who" lang="de">Herr Novak</span><p class="lx-msg__tr" lang="de" data-say="Nicht nur sie. Eine Krähe warnt ihre Artgenossen. Rechnen Sie mit dem ganzen Schwarm.">Nicht nur sie. Eine Krähe warnt ihre Artgenossen. Rechnen Sie mit dem ganzen Schwarm.</p><p class="lx-msg__ru">Not just her. A crow warns its own kind. Expect the whole flock.</p></div>
+          <div class="lx-msg lx-msg--me" data-line="7" data-who="1"><span class="lx-msg__ava" aria-hidden="true" data-ui>S</span><span class="lx-msg__who" lang="de">Stella</span><p class="lx-msg__tr" lang="de" data-say="Und was raten Sie mir? Umziehen?">Und was raten Sie mir? Umziehen?</p><p class="lx-msg__ru">And what do you advise? Moving out?</p></div>
+          <div class="lx-msg" data-line="8" data-who="0"><span class="lx-msg__ava" aria-hidden="true" data-ui>HN</span><span class="lx-msg__who" lang="de">Herr Novak</span><p class="lx-msg__tr" lang="de" data-say="Frieden schließen. Legen Sie ihr ungesalzene Nüsse hin, und schauen Sie dabei woandershin.">Frieden schließen. Legen Sie ihr ungesalzene Nüsse hin, und schauen Sie dabei woandershin.</p><p class="lx-msg__ru">Making peace. Put out some unsalted nuts, and look the other way while you do it.</p></div>
+          <div class="lx-msg lx-msg--me" data-line="9" data-who="1"><span class="lx-msg__ava" aria-hidden="true" data-ui>S</span><span class="lx-msg__who" lang="de">Stella</span><p class="lx-msg__tr" lang="de" data-say="Damit sie zahm wird und bei mir einzieht?">Damit sie zahm wird und bei mir einzieht?</p><p class="lx-msg__ru">So that she becomes tame and moves in with me?</p></div>
+          <div class="lx-msg" data-line="10" data-who="0"><span class="lx-msg__ava" aria-hidden="true" data-ui>HN</span><span class="lx-msg__who" lang="de">Herr Novak</span><p class="lx-msg__tr" lang="de" data-say="Keine Sorge, sie bleibt scheu. Sie behält Sie nur in besserer Erinnerung.">Keine Sorge, sie bleibt scheu. Sie behält Sie nur in besserer Erinnerung.</p><p class="lx-msg__ru">Don't worry, she'll stay shy. She'll just remember you more kindly.</p></div>
+          <div class="lx-msg lx-msg--me" data-line="11" data-who="1"><span class="lx-msg__ava" aria-hidden="true" data-ui>S</span><span class="lx-msg__who" lang="de">Stella</span><p class="lx-msg__tr" lang="de" data-say="Je länger ich darüber nachdenke, desto besser gefällt sie mir. Sie weiß wenigstens, was sie will.">Je länger ich darüber nachdenke, desto besser gefällt sie mir. Sie weiß wenigstens, was sie will.</p><p class="lx-msg__ru">The longer I think about it, the more I like her. At least she knows what she wants.</p></div>
+          <div class="lx-msg" data-line="12" data-who="0"><span class="lx-msg__ava" aria-hidden="true" data-ui>HN</span><span class="lx-msg__who" lang="de">Herr Novak</span><p class="lx-msg__tr" lang="de" data-say="Eben. Und anders als Ihre Redakteurin lässt sie sich mit Nüssen bestechen.">Eben. Und anders als Ihre Redakteurin lässt sie sich mit Nüssen bestechen.</p><p class="lx-msg__ru">Exactly. And unlike your editor, she can be bribed with nuts.</p></div>
+        </div>
+        <div class="lx-chat__ctrl" data-ui><button type="button" class="lx-btn" data-next>Next line</button><button type="button" class="lx-btn lx-btn--ghost" data-all>Show all</button><label class="lx-switch"><input type="checkbox" data-ru checked> Translation</label></div>
+      </div>
+      <div class="lx-foot" data-ui><button type="button" class="lx-btn lx-foot__next" data-tab-go="uebung">Next: practice</button></div>
+  </section>
+
+  <section data-section="uebung" data-words="1" id="p-uebung" class="lx-panel" role="tabpanel" aria-labelledby="t-uebung">
+      <div class="lx-ph">
+        <h2>Practice</h2>
+        <p class="lx-kicker"><span class="lx-kicker__ico"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M17.596 12.768a2 2 0 1 0 2.829-2.829l-1.768-1.767a2 2 0 0 0 2.828-2.829l-2.828-2.828a2 2 0 0 0-2.829 2.828l-1.767-1.768a2 2 0 1 0-2.829 2.829z" /> <path d="m2.5 21.5 1.4-1.4" /> <path d="m20.1 3.9 1.4-1.4" /> <path d="M5.343 21.485a2 2 0 1 0 2.829-2.828l1.767 1.768a2 2 0 1 0 2.829-2.829l-6.364-6.364a2 2 0 1 0-2.829 2.829l1.768 1.767a2 2 0 0 0-2.828 2.829z" /> <path d="m9.6 14.4 4.8-4.8" /> </svg></span><span lang="de">Übung</span></p>
+        <ol class="lx-steps" data-ui><li data-step="l-222.ex1">Listen</li><li data-step="l-222.ex2">Match</li><li data-step="l-222.ex3">Fill in the word</li></ol>
+      </div>
+      <a-exercise ref="l-222.ex1"></a-exercise>
+      <a-exercise ref="l-222.ex2"></a-exercise>
+      <a-exercise ref="l-222.ex3"></a-exercise>
+      <div class="lx-foot" data-ui><button type="button" class="lx-btn lx-foot__next" data-tab-go="quest">Next: quest</button></div>
+  </section>
+
+  <section data-section="quest" data-words="12" id="p-quest" class="lx-panel" role="tabpanel" aria-labelledby="t-quest">
+      <div class="lx-ph">
+        <h2>The plant clinic</h2>
+        <p class="lx-kicker"><span class="lx-kicker__ico"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <line x1="6" x2="10" y1="11" y2="11" /> <line x1="8" x2="8" y1="9" y2="13" /> <line x1="15" x2="15.01" y1="12" y2="12" /> <line x1="18" x2="18.01" y1="10" y2="10" /> <path d="M17.32 5H6.68a4 4 0 0 0-3.978 3.59c-.006.052-.01.101-.017.152C2.604 9.416 2 14.456 2 16a3 3 0 0 0 3 3c1 0 1.5-.5 2-1l1.414-1.414A2 2 0 0 1 9.828 16h4.344a2 2 0 0 1 1.414.586L17 18c.5.5 1 1 2 1a3 3 0 0 0 3-3c0-1.545-.604-6.584-.685-7.258-.007-.05-.011-.1-.017-.151A4 4 0 0 0 17.32 5z" /> </svg></span><span lang="de">Quest</span></p>
+        <p class="lx-hint">A chat with a character. Pick your lines: if you slip, you get a hint.</p>
+      </div>
+      <a-exercise ref="l-222.ex4" data-sim></a-exercise>
+      <div class="lx-foot" data-ui><button type="button" class="lx-btn lx-foot__next" data-tab-go="test">Next: test</button></div>
+  </section>
+
+  <section data-section="test" data-words="11" id="p-test" class="lx-panel" role="tabpanel" aria-labelledby="t-test">
+      <div class="lx-ph">
+        <h2>Test</h2>
+        <p class="lx-kicker"><span class="lx-kicker__ico"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M21.801 10A10 10 0 1 1 17 3.335" /> <path d="m9 11 3 3L22 4" /> </svg></span><span lang="de">Test</span></p>
+        <p>Questions on the words and phrases of the lesson. You need 80% to pass.</p>
+      </div>
+      <a-quiz ref="l-222.check1"></a-quiz>
+      <div class="lx-res" data-ui hidden></div>
+      <div class="lx-foot" data-ui><button type="button" class="lx-btn lx-foot__next" data-tab-go="merkzettel">Next: summary</button></div>
+  </section>
+
+  <section data-section="merkzettel" data-words="56" id="p-merkzettel" class="lx-panel" role="tabpanel" aria-labelledby="t-merkzettel">
+      <div class="lx-ph">
+        <h2>Lesson summary</h2>
+        <p class="lx-kicker"><span class="lx-kicker__ico"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M13.4 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-7.4" /> <path d="M2 6h4" /> <path d="M2 10h4" /> <path d="M2 14h4" /> <path d="M2 18h4" /> <path d="M21.378 5.626a1 1 0 1 0-3.004-3.004l-5.01 5.012a2 2 0 0 0-.506.854l-.837 2.87a.5.5 0 0 0 .62.62l2.87-.837a2 2 0 0 0 .854-.506z" /> </svg></span><span lang="de">Merkzettel</span></p>
+        <div class="lx-cheat__ctrl" data-ui><label class="lx-switch"><input type="checkbox" data-hide-ru> Hide translation</label></div>
+      </div>
+      <table class="lx-table"><tbody>
+        <tr><td lang="de" data-say="das Raubtier"><i class="lx-art lx-art--das">das</i> Raubtier<small data-ui><span>pl.</span> die Raubtiere</small></td><td>predator</td></tr>
+        <tr><td lang="de" data-say="die Beute"><i class="lx-art lx-art--die">die</i> Beute<small data-ui><span>singular only</span></small></td><td>prey</td></tr>
+        <tr><td lang="de" data-say="das Nagetier"><i class="lx-art lx-art--das">das</i> Nagetier<small data-ui><span>pl.</span> die Nagetiere</small></td><td>rodent</td></tr>
+        <tr><td lang="de" data-say="der Schwarm"><i class="lx-art lx-art--der">der</i> Schwarm<small data-ui><span>pl.</span> die Schwärme</small></td><td>flock, swarm, school</td></tr>
+        <tr><td lang="de" data-say="das Rudel"><i class="lx-art lx-art--das">das</i> Rudel<small data-ui><span>pl.</span> die Rudel</small></td><td>pack of wolves, herd of deer</td></tr>
+        <tr><td lang="de" data-say="das Gefieder"><i class="lx-art lx-art--das">das</i> Gefieder<small data-ui><span>pl.</span> die Gefieder</small></td><td>plumage</td></tr>
+        <tr><td lang="de" data-say="der Winterschlaf"><i class="lx-art lx-art--der">der</i> Winterschlaf<small data-ui><span>singular only</span></small></td><td>hibernation</td></tr>
+        <tr><td lang="de" data-say="scheu">scheu</td><td>shy, timid</td></tr>
+        <tr><td lang="de" data-say="die Wurzel"><i class="lx-art lx-art--die">die</i> Wurzel<small data-ui><span>pl.</span> die Wurzeln</small></td><td>root</td></tr>
+        <tr><td lang="de" data-say="der Stängel"><i class="lx-art lx-art--der">der</i> Stängel<small data-ui><span>pl.</span> die Stängel</small></td><td>stem</td></tr>
+        <tr><td lang="de" data-say="die Knospe"><i class="lx-art lx-art--die">die</i> Knospe<small data-ui><span>pl.</span> die Knospen</small></td><td>bud</td></tr>
+        <tr><td lang="de" data-say="die Rinde"><i class="lx-art lx-art--die">die</i> Rinde<small data-ui><span>pl.</span> die Rinden</small></td><td>bark</td></tr>
+        <tr><td lang="de" data-say="das Unkraut"><i class="lx-art lx-art--das">das</i> Unkraut<small data-ui><span>pl.</span> die Unkräuter</small></td><td>weed</td></tr>
+        <tr><td lang="de" data-say="gedeihen">gedeihen<small data-ui>er gedeiht, ist gediehen</small></td><td>to thrive</td></tr>
+        <tr><td lang="de" data-say="verwelken">verwelken<small data-ui>er verwelkt, ist verwelkt</small></td><td>to wilt</td></tr>
+        <tr><td lang="de" data-say="die Art"><i class="lx-art lx-art--die">die</i> Art<small data-ui><span>pl.</span> die Arten</small></td><td>species</td></tr>
+        <tr><td lang="de" data-say="der Artgenosse"><i class="lx-art lx-art--der">der</i> Artgenosse<small data-ui><span>pl.</span> die Artgenossen</small></td><td>member of the same species</td></tr>
+        <tr><td lang="de" data-say="die Bestäubung"><i class="lx-art lx-art--die">die</i> Bestäubung<small data-ui><span>singular only</span></small></td><td>pollination</td></tr>
+        <tr><td lang="de" data-say="der Schädling"><i class="lx-art lx-art--der">der</i> Schädling<small data-ui><span>pl.</span> die Schädlinge</small></td><td>pest</td></tr>
+        <tr><td lang="de" data-say="züchten">züchten<small data-ui>er züchtet, hat gezüchtet</small></td><td>to breed</td></tr>
+        <tr><td lang="de" data-say="heimisch">heimisch</td><td>native</td></tr>
+        <tr><td lang="de" data-say="artgerecht">artgerecht</td><td>appropriate to the species</td></tr>
+        <tr><td lang="de" data-say="Wurzeln schlagen">Wurzeln schlagen</td><td>to put down roots</td></tr>
+        <tr><td lang="de" data-say="vom Aussterben bedroht sein">vom Aussterben bedroht sein</td><td>to be threatened with extinction</td></tr>
+        <tr><td lang="de" data-say="kein Blatt vor den Mund nehmen">kein Blatt vor den Mund nehmen</td><td>to speak bluntly</td></tr>
+        <tr><td lang="de" data-say="Da liegt der Hund begraben.">Da liegt der Hund begraben.</td><td>that's the crux of the matter</td></tr>
+        <tr><td lang="de" data-say="Tomaten auf den Augen haben">Tomaten auf den Augen haben</td><td>to miss what's right in front of you</td></tr>
+      </tbody></table>
+      
+      
+  </section>
+</main>
+
+<template data-achievement data-title="+27 words banked" data-kicker="Lesson complete" data-text="Packs, roots and a dog that lies buried. These words are yours now.">
+  <svg class="lx-stamp" viewBox="0 0 160 160" aria-hidden="true">
+    <defs><path id="lx-ring" d="M80 80m-57 0a57 57 0 1 1 114 0a57 57 0 1 1-114 0"/></defs>
+    <circle cx="80" cy="80" r="74" fill="var(--lx-paper)" stroke="var(--lx-accent)" stroke-width="5"/>
+    <circle cx="80" cy="80" r="45" fill="none" stroke="var(--lx-accent)" stroke-width="1.5" stroke-dasharray="3 4"/>
+    <text font-size="14" font-weight="800" fill="var(--lx-accent)"><textPath href="#lx-ring" textLength="352" lengthAdjust="spacing">Wien · C1 · Wien · C1 · Wien · C1 · </textPath></text>
+    <text class="lx-stamp__n" x="80" y="88" text-anchor="middle" font-size="34" font-weight="900" fill="var(--lx-accent)">+27</text>
+    <text x="80" y="107" text-anchor="middle" font-size="13" font-weight="800" fill="var(--lx-ink)">Wörter</text>
+  </svg>
+</template>
+
+<script src="../kit/v1/gsap.min.js"></script>
+<script type="module" src="../kit/v1/kit.js"></script>
+<script src="../kit/v1/tracker.js" defer></script>
+<script src="../kit/v1/lexicon.js" defer></script>
+<script type="module">
+/* l-222: zoo shore, feeding game for the weak -en ending, pets on dialogues, zoo ticket */
+(function () {
+  const $ = (s, r = document) => r.querySelector(s);
+  const $$ = (s, r = document) => [...r.querySelectorAll(s)];
+  const gsap = window.gsap;
+  const calm = matchMedia('(prefers-reduced-motion: reduce)').matches || !gsap;
+  const el = (tag, cls, html) => { const e = document.createElement(tag); if (cls) e.className = cls; if (html) e.innerHTML = html; return e; };
+  const say = (t) => window.LessonKit?.speak(t);
+
+  /* ---------- first screen ---------- */
+  $$('.lx-hero h1, .lx-panel h2').forEach((h) => {
+    const w = h.textContent.trim().split(/[ ]+/); if (w.length < 2) return;
+    const last = el('span', 'tp-or'); last.textContent = w.pop(); h.textContent = `${w.join(' ')} `; h.append(last);
+  });
+  const intro = $('.lx-hero__intro');
+  if (intro) { const go = el('button', 'tp-go', 'Ab in den Zoo!'); go.type = 'button'; go.lang = 'de'; go.dataset.ui = ''; go.addEventListener('click', () => $('.lx-tab')?.click()); intro.after(go); }
+  const stage = $('.tp-stage');
+  if (stage) {
+    new IntersectionObserver(([e]) => $('.lx-hero').classList.toggle('tp-still', !e.isIntersecting)).observe(stage);
+    const a = (n) => $(`.tp-a--${n}`, stage);
+    const act = {
+      pinguin: (o) => gsap.timeline({ overwrite: true }).to(o, { y: -46, rotation: 14, duration: 0.22, ease: 'power2.out' }).to(o, { y: 330, rotation: 70, duration: 0.42, ease: 'power2.in' }).set(o, { rotation: 0 }).to(o, { y: 0, duration: 0.75, ease: 'back.out(1.6)' }, '+=.45'),
+      fuchs: (o) => gsap.timeline({ overwrite: true }).to(o, { x: -46, y: -44, rotation: -7, duration: 0.2, ease: 'power2.out' }).to(o, { y: 0, rotation: 0, duration: 0.2, ease: 'power2.in' }).to(o, { x: 0, y: -26, duration: 0.18, delay: 0.25, ease: 'power2.out' }).to(o, { y: 0, duration: 0.3, ease: 'bounce.out' }),
+      topf: (o) => gsap.timeline({ overwrite: true }).to(o, { scaleY: 0.86, scaleX: 1.08, transformOrigin: '50% 100%', duration: 0.12 }).to(o, { scaleY: 1.24, scaleX: 1.1, duration: 0.5, ease: 'back.out(3)' }).to(o, { scale: 1, duration: 0.6, ease: 'power2.inOut' }, '+=.5'),
+    };
+    Object.keys(act).forEach((n) => a(n)?.addEventListener('click', () => { say(a(n).dataset.w); if (!calm) act[n](a(n)); }));
+    if (!calm) {
+      gsap.timeline({ defaults: { ease: 'power3.out' } })
+        .from(a('pinguin'), { y: 340, rotation: -20, duration: 0.85, ease: 'back.out(1.5)' }, 0.45)
+        .from(a('fuchs'), { x: 420, duration: 0.75 }, 0.35)
+        .from(a('topf'), { scale: 0, transformOrigin: '50% 100%', duration: 0.6, ease: 'back.out(2)' }, 0.7)
+        .from($$('b', stage), { scale: 0, duration: 0.35, stagger: 0.08, ease: 'back.out(2.2)' }, 1.05);
+      gsap.matchMedia().add('(min-width: 1024px)', () => {
+        const near = $$('.tp-a img', stage).map((o, i) => [gsap.quickTo(o, 'x', { duration: 0.7, ease: 'power3' }), 12 + i * 7]);
+        const bg = gsap.quickTo('.tp-beach', 'x', { duration: 0.9, ease: 'power3' }); gsap.set('.tp-beach', { scale: 1.03 });
+        const move = (e) => { const d = e.clientX / innerWidth - 0.5; near.forEach(([f, k]) => f(d * k)); bg(d * -16); };
+        $('.lx-hero').addEventListener('pointermove', move); return () => $('.lx-hero').removeEventListener('pointermove', move);
+      });
+    }
+  }
+
+  /* ---------- feeding: who takes the ending -en ---------- */
+  const second = $$('#p-woerter .lx-group')[1];
+  if (second) {
+    /* name, weak ending, Genitiv of the strong ones, image, translation */
+    const PETS = [
+      ['Bär', 'en', '', 'baer', 'bear'], ['Pinguin', '', 'Pinguins', 'pinguin', 'penguin'], ['Elefant', 'en', '', 'elefant', 'elephant'], ['Frosch', '', 'Frosches', 'frosch', 'frog'],
+      ['Löwe', 'n', '', 'loewe', 'lion'], ['Fuchs', '', 'Fuchses', 'fuchs', 'fox'], ['Hase', 'n', '', 'hase', 'hare'], ['Hund', '', 'Hundes', 'hund', 'dog'],
+    ];
+    const CASES = {
+      akk: ['Akkusativ', 'wen?', (n) => ['Ich füttere den ', n, '.']],
+      dat: ['Dativ', 'wem?', (n) => ['Ich sehe dem ', n, ' zu.']],
+      gen: ['Genitiv', 'wessen?', (n) => ['Das ist die Portion des ', n, '.']],
+    };
+    const box = el('div', 'tp-feed', `<div class="tp-feed__top"><h3>Who will eat the ending?</h3><p class="tp-feed__q">Some masculine nouns take <i class="tp-nb">-en</i> in every case except the Nominativ. Others refuse. Feed them all.</p><div class="tp-case" lang="de">${Object.entries(CASES).map(([k, c], i) => `<button type="button" data-case="${k}" aria-pressed="${!i}">${c[0]}<small>${c[1]}</small></button>`).join('')}</div></div><div class="tp-mid"><div class="tp-say" aria-live="polite"><p lang="de">Wer hat Hunger?</p><small>Tap an animal: I'll throw it an <i class="tp-nb">-en</i> from the bucket.</small></div><img class="tp-bucket" src="media/eimer.webp" width="190" height="203" alt="" loading="lazy" decoding="async"></div><div class="tp-zoo" lang="de">${PETS.map((p, i) => `<button type="button" data-i="${i}"><img src="media/${p[3]}.webp" alt="" loading="lazy" decoding="async"><span>der ${p[0]}</span></button>`).join('')}</div>`);
+    box.dataset.ui = '';
+    second.before(box);
+    const out = $('.tp-say', box); const bucket = $('.tp-bucket', box); const cases = $$('[data-case]', box);
+    let kase = 'akk'; let now = -1; let run;
+    const feed = (i) => {
+      now = i;
+      const [noun, end, gen, , ru] = PETS[i];
+      const btn = $$('.tp-zoo button', box)[i];
+      const tail = end || (kase === 'gen' ? gen.slice(noun.length) : '');
+      const [a, , c] = CASES[kase][2](noun);
+      run?.progress(1); $$('.tp-fly', box).forEach((x) => x.remove());
+      out.innerHTML = `<p lang="de">${a}<span class="tp-nb">${noun}${end ? `<mark>${end}</mark>` : tail}${c === '.' ? c : ''}</span>${c === '.' ? '' : c}</p><small>${end ? `${ru}: takes <i class="tp-nb">-${end}</i> in the Akkusativ, Dativ and Genitiv.` : `${ru}: <i class="tp-nb">-en</i> is refused. Only the Genitiv adds <i class="tp-nb">-${gen.slice(noun.length)}</i>.`}</small>`;
+      say(`${a}${noun}${tail}${c}`);
+      const mark = () => { btn.classList.toggle('is-yes', !!end); btn.classList.toggle('is-no', !end); };
+      if (calm) { mark(); return; }
+      const fly = el('span', 'tp-fly', `-${end || 'en'}`); fly.lang = 'de'; box.append(fly);
+      const at = (e) => { const r = e.getBoundingClientRect(); const b = box.getBoundingClientRect(); return [r.left - b.left + r.width / 2 - fly.offsetWidth / 2, r.top - b.top + r.height * 0.4]; };
+      const [x0, y0] = at(bucket); const [x1, y1] = at($('img', btn)); const pic = $('img', btn); const m = $('mark', out);
+      if (m) gsap.set(m, { opacity: 0, scale: 0 });
+      run = gsap.timeline({ onComplete: () => fly.remove() })
+        .fromTo(bucket, { rotation: 0 }, { rotation: -14, duration: 0.16, yoyo: true, repeat: 1 }, 0)
+        .fromTo(fly, { x: x0, scale: 0.5 }, { x: x1, scale: 1, duration: 0.6, ease: 'none' }, 0.1)
+        .fromTo(fly, { y: y0 }, { y: Math.min(y0, y1) - 70, duration: 0.3, ease: 'power2.out' }, 0.1)
+        .to(fly, { y: y1, duration: 0.3, ease: 'power2.in' }, 0.4);
+      if (end) {
+        run.to(fly, { scale: 0, duration: 0.14 }, 0.7).call(mark, [], 0.72)
+          .fromTo(pic, { y: 0, scale: 1 }, { keyframes: [{ scale: 1.22, duration: 0.12 }, { y: -14, scale: 1.05, duration: 0.14 }, { y: 0, scale: 1, duration: 0.34, ease: 'bounce.out' }] }, 0.68)
+          .to(m, { opacity: 1, scale: 1, duration: 0.4, ease: 'back.out(3)' }, 0.85);
+      } else {
+        run.fromTo(pic, { rotation: 0 }, { keyframes: { rotation: [0, -13, 12, -9, 7, 0] }, duration: 0.5 }, 0.66).call(mark, [], 0.7)
+          .to(fly, { x: x1 + (x0 > x1 ? 50 : -50), duration: 0.6, ease: 'power1.out' }, 0.7).to(fly, { y: y1 - 46, duration: 0.2, ease: 'power2.out' }, 0.7).to(fly, { y: y1 + 90, rotation: 80, opacity: 0, duration: 0.42, ease: 'power2.in' }, 0.9);
+      }
+    };
+    $$('.tp-zoo button', box).forEach((b) => b.addEventListener('click', () => feed(Number(b.dataset.i))));
+    cases.forEach((b) => b.addEventListener('click', () => { kase = b.dataset.case; cases.forEach((x) => x.setAttribute('aria-pressed', String(x === b))); if (now >= 0) feed(now); }));
+    /* the word filter hides the game together with its neighbours */
+    $$('#p-woerter [data-filter]').forEach((b) => b.addEventListener('click', () => { box.hidden = !['all', '0'].includes(b.dataset.filter); }));
+    $('#p-woerter .lx-search')?.addEventListener('input', (e) => { box.hidden = !!e.target.value.trim(); });
+  }
+
+  /* ---------- story: the bouquet with a tag ---------- */
+  const story = $('.lx-story');
+  if (story) {
+    const b = el('div', 'tp-bouquet', '<img src="media/strauss.webp" width="240" height="240" alt="" loading="lazy" decoding="async"><span lang="de">Bitte nicht füttern!</span>'); b.dataset.ui = ''; b.setAttribute('aria-hidden', 'true');
+    story.append(b);
+    if (!calm) new IntersectionObserver((es, o) => { if (!es[0].isIntersecting) return; o.disconnect(); gsap.timeline().from($('img', b), { scale: 0.4, transformOrigin: '50% 100%', duration: 0.7, ease: 'back.out(2)' }).from($('span', b), { rotation: 60, duration: 1.5, ease: 'elastic.out(1, .3)' }, 0.25); }, { threshold: 0.5 }).observe(b);
+  }
+
+  /* ---------- dialogues: a pet looks over the edge ---------- */
+  const PET = [['biene', 170, 163], ['elefant', 200, 184], ['eule', 170, 216]];
+  $$('.lx-dlg').forEach((d, i) => {
+    const [n, w, h] = PET[i % PET.length];
+    const p = el('img', 'tp-pet'); p.src = `media/${n}.webp`; p.width = w; p.height = h; p.alt = ''; p.decoding = 'async'; p.dataset.ui = '';
+    d.prepend(p);
+    if (calm) return;
+    d.addEventListener('click', (e) => { if (e.target.closest('[data-next]')) gsap.timeline().to(p, { y: -9, rotation: i % 2 ? 4 : -4, duration: 0.14, ease: 'power2.out' }).to(p, { y: 0, rotation: 0, duration: 0.45, ease: 'bounce.out' }); });
+  });
+
+  /* ---------- summary: zoo ticket ---------- */
+  const table = $('.lx-table');
+  if (table) {
+    const t = el('div', 'tp-ticket', '<div class="tp-ticket__h" lang="de" data-ui aria-hidden="true"><b>Eintritt</b><span>gilt für alle Arten</span></div>');
+    table.before(t); t.append(table);
+    const p = $('#p-merkzettel');
+    if (!calm) new MutationObserver((_, o) => { if (!p.classList.contains('is-active')) return; o.disconnect(); gsap.from(t, { rotation: -4, y: 60, transformOrigin: '0 0', duration: 0.7, ease: 'back.out(1.7)', clearProps: 'transform' }); }).observe(p, { attributes: true, attributeFilter: ['class'] });
+  }
+})();
 </script>
-</body></html>
+</body>
+</html>

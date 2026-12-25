@@ -1,293 +1,778 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
-<script src="conf.js"></script>
-<script src="../app-kit/shim.min.js"></script>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>Wohnen & Haushalt · B1–C1</title>
-<link href="../app-kit/fonts/789784bbb1.css" rel="stylesheet">
-<style>
-:root{--bg:#f1ede3;--paper:#faf7ef;--ink:#23211c;--soft:#6a6456;--line:#d6cdb8;
---ac:#bd7f1e;--ac2:#8f5f12;--blu:#2f5d8a;--blu2:#244a6e;
---der:#2f5d8a;--die:#bd7f1e;--das:#3f7d57;}
-*{margin:0;padding:0;box-sizing:border-box}
-body{font-family:"Commissioner",sans-serif;color:var(--ink);line-height:1.5;-webkit-font-smoothing:antialiased;padding-bottom:40px;background:var(--bg);
-background-image:linear-gradient(var(--line) 1px,transparent 1px),linear-gradient(90deg,var(--line) 1px,transparent 1px);background-size:26px 26px;background-blend-mode:multiply;background-position:center}
-.wrap{max-width:560px;margin:0 auto;padding:0 16px}
-nav{position:sticky;top:0;z-index:5;background:rgba(241,237,227,.94);backdrop-filter:blur(8px);border-bottom:1.5px solid var(--ink);margin:0 -16px;padding:9px 16px;display:flex;gap:7px;overflow-x:auto;scrollbar-width:none}
-nav::-webkit-scrollbar{display:none}
-nav a{flex:0 0 auto;font-size:12px;font-weight:600;letter-spacing:.03em;text-decoration:none;color:var(--ink);border:1.4px solid var(--ink);padding:6px 13px;white-space:nowrap}
-nav a:active{background:var(--ink);color:var(--paper)}
-header{padding:30px 0 18px}
-.kick{display:inline-flex;align-items:center;gap:8px;font-size:11px;letter-spacing:.18em;text-transform:uppercase;font-weight:700;color:var(--blu);border:1.4px solid var(--blu);padding:5px 12px}
-h1{font-family:"Space Grotesk",sans-serif;font-weight:700;font-size:clamp(2.5rem,12vw,3.8rem);line-height:.95;letter-spacing:-.02em;margin:14px 0 6px}
-h1 span{color:var(--ac)}
-.sub{font-size:1.05rem;color:var(--soft)}
-.tags{display:flex;flex-wrap:wrap;gap:7px;margin-top:16px}
-.tag{font-size:12px;font-weight:600;padding:6px 12px;border:1.4px solid var(--ink);background:var(--paper)}
-.tag.on{background:var(--ink);color:var(--paper)}
-.intro{font-size:.98rem;color:var(--soft);margin:16px 0;background:var(--paper);border-left:3px solid var(--ac);padding:12px 14px}
-.intro b{color:var(--ink)}
-.leg{display:flex;flex-wrap:wrap;gap:14px;margin:14px 0;padding:12px 14px;background:var(--paper);border:1.4px solid var(--line)}
-.leg span{display:flex;align-items:center;gap:6px;font-size:.84rem;font-weight:600}
-.sw{width:12px;height:12px}
-.art{font-weight:700}.art.der{color:var(--der)}.art.die{color:var(--die)}.art.das{color:var(--das)}
-.sh{display:flex;align-items:baseline;gap:10px;margin:40px 0 6px}
-.sh .n{font-family:"Space Grotesk";font-weight:700;color:var(--ac);font-size:1.1rem}
-.sh h2{font-family:"Space Grotesk",sans-serif;font-size:1.7rem;font-weight:700;letter-spacing:-.01em}
-.sh .ln{flex:1;height:1.4px;background:var(--ink)}
-.ssub{color:var(--soft);font-size:.9rem;margin-bottom:14px}
-.lvl{margin:22px 0 9px;font-family:"Space Grotesk";font-weight:700;font-size:.78rem;letter-spacing:.12em;text-transform:uppercase;border-bottom:1.4px solid var(--ink);padding-bottom:4px;display:flex;justify-content:space-between}
-.lvl span{color:var(--ac)}
-.w{display:flex;gap:12px;padding:12px 0;border-bottom:1px solid var(--line)}
-.w .ic{flex:0 0 40px;width:40px;height:40px;border:1.4px solid var(--ink);display:grid;place-items:center;background:var(--paper);color:var(--blu2)}
-.w .ic svg{width:22px;height:22px}
-.w .t{font-family:"Space Grotesk",sans-serif;font-size:1.16rem;font-weight:600;line-height:1.15}
-.w .tr{font-size:.79rem;color:var(--ac2);font-weight:700;margin-top:2px}.w .tr::before{content:"["}.w .tr::after{content:"]"}
-.w .ru{font-size:.93rem;font-weight:600;margin-top:1px}
-.w .ex{font-size:.86rem;color:var(--soft);font-style:italic;margin-top:5px;padding-left:9px;border-left:2px solid var(--line)}
-.p{padding:11px 13px;margin-bottom:8px;background:var(--paper);border:1px solid var(--line);border-left:3px solid var(--blu)}
-.p .de{font-family:"Space Grotesk";font-weight:600;font-size:1.03rem}
-.p .tr{font-size:.77rem;color:var(--ac2);font-weight:700;margin-top:1px}
-.p .ru{font-size:.87rem;color:var(--soft);margin-top:1px}
-/* prüfung */
-.booster{background:var(--ink);color:#efe9da;border:1.4px solid var(--ink);padding:16px 15px;margin-top:6px}
-.booster .bh{font-family:"Space Grotesk";font-weight:700;font-size:.8rem;letter-spacing:.14em;text-transform:uppercase;color:var(--ac);margin:14px 0 9px;display:flex;align-items:center;gap:8px}
-.booster .bh:first-child{margin-top:0}
-.booster .bh svg{width:17px;height:17px}
-.red{background:rgba(255,255,255,.06);border-left:3px solid var(--ac);padding:9px 12px;margin-bottom:7px}
-.red .de{font-family:"Space Grotesk";font-weight:500;font-size:.98rem;color:#fff}
-.red .tr{font-size:.74rem;color:#caa86a;font-weight:600;margin-top:1px}
-.red .ru{font-size:.84rem;color:#b9b3a4;margin-top:1px}
-.gram{background:var(--paper);color:var(--ink);padding:13px 14px;border:1px dashed var(--ac)}
-.gram p{font-size:.9rem;line-height:1.55;margin-bottom:6px}
-.gram .ex{font-family:"Space Grotesk";font-size:.92rem;background:#fff;border:1px solid var(--line);padding:7px 10px;margin:6px 0}
-.gram b{color:var(--ac2)}
-.gram .d{color:var(--der);font-weight:700}.gram .a{color:var(--die);font-weight:700}
-.pair{display:flex;align-items:center;gap:8px;padding:8px 0;border-bottom:1px solid rgba(255,255,255,.12);font-size:.92rem}
-.pair .l,.pair .r{font-family:"Space Grotesk";font-weight:600;color:#fff}
-.pair .sym{font-weight:700;color:var(--ac);width:18px;text-align:center;flex:0 0 18px}
-.pair .pru{margin-left:auto;font-size:.78rem;color:#b9b3a4;text-align:right}
-/* chat */
-.chat{background:var(--paper);border:1.5px solid var(--ink)}
-.chat .top{background:var(--blu2);color:#fff;padding:11px 14px;font-family:"Space Grotesk";font-weight:600;font-size:.92rem;text-align:center}
-.chat .body{padding:14px}
-.msg{max-width:84%;margin-bottom:9px;padding:9px 13px;font-size:.92rem;line-height:1.4}
-.msg.l{background:#ece5d4;border-left:3px solid var(--blu)}
-.msg.r{background:var(--ac);color:#fff;margin-left:auto;border-right:3px solid var(--ac2)}
-.msg b{font-weight:700;text-decoration:underline;text-underline-offset:2px}
-.msg .who{display:block;font-size:.66rem;letter-spacing:.08em;text-transform:uppercase;opacity:.7;font-weight:700;margin-bottom:2px}
-.read{background:var(--paper);border:1.4px solid var(--line);padding:16px 15px}
-.read h3{font-family:"Space Grotesk";font-size:1.2rem;margin-bottom:8px}
-.read p{font-size:1rem;line-height:1.7}.read b{font-weight:700;color:var(--ac2)}
-.read .ru{margin-top:14px;padding-top:13px;border-top:1px dashed var(--line);font-size:.92rem;color:var(--soft);line-height:1.6}
-.tgl{margin-top:12px;background:var(--ink);color:var(--paper);border:none;padding:10px 18px;font-family:inherit;font-weight:600;cursor:pointer}
-.quiz{background:var(--paper);border:1.5px solid var(--ink);padding:16px 14px}
-.qp{height:5px;background:var(--line);margin-bottom:15px}.qp i{display:block;height:100%;background:var(--ac);width:0;transition:.4s}
-.qt{font-family:"Space Grotesk";font-size:1.12rem;font-weight:600;margin-bottom:13px}
-.opt{display:block;width:100%;text-align:left;background:#fff;border:1.4px solid var(--line);padding:12px 14px;margin-bottom:8px;font-family:inherit;font-size:.95rem;font-weight:600;color:var(--ink);cursor:pointer}
-.opt.ok{background:#e5efe5;border-color:var(--das);color:#2c5a3c}
-.opt.no{background:#f4e3d3;border-color:var(--ac);color:var(--ac2)}
-.exp{font-size:.85rem;color:var(--soft);margin-top:2px;padding:9px 12px;background:#f3ecdb;border-left:3px solid var(--ac);display:none}.exp.show{display:block}
-.qf{display:flex;justify-content:space-between;align-items:center;margin-top:13px;gap:10px}
-.qs{font-weight:700;color:var(--ac2)}
-.qn{background:var(--ink);color:var(--paper);border:none;padding:11px 22px;font-family:inherit;font-weight:600;cursor:pointer}.qn:disabled{opacity:.3}
-.qr{text-align:center;padding:10px}.qr .big{font-family:"Space Grotesk";font-size:2.8rem;font-weight:700;color:var(--ac)}
-footer{margin-top:42px;padding-top:16px;border-top:1.5px solid var(--ink);text-align:center;font-family:"Space Grotesk";font-size:.85rem;color:var(--soft)}
-</style><style>[data-cut]{display:none!important}footer{display:none!important}img.fe{display:inline-block;width:1em;height:1em;vertical-align:-.12em}html,body{overflow-x:clip}h1,h2,h3{overflow-wrap:anywhere}h3.truncate{white-space:normal;overflow:visible;text-overflow:clip}@media (max-width:640px){.flex>.flex-1{min-width:0}}@media (max-width:480px){.w-max:has(>button){width:auto;max-width:100%;flex-wrap:wrap}.flex:has(>input):has(>button){flex-wrap:wrap}.flex:has(>input):has(>button)>input{min-width:0;max-width:100%}}@media (max-width:360px){body{-webkit-hyphens:auto;hyphens:auto;hyphenate-limit-chars:11 4 4}:is(nav,header) :is(button,a):not(:has(svg)){font-size:12px;padding-inline:8px}}:lang(de){-webkit-hyphens:auto;hyphens:auto;hyphenate-limit-chars:12 4 4}@media (max-width:640px){:is(nav,header):is(.sticky,.fixed) :is(.text-xl,.text-lg,.text-2xl).font-bold{font-size:1rem;line-height:1.2;white-space:nowrap}:is(nav,header):is(.sticky,.fixed) .tracking-widest{display:none}}@media (max-width:640px){nav{flex-wrap:wrap;overflow-x:visible!important}}@media (max-width:360px){:has(>.pru){flex-wrap:wrap}.pru{min-width:0;overflow-wrap:break-word;hyphens:auto}}</style>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light">
+<meta name="lesson:topic" content="l-195">
+<meta name="lesson:version" content="1">
+<meta name="lesson:lesson" content="1">
+<title>Wohnen &amp; Haushalt · Stellas B1</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="../kit/v1/kit.css">
+<link rel="stylesheet" href="../kit/v1/lexicon.css">
+<link rel="stylesheet" href="../kit/v1/lexicon-fonts.css">
+<link rel="stylesheet" href="media/design.css">
 </head>
-<body>
-<svg width="0" height="0" style="position:absolute"><defs>
-<symbol id="ic-home" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 11l8-7 8 7M6 9.5V20h12V9.5M10 20v-5h4v5"/></g></symbol>
-<symbol id="ic-building" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"><path d="M5 21V4h10v17M15 9h4v12M8 7h2M8 11h2M8 15h2"/></g></symbol>
-<symbol id="ic-door" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"><path d="M6 21V3h12v18M6 21H4M18 21h2"/><circle cx="14.5" cy="12" r="1" fill="currentColor"/></g></symbol>
-<symbol id="ic-window" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"><rect x="4" y="4" width="16" height="16"/><path d="M12 4v16M4 12h16"/></g></symbol>
-<symbol id="ic-bed" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3 18v-7h13a4 4 0 0 1 4 4v3M3 14h17M3 11V7M21 18v-2"/><path d="M6.5 11V9.5A1.5 1.5 0 0 1 8 8h3"/></g></symbol>
-<symbol id="ic-table" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="M3 9h18M5 9v11M19 9v11M4 9l2-4h12l2 4"/></g></symbol>
-<symbol id="ic-chair" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="M7 4v8h10V4M6 12h12l-1 4M7 16v4M17 16v4M7 16h10"/></g></symbol>
-<symbol id="ic-wardrobe" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"><rect x="5" y="3" width="14" height="18"/><path d="M12 3v18M9 9h.5M14.5 9h.5"/></g></symbol>
-<symbol id="ic-pot" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 9h14v6a4 4 0 0 1-4 4H9a4 4 0 0 1-4-4V9ZM3 9h18M8 9V6M12 9V5M16 9V6"/></g></symbol>
-<symbol id="ic-bath" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16v3a4 4 0 0 1-4 4H8a4 4 0 0 1-4-4v-3ZM6 12V6a2 2 0 0 1 2-2c1 0 1.5.5 2 1M19 19l1 2M5 19l-1 2"/></g></symbol>
-<symbol id="ic-sofa" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 11V8a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2v3M3 12a2 2 0 0 1 2 2v3h14v-3a2 2 0 0 1 2-2M5 17v2M19 17v2M5 12h14"/></g></symbol>
-<symbol id="ic-key" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="8" cy="8" r="4"/><path d="M11 11l9 9M17 17l2-2M14 14l2-2"/></g></symbol>
-<symbol id="ic-broom" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M19 4l-8 8M11 12l-4 4-2 4 4-2 4-4M7 16l1 1M9 12l3 3"/></g></symbol>
-<symbol id="ic-trash" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h16M9 7V5h6v2M6 7l1 13h10l1-13M10 11v6M14 11v6"/></g></symbol>
-<symbol id="ic-wash" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"><rect x="5" y="3" width="14" height="18" rx="1"/><circle cx="12" cy="13" r="4"/><path d="M8 6h.5M11 6h.5"/></g></symbol>
-<symbol id="ic-plant" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20v-7M12 13c-3 0-5-2-5-5 3 0 5 2 5 5ZM12 13c0-3 2-5 5-5 0 3-2 5-5 5ZM8 20h8"/></g></symbol>
-<symbol id="ic-stairs" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20h4v-4h4v-4h4V8h4"/></g></symbol>
-<symbol id="ic-box" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"><path d="M4 8l8-4 8 4-8 4-8-4ZM4 8v8l8 4 8-4V8M12 12v8"/></g></symbol>
-<symbol id="ic-euro" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M15 8.5a4 4 0 1 0 0 7M7 11h6M7 13.5h5"/></g></symbol>
-<symbol id="ic-wrench" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M14 7a4 4 0 0 1 5 5l-9 9-3-3 9-9a4 4 0 0 1-2-2Z"/></g></symbol>
-<symbol id="ic-bulb" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18h6M10 21h4M12 3a6 6 0 0 1 4 10.5c-.7.7-1 1.3-1 2.5H9c0-1.2-.3-1.8-1-2.5A6 6 0 0 1 12 3Z"/></g></symbol>
-<symbol id="ic-doc" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="3" width="14" height="18" rx="1"/><path d="M9 8h6M9 12h6M9 16h4"/></g></symbol>
-<symbol id="ic-star" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" d="M12 3l2.6 5.6 6 .7-4.5 4.1 1.2 6L12 16.9 6.7 19.5l1.2-6L3.4 9.3l6-.7Z"/></symbol>
-<symbol id="ic-talk" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"><path d="M4 5h16v11H8l-4 4V5Z"/><path d="M8 9h8M8 12h5"/></g></symbol>
-<symbol id="ic-swap" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 8h13l-3-3M20 16H7l3 3"/></g></symbol>
-</defs></svg>
-
-<div class="wrap">
-<nav><a href="#w">Wörter</a><a href="#s">Sätze</a><a href="#c">Chat</a><a href="#t">Text</a><a href="#b">Prüfung</a><a href="#q">Quiz</a></nav>
-<header>
-<span class="kick"><svg width="13" height="13"><use href="#ic-building"/></svg>Wortschatz · Thema 06</span>
-<h1>Wohnen &amp;<br><span>Haushalt</span></h1>
-<div class="sub">Home and household: apartment, furniture, rent, cleaning</div>
-<div class="tags"><span class="tag on">B1</span><span class="tag on">B2</span><span class="tag on">C1</span><span class="tag">40 Wörter</span><span class="tag">20 Wendungen</span><span class="tag">+ Prüfung</span></div>
+<body class="lx" data-city="koeln" data-type="lexik" data-design="l-195">
+<!-- Собрано pnpm build l-195. Руками не править: содержание в lessons/l-195/lesson.json, оформление в media/. -->
+<header class="lx-app">
+  <span class="lx-app__logo"><span class="lx-app__ico"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="m5 8 6 6" /> <path d="m4 14 6-6 2-3" /> <path d="M2 5h12" /> <path d="M7 2h1" /> <path d="m22 22-5-10-5 10" /> <path d="M14 18h6" /> </svg></span></span>
+  <div class="lx-app__t"><b>Stellas · B1</b><small lang="de">Wohnen &amp; Haushalt</small></div>
+  
+  <div class="lx-app__prog" title="Lesson sections completed"><svg class="lx-ring lx-app__ring" viewBox="0 0 36 36" aria-hidden="true"><circle class="lx-ring__bg" cx="18" cy="18" r="15.9155"/><circle class="lx-ring__fg" cx="18" cy="18" r="15.9155" pathLength="100" stroke-dasharray="0 100"/><text x="18" y="21" text-anchor="middle">0%</text></svg></div>
 </header>
-<p class="intro">The topic <b>“Wohnen”</b> (describing your apartment, finding a place, everyday chores) comes up all the time in Sprechen and in letters. Here you get 40 words + 20 phrases, a dialogue, a text, and at the end a <b>Prüfungs-Booster</b>: Redemittel, mini grammar, and word pairs.</p>
-<div class="leg"><span><i class="sw" style="background:var(--der)"></i><span class="art der">der</span></span><span><i class="sw" style="background:var(--die)"></i><span class="art die">die</span></span><span><i class="sw" style="background:var(--das)"></i><span class="art das">das</span></span></div>
+<main>
+  <section data-section="intro" data-words="40" class="lx-hero">
+      <div class="lx-scene" aria-hidden="true" data-ui><div class="zh-win">
+  <div class="zh-arch">
+    <img src="media/fenster.webp" width="760" height="927" alt="" decoding="async" fetchpriority="high">
+    <svg class="zh-rod" viewBox="0 0 100 4" preserveAspectRatio="none" focusable="false"><path d="M0 2h100" stroke="#8B6244" stroke-width="4"/></svg>
+    <i class="zh-cur zh-cur--l"></i><i class="zh-cur zh-cur--r"></i>
+  </div>
+  <div class="zh-sill"></div>
+  <svg class="zh-plant" viewBox="0 0 90 130" focusable="false"><g class="zh-leaves" fill="#7F9270"><path d="M44 84Q4 66 10 26q32 12 36 56zM46 84Q88 70 84 30 52 40 44 82z"/><path d="M45 84Q26 38 46 4q20 34 0 80z" fill="#5C7150"/><path d="M45 80V24M42 80Q30 58 18 40M48 80q14-22 28-38" stroke="#EFE9D9" stroke-width="1.600" fill="none"/></g><path d="M20 82h50l-6 46H26z" fill="#B5532F"/><path d="M17 78h56v12H17z" fill="#8F3F22"/></svg>
+  <svg class="zh-spray" viewBox="0 0 60 120" focusable="false"><path d="M12 54h36v56q0 8-8 8H20q-8 0-8-8z" fill="#8FB6CC"/><path d="M12 54q4-16 12-18h12q8 2 12 18z" fill="#B7D3E3"/><path d="M22 36V24h16v12z" fill="#FFFBF5"/><path d="M8 8h36q8 0 8 10l-4 8H20l-4 8h-6l4-14-6-4z" fill="#DFA046"/><path d="M17 70h26v28H17z" fill="#FFFBF5"/><path d="M23 84l5 6 9-12" fill="none" stroke="#5C7150" stroke-width="4"/></svg>
+  <div class="zh-mug"><svg class="zh-steam" viewBox="0 0 60 50" focusable="false"><path d="M14 46q-9-10 0-20t0-20M30 46q-9-10 0-20t0-20M46 46q-9-10 0-20t0-20" fill="none" stroke="#8B6244" stroke-opacity=".5" stroke-width="4" stroke-linecap="round" stroke-dasharray="26 60"/></svg><svg viewBox="0 0 92 70" focusable="false"><path d="M66 20h9a13 13 0 0 1 0 26H64" fill="none" stroke="#8F3F22" stroke-width="7"/><path d="M8 10h62v26a26 26 0 0 1-26 26H34A26 26 0 0 1 8 36z" fill="#B5532F"/><path d="M8 10h14v26c0 12 5 20 14 25h-2A26 26 0 0 1 8 36z" fill="#CC7449"/><ellipse cx="39" cy="11" rx="31" ry="6" fill="#4A2A1A"/><path d="M4 66h72" stroke="#FFFBF5" stroke-width="6" stroke-linecap="round"/></svg></div>
+  <div class="zh-note"><b>Putzplan</b><span>Mo Luca</span><span>Mi Hilde</span><span class="zh-me">Sa Stella!</span><svg viewBox="0 0 120 40" focusable="false"><path d="M6 22Q8 4 58 4t54 16-52 16S4 40 6 22q6-14 40-18" fill="none" stroke="#B5532F" stroke-width="3" stroke-linecap="round" pathLength="100"/></svg></div>
+</div></div>
+      <h1 lang="de">Wohnen &amp; Haushalt</h1>
+      <p class="lx-hero__tr">Housing and housework</p>
+      <p class="lx-tag">B1 · <span lang="de">Köln</span> · vocabulary</p>
+      
+      <p class="lx-hero__intro">Lew and I are moving into an old building in Ehrenfeld, and a cleaning schedule already hangs on the door. Words for home and housework: viewing, drawers, laundry, trash. And why the cup stands while I “stand” it there.</p>
+      <ul class="lx-stats" data-ui>
+        <li><b>26</b><span>words and phrases</span></li><li><b>3</b><span>dialogues</span></li><li><b>28</b><span>tasks</span></li><li><b>18</b><span>minutes</span></li>
+      </ul>
+      <p class="lx-gbar" data-ui aria-label="Word groups"><span class="lx-gbar__s" data-g="0" style="--w:9" title="House and location: 9"></span><span class="lx-gbar__s" data-g="1" style="--w:7" title="Inside: 7"></span><span class="lx-gbar__s" data-g="2" style="--w:10" title="Housework: 10"></span></p>
+  </section>
 
-<section id="w"><div class="sh"><span class="n">01</span><h2>Wortschatz</h2><span class="ln"></span></div><p class="ssub">40 words by level</p><div id="vocab"></div></section>
-<section id="s"><div class="sh"><span class="n">02</span><h2>Sätze &amp; Wendungen</h2><span class="ln"></span></div><p class="ssub">20 phrases about home and household</p><div id="phr"></div></section>
+  <nav class="lx-tabs" data-scrollbar role="tablist" aria-label="Lesson sections">
+    <button type="button" class="lx-tab" role="tab" id="t-woerter" aria-controls="p-woerter" aria-selected="true" tabindex="0" data-tab="woerter"><span class="lx-tab__ico"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M12 5v16" /> <path d="M20.001 19A2 2 0 0022 17V5a2 2 0 00-1.999-2L16 3.002A5 5 0 0012 5a5 5 0 00-4-2H4a2 2 0 00-2 2v12a2 2 0 001.999 2H8a5 5 0 014 2 5 5 0 014-2z" /> </svg></span><b lang="de">Wörter</b><small>words</small><span class="lx-tab__ok" aria-hidden="true"></span></button>
+    <button type="button" class="lx-tab" role="tab" id="t-geschichte" aria-controls="p-geschichte" aria-selected="false" tabindex="-1" data-tab="geschichte"><span class="lx-tab__ico"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M15 12h-5" /> <path d="M15 8h-5" /> <path d="M19 17V5a2 2 0 0 0-2-2H4" /> <path d="M8 21h12a2 2 0 0 0 2-2v-1a1 1 0 0 0-1-1H11a1 1 0 0 0-1 1v1a2 2 0 1 1-4 0V5a2 2 0 1 0-4 0v2a1 1 0 0 0 1 1h3" /> </svg></span><b lang="de">Geschichte</b><small>story</small><span class="lx-tab__ok" aria-hidden="true"></span></button>
+    <button type="button" class="lx-tab" role="tab" id="t-dialoge" aria-controls="p-dialoge" aria-selected="false" tabindex="-1" data-tab="dialoge"><span class="lx-tab__ico"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M16 10a2 2 0 0 1-2 2H6.828a2 2 0 0 0-1.414.586l-2.202 2.202A.71.71 0 0 1 2 14.286V4a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z" /> <path d="M20 9a2 2 0 0 1 2 2v10.286a.71.71 0 0 1-1.212.502l-2.202-2.202A2 2 0 0 0 17.172 19H10a2 2 0 0 1-2-2v-1" /> </svg></span><b lang="de">Dialoge</b><small>dialogues</small><span class="lx-tab__ok" aria-hidden="true"></span></button>
+    <button type="button" class="lx-tab" role="tab" id="t-uebung" aria-controls="p-uebung" aria-selected="false" tabindex="-1" data-tab="uebung"><span class="lx-tab__ico"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M17.596 12.768a2 2 0 1 0 2.829-2.829l-1.768-1.767a2 2 0 0 0 2.828-2.829l-2.828-2.828a2 2 0 0 0-2.829 2.828l-1.767-1.768a2 2 0 1 0-2.829 2.829z" /> <path d="m2.5 21.5 1.4-1.4" /> <path d="m20.1 3.9 1.4-1.4" /> <path d="M5.343 21.485a2 2 0 1 0 2.829-2.828l1.767 1.768a2 2 0 1 0 2.829-2.829l-6.364-6.364a2 2 0 1 0-2.829 2.829l1.768 1.767a2 2 0 0 0-2.828 2.829z" /> <path d="m9.6 14.4 4.8-4.8" /> </svg></span><b lang="de">Übung</b><small>practice</small><span class="lx-tab__ok" aria-hidden="true"></span></button>
+    <button type="button" class="lx-tab" role="tab" id="t-quest" aria-controls="p-quest" aria-selected="false" tabindex="-1" data-tab="quest"><span class="lx-tab__ico"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <line x1="6" x2="10" y1="11" y2="11" /> <line x1="8" x2="8" y1="9" y2="13" /> <line x1="15" x2="15.01" y1="12" y2="12" /> <line x1="18" x2="18.01" y1="10" y2="10" /> <path d="M17.32 5H6.68a4 4 0 0 0-3.978 3.59c-.006.052-.01.101-.017.152C2.604 9.416 2 14.456 2 16a3 3 0 0 0 3 3c1 0 1.5-.5 2-1l1.414-1.414A2 2 0 0 1 9.828 16h4.344a2 2 0 0 1 1.414.586L17 18c.5.5 1 1 2 1a3 3 0 0 0 3-3c0-1.545-.604-6.584-.685-7.258-.007-.05-.011-.1-.017-.151A4 4 0 0 0 17.32 5z" /> </svg></span><b lang="de">Quest</b><small>quest</small><span class="lx-tab__ok" aria-hidden="true"></span></button>
+    <button type="button" class="lx-tab" role="tab" id="t-test" aria-controls="p-test" aria-selected="false" tabindex="-1" data-tab="test"><span class="lx-tab__ico"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M21.801 10A10 10 0 1 1 17 3.335" /> <path d="m9 11 3 3L22 4" /> </svg></span><b lang="de">Test</b><small>test</small><span class="lx-tab__ok" aria-hidden="true"></span></button>
+    <button type="button" class="lx-tab" role="tab" id="t-merkzettel" aria-controls="p-merkzettel" aria-selected="false" tabindex="-1" data-tab="merkzettel"><span class="lx-tab__ico"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M13.4 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-7.4" /> <path d="M2 6h4" /> <path d="M2 10h4" /> <path d="M2 14h4" /> <path d="M2 18h4" /> <path d="M21.378 5.626a1 1 0 1 0-3.004-3.004l-5.01 5.012a2 2 0 0 0-.506.854l-.837 2.87a.5.5 0 0 0 .62.62l2.87-.837a2 2 0 0 0 .854-.506z" /> </svg></span><b lang="de">Merkzettel</b><small>recap</small><span class="lx-tab__ok" aria-hidden="true"></span></button>
+    <span class="lx-tabs__line" aria-hidden="true"></span>
+  </nav>
 
-<section id="c"><div class="sh"><span class="n">03</span><h2>Chat-Dialog</h2><span class="ln"></span></div><p class="ssub">Tim is looking for an apartment, Anna wants the details</p>
-<div class="chat"><div class="top">Anna &amp; Tim · Wohnungssuche</div><div class="body">
-<div class="msg l"><span class="who">Anna</span>Und, hast du endlich eine <b>Wohnung</b> gefunden?</div>
-<div class="msg r"><span class="who">Tim</span>Ja! Drei <b>Zimmer</b> im zweiten <b>Stock</b>, mit <b>Balkon</b> und in super <b>Lage</b>.</div>
-<div class="msg l"><span class="who">Anna</span>Klasse! Wie hoch ist die <b>Miete</b>?</div>
-<div class="msg r"><span class="who">Tim</span>900 Euro, aber die <b>Nebenkosten</b> kommen noch dazu. Die <b>Kaution</b> sind drei Monatsmieten.</div>
-<div class="msg l"><span class="who">Anna</span>Ist sie schon <b>möbliert</b> oder brauchst du <b>Möbel</b>?</div>
-<div class="msg r"><span class="who">Tim</span>Leer. Ich brauche noch ein <b>Bett</b>, einen <b>Schrank</b> und einen <b>Tisch</b>.</div>
-<div class="msg l"><span class="who">Anna</span>Hast du den <b>Mietvertrag</b> schon unterschrieben?</div>
-<div class="msg r"><span class="who">Tim</span>Morgen. Dann kann ich nächste Woche <b>umziehen</b>!</div>
-<div class="msg l"><span class="who">Anna</span>Ich helfe dir beim Tragen. Hauptsache, danach musst du nur noch <b>aufräumen</b> 😄</div>
-</div></div></section>
+  <section data-section="woerter" data-words="424" id="p-woerter" class="lx-panel" role="tabpanel" aria-labelledby="t-woerter">
+      <div class="lx-ph">
+        <h2>Vocabulary</h2>
+        <p class="lx-kicker"><span class="lx-kicker__ico"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M12 5v16" /> <path d="M20.001 19A2 2 0 0022 17V5a2 2 0 00-1.999-2L16 3.002A5 5 0 0012 5a5 5 0 00-4-2H4a2 2 0 00-2 2v12a2 2 0 001.999 2H8a5 5 0 014 2 5 5 0 014-2z" /> </svg></span><span lang="de">Wörter</span></p>
+        <p class="lx-hint">Tap a card: it flips and shows the pronunciation, forms and examples.</p>
+        <div class="lx-tools" data-ui><button type="button" class="lx-chip" data-filter="all" aria-pressed="true">All words</button><button type="button" class="lx-chip" data-filter="0" aria-pressed="false">House and location</button><button type="button" class="lx-chip" data-filter="1" aria-pressed="false">Inside</button><button type="button" class="lx-chip" data-filter="2" aria-pressed="false">Housework</button><input type="search" class="lx-search" placeholder="Search a word or translation" aria-label="Search a word or translation" autocomplete="off" spellcheck="false"></div>
+        <div class="lx-learn" data-ui><svg class="lx-ring lx-learn__ring" viewBox="0 0 36 36" aria-hidden="true"><circle class="lx-ring__bg" cx="18" cy="18" r="15.9155"/><circle class="lx-ring__fg" cx="18" cy="18" r="15.9155" pathLength="100" stroke-dasharray="0 100"/><text x="18" y="21" text-anchor="middle">0</text></svg><p>Learned <b data-known>0</b> of <b>26</b></p><label class="lx-switch"><input type="checkbox" data-hide-ru> Hide translation</label></div>
+      </div>
+      <p class="lx-empty" data-ui hidden>Nothing found</p>
+      <h3 class="lx-group" data-g="0"><span class="lx-group__ico"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M15 21v-8a1 1 0 0 0-1-1h-4a1 1 0 0 0-1 1v8" /> <path d="M3 10a2 2 0 0 1 .709-1.528l7-6a2 2 0 0 1 2.582 0l7 6A2 2 0 0 1 21 10v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z" /> </svg></span><span>House and location</span></h3>
+      <div class="lx-cards" data-g="0">
+        <article class="lx-card" data-word="die Wohngemeinschaft" data-g="0" tabindex="0">
+          <div class="lx-card__face">
+            <div class="lx-card__top"><span class="lx-ico"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2" /> <path d="M16 3.128a4 4 0 0 1 0 7.744" /> <path d="M22 21v-2a4 4 0 0 0-3-3.87" /> <circle cx="9" cy="7" r="4" /> </svg></span><div class="lx-card__w"><b class="lx-card__tr" lang="de"><i class="lx-art lx-art--die">die</i> Wohngemeinschaft</b><span class="lx-card__ru">shared apartment</span></div><button type="button" class="lx-say" data-say="die Wohngemeinschaft" aria-label="Listen: die Wohngemeinschaft" data-ui><span class="lx-say__ico"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M11 4.702a.705.705 0 0 0-1.203-.498L6.413 7.587A1.4 1.4 0 0 1 5.416 8H3a1 1 0 0 0-1 1v6a1 1 0 0 0 1 1h2.416a1.4 1.4 0 0 1 .997.413l3.383 3.384A.705.705 0 0 0 11 19.298z" /> <path d="M16 9a5 5 0 0 1 0 6" /> <path d="M19.364 18.364a9 9 0 0 0 0-12.728" /> </svg></span></button></div>
+            <p class="lx-card__sub" data-ui><span>pl.</span> <b lang="de">die Wohngemeinschaften</b></p>
+            <p class="lx-card__tags" data-ui><span class="lx-card__pos">noun</span></p>
+          </div>
+          <div class="lx-card__back">
+            
+            
+            <div class="lx-ex"><p class="lx-ex__tr" lang="de"><a-say>Luca wohnt in einer Wohngemeinschaft mit drei Leuten.</a-say></p><p class="lx-ex__ru">Luca lives in a shared apartment with three other people.</p></div>
+            <div class="lx-ex"><p class="lx-ex__tr" lang="de"><a-say>Unsere Wohngemeinschaft sucht eine neue Mitbewohnerin.</a-say></p><p class="lx-ex__ru">Our shared apartment is looking for a new roommate.</p></div>
+            <p class="lx-card__note">In real life people say WG, letter by letter: veh-geh. The full word lives in contracts.</p>
+          </div>
+          <div class="lx-card__acts" data-ui><button type="button" class="lx-card__flip" aria-expanded="false">Examples</button><button type="button" class="lx-card__know" aria-pressed="false">Got it</button></div>
+        </article>
+        <article class="lx-card" data-word="der Mitbewohner" data-g="0" tabindex="0">
+          <div class="lx-card__face">
+            <div class="lx-card__top"><span class="lx-ico"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <circle cx="12" cy="8" r="5" /> <path d="M20 21a8 8 0 0 0-16 0" /> </svg></span><div class="lx-card__w"><b class="lx-card__tr" lang="de"><i class="lx-art lx-art--der">der</i> Mitbewohner</b><span class="lx-card__ru">roommate</span></div><button type="button" class="lx-say" data-say="der Mitbewohner" aria-label="Listen: der Mitbewohner" data-ui><span class="lx-say__ico"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M11 4.702a.705.705 0 0 0-1.203-.498L6.413 7.587A1.4 1.4 0 0 1 5.416 8H3a1 1 0 0 0-1 1v6a1 1 0 0 0 1 1h2.416a1.4 1.4 0 0 1 .997.413l3.383 3.384A.705.705 0 0 0 11 19.298z" /> <path d="M16 9a5 5 0 0 1 0 6" /> <path d="M19.364 18.364a9 9 0 0 0 0-12.728" /> </svg></span></button></div>
+            <p class="lx-card__sub" data-ui><span>pl.</span> <b lang="de">die Mitbewohner</b></p>
+            <p class="lx-card__tags" data-ui><span class="lx-card__pos">noun</span></p>
+          </div>
+          <div class="lx-card__back">
+            
+            
+            <div class="lx-ex"><p class="lx-ex__tr" lang="de"><a-say>Mein Mitbewohner bügelt sogar seine T-Shirts.</a-say></p><p class="lx-ex__ru">My roommate even irons his T-shirts.</p></div>
+            <div class="lx-ex"><p class="lx-ex__tr" lang="de"><a-say>Mit dem neuen Mitbewohner gibt es nie Streit.</a-say></p><p class="lx-ex__ru">There is never any fighting with the new roommate.</p></div>
+            <p class="lx-card__note">Lives in your apartment, not in your room. The person behind the wall is der Nachbar.</p>
+          </div>
+          <div class="lx-card__acts" data-ui><button type="button" class="lx-card__flip" aria-expanded="false">Examples</button><button type="button" class="lx-card__know" aria-pressed="false">Got it</button></div>
+        </article>
+        <article class="lx-card" data-word="der Altbau" data-g="0" tabindex="0">
+          <div class="lx-card__face">
+            <div class="lx-card__top"><span class="lx-ico"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M10 18v-7" /> <path d="M11.119 2.205a2 2 0 0 1 1.762 0l7.84 3.846A.5.5 0 0 1 20.5 7h-17a.5.5 0 0 1-.22-.949z" /> <path d="M14 18v-7" /> <path d="M18 18v-7" /> <path d="M3 22h18" /> <path d="M6 18v-7" /> </svg></span><div class="lx-card__w"><b class="lx-card__tr" lang="de"><i class="lx-art lx-art--der">der</i> Altbau</b><span class="lx-card__ru">old building</span></div><button type="button" class="lx-say" data-say="der Altbau" aria-label="Listen: der Altbau" data-ui><span class="lx-say__ico"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M11 4.702a.705.705 0 0 0-1.203-.498L6.413 7.587A1.4 1.4 0 0 1 5.416 8H3a1 1 0 0 0-1 1v6a1 1 0 0 0 1 1h2.416a1.4 1.4 0 0 1 .997.413l3.383 3.384A.705.705 0 0 0 11 19.298z" /> <path d="M16 9a5 5 0 0 1 0 6" /> <path d="M19.364 18.364a9 9 0 0 0 0-12.728" /> </svg></span></button></div>
+            <p class="lx-card__sub" data-ui><span>pl.</span> <b lang="de">die Altbauten</b></p>
+            <p class="lx-card__tags" data-ui><span class="lx-card__pos">noun</span></p>
+          </div>
+          <div class="lx-card__back">
+            
+            
+            <div class="lx-ex"><p class="lx-ex__tr" lang="de"><a-say>Im Altbau sind die Decken hoch und die Fenster undicht.</a-say></p><p class="lx-ex__ru">In an old building the ceilings are high and the windows are drafty.</p></div>
+            <div class="lx-ex"><p class="lx-ex__tr" lang="de"><a-say>Wir haben einen Altbau mit Balkon gefunden.</a-say></p><p class="lx-ex__ru">We found an old building with a balcony.</p></div>
+            <p class="lx-card__note">It means both the building and an apartment in it. The opposite: der Neubau - new building.</p>
+          </div>
+          <div class="lx-card__acts" data-ui><button type="button" class="lx-card__flip" aria-expanded="false">Examples</button><button type="button" class="lx-card__know" aria-pressed="false">Got it</button></div>
+        </article>
+        <article class="lx-card" data-word="der Stadtrand" data-g="0" tabindex="0">
+          <div class="lx-card__face">
+            <div class="lx-card__top"><span class="lx-ico"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M14.106 5.553a2 2 0 0 0 1.788 0l3.659-1.83A1 1 0 0 1 21 4.619v12.764a1 1 0 0 1-.553.894l-4.553 2.277a2 2 0 0 1-1.788 0l-4.212-2.106a2 2 0 0 0-1.788 0l-3.659 1.83A1 1 0 0 1 3 19.381V6.618a1 1 0 0 1 .553-.894l4.553-2.277a2 2 0 0 1 1.788 0z" /> <path d="M15 5.764v15" /> <path d="M9 3.236v15" /> </svg></span><div class="lx-card__w"><b class="lx-card__tr" lang="de"><i class="lx-art lx-art--der">der</i> Stadtrand</b><span class="lx-card__ru">outskirts</span></div><button type="button" class="lx-say" data-say="der Stadtrand" aria-label="Listen: der Stadtrand" data-ui><span class="lx-say__ico"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M11 4.702a.705.705 0 0 0-1.203-.498L6.413 7.587A1.4 1.4 0 0 1 5.416 8H3a1 1 0 0 0-1 1v6a1 1 0 0 0 1 1h2.416a1.4 1.4 0 0 1 .997.413l3.383 3.384A.705.705 0 0 0 11 19.298z" /> <path d="M16 9a5 5 0 0 1 0 6" /> <path d="M19.364 18.364a9 9 0 0 0 0-12.728" /> </svg></span></button></div>
+            <p class="lx-card__sub" data-ui><span>pl.</span> <b lang="de">die Stadtränder</b></p>
+            <p class="lx-card__tags" data-ui><span class="lx-card__pos">noun</span></p>
+          </div>
+          <div class="lx-card__back">
+            
+            <dl class="lx-card__forms" data-ui><div><dt>goes with</dt><dd lang="de">am Stadtrand wohnen</dd></div></dl>
+            <div class="lx-ex"><p class="lx-ex__tr" lang="de"><a-say>Am Stadtrand sind die Mieten günstiger.</a-say></p><p class="lx-ex__ru">On the outskirts the rents are lower.</p></div>
+            <div class="lx-ex"><p class="lx-ex__tr" lang="de"><a-say>Sie ist an den Stadtrand gezogen.</a-say></p><p class="lx-ex__ru">She moved to the outskirts.</p></div>
+            
+          </div>
+          <div class="lx-card__acts" data-ui><button type="button" class="lx-card__flip" aria-expanded="false">Examples</button><button type="button" class="lx-card__know" aria-pressed="false">Got it</button></div>
+        </article>
+        <article class="lx-card" data-passive data-word="die Umgebung" data-g="0" tabindex="0">
+          <div class="lx-card__face">
+            <div class="lx-card__top"><span class="lx-ico"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M10 10v.2A3 3 0 0 1 8.9 16H5a3 3 0 0 1-1-5.8V10a3 3 0 0 1 6 0Z" /> <path d="M7 16v6" /> <path d="M13 19v3" /> <path d="M12 19h8.3a1 1 0 0 0 .7-1.7L18 14h.3a1 1 0 0 0 .7-1.7L16 9h.2a1 1 0 0 0 .8-1.7L13 3l-1.4 1.5" /> </svg></span><div class="lx-card__w"><b class="lx-card__tr" lang="de"><i class="lx-art lx-art--die">die</i> Umgebung</b><span class="lx-card__ru">surroundings</span></div><button type="button" class="lx-say" data-say="die Umgebung" aria-label="Listen: die Umgebung" data-ui><span class="lx-say__ico"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M11 4.702a.705.705 0 0 0-1.203-.498L6.413 7.587A1.4 1.4 0 0 1 5.416 8H3a1 1 0 0 0-1 1v6a1 1 0 0 0 1 1h2.416a1.4 1.4 0 0 1 .997.413l3.383 3.384A.705.705 0 0 0 11 19.298z" /> <path d="M16 9a5 5 0 0 1 0 6" /> <path d="M19.364 18.364a9 9 0 0 0 0-12.728" /> </svg></span></button></div>
+            <p class="lx-card__sub" data-ui><span>pl.</span> <b lang="de">die Umgebungen</b></p>
+            <p class="lx-card__tags" data-ui><span class="lx-card__pos">noun</span><span class="lx-card__pos lx-card__pos--passive">recognize only</span></p>
+          </div>
+          <div class="lx-card__back">
+            
+            
+            <div class="lx-ex"><p class="lx-ex__tr" lang="de"><a-say>In der Umgebung gibt es zwei Spielplätze.</a-say></p><p class="lx-ex__ru">There are two playgrounds in the area.</p></div>
+            <div class="lx-ex"><p class="lx-ex__tr" lang="de"><a-say>Die Umgebung kenne ich noch nicht so gut.</a-say></p><p class="lx-ex__ru">I don't know the area that well yet.</p></div>
+            
+          </div>
+          <div class="lx-card__acts" data-ui><button type="button" class="lx-card__flip" aria-expanded="false">Examples</button><button type="button" class="lx-card__know" aria-pressed="false">Got it</button></div>
+        </article>
+        <article class="lx-card" data-passive data-word="die Lage" data-g="0" tabindex="0">
+          <div class="lx-card__face">
+            <div class="lx-card__top"><span class="lx-ico"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M20 10c0 4.993-5.539 10.193-7.399 11.799a1 1 0 0 1-1.202 0C9.539 20.193 4 14.993 4 10a8 8 0 0 1 16 0" /> <circle cx="12" cy="10" r="3" /> </svg></span><div class="lx-card__w"><b class="lx-card__tr" lang="de"><i class="lx-art lx-art--die">die</i> Lage</b><span class="lx-card__ru">location</span></div><button type="button" class="lx-say" data-say="die Lage" aria-label="Listen: die Lage" data-ui><span class="lx-say__ico"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M11 4.702a.705.705 0 0 0-1.203-.498L6.413 7.587A1.4 1.4 0 0 1 5.416 8H3a1 1 0 0 0-1 1v6a1 1 0 0 0 1 1h2.416a1.4 1.4 0 0 1 .997.413l3.383 3.384A.705.705 0 0 0 11 19.298z" /> <path d="M16 9a5 5 0 0 1 0 6" /> <path d="M19.364 18.364a9 9 0 0 0 0-12.728" /> </svg></span></button></div>
+            <p class="lx-card__sub" data-ui><span>pl.</span> <b lang="de">die Lagen</b></p>
+            <p class="lx-card__tags" data-ui><span class="lx-card__pos">noun</span><span class="lx-card__pos lx-card__pos--passive">recognize only</span></p>
+          </div>
+          <div class="lx-card__back">
+            
+            
+            <div class="lx-ex"><p class="lx-ex__tr" lang="de"><a-say>Die Lage ist perfekt: fünf Minuten bis zur Bahn.</a-say></p><p class="lx-ex__ru">The location is perfect: five minutes to the streetcar.</p></div>
+            <div class="lx-ex"><p class="lx-ex__tr" lang="de"><a-say>Für diese Lage ist die Miete ganz normal.</a-say></p><p class="lx-ex__ru">For this location the rent is quite normal.</p></div>
+            <p class="lx-card__note">Realtors say it three times: Lage, Lage, Lage. Location, location, location.</p>
+          </div>
+          <div class="lx-card__acts" data-ui><button type="button" class="lx-card__flip" aria-expanded="false">Examples</button><button type="button" class="lx-card__know" aria-pressed="false">Got it</button></div>
+        </article>
+        <article class="lx-card" data-word="die Besichtigung" data-g="0" tabindex="0">
+          <div class="lx-card__face">
+            <div class="lx-card__top"><span class="lx-ico"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="m21 21-4.34-4.34" /> <circle cx="11" cy="11" r="8" /> </svg></span><div class="lx-card__w"><b class="lx-card__tr" lang="de"><i class="lx-art lx-art--die">die</i> Besichtigung</b><span class="lx-card__ru">apartment viewing</span></div><button type="button" class="lx-say" data-say="die Besichtigung" aria-label="Listen: die Besichtigung" data-ui><span class="lx-say__ico"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M11 4.702a.705.705 0 0 0-1.203-.498L6.413 7.587A1.4 1.4 0 0 1 5.416 8H3a1 1 0 0 0-1 1v6a1 1 0 0 0 1 1h2.416a1.4 1.4 0 0 1 .997.413l3.383 3.384A.705.705 0 0 0 11 19.298z" /> <path d="M16 9a5 5 0 0 1 0 6" /> <path d="M19.364 18.364a9 9 0 0 0 0-12.728" /> </svg></span></button></div>
+            <p class="lx-card__sub" data-ui><span>pl.</span> <b lang="de">die Besichtigungen</b></p>
+            <p class="lx-card__tags" data-ui><span class="lx-card__pos">noun</span></p>
+          </div>
+          <div class="lx-card__back">
+            
+            <dl class="lx-card__forms" data-ui><div><dt>goes with</dt><dd lang="de">ein Termin zur Besichtigung</dd></div></dl>
+            <div class="lx-ex"><p class="lx-ex__tr" lang="de"><a-say>Zur Besichtigung kamen vierzig Leute.</a-say></p><p class="lx-ex__ru">Forty people came to the viewing.</p></div>
+            <div class="lx-ex"><p class="lx-ex__tr" lang="de"><a-say>Wann ist die nächste Besichtigung?</a-say></p><p class="lx-ex__ru">When is the next viewing?</p></div>
+            
+          </div>
+          <div class="lx-card__acts" data-ui><button type="button" class="lx-card__flip" aria-expanded="false">Examples</button><button type="button" class="lx-card__know" aria-pressed="false">Got it</button></div>
+        </article>
+        <article class="lx-card" data-word="der Umzug" data-g="0" tabindex="0">
+          <div class="lx-card__face">
+            <div class="lx-card__top"><span class="lx-ico"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M14 18V6a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2v11a1 1 0 0 0 1 1h2" /> <path d="M15 18H9" /> <path d="M19 18h2a1 1 0 0 0 1-1v-3.65a1 1 0 0 0-.22-.624l-3.48-4.35A1 1 0 0 0 17.52 8H14" /> <circle cx="17" cy="18" r="2" /> <circle cx="7" cy="18" r="2" /> </svg></span><div class="lx-card__w"><b class="lx-card__tr" lang="de"><i class="lx-art lx-art--der">der</i> Umzug</b><span class="lx-card__ru">move</span></div><button type="button" class="lx-say" data-say="der Umzug" aria-label="Listen: der Umzug" data-ui><span class="lx-say__ico"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M11 4.702a.705.705 0 0 0-1.203-.498L6.413 7.587A1.4 1.4 0 0 1 5.416 8H3a1 1 0 0 0-1 1v6a1 1 0 0 0 1 1h2.416a1.4 1.4 0 0 1 .997.413l3.383 3.384A.705.705 0 0 0 11 19.298z" /> <path d="M16 9a5 5 0 0 1 0 6" /> <path d="M19.364 18.364a9 9 0 0 0 0-12.728" /> </svg></span></button></div>
+            <p class="lx-card__sub" data-ui><span>pl.</span> <b lang="de">die Umzüge</b></p>
+            <p class="lx-card__tags" data-ui><span class="lx-card__pos">noun</span></p>
+          </div>
+          <div class="lx-card__back">
+            
+            
+            <div class="lx-ex"><p class="lx-ex__tr" lang="de"><a-say>Beim Umzug haben uns alle Kollegen geholfen.</a-say></p><p class="lx-ex__ru">All our colleagues helped us with the move.</p></div>
+            <div class="lx-ex"><p class="lx-ex__tr" lang="de"><a-say>Nach dem Umzug finde ich meine Schuhe nicht.</a-say></p><p class="lx-ex__ru">I can't find my shoes after the move.</p></div>
+            <p class="lx-card__note">In Cologne der Umzug is also the carnival parade. Fewer boxes, more candy.</p>
+          </div>
+          <div class="lx-card__acts" data-ui><button type="button" class="lx-card__flip" aria-expanded="false">Examples</button><button type="button" class="lx-card__know" aria-pressed="false">Got it</button></div>
+        </article>
+        <article class="lx-card" data-word="einziehen" data-g="0" tabindex="0">
+          <div class="lx-card__face">
+            <div class="lx-card__top"><span class="lx-ico"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M10 21H2" /> <path d="M10 3H7a2 2 0 00-2 2v16" /> <path d="M14 12h.01" /> <path d="M19 21V5a2 2 0 00-1.675-1.974l-6.163-1.013A1 1 0 0010 3v18a1 1 0 001.124.992z" /> <path d="M22 21h-3" /> </svg></span><div class="lx-card__w"><b class="lx-card__tr" lang="de">einziehen</b><span class="lx-card__ru">to move in</span></div><button type="button" class="lx-say" data-say="einziehen" aria-label="Listen: einziehen" data-ui><span class="lx-say__ico"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M11 4.702a.705.705 0 0 0-1.203-.498L6.413 7.587A1.4 1.4 0 0 1 5.416 8H3a1 1 0 0 0-1 1v6a1 1 0 0 0 1 1h2.416a1.4 1.4 0 0 1 .997.413l3.383 3.384A.705.705 0 0 0 11 19.298z" /> <path d="M16 9a5 5 0 0 1 0 6" /> <path d="M19.364 18.364a9 9 0 0 0 0-12.728" /> </svg></span></button></div>
+            <p class="lx-card__sub" data-ui><b lang="de">er zieht ein, ist eingezogen</b></p>
+            <p class="lx-card__tags" data-ui><span class="lx-card__pos">verb</span></p>
+          </div>
+          <div class="lx-card__back">
+            
+            <dl class="lx-card__forms" data-ui><div><dt>er, sie, es</dt><dd lang="de">zieht ein</dd></div><div><dt>Präteritum</dt><dd lang="de">zog ein</dd></div><div><dt>Perfekt</dt><dd lang="de">ist eingezogen</dd></div><div><dt>grammar</dt><dd lang="de">in + Akk. einziehen</dd></div></dl>
+            <div class="lx-ex"><p class="lx-ex__tr" lang="de"><a-say>Im Mai ziehen wir in die neue Wohnung ein.</a-say></p><p class="lx-ex__ru">We are moving into the new apartment in May.</p></div>
+            <div class="lx-ex"><p class="lx-ex__tr" lang="de"><a-say>Gestern ist über uns eine Familie eingezogen.</a-say></p><p class="lx-ex__ru">A family moved in above us yesterday.</p></div>
+            <p class="lx-card__note">The pair: ausziehen - to move out. Both take ist in the Perfekt, because you change places.</p>
+          </div>
+          <div class="lx-card__acts" data-ui><button type="button" class="lx-card__flip" aria-expanded="false">Examples</button><button type="button" class="lx-card__know" aria-pressed="false">Got it</button></div>
+        </article>
+      </div>
+      <h3 class="lx-group" data-g="1"><span class="lx-group__ico"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M20 9V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v3" /> <path d="M2 16a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-5a2 2 0 0 0-4 0v1.5a.5.5 0 0 1-.5.5h-11a.5.5 0 0 1-.5-.5V11a2 2 0 0 0-4 0z" /> <path d="M4 18v2" /> <path d="M20 18v2" /> <path d="M12 4v9" /> </svg></span><span>Inside</span></h3>
+      <div class="lx-cards" data-g="1">
+        <article class="lx-card" data-passive data-word="die Einrichtung" data-g="1" tabindex="0">
+          <div class="lx-card__face">
+            <div class="lx-card__top"><span class="lx-ico"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M12 12v6" /> <path d="M4.077 10.615A1 1 0 0 0 5 12h14a1 1 0 0 0 .923-1.385l-3.077-7.384A2 2 0 0 0 15 2H9a2 2 0 0 0-1.846 1.23Z" /> <path d="M8 20a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v1a1 1 0 0 1-1 1H9a1 1 0 0 1-1-1z" /> </svg></span><div class="lx-card__w"><b class="lx-card__tr" lang="de"><i class="lx-art lx-art--die">die</i> Einrichtung</b><span class="lx-card__ru">furnishings</span></div><button type="button" class="lx-say" data-say="die Einrichtung" aria-label="Listen: die Einrichtung" data-ui><span class="lx-say__ico"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M11 4.702a.705.705 0 0 0-1.203-.498L6.413 7.587A1.4 1.4 0 0 1 5.416 8H3a1 1 0 0 0-1 1v6a1 1 0 0 0 1 1h2.416a1.4 1.4 0 0 1 .997.413l3.383 3.384A.705.705 0 0 0 11 19.298z" /> <path d="M16 9a5 5 0 0 1 0 6" /> <path d="M19.364 18.364a9 9 0 0 0 0-12.728" /> </svg></span></button></div>
+            <p class="lx-card__sub" data-ui><span>pl.</span> <b lang="de">die Einrichtungen</b></p>
+            <p class="lx-card__tags" data-ui><span class="lx-card__pos">noun</span><span class="lx-card__pos lx-card__pos--passive">recognize only</span></p>
+          </div>
+          <div class="lx-card__back">
+            
+            
+            <div class="lx-ex"><p class="lx-ex__tr" lang="de"><a-say>Die Einrichtung ist einfach, aber hübsch.</a-say></p><p class="lx-ex__ru">The furnishings are simple but pretty.</p></div>
+            <div class="lx-ex"><p class="lx-ex__tr" lang="de"><a-say>Für die Einrichtung hatten wir kaum Geld.</a-say></p><p class="lx-ex__ru">We had hardly any money for furniture.</p></div>
+            
+          </div>
+          <div class="lx-card__acts" data-ui><button type="button" class="lx-card__flip" aria-expanded="false">Examples</button><button type="button" class="lx-card__know" aria-pressed="false">Got it</button></div>
+        </article>
+        <article class="lx-card" data-word="die Einbauküche" data-g="1" tabindex="0">
+          <div class="lx-card__face">
+            <div class="lx-card__top"><span class="lx-ico"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M2 12h20" /> <path d="M20 12v8a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2v-8" /> <path d="m4 8 16-4" /> <path d="m8.86 6.78-.45-1.81a2 2 0 0 1 1.45-2.43l1.94-.48a2 2 0 0 1 2.43 1.46l.45 1.8" /> </svg></span><div class="lx-card__w"><b class="lx-card__tr" lang="de"><i class="lx-art lx-art--die">die</i> Einbauküche</b><span class="lx-card__ru">fitted kitchen</span></div><button type="button" class="lx-say" data-say="die Einbauküche" aria-label="Listen: die Einbauküche" data-ui><span class="lx-say__ico"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M11 4.702a.705.705 0 0 0-1.203-.498L6.413 7.587A1.4 1.4 0 0 1 5.416 8H3a1 1 0 0 0-1 1v6a1 1 0 0 0 1 1h2.416a1.4 1.4 0 0 1 .997.413l3.383 3.384A.705.705 0 0 0 11 19.298z" /> <path d="M16 9a5 5 0 0 1 0 6" /> <path d="M19.364 18.364a9 9 0 0 0 0-12.728" /> </svg></span></button></div>
+            <p class="lx-card__sub" data-ui><span>pl.</span> <b lang="de">die Einbauküchen</b></p>
+            <p class="lx-card__tags" data-ui><span class="lx-card__pos">noun</span></p>
+          </div>
+          <div class="lx-card__back">
+            
+            
+            <div class="lx-ex"><p class="lx-ex__tr" lang="de"><a-say>Die Wohnung hat zum Glück eine Einbauküche.</a-say></p><p class="lx-ex__ru">Luckily the apartment has a fitted kitchen.</p></div>
+            <div class="lx-ex"><p class="lx-ex__tr" lang="de"><a-say>Die Einbauküche gehört dem Vermieter.</a-say></p><p class="lx-ex__ru">The fitted kitchen belongs to the landlord.</p></div>
+            <p class="lx-card__note">Ads shorten it to EBK. Without these letters you buy the kitchen yourself, sink included.</p>
+          </div>
+          <div class="lx-card__acts" data-ui><button type="button" class="lx-card__flip" aria-expanded="false">Examples</button><button type="button" class="lx-card__know" aria-pressed="false">Got it</button></div>
+        </article>
+        <article class="lx-card" data-word="die Spülmaschine" data-g="1" tabindex="0">
+          <div class="lx-card__face">
+            <div class="lx-card__top"><span class="lx-ico"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M2 12q2.5 2 5 0t5 0 5 0 5 0" /> <path d="M2 19q2.5 2 5 0t5 0 5 0 5 0" /> <path d="M2 5q2.5 2 5 0t5 0 5 0 5 0" /> </svg></span><div class="lx-card__w"><b class="lx-card__tr" lang="de"><i class="lx-art lx-art--die">die</i> Spülmaschine</b><span class="lx-card__ru">dishwasher</span></div><button type="button" class="lx-say" data-say="die Spülmaschine" aria-label="Listen: die Spülmaschine" data-ui><span class="lx-say__ico"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M11 4.702a.705.705 0 0 0-1.203-.498L6.413 7.587A1.4 1.4 0 0 1 5.416 8H3a1 1 0 0 0-1 1v6a1 1 0 0 0 1 1h2.416a1.4 1.4 0 0 1 .997.413l3.383 3.384A.705.705 0 0 0 11 19.298z" /> <path d="M16 9a5 5 0 0 1 0 6" /> <path d="M19.364 18.364a9 9 0 0 0 0-12.728" /> </svg></span></button></div>
+            <p class="lx-card__sub" data-ui><span>pl.</span> <b lang="de">die Spülmaschinen</b></p>
+            <p class="lx-card__tags" data-ui><span class="lx-card__pos">noun</span></p>
+          </div>
+          <div class="lx-card__back">
+            
+            <dl class="lx-card__forms" data-ui><div><dt>goes with</dt><dd lang="de">die Spülmaschine einräumen, ausräumen</dd></div></dl>
+            <div class="lx-ex"><p class="lx-ex__tr" lang="de"><a-say>Kannst du die Spülmaschine ausräumen?</a-say></p><p class="lx-ex__ru">Can you empty the dishwasher?</p></div>
+            <div class="lx-ex"><p class="lx-ex__tr" lang="de"><a-say>Unsere Spülmaschine ist schon wieder kaputt.</a-say></p><p class="lx-ex__ru">Our dishwasher is broken again.</p></div>
+            
+          </div>
+          <div class="lx-card__acts" data-ui><button type="button" class="lx-card__flip" aria-expanded="false">Examples</button><button type="button" class="lx-card__know" aria-pressed="false">Got it</button></div>
+        </article>
+        <article class="lx-card" data-word="die Schublade" data-g="1" tabindex="0">
+          <div class="lx-card__face">
+            <div class="lx-card__top"><span class="lx-ico"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <rect width="20" height="5" x="2" y="3" rx="1" /> <path d="M4 8v11a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8" /> <path d="M10 12h4" /> </svg></span><div class="lx-card__w"><b class="lx-card__tr" lang="de"><i class="lx-art lx-art--die">die</i> Schublade</b><span class="lx-card__ru">drawer</span></div><button type="button" class="lx-say" data-say="die Schublade" aria-label="Listen: die Schublade" data-ui><span class="lx-say__ico"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M11 4.702a.705.705 0 0 0-1.203-.498L6.413 7.587A1.4 1.4 0 0 1 5.416 8H3a1 1 0 0 0-1 1v6a1 1 0 0 0 1 1h2.416a1.4 1.4 0 0 1 .997.413l3.383 3.384A.705.705 0 0 0 11 19.298z" /> <path d="M16 9a5 5 0 0 1 0 6" /> <path d="M19.364 18.364a9 9 0 0 0 0-12.728" /> </svg></span></button></div>
+            <p class="lx-card__sub" data-ui><span>pl.</span> <b lang="de">die Schubladen</b></p>
+            <p class="lx-card__tags" data-ui><span class="lx-card__pos">noun</span></p>
+          </div>
+          <div class="lx-card__back">
+            
+            
+            <div class="lx-ex"><p class="lx-ex__tr" lang="de"><a-say>Die Scheren liegen in der obersten Schublade.</a-say></p><p class="lx-ex__ru">The scissors are in the top drawer.</p></div>
+            <div class="lx-ex"><p class="lx-ex__tr" lang="de"><a-say>Leg die Schlüssel bitte in die Schublade!</a-say></p><p class="lx-ex__ru">Please put the keys in the drawer!</p></div>
+            <p class="lx-card__note">schieben - to push, die Lade - drawer. There is always one for everything else.</p>
+          </div>
+          <div class="lx-card__acts" data-ui><button type="button" class="lx-card__flip" aria-expanded="false">Examples</button><button type="button" class="lx-card__know" aria-pressed="false">Got it</button></div>
+        </article>
+        <article class="lx-card" data-word="gemütlich" data-g="1" tabindex="0">
+          <div class="lx-card__face">
+            <div class="lx-card__top"><span class="lx-ico"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M19 9V6a2 2 0 0 0-2-2H7a2 2 0 0 0-2 2v3" /> <path d="M3 16a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-5a2 2 0 0 0-4 0v1.5a.5.5 0 0 1-.5.5h-9a.5.5 0 0 1-.5-.5V11a2 2 0 0 0-4 0z" /> <path d="M5 18v2" /> <path d="M19 18v2" /> </svg></span><div class="lx-card__w"><b class="lx-card__tr" lang="de">gemütlich</b><span class="lx-card__ru">cozy</span></div><button type="button" class="lx-say" data-say="gemütlich" aria-label="Listen: gemütlich" data-ui><span class="lx-say__ico"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M11 4.702a.705.705 0 0 0-1.203-.498L6.413 7.587A1.4 1.4 0 0 1 5.416 8H3a1 1 0 0 0-1 1v6a1 1 0 0 0 1 1h2.416a1.4 1.4 0 0 1 .997.413l3.383 3.384A.705.705 0 0 0 11 19.298z" /> <path d="M16 9a5 5 0 0 1 0 6" /> <path d="M19.364 18.364a9 9 0 0 0 0-12.728" /> </svg></span></button></div>
+            <p class="lx-card__sub" data-ui><b lang="de">gemütlicher, am gemütlichsten</b></p>
+            <p class="lx-card__tags" data-ui><span class="lx-card__pos">adj.</span></p>
+          </div>
+          <div class="lx-card__back">
+            
+            <dl class="lx-card__forms" data-ui><div><dt>comparative</dt><dd lang="de">gemütlicher</dd></div><div><dt>superlative</dt><dd lang="de">am gemütlichsten</dd></div></dl>
+            <div class="lx-ex"><p class="lx-ex__tr" lang="de"><a-say>Mit der Lampe ist es viel gemütlicher.</a-say></p><p class="lx-ex__ru">It's much cozier with the lamp.</p></div>
+            <div class="lx-ex"><p class="lx-ex__tr" lang="de"><a-say>Machen wir es uns gemütlich!</a-say></p><p class="lx-ex__ru">Let's get comfortable!</p></div>
+            
+          </div>
+          <div class="lx-card__acts" data-ui><button type="button" class="lx-card__flip" aria-expanded="false">Examples</button><button type="button" class="lx-card__know" aria-pressed="false">Got it</button></div>
+        </article>
+        <article class="lx-card" data-passive data-word="geräumig" data-g="1" tabindex="0">
+          <div class="lx-card__face">
+            <div class="lx-card__top"><span class="lx-ico"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M8 3H5a2 2 0 0 0-2 2v3" /> <path d="M21 8V5a2 2 0 0 0-2-2h-3" /> <path d="M3 16v3a2 2 0 0 0 2 2h3" /> <path d="M16 21h3a2 2 0 0 0 2-2v-3" /> </svg></span><div class="lx-card__w"><b class="lx-card__tr" lang="de">geräumig</b><span class="lx-card__ru">spacious</span></div><button type="button" class="lx-say" data-say="geräumig" aria-label="Listen: geräumig" data-ui><span class="lx-say__ico"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M11 4.702a.705.705 0 0 0-1.203-.498L6.413 7.587A1.4 1.4 0 0 1 5.416 8H3a1 1 0 0 0-1 1v6a1 1 0 0 0 1 1h2.416a1.4 1.4 0 0 1 .997.413l3.383 3.384A.705.705 0 0 0 11 19.298z" /> <path d="M16 9a5 5 0 0 1 0 6" /> <path d="M19.364 18.364a9 9 0 0 0 0-12.728" /> </svg></span></button></div>
+            <p class="lx-card__sub" data-ui><b lang="de">geräumiger, am geräumigsten</b></p>
+            <p class="lx-card__tags" data-ui><span class="lx-card__pos">adj.</span><span class="lx-card__pos lx-card__pos--passive">recognize only</span></p>
+          </div>
+          <div class="lx-card__back">
+            
+            <dl class="lx-card__forms" data-ui><div><dt>comparative</dt><dd lang="de">geräumiger</dd></div><div><dt>superlative</dt><dd lang="de">am geräumigsten</dd></div></dl>
+            <div class="lx-ex"><p class="lx-ex__tr" lang="de"><a-say>Das Bad ist klein, aber der Flur ist geräumig.</a-say></p><p class="lx-ex__ru">The bathroom is small, but the hallway is spacious.</p></div>
+            <div class="lx-ex"><p class="lx-ex__tr" lang="de"><a-say>Wir suchen einen geräumigen Schrank.</a-say></p><p class="lx-ex__ru">We're looking for a roomy closet.</p></div>
+            
+          </div>
+          <div class="lx-card__acts" data-ui><button type="button" class="lx-card__flip" aria-expanded="false">Examples</button><button type="button" class="lx-card__know" aria-pressed="false">Got it</button></div>
+        </article>
+        <article class="lx-card" data-passive data-word="möbliert" data-g="1" tabindex="0">
+          <div class="lx-card__face">
+            <div class="lx-card__top"><span class="lx-ico"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M20 9V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v3" /> <path d="M2 16a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-5a2 2 0 0 0-4 0v1.5a.5.5 0 0 1-.5.5h-11a.5.5 0 0 1-.5-.5V11a2 2 0 0 0-4 0z" /> <path d="M4 18v2" /> <path d="M20 18v2" /> <path d="M12 4v9" /> </svg></span><div class="lx-card__w"><b class="lx-card__tr" lang="de">möbliert</b><span class="lx-card__ru">furnished</span></div><button type="button" class="lx-say" data-say="möbliert" aria-label="Listen: möbliert" data-ui><span class="lx-say__ico"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M11 4.702a.705.705 0 0 0-1.203-.498L6.413 7.587A1.4 1.4 0 0 1 5.416 8H3a1 1 0 0 0-1 1v6a1 1 0 0 0 1 1h2.416a1.4 1.4 0 0 1 .997.413l3.383 3.384A.705.705 0 0 0 11 19.298z" /> <path d="M16 9a5 5 0 0 1 0 6" /> <path d="M19.364 18.364a9 9 0 0 0 0-12.728" /> </svg></span></button></div>
+            
+            <p class="lx-card__tags" data-ui><span class="lx-card__pos">adj.</span><span class="lx-card__pos lx-card__pos--passive">recognize only</span></p>
+          </div>
+          <div class="lx-card__back">
+            
+            
+            <div class="lx-ex"><p class="lx-ex__tr" lang="de"><a-say>Das Zimmer wird möbliert vermietet.</a-say></p><p class="lx-ex__ru">The room is rented out furnished.</p></div>
+            <div class="lx-ex"><p class="lx-ex__tr" lang="de"><a-say>Möblierte Wohnungen kosten meistens mehr.</a-say></p><p class="lx-ex__ru">Furnished apartments usually cost more.</p></div>
+            
+          </div>
+          <div class="lx-card__acts" data-ui><button type="button" class="lx-card__flip" aria-expanded="false">Examples</button><button type="button" class="lx-card__know" aria-pressed="false">Got it</button></div>
+        </article>
+      </div>
+      <h3 class="lx-group" data-g="2"><span class="lx-group__ico"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M3 3h.01" /> <path d="M7 5h.01" /> <path d="M11 7h.01" /> <path d="M3 7h.01" /> <path d="M7 9h.01" /> <path d="M3 11h.01" /> <rect width="4" height="4" x="15" y="5" /> <path d="m19 9 2 2v10c0 .6-.4 1-1 1h-6c-.6 0-1-.4-1-1V11l2-2" /> <path d="m13 14 8-2" /> <path d="m13 19 8-2" /> </svg></span><span>Housework</span></h3>
+      <div class="lx-cards" data-g="2">
+        <article class="lx-card" data-word="der Haushalt" data-g="2" tabindex="0">
+          <div class="lx-card__face">
+            <div class="lx-card__top"><span class="lx-ico"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M10 12V8.964" /> <path d="M14 12V8.964" /> <path d="M15 12a1 1 0 0 1 1 1v2a2 2 0 0 1-2 2h-4a2 2 0 0 1-2-2v-2a1 1 0 0 1 1-1z" /> <path d="M8.5 21H5a2 2 0 0 1-2-2v-9a2 2 0 0 1 .709-1.528l7-6a2 2 0 0 1 2.582 0l7 6A2 2 0 0 1 21 10v9a2 2 0 0 1-2 2h-5a2 2 0 0 1-2-2v-2" /> </svg></span><div class="lx-card__w"><b class="lx-card__tr" lang="de"><i class="lx-art lx-art--der">der</i> Haushalt</b><span class="lx-card__ru">household</span></div><button type="button" class="lx-say" data-say="der Haushalt" aria-label="Listen: der Haushalt" data-ui><span class="lx-say__ico"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M11 4.702a.705.705 0 0 0-1.203-.498L6.413 7.587A1.4 1.4 0 0 1 5.416 8H3a1 1 0 0 0-1 1v6a1 1 0 0 0 1 1h2.416a1.4 1.4 0 0 1 .997.413l3.383 3.384A.705.705 0 0 0 11 19.298z" /> <path d="M16 9a5 5 0 0 1 0 6" /> <path d="M19.364 18.364a9 9 0 0 0 0-12.728" /> </svg></span></button></div>
+            <p class="lx-card__sub" data-ui><span>pl.</span> <b lang="de">die Haushalte</b></p>
+            <p class="lx-card__tags" data-ui><span class="lx-card__pos">noun</span></p>
+          </div>
+          <div class="lx-card__back">
+            
+            <dl class="lx-card__forms" data-ui><div><dt>goes with</dt><dd lang="de">sich um den Haushalt kümmern</dd></div></dl>
+            <div class="lx-ex"><p class="lx-ex__tr" lang="de"><a-say>Bei uns kümmern sich beide um den Haushalt.</a-say></p><p class="lx-ex__ru">Both of us take care of the household.</p></div>
+            <div class="lx-ex"><p class="lx-ex__tr" lang="de"><a-say>Im Haushalt gibt es immer etwas zu tun.</a-say></p><p class="lx-ex__ru">There is always something to do around the house.</p></div>
+            
+          </div>
+          <div class="lx-card__acts" data-ui><button type="button" class="lx-card__flip" aria-expanded="false">Examples</button><button type="button" class="lx-card__know" aria-pressed="false">Got it</button></div>
+        </article>
+        <article class="lx-card" data-word="der Putzplan" data-g="2" tabindex="0">
+          <div class="lx-card__face">
+            <div class="lx-card__top"><span class="lx-ico"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M8 2v3" /> <path d="M16 2v3" /> <rect x="3" y="3" width="18" height="18" rx="2" /> <path d="M3 9h18" /> <path d="m9 15 2 2 4-4" /> </svg></span><div class="lx-card__w"><b class="lx-card__tr" lang="de"><i class="lx-art lx-art--der">der</i> Putzplan</b><span class="lx-card__ru">cleaning schedule</span></div><button type="button" class="lx-say" data-say="der Putzplan" aria-label="Listen: der Putzplan" data-ui><span class="lx-say__ico"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M11 4.702a.705.705 0 0 0-1.203-.498L6.413 7.587A1.4 1.4 0 0 1 5.416 8H3a1 1 0 0 0-1 1v6a1 1 0 0 0 1 1h2.416a1.4 1.4 0 0 1 .997.413l3.383 3.384A.705.705 0 0 0 11 19.298z" /> <path d="M16 9a5 5 0 0 1 0 6" /> <path d="M19.364 18.364a9 9 0 0 0 0-12.728" /> </svg></span></button></div>
+            <p class="lx-card__sub" data-ui><span>pl.</span> <b lang="de">die Putzpläne</b></p>
+            <p class="lx-card__tags" data-ui><span class="lx-card__pos">noun</span></p>
+          </div>
+          <div class="lx-card__back">
+            
+            
+            <div class="lx-ex"><p class="lx-ex__tr" lang="de"><a-say>Am Kühlschrank hängt der Putzplan.</a-say></p><p class="lx-ex__ru">The cleaning schedule hangs on the fridge.</p></div>
+            <div class="lx-ex"><p class="lx-ex__tr" lang="de"><a-say>Laut Putzplan bist du heute dran.</a-say></p><p class="lx-ex__ru">According to the schedule it's your turn today.</p></div>
+            
+          </div>
+          <div class="lx-card__acts" data-ui><button type="button" class="lx-card__flip" aria-expanded="false">Examples</button><button type="button" class="lx-card__know" aria-pressed="false">Got it</button></div>
+        </article>
+        <article class="lx-card" data-word="der Staubsauger" data-g="2" tabindex="0">
+          <div class="lx-card__face">
+            <div class="lx-card__top"><span class="lx-ico"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M12.8 19.6A2 2 0 1 0 14 16H2" /> <path d="M17.5 8a2.5 2.5 0 1 1 2 4H2" /> <path d="M9.8 4.4A2 2 0 1 1 11 8H2" /> </svg></span><div class="lx-card__w"><b class="lx-card__tr" lang="de"><i class="lx-art lx-art--der">der</i> Staubsauger</b><span class="lx-card__ru">vacuum cleaner</span></div><button type="button" class="lx-say" data-say="der Staubsauger" aria-label="Listen: der Staubsauger" data-ui><span class="lx-say__ico"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M11 4.702a.705.705 0 0 0-1.203-.498L6.413 7.587A1.4 1.4 0 0 1 5.416 8H3a1 1 0 0 0-1 1v6a1 1 0 0 0 1 1h2.416a1.4 1.4 0 0 1 .997.413l3.383 3.384A.705.705 0 0 0 11 19.298z" /> <path d="M16 9a5 5 0 0 1 0 6" /> <path d="M19.364 18.364a9 9 0 0 0 0-12.728" /> </svg></span></button></div>
+            <p class="lx-card__sub" data-ui><span>pl.</span> <b lang="de">die Staubsauger</b></p>
+            <p class="lx-card__tags" data-ui><span class="lx-card__pos">noun</span></p>
+          </div>
+          <div class="lx-card__back">
+            
+            
+            <div class="lx-ex"><p class="lx-ex__tr" lang="de"><a-say>Der Staubsauger ist lauter als die Straße.</a-say></p><p class="lx-ex__ru">The vacuum cleaner is louder than the street.</p></div>
+            <div class="lx-ex"><p class="lx-ex__tr" lang="de"><a-say>Darf ich mir deinen Staubsauger leihen?</a-say></p><p class="lx-ex__ru">Can I borrow your vacuum cleaner?</p></div>
+            <p class="lx-card__note">der Staub - dust, saugen - to suck. A dust sucker, honest as ever.</p>
+          </div>
+          <div class="lx-card__acts" data-ui><button type="button" class="lx-card__flip" aria-expanded="false">Examples</button><button type="button" class="lx-card__know" aria-pressed="false">Got it</button></div>
+        </article>
+        <article class="lx-card" data-word="die Wäsche" data-g="2" tabindex="0">
+          <div class="lx-card__face">
+            <div class="lx-card__top"><span class="lx-ico"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M20.38 3.46 16 2a4 4 0 0 1-8 0L3.62 3.46a2 2 0 0 0-1.34 2.23l.58 3.47a1 1 0 0 0 .99.84H6v10c0 1.1.9 2 2 2h8a2 2 0 0 0 2-2V10h2.15a1 1 0 0 0 .99-.84l.58-3.47a2 2 0 0 0-1.34-2.23z" /> </svg></span><div class="lx-card__w"><b class="lx-card__tr" lang="de"><i class="lx-art lx-art--die">die</i> Wäsche</b><span class="lx-card__ru">laundry</span></div><button type="button" class="lx-say" data-say="die Wäsche" aria-label="Listen: die Wäsche" data-ui><span class="lx-say__ico"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M11 4.702a.705.705 0 0 0-1.203-.498L6.413 7.587A1.4 1.4 0 0 1 5.416 8H3a1 1 0 0 0-1 1v6a1 1 0 0 0 1 1h2.416a1.4 1.4 0 0 1 .997.413l3.383 3.384A.705.705 0 0 0 11 19.298z" /> <path d="M16 9a5 5 0 0 1 0 6" /> <path d="M19.364 18.364a9 9 0 0 0 0-12.728" /> </svg></span></button></div>
+            <p class="lx-card__sub" data-ui><span>singular only</span></p>
+            <p class="lx-card__tags" data-ui><span class="lx-card__pos">noun</span></p>
+          </div>
+          <div class="lx-card__back">
+            
+            <dl class="lx-card__forms" data-ui><div><dt>goes with</dt><dd lang="de">Wäsche waschen, aufhängen</dd></div></dl>
+            <div class="lx-ex"><p class="lx-ex__tr" lang="de"><a-say>Die nasse Wäsche hängt im Keller.</a-say></p><p class="lx-ex__ru">The wet laundry is hanging in the basement.</p></div>
+            <div class="lx-ex"><p class="lx-ex__tr" lang="de"><a-say>Ich wasche immer samstags Wäsche.</a-say></p><p class="lx-ex__ru">I always do laundry on Saturdays.</p></div>
+            
+          </div>
+          <div class="lx-card__acts" data-ui><button type="button" class="lx-card__flip" aria-expanded="false">Examples</button><button type="button" class="lx-card__know" aria-pressed="false">Got it</button></div>
+        </article>
+        <article class="lx-card" data-word="der Abfall" data-g="2" tabindex="0">
+          <div class="lx-card__face">
+            <div class="lx-card__top"><span class="lx-ico"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M10 11v6" /> <path d="M14 11v6" /> <path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6" /> <path d="M3 6h18" /> <path d="M8 6V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2" /> </svg></span><div class="lx-card__w"><b class="lx-card__tr" lang="de"><i class="lx-art lx-art--der">der</i> Abfall</b><span class="lx-card__ru">waste, trash</span></div><button type="button" class="lx-say" data-say="der Abfall" aria-label="Listen: der Abfall" data-ui><span class="lx-say__ico"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M11 4.702a.705.705 0 0 0-1.203-.498L6.413 7.587A1.4 1.4 0 0 1 5.416 8H3a1 1 0 0 0-1 1v6a1 1 0 0 0 1 1h2.416a1.4 1.4 0 0 1 .997.413l3.383 3.384A.705.705 0 0 0 11 19.298z" /> <path d="M16 9a5 5 0 0 1 0 6" /> <path d="M19.364 18.364a9 9 0 0 0 0-12.728" /> </svg></span></button></div>
+            <p class="lx-card__sub" data-ui><span>pl.</span> <b lang="de">die Abfälle</b></p>
+            <p class="lx-card__tags" data-ui><span class="lx-card__pos">noun</span></p>
+          </div>
+          <div class="lx-card__back">
+            
+            <dl class="lx-card__forms" data-ui><div><dt>goes with</dt><dd lang="de">den Abfall trennen</dd></div></dl>
+            <div class="lx-ex"><p class="lx-ex__tr" lang="de"><a-say>Dieser Abfall kommt in die gelbe Tonne.</a-say></p><p class="lx-ex__ru">This trash goes into the yellow bin.</p></div>
+            <div class="lx-ex"><p class="lx-ex__tr" lang="de"><a-say>In unserem Haus trennen alle den Abfall.</a-say></p><p class="lx-ex__ru">Everyone in our building sorts the trash.</p></div>
+            
+          </div>
+          <div class="lx-card__acts" data-ui><button type="button" class="lx-card__flip" aria-expanded="false">Examples</button><button type="button" class="lx-card__know" aria-pressed="false">Got it</button></div>
+        </article>
+        <article class="lx-card" data-word="aufräumen" data-g="2" tabindex="0">
+          <div class="lx-card__face">
+            <div class="lx-card__top"><span class="lx-ico"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M12 22V12" /> <path d="m16 17 2 2 4-4" /> <path d="M21 11.127V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.729l7 4a2 2 0 0 0 2 .001l1.32-.753" /> <path d="M3.29 7 12 12l8.71-5" /> <path d="m7.5 4.27 8.997 5.148" /> </svg></span><div class="lx-card__w"><b class="lx-card__tr" lang="de">aufräumen</b><span class="lx-card__ru">to tidy up</span></div><button type="button" class="lx-say" data-say="aufräumen" aria-label="Listen: aufräumen" data-ui><span class="lx-say__ico"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M11 4.702a.705.705 0 0 0-1.203-.498L6.413 7.587A1.4 1.4 0 0 1 5.416 8H3a1 1 0 0 0-1 1v6a1 1 0 0 0 1 1h2.416a1.4 1.4 0 0 1 .997.413l3.383 3.384A.705.705 0 0 0 11 19.298z" /> <path d="M16 9a5 5 0 0 1 0 6" /> <path d="M19.364 18.364a9 9 0 0 0 0-12.728" /> </svg></span></button></div>
+            <p class="lx-card__sub" data-ui><b lang="de">er räumt auf, hat aufgeräumt</b></p>
+            <p class="lx-card__tags" data-ui><span class="lx-card__pos">verb</span></p>
+          </div>
+          <div class="lx-card__back">
+            
+            <dl class="lx-card__forms" data-ui><div><dt>er, sie, es</dt><dd lang="de">räumt auf</dd></div><div><dt>Präteritum</dt><dd lang="de">räumte auf</dd></div><div><dt>Perfekt</dt><dd lang="de">hat aufgeräumt</dd></div><div><dt>grammar</dt><dd lang="de">etw. (Akk.) aufräumen</dd></div></dl>
+            <div class="lx-ex"><p class="lx-ex__tr" lang="de"><a-say>Räum bitte dein Zimmer auf!</a-say></p><p class="lx-ex__ru">Please tidy up your room!</p></div>
+            <div class="lx-ex"><p class="lx-ex__tr" lang="de"><a-say>Am Sonntag haben wir den Keller aufgeräumt.</a-say></p><p class="lx-ex__ru">On Sunday we cleared out the basement.</p></div>
+            <p class="lx-card__note">aufräumen - to put things in their place, putzen - to scrub.</p>
+          </div>
+          <div class="lx-card__acts" data-ui><button type="button" class="lx-card__flip" aria-expanded="false">Examples</button><button type="button" class="lx-card__know" aria-pressed="false">Got it</button></div>
+        </article>
+        <article class="lx-card" data-word="abwaschen" data-g="2" tabindex="0">
+          <div class="lx-card__face">
+            <div class="lx-card__top"><span class="lx-ico"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M7 16.3c2.2 0 4-1.83 4-4.05 0-1.16-.57-2.26-1.71-3.19S7.29 6.75 7 5.3c-.29 1.45-1.14 2.84-2.29 3.76S3 11.1 3 12.25c0 2.22 1.8 4.05 4 4.05z" /> <path d="M12.56 6.6A10.97 10.97 0 0 0 14 3.02c.5 2.5 2 4.9 4 6.5s3 3.5 3 5.5a6.98 6.98 0 0 1-11.91 4.97" /> </svg></span><div class="lx-card__w"><b class="lx-card__tr" lang="de">abwaschen</b><span class="lx-card__ru">to do the dishes</span></div><button type="button" class="lx-say" data-say="abwaschen" aria-label="Listen: abwaschen" data-ui><span class="lx-say__ico"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M11 4.702a.705.705 0 0 0-1.203-.498L6.413 7.587A1.4 1.4 0 0 1 5.416 8H3a1 1 0 0 0-1 1v6a1 1 0 0 0 1 1h2.416a1.4 1.4 0 0 1 .997.413l3.383 3.384A.705.705 0 0 0 11 19.298z" /> <path d="M16 9a5 5 0 0 1 0 6" /> <path d="M19.364 18.364a9 9 0 0 0 0-12.728" /> </svg></span></button></div>
+            <p class="lx-card__sub" data-ui><b lang="de">er wäscht ab, hat abgewaschen</b></p>
+            <p class="lx-card__tags" data-ui><span class="lx-card__pos">verb</span></p>
+          </div>
+          <div class="lx-card__back">
+            
+            <dl class="lx-card__forms" data-ui><div><dt>er, sie, es</dt><dd lang="de">wäscht ab</dd></div><div><dt>Präteritum</dt><dd lang="de">wusch ab</dd></div><div><dt>Perfekt</dt><dd lang="de">hat abgewaschen</dd></div><div><dt>grammar</dt><dd lang="de">etw. (Akk.) abwaschen</dd></div></dl>
+            <div class="lx-ex"><p class="lx-ex__tr" lang="de"><a-say>Wer kocht, muss nicht abwaschen.</a-say></p><p class="lx-ex__ru">Whoever cooks doesn't have to do the dishes.</p></div>
+            <div class="lx-ex"><p class="lx-ex__tr" lang="de"><a-say>Ich habe schon alles abgewaschen.</a-say></p><p class="lx-ex__ru">I've already washed everything up.</p></div>
+            
+          </div>
+          <div class="lx-card__acts" data-ui><button type="button" class="lx-card__flip" aria-expanded="false">Examples</button><button type="button" class="lx-card__know" aria-pressed="false">Got it</button></div>
+        </article>
+        <article class="lx-card" data-word="bügeln" data-g="2" tabindex="0">
+          <div class="lx-card__face">
+            <div class="lx-card__top"><span class="lx-ico"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M12 3q1 4 4 6.5t3 5.5a1 1 0 0 1-14 0 5 5 0 0 1 1-3 1 1 0 0 0 5 0c0-2-1.5-3-1.5-5q0-2 2.5-4" /> </svg></span><div class="lx-card__w"><b class="lx-card__tr" lang="de">bügeln</b><span class="lx-card__ru">to iron</span></div><button type="button" class="lx-say" data-say="bügeln" aria-label="Listen: bügeln" data-ui><span class="lx-say__ico"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M11 4.702a.705.705 0 0 0-1.203-.498L6.413 7.587A1.4 1.4 0 0 1 5.416 8H3a1 1 0 0 0-1 1v6a1 1 0 0 0 1 1h2.416a1.4 1.4 0 0 1 .997.413l3.383 3.384A.705.705 0 0 0 11 19.298z" /> <path d="M16 9a5 5 0 0 1 0 6" /> <path d="M19.364 18.364a9 9 0 0 0 0-12.728" /> </svg></span></button></div>
+            <p class="lx-card__sub" data-ui><b lang="de">er bügelt, hat gebügelt</b></p>
+            <p class="lx-card__tags" data-ui><span class="lx-card__pos">verb</span></p>
+          </div>
+          <div class="lx-card__back">
+            
+            <dl class="lx-card__forms" data-ui><div><dt>er, sie, es</dt><dd lang="de">bügelt</dd></div><div><dt>Präteritum</dt><dd lang="de">bügelte</dd></div><div><dt>Perfekt</dt><dd lang="de">hat gebügelt</dd></div><div><dt>grammar</dt><dd lang="de">etw. (Akk.) bügeln</dd></div></dl>
+            <div class="lx-ex"><p class="lx-ex__tr" lang="de"><a-say>Hemden bügle ich nur für die Hochzeit.</a-say></p><p class="lx-ex__ru">I only iron shirts for weddings.</p></div>
+            <div class="lx-ex"><p class="lx-ex__tr" lang="de"><a-say>Hast du die Bluse schon gebügelt?</a-say></p><p class="lx-ex__ru">Have you ironed the blouse yet?</p></div>
+            <p class="lx-card__note">You bügeln a shirt and streicheln a cat. Better not swap them.</p>
+          </div>
+          <div class="lx-card__acts" data-ui><button type="button" class="lx-card__flip" aria-expanded="false">Examples</button><button type="button" class="lx-card__know" aria-pressed="false">Got it</button></div>
+        </article>
+        <article class="lx-card" data-passive data-word="wischen" data-g="2" tabindex="0">
+          <div class="lx-card__face">
+            <div class="lx-card__top"><span class="lx-ico"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M3 3h.01" /> <path d="M7 5h.01" /> <path d="M11 7h.01" /> <path d="M3 7h.01" /> <path d="M7 9h.01" /> <path d="M3 11h.01" /> <rect width="4" height="4" x="15" y="5" /> <path d="m19 9 2 2v10c0 .6-.4 1-1 1h-6c-.6 0-1-.4-1-1V11l2-2" /> <path d="m13 14 8-2" /> <path d="m13 19 8-2" /> </svg></span><div class="lx-card__w"><b class="lx-card__tr" lang="de">wischen</b><span class="lx-card__ru">to wipe, to mop</span></div><button type="button" class="lx-say" data-say="wischen" aria-label="Listen: wischen" data-ui><span class="lx-say__ico"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M11 4.702a.705.705 0 0 0-1.203-.498L6.413 7.587A1.4 1.4 0 0 1 5.416 8H3a1 1 0 0 0-1 1v6a1 1 0 0 0 1 1h2.416a1.4 1.4 0 0 1 .997.413l3.383 3.384A.705.705 0 0 0 11 19.298z" /> <path d="M16 9a5 5 0 0 1 0 6" /> <path d="M19.364 18.364a9 9 0 0 0 0-12.728" /> </svg></span></button></div>
+            <p class="lx-card__sub" data-ui><b lang="de">er wischt, hat gewischt</b></p>
+            <p class="lx-card__tags" data-ui><span class="lx-card__pos">verb</span><span class="lx-card__pos lx-card__pos--passive">recognize only</span></p>
+          </div>
+          <div class="lx-card__back">
+            
+            <dl class="lx-card__forms" data-ui><div><dt>er, sie, es</dt><dd lang="de">wischt</dd></div><div><dt>Präteritum</dt><dd lang="de">wischte</dd></div><div><dt>Perfekt</dt><dd lang="de">hat gewischt</dd></div><div><dt>grammar</dt><dd lang="de">etw. (Akk.) wischen</dd></div></dl>
+            <div class="lx-ex"><p class="lx-ex__tr" lang="de"><a-say>Vorsicht, ich habe gerade gewischt!</a-say></p><p class="lx-ex__ru">Careful, I've just mopped!</p></div>
+            <div class="lx-ex"><p class="lx-ex__tr" lang="de"><a-say>Kannst du noch den Tisch wischen?</a-say></p><p class="lx-ex__ru">Can you wipe the table too?</p></div>
+            
+          </div>
+          <div class="lx-card__acts" data-ui><button type="button" class="lx-card__flip" aria-expanded="false">Examples</button><button type="button" class="lx-card__know" aria-pressed="false">Got it</button></div>
+        </article>
+        <article class="lx-card" data-word="an der Reihe sein" data-g="2" tabindex="0">
+          <div class="lx-card__face">
+            <div class="lx-card__top"><span class="lx-ico"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M11 5h10" /> <path d="M11 12h10" /> <path d="M11 19h10" /> <path d="M4 4h1v5" /> <path d="M4 9h2" /> <path d="M6.5 20H3.4c0-1 2.6-1.925 2.6-3.5a1.5 1.5 0 0 0-2.6-1.02" /> </svg></span><div class="lx-card__w"><b class="lx-card__tr" lang="de">an der Reihe sein</b><span class="lx-card__ru">to be one's turn</span></div><button type="button" class="lx-say" data-say="an der Reihe sein" aria-label="Listen: an der Reihe sein" data-ui><span class="lx-say__ico"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M11 4.702a.705.705 0 0 0-1.203-.498L6.413 7.587A1.4 1.4 0 0 1 5.416 8H3a1 1 0 0 0-1 1v6a1 1 0 0 0 1 1h2.416a1.4 1.4 0 0 1 .997.413l3.383 3.384A.705.705 0 0 0 11 19.298z" /> <path d="M16 9a5 5 0 0 1 0 6" /> <path d="M19.364 18.364a9 9 0 0 0 0-12.728" /> </svg></span></button></div>
+            
+            <p class="lx-card__tags" data-ui><span class="lx-card__pos">phrase</span></p>
+          </div>
+          <div class="lx-card__back">
+            
+            <dl class="lx-card__forms" data-ui><div><dt>goes with</dt><dd lang="de">mit + Dat. an der Reihe sein</dd></div></dl>
+            <div class="lx-ex"><p class="lx-ex__tr" lang="de"><a-say>Heute bist du mit dem Bad an der Reihe.</a-say></p><p class="lx-ex__ru">Today it's your turn to do the bathroom.</p></div>
+            <div class="lx-ex"><p class="lx-ex__tr" lang="de"><a-say>Wer ist nächste Woche an der Reihe?</a-say></p><p class="lx-ex__ru">Whose turn is it next week?</p></div>
+            
+          </div>
+          <div class="lx-card__acts" data-ui><button type="button" class="lx-card__flip" aria-expanded="false">Examples</button><button type="button" class="lx-card__know" aria-pressed="false">Got it</button></div>
+        </article>
+      </div>
+      <div class="lx-foot" data-ui><button type="button" class="lx-btn lx-foot__next" data-tab-go="geschichte">Next: story</button></div>
+  </section>
 
-<section id="t"><div class="sh"><span class="n">04</span><h2>Lesetext</h2><span class="ln"></span></div><p class="ssub">My apartment and my chores: text + translation</p>
-<div class="read"><h3>Meine Wohnung</h3>
-<p>Ich wohne in einer kleinen <b>Wohnung</b> im dritten <b>Stock</b>. Sie hat zwei <b>Zimmer</b>, eine <b>Küche</b> und ein kleines <b>Bad</b>. Besonders mag ich das helle <b>Wohnzimmer</b> mit dem <b>Balkon</b>. Die <b>Miete</b> ist nicht billig, aber die <b>Lage</b> ist perfekt – alles ist zu Fuß erreichbar. Den <b>Haushalt</b> teile ich mir mit meiner Mitbewohnerin: Ich <b>putze</b> das Bad und mache die <b>Wäsche</b>, sie kocht und bringt den <b>Müll</b> raus. Einmal pro Woche <b>räumen</b> wir zusammen <b>auf</b>. Wenn ich mehr Geld hätte, würde ich gern in eine größere Wohnung mit Garten <b>umziehen</b>.</p>
-<button class="tgl" onclick="this.nextElementSibling.style.display='block';this.style.display='none'">Translation ↓</button>
-<div class="ru" style="display:none">I live in a small <b>apartment</b> on the fourth <b>floor</b> (the third, by German count). It has two <b>rooms</b>, a <b>kitchen</b>, and a small <b>bathroom</b>. I especially like the bright <b>living room</b> with the <b>balcony</b>. The <b>rent</b> isn't cheap, but the <b>location</b> is perfect: everything is within walking distance. I share the <b>chores</b> with my roommate: I <b>clean</b> the bathroom and do the <b>laundry</b>, she cooks and takes out the <b>trash</b>. Once a week we <b>tidy up</b> together. If I had more money, I'd love to <b>move</b> into a bigger apartment with a yard.</div>
-</div></section>
+  <section data-section="geschichte" data-words="175" id="p-geschichte" class="lx-panel" role="tabpanel" aria-labelledby="t-geschichte">
+      <div class="lx-ph">
+        <h2>Saturday, a schedule and a cup</h2>
+        <p class="lx-kicker"><span class="lx-kicker__ico"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M15 12h-5" /> <path d="M15 8h-5" /> <path d="M19 17V5a2 2 0 0 0-2-2H4" /> <path d="M8 21h12a2 2 0 0 0 2-2v-1a1 1 0 0 0-1-1H11a1 1 0 0 0-1 1v1a2 2 0 1 1-4 0V5a2 2 0 1 0-4 0v2a1 1 0 0 0 1 1h3" /> </svg></span><span lang="de">Geschichte</span></p>
+        <p class="lx-hint">Tap the German words: they speak and show the translation.</p>
+        <div class="lx-found" data-ui><span class="lx-found__bar"><i></i></span><span>Opened <b data-found>0</b> of <b>17</b></span></div>
+      </div>
+      <div class="lx-story">
+        <p>After <span role="button" tabindex="0" class="lx-tw" lang="de" data-say="Besichtigung" data-ru="viewing">Besichtigung</span> number twelve I trusted nobody anymore, but this apartment said yes to us. <span role="button" tabindex="0" class="lx-tw" lang="de" data-say="Der Altbau" data-ru="the old building">Der Altbau</span> in Ehrenfeld, third floor, creaky stairs. <span role="button" tabindex="0" class="lx-tw" lang="de" data-say="Die Einbauküche" data-ru="the fitted kitchen">Die Einbauküche</span> included, <span role="button" tabindex="0" class="lx-tw" lang="de" data-say="gemütlich" data-ru="cozy">gemütlich</span>, and from the window you can see a slice of the cathedral if you stand on a chair.</p>
+        <p><span role="button" tabindex="0" class="lx-tw" lang="de" data-say="Der Umzug" data-ru="the move">Der Umzug</span> took one day. Ferhat brought the boxes on a cargo bike, Katrin labeled every <span role="button" tabindex="0" class="lx-tw" lang="de" data-say="Schublade" data-ru="drawer">Schublade</span>, Lew lost the key and found it again. That evening I saw a sheet of squared paper on the front door: <span role="button" tabindex="0" class="lx-tw" lang="de" data-say="der Putzplan" data-ru="the cleaning schedule">der Putzplan</span>. Next to our name it said Saturday.</p>
+        <p>On Saturday I got up at seven. I took out <span role="button" tabindex="0" class="lx-tw" lang="de" data-say="den Staubsauger" data-ru="the vacuum cleaner">den Staubsauger</span>, then the mop, and decided on <span role="button" tabindex="0" class="lx-tw" lang="de" data-say="wischen" data-ru="to mop">wischen</span> for the whole staircase, from the attic down to the <span role="button" tabindex="0" class="lx-tw" lang="de" data-say="Keller" data-ru="basement">Keller</span>. On the second floor a door opened, and Oma Hilde asked: <span role="button" tabindex="0" class="lx-tw" lang="de" data-say="Warum putzen Sie heute?" data-ru="Why are you cleaning today?">Warum putzen Sie heute?</span> I pointed proudly at the schedule: <span role="button" tabindex="0" class="lx-tw" lang="de" data-say="Ich bin an der Reihe!" data-ru="It's my turn!">Ich bin an der Reihe!</span></p>
+        <p>She put on her glasses and read aloud: my turn started the following week. This Saturday was hers. We stood in silence above the shining steps. Then Hilde brought out coffee, put a cup on the windowsill and said: <span role="button" tabindex="0" class="lx-tw" lang="de" data-say="Die Tasse steht jetzt hier. Für Sie." data-ru="The cup stands here now. For you.">Die Tasse steht jetzt hier. Für Sie.</span></p>
+        <p>The cup is still there. I even learned the difference: Hilde <span role="button" tabindex="0" class="lx-tw" lang="de" data-say="stellt" data-ru="puts, stands something up">stellt</span> it there, and then the cup <span role="button" tabindex="0" class="lx-tw" lang="de" data-say="steht" data-ru="stands">steht</span> there. For <span role="button" tabindex="0" class="lx-tw" lang="de" data-say="Aufräumen" data-ru="tidying up">Aufräumen</span> we now visit each other: I bring her <span role="button" tabindex="0" class="lx-tw" lang="de" data-say="die Wäsche" data-ru="the laundry">die Wäsche</span> from the basement, she brings me pie. Lew asked whose turn it is to eat. There is no schedule for that, we manage on our own.</p>
+      </div>
+      <p class="lx-chips" data-ui><button type="button" class="lx-chip lx-chip--de" lang="de" data-find="Besichtigung">Besichtigung</button><button type="button" class="lx-chip lx-chip--de" lang="de" data-find="Der Altbau">Der Altbau</button><button type="button" class="lx-chip lx-chip--de" lang="de" data-find="Die Einbauküche">Die Einbauküche</button><button type="button" class="lx-chip lx-chip--de" lang="de" data-find="gemütlich">gemütlich</button><button type="button" class="lx-chip lx-chip--de" lang="de" data-find="Der Umzug">Der Umzug</button><button type="button" class="lx-chip lx-chip--de" lang="de" data-find="Schublade">Schublade</button><button type="button" class="lx-chip lx-chip--de" lang="de" data-find="der Putzplan">der Putzplan</button><button type="button" class="lx-chip lx-chip--de" lang="de" data-find="den Staubsauger">den Staubsauger</button><button type="button" class="lx-chip lx-chip--de" lang="de" data-find="wischen">wischen</button><button type="button" class="lx-chip lx-chip--de" lang="de" data-find="Keller">Keller</button><button type="button" class="lx-chip lx-chip--de" lang="de" data-find="Warum putzen Sie heute?">Warum putzen Sie heute?</button><button type="button" class="lx-chip lx-chip--de" lang="de" data-find="Ich bin an der Reihe!">Ich bin an der Reihe!</button><button type="button" class="lx-chip lx-chip--de" lang="de" data-find="Die Tasse steht jetzt hier. Für Sie.">Die Tasse steht jetzt hier. Für Sie.</button><button type="button" class="lx-chip lx-chip--de" lang="de" data-find="stellt">stellt</button><button type="button" class="lx-chip lx-chip--de" lang="de" data-find="steht">steht</button><button type="button" class="lx-chip lx-chip--de" lang="de" data-find="Aufräumen">Aufräumen</button><button type="button" class="lx-chip lx-chip--de" lang="de" data-find="die Wäsche">die Wäsche</button></p>
+      <div class="lx-foot" data-ui><button type="button" class="lx-btn lx-foot__next" data-tab-go="dialoge">Next: dialogues</button></div>
+  </section>
 
-<section id="b"><div class="sh"><span class="n">05</span><h2>Prüfungs-Booster</h2><span class="ln"></span></div><p class="ssub">Ready-made phrases, grammar, and word pairs for the exam</p>
-<div class="booster">
-<div class="bh"><svg><use href="#ic-talk"/></svg>Redemittel · Sprechen &amp; Schreiben</div>
-<div id="red"></div>
-<div class="bh"><svg><use href="#ic-bulb"/></svg>Mini-Grammatik · Wechselpräpositionen</div>
-<div class="gram">
-<p>After <b>Wechselpräpositionen</b> (in, an, auf, über, unter, vor, hinter, neben, zwischen): the question <b>Wo?</b> → <span class="d">Dativ</span>, the question <b>Wohin?</b> → <span class="a">Akkusativ</span>.</p>
-<div class="ex">Wo? Das Bild hängt <span class="d">an der</span> Wand. (Dativ)</div>
-<div class="ex">Wohin? Ich hänge das Bild <span class="a">an die</span> Wand. (Akkusativ)</div>
-<p>Same here: “Die Lampe steht <span class="d">auf dem</span> Tisch” / “Ich stelle die Lampe <span class="a">auf den</span> Tisch”.</p>
-</div>
-<div class="bh"><svg><use href="#ic-swap"/></svg>Synonyme &amp; Gegenteile</div>
-<div id="pairs"></div>
-</div></section>
+  <section data-section="dialoge" data-words="221" id="p-dialoge" class="lx-panel" role="tabpanel" aria-labelledby="t-dialoge">
+      <div class="lx-ph">
+        <h2>Dialogues</h2>
+        <p class="lx-kicker"><span class="lx-kicker__ico"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M16 10a2 2 0 0 1-2 2H6.828a2 2 0 0 0-1.414.586l-2.202 2.202A.71.71 0 0 1 2 14.286V4a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z" /> <path d="M20 9a2 2 0 0 1 2 2v10.286a.71.71 0 0 1-1.212.502l-2.202-2.202A2 2 0 0 0 17.172 19H10a2 2 0 0 1-2-2v-1" /> </svg></span><span lang="de">Dialoge</span></p>
+        <p class="lx-hint">Lines appear one at a time, like in a chat app. Tap a German line to hear it.</p>
+        <div class="lx-dsel" data-ui role="group" aria-label="Dialogue"><button type="button" class="lx-chip" data-dlg="0" aria-pressed="true">Whose cups are these?</button><button type="button" class="lx-chip" data-dlg="1" aria-pressed="false">Viewing number twelve</button><button type="button" class="lx-chip" data-dlg="2" aria-pressed="false">The box labeled “miscellaneous”</button></div>
+      </div>
+      <div class="lx-dlg" data-dlg-box="0">
+        <div class="lx-dlg__head"><h3>Whose cups are these?</h3><span class="lx-badge lx-badge--short">short</span></div>
+        <p class="lx-place"><span class="lx-ico"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M20 10c0 4.993-5.539 10.193-7.399 11.799a1 1 0 0 1-1.202 0C9.539 20.193 4 14.993 4 10a8 8 0 0 1 16 0" /> <circle cx="12" cy="10" r="3" /> </svg></span><span>the kitchen in Luca's apartment, a full sink</span></p>
+        <div class="lx-chat" data-chat="0">
+          <div class="lx-msg" data-line="0" data-who="0"><span class="lx-msg__ava" aria-hidden="true" data-ui>L</span><span class="lx-msg__who" lang="de">Luca</span><p class="lx-msg__tr" lang="de" data-say="Stella, bist du so nett und stellst die Tasse in die Spülmaschine?">Stella, bist du so nett und stellst die Tasse in die Spülmaschine?</p><p class="lx-msg__ru">Stella, would you be so kind and put the cup in the dishwasher?</p></div>
+          <div class="lx-msg lx-msg--me" data-line="1" data-who="1"><span class="lx-msg__ava" aria-hidden="true" data-ui>S</span><span class="lx-msg__who" lang="de">Stella</span><p class="lx-msg__tr" lang="de" data-say="Gern, aber die ist voll. Da stehen schon zwanzig Tassen.">Gern, aber die ist voll. Da stehen schon zwanzig Tassen.</p><p class="lx-msg__ru">Sure, but it's full. There are already twenty cups in there.</p></div>
+          <div class="lx-msg" data-line="2" data-who="0"><span class="lx-msg__ava" aria-hidden="true" data-ui>L</span><span class="lx-msg__who" lang="de">Luca</span><p class="lx-msg__tr" lang="de" data-say="Die gehören alle meinem Mitbewohner.">Die gehören alle meinem Mitbewohner.</p><p class="lx-msg__ru">They all belong to my roommate.</p></div>
+          <div class="lx-msg lx-msg--me" data-line="3" data-who="1"><span class="lx-msg__ava" aria-hidden="true" data-ui>S</span><span class="lx-msg__who" lang="de">Stella</span><p class="lx-msg__tr" lang="de" data-say="Trinkt er so viel Kaffee?">Trinkt er so viel Kaffee?</p><p class="lx-msg__ru">Does he drink that much coffee?</p></div>
+          <div class="lx-msg" data-line="4" data-who="0"><span class="lx-msg__ava" aria-hidden="true" data-ui>L</span><span class="lx-msg__who" lang="de">Luca</span><p class="lx-msg__tr" lang="de" data-say="Nein, er wäscht nie ab.">Nein, er wäscht nie ab.</p><p class="lx-msg__ru">No, he never does the dishes.</p></div>
+          <div class="lx-msg lx-msg--me" data-line="5" data-who="1"><span class="lx-msg__ava" aria-hidden="true" data-ui>S</span><span class="lx-msg__who" lang="de">Stella</span><p class="lx-msg__tr" lang="de" data-say="Dann hängt ihm doch einen Putzplan an die Tür!">Dann hängt ihm doch einen Putzplan an die Tür!</p><p class="lx-msg__ru">Then hang a cleaning schedule on his door!</p></div>
+        </div>
+        <div class="lx-chat__ctrl" data-ui><button type="button" class="lx-btn" data-next>Next line</button><button type="button" class="lx-btn lx-btn--ghost" data-all>Show all</button><label class="lx-switch"><input type="checkbox" data-ru checked> Translation</label></div>
+      </div>
+      <div class="lx-dlg" data-dlg-box="1">
+        <div class="lx-dlg__head"><h3>Viewing number twelve</h3><span class="lx-badge lx-badge--medium">medium</span></div>
+        <p class="lx-place"><span class="lx-ico"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M20 10c0 4.993-5.539 10.193-7.399 11.799a1 1 0 0 1-1.202 0C9.539 20.193 4 14.993 4 10a8 8 0 0 1 16 0" /> <circle cx="12" cy="10" r="3" /> </svg></span><span>an old building in Ehrenfeld, a line on the stairs</span></p>
+        <div class="lx-chat" data-chat="1">
+          <div class="lx-msg" data-line="0" data-who="0"><span class="lx-msg__ava" aria-hidden="true" data-ui>FE</span><span class="lx-msg__who" lang="de">Frau Esser</span><p class="lx-msg__tr" lang="de" data-say="Kommen Sie herein! Sie sind Nummer dreizehn.">Kommen Sie herein! Sie sind Nummer dreizehn.</p><p class="lx-msg__ru">Come in! You are number thirteen.</p></div>
+          <div class="lx-msg lx-msg--me" data-line="1" data-who="1"><span class="lx-msg__ava" aria-hidden="true" data-ui>S</span><span class="lx-msg__who" lang="de">Stella</span><p class="lx-msg__tr" lang="de" data-say="Guten Tag! Ist die Einbauküche in der Miete enthalten?">Guten Tag! Ist die Einbauküche in der Miete enthalten?</p><p class="lx-msg__ru">Hello! Is the fitted kitchen included in the rent?</p></div>
+          <div class="lx-msg" data-line="2" data-who="0"><span class="lx-msg__ava" aria-hidden="true" data-ui>FE</span><span class="lx-msg__who" lang="de">Frau Esser</span><p class="lx-msg__tr" lang="de" data-say="Ja, sie bleibt hier. Der Keller gehört auch dazu.">Ja, sie bleibt hier. Der Keller gehört auch dazu.</p><p class="lx-msg__ru">Yes, it stays here. The basement is included too.</p></div>
+          <div class="lx-msg lx-msg--me" data-line="3" data-who="1"><span class="lx-msg__ava" aria-hidden="true" data-ui>S</span><span class="lx-msg__who" lang="de">Stella</span><p class="lx-msg__tr" lang="de" data-say="Schön. Und wie ist die Umgebung? Ich habe einen Sohn.">Schön. Und wie ist die Umgebung? Ich habe einen Sohn.</p><p class="lx-msg__ru">Nice. And what is the area like? I have a son.</p></div>
+          <div class="lx-msg" data-line="4" data-who="0"><span class="lx-msg__ava" aria-hidden="true" data-ui>FE</span><span class="lx-msg__who" lang="de">Frau Esser</span><p class="lx-msg__tr" lang="de" data-say="Sehr ruhig. Die Schule liegt gleich um die Ecke.">Sehr ruhig. Die Schule liegt gleich um die Ecke.</p><p class="lx-msg__ru">Very quiet. The school is just around the corner.</p></div>
+          <div class="lx-msg lx-msg--me" data-line="5" data-who="1"><span class="lx-msg__ava" aria-hidden="true" data-ui>S</span><span class="lx-msg__who" lang="de">Stella</span><p class="lx-msg__tr" lang="de" data-say="Wer putzt die Treppe?">Wer putzt die Treppe?</p><p class="lx-msg__ru">Who cleans the stairs?</p></div>
+          <div class="lx-msg" data-line="6" data-who="0"><span class="lx-msg__ava" aria-hidden="true" data-ui>FE</span><span class="lx-msg__who" lang="de">Frau Esser</span><p class="lx-msg__tr" lang="de" data-say="Alle. Im Flur hängt ein Putzplan.">Alle. Im Flur hängt ein Putzplan.</p><p class="lx-msg__ru">Everyone. There is a cleaning schedule in the hallway.</p></div>
+          <div class="lx-msg lx-msg--me" data-line="7" data-who="1"><span class="lx-msg__ava" aria-hidden="true" data-ui>S</span><span class="lx-msg__who" lang="de">Stella</span><p class="lx-msg__tr" lang="de" data-say="Dann bin ich pünktlich an der Reihe. Ich bin Buchhalterin.">Dann bin ich pünktlich an der Reihe. Ich bin Buchhalterin.</p><p class="lx-msg__ru">Then I'll take my turn right on time. I'm an accountant.</p></div>
+          <div class="lx-msg" data-line="8" data-who="0"><span class="lx-msg__ava" aria-hidden="true" data-ui>FE</span><span class="lx-msg__who" lang="de">Frau Esser</span><p class="lx-msg__tr" lang="de" data-say="Das gefällt mir. Wann möchten Sie einziehen?">Das gefällt mir. Wann möchten Sie einziehen?</p><p class="lx-msg__ru">I like that. When would you like to move in?</p></div>
+        </div>
+        <div class="lx-chat__ctrl" data-ui><button type="button" class="lx-btn" data-next>Next line</button><button type="button" class="lx-btn lx-btn--ghost" data-all>Show all</button><label class="lx-switch"><input type="checkbox" data-ru checked> Translation</label></div>
+      </div>
+      <div class="lx-dlg" data-dlg-box="2">
+        <div class="lx-dlg__head"><h3>The box labeled “miscellaneous”</h3><span class="lx-badge lx-badge--long">long</span></div>
+        <p class="lx-place"><span class="lx-ico"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M20 10c0 4.993-5.539 10.193-7.399 11.799a1 1 0 0 1-1.202 0C9.539 20.193 4 14.993 4 10a8 8 0 0 1 16 0" /> <circle cx="12" cy="10" r="3" /> </svg></span><span>the new apartment, boxes everywhere</span></p>
+        <div class="lx-chat" data-chat="2">
+          <div class="lx-msg" data-line="0" data-who="0"><span class="lx-msg__ava" aria-hidden="true" data-ui>K</span><span class="lx-msg__who" lang="de">Katrin</span><p class="lx-msg__tr" lang="de" data-say="Wohin kommt die Kiste mit den Büchern?">Wohin kommt die Kiste mit den Büchern?</p><p class="lx-msg__ru">Where does the box with the books go?</p></div>
+          <div class="lx-msg lx-msg--me" data-line="1" data-who="1"><span class="lx-msg__ava" aria-hidden="true" data-ui>S</span><span class="lx-msg__who" lang="de">Stella</span><p class="lx-msg__tr" lang="de" data-say="Stell sie bitte neben das Regal.">Stell sie bitte neben das Regal.</p><p class="lx-msg__ru">Please put it next to the shelf.</p></div>
+          <div class="lx-msg" data-line="2" data-who="0"><span class="lx-msg__ava" aria-hidden="true" data-ui>K</span><span class="lx-msg__who" lang="de">Katrin</span><p class="lx-msg__tr" lang="de" data-say="Neben dem Regal steht schon der Staubsauger.">Neben dem Regal steht schon der Staubsauger.</p><p class="lx-msg__ru">The vacuum cleaner is already standing next to the shelf.</p></div>
+          <div class="lx-msg lx-msg--me" data-line="3" data-who="1"><span class="lx-msg__ava" aria-hidden="true" data-ui>S</span><span class="lx-msg__who" lang="de">Stella</span><p class="lx-msg__tr" lang="de" data-say="Dann stell sie ins Schlafzimmer, unter das Fenster.">Dann stell sie ins Schlafzimmer, unter das Fenster.</p><p class="lx-msg__ru">Then put it in the bedroom, under the window.</p></div>
+          <div class="lx-msg" data-line="4" data-who="0"><span class="lx-msg__ava" aria-hidden="true" data-ui>K</span><span class="lx-msg__who" lang="de">Katrin</span><p class="lx-msg__tr" lang="de" data-say="Und was ist in der Kiste hier? Da steht nur “Verschiedenes”.">Und was ist in der Kiste hier? Da steht nur “Verschiedenes”.</p><p class="lx-msg__ru">And what's in this box? It just says “miscellaneous”.</p></div>
+          <div class="lx-msg lx-msg--me" data-line="5" data-who="1"><span class="lx-msg__ava" aria-hidden="true" data-ui>S</span><span class="lx-msg__who" lang="de">Stella</span><p class="lx-msg__tr" lang="de" data-say="Das ist alles, was in keine Schublade gepasst hat.">Das ist alles, was in keine Schublade gepasst hat.</p><p class="lx-msg__ru">That's everything that didn't fit in any drawer.</p></div>
+          <div class="lx-msg" data-line="6" data-who="0"><span class="lx-msg__ava" aria-hidden="true" data-ui>K</span><span class="lx-msg__who" lang="de">Katrin</span><p class="lx-msg__tr" lang="de" data-say="Stella, die ist ja riesig!">Stella, die ist ja riesig!</p><p class="lx-msg__ru">Stella, it's enormous!</p></div>
+          <div class="lx-msg lx-msg--me" data-line="7" data-who="1"><span class="lx-msg__ava" aria-hidden="true" data-ui>S</span><span class="lx-msg__who" lang="de">Stella</span><p class="lx-msg__tr" lang="de" data-say="Ich weiß. Hast du meinen Schlüssel gesehen?">Ich weiß. Hast du meinen Schlüssel gesehen?</p><p class="lx-msg__ru">I know. Have you seen my key?</p></div>
+          <div class="lx-msg" data-line="8" data-who="0"><span class="lx-msg__ava" aria-hidden="true" data-ui>K</span><span class="lx-msg__who" lang="de">Katrin</span><p class="lx-msg__tr" lang="de" data-say="Er lag vorhin auf dem Kühlschrank.">Er lag vorhin auf dem Kühlschrank.</p><p class="lx-msg__ru">It was lying on the fridge a moment ago.</p></div>
+          <div class="lx-msg lx-msg--me" data-line="9" data-who="1"><span class="lx-msg__ava" aria-hidden="true" data-ui>S</span><span class="lx-msg__who" lang="de">Stella</span><p class="lx-msg__tr" lang="de" data-say="Da liegt er nicht mehr. Lew, hast du den Schlüssel genommen?">Da liegt er nicht mehr. Lew, hast du den Schlüssel genommen?</p><p class="lx-msg__ru">It's not there anymore. Lew, did you take the key?</p></div>
+          <div class="lx-msg" data-line="10" data-who="2"><span class="lx-msg__ava" aria-hidden="true" data-ui>L</span><span class="lx-msg__who" lang="de">Lew</span><p class="lx-msg__tr" lang="de" data-say="Ich habe ihn in die Kiste gelegt, damit er nicht verloren geht.">Ich habe ihn in die Kiste gelegt, damit er nicht verloren geht.</p><p class="lx-msg__ru">I put it in the box so that it doesn't get lost.</p></div>
+          <div class="lx-msg lx-msg--me" data-line="11" data-who="1"><span class="lx-msg__ava" aria-hidden="true" data-ui>S</span><span class="lx-msg__who" lang="de">Stella</span><p class="lx-msg__tr" lang="de" data-say="In welche Kiste?">In welche Kiste?</p><p class="lx-msg__ru">In which box?</p></div>
+          <div class="lx-msg" data-line="12" data-who="2"><span class="lx-msg__ava" aria-hidden="true" data-ui>L</span><span class="lx-msg__who" lang="de">Lew</span><p class="lx-msg__tr" lang="de" data-say="In die mit “Verschiedenes”.">In die mit “Verschiedenes”.</p><p class="lx-msg__ru">In the one that says “miscellaneous”.</p></div>
+          <div class="lx-msg" data-line="13" data-who="0"><span class="lx-msg__ava" aria-hidden="true" data-ui>K</span><span class="lx-msg__who" lang="de">Katrin</span><p class="lx-msg__tr" lang="de" data-say="Ich koche uns erst mal einen Kaffee.">Ich koche uns erst mal einen Kaffee.</p><p class="lx-msg__ru">I'm going to make us some coffee first.</p></div>
+        </div>
+        <div class="lx-chat__ctrl" data-ui><button type="button" class="lx-btn" data-next>Next line</button><button type="button" class="lx-btn lx-btn--ghost" data-all>Show all</button><label class="lx-switch"><input type="checkbox" data-ru checked> Translation</label></div>
+      </div>
+      <div class="lx-foot" data-ui><button type="button" class="lx-btn lx-foot__next" data-tab-go="uebung">Next: practice</button></div>
+  </section>
 
-<section id="q"><div class="sh"><span class="n">06</span><h2>Quiz</h2><span class="ln"></span></div><p class="ssub">6 questions, with answers</p>
-<div class="quiz"><div class="qp"><i id="qbar"></i></div><div id="qbody"><div class="qt" id="qt"></div><div id="qo"></div><div class="exp" id="qe"></div></div>
-<div class="qf"><span class="qs" id="qs">0 / 6</span><button class="qn" id="qn" disabled>Weiter ›</button></div></div></section>
+  <section data-section="uebung" data-words="1" id="p-uebung" class="lx-panel" role="tabpanel" aria-labelledby="t-uebung">
+      <div class="lx-ph">
+        <h2>Practice</h2>
+        <p class="lx-kicker"><span class="lx-kicker__ico"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M17.596 12.768a2 2 0 1 0 2.829-2.829l-1.768-1.767a2 2 0 0 0 2.828-2.829l-2.828-2.828a2 2 0 0 0-2.829 2.828l-1.767-1.768a2 2 0 1 0-2.829 2.829z" /> <path d="m2.5 21.5 1.4-1.4" /> <path d="m20.1 3.9 1.4-1.4" /> <path d="M5.343 21.485a2 2 0 1 0 2.829-2.828l1.767 1.768a2 2 0 1 0 2.829-2.829l-6.364-6.364a2 2 0 1 0-2.829 2.829l1.768 1.767a2 2 0 0 0-2.828 2.829z" /> <path d="m9.6 14.4 4.8-4.8" /> </svg></span><span lang="de">Übung</span></p>
+        <ol class="lx-steps" data-ui><li data-step="l-195.ex1">Listen</li><li data-step="l-195.ex2">Match</li><li data-step="l-195.ex3">Fill in</li></ol>
+      </div>
+      <a-exercise ref="l-195.ex1"></a-exercise>
+      <a-exercise ref="l-195.ex2"></a-exercise>
+      <a-exercise ref="l-195.ex3"></a-exercise>
+      <div class="lx-foot" data-ui><button type="button" class="lx-btn lx-foot__next" data-tab-go="quest">Next: quest</button></div>
+  </section>
 
-<footer>Wortschatz · Wohnen &amp; Haushalt · B1–C1</footer>
-</div>
+  <section data-section="quest" data-words="11" id="p-quest" class="lx-panel" role="tabpanel" aria-labelledby="t-quest">
+      <div class="lx-ph">
+        <h2>The house meeting</h2>
+        <p class="lx-kicker"><span class="lx-kicker__ico"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <line x1="6" x2="10" y1="11" y2="11" /> <line x1="8" x2="8" y1="9" y2="13" /> <line x1="15" x2="15.01" y1="12" y2="12" /> <line x1="18" x2="18.01" y1="10" y2="10" /> <path d="M17.32 5H6.68a4 4 0 0 0-3.978 3.59c-.006.052-.01.101-.017.152C2.604 9.416 2 14.456 2 16a3 3 0 0 0 3 3c1 0 1.5-.5 2-1l1.414-1.414A2 2 0 0 1 9.828 16h4.344a2 2 0 0 1 1.414.586L17 18c.5.5 1 1 2 1a3 3 0 0 0 3-3c0-1.545-.604-6.584-.685-7.258-.007-.05-.011-.1-.017-.151A4 4 0 0 0 17.32 5z" /> </svg></span><span lang="de">Quest</span></p>
+        <p class="lx-hint">A chat with a character. Pick your lines: a wrong choice gets you a hint.</p>
+      </div>
+      <a-exercise ref="l-195.ex4" data-sim></a-exercise>
+      <div class="lx-foot" data-ui><button type="button" class="lx-btn lx-foot__next" data-tab-go="test">Next: test</button></div>
+  </section>
 
-<script>
-const vocab=[
-{lvl:1,ic:'home',art:'die',w:'Wohnung',tr:'VOH-noong',ru:'apartment',ex:'Ich suche eine neue Wohnung.'},
-{lvl:1,ic:'building',art:'das',w:'Haus',tr:'hows',ru:'house',ex:'Wir wohnen in einem alten Haus.'},
-{lvl:1,ic:'window',art:'das',w:'Zimmer',tr:'TSIM-ah',ru:'room',ex:'Das Zimmer ist hell und groß.'},
-{lvl:1,ic:'pot',art:'die',w:'Küche',tr:'KÜ-khuh',ru:'kitchen',ex:'In der Küche koche ich jeden Tag.'},
-{lvl:1,ic:'bath',art:'das',w:'Bad',tr:'baht',ru:'bathroom',ex:'Das Bad ist klein, aber praktisch.'},
-{lvl:1,ic:'bed',art:'das',w:'Schlafzimmer',tr:'SHLAHF-tsim-ah',ru:'bedroom',ex:'Mein Schlafzimmer ist ruhig.'},
-{lvl:1,ic:'sofa',art:'das',w:'Wohnzimmer',tr:'VOHN-tsim-ah',ru:'living room',ex:'Abends sitzen wir im Wohnzimmer.'},
-{lvl:1,ic:'door',art:'der',w:'Flur',tr:'floor',ru:'hallway',ex:'Im Flur stehen die Schuhe.'},
-{lvl:1,ic:'window',art:'der',w:'Balkon',tr:'bahl-KOHN',ru:'balcony',ex:'Im Sommer frühstücke ich auf dem Balkon.'},
-{lvl:1,ic:'euro',art:'die',w:'Miete',tr:'MEE-tuh',ru:'rent',ex:'Die Miete ist ziemlich hoch.'},
-{lvl:1,ic:'key',art:'der',w:'Vermieter',tr:'fer-MEE-tah',ru:'landlord',ex:'Der Vermieter wohnt im Erdgeschoss.'},
-{lvl:1,ic:'sofa',art:'die',w:'Möbel',tr:'MÖ-bel',ru:'furniture (pl.)',ex:'Die Möbel sind ganz neu.'},
-{lvl:1,ic:'bed',art:'das',w:'Bett',tr:'bet',ru:'bed',ex:'Das Bett ist sehr bequem.'},
-{lvl:1,ic:'table',art:'der',w:'Tisch',tr:'tish',ru:'table',ex:'Auf dem Tisch liegt ein Buch.'},
-{lvl:1,ic:'chair',art:'der',w:'Stuhl',tr:'shtool',ru:'chair',ex:'Der Stuhl ist aus Holz.'},
-{lvl:1,ic:'wardrobe',art:'der',w:'Schrank',tr:'shrahnk',ru:'closet, cabinet',ex:'Im Schrank hängt die Kleidung.'},
-{lvl:1,ic:'pot',art:'der',w:'Kühlschrank',tr:'KÜL-shrahnk',ru:'fridge',ex:'Der Kühlschrank ist fast leer.'},
-{lvl:1,ic:'key',art:'',w:'mieten',tr:'MEE-ten',ru:'to rent (a place)',ex:'Wir mieten eine Wohnung im Zentrum.'},
-{lvl:1,ic:'box',art:'',w:'umziehen',tr:'OOM-tsee-en',ru:'to move',ex:'Nächsten Monat ziehen wir um.'},
-{lvl:2,ic:'home',art:'die',w:'Wohngemeinschaft (WG)',tr:'VOHN-guh-mine-shahft',ru:'shared apartment',ex:'Ich wohne in einer WG mit drei Leuten.'},
-{lvl:2,ic:'euro',art:'die',w:'Nebenkosten',tr:'NAY-ben-kos-ten',ru:'utilities',ex:'Die Nebenkosten sind nicht inklusive.'},
-{lvl:2,ic:'euro',art:'die',w:'Kaution',tr:'kow-TSYOHN',ru:'security deposit',ex:'Man zahlt drei Monatsmieten als Kaution.'},
-{lvl:2,ic:'doc',art:'der',w:'Mietvertrag',tr:'MEET-fer-trahk',ru:'lease',ex:'Wir haben den Mietvertrag unterschrieben.'},
-{lvl:2,ic:'star',art:'die',w:'Lage',tr:'LAH-guh',ru:'location',ex:'Die Lage der Wohnung ist perfekt.'},
-{lvl:2,ic:'building',art:'das',w:'Erdgeschoss',tr:'AIRT-guh-shoss',ru:'ground floor',ex:'Die Praxis ist im Erdgeschoss.'},
-{lvl:2,ic:'stairs',art:'der',w:'Stock / die Etage',tr:'shtok · ay-TAH-zhuh',ru:'floor',ex:'Wir wohnen im dritten Stock.'},
-{lvl:2,ic:'sofa',art:'',w:'möbliert',tr:'mö-BLEERT',ru:'furnished',ex:'Das Zimmer ist möbliert.'},
-{lvl:2,ic:'sofa',art:'die',w:'Einrichtung',tr:'EYEN-rikh-toong',ru:'furnishings, decor',ex:'Die Einrichtung ist modern.'},
-{lvl:2,ic:'broom',art:'der',w:'Haushalt',tr:'HOWS-hahlt',ru:'household',ex:'Wir teilen uns den Haushalt.'},
-{lvl:2,ic:'broom',art:'',w:'putzen',tr:'POOT-sen',ru:'to clean',ex:'Am Samstag putze ich die Wohnung.'},
-{lvl:2,ic:'broom',art:'',w:'aufräumen',tr:'OWF-roy-men',ru:'to tidy up',ex:'Räum bitte dein Zimmer auf!'},
-{lvl:2,ic:'wash',art:'die',w:'Wäsche',tr:'VEH-shuh',ru:'laundry',ex:'Ich mache heute die Wäsche.'},
-{lvl:2,ic:'trash',art:'der',w:'Müll',tr:'mül',ru:'trash',ex:'Bring bitte den Müll raus.'},
-{lvl:2,ic:'wrench',art:'',w:'renovieren',tr:'ray-no-VEE-ren',ru:'to renovate',ex:'Wir renovieren gerade die Küche.'},
-{lvl:3,ic:'building',art:'die',w:'Immobilie',tr:'im-moh-BEE-lee-uh',ru:'real estate',ex:'Immobilien in der Stadt sind teuer.'},
-{lvl:3,ic:'doc',art:'die',w:'Nebenkostenabrechnung',tr:'NAY-ben-kos-ten-ahp-rekh-noong',ru:'utility bill (yearly)',ex:'Die Nebenkostenabrechnung kommt einmal im Jahr.'},
-{lvl:3,ic:'key',art:'der',w:'Eigentümer',tr:'EYE-gen-tü-mah',ru:'owner',ex:'Der Eigentümer will die Wohnung verkaufen.'},
-{lvl:3,ic:'window',art:'die',w:'Wohnfläche',tr:'VOHN-fleh-khuh',ru:'floor space',ex:'Die Wohnfläche beträgt 70 Quadratmeter.'},
-{lvl:3,ic:'door',art:'',w:'barrierefrei',tr:'bah-ree-AIR-uh-fry',ru:'accessible, barrier-free',ex:'Die Wohnung ist barrierefrei.'},
-{lvl:3,ic:'home',art:'der',w:'Wohnraum',tr:'VOHN-rowm',ru:'housing, living space',ex:'Bezahlbarer Wohnraum ist knapp.'}
-];
-const phrases=[
-{de:'eine Wohnung suchen',tr:'EYE-nuh VOH-noong ZOO-khen',ru:'to look for an apartment'},
-{de:'zur Miete wohnen',tr:'tsoor MEE-tuh VOH-nen',ru:'to live in a rental'},
-{de:'die Miete überweisen',tr:'dee MEE-tuh ü-bah-VY-zen',ru:'to transfer the rent'},
-{de:'Nebenkosten zahlen',tr:'NAY-ben-kos-ten TSAH-len',ru:'to pay utilities'},
-{de:'einen Mietvertrag abschließen',tr:'EYE-nen MEET-fer-trahk AHP-shlee-sen',ru:'to sign a lease'},
-{de:'in eine Wohnung einziehen',tr:'in EYE-nuh VOH-noong EYEN-tsee-en',ru:'to move into an apartment'},
-{de:'aus der Wohnung ausziehen',tr:'ows dair VOH-noong OWS-tsee-en',ru:'to move out of the apartment'},
-{de:'sich häuslich einrichten',tr:'zikh HOYS-likh EYEN-rikh-ten',ru:'to settle in, to make yourself at home'},
-{de:'den Haushalt führen',tr:'dayn HOWS-hahlt FÜ-ren',ru:'to run the household'},
-{de:'sauber machen',tr:'ZOW-bah MAH-khen',ru:'to do the cleaning'},
-{de:'Ordnung halten',tr:'ORD-noong HAHL-ten',ru:'to keep things tidy'},
-{de:'den Müll trennen',tr:'dayn mül TREN-en',ru:'to sort the trash'},
-{de:'die Wäsche waschen',tr:'dee VEH-shuh VAH-shen',ru:'to wash the laundry'},
-{de:'das Geschirr spülen',tr:'dahs guh-SHIR SHPÜ-len',ru:'to wash the dishes'},
-{de:'ein Zimmer zur Verfügung haben',tr:'eyen TSIM-ah tsoor fer-FÜ-goong HAH-ben',ru:'to have a room at your disposal'},
-{de:'sich um den Garten kümmern',tr:'zikh oom dayn GAR-ten KÜM-ern',ru:'to take care of the yard'},
-{de:'in zentraler Lage liegen',tr:'in tsen-TRAH-lah LAH-guh LEE-gen',ru:'to be centrally located'},
-{de:'die Wohnung untervermieten',tr:'dee VOH-noong OON-tah-fer-mee-ten',ru:'to sublet the apartment'},
-{de:'Strom und Wasser sparen',tr:'shtrohm oont VAHS-ah SHPAH-ren',ru:'to save electricity and water'},
-{de:'sich an die Hausordnung halten',tr:'zikh ahn dee HOWS-ord-noong HAHL-ten',ru:'to follow the house rules'}
-];
-const redemittel=[
-{de:'Ich wohne in einer … Wohnung mit … Zimmern.',tr:'',ru:'I live in a … apartment with … rooms.'},
-{de:'Meine Wohnung liegt im … Stock / in zentraler Lage.',tr:'',ru:'My apartment is on the … floor / in a central location.'},
-{de:'Besonders gut gefällt mir, dass …',tr:'',ru:'What I like most is that …'},
-{de:'Ein Nachteil ist, dass …',tr:'',ru:'One downside is that …'},
-{de:'Im Vergleich zu früher ist die Wohnung …',tr:'',ru:'Compared to before, the apartment is …'},
-{de:'Für mich ist wichtig, dass die Wohnung hell / ruhig ist.',tr:'',ru:'It\'s important to me that the apartment is bright / quiet.'},
-{de:'Auf dem Land zu wohnen hat den Vorteil, dass …',tr:'',ru:'Living in the country has the advantage that …'},
-{de:'Den Haushalt teile ich mir mit …',tr:'',ru:'I share the chores with …'},
-{de:'Wenn ich umziehen könnte, würde ich …',tr:'',ru:'If I could move, I would …'},
-{de:'Bezahlbarer Wohnraum ist heute leider knapp.',tr:'',ru:'Unfortunately, affordable housing is scarce these days.'}
-];
-const pairs=[
-{a:'die Wohnung',b:'das Appartement',t:'syn',ru:'an apartment'},
-{a:'mieten',b:'vermieten',t:'opp',ru:'to rent / to rent out'},
-{a:'einziehen',b:'ausziehen',t:'opp',ru:'to move in / to move out'},
-{a:'aufräumen',b:'Ordnung machen',t:'syn',ru:'to tidy up'},
-{a:'gemütlich',b:'ungemütlich',t:'opp',ru:'cozy / uninviting'},
-{a:'möbliert',b:'unmöbliert',t:'opp',ru:'furnished / unfurnished'},
-{a:'hell',b:'dunkel',t:'opp',ru:'bright / dark'},
-{a:'die Lage',b:'die Umgebung',t:'syn',ru:'location / surroundings'}
-];
-const quiz=[
-{q:'What do you pay as a “security deposit” when you rent?',o:['die Miete','die Kaution','die Lage'],a:1,ex:'die Kaution = security deposit (usually 1–3 months\' rent).'},
-{q:'“Wohin?” takes which case?',o:['Dativ','Akkusativ','Genitiv'],a:1,ex:'Wohin? → Akkusativ: Ich hänge das Bild an die Wand.'},
-{q:'The article of “Wohnung”:',o:['der','die','das'],a:1,ex:'die Wohnung: feminine (ends in -ung).'},
-{q:'The opposite of “einziehen”:',o:['ausziehen','umziehen','aufräumen'],a:0,ex:'ausziehen = to move out; einziehen = to move in.'},
-{q:'“Costs on top of the rent”:',o:['die Kaution','die Nebenkosten','die Miete'],a:1,ex:'die Nebenkosten = utilities and other extra costs.'},
-{q:'„Den Müll trennen“ heißt:',o:['to take out the trash','to sort the trash','to buy trash'],a:1,ex:'trennen = to separate, to sort.'}
-];
-const vc=document.getElementById('vocab');let cur=0;
-vocab.forEach(v=>{if(v.lvl!==cur){cur=v.lvl;const h=document.createElement('div');h.className='lvl';h.innerHTML=(cur===1?'B1':cur===2?'B2':'C1')+' <span>'+(cur===1?'Grundwortschatz':cur===2?'Aufbauwortschatz':'Oberstufe')+'</span>';vc.appendChild(h);}
-const a=v.art?'<span class="art '+v.art.split(' ')[0]+'">'+v.art+'</span> ':'';
-const d=document.createElement('div');d.className='w';d.innerHTML='<div class="ic"><svg><use href="#ic-'+v.ic+'"/></svg></div><div class="b"><div class="t">'+a+v.w+'</div><div class="tr">'+v.tr+'</div><div class="ru">'+v.ru+'</div><div class="ex">'+v.ex+'</div></div>';vc.appendChild(d);});
-const pc=document.getElementById('phr');phrases.forEach(p=>{const d=document.createElement('div');d.className='p';d.innerHTML='<div class="de">'+p.de+'</div><div class="tr">['+p.tr+']</div><div class="ru">'+p.ru+'</div>';pc.appendChild(d);});
-const rc=document.getElementById('red');redemittel.forEach(r=>{const d=document.createElement('div');d.className='red';d.innerHTML='<div class="de">'+r.de+'</div><div class="ru">'+r.ru+'</div>';rc.appendChild(d);});
-const prc=document.getElementById('pairs');pairs.forEach(p=>{const d=document.createElement('div');d.className='pair';d.innerHTML='<span class="l">'+p.a+'</span><span class="sym">'+(p.t==='opp'?'≠':'=')+'</span><span class="r">'+p.b+'</span><span class="pru">'+p.ru+'</span>';prc.appendChild(d);});
-let qi=0,sc=0,ans=false;const qt=document.getElementById('qt'),qo=document.getElementById('qo'),qe=document.getElementById('qe'),qbar=document.getElementById('qbar'),qs=document.getElementById('qs'),qn=document.getElementById('qn'),qbody=document.getElementById('qbody');
-function rq(){ans=false;qn.disabled=true;qe.className='exp';const it=quiz[qi];qt.textContent=(qi+1)+'. '+it.q;qo.innerHTML='';qbar.style.width=(qi/quiz.length*100)+'%';it.o.forEach((o,i)=>{const b=document.createElement('button');b.className='opt';b.textContent=o;b.onclick=()=>pick(i,b,it);qo.appendChild(b);});}
-function pick(i,b,it){if(ans)return;ans=true;[...qo.children].forEach((x,j)=>{x.disabled=true;if(j===it.a)x.classList.add('ok');});if(i!==it.a)b.classList.add('no');if(i===it.a)sc++;qs.textContent=sc+' / '+quiz.length;qe.textContent='✔ '+it.ex;qe.className='exp show';qn.disabled=false;}
-qn.onclick=()=>{if(qi<quiz.length-1){qi++;rq();}else{qbar.style.width='100%';const p=Math.round(sc/quiz.length*100);qbody.innerHTML='<div class="qr"><div class="big">'+sc+' / '+quiz.length+'</div><p>'+(p>=80?'Ausgezeichnet!':p>=50?'Gut gemacht!':'Weiter üben!')+' ('+p+'%)</p></div>';qn.textContent='Neu';qn.onclick=()=>location.reload();}};
-rq();
+  <section data-section="test" data-words="11" id="p-test" class="lx-panel" role="tabpanel" aria-labelledby="t-test">
+      <div class="lx-ph">
+        <h2>Test</h2>
+        <p class="lx-kicker"><span class="lx-kicker__ico"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M21.801 10A10 10 0 1 1 17 3.335" /> <path d="m9 11 3 3L22 4" /> </svg></span><span lang="de">Test</span></p>
+        <p>Questions on the words and phrases of the lesson. You need 80% to complete it.</p>
+      </div>
+      <a-quiz ref="l-195.check1"></a-quiz>
+      <div class="lx-res" data-ui hidden></div>
+      <div class="lx-foot" data-ui><button type="button" class="lx-btn lx-foot__next" data-tab-go="merkzettel">Next: recap</button></div>
+  </section>
+
+  <section data-section="merkzettel" data-words="48" id="p-merkzettel" class="lx-panel" role="tabpanel" aria-labelledby="t-merkzettel">
+      <div class="lx-ph">
+        <h2>Lesson recap</h2>
+        <p class="lx-kicker"><span class="lx-kicker__ico"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M13.4 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-7.4" /> <path d="M2 6h4" /> <path d="M2 10h4" /> <path d="M2 14h4" /> <path d="M2 18h4" /> <path d="M21.378 5.626a1 1 0 1 0-3.004-3.004l-5.01 5.012a2 2 0 0 0-.506.854l-.837 2.87a.5.5 0 0 0 .62.62l2.87-.837a2 2 0 0 0 .854-.506z" /> </svg></span><span lang="de">Merkzettel</span></p>
+        <div class="lx-cheat__ctrl" data-ui><label class="lx-switch"><input type="checkbox" data-hide-ru> Hide translation</label></div>
+      </div>
+      <table class="lx-table"><tbody>
+        <tr><td lang="de" data-say="die Wohngemeinschaft"><i class="lx-art lx-art--die">die</i> Wohngemeinschaft<small data-ui><span>pl.</span> die Wohngemeinschaften</small></td><td>shared apartment</td></tr>
+        <tr><td lang="de" data-say="der Mitbewohner"><i class="lx-art lx-art--der">der</i> Mitbewohner<small data-ui><span>pl.</span> die Mitbewohner</small></td><td>roommate</td></tr>
+        <tr><td lang="de" data-say="der Altbau"><i class="lx-art lx-art--der">der</i> Altbau<small data-ui><span>pl.</span> die Altbauten</small></td><td>old building</td></tr>
+        <tr><td lang="de" data-say="der Stadtrand"><i class="lx-art lx-art--der">der</i> Stadtrand<small data-ui><span>pl.</span> die Stadtränder</small></td><td>outskirts</td></tr>
+        <tr><td lang="de" data-say="die Umgebung"><i class="lx-art lx-art--die">die</i> Umgebung<small data-ui><span>pl.</span> die Umgebungen</small></td><td>surroundings</td></tr>
+        <tr><td lang="de" data-say="die Lage"><i class="lx-art lx-art--die">die</i> Lage<small data-ui><span>pl.</span> die Lagen</small></td><td>location</td></tr>
+        <tr><td lang="de" data-say="die Besichtigung"><i class="lx-art lx-art--die">die</i> Besichtigung<small data-ui><span>pl.</span> die Besichtigungen</small></td><td>apartment viewing</td></tr>
+        <tr><td lang="de" data-say="der Umzug"><i class="lx-art lx-art--der">der</i> Umzug<small data-ui><span>pl.</span> die Umzüge</small></td><td>move</td></tr>
+        <tr><td lang="de" data-say="einziehen">einziehen<small data-ui>er zieht ein, ist eingezogen</small></td><td>to move in</td></tr>
+        <tr><td lang="de" data-say="die Einrichtung"><i class="lx-art lx-art--die">die</i> Einrichtung<small data-ui><span>pl.</span> die Einrichtungen</small></td><td>furnishings</td></tr>
+        <tr><td lang="de" data-say="die Einbauküche"><i class="lx-art lx-art--die">die</i> Einbauküche<small data-ui><span>pl.</span> die Einbauküchen</small></td><td>fitted kitchen</td></tr>
+        <tr><td lang="de" data-say="die Spülmaschine"><i class="lx-art lx-art--die">die</i> Spülmaschine<small data-ui><span>pl.</span> die Spülmaschinen</small></td><td>dishwasher</td></tr>
+        <tr><td lang="de" data-say="die Schublade"><i class="lx-art lx-art--die">die</i> Schublade<small data-ui><span>pl.</span> die Schubladen</small></td><td>drawer</td></tr>
+        <tr><td lang="de" data-say="gemütlich">gemütlich<small data-ui>gemütlicher, am gemütlichsten</small></td><td>cozy</td></tr>
+        <tr><td lang="de" data-say="geräumig">geräumig<small data-ui>geräumiger, am geräumigsten</small></td><td>spacious</td></tr>
+        <tr><td lang="de" data-say="möbliert">möbliert</td><td>furnished</td></tr>
+        <tr><td lang="de" data-say="der Haushalt"><i class="lx-art lx-art--der">der</i> Haushalt<small data-ui><span>pl.</span> die Haushalte</small></td><td>household</td></tr>
+        <tr><td lang="de" data-say="der Putzplan"><i class="lx-art lx-art--der">der</i> Putzplan<small data-ui><span>pl.</span> die Putzpläne</small></td><td>cleaning schedule</td></tr>
+        <tr><td lang="de" data-say="der Staubsauger"><i class="lx-art lx-art--der">der</i> Staubsauger<small data-ui><span>pl.</span> die Staubsauger</small></td><td>vacuum cleaner</td></tr>
+        <tr><td lang="de" data-say="die Wäsche"><i class="lx-art lx-art--die">die</i> Wäsche<small data-ui><span>singular only</span></small></td><td>laundry</td></tr>
+        <tr><td lang="de" data-say="der Abfall"><i class="lx-art lx-art--der">der</i> Abfall<small data-ui><span>pl.</span> die Abfälle</small></td><td>waste, trash</td></tr>
+        <tr><td lang="de" data-say="aufräumen">aufräumen<small data-ui>er räumt auf, hat aufgeräumt</small></td><td>to tidy up</td></tr>
+        <tr><td lang="de" data-say="abwaschen">abwaschen<small data-ui>er wäscht ab, hat abgewaschen</small></td><td>to do the dishes</td></tr>
+        <tr><td lang="de" data-say="bügeln">bügeln<small data-ui>er bügelt, hat gebügelt</small></td><td>to iron</td></tr>
+        <tr><td lang="de" data-say="wischen">wischen<small data-ui>er wischt, hat gewischt</small></td><td>to wipe, to mop</td></tr>
+        <tr><td lang="de" data-say="an der Reihe sein">an der Reihe sein</td><td>to be one's turn</td></tr>
+      </tbody></table>
+      
+      
+  </section>
+</main>
+
+<template data-achievement data-title="+26 words saved" data-kicker="Lesson complete" data-text="Housing and housework. These words are yours now.">
+  <svg class="lx-stamp" viewBox="0 0 160 160" aria-hidden="true">
+    <defs><path id="lx-ring" d="M80 80m-57 0a57 57 0 1 1 114 0a57 57 0 1 1-114 0"/></defs>
+    <circle cx="80" cy="80" r="74" fill="var(--lx-paper)" stroke="var(--lx-accent)" stroke-width="5"/>
+    <circle cx="80" cy="80" r="45" fill="none" stroke="var(--lx-accent)" stroke-width="1.5" stroke-dasharray="3 4"/>
+    <text font-size="14" font-weight="800" fill="var(--lx-accent)"><textPath href="#lx-ring" textLength="352" lengthAdjust="spacing">Köln · B1 · Köln · B1 · Köln · B1 · </textPath></text>
+    <text class="lx-stamp__n" x="80" y="88" text-anchor="middle" font-size="34" font-weight="900" fill="var(--lx-accent)">+26</text>
+    <text x="80" y="107" text-anchor="middle" font-size="13" font-weight="800" fill="var(--lx-ink)">Wörter</text>
+  </svg>
+</template>
+
+<script src="../kit/v1/gsap.min.js"></script>
+<script type="module" src="../kit/v1/kit.js"></script>
+<script src="../kit/v1/tracker.js" defer></script>
+<script src="../kit/v1/lexicon.js" defer></script>
+<script type="module">
+/* l-195: old-house window with a mug, moving box that puts things in place (den turns into dem), cleaning dial, taped recap */
+(function () {
+  const $ = (s, r = document) => r.querySelector(s);
+  const $$ = (s, r = document) => [...r.querySelectorAll(s)];
+  const gsap = window.gsap;
+  const calm = matchMedia('(prefers-reduced-motion: reduce)').matches || !gsap;
+  const el = (tag, cls, html) => { const e = document.createElement(tag); if (cls) e.className = cls; if (html) e.innerHTML = html; return e; };
+  const btn = (cls, html) => { const b = el('button', cls, html); b.type = 'button'; return b; };
+  const say = (t) => window.LessonKit?.speak(t);
+  const seen = (e, fn, at = 0.45) => new IntersectionObserver((es, o) => { if (es[0].isIntersecting) { o.disconnect(); fn(); } }, { threshold: at }).observe(e);
+  const onOpen = (k, fn) => {
+    const p = $(`#p-${k}`); if (!p) return;
+    let was = false;
+    const look = () => { const on = p.classList.contains('is-active'); if (on && !was) fn(); was = on; };
+    new MutationObserver(look).observe(p, { attributes: true, attributeFilter: ['class'] });
+    look();
+  };
+  /* a short word never stays alone at the end of a line */
+  const nb = (r) => { const w = document.createTreeWalker(r, NodeFilter.SHOW_TEXT); while (w.nextNode()) { const n = w.currentNode; if (/[\u0400-\u04ff]/.test(n.data)) n.data = n.data.replace(/(^|[\s“])([\u0400-\u04ff]{1,2}) /g, '$1$2\u00a0').replace(/(^|[\s\u00a0])([\u0400-\u04ff]{1,2}) /g, '$1$2\u00a0'); } return r; };
+
+  /* ---------- first screen ---------- */
+  const hero = $('.lx-hero');
+  const h1 = $('h1', hero);
+  const two = h1.textContent.trim().split(/\s+(?=&)/);
+  if (two.length === 2) { h1.setAttribute('aria-label', h1.textContent.trim()); h1.innerHTML = `${two[0]} <em>${two[1].replace('&', '&amp;').replace(' ', '\u00a0')}</em>`; }
+  const go = btn('zh-go', 'Willkommen zu Hause'); go.lang = 'de'; go.dataset.ui = ''; go.addEventListener('click', () => $('.lx-tab')?.click());
+  $('.lx-hero__intro', hero)?.before(go);
+  const win = $('.zh-win');
+  new IntersectionObserver(([e]) => hero.classList.toggle('zh-still', !e.isIntersecting)).observe(win);
+  if (!calm) {
+    gsap.timeline({ defaults: { ease: 'power3.out' } })
+      .from('.zh-cur', { scaleX: 1.75, duration: 1.3, ease: 'power3.inOut' }, 0.1)
+      .from('.zh-arch img', { scale: 1.12, duration: 1.5 }, 0.1)
+      .from(h1, { y: 26, opacity: 0, duration: 0.7 }, 0.05)
+      .from($('em', h1), { x: -34, opacity: 0, duration: 0.7 }, 0.3)
+      .from('.zh-plant', { y: -40, opacity: 0, duration: 0.5, ease: 'bounce.out' }, 0.45)
+      .from('.zh-spray', { y: -60, opacity: 0, duration: 0.6, ease: 'bounce.out' }, 0.55)
+      .from('.zh-mug', { y: -130, rotation: -14, opacity: 0, duration: 0.75, ease: 'bounce.out' }, 0.65)
+      .from('.zh-note', { rotation: -40, y: -30, opacity: 0, duration: 1, ease: 'elastic.out(1, .5)' }, 0.8)
+      .fromTo('.zh-note path', { strokeDashoffset: 100 }, { strokeDashoffset: 0, duration: 0.8, ease: 'power2.inOut' }, 1.25);
+    $('.zh-plant').addEventListener('click', () => gsap.fromTo('.zh-leaves', { rotation: 0 }, { keyframes: { rotation: [0, -7, 6, -3, 0] }, duration: 1.2 }));
+    $('.zh-mug').addEventListener('click', () => { say('Die Tasse steht am Fenster.'); gsap.fromTo('.zh-mug', { y: 0 }, { keyframes: { y: [0, -22, 0, -6, 0] }, duration: 0.7 }); });
+    $('.zh-note').addEventListener('click', () => { say('Am Samstag bin ich an der Reihe.'); gsap.fromTo('.zh-note path', { strokeDashoffset: 100 }, { strokeDashoffset: 0, duration: 0.8, ease: 'power2.inOut' }); });
+  }
+
+  /* ---------- room: the box hands things out, den turns into dem ---------- */
+  const ph = $('#p-woerter .lx-ph');
+  if (ph) {
+    /* chip, article, noun, Ich + verb, place before article, article Akk, noun, 3rd person verb, article Dat, translations, icon in the scene */
+    const T = [
+      ['Tasse', 'die Tasse', 'stelle', 'auf', 'den', 'Tisch', 'steht', 'dem', 'I put the cup on the table.', 'The cup is standing on the table.'],
+      ['Buch', 'das Buch', 'lege', 'auf', 'das', 'Sofa', 'liegt', 'dem', 'I put the book on the sofa.', 'The book is lying on the sofa.'],
+      ['Bild', 'das Bild', 'hänge', 'an', 'die', 'Wand', 'hängt', 'der', 'I hang the picture on the wall.', 'The picture is hanging on the wall.'],
+      ['Lampe', 'die Lampe', 'stelle', 'neben', 'den', 'Sessel', 'steht', 'dem', 'I put the lamp next to the armchair.', 'The lamp is standing next to the armchair.'],
+      ['Teppich', 'den Teppich', 'lege', 'vor', 'das', 'Sofa', 'liegt', 'dem', 'I lay the rug in front of the sofa.', 'The rug is lying in front of the sofa.'],
+      ['Katze', 'die Katze', 'setze', 'in', 'die', 'Kiste', 'sitzt', 'der', 'I put the cat into the box.', 'The cat is sitting in the box. As always.'],
+    ];
+    const W = '#8B6244'; const L = '#C79A6E';
+    const room = `<svg viewBox="0 0 460 290" aria-hidden="true"><path d="M0 0h460v236H0z" fill="#F3E3D1"/><path d="M0 236h460v54H0z" fill="${L}"/><path d="M0 252h460M0 270h460M70 236l-8 54M200 236l-4 54M330 236l6 54" stroke="#B0855B" stroke-width="1.4" fill="none"/>
+      <path d="M34 150V84a36 36 0 0 1 72 0v66z" fill="#CFE4F0" stroke="#8E6A4E" stroke-width="5"/><path d="M70 50v100M34 98h72" stroke="#8E6A4E" stroke-width="4"/><path d="M26 74q14 40 4 84H22zM114 74q-14 40-4 84h8z" fill="#D8A97E"/>
+      <g data-o="4"><ellipse cx="186" cy="262" rx="98" ry="19" fill="#E3C9A8"/><ellipse cx="186" cy="262" rx="74" ry="12" fill="none" stroke="#B5532F" stroke-width="3"/></g>
+      <path d="M126 176q0-14 14-14h96q14 0 14 14v30H126z" fill="#8F3F22"/><path d="M126 200q0-12 12-12h100q12 0 12 12v30H126z" fill="#B5532F"/><path d="M118 190q0-10 10-10t10 10v40h-20zM238 190q0-10 10-10t10 10v40h-20z" fill="#8F3F22"/><path d="M144 230h10v10h-10zM222 230h10v10h-10z" fill="${W}"/>
+      <path d="M268 200h76v8h-76z" fill="${W}"/><path d="M274 208h6v30h-6zM332 208h6v30h-6z" fill="${W}"/>
+      <g data-o="3"><path d="M437 116v120" stroke="${W}" stroke-width="6"/><ellipse cx="437" cy="238" rx="18" ry="5" fill="${W}"/><path d="M418 118l8-34h22l8 34z" fill="#DFA046"/></g>
+      <path d="M356 180q0-13 13-13h36q13 0 13 13v26h-62z" fill="#5C7150"/><path d="M356 203q0-11 11-11h40q11 0 11 11v27h-62z" fill="#7F9270"/><path d="M349 194q0-8 8-8t8 8v36h-16zM409 194q0-8 8-8t8 8v36h-16z" fill="#5C7150"/><path d="M368 230h9v8h-9zM398 230h9v8h-9z" fill="${W}"/>
+      <g data-o="2"><path d="M178 56l22-16 22 16" fill="none" stroke="#42322A" stroke-width="2"/><path d="M160 56h80v58h-80z" fill="${W}"/><path d="M167 63h66v44h-66z" fill="#DCE7D0"/><path d="M167 107l22-24 14 13 10-8 20 19z" fill="#7F9270"/><circle cx="216" cy="75" r="7" fill="#DFA046"/></g>
+      <g data-o="1"><path d="M170 184l34-7 5 12-34 8z" fill="#3F6187"/><path d="M175 197l34-8 1 5-34 8z" fill="#FFFBF5"/><path d="M182 187l16-3" stroke="#fff" stroke-width="2.4"/></g>
+      <g data-o="0"><path d="M314 183h4a6 6 0 0 1 0 11h-4" fill="none" stroke="#8F3F22" stroke-width="4"/><path d="M292 178h23v13q0 9-9 9h-5q-9 0-9-9z" fill="#B5532F"/><ellipse cx="303.500" cy="178" rx="11.500" ry="3" fill="#4A2A1A"/></g>
+      <path d="M284 252l8-14h64l8 14z" fill="#8F6238"/><g data-o="5"><path d="M306 246q-4-26 16-28 20 2 18 28z" fill="#5B4436"/><path d="M308 220l-3-14 12 7h10l12-7-3 14z" fill="#5B4436"/><circle cx="322" cy="220" r="13" fill="#5B4436"/><path d="M314 219q3 3 5 0M325 219q3 3 5 0" stroke="#F5E9DC" stroke-width="1.800" fill="none" stroke-linecap="round"/><path d="M322 224v2" stroke="#F5E9DC" stroke-width="2" stroke-linecap="round"/></g>
+      <g class="zh-kiste"><path d="M284 250h80v34h-80z" fill="#D9AE82"/><path d="M284 250l-13 9 5 6 14-10zM364 250l13 9-5 6-14-10z" fill="#C79A6E"/><path d="M318 250h12v15h-12z" fill="#F0DDBD"/><path d="M294 274h16M294 279h10" stroke="#8F6238" stroke-width="2"/></g></svg>`;
+    const box = el('div', 'zh-room', `<div class="zh-st">${room}</div><div class="zh-room__t"><h3>Put it or is it there?</h3><p>Take things out of the box. While a thing is moving, we ask wohin, where to. Once it lands, it is wo, where, and the article changes.</p></div><div class="zh-two" aria-live="polite"><div class="is-wohin"><span lang="de">Wohin?<small>Akkusativ</small></span><p></p></div><div class="is-wo"><span lang="de">Wo?<small>Dativ</small></span><p></p></div></div><div class="zh-things" lang="de"></div>`);
+    box.dataset.ui = '';
+    const [a, b] = $$('.zh-two > div', box); const chips = $('.zh-things', box);
+    const cap = (s) => s[0].toUpperCase() + s.slice(1);
+    let tl;
+    const set = (i, loud) => {
+      const [, w, v1, pre, akk, place, v2, dat, r1, r2] = T[i];
+      const nom = cap(w.replace(/^den /, 'der '));
+      tl?.progress(1).kill();
+      $$('button', chips).forEach((x, k) => x.setAttribute('aria-pressed', String(k === i)));
+      const obj = $(`[data-o="${i}"]`, box);
+      const first = `Ich ${v1} ${w} ${pre} ${akk} ${place}.`; const second = `${nom} ${v2} ${pre} ${dat} ${place}.`;
+      $('p', a).innerHTML = `<span lang="de">Ich ${v1} ${w} ${pre} <mark>${akk}</mark> ${place}.</span><small>${r1}</small>`;
+      const done = () => { $('p', b).innerHTML = `<span lang="de">${nom} ${v2} ${pre} <mark><i>${dat}</i></mark> ${place}.</span><small>${r2}</small>`; b.classList.add('is-act'); a.classList.remove('is-act'); nb(b); };
+      nb(a); a.classList.add('is-act'); b.classList.remove('is-act');
+      obj.classList.add('is-on');
+      if (loud) say(first);
+      if (calm || !loud) { done(); return; }
+      $('p', b).innerHTML = '<span>...</span>';
+      const o = obj.getBBox();
+      const dx = 324 - (o.x + o.width / 2); const dy = 262 - (o.y + o.height / 2);
+      tl = gsap.timeline()
+        .fromTo($('.zh-kiste', box), { scaleY: 1 }, { keyframes: { scaleY: [1, 0.86, 1.06, 1] }, svgOrigin: '324 284', duration: 0.45 }, 0)
+        .fromTo(obj, { x: dx, scale: 0.35, transformOrigin: '50% 50%' }, { x: 0, scale: 1, duration: 0.95, ease: 'power2.inOut' }, 0.12)
+        .fromTo(obj, { y: dy }, { keyframes: [{ y: Math.min(dy, 0) - 46, duration: 0.5, ease: 'power2.out' }, { y: 0, duration: 0.5, ease: 'bounce.out' }] }, 0.12)
+        .call(done, [], 1.25)
+        .call(() => { const m = $('mark i', b); if (!m) return; const d = m.textContent; m.textContent = akk; gsap.timeline().to(m, { rotationX: 90, duration: 0.16, delay: 0.25 }).call(() => { m.textContent = d; }).fromTo(m, { rotationX: -90, scale: 1.4 }, { rotationX: 0, scale: 1, duration: 0.45, ease: 'back.out(2.6)' }); say(second); }, [], 1.27);
+    };
+    T.forEach(([w], i) => { const x = btn('', w); x.addEventListener('click', () => set(i, true)); chips.append(x); });
+    set(0);
+    ph.after(nb(box));
+  }
+
+  /* ---------- story: cleaning dial ---------- */
+  const third = $$('.lx-story p')[2];
+  if (third) {
+    const D = [
+      ['die Treppe', 'der Treppe', 'This week it\'s Stella\'s turn to clean the stairs.'],
+      ['der Keller', 'dem Keller', 'This week it\'s Stella\'s turn to clean the basement.'],
+      ['der Hof', 'dem Hof', 'This week it\'s Stella\'s turn to sweep the yard.'],
+      ['der Abfall', 'dem Abfall', 'This week it\'s Stella\'s turn to take out the trash.'],
+    ];
+    const dial = el('div', 'zh-dial', `<div class="zh-dial__w">${D.map((d) => `<button type="button" lang="de">${d[0]}</button>`).join('')}<div class="zh-hand" aria-hidden="true"><svg viewBox="0 0 88 126"><path d="M44 80V34" stroke="#B5532F" stroke-width="12"/><path d="M26 40L44 8l18 32z" fill="#B5532F"/></svg></div><div class="zh-hub" lang="de">Stella</div></div><div class="zh-dial__o" aria-live="polite"></div>`);
+    dial.dataset.ui = '';
+    const hand = $('.zh-hand', dial); const o = $('.zh-dial__o', dial); const st = { r: 0 };
+    const pick = (i, loud) => {
+      $$('button', dial).forEach((x, k) => x.setAttribute('aria-pressed', String(k === i)));
+      o.innerHTML = `<b lang="de">Stella ist mit <mark>${D[i][1]}</mark> an der Reihe.</b><span>${D[i][2]}</span>`; nb(o);
+      const to = Math.round(st.r / 360) * 360 + i * 90 + (loud ? 360 : 0);
+      if (loud) say(`Stella ist mit ${D[i][1]} an der Reihe.`);
+      if (calm || !loud) { st.r = i * 90; hand.style.setProperty('--r', st.r); return; }
+      gsap.to(st, { r: to, duration: 1.3, ease: 'back.out(1.3)', overwrite: true, onUpdate: () => hand.style.setProperty('--r', st.r) });
+      gsap.from($('mark', o), { scale: 0.4, display: 'inline-block', duration: 0.5, delay: 0.75, ease: 'back.out(2.4)', clearProps: 'all' });
+    };
+    $$('button', dial).forEach((x, i) => x.addEventListener('click', () => pick(i, true)));
+    pick(0);
+    third.after(dial);
+    if (!calm) seen(dial, () => gsap.fromTo(st, { r: -540 }, { r: 0, duration: 1.8, ease: 'power3.out', onUpdate: () => hand.style.setProperty('--r', st.r) }), 0.5);
+  }
+
+  /* ---------- recap: taped sheet ---------- */
+  const table = $('.lx-table');
+  if (table) {
+    const c = el('div', 'zh-sheet', '<p class="zh-sheet__t" lang="de" data-ui>Alles an seinem Platz</p>');
+    table.before(c); c.append(table);
+    onOpen('merkzettel', () => { if (!calm) gsap.fromTo(c, { y: -60, rotation: -2.5, opacity: 0 }, { y: 0, rotation: 0, opacity: 1, duration: 0.8, ease: 'back.out(1.6)', clearProps: 'all' }); });
+  }
+})();
 </script>
-</body></html>
+</body>
+</html>

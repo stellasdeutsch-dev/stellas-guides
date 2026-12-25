@@ -1,331 +1,761 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
-<script src="conf.js"></script>
-<script src="../app-kit/shim.min.js"></script>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>Geld & Finanzen · B2–C1</title>
-<link href="../app-kit/fonts/ab634d2e77.css" rel="stylesheet">
-<style>
-:root{--bg:#0c1a17;--bg2:#10231e;--paper:#13322a;--card:#16382f;--ink:#eaf4f0;--soft:#8fb3a8;--line:#234d42;
---emer:#1fae7e;--emer2:#16c98a;--gold:#e6b94e;--gold2:#f0cf7a;--sky:#4fb0d8;--rose:#e07a8a;
---emerbg:#16463a;--goldbg:#3a3320;--skybg:#15384a;
---der:#4fb0d8;--die:#e07a8a;--das:#16c98a;}
-*{margin:0;padding:0;box-sizing:border-box}
-body{font-family:"Manrope",sans-serif;color:var(--ink);line-height:1.55;-webkit-font-smoothing:antialiased;padding-bottom:40px;background:var(--bg);
-background-image:radial-gradient(circle at 85% -5%,rgba(31,174,126,.12),transparent 45%),radial-gradient(circle at 0% 8%,rgba(230,185,78,.08),transparent 38%)}
-.wrap{max-width:580px;margin:0 auto;padding:0 16px}
-nav{position:sticky;top:0;z-index:5;background:rgba(12,26,23,.92);backdrop-filter:blur(10px);margin:0 -16px;padding:11px 16px;display:flex;gap:7px;overflow-x:auto;scrollbar-width:none;border-bottom:1px solid var(--line)}
-nav::-webkit-scrollbar{display:none}
-nav a{flex:0 0 auto;font-family:"Space Mono";font-size:12px;font-weight:700;text-decoration:none;color:var(--emer2);background:var(--paper);padding:6px 12px;border-radius:8px;white-space:nowrap;border:1px solid var(--line)}
-nav a:active{background:var(--emer);color:#06140f}
-header{padding:30px 0 0}
-.acct{background:linear-gradient(135deg,#14463a,#0e2b24);border:1px solid var(--line);border-radius:18px;padding:22px 20px;position:relative;overflow:hidden;box-shadow:0 10px 30px rgba(0,0,0,.3)}
-.acct::after{content:"";position:absolute;right:-40px;top:-40px;width:140px;height:140px;border-radius:50%;background:radial-gradient(circle,rgba(230,185,78,.25),transparent 70%)}
-.kick{display:inline-flex;align-items:center;gap:7px;font-family:"Space Mono";font-size:11px;letter-spacing:.08em;text-transform:uppercase;font-weight:700;color:var(--gold);margin-bottom:10px}
-.kick svg{width:14px;height:14px}
-h1{font-family:"Space Grotesk";font-weight:700;font-size:clamp(2.1rem,9.5vw,3.1rem);line-height:1.02;letter-spacing:-.02em}
-h1 .a{color:#fff}h1 .b{color:var(--emer2)}
-.sub{font-size:.98rem;color:var(--soft);margin-top:7px}
-.bal{margin-top:18px;display:flex;align-items:flex-end;gap:10px}
-.bal .lab{font-family:"Space Mono";font-size:10px;letter-spacing:.1em;text-transform:uppercase;color:var(--soft)}
-.bal .num{font-family:"Space Mono";font-weight:700;font-size:1.5rem;color:var(--gold2)}
-.tags{display:flex;flex-wrap:wrap;gap:6px;margin-top:18px}
-.tag{font-family:"Space Mono";font-size:11px;font-weight:700;padding:6px 11px;border-radius:8px;background:var(--paper);color:var(--soft);border:1px solid var(--line)}
-.tag.on{background:var(--emerbg);color:var(--emer2);border-color:var(--emer)}
-.tag.t{background:var(--gold);color:#1a1505;border-color:var(--gold)}
-.intro{font-size:.96rem;color:var(--soft);margin:18px 0;background:var(--paper);border:1px solid var(--line);border-left:4px solid var(--gold);border-radius:10px;padding:14px 16px}
-.intro b{color:var(--ink)}
-.leg{display:flex;flex-wrap:wrap;gap:14px;margin:14px 0;padding:13px 16px;background:var(--paper);border:1px solid var(--line);border-radius:10px}
-.leg span{display:flex;align-items:center;gap:6px;font-size:.84rem;font-weight:700}
-.sw{width:13px;height:13px;border-radius:4px}
-.art{font-weight:700;font-family:"Space Mono"}.art.der{color:var(--der)}.art.die{color:var(--die)}.art.das{color:var(--das)}
-.sh{display:flex;align-items:center;gap:11px;margin:46px 0 6px}
-.sh .n{flex:0 0 auto;width:42px;height:42px;border-radius:11px;background:var(--emer);color:#06140f;display:grid;place-items:center;font-family:"Space Grotesk";font-weight:700;font-size:1.3rem}
-.sh h2{font-family:"Space Grotesk";font-size:1.5rem;font-weight:700;letter-spacing:-.01em;line-height:1.04}
-.sh .ln{flex:1;height:1px;background:var(--line)}
-.ssub{color:var(--soft);font-size:.9rem;margin-bottom:14px}
-.lvl{margin:24px 0 9px;font-family:"Space Mono";font-weight:700;font-size:.72rem;letter-spacing:.05em;text-transform:uppercase;color:#06140f;background:var(--sky);padding:6px 12px;border-radius:8px;display:inline-block}
-.lvl.l2{background:var(--gold)}.lvl.l3{background:var(--emer2)}
-.w{display:flex;gap:13px;align-items:flex-start;background:var(--card);border:1px solid var(--line);border-radius:13px;padding:13px 15px;margin-bottom:8px}
-.w .ic{flex:0 0 44px;width:44px;height:44px;border-radius:11px;display:grid;place-items:center;background:var(--skybg);color:var(--sky)}
-.w.l2 .ic{background:var(--goldbg);color:var(--gold2)}
-.w.l3 .ic{background:var(--emerbg);color:var(--emer2)}
-.w .ic svg{width:24px;height:24px}
-.w .t{font-size:1.08rem;font-weight:700;line-height:1.16}
-.w .tr{font-family:"Space Mono";font-size:.74rem;color:var(--sky);font-weight:400;margin-top:3px}.w .tr::before{content:"["}.w .tr::after{content:"]"}
-.w.l2 .tr{color:var(--gold2)}.w.l3 .tr{color:var(--emer2)}
-.w .ru{font-size:.93rem;font-weight:600;margin-top:1px}
-.w .ex{font-size:.85rem;color:var(--soft);font-style:italic;margin-top:5px}
-.p{background:var(--card);border:1px solid var(--line);border-radius:11px;padding:12px 15px;margin-bottom:7px;border-left:4px solid var(--gold)}
-.p .de{font-weight:700;font-size:1rem}
-.p .tr{font-family:"Space Mono";font-size:.73rem;color:var(--gold2);font-weight:400;margin-top:2px}
-.p .ru{font-size:.87rem;color:var(--soft);margin-top:1px}
-.booster{background:#081310;color:#cfe4dc;border-radius:16px;padding:22px 18px;margin-top:6px;border:1px solid var(--line);border-top:4px solid var(--gold)}
-.booster .bh{font-family:"Space Grotesk";font-weight:700;font-size:.92rem;letter-spacing:.01em;color:var(--gold);margin:24px 0 12px;display:flex;align-items:center;gap:8px}
-.booster .bh:first-child{margin-top:0}
-.booster .bh svg{width:18px;height:18px}
-.booster .bh.sk{color:var(--sky)}.booster .bh.em{color:var(--emer2)}
-.red{background:rgba(255,255,255,.04);border-left:3px solid var(--gold);padding:10px 13px;margin-bottom:7px;border-radius:0 8px 8px 0}
-.red .de{font-weight:600;font-size:.98rem;color:#fff}
-.red .ru{font-size:.85rem;color:var(--soft);margin-top:1px}
-.gram{background:var(--card);color:var(--ink);padding:15px 16px;border-radius:11px}
-.gram p{font-size:.91rem;line-height:1.58;margin-bottom:6px}
-.gram .ex{font-family:"Space Mono";font-size:.84rem;background:var(--skybg);padding:9px 12px;margin:7px 0;border-radius:8px;line-height:1.5}
-.gram b{color:var(--emer2)}.gram .o{color:var(--gold2);font-weight:700}.gram u{color:var(--gold2);text-decoration:none;font-weight:700}
-.wb{display:grid;gap:7px;margin-top:4px}
-.wbi{background:var(--card);color:var(--ink);padding:11px 14px;border-radius:11px;border:1px solid var(--line)}
-.wbi .root{font-family:"Space Grotesk";font-weight:700;font-size:.96rem;color:var(--emer2)}
-.wbi .deriv{font-size:.86rem;color:var(--soft);margin-top:3px;line-height:1.55}
-.wbi .deriv b{color:var(--ink);font-weight:700}
-.pair{display:flex;align-items:center;gap:8px;padding:9px 0;border-bottom:1px solid rgba(255,255,255,.08);font-size:.93rem}
-.pair .l,.pair .r{font-weight:600;color:#fff}
-.pair .sym{font-family:"Space Mono";font-weight:700;color:var(--gold);width:18px;text-align:center;flex:0 0 18px}
-.pair .pru{margin-left:auto;font-size:.79rem;color:var(--soft);text-align:right}
-.chat{background:var(--paper);border:1px solid var(--line);border-radius:16px;overflow:hidden}
-.chat .top{background:#081310;color:var(--gold);padding:14px;font-family:"Space Grotesk";font-weight:700;text-align:center;font-size:.96rem;border-bottom:1px solid var(--line)}
-.chat .body{padding:15px}
-.msg{max-width:85%;margin-bottom:9px;padding:11px 14px;font-size:.92rem;line-height:1.45;border-radius:13px}
-.msg.l{background:var(--card);border-bottom-left-radius:3px}
-.msg.r{background:var(--emer);color:#06140f;margin-left:auto;border-bottom-right-radius:3px}
-.msg.r b{color:#06140f}
-.msg b{font-weight:800;text-decoration:underline;text-underline-offset:2px}
-.msg .who{display:block;font-family:"Space Mono";font-size:.64rem;text-transform:uppercase;letter-spacing:.04em;opacity:.65;font-weight:700;margin-bottom:2px}
-.read{background:var(--paper);border:1px solid var(--line);border-top:4px solid var(--gold);border-radius:16px;padding:20px 18px}
-.read h3{font-family:"Space Grotesk";font-weight:700;font-size:1.3rem;margin-bottom:10px;color:var(--emer2)}
-.read p{font-size:1rem;line-height:1.74}.read b{font-weight:700;color:var(--gold2)}
-.read .ru{margin-top:14px;padding-top:13px;border-top:1px dashed var(--line);font-size:.92rem;color:var(--soft);line-height:1.62}
-.read .ru b{color:var(--soft);font-weight:700}
-.tgl{margin-top:13px;background:var(--emer);color:#06140f;border:none;padding:11px 22px;border-radius:9px;font-family:"Space Mono";font-weight:700;cursor:pointer}
-.quiz{background:var(--paper);border:1px solid var(--line);border-radius:16px;padding:20px 18px}
-.qp{height:7px;background:var(--line);border-radius:999px;overflow:hidden;margin-bottom:16px}.qp i{display:block;height:100%;background:linear-gradient(90deg,var(--emer),var(--gold));width:0;transition:.4s}
-.qt{font-family:"Space Grotesk";font-size:1.12rem;font-weight:700;margin-bottom:13px;line-height:1.3}
-.opt{display:block;width:100%;text-align:left;background:var(--card);border:1px solid var(--line);padding:12px 15px;margin-bottom:8px;border-radius:10px;font-family:inherit;font-size:.95rem;font-weight:600;color:var(--ink);cursor:pointer}
-.opt.ok{background:var(--emerbg);border-color:var(--emer);color:var(--emer2)}
-.opt.no{background:#3d1f24;border-color:var(--rose);color:var(--rose)}
-.exp{font-size:.86rem;color:var(--soft);margin-top:2px;padding:12px 14px;background:var(--goldbg);border-radius:8px;display:none}.exp.show{display:block}
-.qf{display:flex;justify-content:space-between;align-items:center;margin-top:13px;gap:10px}.qs{font-family:"Space Mono";font-weight:700;font-size:.95rem;color:var(--gold2)}
-.qn{background:var(--emer);color:#06140f;border:none;padding:11px 24px;border-radius:9px;font-family:"Space Mono";font-weight:700;cursor:pointer}.qn:disabled{opacity:.3}
-.qr{text-align:center;padding:14px}.qr .big{font-family:"Space Mono";font-size:2.6rem;font-weight:700;color:var(--gold2)}
-footer{margin-top:46px;padding:18px 0;text-align:center;font-family:"Space Mono";font-weight:400;font-size:.8rem;color:var(--soft);border-top:1px solid var(--line)}
-</style><style>[data-cut]{display:none!important}footer{display:none!important}img.fe{display:inline-block;width:1em;height:1em;vertical-align:-.12em}html,body{overflow-x:clip}h1,h2,h3{overflow-wrap:anywhere}h3.truncate{white-space:normal;overflow:visible;text-overflow:clip}@media (max-width:640px){.flex>.flex-1{min-width:0}}@media (max-width:480px){.w-max:has(>button){width:auto;max-width:100%;flex-wrap:wrap}.flex:has(>input):has(>button){flex-wrap:wrap}.flex:has(>input):has(>button)>input{min-width:0;max-width:100%}}@media (max-width:360px){body{-webkit-hyphens:auto;hyphens:auto;hyphenate-limit-chars:11 4 4}:is(nav,header) :is(button,a):not(:has(svg)){font-size:12px;padding-inline:8px}}:lang(de){-webkit-hyphens:auto;hyphens:auto;hyphenate-limit-chars:12 4 4}@media (max-width:640px){:is(nav,header):is(.sticky,.fixed) :is(.text-xl,.text-lg,.text-2xl).font-bold{font-size:1rem;line-height:1.2;white-space:nowrap}:is(nav,header):is(.sticky,.fixed) .tracking-widest{display:none}}@media (max-width:640px){nav{flex-wrap:wrap;overflow-x:visible!important}}@media (max-width:360px){:has(>.pru){flex-wrap:wrap}.pru{min-width:0;overflow-wrap:break-word;hyphens:auto}}</style>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light">
+<meta name="lesson:topic" content="l-208">
+<meta name="lesson:version" content="1">
+<meta name="lesson:lesson" content="1">
+<title>Geld und Finanzen · Stellas B1</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="../kit/v1/kit.css">
+<link rel="stylesheet" href="../kit/v1/lexicon.css">
+<link rel="stylesheet" href="../kit/v1/lexicon-fonts.css">
+<link rel="stylesheet" href="media/design.css">
 </head>
-<body>
-<svg width="0" height="0" style="position:absolute"><defs>
-<symbol id="ic-money" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"><rect x="2" y="6" width="20" height="12" rx="2"/><circle cx="12" cy="12" r="3"/><path d="M6 9v6M18 9v6"/></g></symbol>
-<symbol id="ic-coins" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"><ellipse cx="12" cy="6" rx="7" ry="3"/><path d="M5 6v5c0 1.7 3 3 7 3s7-1.3 7-3V6M5 11v5c0 1.7 3 3 7 3s7-1.3 7-3v-5"/></g></symbol>
-<symbol id="ic-card" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 10h18M7 15h4"/></g></symbol>
-<symbol id="ic-bank" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"><path d="M3 9l9-5 9 5M5 9v8M9 9v8M15 9v8M19 9v8M3 20h18"/></g></symbol>
-<symbol id="ic-piggy" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"><path d="M3 12a6 6 0 0 1 6-6h4a6 6 0 0 1 6 6c0 2-1 3-1 3v3h-3v-2H9v2H6v-3a6 6 0 0 1-3-3ZM21 11h1M13 6V4M8 11h.01"/></g></symbol>
-<symbol id="ic-wallet" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"><path d="M3 7a2 2 0 0 1 2-2h12v4M3 7v10a2 2 0 0 0 2 2h14a1 1 0 0 0 1-1v-3M3 7h16a1 1 0 0 1 1 1v3M17 13h.01"/></g></symbol>
-<symbol id="ic-up" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 17l6-6 4 4 6-7M16 8h4v4"/></g></symbol>
-<symbol id="ic-down" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7l6 6 4-4 6 7M16 16h4v-4"/></g></symbol>
-<symbol id="ic-pct" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="M19 5L5 19"/><circle cx="7.5" cy="7.5" r="2.5"/><circle cx="16.5" cy="16.5" r="2.5"/></g></symbol>
-<symbol id="ic-doc" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"><path d="M6 3h8l4 4v14H6V3ZM14 3v4h4M9 12h6M9 16h4"/></g></symbol>
-<symbol id="ic-chart" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20V4M4 20h16M8 16v-4M12 16V8M16 16v-6"/></g></symbol>
-<symbol id="ic-safe" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="2"/><circle cx="12" cy="12" r="4"/><path d="M12 12h3M7 20v1M17 20v1"/></g></symbol>
-<symbol id="ic-hand" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"><path d="M3 11l4-1 5 3 5-3 4 1-2 6-3 1-4-2-4 2-3-1-2-6Z"/></g></symbol>
-<symbol id="ic-bag" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"><path d="M8 3l-2 4M16 3l2 4M5 7h14l-1 13H6L5 7ZM9 11v4M15 11v4"/></g></symbol>
-<symbol id="ic-clock" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></g></symbol>
-<symbol id="ic-scale" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v18M6 7h12M6 7l-3 6h6l-3-6ZM18 7l-3 6h6l-3-6ZM8 21h8"/></g></symbol>
-<symbol id="ic-tax" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"><path d="M6 3h12v18l-3-2-3 2-3-2-3 2V3ZM9 8h6M9 12h6"/></g></symbol>
-<symbol id="ic-globe" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 3 2.5 15 0 18M12 3c-2.5 3-2.5 15 0 18"/></g></symbol>
-<symbol id="ic-crypto" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M9 8h4a2 2 0 0 1 0 4H9h4a2 2 0 0 1 0 4H9M10 6v12"/></g></symbol>
-<symbol id="ic-stack" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"><path d="M12 3l9 5-9 5-9-5 9-5ZM3 13l9 5 9-5M3 17l9 5 9-5"/></g></symbol>
-<symbol id="ic-swap" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 8h13l-3-3M20 16H7l3 3"/></g></symbol>
-<symbol id="ic-talk" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"><path d="M4 5h16v11H8l-4 4V5Z"/><path d="M8 9h8M8 12h5"/></g></symbol>
-</defs></svg>
-
-<div class="wrap">
-<nav><a href="#w">Wörter</a><a href="#s">Sätze</a><a href="#c">Chat</a><a href="#t">Text</a><a href="#b">Prüfung</a><a href="#q">Quiz</a></nav>
-<header>
-<div class="acct">
-<span class="kick"><svg><use href="#ic-money"/></svg>Wortschatz · Thema 15</span>
-<h1><span class="a">Geld</span> &amp; <span class="b">Finanzen</span></h1>
-<div class="sub">Money and finance: budget, bank, savings, loans</div>
-<div class="bal"><div><div class="lab">Wortschatz-Konto</div><div class="num">45 + 22 €</div></div></div>
-</div>
-<div class="tags"><span class="tag on">B1</span><span class="tag on">B2</span><span class="tag on">C1</span><span class="tag">45 Wörter</span><span class="tag">22 Wendungen</span><span class="tag t">+ Prüfung</span></div>
+<body class="lx" data-city="koeln" data-type="lexik" data-design="l-208">
+<!-- Собрано pnpm build l-208. Руками не править: содержание в lessons/l-208/lesson.json, оформление в media/. -->
+<header class="lx-app">
+  <span class="lx-app__logo"><span class="lx-app__ico"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="m5 8 6 6" /> <path d="m4 14 6-6 2-3" /> <path d="M2 5h12" /> <path d="M7 2h1" /> <path d="m22 22-5-10-5 10" /> <path d="M14 18h6" /> </svg></span></span>
+  <div class="lx-app__t"><b>Stellas · B1</b><small lang="de">Geld und Finanzen</small></div>
+  
+  <div class="lx-app__prog" title="Lesson sections done"><svg class="lx-ring lx-app__ring" viewBox="0 0 36 36" aria-hidden="true"><circle class="lx-ring__bg" cx="18" cy="18" r="15.9155"/><circle class="lx-ring__fg" cx="18" cy="18" r="15.9155" pathLength="100" stroke-dasharray="0 100"/><text x="18" y="21" text-anchor="middle">0%</text></svg></div>
 </header>
-<p class="intro">Money is a practical topic with plenty to argue about: budgets, savings, loans, inflation, cashless payment. <b>45 words + 22 phrases</b>, a dialogue, a text with translation, and an expanded <b>Prüfungs-Booster</b>: Redemittel, word formation, collocations, pairs, and grammar (Genitiv).</p>
-<div class="leg"><span><i class="sw" style="background:var(--der)"></i><span class="art der">der</span></span><span><i class="sw" style="background:var(--die)"></i><span class="art die">die</span></span><span><i class="sw" style="background:var(--das)"></i><span class="art das">das</span></span></div>
+<main>
+  <section data-section="intro" data-words="36" class="lx-hero">
+      <div class="lx-scene" aria-hidden="true" data-ui><svg class="gd-guil" viewBox="-300 -300 600 600" focusable="false"><defs><path id="gd-r1" d="M292 0L291.2 5.1L288.8 10.1L284.9 14.9L279.5 19.5L272.7 23.9L264.7 27.8L255.7 31.4L245.8 34.5L235.2 37.2L224.1 39.5L212.7 41.4L201.3 42.8L190.1 43.9L179.3 44.7L169 45.3L159.5 45.7L151 46.2L143.5 46.6L137.2 47.2L132.2 48.1L128.6 49.3L126.3 51L125.4 53.2L125.8 56L127.5 59.5L130.4 63.6L134.4 68.5L139.4 74.1L145.2 80.5L151.6 87.5L158.4 95.2L165.5 103.4L172.6 112.1L179.7 121.2L186.4 130.5L192.6 140L198.2 149.4L203 158.6L206.9 167.5L209.7 176L211.4 183.8L212 190.9L211.3 197.1L209.5 202.3L206.5 206.5L202.3 209.5L197.1 211.3L190.9 212L183.8 211.4L176 209.7L167.5 206.9L158.6 203L149.4 198.2L140 192.6L130.5 186.4L121.2 179.7L112.1 172.6L103.4 165.5L95.2 158.4L87.5 151.6L80.5 145.2L74.1 139.4L68.5 134.4L63.6 130.4L59.5 127.5L56 125.8L53.2 125.4L51 126.3L49.3 128.6L48.1 132.2L47.2 137.2L46.6 143.5L46.2 151L45.7 159.5L45.3 169L44.7 179.3L43.9 190.1L42.8 201.3L41.4 212.7L39.5 224.1L37.2 235.2L34.5 245.8L31.4 255.7L27.8 264.7L23.9 272.7L19.5 279.5L14.9 284.9L10.1 288.8L5.1 291.2L0 292L-5.1 291.2L-10.1 288.8L-14.9 284.9L-19.5 279.5L-23.9 272.7L-27.8 264.7L-31.4 255.7L-34.5 245.8L-37.2 235.2L-39.5 224.1L-41.4 212.7L-42.8 201.3L-43.9 190.1L-44.7 179.3L-45.3 169L-45.7 159.5L-46.2 151L-46.6 143.5L-47.2 137.2L-48.1 132.2L-49.3 128.6L-51 126.3L-53.2 125.4L-56 125.8L-59.5 127.5L-63.6 130.4L-68.5 134.4L-74.1 139.4L-80.5 145.2L-87.5 151.6L-95.2 158.4L-103.4 165.5L-112.1 172.6L-121.2 179.7L-130.5 186.4L-140 192.6L-149.4 198.2L-158.6 203L-167.5 206.9L-176 209.7L-183.8 211.4L-190.9 212L-197.1 211.3L-202.3 209.5L-206.5 206.5L-209.5 202.3L-211.3 197.1L-212 190.9L-211.4 183.8L-209.7 176L-206.9 167.5L-203 158.6L-198.2 149.4L-192.6 140L-186.4 130.5L-179.7 121.2L-172.6 112.1L-165.5 103.4L-158.4 95.2L-151.6 87.5L-145.2 80.5L-139.4 74.1L-134.4 68.5L-130.4 63.6L-127.5 59.5L-125.8 56L-125.4 53.2L-126.3 51L-128.6 49.3L-132.2 48.1L-137.2 47.2L-143.5 46.6L-151 46.2L-159.5 45.7L-169 45.3L-179.3 44.7L-190.1 43.9L-201.3 42.8L-212.7 41.4L-224.1 39.5L-235.2 37.2L-245.8 34.5L-255.7 31.4L-264.7 27.8L-272.7 23.9L-279.5 19.5L-284.9 14.9L-288.8 10.1L-291.2 5.1L-292 0L-291.2 -5.1L-288.8 -10.1L-284.9 -14.9L-279.5 -19.5L-272.7 -23.9L-264.7 -27.8L-255.7 -31.4L-245.8 -34.5L-235.2 -37.2L-224.1 -39.5L-212.7 -41.4L-201.3 -42.8L-190.1 -43.9L-179.3 -44.7L-169 -45.3L-159.5 -45.7L-151 -46.2L-143.5 -46.6L-137.2 -47.2L-132.2 -48.1L-128.6 -49.3L-126.3 -51L-125.4 -53.2L-125.8 -56L-127.5 -59.5L-130.4 -63.6L-134.4 -68.5L-139.4 -74.1L-145.2 -80.5L-151.6 -87.5L-158.4 -95.2L-165.5 -103.4L-172.6 -112.1L-179.7 -121.2L-186.4 -130.5L-192.6 -140L-198.2 -149.4L-203 -158.6L-206.9 -167.5L-209.7 -176L-211.4 -183.8L-212 -190.9L-211.3 -197.1L-209.5 -202.3L-206.5 -206.5L-202.3 -209.5L-197.1 -211.3L-190.9 -212L-183.8 -211.4L-176 -209.7L-167.5 -206.9L-158.6 -203L-149.4 -198.2L-140 -192.6L-130.5 -186.4L-121.2 -179.7L-112.1 -172.6L-103.4 -165.5L-95.2 -158.4L-87.5 -151.6L-80.5 -145.2L-74.1 -139.4L-68.5 -134.4L-63.6 -130.4L-59.5 -127.5L-56 -125.8L-53.2 -125.4L-51 -126.3L-49.3 -128.6L-48.1 -132.2L-47.2 -137.2L-46.6 -143.5L-46.2 -151L-45.7 -159.5L-45.3 -169L-44.7 -179.3L-43.9 -190.1L-42.8 -201.3L-41.4 -212.7L-39.5 -224.1L-37.2 -235.2L-34.5 -245.8L-31.4 -255.7L-27.8 -264.7L-23.9 -272.7L-19.5 -279.5L-14.9 -284.9L-10.1 -288.8L-5.1 -291.2L0 -292L5.1 -291.2L10.1 -288.8L14.9 -284.9L19.5 -279.5L23.9 -272.7L27.8 -264.7L31.4 -255.7L34.5 -245.8L37.2 -235.2L39.5 -224.1L41.4 -212.7L42.8 -201.3L43.9 -190.1L44.7 -179.3L45.3 -169L45.7 -159.5L46.2 -151L46.6 -143.5L47.2 -137.2L48.1 -132.2L49.3 -128.6L51 -126.3L53.2 -125.4L56 -125.8L59.5 -127.5L63.6 -130.4L68.5 -134.4L74.1 -139.4L80.5 -145.2L87.5 -151.6L95.2 -158.4L103.4 -165.5L112.1 -172.6L121.2 -179.7L130.5 -186.4L140 -192.6L149.4 -198.2L158.6 -203L167.5 -206.9L176 -209.7L183.8 -211.4L190.9 -212L197.1 -211.3L202.3 -209.5L206.5 -206.5L209.5 -202.3L211.3 -197.1L212 -190.9L211.4 -183.8L209.7 -176L206.9 -167.5L203 -158.6L198.2 -149.4L192.6 -140L186.4 -130.5L179.7 -121.2L172.6 -112.1L165.5 -103.4L158.4 -95.2L151.6 -87.5L145.2 -80.5L139.4 -74.1L134.4 -68.5L130.4 -63.6L127.5 -59.5L125.8 -56L125.4 -53.2L126.3 -51L128.6 -49.3L132.2 -48.1L137.2 -47.2L143.5 -46.6L151 -46.2L159.5 -45.7L169 -45.3L179.3 -44.7L190.1 -43.9L201.3 -42.8L212.7 -41.4L224.1 -39.5L235.2 -37.2L245.8 -34.5L255.7 -31.4L264.7 -27.8L272.7 -23.9L279.5 -19.5L284.9 -14.9L288.8 -10.1L291.2 -5.1z"/><path id="gd-r2" d="M130 0L129.3 4.1L127.4 8L124.2 11.7L119.8 15.1L114.6 18.1L108.5 20.7L101.9 22.8L95.1 24.4L88.1 25.6L81.3 26.4L74.9 27L69.1 27.4L64.1 27.7L59.9 28.2L56.7 28.9L54.6 30L53.4 31.6L53.3 33.8L54 36.7L55.4 40.3L57.5 44.6L59.9 49.6L62.6 55.2L65.3 61.4L67.9 67.9L70.1 74.6L71.8 81.4L72.8 88L73.1 94.2L72.6 99.9L71.3 104.8L69.1 108.9L66.1 111.8L62.5 113.7L58.3 114.3L53.6 113.8L48.5 112.1L43.3 109.4L38.1 105.7L32.9 101.3L28 96.3L23.3 90.9L19.1 85.4L15.3 80.1L11.9 75.1L8.9 70.7L6.3 67L4 64.3L2 62.6L0 62L-2 62.6L-4 64.3L-6.3 67L-8.9 70.7L-11.9 75.1L-15.3 80.1L-19.1 85.4L-23.3 90.9L-28 96.3L-32.9 101.3L-38.1 105.7L-43.3 109.4L-48.5 112.1L-53.6 113.8L-58.3 114.3L-62.5 113.7L-66.1 111.8L-69.1 108.9L-71.3 104.8L-72.6 99.9L-73.1 94.2L-72.8 88L-71.8 81.4L-70.1 74.6L-67.9 67.9L-65.3 61.4L-62.6 55.2L-59.9 49.6L-57.5 44.6L-55.4 40.3L-54 36.7L-53.3 33.8L-53.4 31.6L-54.6 30L-56.7 28.9L-59.9 28.2L-64.1 27.7L-69.1 27.4L-74.9 27L-81.3 26.4L-88.1 25.6L-95.1 24.4L-101.9 22.8L-108.5 20.7L-114.6 18.1L-119.8 15.1L-124.2 11.7L-127.4 8L-129.3 4.1L-130 0L-129.3 -4.1L-127.4 -8L-124.2 -11.7L-119.8 -15.1L-114.6 -18.1L-108.5 -20.7L-101.9 -22.8L-95.1 -24.4L-88.1 -25.6L-81.3 -26.4L-74.9 -27L-69.1 -27.4L-64.1 -27.7L-59.9 -28.2L-56.7 -28.9L-54.6 -30L-53.4 -31.6L-53.3 -33.8L-54 -36.7L-55.4 -40.3L-57.5 -44.6L-59.9 -49.6L-62.6 -55.2L-65.3 -61.4L-67.9 -67.9L-70.1 -74.6L-71.8 -81.4L-72.8 -88L-73.1 -94.2L-72.6 -99.9L-71.3 -104.8L-69.1 -108.9L-66.1 -111.8L-62.5 -113.7L-58.3 -114.3L-53.6 -113.8L-48.5 -112.1L-43.3 -109.4L-38.1 -105.7L-32.9 -101.3L-28 -96.3L-23.3 -90.9L-19.1 -85.4L-15.3 -80.1L-11.9 -75.1L-8.9 -70.7L-6.3 -67L-4 -64.3L-2 -62.6L0 -62L2 -62.6L4 -64.3L6.3 -67L8.9 -70.7L11.9 -75.1L15.3 -80.1L19.1 -85.4L23.3 -90.9L28 -96.3L32.9 -101.3L38.1 -105.7L43.3 -109.4L48.5 -112.1L53.6 -113.8L58.3 -114.3L62.5 -113.7L66.1 -111.8L69.1 -108.9L71.3 -104.8L72.6 -99.9L73.1 -94.2L72.8 -88L71.8 -81.4L70.1 -74.6L67.9 -67.9L65.3 -61.4L62.6 -55.2L59.9 -49.6L57.5 -44.6L55.4 -40.3L54 -36.7L53.3 -33.8L53.4 -31.6L54.6 -30L56.7 -28.9L59.9 -28.2L64.1 -27.7L69.1 -27.4L74.9 -27L81.3 -26.4L88.1 -25.6L95.1 -24.4L101.9 -22.8L108.5 -20.7L114.6 -18.1L119.8 -15.1L124.2 -11.7L127.4 -8L129.3 -4.1z"/></defs><g fill="none" stroke="#C9A227" stroke-width=".9"><use href="#gd-r1" transform="rotate(0)"/><use href="#gd-r1" transform="rotate(5)"/><use href="#gd-r1" transform="rotate(10)"/><use href="#gd-r1" transform="rotate(15)"/><use href="#gd-r1" transform="rotate(20)"/><use href="#gd-r1" transform="rotate(25)"/><use href="#gd-r1" transform="rotate(30)"/><use href="#gd-r1" transform="rotate(35)"/><use href="#gd-r1" transform="rotate(40)"/><use href="#gd-r2" transform="rotate(0)"/><use href="#gd-r2" transform="rotate(7.5)"/><use href="#gd-r2" transform="rotate(15)"/><use href="#gd-r2" transform="rotate(22.5)"/><use href="#gd-r2" transform="rotate(30)"/><use href="#gd-r2" transform="rotate(37.5)"/><use href="#gd-r2" transform="rotate(45)"/><use href="#gd-r2" transform="rotate(52.5)"/><circle r="54"/><circle r="49"/></g></svg>
+<div class="gd-num">21</div>
+<div class="gd-felt"><svg class="gd-tray" viewBox="0 0 640 276" focusable="false"><g class="gd-wal gd-wal--ich" transform="translate(12 0)">
+<ellipse cx="103" cy="246" rx="104" ry="13" fill="#0A3A2E"/>
+<g class="gd-bills"><path d="M20 52l150-8 4 90H24z" fill="#F1B9A6"/><path d="M34 62l126-6 3 60H38z" fill="none" stroke="#B4523A" stroke-width="3"/><circle cx="98" cy="84" r="17" fill="none" stroke="#B4523A" stroke-width="3"/></g>
+<path d="M6 92q0-14 14-14h166q14 0 14 14v140q0 14-14 14H20q-14 0-14-14z" fill="#4E3019"/>
+<path class="gd-front" d="M0 116q0-14 14-14h178q14 0 14 14v118q0 14-14 14H14q-14 0-14-14z" fill="#7A4E2F"/>
+<path d="M0 116q0-14 14-14h178q14 0 14 14v10q0-14-14-14H14q-14 0-14 14z" fill="#94643F"/>
+<path d="M12 128q0-12 12-12h158q12 0 12 12v94q0 12-12 12H24q-12 0-12-12z" fill="none" stroke="#E2B77F" stroke-width="2.4" stroke-dasharray="8 6"/>
+<text x="103" y="194" text-anchor="middle" font-size="54" font-style="italic" font-weight="600" fill="#FBEFD9">ich</text></g><g class="gd-wal gd-wal--du" transform="translate(422 0)">
+<ellipse cx="103" cy="246" rx="104" ry="13" fill="#0A3A2E"/>
+<g class="gd-bills"><path d="M26 52l150-8 4 90H24z" fill="#A9CBE6"/><path d="M34 62l126-6 3 60H38z" fill="none" stroke="#33658C" stroke-width="3"/><circle cx="98" cy="84" r="17" fill="none" stroke="#33658C" stroke-width="3"/></g>
+<path d="M6 92q0-14 14-14h166q14 0 14 14v140q0 14-14 14H20q-14 0-14-14z" fill="#4E3019"/>
+<path class="gd-front" d="M0 116q0-14 14-14h178q14 0 14 14v118q0 14-14 14H14q-14 0-14-14z" fill="#7A4E2F"/>
+<path d="M0 116q0-14 14-14h178q14 0 14 14v10q0-14-14-14H14q-14 0-14 14z" fill="#94643F"/>
+<path d="M12 128q0-12 12-12h158q12 0 12 12v94q0 12-12 12H24q-12 0-12-12z" fill="none" stroke="#E2B77F" stroke-width="2.4" stroke-dasharray="8 6"/>
+<text x="103" y="194" text-anchor="middle" font-size="54" font-style="italic" font-weight="600" fill="#FBEFD9">du</text></g><g class="gd-toks"><g class="gd-tok gd-tok--u" transform="translate(275 150)"><g class="gd-tok__in"><circle r="45" cy="5" fill="#A97F12"/><circle r="45" fill="#F0CF73"/><circle r="37" fill="none" stroke="#A97F12" stroke-width="3" stroke-dasharray="2 5"/><path d="M-30-22A37 37 0 0 1 4-37" fill="none" stroke="#fff" stroke-opacity=".7" stroke-width="5" stroke-linecap="round"/><text y="15" text-anchor="middle" font-size="44" font-weight="700" fill="#4A3503"></text></g></g><g class="gd-tok gd-tok--t" transform="translate(365 150)"><g class="gd-tok__in"><circle r="45" cy="5" fill="#2B8063"/><circle r="45" fill="#A6E6CC"/><circle r="37" fill="none" stroke="#2B8063" stroke-width="3" stroke-dasharray="2 5"/><path d="M-30-22A37 37 0 0 1 4-37" fill="none" stroke="#fff" stroke-opacity=".7" stroke-width="5" stroke-linecap="round"/><text y="15" text-anchor="middle" font-size="44" font-weight="700" fill="#0A3A2E"></text></g></g></g></svg><p class="gd-word" lang="de"><i class="u">ein</i><i class="k">und</i><i class="t">zwanzig</i></p><img class="gd-euro gd-euro--a" src="media/coin1.webp" width="200" height="200" alt="" decoding="async"><img class="gd-euro gd-euro--b" src="media/coin2.webp" width="200" height="200" alt="" decoding="async"></div></div>
+      <h1 lang="de">Geld und Finanzen</h1>
+      <p class="lx-hero__tr">Money and Finance</p>
+      <p class="lx-tag">B1 · <span lang="de">Köln</span> · vocabulary</p>
+      
+      <p class="lx-hero__intro">I'm an accountant, so numbers don't scare me, but verbs sometimes do. We collect words for the bank, the checkout and the family budget notebook. And we find out why leihen means both “to lend” and “to borrow”.</p>
+      <ul class="lx-stats" data-ui>
+        <li><b>28</b><span>words and phrases</span></li><li><b>3</b><span>dialogues</span></li><li><b>28</b><span>tasks</span></li><li><b>19</b><span>minutes</span></li>
+      </ul>
+      <p class="lx-gbar" data-ui aria-label="Word groups"><span class="lx-gbar__s" data-g="0" style="--w:8" title="At the bank: 8"></span><span class="lx-gbar__s" data-g="1" style="--w:8" title="In and out: 8"></span><span class="lx-gbar__s" data-g="2" style="--w:7" title="What you do with money: 7"></span><span class="lx-gbar__s" data-g="3" style="--w:5" title="What you're like with money: 5"></span></p>
+  </section>
 
-<section id="w"><div class="sh"><span class="n">1</span><h2>Wortschatz</h2><span class="ln"></span></div><p class="ssub">45 words by level, B1 → C1</p><div id="vocab"></div></section>
-<section id="s"><div class="sh"><span class="n">2</span><h2>Sätze &amp; Wendungen</h2><span class="ln"></span></div><p class="ssub">22 phrases about money and finance</p><div id="phr"></div></section>
+  <nav class="lx-tabs" data-scrollbar role="tablist" aria-label="Lesson sections">
+    <button type="button" class="lx-tab" role="tab" id="t-woerter" aria-controls="p-woerter" aria-selected="true" tabindex="0" data-tab="woerter"><span class="lx-tab__ico"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M12 5v16" /> <path d="M20.001 19A2 2 0 0022 17V5a2 2 0 00-1.999-2L16 3.002A5 5 0 0012 5a5 5 0 00-4-2H4a2 2 0 00-2 2v12a2 2 0 001.999 2H8a5 5 0 014 2 5 5 0 014-2z" /> </svg></span><b lang="de">Wörter</b><small>words</small><span class="lx-tab__ok" aria-hidden="true"></span></button>
+    <button type="button" class="lx-tab" role="tab" id="t-geschichte" aria-controls="p-geschichte" aria-selected="false" tabindex="-1" data-tab="geschichte"><span class="lx-tab__ico"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M15 12h-5" /> <path d="M15 8h-5" /> <path d="M19 17V5a2 2 0 0 0-2-2H4" /> <path d="M8 21h12a2 2 0 0 0 2-2v-1a1 1 0 0 0-1-1H11a1 1 0 0 0-1 1v1a2 2 0 1 1-4 0V5a2 2 0 1 0-4 0v2a1 1 0 0 0 1 1h3" /> </svg></span><b lang="de">Geschichte</b><small>story</small><span class="lx-tab__ok" aria-hidden="true"></span></button>
+    <button type="button" class="lx-tab" role="tab" id="t-dialoge" aria-controls="p-dialoge" aria-selected="false" tabindex="-1" data-tab="dialoge"><span class="lx-tab__ico"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M16 10a2 2 0 0 1-2 2H6.828a2 2 0 0 0-1.414.586l-2.202 2.202A.71.71 0 0 1 2 14.286V4a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z" /> <path d="M20 9a2 2 0 0 1 2 2v10.286a.71.71 0 0 1-1.212.502l-2.202-2.202A2 2 0 0 0 17.172 19H10a2 2 0 0 1-2-2v-1" /> </svg></span><b lang="de">Dialoge</b><small>dialogues</small><span class="lx-tab__ok" aria-hidden="true"></span></button>
+    <button type="button" class="lx-tab" role="tab" id="t-uebung" aria-controls="p-uebung" aria-selected="false" tabindex="-1" data-tab="uebung"><span class="lx-tab__ico"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M17.596 12.768a2 2 0 1 0 2.829-2.829l-1.768-1.767a2 2 0 0 0 2.828-2.829l-2.828-2.828a2 2 0 0 0-2.829 2.828l-1.767-1.768a2 2 0 1 0-2.829 2.829z" /> <path d="m2.5 21.5 1.4-1.4" /> <path d="m20.1 3.9 1.4-1.4" /> <path d="M5.343 21.485a2 2 0 1 0 2.829-2.828l1.767 1.768a2 2 0 1 0 2.829-2.829l-6.364-6.364a2 2 0 1 0-2.829 2.829l1.768 1.767a2 2 0 0 0-2.828 2.829z" /> <path d="m9.6 14.4 4.8-4.8" /> </svg></span><b lang="de">Übung</b><small>practice</small><span class="lx-tab__ok" aria-hidden="true"></span></button>
+    <button type="button" class="lx-tab" role="tab" id="t-quest" aria-controls="p-quest" aria-selected="false" tabindex="-1" data-tab="quest"><span class="lx-tab__ico"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <line x1="6" x2="10" y1="11" y2="11" /> <line x1="8" x2="8" y1="9" y2="13" /> <line x1="15" x2="15.01" y1="12" y2="12" /> <line x1="18" x2="18.01" y1="10" y2="10" /> <path d="M17.32 5H6.68a4 4 0 0 0-3.978 3.59c-.006.052-.01.101-.017.152C2.604 9.416 2 14.456 2 16a3 3 0 0 0 3 3c1 0 1.5-.5 2-1l1.414-1.414A2 2 0 0 1 9.828 16h4.344a2 2 0 0 1 1.414.586L17 18c.5.5 1 1 2 1a3 3 0 0 0 3-3c0-1.545-.604-6.584-.685-7.258-.007-.05-.011-.1-.017-.151A4 4 0 0 0 17.32 5z" /> </svg></span><b lang="de">Quest</b><small>quest</small><span class="lx-tab__ok" aria-hidden="true"></span></button>
+    <button type="button" class="lx-tab" role="tab" id="t-test" aria-controls="p-test" aria-selected="false" tabindex="-1" data-tab="test"><span class="lx-tab__ico"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M21.801 10A10 10 0 1 1 17 3.335" /> <path d="m9 11 3 3L22 4" /> </svg></span><b lang="de">Test</b><small>test</small><span class="lx-tab__ok" aria-hidden="true"></span></button>
+    <button type="button" class="lx-tab" role="tab" id="t-merkzettel" aria-controls="p-merkzettel" aria-selected="false" tabindex="-1" data-tab="merkzettel"><span class="lx-tab__ico"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M13.4 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-7.4" /> <path d="M2 6h4" /> <path d="M2 10h4" /> <path d="M2 14h4" /> <path d="M2 18h4" /> <path d="M21.378 5.626a1 1 0 1 0-3.004-3.004l-5.01 5.012a2 2 0 0 0-.506.854l-.837 2.87a.5.5 0 0 0 .62.62l2.87-.837a2 2 0 0 0 .854-.506z" /> </svg></span><b lang="de">Merkzettel</b><small>summary</small><span class="lx-tab__ok" aria-hidden="true"></span></button>
+    <span class="lx-tabs__line" aria-hidden="true"></span>
+  </nav>
 
-<section id="c"><div class="sh"><span class="n">3</span><h2>Chat-Dialog</h2><span class="ln"></span></div><p class="ssub">Leo and Kim on budgeting and saving</p>
-<div class="chat"><div class="top">Leo &amp; Kim · Über Geld reden</div><div class="body">
-<div class="msg l"><span class="who">Leo</span>Ich komme mit meinem <b>Gehalt</b> kaum über die Runden. Am Monatsende ist mein <b>Konto</b> leer.</div>
-<div class="msg r"><span class="who">Kim</span>Vielleicht solltest du ein <b>Haushaltsbuch</b> führen. So siehst du genau deine <b>Ausgaben</b>.</div>
-<div class="msg l"><span class="who">Leo</span>Stimmt. Die <b>Miete</b> frisst die Hälfte, und der Rest geht für <b>Lebensmittel</b> und <b>Rechnungen</b> drauf.</div>
-<div class="msg r"><span class="who">Kim</span>Trotzdem solltest du jeden Monat etwas <b>sparen</b> – ein kleiner <b>Notgroschen</b> ist wichtig.</div>
-<div class="msg l"><span class="who">Leo</span>Ich weiß. Aber bei der aktuellen <b>Inflation</b> wird alles teurer. Sparen fällt schwer.</div>
-<div class="msg r"><span class="who">Kim</span>Verstehe. Hast du schon mal über ein <b>Sparkonto</b> oder ein <b>Tagesgeld</b> nachgedacht? Wegen der <b>Zinsen</b>.</div>
-<div class="msg l"><span class="who">Leo</span>Gute Idee. Aber bloß keinen <b>Kredit</b> aufnehmen – <b>Schulden</b> will ich auf keinen Fall.</div>
-<div class="msg r"><span class="who">Kim</span>Sehr vernünftig. Erst ein <b>Budget</b> aufstellen, dann sparen. Du kriegst das hin! 💰</div>
-</div></div></section>
+  <section data-section="woerter" data-words="504" id="p-woerter" class="lx-panel" role="tabpanel" aria-labelledby="t-woerter">
+      <div class="lx-ph">
+        <h2>Vocabulary</h2>
+        <p class="lx-kicker"><span class="lx-kicker__ico"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M12 5v16" /> <path d="M20.001 19A2 2 0 0022 17V5a2 2 0 00-1.999-2L16 3.002A5 5 0 0012 5a5 5 0 00-4-2H4a2 2 0 00-2 2v12a2 2 0 001.999 2H8a5 5 0 014 2 5 5 0 014-2z" /> </svg></span><span lang="de">Wörter</span></p>
+        <p class="lx-hint">Tap a card: it flips over and shows the forms and examples.</p>
+        <div class="lx-tools" data-ui><button type="button" class="lx-chip" data-filter="all" aria-pressed="true">All words</button><button type="button" class="lx-chip" data-filter="0" aria-pressed="false">At the bank</button><button type="button" class="lx-chip" data-filter="1" aria-pressed="false">In and out</button><button type="button" class="lx-chip" data-filter="2" aria-pressed="false">What you do with money</button><button type="button" class="lx-chip" data-filter="3" aria-pressed="false">What you're like with money</button><input type="search" class="lx-search" placeholder="Search for a word or translation" aria-label="Search for a word or translation" autocomplete="off" spellcheck="false"></div>
+        <div class="lx-learn" data-ui><svg class="lx-ring lx-learn__ring" viewBox="0 0 36 36" aria-hidden="true"><circle class="lx-ring__bg" cx="18" cy="18" r="15.9155"/><circle class="lx-ring__fg" cx="18" cy="18" r="15.9155" pathLength="100" stroke-dasharray="0 100"/><text x="18" y="21" text-anchor="middle">0</text></svg><p>Learned <b data-known>0</b> of <b>28</b></p><label class="lx-switch"><input type="checkbox" data-hide-ru> Hide translation</label></div>
+      </div>
+      <p class="lx-empty" data-ui hidden>Nothing found</p>
+      <h3 class="lx-group" data-g="0"><span class="lx-group__ico"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M10 18v-7" /> <path d="M11.119 2.205a2 2 0 0 1 1.762 0l7.84 3.846A.5.5 0 0 1 20.5 7h-17a.5.5 0 0 1-.22-.949z" /> <path d="M14 18v-7" /> <path d="M18 18v-7" /> <path d="M3 22h18" /> <path d="M6 18v-7" /> </svg></span><span>At the bank</span></h3>
+      <div class="lx-cards" data-g="0">
+        <article class="lx-card" data-word="das Konto" data-g="0" tabindex="0">
+          <div class="lx-card__face">
+            <div class="lx-card__top"><span class="lx-ico"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M3 11h3.75a2 2 0 0 1 1.6.8l.45.6a4 4 0 0 0 6.4 0l.45-.6a2 2 0 0 1 1.6-.8H21" /> <path d="M3 7h18" /> <rect x="3" y="3" width="18" height="18" rx="2" /> </svg></span><div class="lx-card__w"><b class="lx-card__tr" lang="de"><i class="lx-art lx-art--das">das</i> Konto</b><span class="lx-card__ru">bank account</span></div><button type="button" class="lx-say" data-say="das Konto" aria-label="Listen: das Konto" data-ui><span class="lx-say__ico"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M11 4.702a.705.705 0 0 0-1.203-.498L6.413 7.587A1.4 1.4 0 0 1 5.416 8H3a1 1 0 0 0-1 1v6a1 1 0 0 0 1 1h2.416a1.4 1.4 0 0 1 .997.413l3.383 3.384A.705.705 0 0 0 11 19.298z" /> <path d="M16 9a5 5 0 0 1 0 6" /> <path d="M19.364 18.364a9 9 0 0 0 0-12.728" /> </svg></span></button></div>
+            <p class="lx-card__sub" data-ui><span>pl.</span> <b lang="de">die Konten</b></p>
+            <p class="lx-card__tags" data-ui><span class="lx-card__pos">noun</span></p>
+          </div>
+          <div class="lx-card__back">
+            
+            <dl class="lx-card__forms" data-ui><div><dt>goes with</dt><dd lang="de">ein Konto eröffnen, auf dem Konto</dd></div></dl>
+            <div class="lx-ex"><p class="lx-ex__tr" lang="de"><a-say>Ich möchte ein Konto für meinen Sohn eröffnen.</a-say></p><p class="lx-ex__ru">I'd like to open an account for my son.</p></div>
+            <div class="lx-ex"><p class="lx-ex__tr" lang="de"><a-say>Am Monatsende ist auf meinem Konto viel Platz.</a-say></p><p class="lx-ex__ru">At the end of the month there is plenty of room in my account.</p></div>
+            <p class="lx-card__note">The plural is Italian in spirit: das Konto, die Konten.</p>
+          </div>
+          <div class="lx-card__acts" data-ui><button type="button" class="lx-card__flip" aria-expanded="false">Examples</button><button type="button" class="lx-card__know" aria-pressed="false">Got it</button></div>
+        </article>
+        <article class="lx-card" data-word="die Überweisung" data-g="0" tabindex="0">
+          <div class="lx-card__face">
+            <div class="lx-card__top"><span class="lx-ico"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M14.536 21.686a.5.5 0 0 0 .937-.024l6.5-19a.496.496 0 0 0-.635-.635l-19 6.5a.5.5 0 0 0-.024.937l7.93 3.18a2 2 0 0 1 1.112 1.11z" /> <path d="m21.854 2.147-10.94 10.939" /> </svg></span><div class="lx-card__w"><b class="lx-card__tr" lang="de"><i class="lx-art lx-art--die">die</i> Überweisung</b><span class="lx-card__ru">bank transfer</span></div><button type="button" class="lx-say" data-say="die Überweisung" aria-label="Listen: die Überweisung" data-ui><span class="lx-say__ico"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M11 4.702a.705.705 0 0 0-1.203-.498L6.413 7.587A1.4 1.4 0 0 1 5.416 8H3a1 1 0 0 0-1 1v6a1 1 0 0 0 1 1h2.416a1.4 1.4 0 0 1 .997.413l3.383 3.384A.705.705 0 0 0 11 19.298z" /> <path d="M16 9a5 5 0 0 1 0 6" /> <path d="M19.364 18.364a9 9 0 0 0 0-12.728" /> </svg></span></button></div>
+            <p class="lx-card__sub" data-ui><span>pl.</span> <b lang="de">die Überweisungen</b></p>
+            <p class="lx-card__tags" data-ui><span class="lx-card__pos">noun</span></p>
+          </div>
+          <div class="lx-card__back">
+            
+            <dl class="lx-card__forms" data-ui><div><dt>goes with</dt><dd lang="de">eine Überweisung machen</dd></div></dl>
+            <div class="lx-ex"><p class="lx-ex__tr" lang="de"><a-say>Die Überweisung ist erst nach zwei Tagen angekommen.</a-say></p><p class="lx-ex__ru">The transfer only arrived after two days.</p></div>
+            <div class="lx-ex"><p class="lx-ex__tr" lang="de"><a-say>Ich habe in der Überweisung eine Null vergessen.</a-say></p><p class="lx-ex__ru">I left out a zero in the transfer.</p></div>
+            <p class="lx-card__note">At the doctor's die Überweisung is a referral to another doctor.</p>
+          </div>
+          <div class="lx-card__acts" data-ui><button type="button" class="lx-card__flip" aria-expanded="false">Examples</button><button type="button" class="lx-card__know" aria-pressed="false">Got it</button></div>
+        </article>
+        <article class="lx-card" data-word="der Geldautomat" data-g="0" tabindex="0">
+          <div class="lx-card__face">
+            <div class="lx-card__top"><span class="lx-ico"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <rect width="20" height="14" x="2" y="5" rx="2" /> <line x1="2" x2="22" y1="10" y2="10" /> <path d="M6 14h2" /> </svg></span><div class="lx-card__w"><b class="lx-card__tr" lang="de"><i class="lx-art lx-art--der">der</i> Geldautomat</b><span class="lx-card__ru">ATM</span></div><button type="button" class="lx-say" data-say="der Geldautomat" aria-label="Listen: der Geldautomat" data-ui><span class="lx-say__ico"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M11 4.702a.705.705 0 0 0-1.203-.498L6.413 7.587A1.4 1.4 0 0 1 5.416 8H3a1 1 0 0 0-1 1v6a1 1 0 0 0 1 1h2.416a1.4 1.4 0 0 1 .997.413l3.383 3.384A.705.705 0 0 0 11 19.298z" /> <path d="M16 9a5 5 0 0 1 0 6" /> <path d="M19.364 18.364a9 9 0 0 0 0-12.728" /> </svg></span></button></div>
+            <p class="lx-card__sub" data-ui><span>pl.</span> <b lang="de">die Geldautomaten</b></p>
+            <p class="lx-card__tags" data-ui><span class="lx-card__pos">noun</span></p>
+          </div>
+          <div class="lx-card__back">
+            
+            <dl class="lx-card__forms" data-ui><div><dt>goes with</dt><dd lang="de">am Geldautomaten Geld abheben</dd></div></dl>
+            <div class="lx-ex"><p class="lx-ex__tr" lang="de"><a-say>Der nächste Geldautomat steht neben der Post.</a-say></p><p class="lx-ex__ru">The nearest ATM is next to the post office.</p></div>
+            <div class="lx-ex"><p class="lx-ex__tr" lang="de"><a-say>Der Geldautomat hat meine Karte nicht zurückgegeben.</a-say></p><p class="lx-ex__ru">The ATM didn't give my card back.</p></div>
+            
+          </div>
+          <div class="lx-card__acts" data-ui><button type="button" class="lx-card__flip" aria-expanded="false">Examples</button><button type="button" class="lx-card__know" aria-pressed="false">Got it</button></div>
+        </article>
+        <article class="lx-card" data-word="die Gebühr" data-g="0" tabindex="0">
+          <div class="lx-card__face">
+            <div class="lx-card__top"><span class="lx-ico"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <line x1="19" x2="5" y1="5" y2="19" /> <circle cx="6.5" cy="6.5" r="2.5" /> <circle cx="17.5" cy="17.5" r="2.5" /> </svg></span><div class="lx-card__w"><b class="lx-card__tr" lang="de"><i class="lx-art lx-art--die">die</i> Gebühr</b><span class="lx-card__ru">fee</span></div><button type="button" class="lx-say" data-say="die Gebühr" aria-label="Listen: die Gebühr" data-ui><span class="lx-say__ico"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M11 4.702a.705.705 0 0 0-1.203-.498L6.413 7.587A1.4 1.4 0 0 1 5.416 8H3a1 1 0 0 0-1 1v6a1 1 0 0 0 1 1h2.416a1.4 1.4 0 0 1 .997.413l3.383 3.384A.705.705 0 0 0 11 19.298z" /> <path d="M16 9a5 5 0 0 1 0 6" /> <path d="M19.364 18.364a9 9 0 0 0 0-12.728" /> </svg></span></button></div>
+            <p class="lx-card__sub" data-ui><span>pl.</span> <b lang="de">die Gebühren</b></p>
+            <p class="lx-card__tags" data-ui><span class="lx-card__pos">noun</span></p>
+          </div>
+          <div class="lx-card__back">
+            
+            <dl class="lx-card__forms" data-ui><div><dt>goes with</dt><dd lang="de">eine Gebühr bezahlen, ohne Gebühr</dd></div></dl>
+            <div class="lx-ex"><p class="lx-ex__tr" lang="de"><a-say>An fremden Automaten kostet das Abheben oft eine Gebühr.</a-say></p><p class="lx-ex__ru">Other banks' ATMs often charge a fee for withdrawals.</p></div>
+            <div class="lx-ex"><p class="lx-ex__tr" lang="de"><a-say>Gibt es das Konto auch ohne monatliche Gebühr?</a-say></p><p class="lx-ex__ru">Do you also have an account without a monthly fee?</p></div>
+            
+          </div>
+          <div class="lx-card__acts" data-ui><button type="button" class="lx-card__flip" aria-expanded="false">Examples</button><button type="button" class="lx-card__know" aria-pressed="false">Got it</button></div>
+        </article>
+        <article class="lx-card" data-word="der Kredit" data-g="0" tabindex="0">
+          <div class="lx-card__face">
+            <div class="lx-card__top"><span class="lx-ico"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M11 15h2a2 2 0 1 0 0-4h-3c-.6 0-1.1.2-1.4.6L3 17" /> <path d="m7 21 1.6-1.4c.3-.4.8-.6 1.4-.6h4c1.1 0 2.1-.4 2.8-1.2l4.6-4.4a2 2 0 0 0-2.75-2.91l-4.2 3.9" /> <path d="m2 16 6 6" /> <circle cx="16" cy="9" r="2.9" /> <circle cx="6" cy="5" r="3" /> </svg></span><div class="lx-card__w"><b class="lx-card__tr" lang="de"><i class="lx-art lx-art--der">der</i> Kredit</b><span class="lx-card__ru">loan</span></div><button type="button" class="lx-say" data-say="der Kredit" aria-label="Listen: der Kredit" data-ui><span class="lx-say__ico"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M11 4.702a.705.705 0 0 0-1.203-.498L6.413 7.587A1.4 1.4 0 0 1 5.416 8H3a1 1 0 0 0-1 1v6a1 1 0 0 0 1 1h2.416a1.4 1.4 0 0 1 .997.413l3.383 3.384A.705.705 0 0 0 11 19.298z" /> <path d="M16 9a5 5 0 0 1 0 6" /> <path d="M19.364 18.364a9 9 0 0 0 0-12.728" /> </svg></span></button></div>
+            <p class="lx-card__sub" data-ui><span>pl.</span> <b lang="de">die Kredite</b></p>
+            <p class="lx-card__tags" data-ui><span class="lx-card__pos">noun</span></p>
+          </div>
+          <div class="lx-card__back">
+            
+            <dl class="lx-card__forms" data-ui><div><dt>goes with</dt><dd lang="de">einen Kredit aufnehmen</dd></div></dl>
+            <div class="lx-ex"><p class="lx-ex__tr" lang="de"><a-say>Für den Lieferwagen hat Ferhat einen Kredit aufgenommen.</a-say></p><p class="lx-ex__ru">Ferhat took out a loan for the van.</p></div>
+            <div class="lx-ex"><p class="lx-ex__tr" lang="de"><a-say>Den Kredit zahlen wir noch drei Jahre zurück.</a-say></p><p class="lx-ex__ru">We'll be paying back the loan for another three years.</p></div>
+            
+          </div>
+          <div class="lx-card__acts" data-ui><button type="button" class="lx-card__flip" aria-expanded="false">Examples</button><button type="button" class="lx-card__know" aria-pressed="false">Got it</button></div>
+        </article>
+        <article class="lx-card" data-passive data-word="die Zinsen" data-g="0" tabindex="0">
+          <div class="lx-card__face">
+            <div class="lx-card__top"><span class="lx-ico"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M3 3v16a2 2 0 0 0 2 2h16" /> <path d="m19 9-5 5-4-4-3 3" /> </svg></span><div class="lx-card__w"><b class="lx-card__tr" lang="de"><i class="lx-art lx-art--pl">die</i> Zinsen</b><span class="lx-card__ru">interest</span></div><button type="button" class="lx-say" data-say="die Zinsen" aria-label="Listen: die Zinsen" data-ui><span class="lx-say__ico"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M11 4.702a.705.705 0 0 0-1.203-.498L6.413 7.587A1.4 1.4 0 0 1 5.416 8H3a1 1 0 0 0-1 1v6a1 1 0 0 0 1 1h2.416a1.4 1.4 0 0 1 .997.413l3.383 3.384A.705.705 0 0 0 11 19.298z" /> <path d="M16 9a5 5 0 0 1 0 6" /> <path d="M19.364 18.364a9 9 0 0 0 0-12.728" /> </svg></span></button></div>
+            <p class="lx-card__sub" data-ui><span>plural only</span></p>
+            <p class="lx-card__tags" data-ui><span class="lx-card__pos">noun</span><span class="lx-card__pos lx-card__pos--passive">just recognize</span></p>
+          </div>
+          <div class="lx-card__back">
+            
+            <dl class="lx-card__forms" data-ui><div><dt>goes with</dt><dd lang="de">Zinsen bekommen, Zinsen zahlen</dd></div></dl>
+            <div class="lx-ex"><p class="lx-ex__tr" lang="de"><a-say>Für das Geld auf dem Sparkonto bekommt man Zinsen.</a-say></p><p class="lx-ex__ru">You get interest on the money in a savings account.</p></div>
+            <div class="lx-ex"><p class="lx-ex__tr" lang="de"><a-say>Wer sich Geld bei der Bank leiht, muss Zinsen zahlen.</a-say></p><p class="lx-ex__ru">If you borrow money from the bank, you have to pay interest.</p></div>
+            
+          </div>
+          <div class="lx-card__acts" data-ui><button type="button" class="lx-card__flip" aria-expanded="false">Examples</button><button type="button" class="lx-card__know" aria-pressed="false">Got it</button></div>
+        </article>
+        <article class="lx-card" data-passive data-word="der Kontoauszug" data-g="0" tabindex="0">
+          <div class="lx-card__face">
+            <div class="lx-card__top"><span class="lx-ico"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M12 17V7" /> <path d="M16 8h-6a2 2 0 0 0 0 4h4a2 2 0 0 1 0 4H8" /> <path d="M4 3a1 1 0 0 1 1-1 1.3 1.3 0 0 1 .7.2l.933.6a1.3 1.3 0 0 0 1.4 0l.934-.6a1.3 1.3 0 0 1 1.4 0l.933.6a1.3 1.3 0 0 0 1.4 0l.933-.6a1.3 1.3 0 0 1 1.4 0l.934.6a1.3 1.3 0 0 0 1.4 0l.933-.6A1.3 1.3 0 0 1 19 2a1 1 0 0 1 1 1v18a1 1 0 0 1-1 1 1.3 1.3 0 0 1-.7-.2l-.933-.6a1.3 1.3 0 0 0-1.4 0l-.934.6a1.3 1.3 0 0 1-1.4 0l-.933-.6a1.3 1.3 0 0 0-1.4 0l-.933.6a1.3 1.3 0 0 1-1.4 0l-.934-.6a1.3 1.3 0 0 0-1.4 0l-.933.6a1.3 1.3 0 0 1-.7.2 1 1 0 0 1-1-1z" /> </svg></span><div class="lx-card__w"><b class="lx-card__tr" lang="de"><i class="lx-art lx-art--der">der</i> Kontoauszug</b><span class="lx-card__ru">bank statement</span></div><button type="button" class="lx-say" data-say="der Kontoauszug" aria-label="Listen: der Kontoauszug" data-ui><span class="lx-say__ico"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M11 4.702a.705.705 0 0 0-1.203-.498L6.413 7.587A1.4 1.4 0 0 1 5.416 8H3a1 1 0 0 0-1 1v6a1 1 0 0 0 1 1h2.416a1.4 1.4 0 0 1 .997.413l3.383 3.384A.705.705 0 0 0 11 19.298z" /> <path d="M16 9a5 5 0 0 1 0 6" /> <path d="M19.364 18.364a9 9 0 0 0 0-12.728" /> </svg></span></button></div>
+            <p class="lx-card__sub" data-ui><span>pl.</span> <b lang="de">die Kontoauszüge</b></p>
+            <p class="lx-card__tags" data-ui><span class="lx-card__pos">noun</span><span class="lx-card__pos lx-card__pos--passive">just recognize</span></p>
+          </div>
+          <div class="lx-card__back">
+            
+            <dl class="lx-card__forms" data-ui><div><dt>goes with</dt><dd lang="de">den Kontoauszug prüfen</dd></div></dl>
+            <div class="lx-ex"><p class="lx-ex__tr" lang="de"><a-say>Auf dem Kontoauszug sehe ich jeden Kaffee, den ich gekauft habe.</a-say></p><p class="lx-ex__ru">My bank statement shows every coffee I bought.</p></div>
+            <div class="lx-ex"><p class="lx-ex__tr" lang="de"><a-say>Bitte heben Sie die Kontoauszüge gut auf.</a-say></p><p class="lx-ex__ru">Please keep your bank statements in a safe place.</p></div>
+            
+          </div>
+          <div class="lx-card__acts" data-ui><button type="button" class="lx-card__flip" aria-expanded="false">Examples</button><button type="button" class="lx-card__know" aria-pressed="false">Got it</button></div>
+        </article>
+        <article class="lx-card" data-passive data-word="der Dauerauftrag" data-g="0" tabindex="0">
+          <div class="lx-card__face">
+            <div class="lx-card__top"><span class="lx-ico"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="m17 2 4 4-4 4" /> <path d="M3 11v-1a4 4 0 0 1 4-4h14" /> <path d="m7 22-4-4 4-4" /> <path d="M21 13v1a4 4 0 0 1-4 4H3" /> </svg></span><div class="lx-card__w"><b class="lx-card__tr" lang="de"><i class="lx-art lx-art--der">der</i> Dauerauftrag</b><span class="lx-card__ru">standing order</span></div><button type="button" class="lx-say" data-say="der Dauerauftrag" aria-label="Listen: der Dauerauftrag" data-ui><span class="lx-say__ico"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M11 4.702a.705.705 0 0 0-1.203-.498L6.413 7.587A1.4 1.4 0 0 1 5.416 8H3a1 1 0 0 0-1 1v6a1 1 0 0 0 1 1h2.416a1.4 1.4 0 0 1 .997.413l3.383 3.384A.705.705 0 0 0 11 19.298z" /> <path d="M16 9a5 5 0 0 1 0 6" /> <path d="M19.364 18.364a9 9 0 0 0 0-12.728" /> </svg></span></button></div>
+            <p class="lx-card__sub" data-ui><span>pl.</span> <b lang="de">die Daueraufträge</b></p>
+            <p class="lx-card__tags" data-ui><span class="lx-card__pos">noun</span><span class="lx-card__pos lx-card__pos--passive">just recognize</span></p>
+          </div>
+          <div class="lx-card__back">
+            
+            <dl class="lx-card__forms" data-ui><div><dt>goes with</dt><dd lang="de">einen Dauerauftrag einrichten</dd></div></dl>
+            <div class="lx-ex"><p class="lx-ex__tr" lang="de"><a-say>Für die Miete habe ich einen Dauerauftrag eingerichtet.</a-say></p><p class="lx-ex__ru">I set up a standing order for the rent.</p></div>
+            <div class="lx-ex"><p class="lx-ex__tr" lang="de"><a-say>Der Dauerauftrag läuft immer am Ersten des Monats.</a-say></p><p class="lx-ex__ru">The standing order goes out on the first of every month.</p></div>
+            <p class="lx-card__note">Dauer is “duration”: you set it up once and it keeps paying.</p>
+          </div>
+          <div class="lx-card__acts" data-ui><button type="button" class="lx-card__flip" aria-expanded="false">Examples</button><button type="button" class="lx-card__know" aria-pressed="false">Got it</button></div>
+        </article>
+      </div>
+      <h3 class="lx-group" data-g="1"><span class="lx-group__ico"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M12 3v18" /> <path d="m19 8 3 8a5 5 0 0 1-6 0zV7" /> <path d="M3 7h1a17 17 0 0 0 8-2 17 17 0 0 0 8 2h1" /> <path d="m5 8 3 8a5 5 0 0 1-6 0zV7" /> <path d="M7 21h10" /> </svg></span><span>In and out</span></h3>
+      <div class="lx-cards" data-g="1">
+        <article class="lx-card" data-word="das Einkommen" data-g="1" tabindex="0">
+          <div class="lx-card__face">
+            <div class="lx-card__top"><span class="lx-ico"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M16 7h6v6" /> <path d="m22 7-8.5 8.5-5-5L2 17" /> </svg></span><div class="lx-card__w"><b class="lx-card__tr" lang="de"><i class="lx-art lx-art--das">das</i> Einkommen</b><span class="lx-card__ru">income</span></div><button type="button" class="lx-say" data-say="das Einkommen" aria-label="Listen: das Einkommen" data-ui><span class="lx-say__ico"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M11 4.702a.705.705 0 0 0-1.203-.498L6.413 7.587A1.4 1.4 0 0 1 5.416 8H3a1 1 0 0 0-1 1v6a1 1 0 0 0 1 1h2.416a1.4 1.4 0 0 1 .997.413l3.383 3.384A.705.705 0 0 0 11 19.298z" /> <path d="M16 9a5 5 0 0 1 0 6" /> <path d="M19.364 18.364a9 9 0 0 0 0-12.728" /> </svg></span></button></div>
+            <p class="lx-card__sub" data-ui><span>pl.</span> <b lang="de">die Einkommen</b></p>
+            <p class="lx-card__tags" data-ui><span class="lx-card__pos">noun</span></p>
+          </div>
+          <div class="lx-card__back">
+            
+            <dl class="lx-card__forms" data-ui><div><dt>goes with</dt><dd lang="de">ein festes Einkommen</dd></div></dl>
+            <div class="lx-ex"><p class="lx-ex__tr" lang="de"><a-say>Mit einem festen Einkommen schläft man ruhiger.</a-say></p><p class="lx-ex__ru">You sleep better with a steady income.</p></div>
+            <div class="lx-ex"><p class="lx-ex__tr" lang="de"><a-say>Luca hat jeden Monat ein anderes Einkommen.</a-say></p><p class="lx-ex__ru">Luca has a different income every month.</p></div>
+            
+          </div>
+          <div class="lx-card__acts" data-ui><button type="button" class="lx-card__flip" aria-expanded="false">Examples</button><button type="button" class="lx-card__know" aria-pressed="false">Got it</button></div>
+        </article>
+        <article class="lx-card" data-word="die Ausgabe" data-g="1" tabindex="0">
+          <div class="lx-card__face">
+            <div class="lx-card__top"><span class="lx-ico"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M16 17h6v-6" /> <path d="m22 17-8.5-8.5-5 5L2 7" /> </svg></span><div class="lx-card__w"><b class="lx-card__tr" lang="de"><i class="lx-art lx-art--die">die</i> Ausgabe</b><span class="lx-card__ru">expense</span></div><button type="button" class="lx-say" data-say="die Ausgabe" aria-label="Listen: die Ausgabe" data-ui><span class="lx-say__ico"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M11 4.702a.705.705 0 0 0-1.203-.498L6.413 7.587A1.4 1.4 0 0 1 5.416 8H3a1 1 0 0 0-1 1v6a1 1 0 0 0 1 1h2.416a1.4 1.4 0 0 1 .997.413l3.383 3.384A.705.705 0 0 0 11 19.298z" /> <path d="M16 9a5 5 0 0 1 0 6" /> <path d="M19.364 18.364a9 9 0 0 0 0-12.728" /> </svg></span></button></div>
+            <p class="lx-card__sub" data-ui><span>pl.</span> <b lang="de">die Ausgaben</b></p>
+            <p class="lx-card__tags" data-ui><span class="lx-card__pos">noun</span></p>
+          </div>
+          <div class="lx-card__back">
+            
+            <dl class="lx-card__forms" data-ui><div><dt>goes with</dt><dd lang="de">hohe Ausgaben, die Ausgaben aufschreiben</dd></div></dl>
+            <div class="lx-ex"><p class="lx-ex__tr" lang="de"><a-say>Ich schreibe jede Ausgabe in ein kleines Heft.</a-say></p><p class="lx-ex__ru">I write every expense down in a little notebook.</p></div>
+            <div class="lx-ex"><p class="lx-ex__tr" lang="de"><a-say>Im Dezember sind unsere Ausgaben am höchsten.</a-say></p><p class="lx-ex__ru">Our expenses are highest in December.</p></div>
+            <p class="lx-card__note">A newspaper has an Ausgabe too: the latest issue, die neue Ausgabe.</p>
+          </div>
+          <div class="lx-card__acts" data-ui><button type="button" class="lx-card__flip" aria-expanded="false">Examples</button><button type="button" class="lx-card__know" aria-pressed="false">Got it</button></div>
+        </article>
+        <article class="lx-card" data-word="die Rechnung" data-g="1" tabindex="0">
+          <div class="lx-card__face">
+            <div class="lx-card__top"><span class="lx-ico"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M13 16H8" /> <path d="M14 8H8" /> <path d="M16 12H8" /> <path d="M4 3a1 1 0 0 1 1-1 1.3 1.3 0 0 1 .7.2l.933.6a1.3 1.3 0 0 0 1.4 0l.934-.6a1.3 1.3 0 0 1 1.4 0l.933.6a1.3 1.3 0 0 0 1.4 0l.933-.6a1.3 1.3 0 0 1 1.4 0l.934.6a1.3 1.3 0 0 0 1.4 0l.933-.6A1.3 1.3 0 0 1 19 2a1 1 0 0 1 1 1v18a1 1 0 0 1-1 1 1.3 1.3 0 0 1-.7-.2l-.933-.6a1.3 1.3 0 0 0-1.4 0l-.934.6a1.3 1.3 0 0 1-1.4 0l-.933-.6a1.3 1.3 0 0 0-1.4 0l-.933.6a1.3 1.3 0 0 1-1.4 0l-.934-.6a1.3 1.3 0 0 0-1.4 0l-.933.6a1.3 1.3 0 0 1-.7.2 1 1 0 0 1-1-1z" /> </svg></span><div class="lx-card__w"><b class="lx-card__tr" lang="de"><i class="lx-art lx-art--die">die</i> Rechnung</b><span class="lx-card__ru">bill, invoice</span></div><button type="button" class="lx-say" data-say="die Rechnung" aria-label="Listen: die Rechnung" data-ui><span class="lx-say__ico"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M11 4.702a.705.705 0 0 0-1.203-.498L6.413 7.587A1.4 1.4 0 0 1 5.416 8H3a1 1 0 0 0-1 1v6a1 1 0 0 0 1 1h2.416a1.4 1.4 0 0 1 .997.413l3.383 3.384A.705.705 0 0 0 11 19.298z" /> <path d="M16 9a5 5 0 0 1 0 6" /> <path d="M19.364 18.364a9 9 0 0 0 0-12.728" /> </svg></span></button></div>
+            <p class="lx-card__sub" data-ui><span>pl.</span> <b lang="de">die Rechnungen</b></p>
+            <p class="lx-card__tags" data-ui><span class="lx-card__pos">noun</span></p>
+          </div>
+          <div class="lx-card__back">
+            
+            <dl class="lx-card__forms" data-ui><div><dt>goes with</dt><dd lang="de">eine Rechnung bezahlen</dd></div></dl>
+            <div class="lx-ex"><p class="lx-ex__tr" lang="de"><a-say>Hast du die Rechnung für den Strom schon bezahlt?</a-say></p><p class="lx-ex__ru">Have you paid the electricity bill yet?</p></div>
+            <div class="lx-ex"><p class="lx-ex__tr" lang="de"><a-say>Auf dieser Rechnung stimmt die Summe nicht.</a-say></p><p class="lx-ex__ru">The total on this bill is wrong.</p></div>
+            
+          </div>
+          <div class="lx-card__acts" data-ui><button type="button" class="lx-card__flip" aria-expanded="false">Examples</button><button type="button" class="lx-card__know" aria-pressed="false">Got it</button></div>
+        </article>
+        <article class="lx-card" data-word="der Betrag" data-g="1" tabindex="0">
+          <div class="lx-card__face">
+            <div class="lx-card__top"><span class="lx-ico"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M18 7V5a1 1 0 0 0-1-1H6.5a.5.5 0 0 0-.4.8l4.5 6a2 2 0 0 1 0 2.4l-4.5 6a.5.5 0 0 0 .4.8H17a1 1 0 0 0 1-1v-2" /> </svg></span><div class="lx-card__w"><b class="lx-card__tr" lang="de"><i class="lx-art lx-art--der">der</i> Betrag</b><span class="lx-card__ru">amount</span></div><button type="button" class="lx-say" data-say="der Betrag" aria-label="Listen: der Betrag" data-ui><span class="lx-say__ico"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M11 4.702a.705.705 0 0 0-1.203-.498L6.413 7.587A1.4 1.4 0 0 1 5.416 8H3a1 1 0 0 0-1 1v6a1 1 0 0 0 1 1h2.416a1.4 1.4 0 0 1 .997.413l3.383 3.384A.705.705 0 0 0 11 19.298z" /> <path d="M16 9a5 5 0 0 1 0 6" /> <path d="M19.364 18.364a9 9 0 0 0 0-12.728" /> </svg></span></button></div>
+            <p class="lx-card__sub" data-ui><span>pl.</span> <b lang="de">die Beträge</b></p>
+            <p class="lx-card__tags" data-ui><span class="lx-card__pos">noun</span></p>
+          </div>
+          <div class="lx-card__back">
+            
+            <dl class="lx-card__forms" data-ui><div><dt>goes with</dt><dd lang="de">ein hoher Betrag, den Betrag überweisen</dd></div></dl>
+            <div class="lx-ex"><p class="lx-ex__tr" lang="de"><a-say>Überweisen Sie bitte den ganzen Betrag bis Freitag.</a-say></p><p class="lx-ex__ru">Please transfer the full amount by Friday.</p></div>
+            <div class="lx-ex"><p class="lx-ex__tr" lang="de"><a-say>Kleine Beträge zahle ich lieber bar.</a-say></p><p class="lx-ex__ru">I prefer to pay small amounts in cash.</p></div>
+            
+          </div>
+          <div class="lx-card__acts" data-ui><button type="button" class="lx-card__flip" aria-expanded="false">Examples</button><button type="button" class="lx-card__know" aria-pressed="false">Got it</button></div>
+        </article>
+        <article class="lx-card" data-word="das Bargeld" data-g="1" tabindex="0">
+          <div class="lx-card__face">
+            <div class="lx-card__top"><span class="lx-ico"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <rect width="20" height="12" x="2" y="6" rx="2" /> <circle cx="12" cy="12" r="2" /> <path d="M6 12h.01M18 12h.01" /> </svg></span><div class="lx-card__w"><b class="lx-card__tr" lang="de"><i class="lx-art lx-art--das">das</i> Bargeld</b><span class="lx-card__ru">cash</span></div><button type="button" class="lx-say" data-say="das Bargeld" aria-label="Listen: das Bargeld" data-ui><span class="lx-say__ico"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M11 4.702a.705.705 0 0 0-1.203-.498L6.413 7.587A1.4 1.4 0 0 1 5.416 8H3a1 1 0 0 0-1 1v6a1 1 0 0 0 1 1h2.416a1.4 1.4 0 0 1 .997.413l3.383 3.384A.705.705 0 0 0 11 19.298z" /> <path d="M16 9a5 5 0 0 1 0 6" /> <path d="M19.364 18.364a9 9 0 0 0 0-12.728" /> </svg></span></button></div>
+            <p class="lx-card__sub" data-ui><span>singular only</span></p>
+            <p class="lx-card__tags" data-ui><span class="lx-card__pos">noun</span></p>
+          </div>
+          <div class="lx-card__back">
+            
+            <dl class="lx-card__forms" data-ui><div><dt>goes with</dt><dd lang="de">kein Bargeld dabeihaben</dd></div></dl>
+            <div class="lx-ex"><p class="lx-ex__tr" lang="de"><a-say>Haben Sie Bargeld? Unser Kartengerät streikt heute.</a-say></p><p class="lx-ex__ru">Do you have cash? Our card reader is on strike today.</p></div>
+            <div class="lx-ex"><p class="lx-ex__tr" lang="de"><a-say>Oma Hilde hat immer Bargeld in der Keksdose.</a-say></p><p class="lx-ex__ru">Oma Hilde always has cash in the cookie tin.</p></div>
+            
+          </div>
+          <div class="lx-card__acts" data-ui><button type="button" class="lx-card__flip" aria-expanded="false">Examples</button><button type="button" class="lx-card__know" aria-pressed="false">Got it</button></div>
+        </article>
+        <article class="lx-card" data-word="die Schulden" data-g="1" tabindex="0">
+          <div class="lx-card__face">
+            <div class="lx-card__top"><span class="lx-ico"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <circle cx="12" cy="12" r="10" /> <path d="M8 12h8" /> </svg></span><div class="lx-card__w"><b class="lx-card__tr" lang="de"><i class="lx-art lx-art--pl">die</i> Schulden</b><span class="lx-card__ru">debts</span></div><button type="button" class="lx-say" data-say="die Schulden" aria-label="Listen: die Schulden" data-ui><span class="lx-say__ico"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M11 4.702a.705.705 0 0 0-1.203-.498L6.413 7.587A1.4 1.4 0 0 1 5.416 8H3a1 1 0 0 0-1 1v6a1 1 0 0 0 1 1h2.416a1.4 1.4 0 0 1 .997.413l3.383 3.384A.705.705 0 0 0 11 19.298z" /> <path d="M16 9a5 5 0 0 1 0 6" /> <path d="M19.364 18.364a9 9 0 0 0 0-12.728" /> </svg></span></button></div>
+            <p class="lx-card__sub" data-ui><span>plural only</span></p>
+            <p class="lx-card__tags" data-ui><span class="lx-card__pos">noun</span></p>
+          </div>
+          <div class="lx-card__back">
+            
+            <dl class="lx-card__forms" data-ui><div><dt>goes with</dt><dd lang="de">Schulden machen, Schulden bei der Bank haben</dd></div></dl>
+            <div class="lx-ex"><p class="lx-ex__tr" lang="de"><a-say>Er will keine Schulden machen, nicht einmal für ein Auto.</a-say></p><p class="lx-ex__ru">He doesn't want to go into debt, not even for a car.</p></div>
+            <div class="lx-ex"><p class="lx-ex__tr" lang="de"><a-say>Nach fünf Jahren hatte sie endlich keine Schulden mehr.</a-say></p><p class="lx-ex__ru">After five years she finally had no debts left.</p></div>
+            <p class="lx-card__note">In the singular die Schuld means “guilt, blame”.</p>
+          </div>
+          <div class="lx-card__acts" data-ui><button type="button" class="lx-card__flip" aria-expanded="false">Examples</button><button type="button" class="lx-card__know" aria-pressed="false">Got it</button></div>
+        </article>
+        <article class="lx-card" data-passive data-word="die Steuer" data-g="1" tabindex="0">
+          <div class="lx-card__face">
+            <div class="lx-card__top"><span class="lx-ico"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M10 18v-7" /> <path d="M11.119 2.205a2 2 0 0 1 1.762 0l7.84 3.846A.5.5 0 0 1 20.5 7h-17a.5.5 0 0 1-.22-.949z" /> <path d="M14 18v-7" /> <path d="M18 18v-7" /> <path d="M3 22h18" /> <path d="M6 18v-7" /> </svg></span><div class="lx-card__w"><b class="lx-card__tr" lang="de"><i class="lx-art lx-art--die">die</i> Steuer</b><span class="lx-card__ru">tax</span></div><button type="button" class="lx-say" data-say="die Steuer" aria-label="Listen: die Steuer" data-ui><span class="lx-say__ico"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M11 4.702a.705.705 0 0 0-1.203-.498L6.413 7.587A1.4 1.4 0 0 1 5.416 8H3a1 1 0 0 0-1 1v6a1 1 0 0 0 1 1h2.416a1.4 1.4 0 0 1 .997.413l3.383 3.384A.705.705 0 0 0 11 19.298z" /> <path d="M16 9a5 5 0 0 1 0 6" /> <path d="M19.364 18.364a9 9 0 0 0 0-12.728" /> </svg></span></button></div>
+            <p class="lx-card__sub" data-ui><span>pl.</span> <b lang="de">die Steuern</b></p>
+            <p class="lx-card__tags" data-ui><span class="lx-card__pos">noun</span><span class="lx-card__pos lx-card__pos--passive">just recognize</span></p>
+          </div>
+          <div class="lx-card__back">
+            
+            <dl class="lx-card__forms" data-ui><div><dt>goes with</dt><dd lang="de">Steuern zahlen, die Steuererklärung</dd></div></dl>
+            <div class="lx-ex"><p class="lx-ex__tr" lang="de"><a-say>Von meinem Gehalt gehen zuerst die Steuern weg.</a-say></p><p class="lx-ex__ru">Taxes are the first thing to go from my salary.</p></div>
+            <div class="lx-ex"><p class="lx-ex__tr" lang="de"><a-say>Auf Bücher zahlt man weniger Steuer als auf Schuhe.</a-say></p><p class="lx-ex__ru">You pay less tax on books than on shoes.</p></div>
+            <p class="lx-card__note">das Steuer is a steering wheel. The article decides whether you pay or drive.</p>
+          </div>
+          <div class="lx-card__acts" data-ui><button type="button" class="lx-card__flip" aria-expanded="false">Examples</button><button type="button" class="lx-card__know" aria-pressed="false">Got it</button></div>
+        </article>
+        <article class="lx-card" data-passive data-word="die Ersparnisse" data-g="1" tabindex="0">
+          <div class="lx-card__face">
+            <div class="lx-card__top"><span class="lx-ico"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M11 17h3v2a1 1 0 0 0 1 1h2a1 1 0 0 0 1-1v-3a3.16 3.16 0 0 0 2-2h1a1 1 0 0 0 1-1v-2a1 1 0 0 0-1-1h-1a5 5 0 0 0-2-4V3a4 4 0 0 0-3.2 1.6l-.3.4H11a6 6 0 0 0-6 6v1a5 5 0 0 0 2 4v3a1 1 0 0 0 1 1h2a1 1 0 0 0 1-1z" /> <path d="M16 10h.01" /> <path d="M2 8v1a2 2 0 0 0 2 2h1" /> </svg></span><div class="lx-card__w"><b class="lx-card__tr" lang="de"><i class="lx-art lx-art--pl">die</i> Ersparnisse</b><span class="lx-card__ru">savings</span></div><button type="button" class="lx-say" data-say="die Ersparnisse" aria-label="Listen: die Ersparnisse" data-ui><span class="lx-say__ico"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M11 4.702a.705.705 0 0 0-1.203-.498L6.413 7.587A1.4 1.4 0 0 1 5.416 8H3a1 1 0 0 0-1 1v6a1 1 0 0 0 1 1h2.416a1.4 1.4 0 0 1 .997.413l3.383 3.384A.705.705 0 0 0 11 19.298z" /> <path d="M16 9a5 5 0 0 1 0 6" /> <path d="M19.364 18.364a9 9 0 0 0 0-12.728" /> </svg></span></button></div>
+            <p class="lx-card__sub" data-ui><span>plural only</span></p>
+            <p class="lx-card__tags" data-ui><span class="lx-card__pos">noun</span><span class="lx-card__pos lx-card__pos--passive">just recognize</span></p>
+          </div>
+          <div class="lx-card__back">
+            
+            <dl class="lx-card__forms" data-ui><div><dt>goes with</dt><dd lang="de">von den Ersparnissen leben</dd></div></dl>
+            <div class="lx-ex"><p class="lx-ex__tr" lang="de"><a-say>Von meinen Ersparnissen habe ich eine Waschmaschine gekauft.</a-say></p><p class="lx-ex__ru">I bought a washing machine with my savings.</p></div>
+            <div class="lx-ex"><p class="lx-ex__tr" lang="de"><a-say>Seine Ersparnisse reichen für zwei Monate.</a-say></p><p class="lx-ex__ru">His savings will last two months.</p></div>
+            
+          </div>
+          <div class="lx-card__acts" data-ui><button type="button" class="lx-card__flip" aria-expanded="false">Examples</button><button type="button" class="lx-card__know" aria-pressed="false">Got it</button></div>
+        </article>
+      </div>
+      <h3 class="lx-group" data-g="2"><span class="lx-group__ico"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M11 15h2a2 2 0 1 0 0-4h-3c-.6 0-1.1.2-1.4.6L3 17" /> <path d="m7 21 1.6-1.4c.3-.4.8-.6 1.4-.6h4c1.1 0 2.1-.4 2.8-1.2l4.6-4.4a2 2 0 0 0-2.75-2.91l-4.2 3.9" /> <path d="m2 16 6 6" /> <circle cx="16" cy="9" r="2.9" /> <circle cx="6" cy="5" r="3" /> </svg></span><span>What you do with money</span></h3>
+      <div class="lx-cards" data-g="2">
+        <article class="lx-card" data-word="sparen" data-g="2" tabindex="0">
+          <div class="lx-card__face">
+            <div class="lx-card__top"><span class="lx-ico"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M11 17h3v2a1 1 0 0 0 1 1h2a1 1 0 0 0 1-1v-3a3.16 3.16 0 0 0 2-2h1a1 1 0 0 0 1-1v-2a1 1 0 0 0-1-1h-1a5 5 0 0 0-2-4V3a4 4 0 0 0-3.2 1.6l-.3.4H11a6 6 0 0 0-6 6v1a5 5 0 0 0 2 4v3a1 1 0 0 0 1 1h2a1 1 0 0 0 1-1z" /> <path d="M16 10h.01" /> <path d="M2 8v1a2 2 0 0 0 2 2h1" /> </svg></span><div class="lx-card__w"><b class="lx-card__tr" lang="de">sparen</b><span class="lx-card__ru">to save</span></div><button type="button" class="lx-say" data-say="sparen" aria-label="Listen: sparen" data-ui><span class="lx-say__ico"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M11 4.702a.705.705 0 0 0-1.203-.498L6.413 7.587A1.4 1.4 0 0 1 5.416 8H3a1 1 0 0 0-1 1v6a1 1 0 0 0 1 1h2.416a1.4 1.4 0 0 1 .997.413l3.383 3.384A.705.705 0 0 0 11 19.298z" /> <path d="M16 9a5 5 0 0 1 0 6" /> <path d="M19.364 18.364a9 9 0 0 0 0-12.728" /> </svg></span></button></div>
+            <p class="lx-card__sub" data-ui><b lang="de">er spart, hat gespart</b></p>
+            <p class="lx-card__tags" data-ui><span class="lx-card__pos">verb</span></p>
+          </div>
+          <div class="lx-card__back">
+            
+            <dl class="lx-card__forms" data-ui><div><dt>er, sie, es</dt><dd lang="de">spart</dd></div><div><dt>Präteritum</dt><dd lang="de">sparte</dd></div><div><dt>Perfekt</dt><dd lang="de">hat gespart</dd></div><div><dt>pattern</dt><dd lang="de">auf ein Fahrrad (Akk.) sparen</dd></div></dl>
+            <div class="lx-ex"><p class="lx-ex__tr" lang="de"><a-say>Lew spart seit Ostern auf ein neues Fahrrad.</a-say></p><p class="lx-ex__ru">Lew has been saving for a new bike since Easter.</p></div>
+            <div class="lx-ex"><p class="lx-ex__tr" lang="de"><a-say>An den Bremsen dürfen wir nicht sparen.</a-say></p><p class="lx-ex__ru">We can't cut corners on the brakes.</p></div>
+            <p class="lx-card__note">sparen auf: to save up for something. sparen an + Dativ: to cut costs on something.</p>
+          </div>
+          <div class="lx-card__acts" data-ui><button type="button" class="lx-card__flip" aria-expanded="false">Examples</button><button type="button" class="lx-card__know" aria-pressed="false">Got it</button></div>
+        </article>
+        <article class="lx-card" data-word="ausgeben" data-g="2" tabindex="0">
+          <div class="lx-card__face">
+            <div class="lx-card__top"><span class="lx-ico"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M16 10a4 4 0 0 1-8 0" /> <path d="M3.103 6.034h17.794" /> <path d="M3.4 5.467a2 2 0 0 0-.4 1.2V20a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6.667a2 2 0 0 0-.4-1.2l-2-2.667A2 2 0 0 0 17 2H7a2 2 0 0 0-1.6.8z" /> </svg></span><div class="lx-card__w"><b class="lx-card__tr" lang="de">ausgeben</b><span class="lx-card__ru">to spend</span></div><button type="button" class="lx-say" data-say="ausgeben" aria-label="Listen: ausgeben" data-ui><span class="lx-say__ico"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M11 4.702a.705.705 0 0 0-1.203-.498L6.413 7.587A1.4 1.4 0 0 1 5.416 8H3a1 1 0 0 0-1 1v6a1 1 0 0 0 1 1h2.416a1.4 1.4 0 0 1 .997.413l3.383 3.384A.705.705 0 0 0 11 19.298z" /> <path d="M16 9a5 5 0 0 1 0 6" /> <path d="M19.364 18.364a9 9 0 0 0 0-12.728" /> </svg></span></button></div>
+            <p class="lx-card__sub" data-ui><b lang="de">er gibt aus, hat ausgegeben</b></p>
+            <p class="lx-card__tags" data-ui><span class="lx-card__pos">verb</span></p>
+          </div>
+          <div class="lx-card__back">
+            
+            <dl class="lx-card__forms" data-ui><div><dt>er, sie, es</dt><dd lang="de">gibt aus</dd></div><div><dt>Präteritum</dt><dd lang="de">gab aus</dd></div><div><dt>Perfekt</dt><dd lang="de">hat ausgegeben</dd></div><div><dt>pattern</dt><dd lang="de">Geld für etwas (Akk.) ausgeben</dd></div></dl>
+            <div class="lx-ex"><p class="lx-ex__tr" lang="de"><a-say>Wofür gibst du am liebsten Geld aus?</a-say></p><p class="lx-ex__ru">What do you most like to spend money on?</p></div>
+            <div class="lx-ex"><p class="lx-ex__tr" lang="de"><a-say>Wir haben im Urlaub zu viel ausgegeben.</a-say></p><p class="lx-ex__ru">We spent too much on vacation.</p></div>
+            <p class="lx-card__note">“Ich gebe einen aus” means “the drinks are on me”.</p>
+          </div>
+          <div class="lx-card__acts" data-ui><button type="button" class="lx-card__flip" aria-expanded="false">Examples</button><button type="button" class="lx-card__know" aria-pressed="false">Got it</button></div>
+        </article>
+        <article class="lx-card" data-word="überweisen" data-g="2" tabindex="0">
+          <div class="lx-card__face">
+            <div class="lx-card__top"><span class="lx-ico"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M14.536 21.686a.5.5 0 0 0 .937-.024l6.5-19a.496.496 0 0 0-.635-.635l-19 6.5a.5.5 0 0 0-.024.937l7.93 3.18a2 2 0 0 1 1.112 1.11z" /> <path d="m21.854 2.147-10.94 10.939" /> </svg></span><div class="lx-card__w"><b class="lx-card__tr" lang="de">überweisen</b><span class="lx-card__ru">to transfer</span></div><button type="button" class="lx-say" data-say="überweisen" aria-label="Listen: überweisen" data-ui><span class="lx-say__ico"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M11 4.702a.705.705 0 0 0-1.203-.498L6.413 7.587A1.4 1.4 0 0 1 5.416 8H3a1 1 0 0 0-1 1v6a1 1 0 0 0 1 1h2.416a1.4 1.4 0 0 1 .997.413l3.383 3.384A.705.705 0 0 0 11 19.298z" /> <path d="M16 9a5 5 0 0 1 0 6" /> <path d="M19.364 18.364a9 9 0 0 0 0-12.728" /> </svg></span></button></div>
+            <p class="lx-card__sub" data-ui><b lang="de">er überweist, hat überwiesen</b></p>
+            <p class="lx-card__tags" data-ui><span class="lx-card__pos">verb</span></p>
+          </div>
+          <div class="lx-card__back">
+            
+            <dl class="lx-card__forms" data-ui><div><dt>er, sie, es</dt><dd lang="de">überweist</dd></div><div><dt>Präteritum</dt><dd lang="de">überwies</dd></div><div><dt>Perfekt</dt><dd lang="de">hat überwiesen</dd></div><div><dt>pattern</dt><dd lang="de">jmdm. (Dat.) Geld (Akk.) überweisen</dd></div></dl>
+            <div class="lx-ex"><p class="lx-ex__tr" lang="de"><a-say>Ich überweise dir das Geld noch heute.</a-say></p><p class="lx-ex__ru">I'll transfer the money to you today.</p></div>
+            <div class="lx-ex"><p class="lx-ex__tr" lang="de"><a-say>Hast du die Miete schon überwiesen?</a-say></p><p class="lx-ex__ru">Have you transferred the rent yet?</p></div>
+            
+          </div>
+          <div class="lx-card__acts" data-ui><button type="button" class="lx-card__flip" aria-expanded="false">Examples</button><button type="button" class="lx-card__know" aria-pressed="false">Got it</button></div>
+        </article>
+        <article class="lx-card" data-word="abheben" data-g="2" tabindex="0">
+          <div class="lx-card__face">
+            <div class="lx-card__top"><span class="lx-ico"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <rect width="20" height="12" x="2" y="6" rx="2" /> <circle cx="12" cy="12" r="2" /> <path d="M6 12h.01M18 12h.01" /> </svg></span><div class="lx-card__w"><b class="lx-card__tr" lang="de">abheben</b><span class="lx-card__ru">to withdraw</span></div><button type="button" class="lx-say" data-say="abheben" aria-label="Listen: abheben" data-ui><span class="lx-say__ico"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M11 4.702a.705.705 0 0 0-1.203-.498L6.413 7.587A1.4 1.4 0 0 1 5.416 8H3a1 1 0 0 0-1 1v6a1 1 0 0 0 1 1h2.416a1.4 1.4 0 0 1 .997.413l3.383 3.384A.705.705 0 0 0 11 19.298z" /> <path d="M16 9a5 5 0 0 1 0 6" /> <path d="M19.364 18.364a9 9 0 0 0 0-12.728" /> </svg></span></button></div>
+            <p class="lx-card__sub" data-ui><b lang="de">er hebt ab, hat abgehoben</b></p>
+            <p class="lx-card__tags" data-ui><span class="lx-card__pos">verb</span></p>
+          </div>
+          <div class="lx-card__back">
+            
+            <dl class="lx-card__forms" data-ui><div><dt>er, sie, es</dt><dd lang="de">hebt ab</dd></div><div><dt>Präteritum</dt><dd lang="de">hob ab</dd></div><div><dt>Perfekt</dt><dd lang="de">hat abgehoben</dd></div><div><dt>pattern</dt><dd lang="de">Geld vom Konto (Dat.) abheben</dd></div></dl>
+            <div class="lx-ex"><p class="lx-ex__tr" lang="de"><a-say>Ich muss noch schnell Geld abheben.</a-say></p><p class="lx-ex__ru">I just need to withdraw some cash.</p></div>
+            <div class="lx-ex"><p class="lx-ex__tr" lang="de"><a-say>Er hat gestern dreihundert Euro abgehoben.</a-say></p><p class="lx-ex__ru">He withdrew three hundred euros yesterday.</p></div>
+            <p class="lx-card__note">A plane hebt ab too: it takes off.</p>
+          </div>
+          <div class="lx-card__acts" data-ui><button type="button" class="lx-card__flip" aria-expanded="false">Examples</button><button type="button" class="lx-card__know" aria-pressed="false">Got it</button></div>
+        </article>
+        <article class="lx-card" data-word="leihen" data-g="2" tabindex="0">
+          <div class="lx-card__face">
+            <div class="lx-card__top"><span class="lx-ico"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="m11 17 2 2a1 1 0 1 0 3-3" /> <path d="m14 14 2.5 2.5a1 1 0 1 0 3-3l-3.88-3.88a3 3 0 0 0-4.24 0l-.88.88a1 1 0 1 1-3-3l2.81-2.81a5.79 5.79 0 0 1 7.06-.87l.47.28a2 2 0 0 0 1.42.25L21 4" /> <path d="m21 3 1 11h-2" /> <path d="M3 3 2 14l6.5 6.5a1 1 0 1 0 3-3" /> <path d="M3 4h8" /> </svg></span><div class="lx-card__w"><b class="lx-card__tr" lang="de">leihen</b><span class="lx-card__ru">to lend; with sich: to borrow</span></div><button type="button" class="lx-say" data-say="leihen" aria-label="Listen: leihen" data-ui><span class="lx-say__ico"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M11 4.702a.705.705 0 0 0-1.203-.498L6.413 7.587A1.4 1.4 0 0 1 5.416 8H3a1 1 0 0 0-1 1v6a1 1 0 0 0 1 1h2.416a1.4 1.4 0 0 1 .997.413l3.383 3.384A.705.705 0 0 0 11 19.298z" /> <path d="M16 9a5 5 0 0 1 0 6" /> <path d="M19.364 18.364a9 9 0 0 0 0-12.728" /> </svg></span></button></div>
+            <p class="lx-card__sub" data-ui><b lang="de">er leiht, hat geliehen</b></p>
+            <p class="lx-card__tags" data-ui><span class="lx-card__pos">verb</span></p>
+          </div>
+          <div class="lx-card__back">
+            
+            <dl class="lx-card__forms" data-ui><div><dt>er, sie, es</dt><dd lang="de">leiht</dd></div><div><dt>Präteritum</dt><dd lang="de">lieh</dd></div><div><dt>Perfekt</dt><dd lang="de">hat geliehen</dd></div><div><dt>pattern</dt><dd lang="de">jmdm. (Dat.) etw. leihen; sich (Dat.) etw. leihen</dd></div></dl>
+            <div class="lx-ex"><p class="lx-ex__tr" lang="de"><a-say>Kannst du mir bis Montag zehn Euro leihen?</a-say></p><p class="lx-ex__ru">Can you lend me ten euros until Monday?</p></div>
+            <div class="lx-ex"><p class="lx-ex__tr" lang="de"><a-say>Das Zelt habe ich mir von Paulina geliehen.</a-say></p><p class="lx-ex__ru">I borrowed the tent from Paulina.</p></div>
+            <p class="lx-card__note">Look at the Dativ: ich leihe dir is “I lend you”, ich leihe mir is “I borrow”.</p>
+          </div>
+          <div class="lx-card__acts" data-ui><button type="button" class="lx-card__flip" aria-expanded="false">Examples</button><button type="button" class="lx-card__know" aria-pressed="false">Got it</button></div>
+        </article>
+        <article class="lx-card" data-word="schulden" data-g="2" tabindex="0">
+          <div class="lx-card__face">
+            <div class="lx-card__top"><span class="lx-ico"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M13.4 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-7.4" /> <path d="M2 6h4" /> <path d="M2 10h4" /> <path d="M2 14h4" /> <path d="M2 18h4" /> <path d="M21.378 5.626a1 1 0 1 0-3.004-3.004l-5.01 5.012a2 2 0 0 0-.506.854l-.837 2.87a.5.5 0 0 0 .62.62l2.87-.837a2 2 0 0 0 .854-.506z" /> </svg></span><div class="lx-card__w"><b class="lx-card__tr" lang="de">schulden</b><span class="lx-card__ru">to owe</span></div><button type="button" class="lx-say" data-say="schulden" aria-label="Listen: schulden" data-ui><span class="lx-say__ico"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M11 4.702a.705.705 0 0 0-1.203-.498L6.413 7.587A1.4 1.4 0 0 1 5.416 8H3a1 1 0 0 0-1 1v6a1 1 0 0 0 1 1h2.416a1.4 1.4 0 0 1 .997.413l3.383 3.384A.705.705 0 0 0 11 19.298z" /> <path d="M16 9a5 5 0 0 1 0 6" /> <path d="M19.364 18.364a9 9 0 0 0 0-12.728" /> </svg></span></button></div>
+            <p class="lx-card__sub" data-ui><b lang="de">er schuldet, hat geschuldet</b></p>
+            <p class="lx-card__tags" data-ui><span class="lx-card__pos">verb</span></p>
+          </div>
+          <div class="lx-card__back">
+            
+            <dl class="lx-card__forms" data-ui><div><dt>er, sie, es</dt><dd lang="de">schuldet</dd></div><div><dt>Präteritum</dt><dd lang="de">schuldete</dd></div><div><dt>Perfekt</dt><dd lang="de">hat geschuldet</dd></div><div><dt>pattern</dt><dd lang="de">jmdm. (Dat.) Geld (Akk.) schulden</dd></div></dl>
+            <div class="lx-ex"><p class="lx-ex__tr" lang="de"><a-say>Du schuldest mir noch fünfzehn Euro.</a-say></p><p class="lx-ex__ru">You still owe me fifteen euros.</p></div>
+            <div class="lx-ex"><p class="lx-ex__tr" lang="de"><a-say>Was schulde ich Ihnen für die Reparatur?</a-say></p><p class="lx-ex__ru">What do I owe you for the repair?</p></div>
+            
+          </div>
+          <div class="lx-card__acts" data-ui><button type="button" class="lx-card__flip" aria-expanded="false">Examples</button><button type="button" class="lx-card__know" aria-pressed="false">Got it</button></div>
+        </article>
+        <article class="lx-card" data-word="sich leisten" data-g="2" tabindex="0">
+          <div class="lx-card__face">
+            <div class="lx-card__top"><span class="lx-ico"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M12 7v14" /> <path d="M20 11v8a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2v-8" /> <path d="M7.5 7a1 1 0 0 1 0-5A4.8 8 0 0 1 12 7a4.8 8 0 0 1 4.5-5 1 1 0 0 1 0 5" /> <rect x="3" y="7" width="18" height="4" rx="1" /> </svg></span><div class="lx-card__w"><b class="lx-card__tr" lang="de">sich leisten</b><span class="lx-card__ru">to afford</span></div><button type="button" class="lx-say" data-say="sich leisten" aria-label="Listen: sich leisten" data-ui><span class="lx-say__ico"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M11 4.702a.705.705 0 0 0-1.203-.498L6.413 7.587A1.4 1.4 0 0 1 5.416 8H3a1 1 0 0 0-1 1v6a1 1 0 0 0 1 1h2.416a1.4 1.4 0 0 1 .997.413l3.383 3.384A.705.705 0 0 0 11 19.298z" /> <path d="M16 9a5 5 0 0 1 0 6" /> <path d="M19.364 18.364a9 9 0 0 0 0-12.728" /> </svg></span></button></div>
+            <p class="lx-card__sub" data-ui><b lang="de">er leistet sich, hat sich geleistet</b></p>
+            <p class="lx-card__tags" data-ui><span class="lx-card__pos">verb</span></p>
+          </div>
+          <div class="lx-card__back">
+            
+            <dl class="lx-card__forms" data-ui><div><dt>er, sie, es</dt><dd lang="de">leistet sich</dd></div><div><dt>Präteritum</dt><dd lang="de">leistete sich</dd></div><div><dt>Perfekt</dt><dd lang="de">hat sich geleistet</dd></div><div><dt>pattern</dt><dd lang="de">sich (Dat.) etw. (Akk.) leisten</dd></div></dl>
+            <div class="lx-ex"><p class="lx-ex__tr" lang="de"><a-say>Ein neues Auto können wir uns nicht leisten.</a-say></p><p class="lx-ex__ru">We can't afford a new car.</p></div>
+            <div class="lx-ex"><p class="lx-ex__tr" lang="de"><a-say>Zum Geburtstag leiste ich mir ein Wochenende am Meer.</a-say></p><p class="lx-ex__ru">For my birthday I'm treating myself to a weekend by the sea.</p></div>
+            
+          </div>
+          <div class="lx-card__acts" data-ui><button type="button" class="lx-card__flip" aria-expanded="false">Examples</button><button type="button" class="lx-card__know" aria-pressed="false">Got it</button></div>
+        </article>
+      </div>
+      <h3 class="lx-group" data-g="3"><span class="lx-group__ico"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <circle cx="12" cy="8" r="5" /> <path d="M20 21a8 8 0 0 0-16 0" /> </svg></span><span>What you're like with money</span></h3>
+      <div class="lx-cards" data-g="3">
+        <article class="lx-card" data-word="sparsam" data-g="3" tabindex="0">
+          <div class="lx-card__face">
+            <div class="lx-card__top"><span class="lx-ico"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M11 17h3v2a1 1 0 0 0 1 1h2a1 1 0 0 0 1-1v-3a3.16 3.16 0 0 0 2-2h1a1 1 0 0 0 1-1v-2a1 1 0 0 0-1-1h-1a5 5 0 0 0-2-4V3a4 4 0 0 0-3.2 1.6l-.3.4H11a6 6 0 0 0-6 6v1a5 5 0 0 0 2 4v3a1 1 0 0 0 1 1h2a1 1 0 0 0 1-1z" /> <path d="M16 10h.01" /> <path d="M2 8v1a2 2 0 0 0 2 2h1" /> </svg></span><div class="lx-card__w"><b class="lx-card__tr" lang="de">sparsam</b><span class="lx-card__ru">thrifty</span></div><button type="button" class="lx-say" data-say="sparsam" aria-label="Listen: sparsam" data-ui><span class="lx-say__ico"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M11 4.702a.705.705 0 0 0-1.203-.498L6.413 7.587A1.4 1.4 0 0 1 5.416 8H3a1 1 0 0 0-1 1v6a1 1 0 0 0 1 1h2.416a1.4 1.4 0 0 1 .997.413l3.383 3.384A.705.705 0 0 0 11 19.298z" /> <path d="M16 9a5 5 0 0 1 0 6" /> <path d="M19.364 18.364a9 9 0 0 0 0-12.728" /> </svg></span></button></div>
+            <p class="lx-card__sub" data-ui><b lang="de">sparsamer, am sparsamsten</b></p>
+            <p class="lx-card__tags" data-ui><span class="lx-card__pos">adj.</span></p>
+          </div>
+          <div class="lx-card__back">
+            
+            <dl class="lx-card__forms" data-ui><div><dt>comparative</dt><dd lang="de">sparsamer</dd></div><div><dt>superlative</dt><dd lang="de">am sparsamsten</dd></div><div><dt>goes with</dt><dd lang="de">sparsam leben</dd></div></dl>
+            <div class="lx-ex"><p class="lx-ex__tr" lang="de"><a-say>Meine Mutter ist sparsam, aber an Obst spart sie nie.</a-say></p><p class="lx-ex__ru">My mother is thrifty, but she never saves on fruit.</p></div>
+            <div class="lx-ex"><p class="lx-ex__tr" lang="de"><a-say>Der neue Kühlschrank ist sehr sparsam.</a-say></p><p class="lx-ex__ru">The new fridge uses very little power.</p></div>
+            
+          </div>
+          <div class="lx-card__acts" data-ui><button type="button" class="lx-card__flip" aria-expanded="false">Examples</button><button type="button" class="lx-card__know" aria-pressed="false">Got it</button></div>
+        </article>
+        <article class="lx-card" data-word="geizig" data-g="3" tabindex="0">
+          <div class="lx-card__face">
+            <div class="lx-card__top"><span class="lx-ico"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <rect width="18" height="11" x="3" y="11" rx="2" ry="2" /> <path d="M7 11V7a5 5 0 0 1 10 0v4" /> </svg></span><div class="lx-card__w"><b class="lx-card__tr" lang="de">geizig</b><span class="lx-card__ru">stingy</span></div><button type="button" class="lx-say" data-say="geizig" aria-label="Listen: geizig" data-ui><span class="lx-say__ico"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M11 4.702a.705.705 0 0 0-1.203-.498L6.413 7.587A1.4 1.4 0 0 1 5.416 8H3a1 1 0 0 0-1 1v6a1 1 0 0 0 1 1h2.416a1.4 1.4 0 0 1 .997.413l3.383 3.384A.705.705 0 0 0 11 19.298z" /> <path d="M16 9a5 5 0 0 1 0 6" /> <path d="M19.364 18.364a9 9 0 0 0 0-12.728" /> </svg></span></button></div>
+            <p class="lx-card__sub" data-ui><b lang="de">geiziger, am geizigsten</b></p>
+            <p class="lx-card__tags" data-ui><span class="lx-card__pos">adj.</span></p>
+          </div>
+          <div class="lx-card__back">
+            
+            <dl class="lx-card__forms" data-ui><div><dt>comparative</dt><dd lang="de">geiziger</dd></div><div><dt>superlative</dt><dd lang="de">am geizigsten</dd></div><div><dt>goes with</dt><dd lang="de">ein geiziger Chef</dd></div></dl>
+            <div class="lx-ex"><p class="lx-ex__tr" lang="de"><a-say>Der alte Chef war so geizig, dass er das Licht ausgemacht hat.</a-say></p><p class="lx-ex__ru">The old boss was so stingy that he turned off the lights.</p></div>
+            <div class="lx-ex"><p class="lx-ex__tr" lang="de"><a-say>Sei nicht so geizig, es ist doch nur ein Eis!</a-say></p><p class="lx-ex__ru">Don't be so stingy, it's just an ice cream!</p></div>
+            <p class="lx-card__note">sparsam is praise, geizig is a reproach.</p>
+          </div>
+          <div class="lx-card__acts" data-ui><button type="button" class="lx-card__flip" aria-expanded="false">Examples</button><button type="button" class="lx-card__know" aria-pressed="false">Got it</button></div>
+        </article>
+        <article class="lx-card" data-word="großzügig" data-g="3" tabindex="0">
+          <div class="lx-card__face">
+            <div class="lx-card__top"><span class="lx-ico"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M19.414 14.414C21 12.828 22 11.5 22 9.5a5.5 5.5 0 0 0-9.591-3.676.6.6 0 0 1-.818.001A5.5 5.5 0 0 0 2 9.5c0 2.3 1.5 4 3 5.5l5.535 5.362a2 2 0 0 0 2.879.052 2.12 2.12 0 0 0-.004-3 2.124 2.124 0 1 0 3-3 2.124 2.124 0 0 0 3.004 0 2 2 0 0 0 0-2.828l-1.881-1.882a2.41 2.41 0 0 0-3.409 0l-1.71 1.71a2 2 0 0 1-2.828 0 2 2 0 0 1 0-2.828l2.823-2.762" /> </svg></span><div class="lx-card__w"><b class="lx-card__tr" lang="de">großzügig</b><span class="lx-card__ru">generous</span></div><button type="button" class="lx-say" data-say="großzügig" aria-label="Listen: großzügig" data-ui><span class="lx-say__ico"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M11 4.702a.705.705 0 0 0-1.203-.498L6.413 7.587A1.4 1.4 0 0 1 5.416 8H3a1 1 0 0 0-1 1v6a1 1 0 0 0 1 1h2.416a1.4 1.4 0 0 1 .997.413l3.383 3.384A.705.705 0 0 0 11 19.298z" /> <path d="M16 9a5 5 0 0 1 0 6" /> <path d="M19.364 18.364a9 9 0 0 0 0-12.728" /> </svg></span></button></div>
+            <p class="lx-card__sub" data-ui><b lang="de">großzügiger, am großzügigsten</b></p>
+            <p class="lx-card__tags" data-ui><span class="lx-card__pos">adj.</span></p>
+          </div>
+          <div class="lx-card__back">
+            
+            <dl class="lx-card__forms" data-ui><div><dt>comparative</dt><dd lang="de">großzügiger</dd></div><div><dt>superlative</dt><dd lang="de">am großzügigsten</dd></div><div><dt>goes with</dt><dd lang="de">großzügig sein, ein großzügiges Trinkgeld</dd></div></dl>
+            <div class="lx-ex"><p class="lx-ex__tr" lang="de"><a-say>Das ist wirklich großzügig von dir, danke!</a-say></p><p class="lx-ex__ru">That's really generous of you, thank you!</p></div>
+            <div class="lx-ex"><p class="lx-ex__tr" lang="de"><a-say>Mit Komplimenten ist Katrin nicht sehr großzügig.</a-say></p><p class="lx-ex__ru">Katrin isn't very generous with compliments.</p></div>
+            
+          </div>
+          <div class="lx-card__acts" data-ui><button type="button" class="lx-card__flip" aria-expanded="false">Examples</button><button type="button" class="lx-card__know" aria-pressed="false">Got it</button></div>
+        </article>
+        <article class="lx-card" data-word="pleite sein" data-g="3" tabindex="0">
+          <div class="lx-card__face">
+            <div class="lx-card__top"><span class="lx-ico"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="m2 2 20 20" /> <path d="M8.35 2.69A10 10 0 0 1 21.3 15.65" /> <path d="M19.08 19.08A10 10 0 1 1 4.92 4.92" /> </svg></span><div class="lx-card__w"><b class="lx-card__tr" lang="de">pleite sein</b><span class="lx-card__ru">to be broke</span></div><button type="button" class="lx-say" data-say="pleite sein" aria-label="Listen: pleite sein" data-ui><span class="lx-say__ico"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M11 4.702a.705.705 0 0 0-1.203-.498L6.413 7.587A1.4 1.4 0 0 1 5.416 8H3a1 1 0 0 0-1 1v6a1 1 0 0 0 1 1h2.416a1.4 1.4 0 0 1 .997.413l3.383 3.384A.705.705 0 0 0 11 19.298z" /> <path d="M16 9a5 5 0 0 1 0 6" /> <path d="M19.364 18.364a9 9 0 0 0 0-12.728" /> </svg></span></button></div>
+            
+            <p class="lx-card__tags" data-ui><span class="lx-card__pos">phrase</span></p>
+          </div>
+          <div class="lx-card__back">
+            
+            
+            <div class="lx-ex"><p class="lx-ex__tr" lang="de"><a-say>Am Zwanzigsten bin ich meistens schon pleite.</a-say></p><p class="lx-ex__ru">By the twentieth I'm usually broke.</p></div>
+            <div class="lx-ex"><p class="lx-ex__tr" lang="de"><a-say>Die Firma war nach einem Jahr pleite.</a-say></p><p class="lx-ex__ru">The company was bankrupt after a year.</p></div>
+            
+          </div>
+          <div class="lx-card__acts" data-ui><button type="button" class="lx-card__flip" aria-expanded="false">Examples</button><button type="button" class="lx-card__know" aria-pressed="false">Got it</button></div>
+        </article>
+        <article class="lx-card" data-word="Geld zur Seite legen" data-g="3" tabindex="0">
+          <div class="lx-card__face">
+            <div class="lx-card__top"><span class="lx-ico"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <rect width="20" height="5" x="2" y="3" rx="1" /> <path d="M4 8v11a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8" /> <path d="M10 12h4" /> </svg></span><div class="lx-card__w"><b class="lx-card__tr" lang="de">Geld zur Seite legen</b><span class="lx-card__ru">to put money aside</span></div><button type="button" class="lx-say" data-say="Geld zur Seite legen" aria-label="Listen: Geld zur Seite legen" data-ui><span class="lx-say__ico"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M11 4.702a.705.705 0 0 0-1.203-.498L6.413 7.587A1.4 1.4 0 0 1 5.416 8H3a1 1 0 0 0-1 1v6a1 1 0 0 0 1 1h2.416a1.4 1.4 0 0 1 .997.413l3.383 3.384A.705.705 0 0 0 11 19.298z" /> <path d="M16 9a5 5 0 0 1 0 6" /> <path d="M19.364 18.364a9 9 0 0 0 0-12.728" /> </svg></span></button></div>
+            
+            <p class="lx-card__tags" data-ui><span class="lx-card__pos">phrase</span></p>
+          </div>
+          <div class="lx-card__back">
+            
+            
+            <div class="lx-ex"><p class="lx-ex__tr" lang="de"><a-say>Jeden Monat lege ich fünfzig Euro zur Seite.</a-say></p><p class="lx-ex__ru">I put fifty euros aside every month.</p></div>
+            <div class="lx-ex"><p class="lx-ex__tr" lang="de"><a-say>Für den Zahnarzt sollte man etwas Geld zur Seite legen.</a-say></p><p class="lx-ex__ru">You should put some money aside for the dentist.</p></div>
+            
+          </div>
+          <div class="lx-card__acts" data-ui><button type="button" class="lx-card__flip" aria-expanded="false">Examples</button><button type="button" class="lx-card__know" aria-pressed="false">Got it</button></div>
+        </article>
+      </div>
+      <div class="lx-foot" data-ui><button type="button" class="lx-btn lx-foot__next" data-tab-go="geschichte">Next: story</button></div>
+  </section>
 
-<section id="t"><div class="sh"><span class="n">4</span><h2>Lesetext</h2><span class="ln"></span></div><p class="ssub">Being smart with money: a B2–C1 text + translation</p>
-<div class="read"><h3>Der kluge Umgang mit Geld</h3>
-<p>Der bewusste <b>Umgang</b> mit <b>Geld</b> will gelernt sein. Wer den Überblick über seine <b>Finanzen</b> behalten möchte, sollte ein <b>Budget</b> aufstellen und seine <b>Einnahmen</b> und <b>Ausgaben</b> regelmäßig vergleichen. Ein Teil des <b>Einkommens</b> sollte idealerweise auf ein <b>Sparkonto</b> fließen, denn ein finanzielles Polster gibt Sicherheit. Wegen der steigenden <b>Inflation</b> verliert das Geld jedoch an Wert, weshalb viele nach <b>Anlagemöglichkeiten</b> suchen. Trotz des Risikos investieren manche in <b>Aktien</b> oder <b>Fonds</b>, in der Hoffnung auf eine bessere <b>Rendite</b> als bei den niedrigen <b>Zinsen</b> der Bank. Beim Bezahlen setzt sich das <b>bargeldlose</b> Zahlen immer stärker durch: Viele nutzen <b>Kreditkarte</b> oder Smartphone statt <b>Bargeld</b>. Wichtig ist, nicht über die eigenen <b>Verhältnisse</b> zu leben und sich nicht leichtfertig zu <b>verschulden</b>. Denn wer seine Ausgaben im Griff hat, lebt am Ende deutlich entspannter.</p>
-<button class="tgl" onclick="this.nextElementSibling.style.display='block';this.style.display='none'">Translation ↓</button>
-<div class="ru" style="display:none"><b>Handling</b> <b>money</b> consciously is something you have to learn. If you want to keep track of your <b>finances</b>, you should set up a <b>budget</b> and regularly compare your <b>income</b> and <b>expenses</b>. Ideally, part of your <b>earnings</b> should go into a <b>savings account</b>, because a financial cushion gives you security. But rising <b>inflation</b> means money loses value, which is why many people look for <b>ways to invest</b>. Despite the risk, some put their money into <b>stocks</b> or <b>funds</b>, hoping for a better <b>return</b> than the bank's low <b>interest</b>. When it comes to paying, <b>cashless</b> is winning: many people use a <b>credit card</b> or a smartphone instead of <b>cash</b>. The important thing is not to live beyond your <b>means</b> and not to slip carelessly into <b>debt</b>. Because if you have your spending under control, you live a lot more relaxed in the end.</div>
-</div></section>
+  <section data-section="geschichte" data-words="204" id="p-geschichte" class="lx-panel" role="tabpanel" aria-labelledby="t-geschichte">
+      <div class="lx-ph">
+        <h2>One what?</h2>
+        <p class="lx-kicker"><span class="lx-kicker__ico"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M15 12h-5" /> <path d="M15 8h-5" /> <path d="M19 17V5a2 2 0 0 0-2-2H4" /> <path d="M8 21h12a2 2 0 0 0 2-2v-1a1 1 0 0 0-1-1H11a1 1 0 0 0-1 1v1a2 2 0 1 1-4 0V5a2 2 0 1 0-4 0v2a1 1 0 0 0 1 1h3" /> </svg></span><span lang="de">Geschichte</span></p>
+        <p class="lx-hint">Tap the German words: you hear them and see the translation.</p>
+        <div class="lx-found" data-ui><span class="lx-found__bar"><i></i></span><span>Opened <b data-found>0</b> of <b>19</b></span></div>
+      </div>
+      <div class="lx-story">
+        <p>For eight hours a day I count other people's money, so at home I count my own, out of habit. I have a notebook: <span role="button" tabindex="0" class="lx-tw" lang="de" data-say="das Einkommen" data-ru="income">das Einkommen</span> on the left, <span role="button" tabindex="0" class="lx-tw" lang="de" data-say="die Ausgaben" data-ru="expenses">die Ausgaben</span> on the right. In November all the <span role="button" tabindex="0" class="lx-tw" lang="de" data-say="Rechnungen" data-ru="bills">Rechnungen</span> came at once: <span role="button" tabindex="0" class="lx-tw" lang="de" data-say="die Miete" data-ru="rent">die Miete</span>, electricity and boots for Lew. In the “café” line I wrote zero. “Mom, you're <span role="button" tabindex="0" class="lx-tw" lang="de" data-say="sparsam" data-ru="thrifty">sparsam</span>”, said Lew. At least he didn't say <span role="button" tabindex="0" class="lx-tw" lang="de" data-say="geizig" data-ru="stingy">geizig</span>.</p>
+        <p>On Friday the workshop sold its hundredth bike. Ferhat clapped his hands: “Heute gebe ich einen aus!” I knew the verb <span role="button" tabindex="0" class="lx-tw" lang="de" data-say="ausgeben" data-ru="to spend">ausgeben</span> very well, it lives in my right-hand column. Einen is “one”. He is spending one today. One what? <span role="button" tabindex="0" class="lx-tw" lang="de" data-say="Einen Euro" data-ru="one euro">Einen Euro</span>? <span role="button" tabindex="0" class="lx-tw" lang="de" data-say="Einen Schein" data-ru="one bill">Einen Schein</span>? To be on the safe side I got <span role="button" tabindex="0" class="lx-tw" lang="de" data-say="das Bargeld" data-ru="cash">das Bargeld</span> from the ATM.</p>
+        <p>In the pub the waiter brought everyone a narrow glass of Kölsch, then another. I drank apple spritzer and added up <span role="button" tabindex="0" class="lx-tw" lang="de" data-say="den Betrag" data-ru="the amount">den Betrag</span> in my head. When Katrin reached for her jacket, I couldn't hold back: “Ferhat, you promised to spend one. One what? And I need <span role="button" tabindex="0" class="lx-tw" lang="de" data-say="der Beleg" data-ru="the receipt for the books">der Beleg</span>.” The table went quiet. Even the waiter stopped.</p>
+        <p>“<span role="button" tabindex="0" class="lx-tw" lang="de" data-say="Einen ausgeben" data-ru="to buy a round">Einen ausgeben</span>!” laughed Ferhat. “That's when everyone drinks and I pay.” It turned out he had already paid, <span role="button" tabindex="0" class="lx-tw" lang="de" data-say="bar" data-ru="in cash">bar</span> and <span role="button" tabindex="0" class="lx-tw" lang="de" data-say="mit Trinkgeld" data-ru="with a tip">mit Trinkgeld</span>. <span role="button" tabindex="0" class="lx-tw" lang="de" data-say="Großzügig" data-ru="generous">Großzügig</span>. I blushed up to my ears. “But he really did forget <span role="button" tabindex="0" class="lx-tw" lang="de" data-say="den Kassenbon" data-ru="the receipt">den Kassenbon</span>”, said Katrin and pushed my glass over to me.</p>
+        <p>A week later it was my turn. “Heute gebe ich einen aus!” I announced, and only then counted the people. Eleven, including two at the next table. At home I opened my notebook and wrote in the right-hand column: one evening. Lew asked if we were <span role="button" tabindex="0" class="lx-tw" lang="de" data-say="pleite" data-ru="broke">pleite</span> now. No. <span role="button" tabindex="0" class="lx-tw" lang="de" data-say="Das kann ich mir leisten" data-ru="I can afford that">Das kann ich mir leisten</span>. Once a year.</p>
+      </div>
+      <p class="lx-chips" data-ui><button type="button" class="lx-chip lx-chip--de" lang="de" data-find="das Einkommen">das Einkommen</button><button type="button" class="lx-chip lx-chip--de" lang="de" data-find="die Ausgaben">die Ausgaben</button><button type="button" class="lx-chip lx-chip--de" lang="de" data-find="Rechnungen">Rechnungen</button><button type="button" class="lx-chip lx-chip--de" lang="de" data-find="die Miete">die Miete</button><button type="button" class="lx-chip lx-chip--de" lang="de" data-find="sparsam">sparsam</button><button type="button" class="lx-chip lx-chip--de" lang="de" data-find="geizig">geizig</button><button type="button" class="lx-chip lx-chip--de" lang="de" data-find="ausgeben">ausgeben</button><button type="button" class="lx-chip lx-chip--de" lang="de" data-find="Einen Euro">Einen Euro</button><button type="button" class="lx-chip lx-chip--de" lang="de" data-find="Einen Schein">Einen Schein</button><button type="button" class="lx-chip lx-chip--de" lang="de" data-find="das Bargeld">das Bargeld</button><button type="button" class="lx-chip lx-chip--de" lang="de" data-find="den Betrag">den Betrag</button><button type="button" class="lx-chip lx-chip--de" lang="de" data-find="der Beleg">der Beleg</button><button type="button" class="lx-chip lx-chip--de" lang="de" data-find="Einen ausgeben">Einen ausgeben</button><button type="button" class="lx-chip lx-chip--de" lang="de" data-find="bar">bar</button><button type="button" class="lx-chip lx-chip--de" lang="de" data-find="mit Trinkgeld">mit Trinkgeld</button><button type="button" class="lx-chip lx-chip--de" lang="de" data-find="Großzügig">Großzügig</button><button type="button" class="lx-chip lx-chip--de" lang="de" data-find="den Kassenbon">den Kassenbon</button><button type="button" class="lx-chip lx-chip--de" lang="de" data-find="pleite">pleite</button><button type="button" class="lx-chip lx-chip--de" lang="de" data-find="Das kann ich mir leisten">Das kann ich mir leisten</button></p>
+      <div class="lx-foot" data-ui><button type="button" class="lx-btn lx-foot__next" data-tab-go="dialoge">Next: dialogues</button></div>
+  </section>
 
-<section id="b"><div class="sh"><span class="n">5</span><h2>Prüfungs-Booster</h2><span class="ln"></span></div><p class="ssub">Redemittel, word formation, collocations, and pairs</p>
-<div class="booster">
-<div class="bh"><svg><use href="#ic-talk"/></svg>Redemittel · Sprechen &amp; Schreiben</div>
-<div id="red"></div>
-<div class="bh sk"><svg><use href="#ic-stack"/></svg>Wortbildung · roots and derivatives</div>
-<div class="wb" id="wb"></div>
-<div class="bh em"><svg><use href="#ic-doc"/></svg>Mini-Grammatik · Genitiv (genitive)</div>
-<div class="gram">
-<p><b>Genitiv</b> shows possession and follows certain prepositions. Articles: <span class="o">des/eines</span> (m/n, noun adds <b>-s/-es</b>), <span class="o">der/einer</span> (f, der also for Pl).</p>
-<div class="ex">der Wert <b>des Geldes</b> · die Höhe <b>der Miete</b> · das Risiko <b>einer Anlage</b></div>
-<p>Prepositions with Genitiv: <span class="o">wegen, trotz, während, aufgrund, statt</span>.</p>
-<div class="ex"><b>wegen der</b> Inflation · <b>trotz des</b> Risikos · <b>während des</b> Monats · <b>aufgrund der</b> Zinsen</div>
-</div>
-<div class="bh em"><svg><use href="#ic-chart"/></svg>Kollokationen · “word + word”</div>
-<div class="gram">
-<p><b>Geld</b> verdienen / ausgeben / sparen · <b>ein Konto</b> eröffnen ↔ auflösen · <b>einen Kredit</b> aufnehmen / abbezahlen · <b>Schulden</b> machen / tilgen · <b>ein Budget</b> aufstellen · <b>Geld</b> anlegen / überweisen · <b>die Rechnung</b> begleichen · <b>über die Runden</b> kommen.</p>
-</div>
-<div class="bh"><svg><use href="#ic-swap"/></svg>Synonyme &amp; Gegenteile</div>
-<div id="pairs"></div>
-</div></section>
+  <section data-section="dialoge" data-words="232" id="p-dialoge" class="lx-panel" role="tabpanel" aria-labelledby="t-dialoge">
+      <div class="lx-ph">
+        <h2>Dialogues</h2>
+        <p class="lx-kicker"><span class="lx-kicker__ico"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M16 10a2 2 0 0 1-2 2H6.828a2 2 0 0 0-1.414.586l-2.202 2.202A.71.71 0 0 1 2 14.286V4a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z" /> <path d="M20 9a2 2 0 0 1 2 2v10.286a.71.71 0 0 1-1.212.502l-2.202-2.202A2 2 0 0 0 17.172 19H10a2 2 0 0 1-2-2v-1" /> </svg></span><span lang="de">Dialoge</span></p>
+        <p class="lx-hint">The lines appear one by one, like in a messenger. Tap a German line to hear it.</p>
+        <div class="lx-dsel" data-ui role="group" aria-label="Dialogue"><button type="button" class="lx-chip" data-dlg="0" aria-pressed="true">Thirty-five euros</button><button type="button" class="lx-chip" data-dlg="1" aria-pressed="false">An account for Lew</button><button type="button" class="lx-chip" data-dlg="2" aria-pressed="false">The van that coughs</button></div>
+      </div>
+      <div class="lx-dlg" data-dlg-box="0">
+        <div class="lx-dlg__head"><h3>Thirty-five euros</h3><span class="lx-badge lx-badge--short">short</span></div>
+        <p class="lx-place"><span class="lx-ico"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M20 10c0 4.993-5.539 10.193-7.399 11.799a1 1 0 0 1-1.202 0C9.539 20.193 4 14.993 4 10a8 8 0 0 1 16 0" /> <circle cx="12" cy="10" r="3" /> </svg></span><span>the kitchen in Luca's shared apartment, evening</span></p>
+        <div class="lx-chat" data-chat="0">
+          <div class="lx-msg" data-line="0" data-who="0"><span class="lx-msg__ava" aria-hidden="true" data-ui>L</span><span class="lx-msg__who" lang="de">Luca</span><p class="lx-msg__tr" lang="de" data-say="Stella, kannst du mir zwanzig Euro leihen?">Stella, kannst du mir zwanzig Euro leihen?</p><p class="lx-msg__ru">Stella, can you lend me twenty euros?</p></div>
+          <div class="lx-msg lx-msg--me" data-line="1" data-who="1"><span class="lx-msg__ava" aria-hidden="true" data-ui>S</span><span class="lx-msg__who" lang="de">Stella</span><p class="lx-msg__tr" lang="de" data-say="Schon wieder? Du schuldest mir noch fünfzehn.">Schon wieder? Du schuldest mir noch fünfzehn.</p><p class="lx-msg__ru">Again? You still owe me fifteen.</p></div>
+          <div class="lx-msg" data-line="2" data-who="0"><span class="lx-msg__ava" aria-hidden="true" data-ui>L</span><span class="lx-msg__who" lang="de">Luca</span><p class="lx-msg__tr" lang="de" data-say="Dann sind es eben fünfunddreißig. Eine schöne Zahl.">Dann sind es eben fünfunddreißig. Eine schöne Zahl.</p><p class="lx-msg__ru">Then it's thirty-five. A beautiful number.</p></div>
+          <div class="lx-msg lx-msg--me" data-line="3" data-who="1"><span class="lx-msg__ava" aria-hidden="true" data-ui>S</span><span class="lx-msg__who" lang="de">Stella</span><p class="lx-msg__tr" lang="de" data-say="In meinem Heft ist sie leider rot.">In meinem Heft ist sie leider rot.</p><p class="lx-msg__ru">In my notebook it's red, unfortunately.</p></div>
+          <div class="lx-msg" data-line="4" data-who="0"><span class="lx-msg__ava" aria-hidden="true" data-ui>L</span><span class="lx-msg__who" lang="de">Luca</span><p class="lx-msg__tr" lang="de" data-say="Am Ersten kommt mein Gehalt. Dann überweise ich dir alles.">Am Ersten kommt mein Gehalt. Dann überweise ich dir alles.</p><p class="lx-msg__ru">I get paid on the first. Then I'll transfer everything to you.</p></div>
+          <div class="lx-msg lx-msg--me" data-line="5" data-who="1"><span class="lx-msg__ava" aria-hidden="true" data-ui>S</span><span class="lx-msg__who" lang="de">Stella</span><p class="lx-msg__tr" lang="de" data-say="Gut, ich schreibe es auf. Mit Datum.">Gut, ich schreibe es auf. Mit Datum.</p><p class="lx-msg__ru">Fine, I'm writing it down. With the date.</p></div>
+        </div>
+        <div class="lx-chat__ctrl" data-ui><button type="button" class="lx-btn" data-next>Next line</button><button type="button" class="lx-btn lx-btn--ghost" data-all>Show all</button><label class="lx-switch"><input type="checkbox" data-ru checked> Translation</label></div>
+      </div>
+      <div class="lx-dlg" data-dlg-box="1">
+        <div class="lx-dlg__head"><h3>An account for Lew</h3><span class="lx-badge lx-badge--medium">medium</span></div>
+        <p class="lx-place"><span class="lx-ico"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M20 10c0 4.993-5.539 10.193-7.399 11.799a1 1 0 0 1-1.202 0C9.539 20.193 4 14.993 4 10a8 8 0 0 1 16 0" /> <circle cx="12" cy="10" r="3" /> </svg></span><span>a bank branch, Wednesday morning</span></p>
+        <div class="lx-chat" data-chat="1">
+          <div class="lx-msg lx-msg--me" data-line="0" data-who="0"><span class="lx-msg__ava" aria-hidden="true" data-ui>S</span><span class="lx-msg__who" lang="de">Stella</span><p class="lx-msg__tr" lang="de" data-say="Guten Tag, ich möchte ein Konto für meinen Sohn eröffnen.">Guten Tag, ich möchte ein Konto für meinen Sohn eröffnen.</p><p class="lx-msg__ru">Hello, I'd like to open an account for my son.</p></div>
+          <div class="lx-msg" data-line="1" data-who="1"><span class="lx-msg__ava" aria-hidden="true" data-ui>FW</span><span class="lx-msg__who" lang="de">Frau Weber</span><p class="lx-msg__tr" lang="de" data-say="Gern. Wie alt ist er denn?">Gern. Wie alt ist er denn?</p><p class="lx-msg__ru">Of course. How old is he?</p></div>
+          <div class="lx-msg lx-msg--me" data-line="2" data-who="0"><span class="lx-msg__ava" aria-hidden="true" data-ui>S</span><span class="lx-msg__who" lang="de">Stella</span><p class="lx-msg__tr" lang="de" data-say="Acht. Er spart auf ein neues Fahrrad.">Acht. Er spart auf ein neues Fahrrad.</p><p class="lx-msg__ru">Eight. He's saving for a new bike.</p></div>
+          <div class="lx-msg" data-line="3" data-who="1"><span class="lx-msg__ava" aria-hidden="true" data-ui>FW</span><span class="lx-msg__who" lang="de">Frau Weber</span><p class="lx-msg__tr" lang="de" data-say="Das Kinderkonto kostet bei uns nichts. Er kann Geld abheben, aber keine Schulden machen.">Das Kinderkonto kostet bei uns nichts. Er kann Geld abheben, aber keine Schulden machen.</p><p class="lx-msg__ru">Children's accounts are free here. He can withdraw money, but he can't go into debt.</p></div>
+          <div class="lx-msg lx-msg--me" data-line="4" data-who="0"><span class="lx-msg__ava" aria-hidden="true" data-ui>S</span><span class="lx-msg__who" lang="de">Stella</span><p class="lx-msg__tr" lang="de" data-say="Dann hat er es besser als viele Erwachsene.">Dann hat er es besser als viele Erwachsene.</p><p class="lx-msg__ru">Then he's better off than many adults.</p></div>
+          <div class="lx-msg" data-line="5" data-who="1"><span class="lx-msg__ava" aria-hidden="true" data-ui>FW</span><span class="lx-msg__who" lang="de">Frau Weber</span><p class="lx-msg__tr" lang="de" data-say="Da haben Sie recht. Haben Sie Ihren Ausweis dabei?">Da haben Sie recht. Haben Sie Ihren Ausweis dabei?</p><p class="lx-msg__ru">You're right about that. Do you have your ID with you?</p></div>
+          <div class="lx-msg lx-msg--me" data-line="6" data-who="0"><span class="lx-msg__ava" aria-hidden="true" data-ui>S</span><span class="lx-msg__who" lang="de">Stella</span><p class="lx-msg__tr" lang="de" data-say="Ja, und seine Geburtsurkunde auch. Bekommt er Zinsen?">Ja, und seine Geburtsurkunde auch. Bekommt er Zinsen?</p><p class="lx-msg__ru">Yes, and his birth certificate too. Does he get interest?</p></div>
+          <div class="lx-msg" data-line="7" data-who="1"><span class="lx-msg__ava" aria-hidden="true" data-ui>FW</span><span class="lx-msg__who" lang="de">Frau Weber</span><p class="lx-msg__tr" lang="de" data-say="Ein bisschen. Reich wird er davon nicht.">Ein bisschen. Reich wird er davon nicht.</p><p class="lx-msg__ru">A little. It won't make him rich.</p></div>
+          <div class="lx-msg lx-msg--me" data-line="8" data-who="0"><span class="lx-msg__ava" aria-hidden="true" data-ui>S</span><span class="lx-msg__who" lang="de">Stella</span><p class="lx-msg__tr" lang="de" data-say="Er ist schon glücklich, wenn er den Kontoauszug selbst lesen darf.">Er ist schon glücklich, wenn er den Kontoauszug selbst lesen darf.</p><p class="lx-msg__ru">He'll be happy just to read the bank statement himself.</p></div>
+        </div>
+        <div class="lx-chat__ctrl" data-ui><button type="button" class="lx-btn" data-next>Next line</button><button type="button" class="lx-btn lx-btn--ghost" data-all>Show all</button><label class="lx-switch"><input type="checkbox" data-ru checked> Translation</label></div>
+      </div>
+      <div class="lx-dlg" data-dlg-box="2">
+        <div class="lx-dlg__head"><h3>The van that coughs</h3><span class="lx-badge lx-badge--long">long</span></div>
+        <p class="lx-place"><span class="lx-ico"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M20 10c0 4.993-5.539 10.193-7.399 11.799a1 1 0 0 1-1.202 0C9.539 20.193 4 14.993 4 10a8 8 0 0 1 16 0" /> <circle cx="12" cy="10" r="3" /> </svg></span><span>the bike workshop, the accounting desk</span></p>
+        <div class="lx-chat" data-chat="2">
+          <div class="lx-msg" data-line="0" data-who="0"><span class="lx-msg__ava" aria-hidden="true" data-ui>F</span><span class="lx-msg__who" lang="de">Ferhat</span><p class="lx-msg__tr" lang="de" data-say="Stella, wir brauchen einen neuen Lieferwagen. Der alte hustet nur noch.">Stella, wir brauchen einen neuen Lieferwagen. Der alte hustet nur noch.</p><p class="lx-msg__ru">Stella, we need a new van. The old one just coughs.</p></div>
+          <div class="lx-msg lx-msg--me" data-line="1" data-who="1"><span class="lx-msg__ava" aria-hidden="true" data-ui>S</span><span class="lx-msg__who" lang="de">Stella</span><p class="lx-msg__tr" lang="de" data-say="Und womit willst du ihn bezahlen?">Und womit willst du ihn bezahlen?</p><p class="lx-msg__ru">And how do you want to pay for it?</p></div>
+          <div class="lx-msg" data-line="2" data-who="0"><span class="lx-msg__ava" aria-hidden="true" data-ui>F</span><span class="lx-msg__who" lang="de">Ferhat</span><p class="lx-msg__tr" lang="de" data-say="Mit einem Kredit. Die Bank liebt mich.">Mit einem Kredit. Die Bank liebt mich.</p><p class="lx-msg__ru">With a loan. The bank loves me.</p></div>
+          <div class="lx-msg lx-msg--me" data-line="3" data-who="1"><span class="lx-msg__ava" aria-hidden="true" data-ui>S</span><span class="lx-msg__who" lang="de">Stella</span><p class="lx-msg__tr" lang="de" data-say="Die Bank liebt deine Zinsen.">Die Bank liebt deine Zinsen.</p><p class="lx-msg__ru">The bank loves your interest.</p></div>
+          <div class="lx-msg" data-line="4" data-who="0"><span class="lx-msg__ava" aria-hidden="true" data-ui>F</span><span class="lx-msg__who" lang="de">Ferhat</span><p class="lx-msg__tr" lang="de" data-say="Was schlägst du denn vor?">Was schlägst du denn vor?</p><p class="lx-msg__ru">What do you suggest, then?</p></div>
+          <div class="lx-msg lx-msg--me" data-line="5" data-who="1"><span class="lx-msg__ava" aria-hidden="true" data-ui>S</span><span class="lx-msg__who" lang="de">Stella</span><p class="lx-msg__tr" lang="de" data-say="Wir haben jeden Monat etwas zur Seite gelegt. Auf dem Sparkonto liegen zwölftausend Euro.">Wir haben jeden Monat etwas zur Seite gelegt. Auf dem Sparkonto liegen zwölftausend Euro.</p><p class="lx-msg__ru">We've put something aside every month. There are twelve thousand euros in the savings account.</p></div>
+          <div class="lx-msg" data-line="6" data-who="0"><span class="lx-msg__ava" aria-hidden="true" data-ui>F</span><span class="lx-msg__who" lang="de">Ferhat</span><p class="lx-msg__tr" lang="de" data-say="Wirklich? Das wusste ich gar nicht.">Wirklich? Das wusste ich gar nicht.</p><p class="lx-msg__ru">Really? I had no idea.</p></div>
+          <div class="lx-msg lx-msg--me" data-line="7" data-who="1"><span class="lx-msg__ava" aria-hidden="true" data-ui>S</span><span class="lx-msg__who" lang="de">Stella</span><p class="lx-msg__tr" lang="de" data-say="Ich weiß. Deshalb sind sie noch da.">Ich weiß. Deshalb sind sie noch da.</p><p class="lx-msg__ru">I know. That's why they're still there.</p></div>
+          <div class="lx-msg" data-line="8" data-who="0"><span class="lx-msg__ava" aria-hidden="true" data-ui>F</span><span class="lx-msg__who" lang="de">Ferhat</span><p class="lx-msg__tr" lang="de" data-say="Reicht das für einen gebrauchten?">Reicht das für einen gebrauchten?</p><p class="lx-msg__ru">Is that enough for a used one?</p></div>
+          <div class="lx-msg lx-msg--me" data-line="9" data-who="1"><span class="lx-msg__ava" aria-hidden="true" data-ui>S</span><span class="lx-msg__who" lang="de">Stella</span><p class="lx-msg__tr" lang="de" data-say="Ja, wenn du über den Preis redest und nicht gleich Ja sagst.">Ja, wenn du über den Preis redest und nicht gleich Ja sagst.</p><p class="lx-msg__ru">Yes, if you talk about the price and don't say yes right away.</p></div>
+          <div class="lx-msg" data-line="10" data-who="0"><span class="lx-msg__ava" aria-hidden="true" data-ui>F</span><span class="lx-msg__who" lang="de">Ferhat</span><p class="lx-msg__tr" lang="de" data-say="Ich bin eben großzügig.">Ich bin eben großzügig.</p><p class="lx-msg__ru">I'm just generous.</p></div>
+          <div class="lx-msg lx-msg--me" data-line="11" data-who="1"><span class="lx-msg__ava" aria-hidden="true" data-ui>S</span><span class="lx-msg__who" lang="de">Stella</span><p class="lx-msg__tr" lang="de" data-say="Nicht mit dem Geld der Firma. Erst prüfe ich die Rechnung, dann überweisen wir.">Nicht mit dem Geld der Firma. Erst prüfe ich die Rechnung, dann überweisen wir.</p><p class="lx-msg__ru">Not with the company's money. First I check the invoice, then we transfer it.</p></div>
+          <div class="lx-msg" data-line="12" data-who="0"><span class="lx-msg__ava" aria-hidden="true" data-ui>F</span><span class="lx-msg__who" lang="de">Ferhat</span><p class="lx-msg__tr" lang="de" data-say="In Ordnung, Frau Finanzministerin.">In Ordnung, Frau Finanzministerin.</p><p class="lx-msg__ru">All right, Madam Finance Minister.</p></div>
+          <div class="lx-msg lx-msg--me" data-line="13" data-who="1"><span class="lx-msg__ava" aria-hidden="true" data-ui>S</span><span class="lx-msg__who" lang="de">Stella</span><p class="lx-msg__tr" lang="de" data-say="Und wenn etwas übrig bleibt, gibst du einen aus.">Und wenn etwas übrig bleibt, gibst du einen aus.</p><p class="lx-msg__ru">And if there's anything left, the drinks are on you.</p></div>
+        </div>
+        <div class="lx-chat__ctrl" data-ui><button type="button" class="lx-btn" data-next>Next line</button><button type="button" class="lx-btn lx-btn--ghost" data-all>Show all</button><label class="lx-switch"><input type="checkbox" data-ru checked> Translation</label></div>
+      </div>
+      <div class="lx-foot" data-ui><button type="button" class="lx-btn lx-foot__next" data-tab-go="uebung">Next: practice</button></div>
+  </section>
 
-<section id="q"><div class="sh"><span class="n">6</span><h2>Quiz</h2><span class="ln"></span></div><p class="ssub">8 questions, level B2–C1, with answers</p>
-<div class="quiz"><div class="qp"><i id="qbar"></i></div><div id="qbody"><div class="qt" id="qt"></div><div id="qo"></div><div class="exp" id="qe"></div></div>
-<div class="qf"><span class="qs" id="qs">0 / 8</span><button class="qn" id="qn" disabled>Weiter ›</button></div></div></section>
+  <section data-section="uebung" data-words="1" id="p-uebung" class="lx-panel" role="tabpanel" aria-labelledby="t-uebung">
+      <div class="lx-ph">
+        <h2>Practice</h2>
+        <p class="lx-kicker"><span class="lx-kicker__ico"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M17.596 12.768a2 2 0 1 0 2.829-2.829l-1.768-1.767a2 2 0 0 0 2.828-2.829l-2.828-2.828a2 2 0 0 0-2.829 2.828l-1.767-1.768a2 2 0 1 0-2.829 2.829z" /> <path d="m2.5 21.5 1.4-1.4" /> <path d="m20.1 3.9 1.4-1.4" /> <path d="M5.343 21.485a2 2 0 1 0 2.829-2.828l1.767 1.768a2 2 0 1 0 2.829-2.829l-6.364-6.364a2 2 0 1 0-2.829 2.829l1.768 1.767a2 2 0 0 0-2.828 2.829z" /> <path d="m9.6 14.4 4.8-4.8" /> </svg></span><span lang="de">Übung</span></p>
+        <ol class="lx-steps" data-ui><li data-step="l-208.ex1">Listen</li><li data-step="l-208.ex2">Match</li><li data-step="l-208.ex3">Fill in the word</li></ol>
+      </div>
+      <a-exercise ref="l-208.ex1"></a-exercise>
+      <a-exercise ref="l-208.ex2"></a-exercise>
+      <a-exercise ref="l-208.ex3"></a-exercise>
+      <div class="lx-foot" data-ui><button type="button" class="lx-btn lx-foot__next" data-tab-go="quest">Next: quest</button></div>
+  </section>
 
-<footer>Wortschatz · Geld &amp; Finanzen · B1–C1</footer>
-</div>
+  <section data-section="quest" data-words="12" id="p-quest" class="lx-panel" role="tabpanel" aria-labelledby="t-quest">
+      <div class="lx-ph">
+        <h2>Forty-seven, twice</h2>
+        <p class="lx-kicker"><span class="lx-kicker__ico"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <line x1="6" x2="10" y1="11" y2="11" /> <line x1="8" x2="8" y1="9" y2="13" /> <line x1="15" x2="15.01" y1="12" y2="12" /> <line x1="18" x2="18.01" y1="10" y2="10" /> <path d="M17.32 5H6.68a4 4 0 0 0-3.978 3.59c-.006.052-.01.101-.017.152C2.604 9.416 2 14.456 2 16a3 3 0 0 0 3 3c1 0 1.5-.5 2-1l1.414-1.414A2 2 0 0 1 9.828 16h4.344a2 2 0 0 1 1.414.586L17 18c.5.5 1 1 2 1a3 3 0 0 0 3-3c0-1.545-.604-6.584-.685-7.258-.007-.05-.011-.1-.017-.151A4 4 0 0 0 17.32 5z" /> </svg></span><span lang="de">Quest</span></p>
+        <p class="lx-hint">A chat with a character. Pick your lines: if you slip, you get a hint.</p>
+      </div>
+      <a-exercise ref="l-208.ex4" data-sim></a-exercise>
+      <div class="lx-foot" data-ui><button type="button" class="lx-btn lx-foot__next" data-tab-go="test">Next: test</button></div>
+  </section>
 
-<script>
-const vocab=[
-{lvl:1,ic:'money',art:'das',w:'Geld',tr:'gelt',ru:'money',ex:'Ich habe nicht viel Geld dabei.'},
-{lvl:1,ic:'coins',art:'das',w:'Bargeld',tr:'BAR-gelt',ru:'cash',ex:'Zahlen Sie bar oder mit Karte?'},
-{lvl:1,ic:'card',art:'die',w:'Karte',tr:'KAR-tuh',ru:'card',ex:'Ich zahle mit Karte.'},
-{lvl:1,ic:'bank',art:'die',w:'Bank',tr:'bahnk',ru:'bank',ex:'Die Bank hat bis 16 Uhr geöffnet.'},
-{lvl:1,ic:'wallet',art:'das',w:'Konto',tr:'KON-toh',ru:'account',ex:'Mein Konto ist überzogen.'},
-{lvl:1,ic:'up',art:'',w:'verdienen',tr:'fer-DEE-nen',ru:'to earn',ex:'Sie verdient gut.'},
-{lvl:1,ic:'bag',art:'',w:'ausgeben',tr:'OWS-gay-ben',ru:'to spend',ex:'Ich gebe zu viel Geld aus.'},
-{lvl:1,ic:'piggy',art:'',w:'sparen',tr:'SHPAH-ren',ru:'to save',ex:'Wir sparen für den Urlaub.'},
-{lvl:1,ic:'money',art:'',w:'kosten',tr:'KOS-ten',ru:'to cost',ex:'Wie viel kostet das?'},
-{lvl:1,ic:'money',art:'',w:'bezahlen',tr:'buh-TSAH-len',ru:'to pay',ex:'Ich bezahle die Rechnung.'},
-{lvl:1,ic:'doc',art:'die',w:'Rechnung',tr:'REKH-noong',ru:'bill',ex:'Die Rechnung ist hoch.'},
-{lvl:1,ic:'wallet',art:'die',w:'Miete',tr:'MEE-tuh',ru:'rent',ex:'Die Miete steigt jedes Jahr.'},
-{lvl:1,ic:'down',art:'',w:'teuer',tr:'TOY-ah',ru:'expensive',ex:'Das Auto ist zu teuer.'},
-{lvl:1,ic:'up',art:'',w:'billig',tr:'BIL-ikh',ru:'cheap',ex:'Im Angebot ist es billig.'},
-{lvl:1,ic:'coins',art:'',w:'wechseln',tr:'VEK-seln',ru:'to change (money)',ex:'Kannst du mir Geld wechseln?'},
-{lvl:1,ic:'bag',art:'der',w:'Preis',tr:'prys',ru:'price',ex:'Der Preis ist gestiegen.'},
-{lvl:1,ic:'wallet',art:'der',w:'Geldbeutel',tr:'GELT-boy-tel',ru:'wallet',ex:'Mein Geldbeutel ist leer.'},
-{lvl:1,ic:'money',art:'',w:'leihen',tr:'LY-en',ru:'to lend, to borrow',ex:'Kannst du mir 20 Euro leihen?'},
-{lvl:1,ic:'bag',art:'',w:'kaufen',tr:'KOW-fen',ru:'to buy',ex:'Ich kaufe ein neues Handy.'},
-{lvl:1,ic:'piggy',art:'das',w:'Sparschwein',tr:'SHPAHR-shvine',ru:'piggy bank',ex:'Das Kind füllt sein Sparschwein.'},
-{lvl:2,ic:'up',art:'das',w:'Einkommen',tr:'EYEN-kom-en',ru:'income',ex:'Das Einkommen reicht gerade so.'},
-{lvl:2,ic:'up',art:'die',w:'Einnahme',tr:'EYEN-nah-muh',ru:'money coming in',ex:'Die Einnahmen decken die Kosten.'},
-{lvl:2,ic:'down',art:'die',w:'Ausgabe',tr:'OWS-gah-buh',ru:'expense',ex:'Die Ausgaben sind zu hoch.'},
-{lvl:2,ic:'chart',art:'das',w:'Budget',tr:'bü-JAY',ru:'budget',ex:'Wir halten unser Budget ein.'},
-{lvl:2,ic:'card',art:'die',w:'Kreditkarte',tr:'kray-DEET-kar-tuh',ru:'credit card',ex:'Ich zahle mit Kreditkarte.'},
-{lvl:2,ic:'money',art:'der',w:'Kredit',tr:'kray-DEET',ru:'loan',ex:'Er nimmt einen Kredit auf.'},
-{lvl:2,ic:'down',art:'die',w:'Schulden',tr:'SHOOL-den',ru:'debts',ex:'Sie hat keine Schulden.'},
-{lvl:2,ic:'pct',art:'der',w:'Zins',tr:'tsins',ru:'interest',ex:'Die Zinsen sind sehr niedrig.'},
-{lvl:2,ic:'piggy',art:'das',w:'Sparkonto',tr:'SHPAHR-kon-toh',ru:'savings account',ex:'Ich lege Geld aufs Sparkonto.'},
-{lvl:2,ic:'swap',art:'',w:'überweisen',tr:'ü-bah-VY-zen',ru:'to transfer (money)',ex:'Ich überweise dir das Geld.'},
-{lvl:2,ic:'doc',art:'das',w:'Haushaltsbuch',tr:'HOWS-hahlts-bookh',ru:'household budget book',ex:'Ein Haushaltsbuch hilft beim Sparen.'},
-{lvl:2,ic:'scale',art:'',w:'sich leisten',tr:'zikh LYS-ten',ru:'to afford',ex:'Das kann ich mir nicht leisten.'},
-{lvl:2,ic:'tax',art:'die',w:'Steuer',tr:'SHTOY-ah',ru:'tax',ex:'Die Steuern sind hoch.'},
-{lvl:2,ic:'bag',art:'',w:'sich verschulden',tr:'',ru:'to go into debt',ex:'Viele verschulden sich beim Hauskauf.'},
-{lvl:2,ic:'wallet',art:'',w:'überziehen',tr:'ü-bah-TSEE-en',ru:'to overdraw',ex:'Ich habe mein Konto überzogen.'},
-{lvl:3,ic:'globe',art:'die',w:'Inflation',tr:'in-flah-TSYOHN',ru:'inflation',ex:'Die Inflation frisst die Ersparnisse.'},
-{lvl:3,ic:'chart',art:'die',w:'Aktie',tr:'AHK-tsee-uh',ru:'stock, share',ex:'Er investiert in Aktien.'},
-{lvl:3,ic:'up',art:'die',w:'Rendite',tr:'ren-DEE-tuh',ru:'return, yield',ex:'Die Rendite war besser als erwartet.'},
-{lvl:3,ic:'safe',art:'',w:'investieren',tr:'in-ves-TEE-ren',ru:'to invest',ex:'Sie investiert in Immobilien.'},
-{lvl:3,ic:'safe',art:'',w:'anlegen',tr:'AHN-lay-gen',ru:'to put (money) into something',ex:'Wie soll ich mein Geld anlegen?'},
-{lvl:3,ic:'safe',art:'die',w:'Anlage',tr:'AHN-lah-guh',ru:'investment',ex:'Diese Anlage ist sicher.'},
-{lvl:3,ic:'scale',art:'',w:'bargeldlos',tr:'BAR-gelt-lohs',ru:'cashless',ex:'Bargeldloses Zahlen ist bequem.'},
-{lvl:3,ic:'down',art:'',w:'verschwenden',tr:'fer-SHVEN-den',ru:'to waste',ex:'Verschwende dein Geld nicht.'},
-{lvl:3,ic:'piggy',art:'die',w:'Ersparnisse',tr:'er-SHPAHR-niss-uh',ru:'savings',ex:'Seine Ersparnisse sind aufgebraucht.'},
-{lvl:3,ic:'crypto',art:'die',w:'Kryptowährung',tr:'KRIP-toh-vair-oong',ru:'cryptocurrency',ex:'Kryptowährungen sind sehr riskant.'},
-{lvl:3,ic:'wallet',art:'die',w:'Verhältnisse',tr:'fer-HELT-niss-uh',ru:'(financial) means',ex:'Man soll nicht über seine Verhältnisse leben.'}
-];
-const phrases=[
-{de:'Geld verdienen / ausgeben',tr:'',ru:'to earn / spend money'},
-{de:'Geld sparen',tr:'gelt SHPAH-ren',ru:'to save money'},
-{de:'ein Konto eröffnen',tr:'eyen KON-toh er-ÖF-nen',ru:'to open an account'},
-{de:'ein Konto auflösen',tr:'',ru:'to close an account'},
-{de:'einen Kredit aufnehmen',tr:'',ru:'to take out a loan'},
-{de:'einen Kredit abbezahlen',tr:'',ru:'to pay off a loan'},
-{de:'Schulden machen',tr:'SHOOL-den MAH-khen',ru:'to go into debt'},
-{de:'Schulden tilgen',tr:'SHOOL-den TIL-gen',ru:'to pay off debts'},
-{de:'die Rechnung begleichen',tr:'',ru:'to settle the bill'},
-{de:'Geld überweisen',tr:'gelt ü-bah-VY-zen',ru:'to transfer money'},
-{de:'Geld anlegen / investieren',tr:'',ru:'to put money into something / to invest'},
-{de:'ein Budget aufstellen',tr:'',ru:'to set up a budget'},
-{de:'über die Runden kommen',tr:'',ru:'to make ends meet'},
-{de:'über seine Verhältnisse leben',tr:'',ru:'to live beyond your means'},
-{de:'sich etwas leisten können',tr:'',ru:'to be able to afford something'},
-{de:'das Konto überziehen',tr:'',ru:'to overdraw your account'},
-{de:'auf etwas sparen',tr:'owf ET-vahs SHPAH-ren',ru:'to save up for something'},
-{de:'pleite sein',tr:'PLY-tuh zine',ru:'to be broke'},
-{de:'die Kosten decken',tr:'dee KOS-ten DEK-en',ru:'to cover the costs'},
-{de:'Geld zur Seite legen',tr:'',ru:'to put money aside'},
-{de:'an Wert verlieren',tr:'ahn vairt fer-LEE-ren',ru:'to lose value'},
-{de:'einen Notgroschen haben',tr:'',ru:'to have a rainy-day fund'}
-];
-const redemittel=[
-{de:'Was den Umgang mit Geld angeht, …',ru:'When it comes to handling money, …'},
-{de:'Mir ist es wichtig, jeden Monat etwas zu sparen.',ru:'It\'s important to me to save a little every month.'},
-{de:'Ein Vorteil des bargeldlosen Zahlens ist, dass …',ru:'One advantage of cashless payment is that …'},
-{de:'Aufgrund der Inflation wird alles teurer.',ru:'Because of inflation, everything is getting more expensive.'},
-{de:'Einerseits ist Sparen sinnvoll, andererseits …',ru:'On the one hand saving makes sense, on the other hand …'},
-{de:'Ich bin der Meinung, dass man Schulden vermeiden sollte.',ru:'I believe you should avoid debt.'},
-{de:'Trotz des Risikos kann sich eine Anlage lohnen.',ru:'Despite the risk, an investment can pay off.'},
-{de:'Im Vergleich zu früher zahlen wir seltener bar.',ru:'Compared to the past, we pay in cash less often.'},
-{de:'Es lohnt sich, ein Haushaltsbuch zu führen.',ru:'It\'s worth keeping a household budget book.'},
-{de:'Letztlich lebt man entspannter, wenn man spart.',ru:'In the end, life is more relaxed when you save.'}
-];
-const wordbuild=[
-{root:'das Geld (money)',d:'der <b>Geld</b>beutel · die <b>Geld</b>börse · <b>geld</b>los · die <b>Geld</b>strafe · das Bar<b>geld</b>'},
-{root:'sparen (to save)',d:'die <b>Spar</b>kasse · das <b>Spar</b>konto · der <b>Spar</b>er · die Er<b>sparnis</b> · <b>spar</b>sam'},
-{root:'zahlen (to pay)',d:'die <b>Zahlung</b> · be<b>zahlen</b> · ein<b>zahlen</b> · aus<b>zahlen</b> · das <b>Zahl</b>ungsmittel'},
-{root:'rechnen (to calculate)',d:'die <b>Rechnung</b> · der <b>Rechn</b>er · be<b>rechnen</b> · die Be<b>rechnung</b> · das Aus<b>rechnen</b>'},
-{root:'kaufen (to buy)',d:'der <b>Käuf</b>er · der Ein<b>kauf</b> · die <b>Kauf</b>kraft · ver<b>kaufen</b> · der Ver<b>käuf</b>er'}
-];
-const pairs=[
-{a:'die Einnahme',b:'die Ausgabe',t:'opp',ru:'income / expense'},
-{a:'sparen',b:'verschwenden',t:'opp',ru:'to save / to waste'},
-{a:'teuer',b:'billig',t:'opp',ru:'expensive / cheap'},
-{a:'das Bargeld',b:'bargeldlos',t:'opp',ru:'cash / cashless'},
-{a:'der Kredit',b:'das Darlehen',t:'syn',ru:'credit / loan'},
-{a:'reich',b:'arm',t:'opp',ru:'rich / poor'},
-{a:'das Gehalt',b:'das Einkommen',t:'syn',ru:'salary / income'},
-{a:'einzahlen',b:'abheben',t:'opp',ru:'to deposit / to withdraw'},
-{a:'der Gewinn',b:'der Verlust',t:'opp',ru:'profit / loss'}
-];
-const quiz=[
-{q:'“The value of money” in Genitiv:',o:['der Wert des Geldes','der Wert dem Geld','der Wert das Geld'],a:0,ex:'Genitiv neut./masc.: des Geldes (the article des + -es on the noun).'},
-{q:'“Because of inflation”:',o:['wegen die Inflation','wegen der Inflation','wegen das Inflation'],a:1,ex:'wegen + Genitiv; Inflation is feminine → der Inflation.'},
-{q:'“Despite the risk”:',o:['trotz des Risikos','trotz dem Risiko','trotz das Risiko'],a:0,ex:'trotz + Genitiv: trotz des Risikos.'},
-{q:'The article of “Konto”:',o:['der','die','das'],a:2,ex:'das Konto (pl. die Konten).'},
-{q:'The opposite of “einzahlen”:',o:['abheben','überweisen','sparen'],a:0,ex:'einzahlen (to deposit) ↔ abheben (to withdraw).'},
-{q:'“To take out a loan”:',o:['einen Kredit aufnehmen','einen Kredit machen','einen Kredit geben'],a:0,ex:'einen Kredit aufnehmen: a fixed collocation.'},
-{q:'“To make ends meet”:',o:['über die Runden kommen','über das Geld kommen','über die Kosten gehen'],a:0,ex:'über die Runden kommen: an idiom for “to get by on your money.”'},
-{q:'“Rendite” means:',o:['debt','return on an investment','tax'],a:1,ex:'die Rendite: what an investment earns you.'}
-];
-const vc=document.getElementById('vocab');let cur=0;
-vocab.forEach(v=>{if(v.lvl!==cur){cur=v.lvl;const h=document.createElement('div');h.className='lvl l'+cur;h.textContent=cur===1?'B1 · Grundwortschatz':cur===2?'B2 · Aufbauwortschatz':'C1 · Oberstufe';vc.appendChild(h);}
-const a=v.art?'<span class="art '+v.art+'">'+v.art+'</span> ':'';
-const d=document.createElement('div');d.className='w l'+v.lvl;d.innerHTML='<div class="ic"><svg><use href="#ic-'+v.ic+'"/></svg></div><div class="b"><div class="t">'+a+v.w+'</div><div class="tr">'+v.tr+'</div><div class="ru">'+v.ru+'</div><div class="ex">'+v.ex+'</div></div>';vc.appendChild(d);});
-const pc=document.getElementById('phr');phrases.forEach(p=>{const d=document.createElement('div');d.className='p';d.innerHTML='<div class="de">'+p.de+'</div>'+(p.tr?'<div class="tr">['+p.tr+']</div>':'')+'<div class="ru">'+p.ru+'</div>';pc.appendChild(d);});
-const rc=document.getElementById('red');redemittel.forEach(r=>{const d=document.createElement('div');d.className='red';d.innerHTML='<div class="de">'+r.de+'</div><div class="ru">'+r.ru+'</div>';rc.appendChild(d);});
-const wbc=document.getElementById('wb');wordbuild.forEach(w=>{const d=document.createElement('div');d.className='wbi';d.innerHTML='<div class="root">'+w.root+'</div><div class="deriv">'+w.d+'</div>';wbc.appendChild(d);});
-const prc=document.getElementById('pairs');pairs.forEach(p=>{const d=document.createElement('div');d.className='pair';d.innerHTML='<span class="l">'+p.a+'</span><span class="sym">'+(p.t==='opp'?'≠':'=')+'</span><span class="r">'+p.b+'</span><span class="pru">'+p.ru+'</span>';prc.appendChild(d);});
-let qi=0,sc=0,ans=false;const qt=document.getElementById('qt'),qo=document.getElementById('qo'),qe=document.getElementById('qe'),qbar=document.getElementById('qbar'),qs=document.getElementById('qs'),qn=document.getElementById('qn'),qbody=document.getElementById('qbody');
-function rq(){ans=false;qn.disabled=true;qe.className='exp';const it=quiz[qi];qt.textContent=(qi+1)+'. '+it.q;qo.innerHTML='';qbar.style.width=(qi/quiz.length*100)+'%';it.o.forEach((o,i)=>{const b=document.createElement('button');b.className='opt';b.textContent=o;b.onclick=()=>pick(i,b,it);qo.appendChild(b);});}
-function pick(i,b,it){if(ans)return;ans=true;[...qo.children].forEach((x,j)=>{x.disabled=true;if(j===it.a)x.classList.add('ok');});if(i!==it.a)b.classList.add('no');if(i===it.a)sc++;qs.textContent=sc+' / '+quiz.length;qe.textContent='✔ '+it.ex;qe.className='exp show';qn.disabled=false;}
-qn.onclick=()=>{if(qi<quiz.length-1){qi++;rq();}else{qbar.style.width='100%';const p=Math.round(sc/quiz.length*100);qbody.innerHTML='<div class="qr"><div class="big">'+sc+' / '+quiz.length+'</div><p>'+(p>=80?'Ausgezeichnet!':p>=50?'Gut gemacht!':'Weiter üben!')+' ('+p+'%)</p></div>';qn.textContent='Neu';qn.onclick=()=>location.reload();}};
-rq();
+  <section data-section="test" data-words="11" id="p-test" class="lx-panel" role="tabpanel" aria-labelledby="t-test">
+      <div class="lx-ph">
+        <h2>Test</h2>
+        <p class="lx-kicker"><span class="lx-kicker__ico"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M21.801 10A10 10 0 1 1 17 3.335" /> <path d="m9 11 3 3L22 4" /> </svg></span><span lang="de">Test</span></p>
+        <p>Questions on the words and phrases of the lesson. You need 80% to pass.</p>
+      </div>
+      <a-quiz ref="l-208.check1"></a-quiz>
+      <div class="lx-res" data-ui hidden></div>
+      <div class="lx-foot" data-ui><button type="button" class="lx-btn lx-foot__next" data-tab-go="merkzettel">Next: summary</button></div>
+  </section>
+
+  <section data-section="merkzettel" data-words="50" id="p-merkzettel" class="lx-panel" role="tabpanel" aria-labelledby="t-merkzettel">
+      <div class="lx-ph">
+        <h2>Lesson summary</h2>
+        <p class="lx-kicker"><span class="lx-kicker__ico"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M13.4 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-7.4" /> <path d="M2 6h4" /> <path d="M2 10h4" /> <path d="M2 14h4" /> <path d="M2 18h4" /> <path d="M21.378 5.626a1 1 0 1 0-3.004-3.004l-5.01 5.012a2 2 0 0 0-.506.854l-.837 2.87a.5.5 0 0 0 .62.62l2.87-.837a2 2 0 0 0 .854-.506z" /> </svg></span><span lang="de">Merkzettel</span></p>
+        <div class="lx-cheat__ctrl" data-ui><label class="lx-switch"><input type="checkbox" data-hide-ru> Hide translation</label></div>
+      </div>
+      <table class="lx-table"><tbody>
+        <tr><td lang="de" data-say="das Konto"><i class="lx-art lx-art--das">das</i> Konto<small data-ui><span>pl.</span> die Konten</small></td><td>bank account</td></tr>
+        <tr><td lang="de" data-say="die Überweisung"><i class="lx-art lx-art--die">die</i> Überweisung<small data-ui><span>pl.</span> die Überweisungen</small></td><td>bank transfer</td></tr>
+        <tr><td lang="de" data-say="der Geldautomat"><i class="lx-art lx-art--der">der</i> Geldautomat<small data-ui><span>pl.</span> die Geldautomaten</small></td><td>ATM</td></tr>
+        <tr><td lang="de" data-say="die Gebühr"><i class="lx-art lx-art--die">die</i> Gebühr<small data-ui><span>pl.</span> die Gebühren</small></td><td>fee</td></tr>
+        <tr><td lang="de" data-say="der Kredit"><i class="lx-art lx-art--der">der</i> Kredit<small data-ui><span>pl.</span> die Kredite</small></td><td>loan</td></tr>
+        <tr><td lang="de" data-say="die Zinsen"><i class="lx-art lx-art--pl">die</i> Zinsen<small data-ui><span>plural only</span></small></td><td>interest</td></tr>
+        <tr><td lang="de" data-say="der Kontoauszug"><i class="lx-art lx-art--der">der</i> Kontoauszug<small data-ui><span>pl.</span> die Kontoauszüge</small></td><td>bank statement</td></tr>
+        <tr><td lang="de" data-say="der Dauerauftrag"><i class="lx-art lx-art--der">der</i> Dauerauftrag<small data-ui><span>pl.</span> die Daueraufträge</small></td><td>standing order</td></tr>
+        <tr><td lang="de" data-say="das Einkommen"><i class="lx-art lx-art--das">das</i> Einkommen<small data-ui><span>pl.</span> die Einkommen</small></td><td>income</td></tr>
+        <tr><td lang="de" data-say="die Ausgabe"><i class="lx-art lx-art--die">die</i> Ausgabe<small data-ui><span>pl.</span> die Ausgaben</small></td><td>expense</td></tr>
+        <tr><td lang="de" data-say="die Rechnung"><i class="lx-art lx-art--die">die</i> Rechnung<small data-ui><span>pl.</span> die Rechnungen</small></td><td>bill, invoice</td></tr>
+        <tr><td lang="de" data-say="der Betrag"><i class="lx-art lx-art--der">der</i> Betrag<small data-ui><span>pl.</span> die Beträge</small></td><td>amount</td></tr>
+        <tr><td lang="de" data-say="das Bargeld"><i class="lx-art lx-art--das">das</i> Bargeld<small data-ui><span>singular only</span></small></td><td>cash</td></tr>
+        <tr><td lang="de" data-say="die Schulden"><i class="lx-art lx-art--pl">die</i> Schulden<small data-ui><span>plural only</span></small></td><td>debts</td></tr>
+        <tr><td lang="de" data-say="die Steuer"><i class="lx-art lx-art--die">die</i> Steuer<small data-ui><span>pl.</span> die Steuern</small></td><td>tax</td></tr>
+        <tr><td lang="de" data-say="die Ersparnisse"><i class="lx-art lx-art--pl">die</i> Ersparnisse<small data-ui><span>plural only</span></small></td><td>savings</td></tr>
+        <tr><td lang="de" data-say="sparen">sparen<small data-ui>er spart, hat gespart</small></td><td>to save</td></tr>
+        <tr><td lang="de" data-say="ausgeben">ausgeben<small data-ui>er gibt aus, hat ausgegeben</small></td><td>to spend</td></tr>
+        <tr><td lang="de" data-say="überweisen">überweisen<small data-ui>er überweist, hat überwiesen</small></td><td>to transfer</td></tr>
+        <tr><td lang="de" data-say="abheben">abheben<small data-ui>er hebt ab, hat abgehoben</small></td><td>to withdraw</td></tr>
+        <tr><td lang="de" data-say="leihen">leihen<small data-ui>er leiht, hat geliehen</small></td><td>to lend; with sich: to borrow</td></tr>
+        <tr><td lang="de" data-say="schulden">schulden<small data-ui>er schuldet, hat geschuldet</small></td><td>to owe</td></tr>
+        <tr><td lang="de" data-say="sich leisten">sich leisten<small data-ui>er leistet sich, hat sich geleistet</small></td><td>to afford</td></tr>
+        <tr><td lang="de" data-say="sparsam">sparsam<small data-ui>sparsamer, am sparsamsten</small></td><td>thrifty</td></tr>
+        <tr><td lang="de" data-say="geizig">geizig<small data-ui>geiziger, am geizigsten</small></td><td>stingy</td></tr>
+        <tr><td lang="de" data-say="großzügig">großzügig<small data-ui>großzügiger, am großzügigsten</small></td><td>generous</td></tr>
+        <tr><td lang="de" data-say="pleite sein">pleite sein</td><td>to be broke</td></tr>
+        <tr><td lang="de" data-say="Geld zur Seite legen">Geld zur Seite legen</td><td>to put money aside</td></tr>
+      </tbody></table>
+      
+      
+  </section>
+</main>
+
+<template data-achievement data-title="+28 words banked" data-kicker="Lesson complete" data-text="Money and Finance. These words are yours now.">
+  <svg class="lx-stamp" viewBox="0 0 160 160" aria-hidden="true">
+    <defs><path id="lx-ring" d="M80 80m-57 0a57 57 0 1 1 114 0a57 57 0 1 1-114 0"/></defs>
+    <circle cx="80" cy="80" r="74" fill="var(--lx-paper)" stroke="var(--lx-accent)" stroke-width="5"/>
+    <circle cx="80" cy="80" r="45" fill="none" stroke="var(--lx-accent)" stroke-width="1.5" stroke-dasharray="3 4"/>
+    <text font-size="14" font-weight="800" fill="var(--lx-accent)"><textPath href="#lx-ring" textLength="352" lengthAdjust="spacing">Köln · B1 · Köln · B1 · Köln · B1 · </textPath></text>
+    <text class="lx-stamp__n" x="80" y="88" text-anchor="middle" font-size="34" font-weight="900" fill="var(--lx-accent)">+28</text>
+    <text x="80" y="107" text-anchor="middle" font-size="13" font-weight="800" fill="var(--lx-ink)">Wörter</text>
+  </svg>
+</template>
+
+<script src="../kit/v1/gsap.min.js"></script>
+<script type="module" src="../kit/v1/kit.js"></script>
+<script src="../kit/v1/tracker.js" defer></script>
+<script src="../kit/v1/lexicon.js" defer></script>
+<script type="module">
+/* l-208: two wallets on felt, leihen dir / leihen mir with the number read back to front; a jar that fills with every word of the story */
+(function () {
+  const $ = (s, r = document) => r.querySelector(s);
+  const $$ = (s, r = document) => [...r.querySelectorAll(s)];
+  const gsap = window.gsap;
+  const calm = matchMedia('(prefers-reduced-motion: reduce)').matches || !gsap;
+  const el = (tag, cls, html) => { const e = document.createElement(tag); if (cls) e.className = cls; if (html) e.innerHTML = html; return e; };
+  const say = (t) => window.LessonKit?.speak(t);
+  const HORN = $('.lx-say__ico')?.outerHTML || '';
+  $$('.lx-tw').forEach((w) => w.after(document.createElement('i')));
+
+  /* last word of every big title in gold italics */
+  $$('.lx-hero h1, .lx-panel h2').forEach((h) => { const t = h.textContent.replace(/\u00a0/g, ' ').trim().split(' '); if (t.length < 2) return; const w = t.pop(); h.textContent = `${t.join(' ')} `; const e = el('em'); e.textContent = w; h.append(e); });
+  const SEAM = ['Konto-auszug', 'Konto-auszüge', 'Dauer-auftrag', 'Dauer-aufträge', 'Geld-automat', 'Über-weisung', 'Erspar-nisse', 'Ein-kommen', 'Finanz-ministerin'];
+  $$('.lx-card__tr, .lx-card__sub b, .lx-card dd, .lx-table td[lang]').forEach((e) => { const w = document.createTreeWalker(e, NodeFilter.SHOW_TEXT); while (w.nextNode()) SEAM.forEach((m) => { w.currentNode.data = w.currentNode.data.replace(m.replace('-', ''), m.replace('-', '\u00ad')); }); });
+
+  /* ---------- wallets ---------- */
+  const scene = $('.lx-scene'); const tray = $('.gd-tray');
+  if (scene && tray) {
+    const U = ['', 'ein', 'zwei', 'drei', 'vier', 'fünf', 'sechs', 'sieben', 'acht', 'neun']; const Z = { 2: 'zwanzig', 3: 'dreißig', 4: 'vierzig', 5: 'fünfzig', 6: 'sechzig', 7: 'siebzig', 8: 'achtzig', 9: 'neunzig' };
+    const NUM = [21, 35, 47, 68, 99];
+    const stage = el('div', 'gd-stage'); scene.before(stage); stage.append(scene);
+    const arrow = (r) => `<svg viewBox="0 0 26 14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"${r ? ' style="rotate:180deg"' : ''}><path d="M2 7h21M17 2l6 5-6 5"/></svg>`;
+    const box = el('div', 'gd-box', `<div class="gd-say"><b></b><small></small><button type="button" class="lx-say" aria-label="Anhören">${HORN}</button></div><div class="gd-under"><div class="gd-ctl" role="group" aria-label="Richtung"><button type="button">ich${arrow(0)}du</button><button type="button">ich${arrow(1)}du</button></div><div class="gd-nums" role="group" aria-label="Betrag">${NUM.map((n) => `<button type="button">${n}</button>`).join('')}</div></div>`);
+    box.lang = 'de'; box.dataset.ui = ''; stage.append(box);
+    const line = $('.gd-say b', box); const small = $('.gd-say small', box); const dir = $$('.gd-ctl button', box); const num = $$('.gd-nums button', box);
+    const tok = [$('.gd-tok--u', tray), $('.gd-tok--t', tray)]; const word = $('.gd-word'); const mark = $('.gd-num');
+    const X = { ich: 115, du: 525 }; const MID = [272, 368];
+    let k = 0; let out = true; let tl = 0; let touched = false;
+    const spell = (n) => `${U[n % 10]}und${Z[Math.floor(n / 10)]}`;
+    const place = (i, x, y, s = 1) => tok[i].setAttribute('transform', `translate(${x.toFixed(1)} ${y.toFixed(1)}) scale(${s.toFixed(3)})`);
+    const text = () => { const n = NUM[k]; line.innerHTML = out ? `Ich leihe <mark>dir</mark> ${n} Euro.` : `Ich leihe <mark>mir</mark> ${n} Euro von dir.`; small.textContent = out ? `Du schuldest mir ${n} €.` : `Ich schulde dir ${n} €.`; };
+    const face = () => { const n = NUM[k]; $('text', tok[0]).textContent = n % 10; $('text', tok[1]).textContent = Math.floor(n / 10); word.innerHTML = `<i class="u">${U[n % 10]}</i><i class="k">und</i><i class="t">${Z[Math.floor(n / 10)]}</i>`; mark.textContent = n; };
+    const run = () => {
+      dir.forEach((b, i) => b.setAttribute('aria-pressed', String((i === 0) === out))); num.forEach((b, i) => b.setAttribute('aria-pressed', String(i === k)));
+      if (tl) tl.kill(); face(); text();
+      if (calm) { place(0, MID[0], 196); place(1, MID[1], 196); return; }
+      const a = out ? X.ich : X.du; const z = out ? X.du : X.ich; const o = [{ p: 0 }, { p: 0 }]; const parts = [$('.u', word), $('.t', word)];
+      const order = [0, 1]; gsap.set([...$$('i', word)], { opacity: 0.0 }); gsap.set('.gd-tok', { opacity: 1 });
+      const fly = (i) => () => { const p = o[i].p; if (p < 1) place(i, a + (MID[i] - a) * p, 96 + 100 * p - Math.sin(p * Math.PI) * 60, 0.45 + 0.55 * p); else { const q = p - 1; place(i, MID[i] + (z - MID[i]) * q, 196 - 100 * q - Math.sin(q * Math.PI) * 50, 1 - 0.55 * q); } };
+      order.forEach((i) => fly(i)());
+      tl = gsap.timeline();
+      order.forEach((i, j) => { tl.to(o[i], { p: 1, duration: 0.62, ease: 'power2.out', onUpdate: fly(i) }, j * 0.34).fromTo(parts[i], { opacity: 0, y: 14 }, { opacity: 1, y: 0, duration: 0.35, ease: 'power3.out' }, j * 0.34 + 0.4); });
+      tl.to($('.k', word), { opacity: 1, duration: 0.2 }, 0.62).from($('mark', line), { scale: 0.4, duration: 0.5, ease: 'back.out(3)', clearProps: 'transform' }, 0.2);
+      order.forEach((i, j) => tl.to(o[i], { p: 2, duration: 0.62, ease: 'power2.in', onUpdate: fly(i) }, 2.3 + j * 0.16));
+      const w = $(out ? '.gd-wal--du' : '.gd-wal--ich', tray).querySelector('.gd-bills');
+      tl.fromTo(w, { y: 0 }, { y: -12, duration: 0.16, yoyo: true, repeat: 1, ease: 'power2.out' }, 2.95);
+    };
+    dir.forEach((b, i) => b.addEventListener('click', () => { touched = true; out = i === 0; run(); }));
+    num.forEach((b, i) => b.addEventListener('click', () => { touched = true; k = i; run(); say(`${spell(NUM[i])} Euro`); }));
+    scene.addEventListener('click', () => { touched = true; out = !out; run(); });
+    $('.lx-say', box).addEventListener('click', () => say(line.textContent.replace(/\d+/, (n) => spell(+n))));
+    run();
+    if (!calm) {
+      gsap.timeline({ defaults: { ease: 'power3.out' } }).from('.lx-hero h1', { yPercent: 40, opacity: 0, duration: 0.9, clearProps: 'transform,opacity' }, 0).from('.gd-num', { opacity: 0, x: 60, duration: 1.4 }, 0.1).from('.gd-guil', { rotation: -40, transformOrigin: '50% 50%', opacity: 0, duration: 2.2, clearProps: 'opacity' }, 0).from('.gd-felt', { y: 40, opacity: 0, duration: 0.8, clearProps: 'transform,opacity' }, 0.1).from('.gd-euro', { y: -160, rotation: (i) => (i ? 120 : -90), duration: 0.9, stagger: 0.12, ease: 'bounce.out', clearProps: 'transform' }, 0.5);
+      gsap.delayedCall(4.6, () => { if (!touched) { out = false; run(); } });
+      gsap.delayedCall(9.2, () => { if (!touched) { out = true; k = 2; run(); } });
+    }
+  }
+
+  /* ---------- till tape with numbers ---------- */
+  const bar = $('.lx-gbar');
+  if (bar) {
+    const W = [['21', 'einundzwanzig'], ['47', 'siebenundvierzig'], ['3,50 €', 'drei Euro fünfzig'], ['99', 'neunundneunzig'], ['1.250 €', 'tausendzweihundertfünfzig Euro'], ['0,80 €', 'achtzig Cent']];
+    const b = el('div', '', '<svg class="gd-tape run" aria-hidden="true" focusable="false"><g class="run"></g></svg>').firstChild; bar.after(b); const g = $('g', b); let x = 0;
+    const add = (t, c) => { const e = document.createElementNS('http://www.w3.org/2000/svg', 'text'); e.textContent = t; e.setAttribute('x', x); e.setAttribute('y', 28); if (c) e.setAttribute('class', c); g.append(e); x += e.getComputedTextLength(); };
+    document.fonts.ready.then(() => { const put = () => W.forEach(([n, w]) => { add(n); x += 14; add(w, 'w'); x += 44; }); put(); const step = x; while (x < innerWidth + step + 1200) put(); if (calm) return; const tw = gsap.fromTo(g, { x: 0 }, { x: -step, duration: step / 36, ease: 'none', repeat: -1 }); new IntersectionObserver(([e]) => (e.isIntersecting ? tw.play() : tw.pause())).observe(b); });
+  }
+
+  /* ---------- the jar: one coin per word ---------- */
+  const st = $('.lx-story'); const cnt = $('.lx-found b[data-found]');
+  if (st && cnt) {
+    const all = +cnt.nextElementSibling.textContent;
+    const C = Array.from({ length: all }, (_, i) => { const row = Math.floor(i / 4); const col = i % 4; return [52 + col * 38 + (row % 2 ? 14 : 0) + ((i * 7) % 5), 232 - row * 27 - ((i * 5) % 7), (i * 37) % 24 - 12]; });
+    const jar = el('div', 'gd-jar', `<svg viewBox="0 0 240 290"><ellipse cx="120" cy="272" rx="96" ry="10" fill="#E4D8B8"/><path d="M40 62c-16 10-20 20-20 34v140q0 32 32 32h136q32 0 32-32V96c0-14-4-24-20-34z" fill="#FFFFFF" fill-opacity=".72"/><g class="gd-in">${C.map(([x, y, r], i) => `<g class="gd-c" transform="translate(${x} ${y}) rotate(${r})"><g><ellipse rx="23" ry="17" cy="4" fill="#A97F12"/><ellipse rx="23" ry="17" fill="${i % 3 === 1 ? '#D9A06A' : '#EBCB6C'}"/><ellipse rx="16" ry="11" fill="none" stroke="${i % 3 === 1 ? '#9A5F2C' : '#B58E1C'}" stroke-width="2"/></g></g>`).join('')}</g><path d="M40 62c-16 10-20 20-20 34v140q0 32 32 32h136q32 0 32-32V96c0-14-4-24-20-34z" fill="none" stroke="#17324D" stroke-width="4"/><path d="M36 106v110" stroke="#fff" stroke-width="7" stroke-linecap="round"/><path d="M38 40h164v22H38z" fill="#FFFDF8" stroke="#17324D" stroke-width="4" stroke-linejoin="round"/><path class="gd-lid" d="M34 24q0-8 8-8h156q8 0 8 8v14H34z" fill="#C9A227" stroke="#17324D" stroke-width="4"/><path d="M98 24h44" stroke="#17324D" stroke-width="6" stroke-linecap="round"/></svg>`);
+    jar.setAttribute('aria-hidden', 'true'); jar.dataset.ui = ''; st.prepend(jar);
+    const c = $$('.gd-c', jar); let had = -1;
+    const fill = () => { const n = +cnt.textContent; c.forEach((g, i) => { g.style.display = i < n ? '' : 'none'; if (i < n && i >= had && had >= 0 && !calm) gsap.fromTo(g.firstChild, { y: -(C[i][1] - 10) }, { y: 0, duration: 0.75, clearProps: 'transform', ease: 'bounce.out', delay: Math.min(0.5, (i - had) * 0.05) }); }); had = n; };
+    fill(); new MutationObserver(fill).observe(cnt, { childList: true, characterData: true, subtree: true });
+  }
+})();
 </script>
-</body></html>
+</body>
+</html>

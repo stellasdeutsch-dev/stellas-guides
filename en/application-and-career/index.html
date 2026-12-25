@@ -1,334 +1,760 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
-<script src="conf.js"></script>
-<script src="../app-kit/shim.min.js"></script>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>Bewerbung & Karriere · B2–C1</title>
-<link href="../app-kit/fonts/7f20943f71.css" rel="stylesheet">
-<style>
-:root{--bg:#eceef0;--paper:#ffffff;--ink:#23282e;--soft:#626c77;--line:#dadee2;
---graph:#33404d;--graph2:#222c36;--turq:#0f9b8e;--turq2:#0a6f66;--coral:#e2603f;--coral2:#b8472a;
---turqbg:#d4eeeb;--graphbg:#dfe3e7;--coralbg:#f8e0d8;
---der:#33404d;--die:#c0492f;--das:#0f9b8e;}
-*{margin:0;padding:0;box-sizing:border-box}
-body{font-family:"Sora",sans-serif;color:var(--ink);line-height:1.55;-webkit-font-smoothing:antialiased;padding-bottom:40px;background:var(--bg)}
-.wrap{max-width:580px;margin:0 auto;padding:0 16px}
-nav{position:sticky;top:0;z-index:5;background:rgba(236,238,240,.96);backdrop-filter:blur(9px);margin:0 -16px;padding:10px 16px;display:flex;gap:7px;overflow-x:auto;scrollbar-width:none;border-bottom:1px solid var(--graph)}
-nav::-webkit-scrollbar{display:none}
-nav a{flex:0 0 auto;font-family:"JetBrains Mono";font-size:12px;font-weight:600;text-decoration:none;color:var(--graph);background:var(--paper);padding:6px 12px;border-radius:4px;white-space:nowrap;border:1px solid var(--line)}
-nav a:active{background:var(--turq);color:#fff;border-color:var(--turq)}
-header{padding:30px 0 0}
-.cv{background:var(--paper);border:1px solid var(--line);border-radius:10px;overflow:hidden;box-shadow:0 4px 18px rgba(35,40,46,.07)}
-.cv .bar{background:var(--graph);color:#fff;padding:22px 20px;position:relative}
-.cv .bar::after{content:"";position:absolute;left:0;bottom:0;height:4px;width:100%;background:var(--turq)}
-.kick{display:inline-flex;align-items:center;gap:7px;font-family:"JetBrains Mono";font-size:11px;letter-spacing:.08em;text-transform:uppercase;font-weight:600;color:var(--turq);margin-bottom:8px}
-.kick svg{width:13px;height:13px}
-h1{font-weight:800;font-size:clamp(2rem,9vw,3rem);line-height:1.02;letter-spacing:-.02em}
-h1 .a{color:#fff}h1 .b{color:#7fd6cc}
-.sub{font-size:.98rem;color:#aeb8c2;font-weight:400;margin-top:6px}
-.cv .meta{display:flex;flex-wrap:wrap;gap:0;border-top:0}
-.cv .meta .m{flex:1 1 33%;padding:11px 14px;border-right:1px solid var(--line);border-bottom:1px solid var(--line);font-family:"JetBrains Mono";font-size:11px;color:var(--soft)}
-.cv .meta .m b{display:block;font-family:"Sora";font-size:13px;color:var(--ink);font-weight:700;margin-top:2px}
-.cv .meta .m:last-child{border-right:none}
-.tags{display:flex;flex-wrap:wrap;gap:6px;padding:13px 16px}
-.tag{font-family:"JetBrains Mono";font-size:11px;font-weight:600;padding:5px 11px;border-radius:4px;background:var(--bg);color:var(--soft);border:1px solid var(--line)}
-.tag.on{background:var(--graph);color:#fff;border-color:var(--graph)}
-.tag.t{background:var(--turq);color:#fff;border-color:var(--turq)}
-.intro{font-size:.96rem;color:var(--soft);margin:18px 0;background:var(--paper);border:1px solid var(--line);border-left:4px solid var(--turq);border-radius:6px;padding:14px 16px}
-.intro b{color:var(--ink)}
-.leg{display:flex;flex-wrap:wrap;gap:14px;margin:14px 0;padding:13px 16px;background:var(--paper);border:1px solid var(--line);border-radius:6px}
-.leg span{display:flex;align-items:center;gap:6px;font-size:.84rem;font-weight:600}
-.sw{width:13px;height:13px;border-radius:3px}
-.art{font-weight:700;font-family:"JetBrains Mono"}.art.der{color:var(--der)}.art.die{color:var(--die)}.art.das{color:var(--das)}
-.sh{display:flex;align-items:baseline;gap:11px;margin:44px 0 6px;border-bottom:2px solid var(--graph);padding-bottom:7px}
-.sh .n{font-family:"JetBrains Mono";font-weight:600;font-size:.95rem;color:#fff;background:var(--graph);padding:3px 9px;border-radius:4px}
-.sh h2{font-weight:800;font-size:1.4rem;letter-spacing:-.02em;text-transform:uppercase}
-.ssub{color:var(--soft);font-size:.9rem;margin-bottom:14px}
-.lvl{margin:24px 0 9px;font-family:"JetBrains Mono";font-weight:600;font-size:.73rem;letter-spacing:.05em;text-transform:uppercase;color:#fff;background:var(--der);padding:5px 12px;border-radius:4px;display:inline-block}
-.lvl.l2{background:var(--turq2)}.lvl.l3{background:var(--coral2)}
-.w{display:flex;gap:13px;align-items:flex-start;background:var(--paper);border:1px solid var(--line);border-radius:8px;padding:13px 15px;margin-bottom:8px}
-.w .ic{flex:0 0 44px;width:44px;height:44px;border-radius:8px;display:grid;place-items:center;background:var(--graphbg);color:var(--graph)}
-.w.l2 .ic{background:var(--turqbg);color:var(--turq2)}
-.w.l3 .ic{background:var(--coralbg);color:var(--coral2)}
-.w .ic svg{width:24px;height:24px}
-.w .t{font-size:1.08rem;font-weight:700;line-height:1.16}
-.w .tr{font-family:"JetBrains Mono";font-size:.74rem;color:var(--graph);font-weight:500;margin-top:3px}.w .tr::before{content:"["}.w .tr::after{content:"]"}
-.w.l2 .tr{color:var(--turq2)}.w.l3 .tr{color:var(--coral2)}
-.w .ru{font-size:.93rem;font-weight:600;margin-top:1px}
-.w .ex{font-size:.85rem;color:var(--soft);font-style:italic;margin-top:5px;font-family:"Source Serif 4",serif}
-.p{background:var(--paper);border:1px solid var(--line);border-radius:7px;padding:12px 15px;margin-bottom:7px;border-left:4px solid var(--turq)}
-.p .de{font-weight:700;font-size:1rem}
-.p .tr{font-family:"JetBrains Mono";font-size:.74rem;color:var(--turq2);font-weight:500;margin-top:2px}
-.p .ru{font-size:.87rem;color:var(--soft);margin-top:1px}
-.booster{background:var(--graph);color:#d8dde2;border-radius:10px;padding:22px 18px;margin-top:6px;border-top:4px solid var(--turq)}
-.booster .bh{font-weight:800;font-size:.84rem;letter-spacing:.03em;text-transform:uppercase;color:var(--turq);margin:24px 0 12px;display:flex;align-items:center;gap:8px}
-.booster .bh:first-child{margin-top:0}
-.booster .bh svg{width:18px;height:18px}
-.booster .bh.co{color:#f0a78f}.booster .bh.gr{color:#aab6c2}
-.red{background:rgba(255,255,255,.05);border-left:3px solid var(--turq);padding:10px 13px;margin-bottom:7px;border-radius:0 6px 6px 0}
-.red .de{font-weight:600;font-size:.98rem;color:#fff}
-.red .ru{font-size:.85rem;color:#9aa6b3;margin-top:1px}
-.gram{background:var(--paper);color:var(--ink);padding:15px 16px;border-radius:7px}
-.gram p{font-size:.91rem;line-height:1.58;margin-bottom:6px}
-.gram .ex{font-size:.92rem;background:var(--turqbg);padding:9px 12px;margin:7px 0;border-radius:6px;font-family:"Source Serif 4",serif}
-.gram b{color:var(--turq2)}.gram .o{color:var(--coral2);font-weight:700}.gram u{color:var(--coral2);text-decoration:none;font-weight:700}
-.wb{display:grid;gap:7px;margin-top:4px}
-.wbi{background:var(--paper);color:var(--ink);padding:11px 14px;border-radius:7px;border:1px solid var(--line)}
-.wbi .root{font-weight:700;font-size:.96rem;color:var(--graph)}
-.wbi .deriv{font-size:.86rem;color:var(--soft);margin-top:3px;line-height:1.55}
-.wbi .deriv b{color:var(--ink);font-weight:700}
-.pair{display:flex;align-items:center;gap:8px;padding:9px 0;border-bottom:1px solid rgba(255,255,255,.12);font-size:.93rem}
-.pair .l,.pair .r{font-weight:600;color:#fff}
-.pair .sym{font-family:"JetBrains Mono";font-weight:600;color:var(--turq);width:18px;text-align:center;flex:0 0 18px}
-.pair .pru{margin-left:auto;font-size:.79rem;color:#9aa6b3;text-align:right}
-.chat{background:var(--paper);border:1px solid var(--line);border-radius:10px;overflow:hidden}
-.chat .top{background:var(--graph);color:#fff;padding:14px;font-weight:700;text-align:center;font-size:.94rem;border-bottom:3px solid var(--turq)}
-.chat .body{padding:15px}
-.msg{max-width:85%;margin-bottom:9px;padding:11px 14px;font-size:.92rem;line-height:1.45;border-radius:10px}
-.msg.l{background:var(--graphbg);border-bottom-left-radius:3px}
-.msg.r{background:var(--turq);color:#fff;margin-left:auto;border-bottom-right-radius:3px}
-.msg b{font-weight:700;text-decoration:underline;text-underline-offset:2px}
-.msg .who{display:block;font-family:"JetBrains Mono";font-size:.64rem;text-transform:uppercase;letter-spacing:.04em;opacity:.7;font-weight:600;margin-bottom:2px}
-.read{background:var(--paper);border:1px solid var(--line);border-top:4px solid var(--turq);border-radius:10px;padding:20px 18px}
-.read h3{font-family:"Source Serif 4",serif;font-weight:600;font-size:1.3rem;margin-bottom:10px;color:var(--graph)}
-.read p{font-size:1rem;line-height:1.74;font-family:"Source Serif 4",serif}.read b{font-weight:600;color:var(--turq2);font-family:"Sora"}
-.read .ru{margin-top:14px;padding-top:13px;border-top:1px dashed var(--line);font-size:.92rem;color:var(--soft);line-height:1.62}
-.read .ru b{color:var(--soft);font-weight:700;font-family:"Sora"}
-.tgl{margin-top:13px;background:var(--graph);color:#fff;border:none;padding:11px 22px;border-radius:6px;font-family:"JetBrains Mono";font-weight:600;cursor:pointer}
-.quiz{background:var(--paper);border:1px solid var(--line);border-radius:10px;padding:20px 18px}
-.qp{height:7px;background:var(--line);border-radius:999px;overflow:hidden;margin-bottom:16px}.qp i{display:block;height:100%;background:linear-gradient(90deg,var(--graph),var(--turq));width:0;transition:.4s}
-.qt{font-size:1.12rem;font-weight:700;margin-bottom:13px;line-height:1.3}
-.opt{display:block;width:100%;text-align:left;background:var(--bg);border:1px solid var(--line);padding:12px 15px;margin-bottom:8px;border-radius:7px;font-family:inherit;font-size:.95rem;font-weight:600;color:var(--ink);cursor:pointer}
-.opt.ok{background:var(--turqbg);border-color:var(--turq);color:var(--turq2)}
-.opt.no{background:var(--coralbg);border-color:var(--coral);color:var(--coral2)}
-.exp{font-size:.86rem;color:var(--soft);margin-top:2px;padding:12px 14px;background:var(--graphbg);border-radius:6px;display:none}.exp.show{display:block}
-.qf{display:flex;justify-content:space-between;align-items:center;margin-top:13px;gap:10px}.qs{font-family:"JetBrains Mono";font-weight:600;font-size:.95rem;color:var(--turq2)}
-.qn{background:var(--graph);color:#fff;border:none;padding:11px 24px;border-radius:6px;font-family:"JetBrains Mono";font-weight:600;cursor:pointer}.qn:disabled{opacity:.3}
-.qr{text-align:center;padding:14px}.qr .big{font-size:2.8rem;font-weight:800;color:var(--graph)}
-footer{margin-top:46px;padding:18px 0;text-align:center;font-family:"JetBrains Mono";font-weight:500;font-size:.8rem;color:var(--soft);border-top:1px solid var(--graph)}
-</style><style>[data-cut]{display:none!important}footer{display:none!important}img.fe{display:inline-block;width:1em;height:1em;vertical-align:-.12em}html,body{overflow-x:clip}h1,h2,h3{overflow-wrap:anywhere}h3.truncate{white-space:normal;overflow:visible;text-overflow:clip}@media (max-width:640px){.flex>.flex-1{min-width:0}}@media (max-width:480px){.w-max:has(>button){width:auto;max-width:100%;flex-wrap:wrap}.flex:has(>input):has(>button){flex-wrap:wrap}.flex:has(>input):has(>button)>input{min-width:0;max-width:100%}}@media (max-width:360px){body{-webkit-hyphens:auto;hyphens:auto;hyphenate-limit-chars:11 4 4}:is(nav,header) :is(button,a):not(:has(svg)){font-size:12px;padding-inline:8px}}:lang(de){-webkit-hyphens:auto;hyphens:auto;hyphenate-limit-chars:12 4 4}@media (max-width:640px){:is(nav,header):is(.sticky,.fixed) :is(.text-xl,.text-lg,.text-2xl).font-bold{font-size:1rem;line-height:1.2;white-space:nowrap}:is(nav,header):is(.sticky,.fixed) .tracking-widest{display:none}}@media (max-width:640px){nav{flex-wrap:wrap;overflow-x:visible!important}}@media (max-width:360px){:has(>.pru){flex-wrap:wrap}.pru{min-width:0;overflow-wrap:break-word;hyphens:auto}}</style>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light">
+<meta name="lesson:topic" content="l-210">
+<meta name="lesson:version" content="1">
+<meta name="lesson:lesson" content="1">
+<title>Bewerbung &amp; Karriere · Stellas B2</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="../kit/v1/kit.css">
+<link rel="stylesheet" href="../kit/v1/lexicon.css">
+<link rel="stylesheet" href="../kit/v1/lexicon-fonts.css">
+<link rel="stylesheet" href="media/design.css">
 </head>
-<body>
-<svg width="0" height="0" style="position:absolute"><defs>
-<symbol id="ic-doc" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"><path d="M6 3h8l4 4v14H6V3ZM14 3v4h4M9 12h6M9 16h4"/></g></symbol>
-<symbol id="ic-cv" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"><rect x="4" y="3" width="16" height="18" rx="1"/><circle cx="9" cy="8" r="2"/><path d="M13 7h4M13 10h4M6 14h12M6 17h9"/></g></symbol>
-<symbol id="ic-letter" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="1"/><path d="M3 6l9 7 9-7"/></g></symbol>
-<symbol id="ic-person" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"><circle cx="12" cy="8" r="4"/><path d="M5 21a7 7 0 0 1 14 0"/></g></symbol>
-<symbol id="ic-talk2" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"><circle cx="9" cy="8" r="3"/><path d="M3 20a6 6 0 0 1 12 0M15 7h6M15 10h4M18 13v4l3-2-3-2Z"/></g></symbol>
-<symbol id="ic-skill" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"><path d="M12 3l2.5 5 5.5.8-4 3.9 1 5.5L12 16l-5 2.7 1-5.5-4-3.9 5.5-.8L12 3Z"/></g></symbol>
-<symbol id="ic-up" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 17l6-6 4 4 6-7M16 8h4v4"/></g></symbol>
-<symbol id="ic-target" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1.5"/></g></symbol>
-<symbol id="ic-net" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"><circle cx="12" cy="5" r="2"/><circle cx="5" cy="18" r="2"/><circle cx="19" cy="18" r="2"/><path d="M12 7v4M12 11l-5 5M12 11l5 5"/></g></symbol>
-<symbol id="ic-clock" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></g></symbol>
-<symbol id="ic-check" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l5 5L20 7"/></g></symbol>
-<symbol id="ic-sign" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3 18c4 0 4-8 7-8s2 6 5 6 3-4 6-4M3 21h18"/></g></symbol>
-<symbol id="ic-search" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><circle cx="10" cy="10" r="6"/><path d="M14.5 14.5L20 20"/></g></symbol>
-<symbol id="ic-cal" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"><rect x="3" y="5" width="18" height="16" rx="1"/><path d="M3 9h18M8 3v4M16 3v4"/></g></symbol>
-<symbol id="ic-suit" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"><path d="M8 4l4 3 4-3 3 4-3 13H8L5 8l3-4ZM12 7v14"/></g></symbol>
-<symbol id="ic-hand" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"><path d="M3 11l4-1 5 3 5-3 4 1-2 6-3 1-4-2-4 2-3-1-2-6ZM12 13v3"/></g></symbol>
-<symbol id="ic-star" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"><path d="M12 3l2.5 5 5.5.8-4 3.9 1 5.5L12 16l-5 2.7 1-5.5-4-3.9 5.5-.8L12 3Z"/></g></symbol>
-<symbol id="ic-grow" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20v-9M12 11c0-3-2-5-5-5 0 3 2 5 5 5ZM12 13c0-3 2-5 5-5 0 3-2 5-5 5Z"/></g></symbol>
-<symbol id="ic-mail2" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"><path d="M4 4h16v16H4V4ZM4 8h16M8 12h8M8 15h5"/></g></symbol>
-<symbol id="ic-stack" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"><path d="M12 3l9 5-9 5-9-5 9-5ZM3 13l9 5 9-5M3 17l9 5 9-5"/></g></symbol>
-<symbol id="ic-swap" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 8h13l-3-3M20 16H7l3 3"/></g></symbol>
-<symbol id="ic-talk" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"><path d="M4 5h16v11H8l-4 4V5Z"/><path d="M8 9h8M8 12h5"/></g></symbol>
-</defs></svg>
-
-<div class="wrap">
-<nav><a href="#w">Wörter</a><a href="#s">Sätze</a><a href="#c">Chat</a><a href="#t">Text</a><a href="#b">Prüfung</a><a href="#q">Quiz</a></nav>
-<header>
-<div class="cv">
-<div class="bar">
-<span class="kick"><svg><use href="#ic-doc"/></svg>Wortschatz · Thema 14</span>
-<h1><span class="a">Bewerbung</span><br><span class="b">&amp; Karriere</span></h1>
-<div class="sub">Applications and careers: résumé, interview, promotion</div>
-</div>
-<div class="meta">
-<div class="m">Niveau<b>B1 – C1</b></div>
-<div class="m">Wörter<b>45 + 22</b></div>
-<div class="m">Fokus<b>Konjunktiv II</b></div>
-</div>
-<div class="tags"><span class="tag on">B1</span><span class="tag on">B2</span><span class="tag on">C1</span><span class="tag">45 Wörter</span><span class="tag">22 Wendungen</span><span class="tag t">+ Prüfung</span></div>
-</div>
+<body class="lx" data-city="hamburg" data-type="lexik" data-design="l-210">
+<!-- Собрано pnpm build l-210. Руками не править: содержание в lessons/l-210/lesson.json, оформление в media/. -->
+<header class="lx-app">
+  <span class="lx-app__logo"><span class="lx-app__ico"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="m5 8 6 6" /> <path d="m4 14 6-6 2-3" /> <path d="M2 5h12" /> <path d="M7 2h1" /> <path d="m22 22-5-10-5 10" /> <path d="M14 18h6" /> </svg></span></span>
+  <div class="lx-app__t"><b>Stellas · B2</b><small lang="de">Bewerbung &amp; Karriere</small></div>
+  
+  <div class="lx-app__prog" title="Lesson sections done"><svg class="lx-ring lx-app__ring" viewBox="0 0 36 36" aria-hidden="true"><circle class="lx-ring__bg" cx="18" cy="18" r="15.9155"/><circle class="lx-ring__fg" cx="18" cy="18" r="15.9155" pathLength="100" stroke-dasharray="0 100"/><text x="18" y="21" text-anchor="middle">0%</text></svg></div>
 </header>
-<p class="intro">Looking for a job is a practical topic: résumé, cover letter, interview, moving up. <b>45 words + 22 phrases</b>, a dialogue, a text with translation, and an expanded <b>Prüfungs-Booster</b>: Redemittel, word formation, collocations, pairs, and grammar (Konjunktiv II for polite phrasing).</p>
-<div class="leg"><span><i class="sw" style="background:var(--der)"></i><span class="art der">der</span></span><span><i class="sw" style="background:var(--die)"></i><span class="art die">die</span></span><span><i class="sw" style="background:var(--das)"></i><span class="art das">das</span></span></div>
-
-<section id="w"><div class="sh"><span class="n">01</span><h2>Wortschatz</h2></div><p class="ssub">45 words by level, B1 → C1</p><div id="vocab"></div></section>
-<section id="s"><div class="sh"><span class="n">02</span><h2>Wendungen</h2></div><p class="ssub">22 phrases about applications and careers</p><div id="phr"></div></section>
-
-<section id="c"><div class="sh"><span class="n">03</span><h2>Chat-Dialog</h2></div><p class="ssub">Nina and Tim before the interview</p>
-<div class="chat"><div class="top">Nina &amp; Tim · Vor dem Vorstellungsgespräch</div><div class="body">
-<div class="msg l"><span class="who">Nina</span>Morgen ist mein <b>Vorstellungsgespräch</b>! Meine <b>Bewerbungsunterlagen</b> habe ich schon abgeschickt.</div>
-<div class="msg r"><span class="who">Tim</span>Super! Hast du dein <b>Anschreiben</b> auf die <b>Stellenanzeige</b> zugeschnitten? Das ist entscheidend.</div>
-<div class="msg l"><span class="who">Nina</span>Ja, und im <b>Lebenslauf</b> habe ich meine <b>Berufserfahrung</b> und <b>Qualifikationen</b> betont.</div>
-<div class="msg r"><span class="who">Tim</span>Perfekt. Im Gespräch solltest du deine <b>Stärken</b> nennen – aber auch eine echte <b>Schwäche</b>.</div>
-<div class="msg l"><span class="who">Nina</span>Stimmt. Ich würde sagen, ich sei manchmal zu <b>perfektionistisch</b>. Wie wirkt das?</div>
-<div class="msg r"><span class="who">Tim</span>Gut, solange du zeigst, dass du daran arbeitest. Frag am Ende auch nach <b>Aufstiegschancen</b>.</div>
-<div class="msg l"><span class="who">Nina</span>Mache ich. Hauptsache, ich hinterlasse einen guten <b>Eindruck</b> und überzeuge den <b>Personaler</b>.</div>
-<div class="msg r"><span class="who">Tim</span>Das schaffst du! Sei du selbst – ich würde mich an deiner Stelle gar nicht so stressen 😊</div>
-</div></div></section>
-
-<section id="t"><div class="sh"><span class="n">04</span><h2>Lesetext</h2></div><p class="ssub">The path to your dream job: a B2–C1 text + translation</p>
-<div class="read"><h3>Der Weg zum Traumjob</h3>
-<p>Wer sich erfolgreich <b>bewerben</b> möchte, sollte sorgfältig vorgehen. Zuerst durchsucht man <b>Stellenanzeigen</b> und prüft, ob das eigene <b>Profil</b> zur <b>Stelle</b> passt. Dann stellt man die <b>Bewerbungsunterlagen</b> zusammen: ein überzeugendes <b>Anschreiben</b>, einen lückenlosen <b>Lebenslauf</b> und relevante <b>Zeugnisse</b>. Im <b>Anschreiben</b> sollte man begründen, warum man sich für die Position <b>eignet</b> und welche <b>Qualifikationen</b> man mitbringt. Wird man zum <b>Vorstellungsgespräch</b> eingeladen, ist eine gute <b>Vorbereitung</b> das A und O. Man sollte sich über das <b>Unternehmen</b> informieren und überzeugend auftreten. Es wäre ratsam, eigene <b>Stärken</b> hervorzuheben, ohne arrogant zu wirken. Nach dem Gespräch heißt es oft warten. Bekommt man eine <b>Zusage</b>, kann man über <b>Gehalt</b> und <b>Aufstiegschancen</b> verhandeln. Bei einer <b>Absage</b> sollte man nicht aufgeben – manchmal ist der nächste Versuch der erfolgreiche.</p>
-<button class="tgl" onclick="this.nextElementSibling.style.display='block';this.style.display='none'">Translation ↓</button>
-<div class="ru" style="display:none">If you want to <b>apply</b> successfully, you should go about it carefully. First you go through <b>job ads</b> and check whether your own <b>profile</b> fits the <b>position</b>. Then you put together your <b>application documents</b>: a convincing <b>cover letter</b>, a <b>résumé</b> without gaps, and the relevant <b>certificates</b>. In the <b>cover letter</b>, explain why you're <b>right</b> for the position and what <b>qualifications</b> you bring. If you get invited to an <b>interview</b>, good <b>preparation</b> is everything. Find out about the <b>company</b> and come across as convincing. It would be wise to highlight your own <b>strengths</b> without seeming arrogant. After the interview, you often have to wait. If you get an <b>offer</b>, you can negotiate your <b>salary</b> and <b>chances of promotion</b>. If you get a <b>rejection</b>, don't give up: sometimes the next try is the one that works.</div>
-</div></section>
-
-<section id="b"><div class="sh"><span class="n">05</span><h2>Booster</h2></div><p class="ssub">Redemittel, word formation, collocations, and pairs</p>
-<div class="booster">
-<div class="bh"><svg><use href="#ic-talk"/></svg>Redemittel · Anschreiben &amp; Gespräch</div>
-<div id="red"></div>
-<div class="bh gr"><svg><use href="#ic-stack"/></svg>Wortbildung · roots and derivatives</div>
-<div class="wb" id="wb"></div>
-<div class="bh co"><svg><use href="#ic-clock"/></svg>Mini-Grammatik · Konjunktiv II (politeness)</div>
-<div class="gram">
-<p>In applications and interviews, <b>Konjunktiv II</b> sounds polite and careful, like “would” and “could” in English: <span class="o">würde</span> + Infinitiv, and also <span class="o">wäre, hätte, könnte, möchte</span>.</p>
-<div class="ex">Ich <b>würde</b> mich sehr über eine Einladung <b>freuen</b>. · Es <b>wäre</b> mir eine große Freude … · Ich <b>hätte</b> eine Frage.</div>
-<p>Compare blunt and polite: <u>Ich will mehr Gehalt.</u> → <b>Ich würde gern über das Gehalt sprechen.</b> This is how you phrase requests and suggestions.</p>
+<main>
+  <section data-section="intro" data-words="36" class="lx-hero">
+      <div class="lx-scene" aria-hidden="true" data-ui><div class="bw-stage">
+  <img class="bw-chair" src="media/sessel.webp" width="1120" height="862" alt="" decoding="async" fetchpriority="high">
+  <div class="bw-sheet bw-sheet--1"><svg viewBox="0 0 120 150" focusable="false"><path d="M0 0h104l16 16v134H0z" fill="#FFFEFB"/><path d="M104 0v16h16z" fill="#DAD6CB"/><path d="M14 18h46M14 27h34" stroke="#2F3532" stroke-width="4"/><path d="M14 46h88M14 57h92M14 68h84M14 79h90M14 90h50M14 107h90M14 118h72" stroke="#C9C6BC" stroke-width="3"/></svg>
+    <svg class="bw-stamp" viewBox="0 0 120 120" focusable="false"><circle cx="60" cy="60" r="55" fill="none" stroke="currentColor" stroke-width="4"/><circle cx="60" cy="60" r="46" fill="none" stroke="currentColor" stroke-width="2"/><path d="M30 38h60M30 84h60" stroke="currentColor" stroke-width="2"/><text x="60" y="69" text-anchor="middle" font-size="23" font-weight="700" fill="currentColor">Zusage</text></svg>
+  </div>
 </div>
-<div class="bh co"><svg><use href="#ic-doc"/></svg>Kollokationen · “word + word”</div>
-<div class="gram">
-<p><b>eine Bewerbung</b> einreichen / abschicken · <b>sich auf eine Stelle</b> bewerben · <b>einen Lebenslauf</b> erstellen · <b>zum Gespräch</b> einladen · <b>einen guten Eindruck</b> hinterlassen · <b>eine Zusage</b> ↔ <b>eine Absage</b> bekommen · <b>Karriere</b> machen · <b>befördert</b> werden · <b>das Gehalt</b> verhandeln.</p>
-</div>
-<div class="bh"><svg><use href="#ic-swap"/></svg>Synonyme &amp; Gegenteile</div>
-<div id="pairs"></div>
-</div></section>
+<div class="bw-strip"><p class="bw-run" lang="de"><span>Lebenslauf</span><i></i><span>Anschreiben</span><i></i><span>Zeugnis</span><i></i><span>Gespräch</span><i></i><span>Probezeit</span><i></i><span>Zusage</span><i></i><span>Lebenslauf</span><i></i><span>Anschreiben</span><i></i><span>Zeugnis</span><i></i><span>Gespräch</span><i></i><span>Probezeit</span><i></i><span>Zusage</span><i></i></p></div></div>
+      <h1 lang="de">Bewerbung &amp; Karriere</h1>
+      <p class="lx-hero__tr">Job applications and career</p>
+      <p class="lx-tag">B2 · <span lang="de">Hamburg</span> · vocabulary</p>
+      
+      <p class="lx-hero__intro">My reference from work said I “always made an effort”. I was proud of it until Henning read it. Words for your application folder, the interview and the career after it. Plus how to read praise that isn't praise at all.</p>
+      <ul class="lx-stats" data-ui>
+        <li><b>26</b><span>words and phrases</span></li><li><b>3</b><span>dialogues</span></li><li><b>30</b><span>tasks</span></li><li><b>18</b><span>minutes</span></li>
+      </ul>
+      <p class="lx-gbar" data-ui aria-label="Word groups"><span class="lx-gbar__s" data-g="0" style="--w:8" title="The folder: 8"></span><span class="lx-gbar__s" data-g="1" style="--w:10" title="The interview: 10"></span><span class="lx-gbar__s" data-g="2" style="--w:8" title="The career: 8"></span></p>
+  </section>
 
-<section id="q"><div class="sh"><span class="n">06</span><h2>Quiz</h2></div><p class="ssub">8 questions, level B2–C1, with answers</p>
-<div class="quiz"><div class="qp"><i id="qbar"></i></div><div id="qbody"><div class="qt" id="qt"></div><div id="qo"></div><div class="exp" id="qe"></div></div>
-<div class="qf"><span class="qs" id="qs">0 / 8</span><button class="qn" id="qn" disabled>Weiter ›</button></div></div></section>
+  <nav class="lx-tabs" data-scrollbar role="tablist" aria-label="Lesson sections">
+    <button type="button" class="lx-tab" role="tab" id="t-woerter" aria-controls="p-woerter" aria-selected="true" tabindex="0" data-tab="woerter"><span class="lx-tab__ico"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M12 5v16" /> <path d="M20.001 19A2 2 0 0022 17V5a2 2 0 00-1.999-2L16 3.002A5 5 0 0012 5a5 5 0 00-4-2H4a2 2 0 00-2 2v12a2 2 0 001.999 2H8a5 5 0 014 2 5 5 0 014-2z" /> </svg></span><b lang="de">Wörter</b><small>words</small><span class="lx-tab__ok" aria-hidden="true"></span></button>
+    <button type="button" class="lx-tab" role="tab" id="t-geschichte" aria-controls="p-geschichte" aria-selected="false" tabindex="-1" data-tab="geschichte"><span class="lx-tab__ico"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M15 12h-5" /> <path d="M15 8h-5" /> <path d="M19 17V5a2 2 0 0 0-2-2H4" /> <path d="M8 21h12a2 2 0 0 0 2-2v-1a1 1 0 0 0-1-1H11a1 1 0 0 0-1 1v1a2 2 0 1 1-4 0V5a2 2 0 1 0-4 0v2a1 1 0 0 0 1 1h3" /> </svg></span><b lang="de">Geschichte</b><small>story</small><span class="lx-tab__ok" aria-hidden="true"></span></button>
+    <button type="button" class="lx-tab" role="tab" id="t-dialoge" aria-controls="p-dialoge" aria-selected="false" tabindex="-1" data-tab="dialoge"><span class="lx-tab__ico"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M16 10a2 2 0 0 1-2 2H6.828a2 2 0 0 0-1.414.586l-2.202 2.202A.71.71 0 0 1 2 14.286V4a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z" /> <path d="M20 9a2 2 0 0 1 2 2v10.286a.71.71 0 0 1-1.212.502l-2.202-2.202A2 2 0 0 0 17.172 19H10a2 2 0 0 1-2-2v-1" /> </svg></span><b lang="de">Dialoge</b><small>dialogues</small><span class="lx-tab__ok" aria-hidden="true"></span></button>
+    <button type="button" class="lx-tab" role="tab" id="t-uebung" aria-controls="p-uebung" aria-selected="false" tabindex="-1" data-tab="uebung"><span class="lx-tab__ico"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M17.596 12.768a2 2 0 1 0 2.829-2.829l-1.768-1.767a2 2 0 0 0 2.828-2.829l-2.828-2.828a2 2 0 0 0-2.829 2.828l-1.767-1.768a2 2 0 1 0-2.829 2.829z" /> <path d="m2.5 21.5 1.4-1.4" /> <path d="m20.1 3.9 1.4-1.4" /> <path d="M5.343 21.485a2 2 0 1 0 2.829-2.828l1.767 1.768a2 2 0 1 0 2.829-2.829l-6.364-6.364a2 2 0 1 0-2.829 2.829l1.768 1.767a2 2 0 0 0-2.828 2.829z" /> <path d="m9.6 14.4 4.8-4.8" /> </svg></span><b lang="de">Übung</b><small>practice</small><span class="lx-tab__ok" aria-hidden="true"></span></button>
+    <button type="button" class="lx-tab" role="tab" id="t-quest" aria-controls="p-quest" aria-selected="false" tabindex="-1" data-tab="quest"><span class="lx-tab__ico"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <line x1="6" x2="10" y1="11" y2="11" /> <line x1="8" x2="8" y1="9" y2="13" /> <line x1="15" x2="15.01" y1="12" y2="12" /> <line x1="18" x2="18.01" y1="10" y2="10" /> <path d="M17.32 5H6.68a4 4 0 0 0-3.978 3.59c-.006.052-.01.101-.017.152C2.604 9.416 2 14.456 2 16a3 3 0 0 0 3 3c1 0 1.5-.5 2-1l1.414-1.414A2 2 0 0 1 9.828 16h4.344a2 2 0 0 1 1.414.586L17 18c.5.5 1 1 2 1a3 3 0 0 0 3-3c0-1.545-.604-6.584-.685-7.258-.007-.05-.011-.1-.017-.151A4 4 0 0 0 17.32 5z" /> </svg></span><b lang="de">Quest</b><small>quest</small><span class="lx-tab__ok" aria-hidden="true"></span></button>
+    <button type="button" class="lx-tab" role="tab" id="t-test" aria-controls="p-test" aria-selected="false" tabindex="-1" data-tab="test"><span class="lx-tab__ico"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M21.801 10A10 10 0 1 1 17 3.335" /> <path d="m9 11 3 3L22 4" /> </svg></span><b lang="de">Test</b><small>test</small><span class="lx-tab__ok" aria-hidden="true"></span></button>
+    <button type="button" class="lx-tab" role="tab" id="t-merkzettel" aria-controls="p-merkzettel" aria-selected="false" tabindex="-1" data-tab="merkzettel"><span class="lx-tab__ico"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M13.4 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-7.4" /> <path d="M2 6h4" /> <path d="M2 10h4" /> <path d="M2 14h4" /> <path d="M2 18h4" /> <path d="M21.378 5.626a1 1 0 1 0-3.004-3.004l-5.01 5.012a2 2 0 0 0-.506.854l-.837 2.87a.5.5 0 0 0 .62.62l2.87-.837a2 2 0 0 0 .854-.506z" /> </svg></span><b lang="de">Merkzettel</b><small>summary</small><span class="lx-tab__ok" aria-hidden="true"></span></button>
+    <span class="lx-tabs__line" aria-hidden="true"></span>
+  </nav>
 
-<footer>Wortschatz · Bewerbung &amp; Karriere · B1–C1</footer>
-</div>
+  <section data-section="woerter" data-words="541" id="p-woerter" class="lx-panel" role="tabpanel" aria-labelledby="t-woerter">
+      <div class="lx-ph">
+        <h2>Vocabulary</h2>
+        <p class="lx-kicker"><span class="lx-kicker__ico"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M12 5v16" /> <path d="M20.001 19A2 2 0 0022 17V5a2 2 0 00-1.999-2L16 3.002A5 5 0 0012 5a5 5 0 00-4-2H4a2 2 0 00-2 2v12a2 2 0 001.999 2H8a5 5 0 014 2 5 5 0 014-2z" /> </svg></span><span lang="de">Wörter</span></p>
+        <p class="lx-hint">Tap a card: it flips over and shows the forms and examples.</p>
+        <div class="lx-tools" data-ui><button type="button" class="lx-chip" data-filter="all" aria-pressed="true">All words</button><button type="button" class="lx-chip" data-filter="0" aria-pressed="false">The folder</button><button type="button" class="lx-chip" data-filter="1" aria-pressed="false">The interview</button><button type="button" class="lx-chip" data-filter="2" aria-pressed="false">The career</button><input type="search" class="lx-search" placeholder="Search for a word or translation" aria-label="Search for a word or translation" autocomplete="off" spellcheck="false"></div>
+        <div class="lx-learn" data-ui><svg class="lx-ring lx-learn__ring" viewBox="0 0 36 36" aria-hidden="true"><circle class="lx-ring__bg" cx="18" cy="18" r="15.9155"/><circle class="lx-ring__fg" cx="18" cy="18" r="15.9155" pathLength="100" stroke-dasharray="0 100"/><text x="18" y="21" text-anchor="middle">0</text></svg><p>Learned <b data-known>0</b> of <b>26</b></p><label class="lx-switch"><input type="checkbox" data-hide-ru> Hide translation</label></div>
+      </div>
+      <p class="lx-empty" data-ui hidden>Nothing found</p>
+      <h3 class="lx-group" data-g="0"><span class="lx-group__ico"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="m6 14 1.5-2.9A2 2 0 0 1 9.24 10H20a2 2 0 0 1 1.94 2.5l-1.54 6a2 2 0 0 1-1.95 1.5H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h3.9a2 2 0 0 1 1.69.9l.81 1.2a2 2 0 0 0 1.67.9H18a2 2 0 0 1 2 2v2" /> </svg></span><span>The folder</span></h3>
+      <div class="lx-cards" data-g="0">
+        <article class="lx-card" data-word="die Stellenanzeige" data-g="0" tabindex="0">
+          <div class="lx-card__face">
+            <div class="lx-card__top"><span class="lx-ico"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M15 18h-5" /> <path d="M18 14h-8" /> <path d="M4 22h16a2 2 0 0 0 2-2V4a2 2 0 0 0-2-2H8a2 2 0 0 0-2 2v16a2 2 0 0 1-4 0v-9a2 2 0 0 1 2-2h2" /> <rect width="8" height="4" x="10" y="6" rx="1" /> </svg></span><div class="lx-card__w"><b class="lx-card__tr" lang="de"><i class="lx-art lx-art--die">die</i> Stellenanzeige</b><span class="lx-card__ru">job ad</span></div><button type="button" class="lx-say" data-say="die Stellenanzeige" aria-label="Listen: die Stellenanzeige" data-ui><span class="lx-say__ico"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M11 4.702a.705.705 0 0 0-1.203-.498L6.413 7.587A1.4 1.4 0 0 1 5.416 8H3a1 1 0 0 0-1 1v6a1 1 0 0 0 1 1h2.416a1.4 1.4 0 0 1 .997.413l3.383 3.384A.705.705 0 0 0 11 19.298z" /> <path d="M16 9a5 5 0 0 1 0 6" /> <path d="M19.364 18.364a9 9 0 0 0 0-12.728" /> </svg></span></button></div>
+            <p class="lx-card__sub" data-ui><span>pl.</span> <b lang="de">die Stellenanzeigen</b></p>
+            <p class="lx-card__tags" data-ui><span class="lx-card__pos">noun</span></p>
+          </div>
+          <div class="lx-card__back">
+            
+            <dl class="lx-card__forms" data-ui><div><dt>goes with</dt><dd lang="de">sich auf eine Stellenanzeige melden</dd></div></dl>
+            <div class="lx-ex"><p class="lx-ex__tr" lang="de"><a-say>Die Stellenanzeige klang, als hätte jemand mich beschrieben.</a-say></p><p class="lx-ex__ru">The job ad sounded as if someone had described me.</p></div>
+            <div class="lx-ex"><p class="lx-ex__tr" lang="de"><a-say>In der Stellenanzeige steht kein Wort über das Gehalt.</a-say></p><p class="lx-ex__ru">There isn't a word about the salary in the ad.</p></div>
+            <p class="lx-card__note">die Stelle is the job, die Anzeige the ad. At the police, though, an Anzeige is a report.</p>
+          </div>
+          <div class="lx-card__acts" data-ui><button type="button" class="lx-card__flip" aria-expanded="false">Examples</button><button type="button" class="lx-card__know" aria-pressed="false">Got it</button></div>
+        </article>
+        <article class="lx-card" data-word="das Anschreiben" data-g="0" tabindex="0">
+          <div class="lx-card__face">
+            <div class="lx-card__top"><span class="lx-ico"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="m22 7-8.991 5.727a2 2 0 0 1-2.009 0L2 7" /> <rect x="2" y="4" width="20" height="16" rx="2" /> </svg></span><div class="lx-card__w"><b class="lx-card__tr" lang="de"><i class="lx-art lx-art--das">das</i> Anschreiben</b><span class="lx-card__ru">cover letter</span></div><button type="button" class="lx-say" data-say="das Anschreiben" aria-label="Listen: das Anschreiben" data-ui><span class="lx-say__ico"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M11 4.702a.705.705 0 0 0-1.203-.498L6.413 7.587A1.4 1.4 0 0 1 5.416 8H3a1 1 0 0 0-1 1v6a1 1 0 0 0 1 1h2.416a1.4 1.4 0 0 1 .997.413l3.383 3.384A.705.705 0 0 0 11 19.298z" /> <path d="M16 9a5 5 0 0 1 0 6" /> <path d="M19.364 18.364a9 9 0 0 0 0-12.728" /> </svg></span></button></div>
+            <p class="lx-card__sub" data-ui><span>pl.</span> <b lang="de">die Anschreiben</b></p>
+            <p class="lx-card__tags" data-ui><span class="lx-card__pos">noun</span></p>
+          </div>
+          <div class="lx-card__back">
+            
+            <dl class="lx-card__forms" data-ui><div><dt>goes with</dt><dd lang="de">ein Anschreiben verfassen</dd></div></dl>
+            <div class="lx-ex"><p class="lx-ex__tr" lang="de"><a-say>Mein Anschreiben passt auf eine Seite, auch wenn es weh tut.</a-say></p><p class="lx-ex__ru">My cover letter fits on one page, even if it hurts.</p></div>
+            <div class="lx-ex"><p class="lx-ex__tr" lang="de"><a-say>Im Anschreiben sollte der Name der Ansprechpartnerin stimmen.</a-say></p><p class="lx-ex__ru">In the cover letter, the contact person's name should be right.</p></div>
+            
+          </div>
+          <div class="lx-card__acts" data-ui><button type="button" class="lx-card__flip" aria-expanded="false">Examples</button><button type="button" class="lx-card__know" aria-pressed="false">Got it</button></div>
+        </article>
+        <article class="lx-card" data-word="der Lebenslauf" data-g="0" tabindex="0">
+          <div class="lx-card__face">
+            <div class="lx-card__top"><span class="lx-ico"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M15 12h-5" /> <path d="M15 8h-5" /> <path d="M19 17V5a2 2 0 0 0-2-2H4" /> <path d="M8 21h12a2 2 0 0 0 2-2v-1a1 1 0 0 0-1-1H11a1 1 0 0 0-1 1v1a2 2 0 1 1-4 0V5a2 2 0 1 0-4 0v2a1 1 0 0 0 1 1h3" /> </svg></span><div class="lx-card__w"><b class="lx-card__tr" lang="de"><i class="lx-art lx-art--der">der</i> Lebenslauf</b><span class="lx-card__ru">résumé</span></div><button type="button" class="lx-say" data-say="der Lebenslauf" aria-label="Listen: der Lebenslauf" data-ui><span class="lx-say__ico"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M11 4.702a.705.705 0 0 0-1.203-.498L6.413 7.587A1.4 1.4 0 0 1 5.416 8H3a1 1 0 0 0-1 1v6a1 1 0 0 0 1 1h2.416a1.4 1.4 0 0 1 .997.413l3.383 3.384A.705.705 0 0 0 11 19.298z" /> <path d="M16 9a5 5 0 0 1 0 6" /> <path d="M19.364 18.364a9 9 0 0 0 0-12.728" /> </svg></span></button></div>
+            <p class="lx-card__sub" data-ui><span>pl.</span> <b lang="de">die Lebensläufe</b></p>
+            <p class="lx-card__tags" data-ui><span class="lx-card__pos">noun</span></p>
+          </div>
+          <div class="lx-card__back">
+            
+            <dl class="lx-card__forms" data-ui><div><dt>goes with</dt><dd lang="de">den Lebenslauf aktualisieren</dd></div></dl>
+            <div class="lx-ex"><p class="lx-ex__tr" lang="de"><a-say>Eine Lücke im Lebenslauf muss man erklären können.</a-say></p><p class="lx-ex__ru">You have to be able to explain a gap in your résumé.</p></div>
+            <div class="lx-ex"><p class="lx-ex__tr" lang="de"><a-say>Ich habe meinen Lebenslauf zuletzt vor vier Jahren aktualisiert.</a-say></p><p class="lx-ex__ru">I last updated my résumé four years ago.</p></div>
+            <p class="lx-card__note">Literally “the run of life”. The plural takes an umlaut: die Lebensläufe.</p>
+          </div>
+          <div class="lx-card__acts" data-ui><button type="button" class="lx-card__flip" aria-expanded="false">Examples</button><button type="button" class="lx-card__know" aria-pressed="false">Got it</button></div>
+        </article>
+        <article class="lx-card" data-word="das Arbeitszeugnis" data-g="0" tabindex="0">
+          <div class="lx-card__face">
+            <div class="lx-card__top"><span class="lx-ico"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M13 22h5a2 2 0 0 0 2-2V8a2.4 2.4 0 0 0-.706-1.706l-3.588-3.588A2.4 2.4 0 0 0 14 2H6a2 2 0 0 0-2 2v3.3" /> <path d="M14 2v5a1 1 0 0 0 1 1h5" /> <path d="m7.69 16.479 1.29 4.88a.5.5 0 0 1-.698.591l-1.843-.849a1 1 0 0 0-.879.001l-1.846.85a.5.5 0 0 1-.692-.593l1.29-4.88" /> <circle cx="6" cy="14" r="3" /> </svg></span><div class="lx-card__w"><b class="lx-card__tr" lang="de"><i class="lx-art lx-art--das">das</i> Arbeitszeugnis</b><span class="lx-card__ru">employer's written reference</span></div><button type="button" class="lx-say" data-say="das Arbeitszeugnis" aria-label="Listen: das Arbeitszeugnis" data-ui><span class="lx-say__ico"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M11 4.702a.705.705 0 0 0-1.203-.498L6.413 7.587A1.4 1.4 0 0 1 5.416 8H3a1 1 0 0 0-1 1v6a1 1 0 0 0 1 1h2.416a1.4 1.4 0 0 1 .997.413l3.383 3.384A.705.705 0 0 0 11 19.298z" /> <path d="M16 9a5 5 0 0 1 0 6" /> <path d="M19.364 18.364a9 9 0 0 0 0-12.728" /> </svg></span></button></div>
+            <p class="lx-card__sub" data-ui><span>pl.</span> <b lang="de">die Arbeitszeugnisse</b></p>
+            <p class="lx-card__tags" data-ui><span class="lx-card__pos">noun</span></p>
+          </div>
+          <div class="lx-card__back">
+            
+            <dl class="lx-card__forms" data-ui><div><dt>goes with</dt><dd lang="de">ein Arbeitszeugnis ausstellen</dd></div></dl>
+            <div class="lx-ex"><p class="lx-ex__tr" lang="de"><a-say>Das Arbeitszeugnis klingt freundlich, sagt aber fast nichts.</a-say></p><p class="lx-ex__ru">The reference sounds friendly but says almost nothing.</p></div>
+            <div class="lx-ex"><p class="lx-ex__tr" lang="de"><a-say>Bitte stellen Sie mir ein Arbeitszeugnis aus.</a-say></p><p class="lx-ex__ru">Please write me a reference.</p></div>
+            <p class="lx-card__note">Written in code. “Stets bemüht” means: she tried, and it didn't work.</p>
+          </div>
+          <div class="lx-card__acts" data-ui><button type="button" class="lx-card__flip" aria-expanded="false">Examples</button><button type="button" class="lx-card__know" aria-pressed="false">Got it</button></div>
+        </article>
+        <article class="lx-card" data-passive data-word="der Nachweis" data-g="0" tabindex="0">
+          <div class="lx-card__face">
+            <div class="lx-card__top"><span class="lx-ico"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M6 22a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h8a2.4 2.4 0 0 1 1.704.706l3.588 3.588A2.4 2.4 0 0 1 20 8v12a2 2 0 0 1-2 2z" /> <path d="M14 2v5a1 1 0 0 0 1 1h5" /> <path d="m9 15 2 2 4-4" /> </svg></span><div class="lx-card__w"><b class="lx-card__tr" lang="de"><i class="lx-art lx-art--der">der</i> Nachweis</b><span class="lx-card__ru">proof on paper</span></div><button type="button" class="lx-say" data-say="der Nachweis" aria-label="Listen: der Nachweis" data-ui><span class="lx-say__ico"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M11 4.702a.705.705 0 0 0-1.203-.498L6.413 7.587A1.4 1.4 0 0 1 5.416 8H3a1 1 0 0 0-1 1v6a1 1 0 0 0 1 1h2.416a1.4 1.4 0 0 1 .997.413l3.383 3.384A.705.705 0 0 0 11 19.298z" /> <path d="M16 9a5 5 0 0 1 0 6" /> <path d="M19.364 18.364a9 9 0 0 0 0-12.728" /> </svg></span></button></div>
+            <p class="lx-card__sub" data-ui><span>pl.</span> <b lang="de">die Nachweise</b></p>
+            <p class="lx-card__tags" data-ui><span class="lx-card__pos">noun</span><span class="lx-card__pos lx-card__pos--passive">just recognize</span></p>
+          </div>
+          <div class="lx-card__back">
+            
+            <dl class="lx-card__forms" data-ui><div><dt>goes with</dt><dd lang="de">einen Nachweis erbringen</dd></div></dl>
+            <div class="lx-ex"><p class="lx-ex__tr" lang="de"><a-say>Als Nachweis reicht eine Kopie des Zertifikats.</a-say></p><p class="lx-ex__ru">A copy of the certificate is enough as proof.</p></div>
+            <div class="lx-ex"><p class="lx-ex__tr" lang="de"><a-say>Der Nachweis über meine Sprachkenntnisse liegt bei.</a-say></p><p class="lx-ex__ru">Proof of my language skills is enclosed.</p></div>
+            
+          </div>
+          <div class="lx-card__acts" data-ui><button type="button" class="lx-card__flip" aria-expanded="false">Examples</button><button type="button" class="lx-card__know" aria-pressed="false">Got it</button></div>
+        </article>
+        <article class="lx-card" data-word="die Voraussetzung" data-g="0" tabindex="0">
+          <div class="lx-card__face">
+            <div class="lx-card__top"><span class="lx-ico"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M13 5h8" /> <path d="M13 12h8" /> <path d="M13 19h8" /> <path d="m3 17 2 2 4-4" /> <path d="m3 7 2 2 4-4" /> </svg></span><div class="lx-card__w"><b class="lx-card__tr" lang="de"><i class="lx-art lx-art--die">die</i> Voraussetzung</b><span class="lx-card__ru">prerequisite</span></div><button type="button" class="lx-say" data-say="die Voraussetzung" aria-label="Listen: die Voraussetzung" data-ui><span class="lx-say__ico"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M11 4.702a.705.705 0 0 0-1.203-.498L6.413 7.587A1.4 1.4 0 0 1 5.416 8H3a1 1 0 0 0-1 1v6a1 1 0 0 0 1 1h2.416a1.4 1.4 0 0 1 .997.413l3.383 3.384A.705.705 0 0 0 11 19.298z" /> <path d="M16 9a5 5 0 0 1 0 6" /> <path d="M19.364 18.364a9 9 0 0 0 0-12.728" /> </svg></span></button></div>
+            <p class="lx-card__sub" data-ui><span>pl.</span> <b lang="de">die Voraussetzungen</b></p>
+            <p class="lx-card__tags" data-ui><span class="lx-card__pos">noun</span></p>
+          </div>
+          <div class="lx-card__back">
+            
+            <dl class="lx-card__forms" data-ui><div><dt>goes with</dt><dd lang="de">die Voraussetzung für + Akk.</dd></div></dl>
+            <div class="lx-ex"><p class="lx-ex__tr" lang="de"><a-say>Gute Englischkenntnisse sind Voraussetzung für diese Stelle.</a-say></p><p class="lx-ex__ru">Good English is a prerequisite for this job.</p></div>
+            <div class="lx-ex"><p class="lx-ex__tr" lang="de"><a-say>Du erfüllst acht von zehn Voraussetzungen, also schreib hin!</a-say></p><p class="lx-ex__ru">You meet eight out of ten requirements, so write to them!</p></div>
+            
+          </div>
+          <div class="lx-card__acts" data-ui><button type="button" class="lx-card__flip" aria-expanded="false">Examples</button><button type="button" class="lx-card__know" aria-pressed="false">Got it</button></div>
+        </article>
+        <article class="lx-card" data-word="sich bewerben" data-g="0" tabindex="0">
+          <div class="lx-card__face">
+            <div class="lx-card__top"><span class="lx-ico"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M14.536 21.686a.5.5 0 0 0 .937-.024l6.5-19a.496.496 0 0 0-.635-.635l-19 6.5a.5.5 0 0 0-.024.937l7.93 3.18a2 2 0 0 1 1.112 1.11z" /> <path d="m21.854 2.147-10.94 10.939" /> </svg></span><div class="lx-card__w"><b class="lx-card__tr" lang="de">sich bewerben</b><span class="lx-card__ru">to apply</span></div><button type="button" class="lx-say" data-say="sich bewerben" aria-label="Listen: sich bewerben" data-ui><span class="lx-say__ico"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M11 4.702a.705.705 0 0 0-1.203-.498L6.413 7.587A1.4 1.4 0 0 1 5.416 8H3a1 1 0 0 0-1 1v6a1 1 0 0 0 1 1h2.416a1.4 1.4 0 0 1 .997.413l3.383 3.384A.705.705 0 0 0 11 19.298z" /> <path d="M16 9a5 5 0 0 1 0 6" /> <path d="M19.364 18.364a9 9 0 0 0 0-12.728" /> </svg></span></button></div>
+            <p class="lx-card__sub" data-ui><b lang="de">er bewirbt sich, hat sich beworben</b></p>
+            <p class="lx-card__tags" data-ui><span class="lx-card__pos">verb</span></p>
+          </div>
+          <div class="lx-card__back">
+            
+            <dl class="lx-card__forms" data-ui><div><dt>er, sie, es</dt><dd lang="de">bewirbt sich</dd></div><div><dt>Präteritum</dt><dd lang="de">bewarb sich</dd></div><div><dt>Perfekt</dt><dd lang="de">hat sich beworben</dd></div><div><dt>pattern</dt><dd lang="de">sich um eine Stelle (Akk.) bei einer Firma (Dat.) bewerben</dd></div></dl>
+            <div class="lx-ex"><p class="lx-ex__tr" lang="de"><a-say>Ich bewerbe mich um die Stelle als Teamleiterin.</a-say></p><p class="lx-ex__ru">I am applying for the position of team leader.</p></div>
+            <div class="lx-ex"><p class="lx-ex__tr" lang="de"><a-say>Dilan hat sich bei drei Firmen gleichzeitig beworben.</a-say></p><p class="lx-ex__ru">Dilan has applied to three companies at once.</p></div>
+            <p class="lx-card__note">The job takes um, the company bei, the role als.</p>
+          </div>
+          <div class="lx-card__acts" data-ui><button type="button" class="lx-card__flip" aria-expanded="false">Examples</button><button type="button" class="lx-card__know" aria-pressed="false">Got it</button></div>
+        </article>
+        <article class="lx-card" data-word="verfügen" data-g="0" tabindex="0">
+          <div class="lx-card__face">
+            <div class="lx-card__top"><span class="lx-ico"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <ellipse cx="12" cy="5" rx="9" ry="3" /> <path d="M3 5V19A9 3 0 0 0 21 19V5" /> <path d="M3 12A9 3 0 0 0 21 12" /> </svg></span><div class="lx-card__w"><b class="lx-card__tr" lang="de">verfügen</b><span class="lx-card__ru">to have at one's disposal</span></div><button type="button" class="lx-say" data-say="verfügen" aria-label="Listen: verfügen" data-ui><span class="lx-say__ico"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M11 4.702a.705.705 0 0 0-1.203-.498L6.413 7.587A1.4 1.4 0 0 1 5.416 8H3a1 1 0 0 0-1 1v6a1 1 0 0 0 1 1h2.416a1.4 1.4 0 0 1 .997.413l3.383 3.384A.705.705 0 0 0 11 19.298z" /> <path d="M16 9a5 5 0 0 1 0 6" /> <path d="M19.364 18.364a9 9 0 0 0 0-12.728" /> </svg></span></button></div>
+            <p class="lx-card__sub" data-ui><b lang="de">er verfügt, hat verfügt</b></p>
+            <p class="lx-card__tags" data-ui><span class="lx-card__pos">verb</span></p>
+          </div>
+          <div class="lx-card__back">
+            
+            <dl class="lx-card__forms" data-ui><div><dt>er, sie, es</dt><dd lang="de">verfügt</dd></div><div><dt>Präteritum</dt><dd lang="de">verfügte</dd></div><div><dt>Perfekt</dt><dd lang="de">hat verfügt</dd></div><div><dt>pattern</dt><dd lang="de">über etw. (Akk.) verfügen</dd></div></dl>
+            <div class="lx-ex"><p class="lx-ex__tr" lang="de"><a-say>Ich verfüge über zehn Jahre Erfahrung in der Buchhaltung.</a-say></p><p class="lx-ex__ru">I have ten years of experience in accounting.</p></div>
+            <div class="lx-ex"><p class="lx-ex__tr" lang="de"><a-say>Sie verfügt über Nerven aus Stahl und ein gutes Gedächtnis.</a-say></p><p class="lx-ex__ru">She has nerves of steel and a good memory.</p></div>
+            <p class="lx-card__note">A word for the letter. Over lunch just say: Ich habe zehn Jahre Erfahrung.</p>
+          </div>
+          <div class="lx-card__acts" data-ui><button type="button" class="lx-card__flip" aria-expanded="false">Examples</button><button type="button" class="lx-card__know" aria-pressed="false">Got it</button></div>
+        </article>
+      </div>
+      <h3 class="lx-group" data-g="1"><span class="lx-group__ico"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M16 10a2 2 0 0 1-2 2H6.828a2 2 0 0 0-1.414.586l-2.202 2.202A.71.71 0 0 1 2 14.286V4a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z" /> <path d="M20 9a2 2 0 0 1 2 2v10.286a.71.71 0 0 1-1.212.502l-2.202-2.202A2 2 0 0 0 17.172 19H10a2 2 0 0 1-2-2v-1" /> </svg></span><span>The interview</span></h3>
+      <div class="lx-cards" data-g="1">
+        <article class="lx-card" data-word="das Vorstellungsgespräch" data-g="1" tabindex="0">
+          <div class="lx-card__face">
+            <div class="lx-card__top"><span class="lx-ico"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2" /> <path d="M16 3.128a4 4 0 0 1 0 7.744" /> <path d="M22 21v-2a4 4 0 0 0-3-3.87" /> <circle cx="9" cy="7" r="4" /> </svg></span><div class="lx-card__w"><b class="lx-card__tr" lang="de"><i class="lx-art lx-art--das">das</i> Vorstellungsgespräch</b><span class="lx-card__ru">job interview</span></div><button type="button" class="lx-say" data-say="das Vorstellungsgespräch" aria-label="Listen: das Vorstellungsgespräch" data-ui><span class="lx-say__ico"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M11 4.702a.705.705 0 0 0-1.203-.498L6.413 7.587A1.4 1.4 0 0 1 5.416 8H3a1 1 0 0 0-1 1v6a1 1 0 0 0 1 1h2.416a1.4 1.4 0 0 1 .997.413l3.383 3.384A.705.705 0 0 0 11 19.298z" /> <path d="M16 9a5 5 0 0 1 0 6" /> <path d="M19.364 18.364a9 9 0 0 0 0-12.728" /> </svg></span></button></div>
+            <p class="lx-card__sub" data-ui><span>pl.</span> <b lang="de">die Vorstellungsgespräche</b></p>
+            <p class="lx-card__tags" data-ui><span class="lx-card__pos">noun</span></p>
+          </div>
+          <div class="lx-card__back">
+            
+            <dl class="lx-card__forms" data-ui><div><dt>goes with</dt><dd lang="de">jmdn. zum Vorstellungsgespräch einladen</dd></div></dl>
+            <div class="lx-ex"><p class="lx-ex__tr" lang="de"><a-say>Zum Vorstellungsgespräch kam ich eine halbe Stunde zu früh.</a-say></p><p class="lx-ex__ru">I got to the interview half an hour early.</p></div>
+            <div class="lx-ex"><p class="lx-ex__tr" lang="de"><a-say>Wie bereitest du dich auf ein Vorstellungsgespräch vor?</a-say></p><p class="lx-ex__ru">How do you prepare for an interview?</p></div>
+            
+          </div>
+          <div class="lx-card__acts" data-ui><button type="button" class="lx-card__flip" aria-expanded="false">Examples</button><button type="button" class="lx-card__know" aria-pressed="false">Got it</button></div>
+        </article>
+        <article class="lx-card" data-word="die Stärke" data-g="1" tabindex="0">
+          <div class="lx-card__face">
+            <div class="lx-card__top"><span class="lx-ico"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M12.409 13.017A5 5 0 0 1 22 15c0 3.866-4 7-9 7-4.077 0-8.153-.82-10.371-2.462-.426-.316-.631-.832-.62-1.362C2.118 12.723 2.627 2 10 2a3 3 0 0 1 3 3 2 2 0 0 1-2 2c-1.105 0-1.64-.444-2-1" /> <path d="M15 14a5 5 0 0 0-7.584 2" /> <path d="M9.964 6.825C8.019 7.977 9.5 13 8 15" /> </svg></span><div class="lx-card__w"><b class="lx-card__tr" lang="de"><i class="lx-art lx-art--die">die</i> Stärke</b><span class="lx-card__ru">strength</span></div><button type="button" class="lx-say" data-say="die Stärke" aria-label="Listen: die Stärke" data-ui><span class="lx-say__ico"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M11 4.702a.705.705 0 0 0-1.203-.498L6.413 7.587A1.4 1.4 0 0 1 5.416 8H3a1 1 0 0 0-1 1v6a1 1 0 0 0 1 1h2.416a1.4 1.4 0 0 1 .997.413l3.383 3.384A.705.705 0 0 0 11 19.298z" /> <path d="M16 9a5 5 0 0 1 0 6" /> <path d="M19.364 18.364a9 9 0 0 0 0-12.728" /> </svg></span></button></div>
+            <p class="lx-card__sub" data-ui><span>pl.</span> <b lang="de">die Stärken</b></p>
+            <p class="lx-card__tags" data-ui><span class="lx-card__pos">noun</span></p>
+          </div>
+          <div class="lx-card__back">
+            
+            <dl class="lx-card__forms" data-ui><div><dt>goes with</dt><dd lang="de">zu jmds. Stärken gehören</dd></div></dl>
+            <div class="lx-ex"><p class="lx-ex__tr" lang="de"><a-say>Zu meinen Stärken gehört, dass ich Fehler schnell finde.</a-say></p><p class="lx-ex__ru">One of my strengths is that I find mistakes quickly.</p></div>
+            <div class="lx-ex"><p class="lx-ex__tr" lang="de"><a-say>Nennen Sie uns bitte drei Stärken, die im Alltag helfen.</a-say></p><p class="lx-ex__ru">Please name three strengths that help you day to day.</p></div>
+            
+          </div>
+          <div class="lx-card__acts" data-ui><button type="button" class="lx-card__flip" aria-expanded="false">Examples</button><button type="button" class="lx-card__know" aria-pressed="false">Got it</button></div>
+        </article>
+        <article class="lx-card" data-word="die Schwäche" data-g="1" tabindex="0">
+          <div class="lx-card__face">
+            <div class="lx-card__top"><span class="lx-ico"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M4 14.899A7 7 0 1 1 15.71 8h1.79a4.5 4.5 0 0 1 2.5 8.242" /> <path d="M16 14v6" /> <path d="M8 14v6" /> <path d="M12 16v6" /> </svg></span><div class="lx-card__w"><b class="lx-card__tr" lang="de"><i class="lx-art lx-art--die">die</i> Schwäche</b><span class="lx-card__ru">weakness</span></div><button type="button" class="lx-say" data-say="die Schwäche" aria-label="Listen: die Schwäche" data-ui><span class="lx-say__ico"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M11 4.702a.705.705 0 0 0-1.203-.498L6.413 7.587A1.4 1.4 0 0 1 5.416 8H3a1 1 0 0 0-1 1v6a1 1 0 0 0 1 1h2.416a1.4 1.4 0 0 1 .997.413l3.383 3.384A.705.705 0 0 0 11 19.298z" /> <path d="M16 9a5 5 0 0 1 0 6" /> <path d="M19.364 18.364a9 9 0 0 0 0-12.728" /> </svg></span></button></div>
+            <p class="lx-card__sub" data-ui><span>pl.</span> <b lang="de">die Schwächen</b></p>
+            <p class="lx-card__tags" data-ui><span class="lx-card__pos">noun</span></p>
+          </div>
+          <div class="lx-card__back">
+            
+            <dl class="lx-card__forms" data-ui><div><dt>goes with</dt><dd lang="de">mit einer Schwäche umgehen</dd></div></dl>
+            <div class="lx-ex"><p class="lx-ex__tr" lang="de"><a-say>Meine größte Schwäche ist, dass ich ungern delegiere.</a-say></p><p class="lx-ex__ru">My biggest weakness is that I don't like delegating.</p></div>
+            <div class="lx-ex"><p class="lx-ex__tr" lang="de"><a-say>Über Schwächen spricht man ehrlich, aber nicht zu ausführlich.</a-say></p><p class="lx-ex__ru">You talk about weaknesses honestly, just not at great length.</p></div>
+            <p class="lx-card__note">eine Schwäche für Schokolade haben: to have a weakness for chocolate. Leave it out of the interview.</p>
+          </div>
+          <div class="lx-card__acts" data-ui><button type="button" class="lx-card__flip" aria-expanded="false">Examples</button><button type="button" class="lx-card__know" aria-pressed="false">Got it</button></div>
+        </article>
+        <article class="lx-card" data-word="die Gehaltsvorstellung" data-g="1" tabindex="0">
+          <div class="lx-card__face">
+            <div class="lx-card__top"><span class="lx-ico"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <rect width="20" height="12" x="2" y="6" rx="2" /> <circle cx="12" cy="12" r="2" /> <path d="M6 12h.01M18 12h.01" /> </svg></span><div class="lx-card__w"><b class="lx-card__tr" lang="de"><i class="lx-art lx-art--die">die</i> Gehaltsvorstellung</b><span class="lx-card__ru">salary expectations</span></div><button type="button" class="lx-say" data-say="die Gehaltsvorstellung" aria-label="Listen: die Gehaltsvorstellung" data-ui><span class="lx-say__ico"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M11 4.702a.705.705 0 0 0-1.203-.498L6.413 7.587A1.4 1.4 0 0 1 5.416 8H3a1 1 0 0 0-1 1v6a1 1 0 0 0 1 1h2.416a1.4 1.4 0 0 1 .997.413l3.383 3.384A.705.705 0 0 0 11 19.298z" /> <path d="M16 9a5 5 0 0 1 0 6" /> <path d="M19.364 18.364a9 9 0 0 0 0-12.728" /> </svg></span></button></div>
+            <p class="lx-card__sub" data-ui><span>pl.</span> <b lang="de">die Gehaltsvorstellungen</b></p>
+            <p class="lx-card__tags" data-ui><span class="lx-card__pos">noun</span></p>
+          </div>
+          <div class="lx-card__back">
+            
+            <dl class="lx-card__forms" data-ui><div><dt>goes with</dt><dd lang="de">die Gehaltsvorstellung nennen</dd></div></dl>
+            <div class="lx-ex"><p class="lx-ex__tr" lang="de"><a-say>Meine Gehaltsvorstellung läge bei 58.000 Euro im Jahr.</a-say></p><p class="lx-ex__ru">My salary expectation would be around 58,000 euros a year.</p></div>
+            <div class="lx-ex"><p class="lx-ex__tr" lang="de"><a-say>Nennen Sie Ihre Gehaltsvorstellung erst, wenn man danach fragt.</a-say></p><p class="lx-ex__ru">Only name your salary expectations when someone asks.</p></div>
+            <p class="lx-card__note">You name the yearly sum before taxes: brutto im Jahr.</p>
+          </div>
+          <div class="lx-card__acts" data-ui><button type="button" class="lx-card__flip" aria-expanded="false">Examples</button><button type="button" class="lx-card__know" aria-pressed="false">Got it</button></div>
+        </article>
+        <article class="lx-card" data-passive data-word="belastbar" data-g="1" tabindex="0">
+          <div class="lx-card__face">
+            <div class="lx-card__top"><span class="lx-ico"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="m8 3 4 8 5-5 5 15H2L8 3z" /> </svg></span><div class="lx-card__w"><b class="lx-card__tr" lang="de">belastbar</b><span class="lx-card__ru">able to work under pressure</span></div><button type="button" class="lx-say" data-say="belastbar" aria-label="Listen: belastbar" data-ui><span class="lx-say__ico"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M11 4.702a.705.705 0 0 0-1.203-.498L6.413 7.587A1.4 1.4 0 0 1 5.416 8H3a1 1 0 0 0-1 1v6a1 1 0 0 0 1 1h2.416a1.4 1.4 0 0 1 .997.413l3.383 3.384A.705.705 0 0 0 11 19.298z" /> <path d="M16 9a5 5 0 0 1 0 6" /> <path d="M19.364 18.364a9 9 0 0 0 0-12.728" /> </svg></span></button></div>
+            
+            <p class="lx-card__tags" data-ui><span class="lx-card__pos">adj.</span><span class="lx-card__pos lx-card__pos--passive">just recognize</span></p>
+          </div>
+          <div class="lx-card__back">
+            
+            <dl class="lx-card__forms" data-ui><div><dt>goes with</dt><dd lang="de">belastbar sein</dd></div></dl>
+            <div class="lx-ex"><p class="lx-ex__tr" lang="de"><a-say>Wir suchen jemanden, der auch im Dezember belastbar bleibt.</a-say></p><p class="lx-ex__ru">We are looking for someone who can take the pressure even in December.</p></div>
+            <div class="lx-ex"><p class="lx-ex__tr" lang="de"><a-say>“Belastbar” steht in jeder zweiten Anzeige, und das hat Gründe.</a-say></p><p class="lx-ex__ru">“Belastbar” is in every other ad, and there are reasons for that.</p></div>
+            
+          </div>
+          <div class="lx-card__acts" data-ui><button type="button" class="lx-card__flip" aria-expanded="false">Examples</button><button type="button" class="lx-card__know" aria-pressed="false">Got it</button></div>
+        </article>
+        <article class="lx-card" data-word="überzeugen" data-g="1" tabindex="0">
+          <div class="lx-card__face">
+            <div class="lx-card__top"><span class="lx-ico"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M11.017 2.814a1 1 0 0 1 1.966 0l1.051 5.558a2 2 0 0 0 1.594 1.594l5.558 1.051a1 1 0 0 1 0 1.966l-5.558 1.051a2 2 0 0 0-1.594 1.594l-1.051 5.558a1 1 0 0 1-1.966 0l-1.051-5.558a2 2 0 0 0-1.594-1.594l-5.558-1.051a1 1 0 0 1 0-1.966l5.558-1.051a2 2 0 0 0 1.594-1.594z" /> <path d="M20 2v4" /> <path d="M22 4h-4" /> <circle cx="4" cy="20" r="2" /> </svg></span><div class="lx-card__w"><b class="lx-card__tr" lang="de">überzeugen</b><span class="lx-card__ru">to convince</span></div><button type="button" class="lx-say" data-say="überzeugen" aria-label="Listen: überzeugen" data-ui><span class="lx-say__ico"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M11 4.702a.705.705 0 0 0-1.203-.498L6.413 7.587A1.4 1.4 0 0 1 5.416 8H3a1 1 0 0 0-1 1v6a1 1 0 0 0 1 1h2.416a1.4 1.4 0 0 1 .997.413l3.383 3.384A.705.705 0 0 0 11 19.298z" /> <path d="M16 9a5 5 0 0 1 0 6" /> <path d="M19.364 18.364a9 9 0 0 0 0-12.728" /> </svg></span></button></div>
+            <p class="lx-card__sub" data-ui><b lang="de">er überzeugt, hat überzeugt</b></p>
+            <p class="lx-card__tags" data-ui><span class="lx-card__pos">verb</span></p>
+          </div>
+          <div class="lx-card__back">
+            
+            <dl class="lx-card__forms" data-ui><div><dt>er, sie, es</dt><dd lang="de">überzeugt</dd></div><div><dt>Präteritum</dt><dd lang="de">überzeugte</dd></div><div><dt>Perfekt</dt><dd lang="de">hat überzeugt</dd></div><div><dt>pattern</dt><dd lang="de">jmdn. (Akk.) von etw. (Dat.) überzeugen</dd></div></dl>
+            <div class="lx-ex"><p class="lx-ex__tr" lang="de"><a-say>Mit einem Beispiel überzeugt man schneller als mit fünf Adjektiven.</a-say></p><p class="lx-ex__ru">One example convinces faster than five adjectives.</p></div>
+            <div class="lx-ex"><p class="lx-ex__tr" lang="de"><a-say>Sie hat die Chefin von ihrer Idee überzeugt.</a-say></p><p class="lx-ex__ru">She convinced the boss of her idea.</p></div>
+            
+          </div>
+          <div class="lx-card__acts" data-ui><button type="button" class="lx-card__flip" aria-expanded="false">Examples</button><button type="button" class="lx-card__know" aria-pressed="false">Got it</button></div>
+        </article>
+        <article class="lx-card" data-passive data-word="die Kündigungsfrist" data-g="1" tabindex="0">
+          <div class="lx-card__face">
+            <div class="lx-card__top"><span class="lx-ico"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M16 14v2.2l1.6 1" /> <path d="M16 2v3" /> <path d="M21 7.338V5a2 2 0 00-2-2H5a2 2 0 00-2 2v14a2 2 0 002 2h2.338" /> <path d="M3 9h5.859" /> <path d="M8 2v3" /> <circle cx="16" cy="16" r="6" /> </svg></span><div class="lx-card__w"><b class="lx-card__tr" lang="de"><i class="lx-art lx-art--die">die</i> Kündigungsfrist</b><span class="lx-card__ru">notice period</span></div><button type="button" class="lx-say" data-say="die Kündigungsfrist" aria-label="Listen: die Kündigungsfrist" data-ui><span class="lx-say__ico"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M11 4.702a.705.705 0 0 0-1.203-.498L6.413 7.587A1.4 1.4 0 0 1 5.416 8H3a1 1 0 0 0-1 1v6a1 1 0 0 0 1 1h2.416a1.4 1.4 0 0 1 .997.413l3.383 3.384A.705.705 0 0 0 11 19.298z" /> <path d="M16 9a5 5 0 0 1 0 6" /> <path d="M19.364 18.364a9 9 0 0 0 0-12.728" /> </svg></span></button></div>
+            <p class="lx-card__sub" data-ui><span>pl.</span> <b lang="de">die Kündigungsfristen</b></p>
+            <p class="lx-card__tags" data-ui><span class="lx-card__pos">noun</span><span class="lx-card__pos lx-card__pos--passive">just recognize</span></p>
+          </div>
+          <div class="lx-card__back">
+            
+            <dl class="lx-card__forms" data-ui><div><dt>goes with</dt><dd lang="de">die Kündigungsfrist einhalten</dd></div></dl>
+            <div class="lx-ex"><p class="lx-ex__tr" lang="de"><a-say>Meine Kündigungsfrist beträgt drei Monate zum Quartalsende.</a-say></p><p class="lx-ex__ru">My notice period is three months to the end of the quarter.</p></div>
+            <div class="lx-ex"><p class="lx-ex__tr" lang="de"><a-say>Wegen der Kündigungsfrist kann ich erst im Juli anfangen.</a-say></p><p class="lx-ex__ru">Because of my notice period I can't start until July.</p></div>
+            
+          </div>
+          <div class="lx-card__acts" data-ui><button type="button" class="lx-card__flip" aria-expanded="false">Examples</button><button type="button" class="lx-card__know" aria-pressed="false">Got it</button></div>
+        </article>
+        <article class="lx-card" data-passive data-word="die Probezeit" data-g="1" tabindex="0">
+          <div class="lx-card__face">
+            <div class="lx-card__top"><span class="lx-ico"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M5 22h14" /> <path d="M5 2h14" /> <path d="M17 22v-4.172a2 2 0 0 0-.586-1.414L12 12l-4.414 4.414A2 2 0 0 0 7 17.828V22" /> <path d="M7 2v4.172a2 2 0 0 0 .586 1.414L12 12l4.414-4.414A2 2 0 0 0 17 6.172V2" /> </svg></span><div class="lx-card__w"><b class="lx-card__tr" lang="de"><i class="lx-art lx-art--die">die</i> Probezeit</b><span class="lx-card__ru">probationary period</span></div><button type="button" class="lx-say" data-say="die Probezeit" aria-label="Listen: die Probezeit" data-ui><span class="lx-say__ico"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M11 4.702a.705.705 0 0 0-1.203-.498L6.413 7.587A1.4 1.4 0 0 1 5.416 8H3a1 1 0 0 0-1 1v6a1 1 0 0 0 1 1h2.416a1.4 1.4 0 0 1 .997.413l3.383 3.384A.705.705 0 0 0 11 19.298z" /> <path d="M16 9a5 5 0 0 1 0 6" /> <path d="M19.364 18.364a9 9 0 0 0 0-12.728" /> </svg></span></button></div>
+            <p class="lx-card__sub" data-ui><span>pl.</span> <b lang="de">die Probezeiten</b></p>
+            <p class="lx-card__tags" data-ui><span class="lx-card__pos">noun</span><span class="lx-card__pos lx-card__pos--passive">just recognize</span></p>
+          </div>
+          <div class="lx-card__back">
+            
+            <dl class="lx-card__forms" data-ui><div><dt>goes with</dt><dd lang="de">in der Probezeit sein</dd></div></dl>
+            <div class="lx-ex"><p class="lx-ex__tr" lang="de"><a-say>In der Probezeit kann man auf beiden Seiten schneller kündigen.</a-say></p><p class="lx-ex__ru">During probation, either side can end the contract faster.</p></div>
+            <div class="lx-ex"><p class="lx-ex__tr" lang="de"><a-say>Nach der Probezeit gab es Kuchen für die ganze Etage.</a-say></p><p class="lx-ex__ru">After the probationary period there was cake for the whole floor.</p></div>
+            
+          </div>
+          <div class="lx-card__acts" data-ui><button type="button" class="lx-card__flip" aria-expanded="false">Examples</button><button type="button" class="lx-card__know" aria-pressed="false">Got it</button></div>
+        </article>
+        <article class="lx-card" data-word="die Zusage" data-g="1" tabindex="0">
+          <div class="lx-card__face">
+            <div class="lx-card__top"><span class="lx-ico"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M21.801 10A10 10 0 1 1 17 3.335" /> <path d="m9 11 3 3L22 4" /> </svg></span><div class="lx-card__w"><b class="lx-card__tr" lang="de"><i class="lx-art lx-art--die">die</i> Zusage</b><span class="lx-card__ru">offer, a yes</span></div><button type="button" class="lx-say" data-say="die Zusage" aria-label="Listen: die Zusage" data-ui><span class="lx-say__ico"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M11 4.702a.705.705 0 0 0-1.203-.498L6.413 7.587A1.4 1.4 0 0 1 5.416 8H3a1 1 0 0 0-1 1v6a1 1 0 0 0 1 1h2.416a1.4 1.4 0 0 1 .997.413l3.383 3.384A.705.705 0 0 0 11 19.298z" /> <path d="M16 9a5 5 0 0 1 0 6" /> <path d="M19.364 18.364a9 9 0 0 0 0-12.728" /> </svg></span></button></div>
+            <p class="lx-card__sub" data-ui><span>pl.</span> <b lang="de">die Zusagen</b></p>
+            <p class="lx-card__tags" data-ui><span class="lx-card__pos">noun</span></p>
+          </div>
+          <div class="lx-card__back">
+            
+            <dl class="lx-card__forms" data-ui><div><dt>goes with</dt><dd lang="de">eine Zusage bekommen</dd></div></dl>
+            <div class="lx-ex"><p class="lx-ex__tr" lang="de"><a-say>Die Zusage kam am Freitag um kurz vor fünf.</a-say></p><p class="lx-ex__ru">The yes came on Friday just before five.</p></div>
+            <div class="lx-ex"><p class="lx-ex__tr" lang="de"><a-say>Ohne schriftliche Zusage kündige ich nirgendwo.</a-say></p><p class="lx-ex__ru">Without a written offer I'm not quitting anywhere.</p></div>
+            
+          </div>
+          <div class="lx-card__acts" data-ui><button type="button" class="lx-card__flip" aria-expanded="false">Examples</button><button type="button" class="lx-card__know" aria-pressed="false">Got it</button></div>
+        </article>
+        <article class="lx-card" data-word="die Absage" data-g="1" tabindex="0">
+          <div class="lx-card__face">
+            <div class="lx-card__top"><span class="lx-ico"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <circle cx="12" cy="12" r="10" /> <path d="m15 9-6 6" /> <path d="m9 9 6 6" /> </svg></span><div class="lx-card__w"><b class="lx-card__tr" lang="de"><i class="lx-art lx-art--die">die</i> Absage</b><span class="lx-card__ru">rejection</span></div><button type="button" class="lx-say" data-say="die Absage" aria-label="Listen: die Absage" data-ui><span class="lx-say__ico"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M11 4.702a.705.705 0 0 0-1.203-.498L6.413 7.587A1.4 1.4 0 0 1 5.416 8H3a1 1 0 0 0-1 1v6a1 1 0 0 0 1 1h2.416a1.4 1.4 0 0 1 .997.413l3.383 3.384A.705.705 0 0 0 11 19.298z" /> <path d="M16 9a5 5 0 0 1 0 6" /> <path d="M19.364 18.364a9 9 0 0 0 0-12.728" /> </svg></span></button></div>
+            <p class="lx-card__sub" data-ui><span>pl.</span> <b lang="de">die Absagen</b></p>
+            <p class="lx-card__tags" data-ui><span class="lx-card__pos">noun</span></p>
+          </div>
+          <div class="lx-card__back">
+            
+            <dl class="lx-card__forms" data-ui><div><dt>goes with</dt><dd lang="de">eine Absage erhalten</dd></div></dl>
+            <div class="lx-ex"><p class="lx-ex__tr" lang="de"><a-say>Nach der dritten Absage habe ich mein Anschreiben neu geschrieben.</a-say></p><p class="lx-ex__ru">After the third rejection I rewrote my cover letter.</p></div>
+            <div class="lx-ex"><p class="lx-ex__tr" lang="de"><a-say>Eine Absage ist ärgerlich, aber kein Urteil über dich.</a-say></p><p class="lx-ex__ru">A rejection is annoying, but it's no verdict on you.</p></div>
+            <p class="lx-card__note">One little prefix decides it all: Zusage is yes, Absage is no.</p>
+          </div>
+          <div class="lx-card__acts" data-ui><button type="button" class="lx-card__flip" aria-expanded="false">Examples</button><button type="button" class="lx-card__know" aria-pressed="false">Got it</button></div>
+        </article>
+      </div>
+      <h3 class="lx-group" data-g="2"><span class="lx-group__ico"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M16 7h6v6" /> <path d="m22 7-8.5 8.5-5-5L2 17" /> </svg></span><span>The career</span></h3>
+      <div class="lx-cards" data-g="2">
+        <article class="lx-card" data-word="die Weiterbildung" data-g="2" tabindex="0">
+          <div class="lx-card__face">
+            <div class="lx-card__top"><span class="lx-ico"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M21.42 10.922a1 1 0 0 0-.019-1.838L12.83 5.18a2 2 0 0 0-1.66 0L2.6 9.08a1 1 0 0 0 0 1.832l8.57 3.908a2 2 0 0 0 1.66 0z" /> <path d="M22 10v6" /> <path d="M6 12.5V16a6 3 0 0 0 12 0v-3.5" /> </svg></span><div class="lx-card__w"><b class="lx-card__tr" lang="de"><i class="lx-art lx-art--die">die</i> Weiterbildung</b><span class="lx-card__ru">further training</span></div><button type="button" class="lx-say" data-say="die Weiterbildung" aria-label="Listen: die Weiterbildung" data-ui><span class="lx-say__ico"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M11 4.702a.705.705 0 0 0-1.203-.498L6.413 7.587A1.4 1.4 0 0 1 5.416 8H3a1 1 0 0 0-1 1v6a1 1 0 0 0 1 1h2.416a1.4 1.4 0 0 1 .997.413l3.383 3.384A.705.705 0 0 0 11 19.298z" /> <path d="M16 9a5 5 0 0 1 0 6" /> <path d="M19.364 18.364a9 9 0 0 0 0-12.728" /> </svg></span></button></div>
+            <p class="lx-card__sub" data-ui><span>pl.</span> <b lang="de">die Weiterbildungen</b></p>
+            <p class="lx-card__tags" data-ui><span class="lx-card__pos">noun</span></p>
+          </div>
+          <div class="lx-card__back">
+            
+            <dl class="lx-card__forms" data-ui><div><dt>goes with</dt><dd lang="de">eine Weiterbildung machen</dd></div></dl>
+            <div class="lx-ex"><p class="lx-ex__tr" lang="de"><a-say>Die Firma bezahlt mir eine Weiterbildung zum Thema Steuern.</a-say></p><p class="lx-ex__ru">The company is paying for my training on taxes.</p></div>
+            <div class="lx-ex"><p class="lx-ex__tr" lang="de"><a-say>Seit der Weiterbildung rede ich im Meeting mehr als vorher.</a-say></p><p class="lx-ex__ru">Since the training I've been talking more in meetings.</p></div>
+            
+          </div>
+          <div class="lx-card__acts" data-ui><button type="button" class="lx-card__flip" aria-expanded="false">Examples</button><button type="button" class="lx-card__know" aria-pressed="false">Got it</button></div>
+        </article>
+        <article class="lx-card" data-word="die Beförderung" data-g="2" tabindex="0">
+          <div class="lx-card__face">
+            <div class="lx-card__top"><span class="lx-ico"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="m17 11-5-5-5 5" /> <path d="m17 18-5-5-5 5" /> </svg></span><div class="lx-card__w"><b class="lx-card__tr" lang="de"><i class="lx-art lx-art--die">die</i> Beförderung</b><span class="lx-card__ru">promotion</span></div><button type="button" class="lx-say" data-say="die Beförderung" aria-label="Listen: die Beförderung" data-ui><span class="lx-say__ico"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M11 4.702a.705.705 0 0 0-1.203-.498L6.413 7.587A1.4 1.4 0 0 1 5.416 8H3a1 1 0 0 0-1 1v6a1 1 0 0 0 1 1h2.416a1.4 1.4 0 0 1 .997.413l3.383 3.384A.705.705 0 0 0 11 19.298z" /> <path d="M16 9a5 5 0 0 1 0 6" /> <path d="M19.364 18.364a9 9 0 0 0 0-12.728" /> </svg></span></button></div>
+            <p class="lx-card__sub" data-ui><span>pl.</span> <b lang="de">die Beförderungen</b></p>
+            <p class="lx-card__tags" data-ui><span class="lx-card__pos">noun</span></p>
+          </div>
+          <div class="lx-card__back">
+            
+            <dl class="lx-card__forms" data-ui><div><dt>goes with</dt><dd lang="de">um eine Beförderung bitten</dd></div></dl>
+            <div class="lx-ex"><p class="lx-ex__tr" lang="de"><a-say>Um eine Beförderung muss man manchmal einfach bitten.</a-say></p><p class="lx-ex__ru">Sometimes you simply have to ask for a promotion.</p></div>
+            <div class="lx-ex"><p class="lx-ex__tr" lang="de"><a-say>Mit der Beförderung kamen ein größeres Büro und längere Tage.</a-say></p><p class="lx-ex__ru">The promotion came with a bigger office and longer days.</p></div>
+            <p class="lx-card__note">Trains use the same word: die Beförderung von Gepäck is the transport of luggage.</p>
+          </div>
+          <div class="lx-card__acts" data-ui><button type="button" class="lx-card__flip" aria-expanded="false">Examples</button><button type="button" class="lx-card__know" aria-pressed="false">Got it</button></div>
+        </article>
+        <article class="lx-card" data-passive data-word="die Führungskraft" data-g="2" tabindex="0">
+          <div class="lx-card__face">
+            <div class="lx-card__top"><span class="lx-ico"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M11.562 3.266a.5.5 0 0 1 .876 0L15.39 8.87a1 1 0 0 0 1.516.294L21.183 5.5a.5.5 0 0 1 .798.519l-2.834 10.246a1 1 0 0 1-.956.734H5.81a1 1 0 0 1-.957-.734L2.02 6.02a.5.5 0 0 1 .798-.519l4.276 3.664a1 1 0 0 0 1.516-.294z" /> <path d="M5 21h14" /> </svg></span><div class="lx-card__w"><b class="lx-card__tr" lang="de"><i class="lx-art lx-art--die">die</i> Führungskraft</b><span class="lx-card__ru">manager, executive</span></div><button type="button" class="lx-say" data-say="die Führungskraft" aria-label="Listen: die Führungskraft" data-ui><span class="lx-say__ico"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M11 4.702a.705.705 0 0 0-1.203-.498L6.413 7.587A1.4 1.4 0 0 1 5.416 8H3a1 1 0 0 0-1 1v6a1 1 0 0 0 1 1h2.416a1.4 1.4 0 0 1 .997.413l3.383 3.384A.705.705 0 0 0 11 19.298z" /> <path d="M16 9a5 5 0 0 1 0 6" /> <path d="M19.364 18.364a9 9 0 0 0 0-12.728" /> </svg></span></button></div>
+            <p class="lx-card__sub" data-ui><span>pl.</span> <b lang="de">die Führungskräfte</b></p>
+            <p class="lx-card__tags" data-ui><span class="lx-card__pos">noun</span><span class="lx-card__pos lx-card__pos--passive">just recognize</span></p>
+          </div>
+          <div class="lx-card__back">
+            
+            <dl class="lx-card__forms" data-ui><div><dt>goes with</dt><dd lang="de">eine erfahrene Führungskraft</dd></div></dl>
+            <div class="lx-ex"><p class="lx-ex__tr" lang="de"><a-say>Eine gute Führungskraft hört erst zu und redet dann.</a-say></p><p class="lx-ex__ru">A good manager listens first and talks later.</p></div>
+            <div class="lx-ex"><p class="lx-ex__tr" lang="de"><a-say>Für neue Führungskräfte bietet die Firma ein Seminar an.</a-say></p><p class="lx-ex__ru">The company offers a seminar for new managers.</p></div>
+            
+          </div>
+          <div class="lx-card__acts" data-ui><button type="button" class="lx-card__flip" aria-expanded="false">Examples</button><button type="button" class="lx-card__know" aria-pressed="false">Got it</button></div>
+        </article>
+        <article class="lx-card" data-passive data-word="der Quereinsteiger" data-g="2" tabindex="0">
+          <div class="lx-card__face">
+            <div class="lx-card__top"><span class="lx-ico"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="m18 14 4 4-4 4" /> <path d="m18 2 4 4-4 4" /> <path d="M2 18h1.973a4 4 0 0 0 3.3-1.7l5.454-8.6a4 4 0 0 1 3.3-1.7H22" /> <path d="M2 6h1.972a4 4 0 0 1 3.6 2.2" /> <path d="M22 18h-6.041a4 4 0 0 1-3.3-1.8l-.359-.45" /> </svg></span><div class="lx-card__w"><b class="lx-card__tr" lang="de"><i class="lx-art lx-art--der">der</i> Quereinsteiger</b><span class="lx-card__ru">career changer</span></div><button type="button" class="lx-say" data-say="der Quereinsteiger" aria-label="Listen: der Quereinsteiger" data-ui><span class="lx-say__ico"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M11 4.702a.705.705 0 0 0-1.203-.498L6.413 7.587A1.4 1.4 0 0 1 5.416 8H3a1 1 0 0 0-1 1v6a1 1 0 0 0 1 1h2.416a1.4 1.4 0 0 1 .997.413l3.383 3.384A.705.705 0 0 0 11 19.298z" /> <path d="M16 9a5 5 0 0 1 0 6" /> <path d="M19.364 18.364a9 9 0 0 0 0-12.728" /> </svg></span></button></div>
+            <p class="lx-card__sub" data-ui><span>pl.</span> <b lang="de">die Quereinsteiger</b></p>
+            <p class="lx-card__tags" data-ui><span class="lx-card__pos">noun</span><span class="lx-card__pos lx-card__pos--passive">just recognize</span></p>
+          </div>
+          <div class="lx-card__back">
+            
+            <dl class="lx-card__forms" data-ui><div><dt>goes with</dt><dd lang="de">als Quereinsteigerin anfangen</dd></div></dl>
+            <div class="lx-ex"><p class="lx-ex__tr" lang="de"><a-say>Als Quereinsteigerin bringe ich einen anderen Blick mit.</a-say></p><p class="lx-ex__ru">As a career changer I bring a different view.</p></div>
+            <div class="lx-ex"><p class="lx-ex__tr" lang="de"><a-say>Henning kennt einen Quereinsteiger, der früher Seemann war.</a-say></p><p class="lx-ex__ru">Henning knows a career changer who used to be a sailor.</p></div>
+            
+          </div>
+          <div class="lx-card__acts" data-ui><button type="button" class="lx-card__flip" aria-expanded="false">Examples</button><button type="button" class="lx-card__know" aria-pressed="false">Got it</button></div>
+        </article>
+        <article class="lx-card" data-passive data-word="der Werdegang" data-g="2" tabindex="0">
+          <div class="lx-card__face">
+            <div class="lx-card__top"><span class="lx-ico"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <circle cx="6" cy="19" r="3" /> <path d="M9 19h8.5a3.5 3.5 0 0 0 0-7h-11a3.5 3.5 0 0 1 0-7H15" /> <circle cx="18" cy="5" r="3" /> </svg></span><div class="lx-card__w"><b class="lx-card__tr" lang="de"><i class="lx-art lx-art--der">der</i> Werdegang</b><span class="lx-card__ru">professional background</span></div><button type="button" class="lx-say" data-say="der Werdegang" aria-label="Listen: der Werdegang" data-ui><span class="lx-say__ico"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M11 4.702a.705.705 0 0 0-1.203-.498L6.413 7.587A1.4 1.4 0 0 1 5.416 8H3a1 1 0 0 0-1 1v6a1 1 0 0 0 1 1h2.416a1.4 1.4 0 0 1 .997.413l3.383 3.384A.705.705 0 0 0 11 19.298z" /> <path d="M16 9a5 5 0 0 1 0 6" /> <path d="M19.364 18.364a9 9 0 0 0 0-12.728" /> </svg></span></button></div>
+            <p class="lx-card__sub" data-ui><span>pl.</span> <b lang="de">die Werdegänge</b></p>
+            <p class="lx-card__tags" data-ui><span class="lx-card__pos">noun</span><span class="lx-card__pos lx-card__pos--passive">just recognize</span></p>
+          </div>
+          <div class="lx-card__back">
+            
+            <dl class="lx-card__forms" data-ui><div><dt>goes with</dt><dd lang="de">der berufliche Werdegang</dd></div></dl>
+            <div class="lx-ex"><p class="lx-ex__tr" lang="de"><a-say>Erzählen Sie kurz etwas über Ihren beruflichen Werdegang.</a-say></p><p class="lx-ex__ru">Tell us briefly about your professional background.</p></div>
+            <div class="lx-ex"><p class="lx-ex__tr" lang="de"><a-say>Mein Werdegang hat ein paar Kurven, aber keine Sackgassen.</a-say></p><p class="lx-ex__ru">My career path has a few bends but no dead ends.</p></div>
+            
+          </div>
+          <div class="lx-card__acts" data-ui><button type="button" class="lx-card__flip" aria-expanded="false">Examples</button><button type="button" class="lx-card__know" aria-pressed="false">Got it</button></div>
+        </article>
+        <article class="lx-card" data-word="die Herausforderung" data-g="2" tabindex="0">
+          <div class="lx-card__face">
+            <div class="lx-card__top"><span class="lx-ico"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M4 22V4a1 1 0 0 1 .4-.8A6 6 0 0 1 8 2c3 0 5 2 7.333 2q2 0 3.067-.8A1 1 0 0 1 20 4v10a1 1 0 0 1-.4.8A6 6 0 0 1 16 16c-3 0-5-2-8-2a6 6 0 0 0-4 1.528" /> </svg></span><div class="lx-card__w"><b class="lx-card__tr" lang="de"><i class="lx-art lx-art--die">die</i> Herausforderung</b><span class="lx-card__ru">challenge</span></div><button type="button" class="lx-say" data-say="die Herausforderung" aria-label="Listen: die Herausforderung" data-ui><span class="lx-say__ico"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M11 4.702a.705.705 0 0 0-1.203-.498L6.413 7.587A1.4 1.4 0 0 1 5.416 8H3a1 1 0 0 0-1 1v6a1 1 0 0 0 1 1h2.416a1.4 1.4 0 0 1 .997.413l3.383 3.384A.705.705 0 0 0 11 19.298z" /> <path d="M16 9a5 5 0 0 1 0 6" /> <path d="M19.364 18.364a9 9 0 0 0 0-12.728" /> </svg></span></button></div>
+            <p class="lx-card__sub" data-ui><span>pl.</span> <b lang="de">die Herausforderungen</b></p>
+            <p class="lx-card__tags" data-ui><span class="lx-card__pos">noun</span></p>
+          </div>
+          <div class="lx-card__back">
+            
+            <dl class="lx-card__forms" data-ui><div><dt>goes with</dt><dd lang="de">vor einer Herausforderung stehen</dd></div></dl>
+            <div class="lx-ex"><p class="lx-ex__tr" lang="de"><a-say>Ich suche eine neue Herausforderung, sagte ich und meinte mehr Geld.</a-say></p><p class="lx-ex__ru">I'm looking for a new challenge, I said, and meant more money.</p></div>
+            <div class="lx-ex"><p class="lx-ex__tr" lang="de"><a-say>Ein Team aus fünf Leuten zu leiten, ist eine echte Herausforderung.</a-say></p><p class="lx-ex__ru">Leading a team of five is a real challenge.</p></div>
+            
+          </div>
+          <div class="lx-card__acts" data-ui><button type="button" class="lx-card__flip" aria-expanded="false">Examples</button><button type="button" class="lx-card__know" aria-pressed="false">Got it</button></div>
+        </article>
+        <article class="lx-card" data-word="übernehmen" data-g="2" tabindex="0">
+          <div class="lx-card__face">
+            <div class="lx-card__top"><span class="lx-ico"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M18 11V6a2 2 0 0 0-2-2a2 2 0 0 0-2 2" /> <path d="M14 10V4a2 2 0 0 0-2-2a2 2 0 0 0-2 2v2" /> <path d="M10 10.5V6a2 2 0 0 0-2-2a2 2 0 0 0-2 2v8" /> <path d="M18 8a2 2 0 1 1 4 0v6a8 8 0 0 1-8 8h-2c-2.8 0-4.5-.86-5.99-2.34l-3.6-3.6a2 2 0 0 1 2.83-2.82L7 15" /> </svg></span><div class="lx-card__w"><b class="lx-card__tr" lang="de">übernehmen</b><span class="lx-card__ru">to take on</span></div><button type="button" class="lx-say" data-say="übernehmen" aria-label="Listen: übernehmen" data-ui><span class="lx-say__ico"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M11 4.702a.705.705 0 0 0-1.203-.498L6.413 7.587A1.4 1.4 0 0 1 5.416 8H3a1 1 0 0 0-1 1v6a1 1 0 0 0 1 1h2.416a1.4 1.4 0 0 1 .997.413l3.383 3.384A.705.705 0 0 0 11 19.298z" /> <path d="M16 9a5 5 0 0 1 0 6" /> <path d="M19.364 18.364a9 9 0 0 0 0-12.728" /> </svg></span></button></div>
+            <p class="lx-card__sub" data-ui><b lang="de">er übernimmt, hat übernommen</b></p>
+            <p class="lx-card__tags" data-ui><span class="lx-card__pos">verb</span></p>
+          </div>
+          <div class="lx-card__back">
+            
+            <dl class="lx-card__forms" data-ui><div><dt>er, sie, es</dt><dd lang="de">übernimmt</dd></div><div><dt>Präteritum</dt><dd lang="de">übernahm</dd></div><div><dt>Perfekt</dt><dd lang="de">hat übernommen</dd></div><div><dt>pattern</dt><dd lang="de">Verantwortung (Akk.) übernehmen</dd></div></dl>
+            <div class="lx-ex"><p class="lx-ex__tr" lang="de"><a-say>Wer übernimmt die Abrechnung, wenn ich im Urlaub bin?</a-say></p><p class="lx-ex__ru">Who will take on the accounts while I'm on vacation?</p></div>
+            <div class="lx-ex"><p class="lx-ex__tr" lang="de"><a-say>Ich habe früh Verantwortung für ein ganzes Projekt übernommen.</a-say></p><p class="lx-ex__ru">I took on responsibility for a whole project early on.</p></div>
+            
+          </div>
+          <div class="lx-card__acts" data-ui><button type="button" class="lx-card__flip" aria-expanded="false">Examples</button><button type="button" class="lx-card__know" aria-pressed="false">Got it</button></div>
+        </article>
+        <article class="lx-card" data-word="kündigen" data-g="2" tabindex="0">
+          <div class="lx-card__face">
+            <div class="lx-card__top"><span class="lx-ico"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M10 21H2" /> <path d="M10 3H7a2 2 0 00-2 2v16" /> <path d="M14 12h.01" /> <path d="M19 21V5a2 2 0 00-1.675-1.974l-6.163-1.013A1 1 0 0010 3v18a1 1 0 001.124.992z" /> <path d="M22 21h-3" /> </svg></span><div class="lx-card__w"><b class="lx-card__tr" lang="de">kündigen</b><span class="lx-card__ru">to quit, to dismiss</span></div><button type="button" class="lx-say" data-say="kündigen" aria-label="Listen: kündigen" data-ui><span class="lx-say__ico"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M11 4.702a.705.705 0 0 0-1.203-.498L6.413 7.587A1.4 1.4 0 0 1 5.416 8H3a1 1 0 0 0-1 1v6a1 1 0 0 0 1 1h2.416a1.4 1.4 0 0 1 .997.413l3.383 3.384A.705.705 0 0 0 11 19.298z" /> <path d="M16 9a5 5 0 0 1 0 6" /> <path d="M19.364 18.364a9 9 0 0 0 0-12.728" /> </svg></span></button></div>
+            <p class="lx-card__sub" data-ui><b lang="de">er kündigt, hat gekündigt</b></p>
+            <p class="lx-card__tags" data-ui><span class="lx-card__pos">verb</span></p>
+          </div>
+          <div class="lx-card__back">
+            
+            <dl class="lx-card__forms" data-ui><div><dt>er, sie, es</dt><dd lang="de">kündigt</dd></div><div><dt>Präteritum</dt><dd lang="de">kündigte</dd></div><div><dt>Perfekt</dt><dd lang="de">hat gekündigt</dd></div><div><dt>pattern</dt><dd lang="de">jmdm. (Dat.) kündigen</dd></div></dl>
+            <div class="lx-ex"><p class="lx-ex__tr" lang="de"><a-say>Ich kündige erst, wenn der neue Vertrag unterschrieben ist.</a-say></p><p class="lx-ex__ru">I'll quit only once the new contract is signed.</p></div>
+            <div class="lx-ex"><p class="lx-ex__tr" lang="de"><a-say>Man hat ihm in der Probezeit gekündigt.</a-say></p><p class="lx-ex__ru">They let him go during probation.</p></div>
+            <p class="lx-card__note">The Dativ changes everything: Ich kündige, I quit. Mir wurde gekündigt, I was let go.</p>
+          </div>
+          <div class="lx-card__acts" data-ui><button type="button" class="lx-card__flip" aria-expanded="false">Examples</button><button type="button" class="lx-card__know" aria-pressed="false">Got it</button></div>
+        </article>
+      </div>
+      <div class="lx-foot" data-ui><button type="button" class="lx-btn lx-foot__next" data-tab-go="geschichte">Next: story</button></div>
+  </section>
 
-<script>
-const vocab=[
-{lvl:1,ic:'doc',art:'die',w:'Bewerbung',tr:'buh-VER-boong',ru:'application',ex:'Ich schicke meine Bewerbung ab.'},
-{lvl:1,ic:'search',art:'',w:'sich bewerben',tr:'zikh buh-VER-ben',ru:'to apply',ex:'Ich bewerbe mich um die Stelle.'},
-{lvl:1,ic:'cv',art:'der',w:'Lebenslauf',tr:'LAY-bens-lowf',ru:'résumé',ex:'Der Lebenslauf ist tabellarisch.'},
-{lvl:1,ic:'letter',art:'das',w:'Anschreiben',tr:'AHN-shry-ben',ru:'cover letter',ex:'Das Anschreiben ist sehr wichtig.'},
-{lvl:1,ic:'search',art:'die',w:'Stelle',tr:'SHTEL-uh',ru:'position, job',ex:'Die Stelle ist noch frei.'},
-{lvl:1,ic:'mail2',art:'die',w:'Stellenanzeige',tr:'SHTEL-en-ahn-tsy-guh',ru:'job ad',ex:'Ich habe die Stellenanzeige gelesen.'},
-{lvl:1,ic:'talk2',art:'das',w:'Vorstellungsgespräch',tr:'',ru:'job interview',ex:'Das Vorstellungsgespräch lief gut.'},
-{lvl:1,ic:'suit',art:'der',w:'Termin',tr:'tair-MEEN',ru:'appointment',ex:'Wir haben einen Termin um zehn.'},
-{lvl:1,ic:'person',art:'der',w:'Beruf',tr:'buh-ROOF',ru:'profession',ex:'Mein Traumberuf ist Lehrer.'},
-{lvl:1,ic:'skill',art:'die',w:'Erfahrung',tr:'er-FAH-roong',ru:'experience',ex:'Ich habe viel Erfahrung.'},
-{lvl:1,ic:'check',art:'',w:'einladen',tr:'EYEN-lah-den',ru:'to invite',ex:'Man hat mich eingeladen.'},
-{lvl:1,ic:'star',art:'die',w:'Stärke',tr:'SHTER-kuh',ru:'strength',ex:'Teamfähigkeit ist meine Stärke.'},
-{lvl:1,ic:'doc',art:'das',w:'Zeugnis',tr:'TSOYK-niss',ru:'certificate, reference',ex:'Ich lege das Zeugnis bei.'},
-{lvl:1,ic:'check',art:'',w:'passen',tr:'PAHS-en',ru:'to fit',ex:'Die Stelle passt zu mir.'},
-{lvl:1,ic:'person',art:'die',w:'Firma',tr:'FEER-mah',ru:'company',ex:'Ich kenne die Firma gut.'},
-{lvl:1,ic:'clock',art:'',w:'vorbereiten',tr:'FOR-buh-ry-ten',ru:'to prepare',ex:'Ich bereite mich auf das Gespräch vor.'},
-{lvl:1,ic:'mail2',art:'',w:'abschicken',tr:'AHP-shik-en',ru:'to send off',ex:'Hast du die Mail abgeschickt?'},
-{lvl:1,ic:'check',art:'die',w:'Zusage',tr:'TSOO-zah-guh',ru:'job offer',ex:'Ich habe eine Zusage bekommen!'},
-{lvl:1,ic:'swap',art:'die',w:'Absage',tr:'AHP-zah-guh',ru:'rejection',ex:'Leider kam eine Absage.'},
-{lvl:1,ic:'person',art:'der',w:'Eindruck',tr:'EYEN-drook',ru:'impression',ex:'Sie macht einen guten Eindruck.'},
-{lvl:2,ic:'doc',art:'die',w:'Bewerbungsunterlagen',tr:'',ru:'application documents',ex:'Die Bewerbungsunterlagen sind vollständig.'},
-{lvl:2,ic:'skill',art:'die',w:'Qualifikation',tr:'kvah-lee-fee-kah-TSYOHN',ru:'qualification',ex:'Er hat die nötige Qualifikation.'},
-{lvl:2,ic:'skill',art:'die',w:'Berufserfahrung',tr:'buh-ROOFS-er-fah-roong',ru:'work experience',ex:'Drei Jahre Berufserfahrung sind gefordert.'},
-{lvl:2,ic:'person',art:'der',w:'Personaler',tr:'pair-zoh-NAH-lah',ru:'HR manager',ex:'Der Personaler stellt viele Fragen.'},
-{lvl:2,ic:'person',art:'die',w:'Personalabteilung',tr:'',ru:'HR department',ex:'Die Personalabteilung meldet sich.'},
-{lvl:2,ic:'star',art:'die',w:'Schwäche',tr:'SHVEH-khuh',ru:'weakness',ex:'Jeder hat seine Schwächen.'},
-{lvl:2,ic:'target',art:'die',w:'Anforderung',tr:'AHN-for-duh-roong',ru:'requirement',ex:'Ich erfülle die Anforderungen.'},
-{lvl:2,ic:'check',art:'',w:'sich eignen',tr:'zikh EYEG-nen',ru:'to be suited',ex:'Ich eigne mich gut für diese Aufgabe.'},
-{lvl:2,ic:'person',art:'das',w:'Profil',tr:'proh-FEEL',ru:'(candidate) profile',ex:'Mein Profil passt zur Stelle.'},
-{lvl:2,ic:'person',art:'das',w:'Unternehmen',tr:'oon-tah-NAY-men',ru:'business, enterprise',ex:'Das Unternehmen wächst schnell.'},
-{lvl:2,ic:'check',art:'',w:'überzeugen',tr:'ü-bah-TSOY-gen',ru:'to convince',ex:'Sie hat im Gespräch überzeugt.'},
-{lvl:2,ic:'clock',art:'die',w:'Vorbereitung',tr:'FOR-buh-ry-toong',ru:'preparation',ex:'Gute Vorbereitung ist alles.'},
-{lvl:2,ic:'hand',art:'',w:'auftreten',tr:'OWF-tray-ten',ru:'to come across, to present yourself',ex:'Man sollte selbstbewusst auftreten.'},
-{lvl:2,ic:'up',art:'',w:'befördern',tr:'buh-FÖR-dern',ru:'to promote',ex:'Sie wurde zur Leiterin befördert.'},
-{lvl:2,ic:'net',art:'',w:'sich vorstellen',tr:'',ru:'to introduce yourself',ex:'Darf ich mich kurz vorstellen?'},
-{lvl:3,ic:'up',art:'die',w:'Aufstiegschance',tr:'OWF-shteeks-shahns-uh',ru:'chance of promotion',ex:'Die Aufstiegschancen sind gut.'},
-{lvl:3,ic:'grow',art:'die',w:'Weiterentwicklung',tr:'',ru:'further development',ex:'Mir ist berufliche Weiterentwicklung wichtig.'},
-{lvl:3,ic:'star',art:'',w:'qualifiziert',tr:'kvah-lee-fee-TSEERT',ru:'qualified',ex:'Sie ist hoch qualifiziert.'},
-{lvl:3,ic:'net',art:'das',w:'Netzwerk',tr:'NETS-verk',ru:'network of contacts',ex:'Ein gutes Netzwerk hilft im Beruf.'},
-{lvl:3,ic:'skill',art:'die',w:'Kompetenz',tr:'kom-puh-TENTS',ru:'skill, competence',ex:'Soziale Kompetenz ist gefragt.'},
-{lvl:3,ic:'target',art:'die',w:'Eigeninitiative',tr:'EYE-gen-ee-nee-tsyah-tee-vuh',ru:'initiative',ex:'Eigeninitiative wird sehr geschätzt.'},
-{lvl:3,ic:'hand',art:'',w:'verhandeln',tr:'fer-HAHN-deln',ru:'to negotiate',ex:'Über das Gehalt kann man verhandeln.'},
-{lvl:3,ic:'person',art:'die',w:'Führungsposition',tr:'FÜ-roongs-poh-zee-tsyohn',ru:'leadership position',ex:'Sie strebt eine Führungsposition an.'},
-{lvl:3,ic:'star',art:'die',w:'Belastbarkeit',tr:'buh-LAHST-bar-kite',ru:'ability to handle stress',ex:'Belastbarkeit ist eine wichtige Eigenschaft.'},
-{lvl:3,ic:'grow',art:'der',w:'Werdegang',tr:'VAIR-duh-gahng',ru:'career path',ex:'Erzählen Sie von Ihrem Werdegang.'}
-];
-const phrases=[
-{de:'sich auf eine Stelle bewerben',tr:'',ru:'to apply for a position'},
-{de:'eine Bewerbung einreichen',tr:'',ru:'to submit an application'},
-{de:'einen Lebenslauf erstellen',tr:'',ru:'to put together a résumé'},
-{de:'das Anschreiben verfassen',tr:'',ru:'to write the cover letter'},
-{de:'zum Vorstellungsgespräch einladen',tr:'',ru:'to invite someone to an interview'},
-{de:'sich auf das Gespräch vorbereiten',tr:'',ru:'to prepare for the interview'},
-{de:'einen guten Eindruck hinterlassen',tr:'',ru:'to leave a good impression'},
-{de:'seine Stärken hervorheben',tr:'',ru:'to highlight your strengths'},
-{de:'eine Zusage bekommen',tr:'',ru:'to get a job offer'},
-{de:'eine Absage erhalten',tr:'',ru:'to get a rejection'},
-{de:'das Gehalt verhandeln',tr:'',ru:'to negotiate your salary'},
-{de:'Karriere machen',tr:'kah-ree-AIR-uh MAH-khen',ru:'to build a career'},
-{de:'befördert werden',tr:'buh-FÖR-dert VAIR-den',ru:'to get promoted'},
-{de:'die Anforderungen erfüllen',tr:'',ru:'to meet the requirements'},
-{de:'sich beruflich weiterentwickeln',tr:'',ru:'to grow professionally'},
-{de:'Eigeninitiative zeigen',tr:'',ru:'to show initiative'},
-{de:'selbstbewusst auftreten',tr:'',ru:'to come across as confident'},
-{de:'für die Stelle geeignet sein',tr:'',ru:'to be right for the position'},
-{de:'Kontakte knüpfen',tr:'kon-TAHK-tuh KNÜP-fen',ru:'to make contacts'},
-{de:'sich vorstellen',tr:'zikh FOR-shtel-en',ru:'to introduce yourself'},
-{de:'Verantwortung übernehmen',tr:'',ru:'to take on responsibility'},
-{de:'einen Termin vereinbaren',tr:'',ru:'to set up an appointment'}
-];
-const redemittel=[
-{de:'Mit großem Interesse habe ich Ihre Stellenanzeige gelesen.',ru:'I read your job ad with great interest.'},
-{de:'Hiermit bewerbe ich mich um die Stelle als …',ru:'I am writing to apply for the position of …'},
-{de:'Zu meinen Stärken zählen …',ru:'My strengths include …'},
-{de:'Ich würde mich sehr über eine Einladung freuen.',ru:'I would be very happy to receive an invitation.'},
-{de:'Über ein persönliches Gespräch würde ich mich freuen.',ru:'I would welcome the chance to talk in person.'},
-{de:'Ich bin überzeugt, dass ich gut ins Team passe.',ru:'I\'m convinced that I\'d fit well into the team.'},
-{de:'Was reizt Sie an dieser Position? – Mich reizt …',ru:'What appeals to you about this position? What appeals to me is …'},
-{de:'Wo sehen Sie sich in fünf Jahren?',ru:'Where do you see yourself in five years?'},
-{de:'Ich hätte noch eine Frage zu den Aufstiegschancen.',ru:'I have one more question about the chances of promotion.'},
-{de:'Für weitere Fragen stehe ich gern zur Verfügung.',ru:'I\'m happy to answer any further questions.'}
-];
-const wordbuild=[
-{root:'bewerben (to apply)',d:'die <b>Bewerbung</b> · der <b>Bewerb</b>er · das <b>Bewerbungs</b>gespräch · die <b>Bewerbungs</b>unterlagen'},
-{root:'stellen (to put)',d:'die <b>Stelle</b> · die <b>Stellen</b>anzeige · die Vor<b>stellung</b> · die An<b>stellung</b> · ein<b>stellen</b>'},
-{root:'führen (to lead)',d:'die <b>Führung</b> · die <b>Führungs</b>kraft · die <b>Führungs</b>position · der Geschäfts<b>führer</b>'},
-{root:'eignen (to be suited)',d:'ge<b>eignet</b> · die <b>Eignung</b> · der <b>Eignungs</b>test · die <b>Eigen</b>schaft'},
-{root:'qualifizieren (to qualify)',d:'die <b>Qualifikation</b> · <b>qualifiziert</b> · die <b>Qualifizierung</b> · über<b>qualifiziert</b>'}
-];
-const pairs=[
-{a:'die Zusage',b:'die Absage',t:'opp',ru:'offer / rejection'},
-{a:'die Stärke',b:'die Schwäche',t:'opp',ru:'strength / weakness'},
-{a:'einstellen',b:'entlassen',t:'opp',ru:'to hire / to fire'},
-{a:'der Lebenslauf',b:'der Werdegang',t:'syn',ru:'résumé / career path'},
-{a:'sich bewerben',b:'sich vorstellen',t:'syn',ru:'to apply / to introduce yourself'},
-{a:'geeignet',b:'ungeeignet',t:'opp',ru:'suitable / unsuitable'},
-{a:'die Firma',b:'das Unternehmen',t:'syn',ru:'company / enterprise'},
-{a:'befördern',b:'degradieren',t:'opp',ru:'to promote / to demote'},
-{a:'qualifiziert',b:'unqualifiziert',t:'opp',ru:'qualified / unqualified'}
-];
-const quiz=[
-{q:'The most polite way to bring up salary:',o:['Ich will mehr Gehalt.','Ich würde gern über das Gehalt sprechen.','Geben Sie mir mehr Gehalt.'],a:1,ex:'Konjunktiv II (würde + Infinitiv) sounds polite and tactful.'},
-{q:'“I would be happy to get an invitation”:',o:['Ich würde mich über eine Einladung freuen','Ich werde mich über eine Einladung freuen','Ich bin mich über eine Einladung freuen'],a:0,ex:'würde + Infinitiv: the standard polite formula in a letter.'},
-{q:'Konjunktiv II of “sein”:',o:['wäre','würde sein','sei'],a:0,ex:'sein → wäre (Es wäre schön…). “sei” is Konjunktiv I.'},
-{q:'The article of “Anschreiben”:',o:['der','die','das'],a:2,ex:'das Anschreiben (an infinitive used as a noun → neuter).'},
-{q:'The opposite of “die Zusage”:',o:['die Absage','die Anfrage','die Aussage'],a:0,ex:'Zusage (offer) ↔ Absage (rejection).'},
-{q:'“To leave a good impression”:',o:['einen Eindruck machen lassen','einen guten Eindruck hinterlassen','einen Eindruck nehmen'],a:1,ex:'einen Eindruck hinterlassen: a fixed collocation.'},
-{q:'“befördert werden” means:',o:['to get fired','to get promoted','to submit an application'],a:1,ex:'jemanden befördern: to move someone up to a higher position.'},
-{q:'“Belastbarkeit” is:',o:['ability to handle stress','initiative','qualification'],a:0,ex:'Belastbarkeit: how well you hold up under pressure.'}
-];
-const vc=document.getElementById('vocab');let cur=0;
-vocab.forEach(v=>{if(v.lvl!==cur){cur=v.lvl;const h=document.createElement('div');h.className='lvl l'+cur;h.textContent=cur===1?'B1 · Grundwortschatz':cur===2?'B2 · Aufbauwortschatz':'C1 · Oberstufe';vc.appendChild(h);}
-const a=v.art?'<span class="art '+v.art+'">'+v.art+'</span> ':'';
-const d=document.createElement('div');d.className='w l'+v.lvl;d.innerHTML='<div class="ic"><svg><use href="#ic-'+v.ic+'"/></svg></div><div class="b"><div class="t">'+a+v.w+'</div><div class="tr">'+v.tr+'</div><div class="ru">'+v.ru+'</div><div class="ex">'+v.ex+'</div></div>';vc.appendChild(d);});
-const pc=document.getElementById('phr');phrases.forEach(p=>{const d=document.createElement('div');d.className='p';d.innerHTML='<div class="de">'+p.de+'</div>'+(p.tr?'<div class="tr">['+p.tr+']</div>':'')+'<div class="ru">'+p.ru+'</div>';pc.appendChild(d);});
-const rc=document.getElementById('red');redemittel.forEach(r=>{const d=document.createElement('div');d.className='red';d.innerHTML='<div class="de">'+r.de+'</div><div class="ru">'+r.ru+'</div>';rc.appendChild(d);});
-const wbc=document.getElementById('wb');wordbuild.forEach(w=>{const d=document.createElement('div');d.className='wbi';d.innerHTML='<div class="root">'+w.root+'</div><div class="deriv">'+w.d+'</div>';wbc.appendChild(d);});
-const prc=document.getElementById('pairs');pairs.forEach(p=>{const d=document.createElement('div');d.className='pair';d.innerHTML='<span class="l">'+p.a+'</span><span class="sym">'+(p.t==='opp'?'≠':'=')+'</span><span class="r">'+p.b+'</span><span class="pru">'+p.ru+'</span>';prc.appendChild(d);});
-let qi=0,sc=0,ans=false;const qt=document.getElementById('qt'),qo=document.getElementById('qo'),qe=document.getElementById('qe'),qbar=document.getElementById('qbar'),qs=document.getElementById('qs'),qn=document.getElementById('qn'),qbody=document.getElementById('qbody');
-function rq(){ans=false;qn.disabled=true;qe.className='exp';const it=quiz[qi];qt.textContent=(qi+1)+'. '+it.q;qo.innerHTML='';qbar.style.width=(qi/quiz.length*100)+'%';it.o.forEach((o,i)=>{const b=document.createElement('button');b.className='opt';b.textContent=o;b.onclick=()=>pick(i,b,it);qo.appendChild(b);});}
-function pick(i,b,it){if(ans)return;ans=true;[...qo.children].forEach((x,j)=>{x.disabled=true;if(j===it.a)x.classList.add('ok');});if(i!==it.a)b.classList.add('no');if(i===it.a)sc++;qs.textContent=sc+' / '+quiz.length;qe.textContent='✔ '+it.ex;qe.className='exp show';qn.disabled=false;}
-qn.onclick=()=>{if(qi<quiz.length-1){qi++;rq();}else{qbar.style.width='100%';const p=Math.round(sc/quiz.length*100);qbody.innerHTML='<div class="qr"><div class="big">'+sc+' / '+quiz.length+'</div><p>'+(p>=80?'Ausgezeichnet!':p>=50?'Gut gemacht!':'Weiter üben!')+' ('+p+'%)</p></div>';qn.textContent='Neu';qn.onclick=()=>location.reload();}};
-rq();
+  <section data-section="geschichte" data-words="213" id="p-geschichte" class="lx-panel" role="tabpanel" aria-labelledby="t-geschichte">
+      <div class="lx-ph">
+        <h2>She always tried</h2>
+        <p class="lx-kicker"><span class="lx-kicker__ico"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M15 12h-5" /> <path d="M15 8h-5" /> <path d="M19 17V5a2 2 0 0 0-2-2H4" /> <path d="M8 21h12a2 2 0 0 0 2-2v-1a1 1 0 0 0-1-1H11a1 1 0 0 0-1 1v1a2 2 0 1 1-4 0V5a2 2 0 1 0-4 0v2a1 1 0 0 0 1 1h3" /> </svg></span><span lang="de">Geschichte</span></p>
+        <p class="lx-hint">Tap the German words: you hear them and see the translation.</p>
+        <div class="lx-found" data-ui><span class="lx-found__bar"><i></i></span><span>Opened <b data-found>0</b> of <b>14</b></span></div>
+      </div>
+      <div class="lx-story">
+        <p>In spring <span role="button" tabindex="0" class="lx-tw" lang="de" data-say="die Stellenanzeige" data-ru="the job ad">die Stellenanzeige</span> landed in my inbox: a company in the Speicherstadt was looking for a head of accounting. Tea, coffee, spices, an old warehouse on a canal. I met eight of the ten points, and Svea said six are enough to <span role="button" tabindex="0" class="lx-tw" lang="de" data-say="sich bewerben" data-ru="apply">sich bewerben</span>. I opened <span role="button" tabindex="0" class="lx-tw" lang="de" data-say="den Lebenslauf" data-ru="the résumé">den Lebenslauf</span> from four years ago and found a printer there that I had “fully mastered”.</p>
+        <p>I spent three evenings on <span role="button" tabindex="0" class="lx-tw" lang="de" data-say="Das Anschreiben" data-ru="the cover letter">Das Anschreiben</span>. Lew stood behind me and read aloud: “Ich <span role="button" tabindex="0" class="lx-tw" lang="de" data-say="verfüge über" data-ru="have at my disposal">verfüge über</span> zehn Jahre Erfahrung. Mom, you talk like an elevator.” But the folder already held my trump card: <span role="button" tabindex="0" class="lx-tw" lang="de" data-say="das Arbeitszeugnis" data-ru="the employer's reference">das Arbeitszeugnis</span> from my last job. It said I was <span role="button" tabindex="0" class="lx-tw" lang="de" data-say="stets bemüht" data-ru="always making an effort">stets bemüht</span> to do my tasks. I showed it at the conversation club. I felt pretty good.</p>
+        <p>Henning put on his glasses, read it and took them off again. “Stella, this isn't praise. It's a code.” It turned out that references speak their own language: the warmer it sounds, the closer you should read. “She tried” means “it didn't work” in German. And top marks look like a grammar mistake: <span role="button" tabindex="0" class="lx-tw" lang="de" data-say="zur vollsten Zufriedenheit" data-ru="to the fullest satisfaction">zur vollsten Zufriedenheit</span>, as if anything could be fuller than full.</p>
+        <p>I called my old boss. She got a bigger fright than I did: it was the first reference she had ever written, and she had picked the phrase off the internet because it sounded so heartfelt. Two days later a new letter arrived, and a week after that an invitation: <span role="button" tabindex="0" class="lx-tw" lang="de" data-say="das Vorstellungsgespräch" data-ru="the interview">das Vorstellungsgespräch</span>, Thursday, ten in the morning. I rehearsed <span role="button" tabindex="0" class="lx-tw" lang="de" data-say="die Stärken" data-ru="my strengths">die Stärken</span> with Dilan and <span role="button" tabindex="0" class="lx-tw" lang="de" data-say="die Gehaltsvorstellung" data-ru="my salary expectations">die Gehaltsvorstellung</span> with the mirror.</p>
+        <p>The last question was about <span role="button" tabindex="0" class="lx-tw" lang="de" data-say="die Schwäche" data-ru="my weakness">die Schwäche</span>. I answered honestly: “Ich nehme Lob zu wörtlich.” I take praise too literally. Ms. Carstens laughed and asked for the story. On Friday at a quarter to five the phone rang: <span role="button" tabindex="0" class="lx-tw" lang="de" data-say="die Zusage" data-ru="the yes">die Zusage</span>. I pinned the old phrase up next to my new contract. A reminder that <span role="button" tabindex="0" class="lx-tw" lang="de" data-say="die Herausforderung" data-ru="a challenge">die Herausforderung</span> sometimes starts with a single word.</p>
+      </div>
+      <p class="lx-chips" data-ui><button type="button" class="lx-chip lx-chip--de" lang="de" data-find="die Stellenanzeige">die Stellenanzeige</button><button type="button" class="lx-chip lx-chip--de" lang="de" data-find="sich bewerben">sich bewerben</button><button type="button" class="lx-chip lx-chip--de" lang="de" data-find="den Lebenslauf">den Lebenslauf</button><button type="button" class="lx-chip lx-chip--de" lang="de" data-find="Das Anschreiben">Das Anschreiben</button><button type="button" class="lx-chip lx-chip--de" lang="de" data-find="verfüge über">verfüge über</button><button type="button" class="lx-chip lx-chip--de" lang="de" data-find="das Arbeitszeugnis">das Arbeitszeugnis</button><button type="button" class="lx-chip lx-chip--de" lang="de" data-find="stets bemüht">stets bemüht</button><button type="button" class="lx-chip lx-chip--de" lang="de" data-find="zur vollsten Zufriedenheit">zur vollsten Zufriedenheit</button><button type="button" class="lx-chip lx-chip--de" lang="de" data-find="das Vorstellungsgespräch">das Vorstellungsgespräch</button><button type="button" class="lx-chip lx-chip--de" lang="de" data-find="die Stärken">die Stärken</button><button type="button" class="lx-chip lx-chip--de" lang="de" data-find="die Gehaltsvorstellung">die Gehaltsvorstellung</button><button type="button" class="lx-chip lx-chip--de" lang="de" data-find="die Schwäche">die Schwäche</button><button type="button" class="lx-chip lx-chip--de" lang="de" data-find="die Zusage">die Zusage</button><button type="button" class="lx-chip lx-chip--de" lang="de" data-find="die Herausforderung">die Herausforderung</button></p>
+      <div class="lx-foot" data-ui><button type="button" class="lx-btn lx-foot__next" data-tab-go="dialoge">Next: dialogues</button></div>
+  </section>
+
+  <section data-section="dialoge" data-words="315" id="p-dialoge" class="lx-panel" role="tabpanel" aria-labelledby="t-dialoge">
+      <div class="lx-ph">
+        <h2>Dialogues</h2>
+        <p class="lx-kicker"><span class="lx-kicker__ico"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M16 10a2 2 0 0 1-2 2H6.828a2 2 0 0 0-1.414.586l-2.202 2.202A.71.71 0 0 1 2 14.286V4a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z" /> <path d="M20 9a2 2 0 0 1 2 2v10.286a.71.71 0 0 1-1.212.502l-2.202-2.202A2 2 0 0 0 17.172 19H10a2 2 0 0 1-2-2v-1" /> </svg></span><span lang="de">Dialoge</span></p>
+        <p class="lx-hint">The lines appear one by one, like in a messenger. Tap a German line to hear it.</p>
+        <div class="lx-dsel" data-ui role="group" aria-label="Dialogue"><button type="button" class="lx-chip" data-dlg="0" aria-pressed="true">Henning's glasses</button><button type="button" class="lx-chip" data-dlg="1" aria-pressed="false">Rehearsal with Dilan</button><button type="button" class="lx-chip" data-dlg="2" aria-pressed="false">Thursday, ten in the morning</button></div>
+      </div>
+      <div class="lx-dlg" data-dlg-box="0">
+        <div class="lx-dlg__head"><h3>Henning's glasses</h3><span class="lx-badge lx-badge--short">short</span></div>
+        <p class="lx-place"><span class="lx-ico"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M20 10c0 4.993-5.539 10.193-7.399 11.799a1 1 0 0 1-1.202 0C9.539 20.193 4 14.993 4 10a8 8 0 0 1 16 0" /> <circle cx="12" cy="10" r="3" /> </svg></span><span>conversation club “Redezeit”, after the session</span></p>
+        <div class="lx-chat" data-chat="0">
+          <div class="lx-msg lx-msg--me" data-line="0" data-who="0"><span class="lx-msg__ava" aria-hidden="true" data-ui>S</span><span class="lx-msg__who" lang="de">Stella</span><p class="lx-msg__tr" lang="de" data-say="Schau mal, Henning: “Sie war stets bemüht.” Nett, oder?">Schau mal, Henning: “Sie war stets bemüht.” Nett, oder?</p><p class="lx-msg__ru">Look, Henning: “She always made an effort.” Nice, isn't it?</p></div>
+          <div class="lx-msg" data-line="1" data-who="1"><span class="lx-msg__ava" aria-hidden="true" data-ui>H</span><span class="lx-msg__who" lang="de">Henning</span><p class="lx-msg__tr" lang="de" data-say="Nett klingt es. In einem Arbeitszeugnis heißt es leider: Sie hat es nicht geschafft.">Nett klingt es. In einem Arbeitszeugnis heißt es leider: Sie hat es nicht geschafft.</p><p class="lx-msg__ru">It sounds nice. In a reference, sadly, it means: she didn't manage.</p></div>
+          <div class="lx-msg lx-msg--me" data-line="2" data-who="0"><span class="lx-msg__ava" aria-hidden="true" data-ui>S</span><span class="lx-msg__who" lang="de">Stella</span><p class="lx-msg__tr" lang="de" data-say="Wie bitte? Ich habe dort drei Jahre lang jeden Fehler gefunden!">Wie bitte? Ich habe dort drei Jahre lang jeden Fehler gefunden!</p><p class="lx-msg__ru">Excuse me? For three years I found every single mistake there!</p></div>
+          <div class="lx-msg" data-line="3" data-who="1"><span class="lx-msg__ava" aria-hidden="true" data-ui>H</span><span class="lx-msg__who" lang="de">Henning</span><p class="lx-msg__tr" lang="de" data-say="Dann lass es ändern. Darum darf man höflich bitten.">Dann lass es ändern. Darum darf man höflich bitten.</p><p class="lx-msg__ru">Then have it changed. You're allowed to ask politely.</p></div>
+          <div class="lx-msg lx-msg--me" data-line="4" data-who="0"><span class="lx-msg__ava" aria-hidden="true" data-ui>S</span><span class="lx-msg__who" lang="de">Stella</span><p class="lx-msg__tr" lang="de" data-say="Und was müsste da stehen, wenn ich gut war?">Und was müsste da stehen, wenn ich gut war?</p><p class="lx-msg__ru">And what should it say if I was good?</p></div>
+          <div class="lx-msg" data-line="5" data-who="1"><span class="lx-msg__ava" aria-hidden="true" data-ui>H</span><span class="lx-msg__who" lang="de">Henning</span><p class="lx-msg__tr" lang="de" data-say="“Stets zur vollsten Zufriedenheit.” Es ist schief, aber es ist die Eins.">“Stets zur vollsten Zufriedenheit.” Es ist schief, aber es ist die Eins.</p><p class="lx-msg__ru">“Always to the fullest satisfaction.” It's crooked, but it's an A.</p></div>
+        </div>
+        <div class="lx-chat__ctrl" data-ui><button type="button" class="lx-btn" data-next>Next line</button><button type="button" class="lx-btn lx-btn--ghost" data-all>Show all</button><label class="lx-switch"><input type="checkbox" data-ru checked> Translation</label></div>
+      </div>
+      <div class="lx-dlg" data-dlg-box="1">
+        <div class="lx-dlg__head"><h3>Rehearsal with Dilan</h3><span class="lx-badge lx-badge--medium">medium</span></div>
+        <p class="lx-place"><span class="lx-ico"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M20 10c0 4.993-5.539 10.193-7.399 11.799a1 1 0 0 1-1.202 0C9.539 20.193 4 14.993 4 10a8 8 0 0 1 16 0" /> <circle cx="12" cy="10" r="3" /> </svg></span><span>a bench by the Alster, evening</span></p>
+        <div class="lx-chat" data-chat="1">
+          <div class="lx-msg" data-line="0" data-who="0"><span class="lx-msg__ava" aria-hidden="true" data-ui>D</span><span class="lx-msg__who" lang="de">Dilan</span><p class="lx-msg__tr" lang="de" data-say="Ich bin jetzt die strenge Chefin. Warum haben Sie sich gerade bei uns beworben?">Ich bin jetzt die strenge Chefin. Warum haben Sie sich gerade bei uns beworben?</p><p class="lx-msg__ru">I'm the strict boss now. Why did you apply to us in particular?</p></div>
+          <div class="lx-msg lx-msg--me" data-line="1" data-who="1"><span class="lx-msg__ava" aria-hidden="true" data-ui>S</span><span class="lx-msg__who" lang="de">Stella</span><p class="lx-msg__tr" lang="de" data-say="Weil ich Kaffee liebe und das Büro am Wasser liegt.">Weil ich Kaffee liebe und das Büro am Wasser liegt.</p><p class="lx-msg__ru">Because I love coffee and the office is on the water.</p></div>
+          <div class="lx-msg" data-line="2" data-who="0"><span class="lx-msg__ava" aria-hidden="true" data-ui>D</span><span class="lx-msg__who" lang="de">Dilan</span><p class="lx-msg__tr" lang="de" data-say="Das ist ehrlich, aber zu wenig. Was reizt dich an der Aufgabe?">Das ist ehrlich, aber zu wenig. Was reizt dich an der Aufgabe?</p><p class="lx-msg__ru">Honest, but not enough. What attracts you to the job itself?</p></div>
+          <div class="lx-msg lx-msg--me" data-line="3" data-who="1"><span class="lx-msg__ava" aria-hidden="true" data-ui>S</span><span class="lx-msg__who" lang="de">Stella</span><p class="lx-msg__tr" lang="de" data-say="Ich würde gern Verantwortung für ein Team übernehmen.">Ich würde gern Verantwortung für ein Team übernehmen.</p><p class="lx-msg__ru">I would like to take on responsibility for a team.</p></div>
+          <div class="lx-msg" data-line="4" data-who="0"><span class="lx-msg__ava" aria-hidden="true" data-ui>D</span><span class="lx-msg__who" lang="de">Dilan</span><p class="lx-msg__tr" lang="de" data-say="Sehr gut! Und Ihre größte Schwäche?">Sehr gut! Und Ihre größte Schwäche?</p><p class="lx-msg__ru">Very good! And your biggest weakness?</p></div>
+          <div class="lx-msg lx-msg--me" data-line="5" data-who="1"><span class="lx-msg__ava" aria-hidden="true" data-ui>S</span><span class="lx-msg__who" lang="de">Stella</span><p class="lx-msg__tr" lang="de" data-say="Ich arbeite zu viel?">Ich arbeite zu viel?</p><p class="lx-msg__ru">I work too much?</p></div>
+          <div class="lx-msg" data-line="6" data-who="0"><span class="lx-msg__ava" aria-hidden="true" data-ui>D</span><span class="lx-msg__who" lang="de">Dilan</span><p class="lx-msg__tr" lang="de" data-say="Bitte nicht. Das sagen alle, und niemand glaubt es.">Bitte nicht. Das sagen alle, und niemand glaubt es.</p><p class="lx-msg__ru">Please don't. Everyone says that, and no one believes it.</p></div>
+          <div class="lx-msg lx-msg--me" data-line="7" data-who="1"><span class="lx-msg__ava" aria-hidden="true" data-ui>S</span><span class="lx-msg__who" lang="de">Stella</span><p class="lx-msg__tr" lang="de" data-say="Na gut. Ich delegiere ungern, deshalb schreibe ich mir jetzt auf, was andere übernehmen können.">Na gut. Ich delegiere ungern, deshalb schreibe ich mir jetzt auf, was andere übernehmen können.</p><p class="lx-msg__ru">All right. I don't like delegating, so now I write down what others can take on.</p></div>
+          <div class="lx-msg" data-line="8" data-who="0"><span class="lx-msg__ava" aria-hidden="true" data-ui>D</span><span class="lx-msg__who" lang="de">Dilan</span><p class="lx-msg__tr" lang="de" data-say="Siehst du? Eine echte Schwäche und gleich eine Lösung dazu. Damit überzeugst du sie.">Siehst du? Eine echte Schwäche und gleich eine Lösung dazu. Damit überzeugst du sie.</p><p class="lx-msg__ru">See? A real weakness, and a solution right along with it. That will convince them.</p></div>
+        </div>
+        <div class="lx-chat__ctrl" data-ui><button type="button" class="lx-btn" data-next>Next line</button><button type="button" class="lx-btn lx-btn--ghost" data-all>Show all</button><label class="lx-switch"><input type="checkbox" data-ru checked> Translation</label></div>
+      </div>
+      <div class="lx-dlg" data-dlg-box="2">
+        <div class="lx-dlg__head"><h3>Thursday, ten in the morning</h3><span class="lx-badge lx-badge--long">long</span></div>
+        <p class="lx-place"><span class="lx-ico"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M20 10c0 4.993-5.539 10.193-7.399 11.799a1 1 0 0 1-1.202 0C9.539 20.193 4 14.993 4 10a8 8 0 0 1 16 0" /> <circle cx="12" cy="10" r="3" /> </svg></span><span>meeting room with a canal view, Speicherstadt</span></p>
+        <div class="lx-chat" data-chat="2">
+          <div class="lx-msg" data-line="0" data-who="0"><span class="lx-msg__ava" aria-hidden="true" data-ui>FC</span><span class="lx-msg__who" lang="de">Frau Carstens</span><p class="lx-msg__tr" lang="de" data-say="Guten Morgen! Haben Sie gut zu uns gefunden?">Guten Morgen! Haben Sie gut zu uns gefunden?</p><p class="lx-msg__ru">Good morning! Did you find us all right?</p></div>
+          <div class="lx-msg lx-msg--me" data-line="1" data-who="1"><span class="lx-msg__ava" aria-hidden="true" data-ui>S</span><span class="lx-msg__who" lang="de">Stella</span><p class="lx-msg__tr" lang="de" data-say="Ja, danke. Ich war so früh da, dass ich noch zwei Brücken zählen konnte.">Ja, danke. Ich war so früh da, dass ich noch zwei Brücken zählen konnte.</p><p class="lx-msg__ru">Yes, thanks. I was so early that I had time to count two bridges.</p></div>
+          <div class="lx-msg" data-line="2" data-who="0"><span class="lx-msg__ava" aria-hidden="true" data-ui>FC</span><span class="lx-msg__who" lang="de">Frau Carstens</span><p class="lx-msg__tr" lang="de" data-say="Dann erzählen Sie doch kurz etwas über Ihren Werdegang.">Dann erzählen Sie doch kurz etwas über Ihren Werdegang.</p><p class="lx-msg__ru">Then tell us briefly about your background.</p></div>
+          <div class="lx-msg lx-msg--me" data-line="3" data-who="1"><span class="lx-msg__ava" aria-hidden="true" data-ui>S</span><span class="lx-msg__who" lang="de">Stella</span><p class="lx-msg__tr" lang="de" data-say="Ich bin gelernte Buchhalterin und verfüge über zehn Jahre Erfahrung, davon sechs in Deutschland.">Ich bin gelernte Buchhalterin und verfüge über zehn Jahre Erfahrung, davon sechs in Deutschland.</p><p class="lx-msg__ru">I'm a trained accountant with ten years of experience, six of them in Germany.</p></div>
+          <div class="lx-msg" data-line="4" data-who="0"><span class="lx-msg__ava" aria-hidden="true" data-ui>FC</span><span class="lx-msg__who" lang="de">Frau Carstens</span><p class="lx-msg__tr" lang="de" data-say="In Ihrer jetzigen Firma leiten Sie noch kein Team. Trauen Sie sich das zu?">In Ihrer jetzigen Firma leiten Sie noch kein Team. Trauen Sie sich das zu?</p><p class="lx-msg__ru">You don't lead a team at your current company. Do you feel up to it?</p></div>
+          <div class="lx-msg lx-msg--me" data-line="5" data-who="1"><span class="lx-msg__ava" aria-hidden="true" data-ui>S</span><span class="lx-msg__who" lang="de">Stella</span><p class="lx-msg__tr" lang="de" data-say="Ja. Ich habe zwei neue Kolleginnen eingearbeitet und die Urlaubsvertretung der Chefin übernommen.">Ja. Ich habe zwei neue Kolleginnen eingearbeitet und die Urlaubsvertretung der Chefin übernommen.</p><p class="lx-msg__ru">Yes. I trained two new colleagues and filled in for the boss during her vacation.</p></div>
+          <div class="lx-msg" data-line="6" data-who="0"><span class="lx-msg__ava" aria-hidden="true" data-ui>FC</span><span class="lx-msg__who" lang="de">Frau Carstens</span><p class="lx-msg__tr" lang="de" data-say="Und was würden Sie als Ihre Schwäche bezeichnen?">Und was würden Sie als Ihre Schwäche bezeichnen?</p><p class="lx-msg__ru">And what would you call your weakness?</p></div>
+          <div class="lx-msg lx-msg--me" data-line="7" data-who="1"><span class="lx-msg__ava" aria-hidden="true" data-ui>S</span><span class="lx-msg__who" lang="de">Stella</span><p class="lx-msg__tr" lang="de" data-say="Ich nehme Lob zu wörtlich. Mein altes Arbeitszeugnis fand ich wunderschön.">Ich nehme Lob zu wörtlich. Mein altes Arbeitszeugnis fand ich wunderschön.</p><p class="lx-msg__ru">I take praise too literally. I thought my old reference was beautiful.</p></div>
+          <div class="lx-msg" data-line="8" data-who="0"><span class="lx-msg__ava" aria-hidden="true" data-ui>FC</span><span class="lx-msg__who" lang="de">Frau Carstens</span><p class="lx-msg__tr" lang="de" data-say="“Stets bemüht”? Oh je. Und was haben Sie dann getan?">“Stets bemüht”? Oh je. Und was haben Sie dann getan?</p><p class="lx-msg__ru">“Always made an effort”? Oh dear. And what did you do then?</p></div>
+          <div class="lx-msg lx-msg--me" data-line="9" data-who="1"><span class="lx-msg__ava" aria-hidden="true" data-ui>S</span><span class="lx-msg__who" lang="de">Stella</span><p class="lx-msg__tr" lang="de" data-say="Ich habe angerufen und um eine Korrektur gebeten. Seitdem frage ich sofort nach, wenn etwas unklar ist.">Ich habe angerufen und um eine Korrektur gebeten. Seitdem frage ich sofort nach, wenn etwas unklar ist.</p><p class="lx-msg__ru">I called and asked for a correction. Since then I ask right away when something isn't clear.</p></div>
+          <div class="lx-msg" data-line="10" data-who="0"><span class="lx-msg__ava" aria-hidden="true" data-ui>FC</span><span class="lx-msg__who" lang="de">Frau Carstens</span><p class="lx-msg__tr" lang="de" data-say="Das gefällt mir. Welche Gehaltsvorstellung haben Sie?">Das gefällt mir. Welche Gehaltsvorstellung haben Sie?</p><p class="lx-msg__ru">I like that. What are your salary expectations?</p></div>
+          <div class="lx-msg lx-msg--me" data-line="11" data-who="1"><span class="lx-msg__ava" aria-hidden="true" data-ui>S</span><span class="lx-msg__who" lang="de">Stella</span><p class="lx-msg__tr" lang="de" data-say="Bei dieser Verantwortung läge sie bei 58.000 Euro brutto im Jahr.">Bei dieser Verantwortung läge sie bei 58.000 Euro brutto im Jahr.</p><p class="lx-msg__ru">With this level of responsibility, 58,000 euros a year before taxes.</p></div>
+          <div class="lx-msg" data-line="12" data-who="0"><span class="lx-msg__ava" aria-hidden="true" data-ui>FC</span><span class="lx-msg__who" lang="de">Frau Carstens</span><p class="lx-msg__tr" lang="de" data-say="Darüber lässt sich reden. Wie lang ist Ihre Kündigungsfrist?">Darüber lässt sich reden. Wie lang ist Ihre Kündigungsfrist?</p><p class="lx-msg__ru">We can talk about that. How long is your notice period?</p></div>
+          <div class="lx-msg lx-msg--me" data-line="13" data-who="1"><span class="lx-msg__ava" aria-hidden="true" data-ui>S</span><span class="lx-msg__who" lang="de">Stella</span><p class="lx-msg__tr" lang="de" data-say="Drei Monate zum Quartalsende. Ich könnte also zum 1. Juli anfangen.">Drei Monate zum Quartalsende. Ich könnte also zum 1. Juli anfangen.</p><p class="lx-msg__ru">Three months to the end of the quarter. So I could start on July 1.</p></div>
+        </div>
+        <div class="lx-chat__ctrl" data-ui><button type="button" class="lx-btn" data-next>Next line</button><button type="button" class="lx-btn lx-btn--ghost" data-all>Show all</button><label class="lx-switch"><input type="checkbox" data-ru checked> Translation</label></div>
+      </div>
+      <div class="lx-foot" data-ui><button type="button" class="lx-btn lx-foot__next" data-tab-go="uebung">Next: practice</button></div>
+  </section>
+
+  <section data-section="uebung" data-words="1" id="p-uebung" class="lx-panel" role="tabpanel" aria-labelledby="t-uebung">
+      <div class="lx-ph">
+        <h2>Practice</h2>
+        <p class="lx-kicker"><span class="lx-kicker__ico"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M17.596 12.768a2 2 0 1 0 2.829-2.829l-1.768-1.767a2 2 0 0 0 2.828-2.829l-2.828-2.828a2 2 0 0 0-2.829 2.828l-1.767-1.768a2 2 0 1 0-2.829 2.829z" /> <path d="m2.5 21.5 1.4-1.4" /> <path d="m20.1 3.9 1.4-1.4" /> <path d="M5.343 21.485a2 2 0 1 0 2.829-2.828l1.767 1.768a2 2 0 1 0 2.829-2.829l-6.364-6.364a2 2 0 1 0-2.829 2.829l1.768 1.767a2 2 0 0 0-2.828 2.829z" /> <path d="m9.6 14.4 4.8-4.8" /> </svg></span><span lang="de">Übung</span></p>
+        <ol class="lx-steps" data-ui><li data-step="l-210.ex1">Listen</li><li data-step="l-210.ex2">Match</li><li data-step="l-210.ex3">Fill in the word</li></ol>
+      </div>
+      <a-exercise ref="l-210.ex1"></a-exercise>
+      <a-exercise ref="l-210.ex2"></a-exercise>
+      <a-exercise ref="l-210.ex3"></a-exercise>
+      <div class="lx-foot" data-ui><button type="button" class="lx-btn lx-foot__next" data-tab-go="quest">Next: quest</button></div>
+  </section>
+
+  <section data-section="quest" data-words="12" id="p-quest" class="lx-panel" role="tabpanel" aria-labelledby="t-quest">
+      <div class="lx-ph">
+        <h2>The Friday call</h2>
+        <p class="lx-kicker"><span class="lx-kicker__ico"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <line x1="6" x2="10" y1="11" y2="11" /> <line x1="8" x2="8" y1="9" y2="13" /> <line x1="15" x2="15.01" y1="12" y2="12" /> <line x1="18" x2="18.01" y1="10" y2="10" /> <path d="M17.32 5H6.68a4 4 0 0 0-3.978 3.59c-.006.052-.01.101-.017.152C2.604 9.416 2 14.456 2 16a3 3 0 0 0 3 3c1 0 1.5-.5 2-1l1.414-1.414A2 2 0 0 1 9.828 16h4.344a2 2 0 0 1 1.414.586L17 18c.5.5 1 1 2 1a3 3 0 0 0 3-3c0-1.545-.604-6.584-.685-7.258-.007-.05-.011-.1-.017-.151A4 4 0 0 0 17.32 5z" /> </svg></span><span lang="de">Quest</span></p>
+        <p class="lx-hint">A chat with a character. Pick your lines: if you slip, you get a hint.</p>
+      </div>
+      <a-exercise ref="l-210.ex4" data-sim></a-exercise>
+      <div class="lx-foot" data-ui><button type="button" class="lx-btn lx-foot__next" data-tab-go="test">Next: test</button></div>
+  </section>
+
+  <section data-section="test" data-words="11" id="p-test" class="lx-panel" role="tabpanel" aria-labelledby="t-test">
+      <div class="lx-ph">
+        <h2>Test</h2>
+        <p class="lx-kicker"><span class="lx-kicker__ico"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M21.801 10A10 10 0 1 1 17 3.335" /> <path d="m9 11 3 3L22 4" /> </svg></span><span lang="de">Test</span></p>
+        <p>Questions on the words and phrases of the lesson. You need 80% to pass.</p>
+      </div>
+      <a-quiz ref="l-210.check1"></a-quiz>
+      <div class="lx-res" data-ui hidden></div>
+      <div class="lx-foot" data-ui><button type="button" class="lx-btn lx-foot__next" data-tab-go="merkzettel">Next: summary</button></div>
+  </section>
+
+  <section data-section="merkzettel" data-words="60" id="p-merkzettel" class="lx-panel" role="tabpanel" aria-labelledby="t-merkzettel">
+      <div class="lx-ph">
+        <h2>Lesson summary</h2>
+        <p class="lx-kicker"><span class="lx-kicker__ico"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M13.4 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-7.4" /> <path d="M2 6h4" /> <path d="M2 10h4" /> <path d="M2 14h4" /> <path d="M2 18h4" /> <path d="M21.378 5.626a1 1 0 1 0-3.004-3.004l-5.01 5.012a2 2 0 0 0-.506.854l-.837 2.87a.5.5 0 0 0 .62.62l2.87-.837a2 2 0 0 0 .854-.506z" /> </svg></span><span lang="de">Merkzettel</span></p>
+        <div class="lx-cheat__ctrl" data-ui><label class="lx-switch"><input type="checkbox" data-hide-ru> Hide translation</label></div>
+      </div>
+      <table class="lx-table"><tbody>
+        <tr><td lang="de" data-say="die Stellenanzeige"><i class="lx-art lx-art--die">die</i> Stellenanzeige<small data-ui><span>pl.</span> die Stellenanzeigen</small></td><td>job ad</td></tr>
+        <tr><td lang="de" data-say="das Anschreiben"><i class="lx-art lx-art--das">das</i> Anschreiben<small data-ui><span>pl.</span> die Anschreiben</small></td><td>cover letter</td></tr>
+        <tr><td lang="de" data-say="der Lebenslauf"><i class="lx-art lx-art--der">der</i> Lebenslauf<small data-ui><span>pl.</span> die Lebensläufe</small></td><td>résumé</td></tr>
+        <tr><td lang="de" data-say="das Arbeitszeugnis"><i class="lx-art lx-art--das">das</i> Arbeitszeugnis<small data-ui><span>pl.</span> die Arbeitszeugnisse</small></td><td>employer's written reference</td></tr>
+        <tr><td lang="de" data-say="der Nachweis"><i class="lx-art lx-art--der">der</i> Nachweis<small data-ui><span>pl.</span> die Nachweise</small></td><td>proof on paper</td></tr>
+        <tr><td lang="de" data-say="die Voraussetzung"><i class="lx-art lx-art--die">die</i> Voraussetzung<small data-ui><span>pl.</span> die Voraussetzungen</small></td><td>prerequisite</td></tr>
+        <tr><td lang="de" data-say="sich bewerben">sich bewerben<small data-ui>er bewirbt sich, hat sich beworben</small></td><td>to apply</td></tr>
+        <tr><td lang="de" data-say="verfügen">verfügen<small data-ui>er verfügt, hat verfügt</small></td><td>to have at one's disposal</td></tr>
+        <tr><td lang="de" data-say="das Vorstellungsgespräch"><i class="lx-art lx-art--das">das</i> Vorstellungsgespräch<small data-ui><span>pl.</span> die Vorstellungsgespräche</small></td><td>job interview</td></tr>
+        <tr><td lang="de" data-say="die Stärke"><i class="lx-art lx-art--die">die</i> Stärke<small data-ui><span>pl.</span> die Stärken</small></td><td>strength</td></tr>
+        <tr><td lang="de" data-say="die Schwäche"><i class="lx-art lx-art--die">die</i> Schwäche<small data-ui><span>pl.</span> die Schwächen</small></td><td>weakness</td></tr>
+        <tr><td lang="de" data-say="die Gehaltsvorstellung"><i class="lx-art lx-art--die">die</i> Gehaltsvorstellung<small data-ui><span>pl.</span> die Gehaltsvorstellungen</small></td><td>salary expectations</td></tr>
+        <tr><td lang="de" data-say="belastbar">belastbar</td><td>able to work under pressure</td></tr>
+        <tr><td lang="de" data-say="überzeugen">überzeugen<small data-ui>er überzeugt, hat überzeugt</small></td><td>to convince</td></tr>
+        <tr><td lang="de" data-say="die Kündigungsfrist"><i class="lx-art lx-art--die">die</i> Kündigungsfrist<small data-ui><span>pl.</span> die Kündigungsfristen</small></td><td>notice period</td></tr>
+        <tr><td lang="de" data-say="die Probezeit"><i class="lx-art lx-art--die">die</i> Probezeit<small data-ui><span>pl.</span> die Probezeiten</small></td><td>probationary period</td></tr>
+        <tr><td lang="de" data-say="die Zusage"><i class="lx-art lx-art--die">die</i> Zusage<small data-ui><span>pl.</span> die Zusagen</small></td><td>offer, a yes</td></tr>
+        <tr><td lang="de" data-say="die Absage"><i class="lx-art lx-art--die">die</i> Absage<small data-ui><span>pl.</span> die Absagen</small></td><td>rejection</td></tr>
+        <tr><td lang="de" data-say="die Weiterbildung"><i class="lx-art lx-art--die">die</i> Weiterbildung<small data-ui><span>pl.</span> die Weiterbildungen</small></td><td>further training</td></tr>
+        <tr><td lang="de" data-say="die Beförderung"><i class="lx-art lx-art--die">die</i> Beförderung<small data-ui><span>pl.</span> die Beförderungen</small></td><td>promotion</td></tr>
+        <tr><td lang="de" data-say="die Führungskraft"><i class="lx-art lx-art--die">die</i> Führungskraft<small data-ui><span>pl.</span> die Führungskräfte</small></td><td>manager, executive</td></tr>
+        <tr><td lang="de" data-say="der Quereinsteiger"><i class="lx-art lx-art--der">der</i> Quereinsteiger<small data-ui><span>pl.</span> die Quereinsteiger</small></td><td>career changer</td></tr>
+        <tr><td lang="de" data-say="der Werdegang"><i class="lx-art lx-art--der">der</i> Werdegang<small data-ui><span>pl.</span> die Werdegänge</small></td><td>professional background</td></tr>
+        <tr><td lang="de" data-say="die Herausforderung"><i class="lx-art lx-art--die">die</i> Herausforderung<small data-ui><span>pl.</span> die Herausforderungen</small></td><td>challenge</td></tr>
+        <tr><td lang="de" data-say="übernehmen">übernehmen<small data-ui>er übernimmt, hat übernommen</small></td><td>to take on</td></tr>
+        <tr><td lang="de" data-say="kündigen">kündigen<small data-ui>er kündigt, hat gekündigt</small></td><td>to quit, to dismiss</td></tr>
+      </tbody></table>
+      
+      
+  </section>
+</main>
+
+<template data-achievement data-title="+26 words banked" data-kicker="Lesson complete" data-text="Job applications and career. These words are yours now.">
+  <svg class="lx-stamp" viewBox="0 0 160 160" aria-hidden="true">
+    <defs><path id="lx-ring" d="M80 80m-57 0a57 57 0 1 1 114 0a57 57 0 1 1-114 0"/></defs>
+    <circle cx="80" cy="80" r="74" fill="var(--lx-paper)" stroke="var(--lx-accent)" stroke-width="5"/>
+    <circle cx="80" cy="80" r="45" fill="none" stroke="var(--lx-accent)" stroke-width="1.5" stroke-dasharray="3 4"/>
+    <text font-size="14" font-weight="800" fill="var(--lx-accent)"><textPath href="#lx-ring" textLength="352" lengthAdjust="spacing">Hamburg · B2 · Hamburg · B2 · Hamburg · B2 · </textPath></text>
+    <text class="lx-stamp__n" x="80" y="88" text-anchor="middle" font-size="34" font-weight="900" fill="var(--lx-accent)">+26</text>
+    <text x="80" y="107" text-anchor="middle" font-size="13" font-weight="800" fill="var(--lx-ink)">Wörter</text>
+  </svg>
+</template>
+
+<script src="../kit/v1/gsap.min.js"></script>
+<script type="module" src="../kit/v1/kit.js"></script>
+<script src="../kit/v1/tracker.js" defer></script>
+<script src="../kit/v1/lexicon.js" defer></script>
+<script type="module">
+/* l-210: letters leave the pile and get stamped, typewriter types the preposition, reference code drops words as the grade sinks */
+(function () {
+  const $ = (s, r = document) => r.querySelector(s);
+  const $$ = (s, r = document) => [...r.querySelectorAll(s)];
+  const gsap = window.gsap;
+  const calm = matchMedia('(prefers-reduced-motion: reduce)').matches || !gsap;
+  const el = (tag, cls, html) => { const e = document.createElement(tag); if (cls) e.className = cls; if (html) e.innerHTML = html; return e; };
+  const btn = (cls, html) => { const b = el('button', cls, html); b.type = 'button'; return b; };
+  const say = (t) => window.LessonKit?.speak(t);
+  const img = (f, w, h) => `<img src="media/${f}.webp" width="${w}" height="${h}" alt="" loading="lazy" decoding="async">`;
+
+  /* long compounds break at their seam */
+  const SEAM = ['Stellen-anzeige', 'Arbeits-zeugnis', 'Voraus-setzung', 'Vorstellungs-gespräch', 'Gehalts-vorstellung', 'Kündigungs-frist', 'Weiter-bildung', 'Beförde-rung', 'Quer-einsteiger', 'Heraus-forderung', 'Führungs-kraft'];
+  $$('.lx-card__tr, .lx-card__sub b, .lx-card dd, .lx-table td[lang]').forEach((e) => {
+    const w = document.createTreeWalker(e, NodeFilter.SHOW_TEXT);
+    while (w.nextNode()) SEAM.forEach((m) => { w.currentNode.data = w.currentNode.data.replace(m.replace('-', ''), m.replace('-', '\u00ad')); });
+  });
+  /* two colours in headings: the last word is wine */
+  $$('.lx-panel h2').forEach((h) => { const t = h.textContent.trim().split(' '); if (t.length > 1) { const last = t.pop(); h.innerHTML = `${t.join(' ')} <em>${last}</em>`; } });
+
+  /* ---------- first screen ---------- */
+  const hero = $('.lx-hero'); const h1 = $('h1', hero);
+  const two = h1.textContent.trim().split(/\s+(?=&)/);
+  if (two.length === 2) { h1.setAttribute('aria-label', h1.textContent.trim()); h1.innerHTML = `${two[0]} <em>${two[1].replace('&', '&amp;').replace(' ', '\u00a0')}</em>`; }
+  const go = btn('bw-go', 'Los geht\u2019s'); go.lang = 'de'; go.dataset.ui = ''; go.addEventListener('click', () => $('.lx-tab')?.click());
+  $('.lx-scene').after(go);
+  const sheet = $('.bw-sheet'); const stamp = $('.bw-stamp'); const word = $('text', stamp);
+  const mark = (yes) => { word.textContent = yes ? 'Zusage' : 'Absage'; stamp.classList.toggle('is-no', !yes); };
+  if (!calm) {
+    let tl; let round = 0;
+    /* two rejections, then the yes: the third letter stays */
+    const post = (yes, at) => {
+      const t = gsap.timeline();
+      t.add(() => mark(yes), 0)
+        .set(stamp, { opacity: 0 }, 0)
+        .fromTo(sheet, { xPercent: 150, yPercent: 40, rotation: 34, scale: 0.6, opacity: 0 }, { xPercent: 0, yPercent: 0, rotation: 0, scale: 1, opacity: 1, duration: 0.75, ease: 'power3.out' }, 0.02)
+        .fromTo(stamp, { scale: 2.4, opacity: 0, rotation: yes ? -26 : 22 }, { scale: 1, opacity: 1, rotation: 0, duration: 0.26, ease: 'power4.in' }, 0.85)
+        .fromTo(sheet, { y: 0 }, { y: 7, duration: 0.07, yoyo: true, repeat: 1 }, 1.1);
+      if (!yes) t.to(sheet, { yPercent: 190, xPercent: -30, rotation: -58, opacity: 0, duration: 0.7, ease: 'power2.in' }, 1.75);
+      return t;
+    };
+    const play = () => { tl?.kill(); tl = gsap.timeline().add(post(false)).add(post(false), '+=.05').add(post(true), '+=.05'); };
+    gsap.timeline({ defaults: { ease: 'power3.out' } })
+      .from(h1, { y: 30, opacity: 0, duration: 0.7, clearProps: 'transform,opacity' }, 0)
+      .from('.bw-chair', { y: 46, scale: 0.93, opacity: 0, transformOrigin: '50% 90%', duration: 0.9, clearProps: 'transform,opacity' }, 0.08);
+    gsap.set(sheet, { opacity: 0 });
+    gsap.delayedCall(0.9, play);
+    sheet.addEventListener('click', () => { say('Ich habe eine Zusage bekommen!'); play(); });
+    const LINES = ['Ich bewerbe mich um die Stelle.', 'Meine Unterlagen liegen bei.', 'Wann könnte ich anfangen?'];
+    $('.bw-chair').addEventListener('click', () => { say(LINES[round++ % 3]); gsap.fromTo('.bw-chair', { scaleY: 1, scaleX: 1, transformOrigin: '50% 100%' }, { keyframes: { scaleY: [1, 0.95, 1.025, 1], scaleX: [1, 1.02, 0.992, 1] }, duration: 0.6 }); play(); });
+    new IntersectionObserver(([e]) => hero.classList.toggle('bw-still', !e.isIntersecting)).observe(hero);
+  }
+
+  /* ---------- typewriter ---------- */
+  const ph = $('#p-woerter .lx-ph');
+  if (ph) {
+    const T = [
+      { t: ['Ich bewerbe mich ', ' die Stelle ', ' Teamleiterin ', ' einer Kaffeefirma.'], a: ['um', 'als', 'bei'], ru: 'I\'m applying for the position of team leader at a coffee company.', why: ['um + Akkusativ: the thing I want. The job.', 'als: in which role. No article.', 'bei + Dativ: with whom. The company.'] },
+      { t: ['Ich melde mich ', ' Ihre Anzeige und verfüge ', ' zehn Jahre Erfahrung.'], a: ['auf', 'über'], ru: 'I\'m writing about your ad; I have ten years of experience.', why: ['auf + Akkusativ: a response to an ad.', 'verfügen always takes über + Akkusativ.'] },
+      { t: ['Sie überzeugt die Chefin ', ' ihrer Idee und bittet ', ' eine Beförderung.'], a: ['von', 'um'], ru: 'She convinces the boss of her idea and asks for a promotion.', why: ['überzeugen von + Dativ: of what.', 'bitten um + Akkusativ: for what.'] },
+    ];
+    const box = el('div', 'bw-type', `<div class="bw-type__m">${img('maschine', 760, 642)}</div><div class="bw-type__t"><h3>Type the preposition</h3><p>Three letters, all full of holes. Hit the typewriter keys: it crosses out every miss.</p></div><div class="bw-page"><p class="bw-line" lang="de"></p><p class="bw-ru"></p><p class="bw-why" aria-live="polite"></p></div><div class="bw-keys"></div>`);
+    box.dataset.ui = '';
+    const line = $('.bw-line', box); const ruP = $('.bw-ru', box); const why = $('.bw-why', box); const keys = $('.bw-keys', box); const pic = $('img', box);
+    let n = 0; let g = 0; let busy = false;
+    const next = btn('bw-next', 'Next letter'); next.addEventListener('click', () => { n = (n + 1) % T.length; draw(); });
+    const draw = () => {
+      g = 0; const s = T[n]; line.innerHTML = s.t.map((x, i) => x + (i < s.a.length ? '<span class="bw-gap">\u00a0</span>' : '')).join(''); ruP.textContent = s.ru; why.textContent = ''; why.classList.remove('is-no'); next.remove(); cur();
+      if (!calm && box.offsetParent) gsap.from($('.bw-page', box), { y: 60, duration: 0.5, ease: 'steps(9)', clearProps: 'transform' });
+    };
+    const cur = () => $$('.bw-gap', line).forEach((x, i) => x.classList.toggle('is-cur', i === g));
+    const hit = (k) => {
+      const s = T[n]; if (busy || g >= s.a.length) return;
+      const slot = $$('.bw-gap', line)[g]; const good = k === s.a[g];
+      if (!calm) gsap.fromTo(pic, { x: 0, rotation: 0 }, { keyframes: { x: [0, -7, 3, 0], rotation: [0, -0.7, 0.3, 0] }, duration: 0.24 });
+      if (good) { slot.textContent = k; slot.classList.remove('is-cur'); slot.classList.add('is-ok'); why.textContent = s.why[g]; why.classList.remove('is-no'); g += 1; cur(); if (!calm) gsap.from(slot, { scale: 1.5, duration: 0.25, ease: 'power3.in' }); }
+      else { busy = true; slot.innerHTML = `<s>${k}</s>`; why.textContent = `${k} won't work here. Look at what comes after the gap.`; why.classList.add('is-no'); if (!calm) gsap.fromTo(slot, { x: 0 }, { keyframes: { x: [0, -5, 4, 0] }, duration: 0.3 }); setTimeout(() => { slot.textContent = '\u00a0'; busy = false; }, 750); }
+      if (g === s.a.length) { say(line.textContent.replace(/\s+/g, ' ')); keys.append(next); if (!calm) gsap.from(next, { y: 14, opacity: 0, duration: 0.35 }); }
+    };
+    ['um', 'als', 'bei', 'auf', 'über', 'von'].forEach((k) => { const b = btn('', k); b.lang = 'de'; b.addEventListener('click', () => hit(k)); keys.append(b); });
+    ph.after(box); draw();
+  }
+
+  /* ---------- story: photo beside the text, then the reference code ---------- */
+  const st = $('.lx-story');
+  if (st) {
+    const tale = el('div', 'bw-tale'); st.before(tale); tale.append(el('div', 'bw-photo', `${img('speicher', 520, 650)}<span lang="de">Speicherstadt</span>`), st);
+    const G = [
+      ['Sie erledigte ihre Aufgaben <b>stets</b> zur <b>vollsten</b> Zufriedenheit.', 'sehr gut', 'Brilliant work. Double praise: “always” and “fullest”.'],
+      ['Sie erledigte ihre Aufgaben <b>stets</b> zur <b>vollen</b> Zufriedenheit.', 'gut', 'Good work. One little -st- is gone, and it\'s already a B.'],
+      ['Sie erledigte ihre Aufgaben zur <b>vollen</b> Zufriedenheit.', 'befriedigend', 'stets is gone. So, not always.'],
+      ['Sie erledigte ihre Aufgaben zur Zufriedenheit.', 'ausreichend', 'No stets, no voll. Barely enough.'],
+      ['Sie erledigte ihre Aufgaben <b>im Großen und Ganzen</b> zur Zufriedenheit.', 'mangelhaft', 'By and large. With reservations, that is.'],
+      ['Sie war stets <b>bemüht</b>, ihre Aufgaben zu erledigen.', 'ungenügend', 'She tried. It didn\'t work.'],
+    ];
+    const LOST = { 1: ['-st-'], 2: ['stets'], 3: ['vollen'], 4: [], 5: ['Zufriedenheit'] };
+    const box = el('div', 'bw-code', '<div class="bw-doc" lang="de"><small>Arbeitszeugnis</small><p></p></div><div class="bw-code__t"><h3>The reference code</h3><p>Tap the grades from 1 to 6. In Germany, 1 is the best. Watch which word drops out of the praise.</p></div><div class="bw-mark" aria-live="polite"><b></b><strong lang="de"></strong><span></span></div><div class="bw-marks" role="group" aria-label="Grade"></div>');
+    box.dataset.ui = '';
+    const doc = $('.bw-doc', box); const p = $('p', doc); let now = -1;
+    const set = (k) => {
+      const down = now >= 0 && k > now; const lost = down ? [...Array(k - now)].flatMap((_, i) => LOST[now + 1 + i]) : [];
+      now = k; p.innerHTML = G[k][0]; $('.bw-mark b', box).textContent = k + 1; $('.bw-mark strong', box).textContent = G[k][1]; $('.bw-mark span', box).textContent = G[k][2];
+      $$('.bw-marks button', box).forEach((b, i) => b.setAttribute('aria-pressed', String(i === k)));
+      if (!down) $$('.bw-fall', doc).forEach((f) => f.remove());
+      if (calm || !box.offsetParent) return;
+      gsap.fromTo($('.bw-mark b', box), { scale: 1.6, opacity: 0 }, { scale: 1, opacity: 1, duration: 0.3, ease: 'power3.in' });
+      lost.forEach((w, i) => {
+        const have = $$('.bw-fall', doc).length; const f = el('span', 'bw-fall', w); doc.append(f);
+        const max = doc.clientWidth - f.offsetWidth - 16; const x = Math.min(max, 16 + (have * 0.27 * max)); const y = doc.clientHeight - f.offsetHeight - 12;
+        gsap.fromTo(f, { x: x + 20, y: 96, rotation: 0, opacity: 0 }, { x, y, rotation: [-6, 5, -3, 7][have % 4], opacity: 1, duration: 0.9, delay: i * 0.12, ease: 'bounce.out' });
+      });
+    };
+    G.forEach((_, i) => { const b = btn('', String(i + 1)); b.addEventListener('click', () => { set(i); say(p.textContent); }); $('.bw-marks', box).append(b); });
+    tale.after(box); set(0);
+  }
+
+  /* ---------- quest: ringing phone; recap: the sheet comes out of the machine ---------- */
+  const q = $('#p-quest a-exercise');
+  if (q) { const pic = el('div', '', img('telefon', 520, 353)).firstChild; pic.className = 'bw-phone'; q.before(pic); if (!calm) new IntersectionObserver((e) => e[0].isIntersecting && gsap.fromTo(pic, { rotation: 0 }, { keyframes: { rotation: [0, -5, 5, -4, 4, -2, 0] }, duration: 0.7, delay: 0.3, repeat: 1, repeatDelay: 0.6 })).observe(pic); }
+  const tb = $('.lx-table');
+  if (tb) {
+    const f = el('div', 'bw-final', `${img('maschine', 760, 642)}<div class="bw-final__b"></div>`); tb.before(f); $('.bw-final__b', f).append(tb);
+    if (!calm) new IntersectionObserver((e, o) => { if (e[0].isIntersecting) { o.disconnect(); gsap.from($('.bw-final__b', f), { y: 70, duration: 0.9, ease: 'steps(10)', clearProps: 'transform' }); } }, { threshold: 0.02 }).observe(f);
+  }
+})();
 </script>
-</body></html>
+</body>
+</html>

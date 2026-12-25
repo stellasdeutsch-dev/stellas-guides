@@ -288,7 +288,7 @@
     onEnter.geschichte = (first) => {
       if (!anim() || rich) return;
       gsap.from($$('p', box), { y: 18, opacity: 0, duration: 0.45, stagger: 0.12, ease: 'power2.out', clearProps: 'transform,opacity' });
-      if (first) gsap.fromTo(tws, { scale: 1 }, { scale: 1.12, duration: 0.18, yoyo: true, repeat: 1, stagger: 0.05, delay: 0.4, ease: 'power1.inOut', clearProps: 'transform' });
+      if (first) tws.forEach((w, i) => w.animate?.([{ scale: 1 }, { scale: 1.12 }, { scale: 1 }], { duration: 360, delay: 400 + i * 50, easing: 'ease-in-out' })); // без gsap: он на скрытой вкладке переносит слова в конец абзаца
     };
   }
 

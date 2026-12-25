@@ -1,0 +1,371 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Declension tables: a color grid of endings</title>
+<meta name="description" content="German adjective endings by case: Nominativ, Genitiv, Dativ, Akkusativ. A grid where every cell is colored by its ending, all forms translated, a trainer and a test.">
+<meta name="theme-color" content="#ffffff">
+<link rel="icon" href="../media/logo.webp">
+<link rel="preload" href="../assets/fonts/golos-400-500-cyrillic.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../assets/fonts/forum-400-latin.woff2" as="font" type="font/woff2" crossorigin>
+<style>
+@font-face{font-family:Golos;font-weight:400 500;font-display:swap;src:url(../assets/fonts/golos-400-500-cyrillic.woff2) format('woff2');unicode-range:U+0301,U+0400-045F,U+0490-0491,U+04B0-04B1,U+2116}
+@font-face{font-family:Golos;font-weight:400 500;font-display:swap;src:url(../assets/fonts/golos-400-500-latin.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212}
+@font-face{font-family:Forum;font-display:swap;src:url(../assets/fonts/forum-400-cyrillic.woff2) format('woff2');unicode-range:U+0301,U+0400-045F,U+0490-0491,U+04B0-04B1,U+2116}
+@font-face{font-family:Forum;font-display:swap;src:url(../assets/fonts/forum-400-latin.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212}
+:root{--red:#b9654f;--pink:#ddbdea;--green:#245752;--light:#f2f2f2;--sand:#dccdbb;--sky:#a3d2ee;--p:20px;--ease:cubic-bezier(.22,.8,.24,1)}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%;scroll-padding-top:58px}
+body{font:400 18px/1.45 Golos,Arial,sans-serif;color:#000;background:#fff;overflow-x:clip;-webkit-font-smoothing:antialiased}
+a{color:inherit;text-decoration:none}button{font:inherit;color:inherit;background:none;border:0;cursor:pointer;text-align:left;-webkit-tap-highlight-color:transparent}
+img,svg{display:block;max-width:100%}
+h1,h2,h3{font-weight:400;text-wrap:balance}h1,h2{font-size:clamp(33px,3.75vw,56px);line-height:1.1;letter-spacing:-.012em}h3{font-size:clamp(25px,2.3vw,34px);line-height:1.18;letter-spacing:-.008em}
+b{font-weight:500}.lead{font-size:clamp(18px,1.4vw,21px);line-height:1.42;text-wrap:pretty}.mid{font-size:clamp(22px,2vw,29px);line-height:1.28;text-wrap:pretty}
+:focus-visible{outline:3px solid #000;outline-offset:-3px}.green :focus-visible,.black :focus-visible,.x-en:focus-visible{outline-color:#fff}
+.t{position:relative;padding:var(--p);min-width:0}
+.white{background:#fff}.red,.x-em{background:var(--red)}.pink,.x-er{background:var(--pink)}.green,.x-en{background:var(--green);color:#fff}.light{background:var(--light)}.sand,.x-es{background:var(--sand)}.sky,.x-e{background:var(--sky)}.black{background:#000;color:#fff}
+.g{display:grid;grid-template-columns:minmax(0,1fr)}
+.col{display:flex;flex-direction:column;justify-content:space-between;gap:30px}
+.row{display:flex;justify-content:space-between;align-items:baseline;gap:16px}
+.dot{width:10px;height:10px;border-radius:50%;background:currentColor;display:inline-block;flex:none}
+.pill{position:absolute;left:var(--p);top:var(--p);display:inline-flex;align-items:center;gap:9px;background:#fff;color:#000;border-radius:6px;padding:7px 12px 8px;line-height:1.2;font-size:17px;max-width:calc(100% - 2*var(--p))}
+.round{width:36px;height:36px;border-radius:50%;background:rgba(0,0,0,.09);display:inline-flex;align-items:center;justify-content:center;flex:none;transition:background .25s,color .25s,translate .3s var(--ease)}
+svg{fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}.round svg{width:20px;height:20px}
+.green .round,.x-en .round,.black .round{background:rgba(255,255,255,.18)}
+.go{display:inline-flex;align-items:center;gap:12px;min-height:48px;font-size:20px;line-height:1.2}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:12px;min-height:56px;padding:10px 26px;border-radius:40px;background:#000;color:#fff;font-size:19px;line-height:1.15;transition:background .25s,color .25s,scale .25s var(--ease)}
+.btn.w{background:#fff;color:#000}.btn.l{background:rgba(0,0,0,.1);color:#000}.green .btn.l{background:rgba(255,255,255,.18);color:#fff}
+.btn:active,.chip:active{scale:.97}
+.chip{min-height:48px;padding:8px 18px 9px;border-radius:30px;background:rgba(0,0,0,.09);display:inline-flex;align-items:center;justify-content:center;text-align:center;line-height:1.15;font-size:19px;transition:background .2s,color .2s,scale .2s}
+.chip[aria-pressed=true]{background:#000;color:#fff}.chips{display:flex;flex-wrap:wrap;gap:8px}
+@media(hover:hover){.go:hover .round{background:#000;color:#fff;translate:5px 0}.btn:hover{background:var(--pink);color:#000}.chip:hover{background:rgba(0,0,0,.22)}.chip[aria-pressed=true]:hover{background:#000}}
+
+.bar{position:sticky;top:0;z-index:30;background:#fff}
+.bar .in{display:flex;align-items:center;justify-content:space-between;height:58px;padding:0 var(--p);gap:12px;font-size:17px}
+.brand{display:flex;align-items:center;gap:9px;font-weight:500;font-size:20px;min-height:44px}.bar nav{display:none}
+.mp{display:inline-flex;align-items:center;gap:10px;min-height:44px;padding:0 18px;border-radius:30px;background:var(--light);transition:background .25s,color .25s}
+.prog{position:absolute;left:0;bottom:-3px;height:3px;width:100%;background:#000;transform:scaleX(0);transform-origin:0 50%}
+@media(hover:hover){.mp:hover{background:#000;color:#fff}.bar nav a:hover{translate:0 -2px}}
+
+/* hero mosaic */
+.hero{display:grid;grid-template-columns:1fr 1fr}
+.mark{grid-column:1/-1;display:grid;grid-template-columns:repeat(4,1fr);width:100%;height:27svh;min-height:150px;padding:0;perspective:900px}
+.mark span{display:grid;place-items:center;font:400 clamp(44px,14vw,70px)/1 Forum,serif;transform-style:preserve-3d}
+.h1t{grid-column:1/-1;min-height:calc(73svh - 58px);padding-bottom:24px;background:#fff}
+.h1t h1{font-size:clamp(43px,12.6vw,60px);line-height:1.02}
+.h1t .btn{margin-top:20px}.h1t small{font-size:16px;display:block;line-height:1.35}.h1t .cta{display:flex;align-items:center;gap:16px;flex-wrap:wrap}.h1t .cta .btn{margin-top:18px}.h1t .cta small{margin-top:18px}
+.live{grid-column:1/-1;min-height:300px;transition:background .35s,color .35s}
+.live .wd{font-size:clamp(50px,15.5vw,74px);line-height:1;letter-spacing:-.025em;white-space:nowrap}.live .wd i{font-style:normal;display:inline-block}
+.photo{padding:0;overflow:hidden;min-height:230px}.photo img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}.photo .pill{left:14px;top:14px;z-index:2;font-size:16px;padding:6px 10px 7px}
+.num .f{font:400 clamp(66px,20vw,120px)/.8 Forum,serif;letter-spacing:-.03em;font-variant-numeric:lining-nums;display:block}
+.num p{font-size:17px;line-height:1.35}
+.vase{grid-column:1/-1;height:400px;padding:0;width:100%;overflow:hidden}.vase svg{position:absolute;inset:0;width:100%;height:100%;stroke:none}.vase .cap{position:absolute;right:var(--p);top:calc(var(--p) + 44px);font-size:clamp(25px,7vw,36px);line-height:1.1;text-align:right;left:var(--p)}
+
+.story{display:grid;gap:14px;font-size:clamp(20px,1.6vw,23px);line-height:1.36}
+.tall{min-height:300px}
+
+/* signal */
+.sig{min-height:330px;transition:background .35s,color .35s}
+.sg-w{display:flex;flex-wrap:wrap;gap:8px 6px;font-size:clamp(33px,9.4vw,72px);line-height:1;min-height:2.6em;align-content:center;letter-spacing:-.02em}
+.sg-w>span{background:#fff;color:#000;border-radius:6px;padding:.14em .2em .22em;white-space:nowrap;display:inline-block}
+.sg-w>span.em{background:none;border:2px dashed rgba(0,0,0,.4);width:2em}
+.sg-w i{font-style:normal;background:#000;color:#fff;border-radius:5px;padding:0 .12em .06em;margin-left:.04em;display:inline-block}
+.sig .lead{min-height:4.3em}
+.sig .tab3{width:100%;display:grid;gap:0}.sig .tab3 button{display:grid;grid-template-columns:minmax(0,1fr) 36px;gap:4px 12px;border-top:1px solid rgba(0,0,0,.28);padding:14px 0 15px;width:100%;align-items:center;transition:padding .3s var(--ease)}
+.tab3 b{font-size:22px;line-height:1.2;font-weight:400}.tab3 small{grid-column:1;font-size:17px;line-height:1.35}.tab3 .round{grid-row:1/span 2;grid-column:2}
+.tab3 [aria-pressed=true]{padding-left:12px!important}.tab3 [aria-pressed=true] .round{background:#000;color:#fff}
+
+/* main grid */
+.gw{padding:14px 12px 20px;display:grid;gap:16px;align-content:center}
+.grid{display:grid;grid-template-columns:42px repeat(4,minmax(0,1fr));gap:4px;perspective:1100px}
+.grid .h{font-size:16px;text-align:center;align-self:end;padding-bottom:4px;line-height:1.1}.grid .c{font-size:16px;align-self:center;line-height:1.1}
+.st4{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}.st4 .btn{flex:1 1 130px;max-width:240px}
+.cell{aspect-ratio:1/.92;display:grid;place-items:center;font:400 clamp(27px,8.4vw,60px)/1 Forum,serif;width:100%;position:relative;text-align:center}
+.cell[aria-pressed=true]::after{content:"";position:absolute;inset:5px;border:2.5px solid currentColor}
+@media(hover:hover){.cell:hover::after{content:"";position:absolute;inset:5px;border:2px solid currentColor}}
+.out{transition:background .35s,color .35s;width:100%;min-height:250px}
+.out .ph{font-size:clamp(34px,9.6vw,66px);line-height:1.06;letter-spacing:-.02em;overflow-wrap:anywhere}.out .ph b,.sp b,.gap b{font-weight:400;background:#000;color:#fff;border-radius:5px;padding:0 .1em .05em;margin:0 .02em;-webkit-box-decoration-break:clone;box-decoration-break:clone}.out.x-en .ph b,.sp.x-en b{background:#fff;color:#000}
+.leg{display:flex;flex-wrap:wrap;gap:6px;margin-top:16px}.leg span{font:400 25px/1 Forum,serif;border-radius:6px;padding:7px 14px 10px}
+
+/* cases */
+.chead{display:grid;gap:26px;padding-top:38px;padding-bottom:30px}.chead h2{font:400 clamp(58px,17vw,170px)/.9 Forum,serif;letter-spacing:-.02em}.chead .lead{margin-top:8px;color:#d9d9d9}
+.cg{display:grid;grid-template-columns:minmax(0,1fr)}
+.gen{display:flex;flex-direction:column;min-width:0}.gl{padding:26px var(--p) 12px;background:#fff}
+.sp{position:relative;display:grid;grid-template-columns:minmax(0,1fr) 36px;gap:3px 12px;width:100%;padding:15px var(--p) 17px;align-items:center;flex:1 1 auto;align-content:center}
+.sp .ph{font-size:clamp(24px,6.6vw,30px);line-height:1.2;letter-spacing:-.01em;overflow-wrap:anywhere}.sp .or{font-size:18px;grid-column:1;line-height:1.3}.sp .ru{font-size:17px;line-height:1.3;grid-column:1}.sp .round{grid-column:2;grid-row:1/span 3}
+.sp+.sp{border-top:1px solid rgba(0,0,0,.22)}.x-en+.x-en{border-top-color:rgba(255,255,255,.32)}.nb{white-space:nowrap}.sp:active .ph{translate:5px 0}.sp .ph{transition:translate .3s var(--ease)}.on .round{background:#000!important;color:#fff}.x-en.on .round,.green .on .round{background:#fff!important;color:#000}
+@media(hover:hover){.sp:hover .ph{translate:5px 0}.sp:hover .round{background:#000;color:#fff}.x-en:hover .round{background:#fff;color:#000}}
+.cg .photo{min-height:300px}
+
+/* signs */
+.four{display:grid;grid-template-columns:minmax(0,1fr)}.sg{min-height:290px;display:flex;flex-direction:column;justify-content:space-between;gap:16px}.sg .big{font:400 clamp(110px,31vw,170px)/.76 Forum,serif;letter-spacing:-.03em}
+.sum{padding-top:44px;padding-bottom:44px}
+
+/* traps */
+.traps{display:grid}.trap{display:grid;gap:18px;grid-template-rows:auto 1fr auto;min-height:350px;width:100%}
+.trap .no{font-size:21px;line-height:1.3;display:inline-block;justify-self:start}.trap .no s{text-decoration-thickness:2px}
+.trap .yes{font-size:clamp(33px,9.2vw,58px);line-height:1.1;letter-spacing:-.02em;align-self:center;overflow-wrap:anywhere}.trap .yes b{font-weight:400;background:#000;color:#fff;border-radius:6px;padding:0 .1em .06em;-webkit-box-decoration-break:clone;box-decoration-break:clone}.trap.green .yes b{background:#fff;color:#000}
+.trap .round{position:absolute;right:var(--p);top:var(--p)}.trap .no{padding-right:50px}
+@media(hover:hover){.trap:hover .round{background:#000;color:#fff}.trap.green:hover .round{background:#fff;color:#000}}
+
+/* exercises */
+.ex{padding:var(--p);min-height:520px;display:flex;flex-direction:column}
+.mos{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);gap:4px;margin-bottom:24px;perspective:600px}.mos i[class=""]{background:#e4e4e4}.mos i{height:44px;font:400 21px/40px Forum,serif;font-style:normal;text-align:center}.mos i.cur{background:#000}.mos i.bad{background:#fff;border:2px solid #000;line-height:36px}
+.ex .q{font-size:clamp(28px,7.8vw,48px);line-height:1.2;letter-spacing:-.018em;text-wrap:pretty}
+.ex .gap{display:inline-block;min-width:2.3em;border-bottom:3px solid #000;text-align:center;line-height:1.05;white-space:nowrap;color:#5b5b5b}.ex .gap.f{color:#000;min-width:0}
+.ex .hint{font-size:18px;margin-top:10px;color:#4a4a4a}
+.ex .pk{display:grid;gap:10px;margin-top:22px}.ex .pk>div{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.opt{min-height:58px;border-radius:6px;background:var(--light);padding:10px 16px 12px;font-size:20px;line-height:1.25;transition:background .2s,color .2s,scale .2s;overflow-wrap:anywhere}.pk .opt{text-align:center;font-size:clamp(21px,6vw,28px)}.opts{display:grid;gap:8px;margin-top:22px}
+.opt[aria-pressed=true]{background:#000;color:#fff}.opt.ok{background:var(--green);color:#fff}.opt.no{background:var(--red);color:#000}.opt[disabled]{cursor:default}.opt:active:not([disabled]){scale:.98}
+@media(hover:hover){.opt:hover:not([disabled]):not([aria-pressed=true]){background:var(--pink)}}
+.fb{min-height:5.6em;margin-top:18px;font-size:18px}.foot{display:flex;gap:10px;margin-top:auto;min-height:56px;align-items:center}.foot .btn{flex:1}.foot .sb{width:56px;height:56px;border-radius:50%;background:var(--light);display:grid;place-items:center;flex:none;transition:background .2s,color .2s}.sb svg{width:26px;height:26px}.sb.on{background:#000;color:#fff}@media(hover:hover){.foot .sb:hover{background:#000;color:#fff}}
+.res{display:grid;gap:18px;flex:1;align-content:space-between}.res .f{font:400 clamp(150px,46vw,300px)/.8 Forum,serif;font-variant-numeric:lining-nums;letter-spacing:-.03em}
+
+/* sheet */
+.sh{display:grid;gap:26px;padding-top:44px;padding-bottom:44px}
+.m3{display:grid;gap:22px}.m3 p{font-size:20px;margin-bottom:8px}
+.mini{display:grid;grid-template-columns:44px repeat(4,minmax(0,1fr));gap:3px}.mini i{font-style:normal;font-size:16px;align-self:center}.mini span{font:400 clamp(23px,6.4vw,30px)/1 Forum,serif;padding:9px 0 13px;text-align:center}
+.steps{list-style:none;counter-reset:s}.steps li{counter-increment:s;display:grid;grid-template-columns:52px minmax(0,1fr);align-items:baseline;border-top:1px solid #000;padding:11px 0 13px;font-size:20px;line-height:1.35}.steps li::before{content:counter(s);font:400 40px/1 Forum,serif;font-variant-numeric:lining-nums}
+footer{display:flex;flex-wrap:wrap;justify-content:space-between;gap:6px 24px;padding:20px var(--p) 28px;font-size:16px}
+
+@media(max-width:359px){.sg-w{font-size:29px}.cell{font-size:24px}.grid{grid-template-columns:36px repeat(4,minmax(0,1fr));gap:3px}}
+@media(min-width:680px){.g.s2,.four,.traps{grid-template-columns:1fr 1fr}.traps .trap:last-child{grid-column:1/-1}.cg{grid-template-columns:1fr 1fr}#gen .photo,#dat .photo{grid-column:1/-1}.m3{grid-template-columns:repeat(3,1fr);gap:16px}.mini{grid-template-columns:36px repeat(4,minmax(0,1fr))}.mini span{font-size:clamp(17px,2.4vw,30px)}.mini i{font-size:14.5px}
+.cell{aspect-ratio:1/.56}.sg-w{font-size:5vw}.h1t{min-height:46svh}.live{grid-column:1}.vase{grid-column:2;height:auto;min-height:300px}.ex{padding:32px}}
+@media(min-width:960px){:root{--p:30px}
+.hero{grid-template-columns:30fr 30fr 40fr;grid-template-rows:minmax(300px,1fr) minmax(300px,1fr);min-height:calc(100svh - 58px)}
+.mark{grid-column:1;grid-template-columns:1fr 1fr;height:auto}.mark span{font-size:clamp(76px,8vw,150px)}
+.h1t{grid-column:2;min-height:0}.h1t h1{font-size:clamp(34px,3.3vw,62px)}.live{grid-column:3;min-height:0}.live .wd{font-size:clamp(66px,7.4vw,130px)}.photo{min-height:0}
+.vase{grid-column:3;min-height:0}.num .f{font-size:clamp(90px,9vw,150px)}.num p{font-size:clamp(18px,1.5vw,22px)}
+.bar nav{display:flex;gap:26px}.bar nav a{padding:12px 0;transition:translate .25s}
+.tall{min-height:430px}.g.s57{grid-template-columns:5fr 7fr}#setka{grid-template:'a b' auto 'c b' 1fr/5fr 7fr}.st1{grid-area:a}.st2{grid-area:b}.st3{grid-area:c}.g.s75{grid-template-columns:7fr 5fr}.g.s2{grid-template-columns:1fr 1fr}
+.sg-w{font-size:clamp(46px,4.9vw,86px)}.gw{padding:24px 30px 30px}.grid{grid-template-columns:104px repeat(4,minmax(0,1fr));gap:6px}.grid .h,.grid .c{font-size:18px}.cell{aspect-ratio:1/.66;font-size:clamp(40px,4.3vw,74px)}
+.stk>div{position:sticky;top:84px}
+.chead{grid-template-columns:1fr 1fr;align-items:end;padding-top:80px}.cg{grid-template-columns:repeat(3,1fr)}#gen .photo,#dat .photo{grid-column:span 2}#akk .cg{grid-template-columns:1fr 1fr}.cg .photo{min-height:360px}.sp .ph{font-size:clamp(24px,2vw,32px)}.gl{padding-top:34px}
+.four{grid-template-columns:repeat(4,1fr)}.sg{min-height:420px}.sg .big{font-size:clamp(110px,11vw,190px)}
+.traps{grid-template-columns:repeat(6,1fr)}.traps .trap{grid-column:span 2}.traps .trap:nth-child(n+4){grid-column:span 3!important}.trap .yes{font-size:clamp(34px,3.2vw,56px)}
+.ex{min-height:600px;padding:40px}.shg{display:grid;grid-template-columns:1.6fr 1fr;gap:40px}}
+@media(min-width:1280px){#akk .cg{grid-template-columns:repeat(4,1fr)}#akk .sp .ph{font-size:clamp(20px,1.5vw,30px)}.bar .in{font-size:18px}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<header class="bar"><div class="in">
+  <a class="brand" href="#top"><img src="../media/logo.webp" alt="" width="30" height="30">stellas</a>
+  <nav aria-label="Sections"><a href="#setka">Grid</a><a href="#nom">Cases</a><a href="#signs">Clues</a><a href="#train">Trainer</a><a href="#sheet">Cheat sheet</a></nav>
+  <a class="mp" href="#quiz"><i class="dot"></i>Test</a>
+</div><div class="prog" id="prog"></div></header>
+
+<main id="top">
+<section class="hero" aria-label="First screen">
+  <button class="t mark" id="mark" aria-label="Flip the endings" lang="de"><span class="x-e">-e</span><span class="x-en">-en</span><span class="x-er">-er</span><span class="x-es">-es</span></button>
+  <div class="t h1t col">
+    <h1>Declension tables without cramming</h1>
+    <div><p class="lead">Forty-eight cells, and only five endings. Let’s color each one, and the pattern will stick by itself.</p>
+    <div class="cta"><a class="btn" href="#story">Start</a><small>level A1<br>15 minutes</small></div></div>
+  </div>
+  <div class="t live col x-er" id="live" aria-hidden="true">
+    <div class="row mid"><span id="lvA" lang="de">ein</span><span id="lvN" lang="de">Baum</span></div>
+    <div class="wd" lang="de">schön<i id="lvE">er</i></div>
+    <div class="row"><span id="lvC" lang="de">Nominativ</span><span id="lvG">masculine</span></div>
+  </div>
+  <div class="t photo"><img src="../media/baum.webp" alt="A lone tree in a field" width="640" height="653" decoding="async"><span class="pill" lang="de"><i class="dot"></i>der schöne Baum</span></div>
+  <div class="t red num col"><p>Spoiler: more than half of the cells are -en.</p><span class="f">26/48</span></div>
+  <button class="t sand vase" id="vase" aria-live="polite"><span class="pill"><i class="dot"></i>Add a flower</span><span class="cap" id="vsT" lang="de">eine bunte Blume</span>
+    <svg viewBox="0 -110 480 510" preserveAspectRatio="xMidYMax meet" aria-hidden="true"><path fill="#c2ae97" d="M250 372L404 282C426 272 440 286 424 300L292 384Z"/><g id="fl"></g><path fill="#fff" d="M196 262H284L272 380C271 388 266 392 258 392H222C214 392 209 388 208 380Z"/><path fill="#245752" d="M200 302H280L272 380C271 388 266 392 258 392H222C214 392 209 388 208 380Z" opacity=".9"/></svg></button>
+</section>
+
+<section class="g s57" id="story">
+  <div class="t green col tall"><h2>The seller changed the ending, I changed the bouquet</h2><p class="lead">A market in Vienna, Saturday, the flower stalls.</p></div>
+  <div class="t white col tall"><div class="story">
+    <p>I point at a bouquet and say: <span lang="de">Das ist ein schön Strauß.</span></p>
+    <p>The seller says: <span lang="de">schöner</span>.</p>
+    <p>I know that word. schöner means “prettier”. She is haggling, I think. I point at a more expensive bouquet.</p>
+    <p>She says: <span lang="de">schöner Strauß</span>. I point at the most expensive one.</p>
+    <p>She sighs: <span lang="de">ein schöner Strauß</span>. I pay forty euros.</p>
+    <p>At home I opened my textbook. She had been correcting my ending.</p></div>
+    <p class="mid">In English “beautiful” never changes. In German an adjective changes its tail because of three things: the case, the gender and the word in front of it.</p>
+  </div>
+</section>
+
+<section class="g s2" id="signal">
+  <div class="t light col"><div><h2>Who stands in front of the adjective</h2><p class="lead" style="margin-top:14px">One letter shows gender and case, the signal. Someone always carries it: the article or the adjective.</p></div>
+    <div class="sig" style="min-height:0"><div class="tab3" id="sgB">
+      <button aria-pressed="true"><b lang="de">der, das, die</b><small>The article has shown everything. The adjective rests: -e or -en</small><span class="round" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></button>
+      <button aria-pressed="false"><b lang="de">ein, mein, dein</b><small>ein has no tail. The adjective takes over the signal</small><span class="round" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></button>
+      <button aria-pressed="false"><b>nothing at all</b><small>The adjective does the article’s whole job, the endings are strong</small><span class="round" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></button>
+    </div></div></div>
+  <div class="t sky col sig" id="sgP"><h3>Where did the letter r go</h3><div class="sg-w" id="sgW" lang="de"></div><p class="lead" id="sgT" aria-live="polite"></p></div>
+</section>
+
+<section class="g" id="setka">
+  <div class="t white st1"><h2>The grid that flips</h2><p class="lead" style="margin-top:16px" id="gT" aria-live="polite"></p></div>
+  <div class="t light gw st2"><div class="grid" id="grid"></div></div>
+  <div class="t white st3"><div class="chips" id="gM" role="group" aria-label="What comes before the adjective"><button class="chip" aria-pressed="true" lang="de">der</button><button class="chip" aria-pressed="false" lang="de">ein</button><button class="chip" aria-pressed="false">no article</button></div>
+    <div class="st4"><button class="btn" id="gN">Next</button><button class="btn l" id="gR">Again</button></div>
+    <div class="leg" lang="de" aria-hidden="true"><span class="x-e">-e</span><span class="x-en">-en</span><span class="x-er">-er</span><span class="x-es">-es</span><span class="x-em">-em</span></div></div>
+</section>
+<button class="t out col x-e" id="out" aria-live="polite"><span class="row"><span class="lead" id="oC"></span><span class="round" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 9.500v5h3.500L12 18V6L7.500 9.500zM15.500 9a4.500 4.500 0 0 1 0 6M18 6.500a8 8 0 0 1 0 11"/></svg></span></span><span class="ph" id="oP" lang="de"></span><span class="mid" id="oR"></span></button>
+
+<section class="case" id="nom"><div class="t black chead"><h2 lang="de">Nominativ</h2><div><p class="mid">who, what</p><p class="lead">The basic case. The subject lives here.</p></div></div><div class="cg"><div class="gen"><div class="gl"><h3>masculine</h3></div><button class="sp x-e" data-say="der schöne Baum"><span class="ph" lang="de">der schön<b>e</b> Baum</span><span class="ru">the beautiful tree, that very one</span><span class="round" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 9.500v5h3.500L12 18V6L7.500 9.500zM15.500 9a4.500 4.500 0 0 1 0 6M18 6.500a8 8 0 0 1 0 11"/></svg></span></button><button class="sp x-er" data-say="ein schöner Baum"><span class="ph" lang="de">ein schön<b>er</b> Baum</span><span class="or" lang="de">mein schöner Baum</span><span class="ru">a beautiful tree, my beautiful tree</span><span class="round" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 9.500v5h3.500L12 18V6L7.500 9.500zM15.500 9a4.500 4.500 0 0 1 0 6M18 6.500a8 8 0 0 1 0 11"/></svg></span></button><button class="sp x-er" data-say="schöner Baum"><span class="ph" lang="de">schön<b>er</b> Baum</span><span class="ru">beautiful tree</span><span class="round" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 9.500v5h3.500L12 18V6L7.500 9.500zM15.500 9a4.500 4.500 0 0 1 0 6M18 6.500a8 8 0 0 1 0 11"/></svg></span></button></div><div class="gen"><div class="gl"><h3>neuter</h3></div><button class="sp x-e" data-say="das große Fenster"><span class="ph" lang="de">das groß<b>e</b> Fenster</span><span class="ru">the big window, that very one</span><span class="round" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 9.500v5h3.500L12 18V6L7.500 9.500zM15.500 9a4.500 4.500 0 0 1 0 6M18 6.500a8 8 0 0 1 0 11"/></svg></span></button><button class="sp x-es" data-say="ein großes Fenster"><span class="ph" lang="de">ein groß<b>es</b> Fenster</span><span class="or" lang="de">sein großes Fenster</span><span class="ru">a big window, his big window</span><span class="round" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 9.500v5h3.500L12 18V6L7.500 9.500zM15.500 9a4.500 4.500 0 0 1 0 6M18 6.500a8 8 0 0 1 0 11"/></svg></span></button><button class="sp x-es" data-say="großes Fenster"><span class="ph" lang="de">groß<b>es</b> Fenster</span><span class="ru">big window</span><span class="round" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 9.500v5h3.500L12 18V6L7.500 9.500zM15.500 9a4.500 4.500 0 0 1 0 6M18 6.500a8 8 0 0 1 0 11"/></svg></span></button></div><div class="t photo"><img src="../media/fenster.webp" alt="A big window with white curtains" width="640" height="747" loading="lazy" decoding="async"><span class="pill" lang="de"><i class="dot"></i>das große Fenster</span></div><div class="gen"><div class="gl"><h3>feminine</h3></div><button class="sp x-e" data-say="die helle Lampe"><span class="ph" lang="de">die hell<b>e</b> Lampe</span><span class="ru">the bright lamp, that very one</span><span class="round" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 9.500v5h3.500L12 18V6L7.500 9.500zM15.500 9a4.500 4.500 0 0 1 0 6M18 6.500a8 8 0 0 1 0 11"/></svg></span></button><button class="sp x-e" data-say="eine helle Lampe"><span class="ph" lang="de">eine hell<b>e</b> Lampe</span><span class="or" lang="de">deine helle Lampe</span><span class="ru">a bright lamp, your bright lamp</span><span class="round" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 9.500v5h3.500L12 18V6L7.500 9.500zM15.500 9a4.500 4.500 0 0 1 0 6M18 6.500a8 8 0 0 1 0 11"/></svg></span></button><button class="sp x-e" data-say="helle Lampe"><span class="ph" lang="de">hell<b>e</b> Lampe</span><span class="ru">bright lamp</span><span class="round" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 9.500v5h3.500L12 18V6L7.500 9.500zM15.500 9a4.500 4.500 0 0 1 0 6M18 6.500a8 8 0 0 1 0 11"/></svg></span></button></div><div class="gen"><div class="gl"><h3>plural</h3></div><button class="sp x-en" data-say="die bunten Blumen"><span class="ph" lang="de">die bunt<b>en</b> Blumen</span><span class="ru">the colorful flowers, those very ones</span><span class="round" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 9.500v5h3.500L12 18V6L7.500 9.500zM15.500 9a4.500 4.500 0 0 1 0 6M18 6.500a8 8 0 0 1 0 11"/></svg></span></button><button class="sp x-en" data-say="unsere bunten Blumen"><span class="ph" lang="de">unsere bunt<b>en</b> Blumen</span><span class="ru">our colorful flowers</span><span class="round" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 9.500v5h3.500L12 18V6L7.500 9.500zM15.500 9a4.500 4.500 0 0 1 0 6M18 6.500a8 8 0 0 1 0 11"/></svg></span></button><button class="sp x-e" data-say="bunte Blumen"><span class="ph" lang="de">bunt<b>e</b> Blumen</span><span class="ru">colorful flowers</span><span class="round" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 9.500v5h3.500L12 18V6L7.500 9.500zM15.500 9a4.500 4.500 0 0 1 0 6M18 6.500a8 8 0 0 1 0 11"/></svg></span></button></div><div class="t photo"><img src="../media/blumen.webp" alt="Colorful tulips in a vase" width="640" height="787" loading="lazy" decoding="async"><span class="pill" lang="de"><i class="dot"></i>die bunten Blumen</span></div></div></section><section class="case" id="gen"><div class="t black chead"><h2 lang="de">Genitiv</h2><div><p class="mid">whose</p><p class="lead">The case of possession. Almost everywhere the adjective gives up and takes -en. And hoch loses its c before an ending: hohe Berge.</p></div></div><div class="cg"><div class="gen"><div class="gl"><h3>masculine</h3></div><button class="sp x-en" data-say="des alten Mannes"><span class="ph" lang="de">des alt<b>en</b> Mannes</span><span class="ru">of the old man, that very one</span><span class="round" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 9.500v5h3.500L12 18V6L7.500 9.500zM15.500 9a4.500 4.500 0 0 1 0 6M18 6.500a8 8 0 0 1 0 11"/></svg></span></button><button class="sp x-en" data-say="eines alten Mannes"><span class="ph" lang="de">eines alt<b>en</b> Mannes</span><span class="or" lang="de">meines alten Mannes</span><span class="ru">of an old man, of my old man</span><span class="round" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 9.500v5h3.500L12 18V6L7.500 9.500zM15.500 9a4.500 4.500 0 0 1 0 6M18 6.500a8 8 0 0 1 0 11"/></svg></span></button><button class="sp x-en" data-say="alten Mannes"><span class="ph" lang="de">alt<b>en</b> Mannes</span><span class="ru">of an old man, no article</span><span class="round" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 9.500v5h3.500L12 18V6L7.500 9.500zM15.500 9a4.500 4.500 0 0 1 0 6M18 6.500a8 8 0 0 1 0 11"/></svg></span></button></div><div class="gen"><div class="gl"><h3>neuter</h3></div><button class="sp x-en" data-say="des neuen Autos"><span class="ph" lang="de">des neu<b>en</b> Autos</span><span class="ru">of the new car, that very one</span><span class="round" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 9.500v5h3.500L12 18V6L7.500 9.500zM15.500 9a4.500 4.500 0 0 1 0 6M18 6.500a8 8 0 0 1 0 11"/></svg></span></button><button class="sp x-en" data-say="eines neuen Autos"><span class="ph" lang="de">eines neu<b>en</b> Autos</span><span class="or" lang="de">seines neuen Autos</span><span class="ru">of a new car, of his new car</span><span class="round" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 9.500v5h3.500L12 18V6L7.500 9.500zM15.500 9a4.500 4.500 0 0 1 0 6M18 6.500a8 8 0 0 1 0 11"/></svg></span></button><button class="sp x-en" data-say="neuen Autos"><span class="ph" lang="de">neu<b>en</b> Autos</span><span class="ru">of a new car, no article</span><span class="round" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 9.500v5h3.500L12 18V6L7.500 9.500zM15.500 9a4.500 4.500 0 0 1 0 6M18 6.500a8 8 0 0 1 0 11"/></svg></span></button></div><div class="gen"><div class="gl"><h3>feminine</h3></div><button class="sp x-en" data-say="der schönen Blume"><span class="ph" lang="de">der schön<b>en</b> Blume</span><span class="ru">of the beautiful flower, that very one</span><span class="round" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 9.500v5h3.500L12 18V6L7.500 9.500zM15.500 9a4.500 4.500 0 0 1 0 6M18 6.500a8 8 0 0 1 0 11"/></svg></span></button><button class="sp x-en" data-say="einer schönen Blume"><span class="ph" lang="de">einer schön<b>en</b> Blume</span><span class="or" lang="de">deiner schönen Blume</span><span class="ru">of a beautiful flower, of your beautiful flower</span><span class="round" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 9.500v5h3.500L12 18V6L7.500 9.500zM15.500 9a4.500 4.500 0 0 1 0 6M18 6.500a8 8 0 0 1 0 11"/></svg></span></button><button class="sp x-er" data-say="schöner Blume"><span class="ph" lang="de">schön<b>er</b> Blume</span><span class="ru">of a beautiful flower, no article</span><span class="round" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 9.500v5h3.500L12 18V6L7.500 9.500zM15.500 9a4.500 4.500 0 0 1 0 6M18 6.500a8 8 0 0 1 0 11"/></svg></span></button></div><div class="gen"><div class="gl"><h3>plural</h3></div><button class="sp x-en" data-say="der hohen Berge"><span class="ph" lang="de">der hoh<b>en</b> Berge</span><span class="ru">of the high mountains, those very ones</span><span class="round" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 9.500v5h3.500L12 18V6L7.500 9.500zM15.500 9a4.500 4.500 0 0 1 0 6M18 6.500a8 8 0 0 1 0 11"/></svg></span></button><button class="sp x-en" data-say="unserer hohen Berge"><span class="ph" lang="de">unserer hoh<b>en</b> Berge</span><span class="ru">of our high mountains</span><span class="round" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 9.500v5h3.500L12 18V6L7.500 9.500zM15.500 9a4.500 4.500 0 0 1 0 6M18 6.500a8 8 0 0 1 0 11"/></svg></span></button><button class="sp x-er" data-say="hoher Berge"><span class="ph" lang="de">hoh<b>er</b> Berge</span><span class="ru">of high mountains</span><span class="round" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 9.500v5h3.500L12 18V6L7.500 9.500zM15.500 9a4.500 4.500 0 0 1 0 6M18 6.500a8 8 0 0 1 0 11"/></svg></span></button></div><div class="t photo"><img src="../media/berge.webp" alt="Mountains and a meadow" width="720" height="456" loading="lazy" decoding="async"><span class="pill" lang="de"><i class="dot"></i>die hohen Berge</span></div></div></section><section class="case" id="dat"><div class="t black chead"><h2 lang="de">Dativ</h2><div><p class="mid">to whom, to what</p><p class="lead">The receiver’s case. In masculine and neuter the letter m turns up everywhere, just like in “him”.</p></div></div><div class="cg"><div class="gen"><div class="gl"><h3>masculine</h3></div><button class="sp x-en" data-say="dem kleinen Jungen"><span class="ph" lang="de">dem klein<b>en</b> Jungen</span><span class="ru">to the little boy, that very one</span><span class="round" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 9.500v5h3.500L12 18V6L7.500 9.500zM15.500 9a4.500 4.500 0 0 1 0 6M18 6.500a8 8 0 0 1 0 11"/></svg></span></button><button class="sp x-en" data-say="einem kleinen Jungen"><span class="ph" lang="de">einem klein<b>en</b> Jungen</span><span class="or" lang="de">meinem kleinen Jungen</span><span class="ru">to a little boy, to my little boy</span><span class="round" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 9.500v5h3.500L12 18V6L7.500 9.500zM15.500 9a4.500 4.500 0 0 1 0 6M18 6.500a8 8 0 0 1 0 11"/></svg></span></button><button class="sp x-em" data-say="kleinem Jungen"><span class="ph" lang="de">klein<b>em</b> Jungen</span><span class="ru">to a little boy, no article</span><span class="round" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 9.500v5h3.500L12 18V6L7.500 9.500zM15.500 9a4.500 4.500 0 0 1 0 6M18 6.500a8 8 0 0 1 0 11"/></svg></span></button></div><div class="gen"><div class="gl"><h3>neuter</h3></div><button class="sp x-en" data-say="dem roten Buch"><span class="ph" lang="de">dem rot<b>en</b> Buch</span><span class="ru">to the red book, that very one</span><span class="round" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 9.500v5h3.500L12 18V6L7.500 9.500zM15.500 9a4.500 4.500 0 0 1 0 6M18 6.500a8 8 0 0 1 0 11"/></svg></span></button><button class="sp x-en" data-say="einem roten Buch"><span class="ph" lang="de">einem rot<b>en</b> Buch</span><span class="or" lang="de">seinem roten Buch</span><span class="ru">to a red book, to his red book</span><span class="round" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 9.500v5h3.500L12 18V6L7.500 9.500zM15.500 9a4.500 4.500 0 0 1 0 6M18 6.500a8 8 0 0 1 0 11"/></svg></span></button><button class="sp x-em" data-say="rotem Buch"><span class="ph" lang="de">rot<b>em</b> Buch</span><span class="ru">to a red book, no article</span><span class="round" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 9.500v5h3.500L12 18V6L7.500 9.500zM15.500 9a4.500 4.500 0 0 1 0 6M18 6.500a8 8 0 0 1 0 11"/></svg></span></button></div><div class="gen"><div class="gl"><h3>feminine</h3></div><button class="sp x-en" data-say="der schnellen Katze"><span class="ph" lang="de">der schnell<b>en</b> Katze</span><span class="ru">to the fast cat, that very one</span><span class="round" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 9.500v5h3.500L12 18V6L7.500 9.500zM15.500 9a4.500 4.500 0 0 1 0 6M18 6.500a8 8 0 0 1 0 11"/></svg></span></button><button class="sp x-en" data-say="einer schnellen Katze"><span class="ph" lang="de">einer schnell<b>en</b> Katze</span><span class="or" lang="de">deiner schnellen Katze</span><span class="ru">to a fast cat, to your fast cat</span><span class="round" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 9.500v5h3.500L12 18V6L7.500 9.500zM15.500 9a4.500 4.500 0 0 1 0 6M18 6.500a8 8 0 0 1 0 11"/></svg></span></button><button class="sp x-er" data-say="schneller Katze"><span class="ph" lang="de">schnell<b>er</b> Katze</span><span class="ru">to a fast cat, no article</span><span class="round" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 9.500v5h3.500L12 18V6L7.500 9.500zM15.500 9a4.500 4.500 0 0 1 0 6M18 6.500a8 8 0 0 1 0 11"/></svg></span></button></div><div class="t photo"><img src="../media/katze.webp" alt="A cat lying on a green bench" width="640" height="624" loading="lazy" decoding="async"><span class="pill" lang="de"><i class="dot"></i>die schnelle Katze</span></div><div class="gen"><div class="gl"><h3>plural</h3></div><button class="sp x-en" data-say="den kleinen Kindern"><span class="ph" lang="de">den klein<b>en</b> Kindern</span><span class="ru">to the little children, those very ones</span><span class="round" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 9.500v5h3.500L12 18V6L7.500 9.500zM15.500 9a4.500 4.500 0 0 1 0 6M18 6.500a8 8 0 0 1 0 11"/></svg></span></button><button class="sp x-en" data-say="unseren kleinen Kindern"><span class="ph" lang="de">unseren klein<b>en</b> Kindern</span><span class="ru">to our little children</span><span class="round" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 9.500v5h3.500L12 18V6L7.500 9.500zM15.500 9a4.500 4.500 0 0 1 0 6M18 6.500a8 8 0 0 1 0 11"/></svg></span></button><button class="sp x-en" data-say="kleinen Kindern"><span class="ph" lang="de">klein<b>en</b> Kindern</span><span class="ru">to little children</span><span class="round" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 9.500v5h3.500L12 18V6L7.500 9.500zM15.500 9a4.500 4.500 0 0 1 0 6M18 6.500a8 8 0 0 1 0 11"/></svg></span></button></div></div></section><section class="case" id="akk"><div class="t black chead"><h2 lang="de">Akkusativ</h2><div><p class="mid">whom, what</p><p class="lead">The direct object case. Only the masculine changes, the rest look like Nominativ.</p></div></div><div class="cg"><div class="gen"><div class="gl"><h3>masculine</h3></div><button class="sp x-en" data-say="den schnellen Hund"><span class="ph" lang="de">den schnell<b>en</b> Hund</span><span class="ru">the fast dog, that very one</span><span class="round" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 9.500v5h3.500L12 18V6L7.500 9.500zM15.500 9a4.500 4.500 0 0 1 0 6M18 6.500a8 8 0 0 1 0 11"/></svg></span></button><button class="sp x-en" data-say="einen schnellen Hund"><span class="ph" lang="de">einen schnell<b>en</b> Hund</span><span class="or" lang="de">meinen schnellen Hund</span><span class="ru">a fast dog, my fast dog</span><span class="round" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 9.500v5h3.500L12 18V6L7.500 9.500zM15.500 9a4.500 4.500 0 0 1 0 6M18 6.500a8 8 0 0 1 0 11"/></svg></span></button><button class="sp x-en" data-say="schnellen Hund"><span class="ph" lang="de">schnell<b>en</b> Hund</span><span class="ru">fast dog</span><span class="round" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 9.500v5h3.500L12 18V6L7.500 9.500zM15.500 9a4.500 4.500 0 0 1 0 6M18 6.500a8 8 0 0 1 0 11"/></svg></span></button></div><div class="gen"><div class="gl"><h3>neuter</h3></div><button class="sp x-e" data-say="das grüne Kleid"><span class="ph" lang="de">das grün<b>e</b> Kleid</span><span class="ru">the green dress, that very one</span><span class="round" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 9.500v5h3.500L12 18V6L7.500 9.500zM15.500 9a4.500 4.500 0 0 1 0 6M18 6.500a8 8 0 0 1 0 11"/></svg></span></button><button class="sp x-es" data-say="ein grünes Kleid"><span class="ph" lang="de">ein grün<b>es</b> Kleid</span><span class="or" lang="de">sein grünes Kleid</span><span class="ru">a green dress, his green dress</span><span class="round" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 9.500v5h3.500L12 18V6L7.500 9.500zM15.500 9a4.500 4.500 0 0 1 0 6M18 6.500a8 8 0 0 1 0 11"/></svg></span></button><button class="sp x-es" data-say="grünes Kleid"><span class="ph" lang="de">grün<b>es</b> Kleid</span><span class="ru">green dress</span><span class="round" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 9.500v5h3.500L12 18V6L7.500 9.500zM15.500 9a4.500 4.500 0 0 1 0 6M18 6.500a8 8 0 0 1 0 11"/></svg></span></button></div><div class="gen"><div class="gl"><h3>feminine</h3></div><button class="sp x-e" data-say="die große Tasche"><span class="ph" lang="de">die groß<b>e</b> Tasche</span><span class="ru">the big bag, that very one</span><span class="round" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 9.500v5h3.500L12 18V6L7.500 9.500zM15.500 9a4.500 4.500 0 0 1 0 6M18 6.500a8 8 0 0 1 0 11"/></svg></span></button><button class="sp x-e" data-say="eine große Tasche"><span class="ph" lang="de">eine groß<b>e</b> Tasche</span><span class="or" lang="de">deine große Tasche</span><span class="ru">a big bag, your big bag</span><span class="round" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 9.500v5h3.500L12 18V6L7.500 9.500zM15.500 9a4.500 4.500 0 0 1 0 6M18 6.500a8 8 0 0 1 0 11"/></svg></span></button><button class="sp x-e" data-say="große Tasche"><span class="ph" lang="de">groß<b>e</b> Tasche</span><span class="ru">big bag</span><span class="round" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 9.500v5h3.500L12 18V6L7.500 9.500zM15.500 9a4.500 4.500 0 0 1 0 6M18 6.500a8 8 0 0 1 0 11"/></svg></span></button></div><div class="gen"><div class="gl"><h3>plural</h3></div><button class="sp x-en" data-say="die weißen Schuhe"><span class="ph" lang="de">die weiß<b>en</b> Schuhe</span><span class="ru">the white shoes, those very ones</span><span class="round" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 9.500v5h3.500L12 18V6L7.500 9.500zM15.500 9a4.500 4.500 0 0 1 0 6M18 6.500a8 8 0 0 1 0 11"/></svg></span></button><button class="sp x-en" data-say="unsere weißen Schuhe"><span class="ph" lang="de">unsere weiß<b>en</b> Schuhe</span><span class="ru">our white shoes</span><span class="round" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 9.500v5h3.500L12 18V6L7.500 9.500zM15.500 9a4.500 4.500 0 0 1 0 6M18 6.500a8 8 0 0 1 0 11"/></svg></span></button><button class="sp x-e" data-say="weiße Schuhe"><span class="ph" lang="de">weiß<b>e</b> Schuhe</span><span class="ru">white shoes</span><span class="round" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 9.500v5h3.500L12 18V6L7.500 9.500zM15.500 9a4.500 4.500 0 0 1 0 6M18 6.500a8 8 0 0 1 0 11"/></svg></span></button></div></div></section>
+
+<section id="signs">
+  <div class="t white sum g s2"><h2>Don’t learn every cell. Learn the clues</h2><p class="lead" style="margin-top:14px">One letter per case. It sits on the article or on the adjective, depending on who carries the signal.</p></div>
+  <div class="four"><div class="t pink sg"><h3 lang="de">Nominativ</h3><span class="big" lang="de">-er</span><p class="lead">Masculine -er, neuter -es, feminine and plural -e.</p></div><div class="t green sg"><h3 lang="de">Genitiv</h3><span class="big" lang="de">-en</span><p class="lead">Almost everywhere -en, and masculine and neuter nouns take -s or -es.</p></div><div class="t red sg"><h3 lang="de">Dativ</h3><span class="big" lang="de">-m</span><p class="lead">In masculine and neuter an m creeps in, in feminine an r, in the plural both the noun and the adjective end in -n.</p></div><div class="t green sg"><h3 lang="de">Akkusativ</h3><span class="big" lang="de">-en</span><p class="lead">Like Nominativ, but the masculine changes to -en.</p></div></div>
+  <div class="g s2"><div class="t black sum"><p class="mid">Has the article already shown gender and case (der, dem, des)? The adjective relaxes: -e or -en.</p></div><div class="t light sum"><p class="mid">No article, or an empty one like ein? The adjective steps in and shows the gender itself: -er, -es, -em.</p></div></div>
+</section>
+
+<section id="traps">
+  <div class="t white sum"><h2>Where people color the wrong cell</h2></div>
+  <div class="traps">
+    <button class="t trap pink" data-say="Das ist ein schöner Strauß."><span class="no" lang="de"><s>ein schön Strauß</s></span><span class="yes" lang="de">ein schön<b>er</b> Strauß</span><span>A bare stem never stands before a noun. ein stays silent, so the signal goes on the adjective.</span><span class="round" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 9.500v5h3.500L12 18V6L7.500 9.500zM15.500 9a4.500 4.500 0 0 1 0 6M18 6.500a8 8 0 0 1 0 11"/></svg></span></button>
+    <button class="t trap sky" data-say="der schöne Baum"><span class="no" lang="de"><s>der schöner Baum</s></span><span class="yes" lang="de">der schön<b>e</b> Baum</span><span>You don’t need two signals in a row. The r is already in der, -e is enough for the adjective.</span><span class="round" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 9.500v5h3.500L12 18V6L7.500 9.500zM15.500 9a4.500 4.500 0 0 1 0 6M18 6.500a8 8 0 0 1 0 11"/></svg></span></button>
+    <button class="t trap green" data-say="Ich sehe den schnellen Hund."><span class="no" lang="de"><s>Ich sehe der schnelle Hund.</s></span><span class="yes" lang="de">Ich sehe den schnell<b>en</b> Hund.</span><span>Akkusativ touches only the masculine, but it changes two words at once: den and -en.</span><span class="round" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 9.500v5h3.500L12 18V6L7.500 9.500zM15.500 9a4.500 4.500 0 0 1 0 6M18 6.500a8 8 0 0 1 0 11"/></svg></span></button>
+    <button class="t trap light" data-say="mit den kleinen Kindern"><span class="no" lang="de"><s>mit den kleinen Kinder</s></span><span class="yes" lang="de">mit den kleinen Kinder<b>n</b></span><span>Dativ in the plural puts -n everywhere: on the article, on the adjective and on the noun itself.</span><span class="round" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 9.500v5h3.500L12 18V6L7.500 9.500zM15.500 9a4.500 4.500 0 0 1 0 6M18 6.500a8 8 0 0 1 0 11"/></svg></span></button>
+    <button class="t trap green" data-say="alten Mannes"><span class="no" lang="de"><s>altes Mannes</s></span><span class="yes" lang="de">alt<b>en</b> Mannes</span><span>Genitiv without an article is an exception in masculine and neuter: it is still -en. The noun already carries the signal, it ends in -s or -es.</span><span class="round" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 9.500v5h3.500L12 18V6L7.500 9.500zM15.500 9a4.500 4.500 0 0 1 0 6M18 6.500a8 8 0 0 1 0 11"/></svg></span></button>
+  </div>
+</section>
+
+<section class="g s57" id="train">
+  <div class="t pink col stk"><div><h2>Pick both cells</h2><p class="lead" style="margin-top:16px">Ten sentences. Each has two words with tails: the one in front and the adjective. For a correct answer the strip takes the color of the ending.</p></div></div>
+  <div class="ex" id="tr"></div>
+</section>
+
+<section class="g s75" id="quiz">
+  <div class="ex" id="qz"></div>
+  <div class="t sand col stk"><div><h2>Eight questions without the grid</h2><p class="lead" style="margin-top:16px">The explanation shows up right after your answer. Peeking is allowed, but the pattern should be in your head by now.</p></div></div>
+</section>
+
+<section class="t white sh" id="sheet">
+  <h2>Cheat sheet: three grids</h2>
+  <div class="m3"><div><p lang="de">der, das, die</p><div class="mini" lang="de"><i>Nom</i><span class="x-e">-e</span><span class="x-e">-e</span><span class="x-e">-e</span><span class="x-en">-en</span><i>Akk</i><span class="x-en">-en</span><span class="x-e">-e</span><span class="x-e">-e</span><span class="x-en">-en</span><i>Dat</i><span class="x-en">-en</span><span class="x-en">-en</span><span class="x-en">-en</span><span class="x-en">-en</span><i>Gen</i><span class="x-en">-en</span><span class="x-en">-en</span><span class="x-en">-en</span><span class="x-en">-en</span></div></div><div><p lang="de">ein, mein, unsere</p><div class="mini" lang="de"><i>Nom</i><span class="x-er">-er</span><span class="x-es">-es</span><span class="x-e">-e</span><span class="x-en">-en</span><i>Akk</i><span class="x-en">-en</span><span class="x-es">-es</span><span class="x-e">-e</span><span class="x-en">-en</span><i>Dat</i><span class="x-en">-en</span><span class="x-en">-en</span><span class="x-en">-en</span><span class="x-en">-en</span><i>Gen</i><span class="x-en">-en</span><span class="x-en">-en</span><span class="x-en">-en</span><span class="x-en">-en</span></div></div><div><p>no article</p><div class="mini" lang="de"><i>Nom</i><span class="x-er">-er</span><span class="x-es">-es</span><span class="x-e">-e</span><span class="x-e">-e</span><i>Akk</i><span class="x-en">-en</span><span class="x-es">-es</span><span class="x-e">-e</span><span class="x-e">-e</span><i>Dat</i><span class="x-em">-em</span><span class="x-em">-em</span><span class="x-er">-er</span><span class="x-en">-en</span><i>Gen</i><span class="x-en">-en</span><span class="x-en">-en</span><span class="x-er">-er</span><span class="x-er">-er</span></div></div></div>
+  <p>Columns: masculine, neuter, feminine, plural.</p>
+  <ol class="steps"><li><span>Find the <b>case</b> and pick the article or possessive.</span></li><li><span>Find the <b>gender and number</b> of the noun.</span></li><li><span>Check <b>who carries the signal</b>. The article shows it: -e or -en. The article is silent: a strong ending on the adjective.</span></li><li><span>Not sure? <b>-en</b> is right most often, in more than half of the cells.</span></li></ol>
+</section>
+</main>
+<footer><span>Stellas · German, no filler</span><span>Declension tables · A1</span></footer>
+
+<script src="../assets/gsap-bundle.min.js" defer></script>
+<script>
+document.addEventListener('DOMContentLoaded',function(){
+  var $=function(s,r){return (r||document).querySelector(s);},$$=function(s,r){return Array.prototype.slice.call((r||document).querySelectorAll(s));};
+  var G=window.gsap||null,still=matchMedia('(prefers-reduced-motion: reduce)').matches||!G;
+  if(G&&window.ScrollTrigger)G.registerPlugin(ScrollTrigger);
+  var voice=null,tts='speechSynthesis' in window;
+  function pick(){try{voice=speechSynthesis.getVoices().find(function(v){return /^de/i.test(v.lang);})||null;}catch(e){}}
+  if(tts){pick();try{speechSynthesis.onvoiceschanged=pick;}catch(e){}}
+  function say(t,b){if(!tts||!t)return;try{speechSynthesis.cancel();$$('.on').forEach(function(x){x.classList.remove('on');});var u=new SpeechSynthesisUtterance(t);u.lang='de-DE';u.rate=.88;if(voice)u.voice=voice;if(b){b.classList.add('on');u.onend=u.onerror=function(){b.classList.remove('on');};}speechSynthesis.speak(u);}catch(e){}}
+  document.addEventListener('click',function(e){var b=e.target.closest('[data-say]');if(b)say(b.dataset.say,b);});
+  /* keep endings like -en on one line */
+  function nb(root){var w=document.createTreeWalker(root,NodeFilter.SHOW_TEXT),L=[],n;while((n=w.nextNode()))if(/(^|[\s(])-[a-z]{1,2}(?![a-z])/.test(n.data)&&!n.parentNode.closest('#mark,.nb,script,style,button.cell,.mos,.mini,.leg'))L.push(n);L.forEach(function(t){var f=document.createElement('span');f.innerHTML=t.data.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/(^|[\s(])(-[a-z]{1,2}(?![a-z])[.,:?)]*)/g,'$1<span class="nb">$2</span>');while(f.firstChild)t.parentNode.insertBefore(f.firstChild,t);t.remove();});}
+  nb($('main'));
+  var pr=$('#prog');function prog(){var h=document.documentElement;pr.style.transform='scaleX('+Math.min(1,h.scrollTop/Math.max(1,h.scrollHeight-h.clientHeight))+')';}
+  addEventListener('scroll',prog,{passive:true});prog();
+  function seen(el,cb){if(!('IntersectionObserver' in window)){cb();return;}var o=new IntersectionObserver(function(e){if(e[0].isIntersecting){o.disconnect();cb();}},{rootMargin:'0px 0px -30% 0px'});o.observe(el);}
+  function reserve(box,n,draw,back){function run(){box.style.minHeight='';var h=0;for(var i=0;i<n;i++){draw(i);h=Math.max(h,box.offsetHeight);}back();box.style.minHeight=h+'px';}run();var w=innerWidth,t;addEventListener('resize',function(){if(innerWidth===w)return;w=innerWidth;clearTimeout(t);t=setTimeout(run,180);});if(document.fonts)document.fonts.ready.then(run);}
+  /* one tile turns over and shows a new ending */
+  function turn(el,cls,html,d){function set(){el.className=el.className.replace(/\bx-\w+/,'x-'+cls);el.innerHTML=html;}if(still){set();return;}G.killTweensOf(el);G.timeline({delay:d||0}).to(el,{rotationX:90,duration:.2,ease:'power2.in'}).add(set).fromTo(el,{rotationX:-90},{rotationX:0,duration:.36,ease:'back.out(1.5)',clearProps:'transform'});}
+  var D=[[["der", "schön", "e", "Baum", "the beautiful tree, that very one"], ["ein", "schön", "er", "Baum", "a beautiful tree, my beautiful tree"], ["", "schön", "er", "Baum", "beautiful tree"]], [["das", "groß", "e", "Fenster", "the big window, that very one"], ["ein", "groß", "es", "Fenster", "a big window, his big window"], ["", "groß", "es", "Fenster", "big window"]], [["die", "hell", "e", "Lampe", "the bright lamp, that very one"], ["eine", "hell", "e", "Lampe", "a bright lamp, your bright lamp"], ["", "hell", "e", "Lampe", "bright lamp"]], [["die", "bunt", "en", "Blumen", "the colorful flowers, those very ones"], ["unsere", "bunt", "en", "Blumen", "our colorful flowers"], ["", "bunt", "e", "Blumen", "colorful flowers"]], [["den", "schnell", "en", "Hund", "the fast dog, that very one"], ["einen", "schnell", "en", "Hund", "a fast dog, my fast dog"], ["", "schnell", "en", "Hund", "fast dog"]], [["das", "grün", "e", "Kleid", "the green dress, that very one"], ["ein", "grün", "es", "Kleid", "a green dress, his green dress"], ["", "grün", "es", "Kleid", "green dress"]], [["die", "groß", "e", "Tasche", "the big bag, that very one"], ["eine", "groß", "e", "Tasche", "a big bag, your big bag"], ["", "groß", "e", "Tasche", "big bag"]], [["die", "weiß", "en", "Schuhe", "the white shoes, those very ones"], ["unsere", "weiß", "en", "Schuhe", "our white shoes"], ["", "weiß", "e", "Schuhe", "white shoes"]], [["dem", "klein", "en", "Jungen", "to the little boy, that very one"], ["einem", "klein", "en", "Jungen", "to a little boy, to my little boy"], ["", "klein", "em", "Jungen", "to a little boy, no article"]], [["dem", "rot", "en", "Buch", "to the red book, that very one"], ["einem", "rot", "en", "Buch", "to a red book, to his red book"], ["", "rot", "em", "Buch", "to a red book, no article"]], [["der", "schnell", "en", "Katze", "to the fast cat, that very one"], ["einer", "schnell", "en", "Katze", "to a fast cat, to your fast cat"], ["", "schnell", "er", "Katze", "to a fast cat, no article"]], [["den", "klein", "en", "Kindern", "to the little children, those very ones"], ["unseren", "klein", "en", "Kindern", "to our little children"], ["", "klein", "en", "Kindern", "to little children"]], [["des", "alt", "en", "Mannes", "of the old man, that very one"], ["eines", "alt", "en", "Mannes", "of an old man, of my old man"], ["", "alt", "en", "Mannes", "of an old man, no article"]], [["des", "neu", "en", "Autos", "of the new car, that very one"], ["eines", "neu", "en", "Autos", "of a new car, of his new car"], ["", "neu", "en", "Autos", "of a new car, no article"]], [["der", "schön", "en", "Blume", "of the beautiful flower, that very one"], ["einer", "schön", "en", "Blume", "of a beautiful flower, of your beautiful flower"], ["", "schön", "er", "Blume", "of a beautiful flower, no article"]], [["der", "hoh", "en", "Berge", "of the high mountains, those very ones"], ["unserer", "hoh", "en", "Berge", "of our high mountains"], ["", "hoh", "er", "Berge", "of high mountains"]]];
+  var CN=['Nominativ','Akkusativ','Dativ','Genitiv'],GN=['masculine','neuter','feminine','plural'];
+
+  /* hero */
+  (function(){
+    var m=$$('#mark>span'),S=[['e','en','er','es'],['en','er','em','e'],['es','e','en','er'],['e','en','er','es']],k=0;
+    function next(){k=(k+1)%3;m.forEach(function(s,n){turn(s,S[k][n],'-'+S[k][n],n*.09);});}
+    $('#mark').onclick=next;
+    var L=[[0,1],[4,0],[8,2],[1,1],[14,1]],lv=$('#live'),i=0;
+    function put(q,anim){var c=D[q[0]][q[1]],nm=Math.floor(q[0]/4),W=['schön','schön','schön','schön','schön'];$('#lvA').textContent=c[0];$('#lvN').textContent=c[3];$('#lvC').textContent=CN[nm];$('#lvG').textContent=GN[q[0]%4];lv.className='t live col x-'+c[2];var e=$('#lvE');if(!anim||still){e.textContent=c[2];return;}G.timeline().to(e,{y:'-60%',opacity:0,duration:.16,ease:'power2.in'}).add(function(){e.textContent=c[2];}).fromTo(e,{y:'60%',opacity:0},{y:'0%',opacity:1,duration:.3,ease:'back.out(2)'});}
+    put(L[0]);
+    if(!still){G.from(m,{rotationX:-90,duration:.7,stagger:.1,ease:'back.out(1.3)',clearProps:'all'});G.from('.h1t h1,.h1t .lead,.h1t .cta',{y:26,opacity:0,duration:.6,stagger:.09,delay:.2,ease:'power3.out',clearProps:'all'});
+      seen(lv,function(){var n=0;(function step(){n++;if(n>L.length)return;put(L[n%L.length],true);G.delayedCall(1.5,step);})();});}
+    lv.onclick=function(){i=(i+1)%L.length;put(L[i],true);};
+    /* flowers */
+    var F=[[240,150,'#b9654f',0],[190,176,'#ddbdea',-10],[292,170,'#a3d2ee',11],[158,214,'#fff',-20],[326,212,'#b9654f',20]],T=['eine bunte Blume','zwei bunte Blumen','drei bunte Blumen','vier bunte Blumen','die bunten Blumen'],n=1,fl=$('#fl');
+    fl.innerHTML=F.map(function(f){return '<g><path d="M240 270Q'+((f[0]+240)/2)+' '+(f[1]+70)+' '+f[0]+' '+(f[1]+18)+'" fill="none" stroke="#245752" stroke-width="7" stroke-linecap="round"/><path transform="translate('+f[0]+' '+f[1]+') rotate('+f[3]+')" fill="'+f[2]+'" d="M-25 -22L-12 -8L0 -28L12 -8L25 -22V6C25 22 14 30 0 30S-25 22 -25 6Z"/></g>';}).join('');
+    var g=$$('g',fl);function show(a){g.forEach(function(x,k){x.style.display=k<n?'':'none';});$('#vsT').textContent=T[n-1];if(a&&!still){if(n>1)G.from(g[n-1],{y:150,duration:.6,ease:'back.out(1.5)'});else G.from(g[0],{y:60,duration:.5,ease:'back.out(1.5)'});G.from('#vsT',{x:24,opacity:0,duration:.35});}}
+    $('#vase').onclick=function(){n=n%5+1;show(true);say(T[n-1]);};show();
+  })();
+
+  /* signal letter */
+  (function(){
+    var X=[{a:'de<i data-k="r">r</i>',b:'schön<u>e</u>',c:'sky',t:'der carries the r itself. Masculine, Nominativ, all clear. The adjective is left with -e.'},{a:'ein',b:'schöne<i data-k="r">r</i>',c:'pink',t:'ein is the same for masculine and neuter. The letter r jumped over to the adjective: schöner.'},{a:'',b:'schöne<i data-k="r">r</i>',c:'pink',t:'Nothing in front. The adjective is alone and speaks for the article: schöner Baum.'}];
+    var cur=0,W=$('#sgW'),B=$$('#sgB button'),P=$('#sgP');
+    function html(x){return (x.a?'<span>'+x.a+'</span>':'<span class="em">&nbsp;</span>')+'<span>'+x.b.replace(/<\/?u>/g,'')+'</span><span>Baum</span>';}
+    function go(n){var o=$('[data-k]',W),r0=o&&o.getBoundingClientRect(),same=n===cur;cur=n;W.innerHTML=html(X[n]);P.className='t col sig '+X[n].c;$('#sgT').textContent=X[n].t;nb($('#sgT'));B.forEach(function(b,k){b.setAttribute('aria-pressed',k===n);});
+      if(still||!r0)return;var e=$('[data-k]',W),r=e.getBoundingClientRect(),dx=r0.left-r.left,dy=r0.top-r.top;if(same){G.fromTo(e,{y:-26},{y:0,duration:.6,ease:'bounce.out'});return;}
+      G.timeline().fromTo(e,{x:dx,y:dy},{keyframes:[{x:dx*.5,y:Math.min(dy,0)-64,rotation:-160,duration:.34,ease:'power2.out'},{x:0,y:0,rotation:-360,duration:.34,ease:'power2.in'}],clearProps:'transform'}).fromTo(e.parentNode,{scaleY:1},{scaleY:.9,duration:.09,yoyo:true,repeat:1,transformOrigin:'50% 100%'});}
+    B.forEach(function(b,k){b.onclick=function(){go(k);};});
+    reserve(W,3,function(k){W.innerHTML=html(X[k]);},function(){W.innerHTML=html(X[cur]);});reserve($('#sgT'),3,function(k){$('#sgT').textContent=X[k].t;},function(){$('#sgT').textContent=X[cur].t;nb($('#sgT'));});
+    if(!still)seen(W,function(){G.delayedCall(.7,function(){if(cur===0)go(1);});});
+  })();
+
+  /* the grid */
+  (function(){
+    var T=['der, das, die in front. Just two colors. Five -e cells at the top left, everything else is -en.','ein or mein in front. Only three cells flipped: there ein is silent, and the adjective shows -er or -es. The others stayed put.','Nothing in front. The adjective put on the article’s tails: -er like der, -es like das, -em like dem. Only in Genitiv masculine and neuter kept -en.'];
+    var m=0,sel=0,gr=$('#grid'),h='<span></span>';['masc.','neut.','fem.','pl.'].forEach(function(x){h+='<span class="h">'+x+'</span>';});
+    for(var r=0;r<4;r++){h+='<span class="c" lang="de"><span class="lg">'+CN[r]+'</span></span>';for(var c=0;c<4;c++){var q=D[r*4+c][0][2];h+='<button class="cell x-'+q+'" lang="de" aria-pressed="false">-'+q+'</button>';}}
+    gr.innerHTML=h;var cs=$$('.cell',gr);
+    function names(){var s=innerWidth<960;$$('.lg',gr).forEach(function(x,k){x.textContent=s?CN[k].slice(0,3):CN[k];});}names();addEventListener('resize',names);
+    function out(a){var d=D[sel][m],o=$('#out');o.className='t out col x-'+d[2];$('#oC').textContent=CN[Math.floor(sel/4)]+', '+GN[sel%4];$('#oP').innerHTML=(d[0]?d[0]+' ':'')+d[1]+'<b>'+d[2]+'</b> '+d[3];$('#oR').textContent=d[4];o.dataset.say=(d[0]?d[0]+' ':'')+d[1]+d[2]+' '+d[3];cs.forEach(function(x,k){x.setAttribute('aria-pressed',k===sel);x.setAttribute('aria-label',CN[Math.floor(k/4)]+', '+GN[k%4]+': -'+D[k][m][2]);});if(a&&!still)G.from('#oP',{y:26,opacity:0,duration:.4,ease:'power3.out'});}
+    function mode(n,all){var was=m;m=n;$('#gT').textContent=T[n];nb($('#gT'));$$('#gM .chip').forEach(function(b,k){b.setAttribute('aria-pressed',k===n);});$('#gN').textContent=n===2?'Start over':'Next';
+      cs.forEach(function(c,k){var a=D[k][was][2],b=D[k][n][2],dl=(k%4+Math.floor(k/4))*.07;if(all||a!==b)turn(c,b,'-'+b,dl+(all?0:.15));});
+      if(!still&&!all)G.delayedCall(1.15,function(){if(m!==n)return;var ch=cs.filter(function(c,k){return D[k][was][2]!==D[k][n][2];});if(ch.length)G.fromTo(ch,{scale:1},{scale:1.1,duration:.18,yoyo:true,repeat:3,ease:'sine.inOut',zIndex:2,clearProps:'transform,zIndex'});});out(true);}
+    reserve($('#gT'),3,function(k){$('#gT').textContent=T[k];},function(){$('#gT').textContent=T[m];nb($('#gT'));});
+    $('#gN').onclick=function(){mode((m+1)%3);};$('#gR').onclick=function(){mode(m,true);};
+    $$('#gM .chip').forEach(function(b,k){b.onclick=function(){if(k!==m)mode(k);};});
+    cs.forEach(function(c,k){c.onclick=function(){sel=k;out(true);if(!still)G.fromTo(c,{scale:.92},{scale:1,duration:.35,ease:'back.out(3)',clearProps:'transform'});say($('#out').dataset.say,$('#out'));};});
+    out();$('#gT').textContent=T[0];if(!still)seen(gr,function(){if(m===0)mode(0,true);});
+  })();
+
+  /* exercises */
+  function run(root,Q,end,pair){
+    var i=0,good=0,log=[],n=Q.length,SN='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9.500v5h3.500L12 18V6L7.500 9.500zM15.500 9a4.500 4.500 0 0 1 0 6M18 6.500a8 8 0 0 1 0 11"/></svg>';root.innerHTML='<div class="mos" lang="de"></div><div class="body" style="display:flex;flex-direction:column;flex:1" aria-live="polite"></div>';var mos=$('.mos',root),body=$('.body',root);
+    function paint(){mos.innerHTML=Q.map(function(q,k){return k<log.length?(log[k]?'<i class="x-'+q.c+'">'+(pair?q.c:'')+'</i>':'<i class="bad">'+(pair?q.c:'')+'</i>'):'<i class="'+(k===i?'cur':'')+'"></i>';}).join('');}
+    function done(ok,q){log[i]=ok;if(ok)good++;paint();var c=$$('i',mos)[i];if(!still)G.from(c,{rotationX:-180,duration:.55,ease:'back.out(1.6)'});$('.fb',body).innerHTML='<b>'+(ok?'Correct.':'Missed.')+'</b> '+q.e;nb($('.fb',body));
+      $('.foot',body).innerHTML='<button class="sb" aria-label="Listen to the answer">'+SN+'</button><button class="btn nx">'+(i===n-1?'Result':'Next')+'</button>';$('.sb',body).onclick=function(){say(q.s,this);};$('.nx',body).onclick=function(){i++;i<n?ask():fin();};if(!still)G.from($('.fb',body),{y:10,opacity:0,duration:.3});}
+    function shake(b){if(!still)G.fromTo(b,{x:0},{keyframes:[{x:-7,duration:.06},{x:7,duration:.08},{x:-4,duration:.07},{x:0,duration:.06}]});}
+    function ask(){paint();var q=Q[i];
+      if(q.p){body.innerHTML='<p class="q" lang="de">'+q.q.replace('1_','<span class="gap">?</span>').replace('2_','<span class="gap">?</span>')+'</p><p class="hint">'+q.h+'</p><div class="pk" lang="de">'+q.p.map(function(o){return '<div>'+o.map(function(w){return '<button class="opt" aria-pressed="false">'+w+'</button>';}).join('')+'</div>';}).join('')+'</div><div class="fb"></div><div class="foot"></div>';
+        var ch=[null,null],R=$$('.pk>div',body),gp=$$('.gap',body);R.forEach(function(r,x){var bs=$$('.opt',r);bs.forEach(function(b,y){b.onclick=function(){ch[x]=y;bs.forEach(function(z,w){z.setAttribute('aria-pressed',w===y);});gp[x].textContent=q.p[x][y];gp[x].classList.add('f');if(!still)G.from(gp[x],{y:18,duration:.3,ease:'back.out(2)'});
+          if(ch[0]!==null&&ch[1]!==null){var ok=ch[0]===q.a[0]&&ch[1]===q.a[1];R.forEach(function(rr,k){$$('.opt',rr).forEach(function(z,w){z.disabled=true;z.setAttribute('aria-pressed','false');if(w===q.a[k])z.classList.add('ok');else if(w===ch[k]){z.classList.add('no');shake(z);}});gp[k].textContent=q.p[k][q.a[k]];});done(ok,q);}};});});}
+      else{body.innerHTML='<p class="q">'+q.q+'</p><div class="opts">'+q.o.map(function(o){return '<button class="opt">'+o+'</button>';}).join('')+'</div><div class="fb"></div><div class="foot"></div>';var os=$$('.opt',body);os.forEach(function(b,k){b.onclick=function(){var ok=k===q.a;os.forEach(function(z,w){z.disabled=true;if(w===q.a)z.classList.add('ok');});if(!ok){b.classList.add('no');shake(b);}done(ok,q);};});}
+      if(!still)G.from($$('.q,.hint,.opt',body),{y:14,opacity:0,duration:.32,stagger:.04,clearProps:'all'});}
+    function fin(){paint();var t=good===n?end[0]:good>=n*.6?end[1]:end[2];body.innerHTML='<div class="res"><span class="f">'+good+'</span><div><p class="mid">out of '+n+'. '+t+'</p><button class="btn" style="margin-top:20px">Try again</button></div></div>';$('.btn',body).onclick=function(){i=good=0;log=[];ask();};if(!still){var o={v:0},e=$('.f',body);G.to(o,{v:good,duration:.9,ease:'power2.out',onUpdate:function(){e.textContent=Math.round(o.v);}});G.from($$('i',mos),{rotationX:-180,duration:.5,stagger:.05,ease:'back.out(1.4)'});}}
+    ask();
+  }
+  run($('#tr'),[
+    {q:'Ich sehe 1_ 2_ Hund.',h:'I see my fast dog.',p:[['mein','meinen'],['schnell','schnellen']],a:[1,1],c:'en',s:'Ich sehe meinen schnellen Hund.',e:'Akkusativ, masculine: the possessive and the adjective both end in -en.'},
+    {q:'Sie spielt mit 1_ 2_ Kindern.',h:'She is playing with the little children.',p:[['der','den'],['klein','kleinen']],a:[1,1],c:'en',s:'Sie spielt mit den kleinen Kindern.',e:'mit takes Dativ, plural: den and -en.'},
+    {q:'Er fährt mit 1_ 2_ Auto.',h:'He drives his red car.',p:[['seinem','sein'],['rot','roten']],a:[0,1],c:'en',s:'Er fährt mit seinem roten Auto.',e:'Dativ, neuter: the m is already on seinem, the adjective takes -en.'},
+    {q:'Wir bewundern 1_ 2_ Blumen.',h:'We admire the colorful flowers.',p:[['der','die'],['bunten','bunt']],a:[1,0],c:'en',s:'Wir bewundern die bunten Blumen.',e:'Akkusativ, plural: die and the adjective in -en.'},
+    {q:'Ich habe 1_ 2_ Kleid gekauft.',h:'I bought a green dress.',p:[['einen','ein'],['grün','grünes']],a:[1,1],c:'es',s:'Ich habe ein grünes Kleid gekauft.',e:'Akkusativ, neuter: ein is silent, the signal -es is on the adjective.'},
+    {q:'Die Katze schläft auf 1_ 2_ Sofa.',h:'The cat is sleeping on the soft sofa.',p:[['dem','den'],['weich','weichen']],a:[0,1],c:'en',s:'Die Katze schläft auf dem weichen Sofa.',e:'Where? Dativ, neuter: dem and -en.'},
+    {q:'Ich kenne 1_ 2_ Mann.',h:'I know this old man.',p:[['diesen','dieser'],['alt','alten']],a:[0,1],c:'en',s:'Ich kenne diesen alten Mann.',e:'Akkusativ, masculine. dieser changes like der: diesen and -en.'},
+    {q:'Das ist 1_ 2_ Buch.',h:'This is my new book.',p:[['meines','mein'],['neues','neuen']],a:[1,0],c:'es',s:'Das ist mein neues Buch.',e:'Nominativ, neuter: mein has no tail, so it is neues.'},
+    {q:'Sie schenkt 1_ 2_ Freundin ein Geschenk.',h:'She gives her beautiful friend a present.',p:[['ihrer','ihre'],['schön','schönen']],a:[0,1],c:'en',s:'Sie schenkt ihrer schönen Freundin ein Geschenk.',e:'To whom? Dativ, feminine: the r is already on ihrer, the adjective takes -en.'},
+    {q:'Wir sehen 1_ 2_ Fenster im Museum.',h:'We see the big window in the museum.',p:[['dem','das'],['groß','große']],a:[1,1],c:'e',s:'Wir sehen das große Fenster im Museum.',e:'Akkusativ, neuter: das has shown everything, -e is enough for the adjective.'}
+  ],['Every cell is colored in.','The pattern is almost there. Look at the white cells in the strip, those are your mistakes.','Go back to the grid and flip it a few more times. Then try again.'],true);
+  run($('#qz'),[
+    {q:'How many different endings can an adjective have after der, das, die?',o:['Two: -e and -en','Three: -er, -es, -e','Five'],a:0,c:'e',s:'der schöne Baum, dem kleinen Jungen',e:'The article has shown everything, -e or -en is enough for the adjective.'},
+    {q:'How do you say “a beautiful tree”?',o:['ein schöne Baum','ein schönes Baum','ein schöner Baum'],a:2,c:'er',s:'ein schöner Baum',e:'der Baum. ein does not show the gender, so the r sits on the adjective.'},
+    {q:'Which letter gives away Dativ in masculine and neuter?',o:['s','m','r'],a:1,c:'em',s:'dem roten Buch, rotem Buch',e:'dem roten Buch, einem roten Buch, rotem Buch. There is always an m.'},
+    {q:'Which gender changes in Akkusativ?',o:['Only the masculine','Only the feminine','All of them'],a:0,c:'en',s:'den schnellen Hund',e:'der schnelle Hund becomes den schnellen Hund. The rest look like Nominativ.'},
+    {q:'A menu says “cold beer” with no article. das Bier.',o:['kalte Bier','kaltes Bier','kalten Bier'],a:1,c:'es',s:'kaltes Bier',e:'No article, so the adjective speaks for das: kaltes.'},
+    {q:'“The old man’s car”. Which one is right?',o:['das Auto des alten Mannes','das Auto des alter Mann','das Auto der alten Mann'],a:0,c:'en',s:'das Auto des alten Mannes',e:'Genitiv, masculine: des, -en, and -es on the noun itself.'},
+    {q:'Where are there two signals in a row, which is a mistake?',o:['ein großes Fenster','das großes Fenster','großes Fenster'],a:1,c:'e',s:'das große Fenster',e:'das has already shown the neuter. Correct: das große Fenster.'},
+    {q:'The ending slipped your mind. What gives you the best odds?',o:['-e','-er','-en'],a:2,c:'en',s:'den kleinen Kindern',e:'-en sits in 26 cells out of 48. Still, better check the article.'}
+  ],['Eight out of eight. You are ready to buy that bouquet.','Good. Go over the clues once more.','Go through the grid in all three modes again, the whole answer is there.']);
+
+  if(!still){
+    $$('.gen').forEach(function(g){G.from($$('.sp',g),{rotationX:-80,transformOrigin:'50% 0',transformPerspective:900,duration:.5,stagger:.1,ease:'back.out(1.3)',clearProps:'transform',scrollTrigger:{trigger:g,start:'top 84%'}});});
+    $$('.photo img').forEach(function(p){G.fromTo(p,{scale:1.14,yPercent:-4},{scale:1.14,yPercent:4,ease:'none',scrollTrigger:{trigger:p.parentNode,start:'top bottom',end:'bottom top',scrub:true}});});
+    $$('.chead h2').forEach(function(h){G.from(h,{yPercent:60,opacity:0,duration:.7,ease:'power4.out',scrollTrigger:{trigger:h,start:'top 92%'}});});
+    $$('.sg').forEach(function(s){G.from($('.big',s),{y:60,opacity:0,duration:.6,ease:'back.out(1.6)',scrollTrigger:{trigger:s,start:'top 78%'}});});
+    $$('.trap').forEach(function(s){G.from($('.yes b',s),{rotationX:-100,display:'inline-block',duration:.55,delay:.15,ease:'back.out(2)',scrollTrigger:{trigger:s,start:'top 76%'}});});
+    $$('.mini').forEach(function(s){G.from($$('span',s),{rotationX:-90,duration:.4,stagger:.03,ease:'back.out(1.5)',clearProps:'transform',scrollTrigger:{trigger:s,start:'top 86%'}});});
+    addEventListener('load',function(){ScrollTrigger.refresh();});
+  }
+});
+</script>
+</body>
+</html>

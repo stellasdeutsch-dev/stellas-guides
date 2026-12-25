@@ -1,323 +1,742 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="ru">
 <head>
-<script src="conf.js"></script>
-<script src="../app-kit/shim.min.js"></script>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>Studium & Universität · B2–C1</title>
-<link href="../app-kit/fonts/513a02fd56.css" rel="stylesheet">
-<style>
-:root{--bg:#f4eee3;--paper:#fdfaf3;--ink:#2b211c;--soft:#6f6155;--line:#e0d4c0;
---wine:#7c2535;--wine2:#5e1827;--gold:#a9802f;--gold2:#856220;--navy:#2c4257;--navy2:#1f2f3f;
---winebg:#f3dee2;--goldbg:#f4e9d2;--navybg:#dde6ed;
---der:#2c4257;--die:#7c2535;--das:#a9802f;}
-*{margin:0;padding:0;box-sizing:border-box}
-body{font-family:"Spectral",serif;color:var(--ink);line-height:1.6;-webkit-font-smoothing:antialiased;padding-bottom:40px;background:var(--bg);
-background-image:radial-gradient(circle at 50% 0,#efe5d4 0,transparent 55%)}
-.wrap{max-width:580px;margin:0 auto;padding:0 16px}
-nav{position:sticky;top:0;z-index:5;background:rgba(244,238,227,.95);backdrop-filter:blur(9px);margin:0 -16px;padding:11px 16px;display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;border-bottom:1px solid var(--wine)}
-nav::-webkit-scrollbar{display:none}
-nav a{flex:0 0 auto;font-family:"Spectral SC";font-size:13px;font-weight:600;letter-spacing:.04em;text-decoration:none;color:var(--wine2);background:transparent;padding:5px 12px;border-bottom:2px solid transparent;white-space:nowrap}
-nav a:active{border-bottom-color:var(--gold)}
-header{padding:38px 0 18px;text-align:center}
-.kick{display:inline-flex;align-items:center;gap:8px;font-family:"Spectral SC";font-size:12px;letter-spacing:.14em;text-transform:uppercase;font-weight:600;color:var(--wine);border:1px solid var(--wine);padding:6px 16px;border-radius:999px}
-h1{font-weight:800;font-size:clamp(2.6rem,12vw,4.2rem);line-height:1;letter-spacing:-.01em;margin:18px 0 8px}
-h1 .a{color:var(--wine)}h1 .b{color:var(--gold2)}
-.sub{font-size:1.08rem;color:var(--soft);font-style:italic}
-.tags{display:flex;flex-wrap:wrap;gap:7px;margin-top:18px;justify-content:center}
-.tag{font-family:"Spectral SC";font-size:12px;font-weight:600;padding:5px 13px;border-radius:999px;background:var(--paper);color:var(--soft);border:1px solid var(--line)}
-.tag.on{background:var(--wine);color:#fff;border-color:var(--wine)}
-.tag.t{background:var(--gold2);color:#fff;border-color:var(--gold2)}
-.rule{height:1px;background:var(--wine);margin:22px auto;width:70%;position:relative}
-.rule::before{content:"❦";position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);background:var(--bg);padding:0 12px;color:var(--gold2);font-size:1rem}
-.intro{font-size:1rem;color:var(--soft);margin:16px 0;background:var(--paper);border:1px solid var(--line);border-left:4px solid var(--gold);border-radius:4px;padding:15px 17px}
-.intro b{color:var(--ink)}
-.leg{display:flex;flex-wrap:wrap;gap:14px;margin:14px 0;padding:13px 16px;background:var(--paper);border:1px solid var(--line);border-radius:4px;justify-content:center}
-.leg span{display:flex;align-items:center;gap:6px;font-size:.86rem;font-weight:600}
-.sw{width:13px;height:13px;border-radius:50%}
-.art{font-weight:700}.art.der{color:var(--der)}.art.die{color:var(--die)}.art.das{color:var(--das)}
-.sh{display:flex;align-items:center;gap:13px;margin:48px 0 6px}
-.sh .n{flex:0 0 auto;width:46px;height:46px;border-radius:50%;background:var(--wine);color:var(--paper);display:grid;place-items:center;font-weight:800;font-size:1.3rem;border:2px solid var(--gold);box-shadow:0 0 0 2px var(--wine)}
-.sh h2{font-weight:700;font-size:1.7rem;letter-spacing:-.01em;line-height:1.04}
-.sh .ln{flex:1;height:1px;background:var(--wine);opacity:.4}
-.ssub{color:var(--soft);font-size:.92rem;margin-bottom:14px;font-style:italic}
-.lvl{margin:24px 0 9px;font-family:"Spectral SC";font-weight:600;font-size:.76rem;letter-spacing:.08em;text-transform:uppercase;color:#fff;background:var(--navy);padding:5px 14px;border-radius:999px;display:inline-block}
-.lvl.l2{background:var(--wine)}.lvl.l3{background:var(--gold2)}
-.w{display:flex;gap:13px;align-items:flex-start;background:var(--paper);border:1px solid var(--line);border-radius:6px;padding:14px 16px;margin-bottom:9px}
-.w .ic{flex:0 0 46px;width:46px;height:46px;border-radius:50%;display:grid;place-items:center;background:var(--navybg);color:var(--navy2);border:1px solid var(--navy)}
-.w.l2 .ic{background:var(--winebg);color:var(--wine2);border-color:var(--wine)}
-.w.l3 .ic{background:var(--goldbg);color:var(--gold2);border-color:var(--gold)}
-.w .ic svg{width:25px;height:25px}
-.w .t{font-size:1.14rem;font-weight:700;line-height:1.18}
-.w .tr{font-family:"Spectral SC";font-size:.77rem;color:var(--navy2);font-weight:600;margin-top:3px}.w .tr::before{content:"["}.w .tr::after{content:"]"}
-.w.l2 .tr{color:var(--wine2)}.w.l3 .tr{color:var(--gold2)}
-.w .ru{font-size:.95rem;font-weight:600;margin-top:1px}
-.w .ex{font-size:.88rem;color:var(--soft);font-style:italic;margin-top:5px}
-.p{background:var(--paper);border:1px solid var(--line);border-radius:5px;padding:13px 16px;margin-bottom:8px;border-left:4px solid var(--gold)}
-.p .de{font-weight:700;font-size:1.02rem}
-.p .tr{font-family:"Spectral SC";font-size:.76rem;color:var(--gold2);font-weight:600;margin-top:2px}
-.p .ru{font-size:.89rem;color:var(--soft);margin-top:1px}
-.booster{background:var(--wine);color:#f3e6df;border-radius:8px;padding:22px 18px;margin-top:6px;border:1px solid var(--wine2)}
-.booster .bh{font-family:"Spectral SC";font-weight:600;font-size:.96rem;letter-spacing:.04em;color:var(--gold);margin:24px 0 12px;display:flex;align-items:center;gap:9px;text-transform:uppercase}
-.booster .bh:first-child{margin-top:0}
-.booster .bh svg{width:18px;height:18px}
-.booster .bh.nv{color:#a9c3d6}.booster .bh.go{color:#e3c281}
-.red{background:rgba(255,255,255,.07);border-left:3px solid var(--gold);padding:10px 13px;margin-bottom:7px;border-radius:0 6px 6px 0}
-.red .de{font-weight:600;font-size:1rem;color:#fff}
-.red .ru{font-size:.86rem;color:#d8c4bc;margin-top:1px;font-style:italic}
-.gram{background:var(--paper);color:var(--ink);padding:15px 16px;border-radius:6px}
-.gram p{font-size:.92rem;line-height:1.6;margin-bottom:6px}
-.gram .ex{font-size:.94rem;background:var(--navybg);padding:9px 12px;margin:7px 0;border-radius:5px;font-style:italic}
-.gram b{color:var(--navy2);font-style:normal}.gram .o{color:var(--wine2);font-weight:700}.gram u{color:var(--wine2);text-decoration:none;font-weight:700}
-.wb{display:grid;gap:7px;margin-top:4px}
-.wbi{background:var(--paper);color:var(--ink);padding:11px 14px;border-radius:6px;border:1px solid var(--line)}
-.wbi .root{font-weight:700;font-size:.98rem;color:var(--navy2)}
-.wbi .deriv{font-size:.87rem;color:var(--soft);margin-top:3px;line-height:1.55}
-.wbi .deriv b{color:var(--ink);font-weight:700}
-.pair{display:flex;align-items:center;gap:8px;padding:9px 0;border-bottom:1px solid rgba(255,255,255,.13);font-size:.94rem}
-.pair .l,.pair .r{font-weight:600;color:#fff}
-.pair .sym{font-weight:700;color:var(--gold);width:18px;text-align:center;flex:0 0 18px}
-.pair .pru{margin-left:auto;font-size:.8rem;color:#d8c4bc;text-align:right;font-style:italic}
-.chat{background:var(--paper);border:1px solid var(--line);border-radius:8px;overflow:hidden}
-.chat .top{background:var(--wine);color:#f3e6df;padding:15px;font-family:"Spectral SC";font-weight:600;letter-spacing:.04em;text-align:center;font-size:1rem}
-.chat .body{padding:15px}
-.msg{max-width:85%;margin-bottom:9px;padding:11px 15px;font-size:.94rem;line-height:1.5;border-radius:10px}
-.msg.l{background:var(--navybg);border-bottom-left-radius:3px}
-.msg.r{background:var(--wine);color:#fff;margin-left:auto;border-bottom-right-radius:3px}
-.msg b{font-weight:700;text-decoration:underline;text-underline-offset:2px}
-.msg .who{display:block;font-family:"Spectral SC";font-size:.68rem;letter-spacing:.05em;opacity:.75;font-weight:600;margin-bottom:2px}
-.read{background:var(--paper);border:1px solid var(--line);border-top:4px solid var(--gold);border-radius:8px;padding:20px 18px}
-.read h3{font-weight:700;font-size:1.45rem;margin-bottom:10px;color:var(--wine)}
-.read p{font-size:1.02rem;line-height:1.78}.read b{font-weight:700;color:var(--navy2)}
-.read .ru{margin-top:14px;padding-top:13px;border-top:1px dashed var(--line);font-size:.93rem;color:var(--soft);line-height:1.65}
-.read .ru b{color:var(--soft);font-weight:700}
-.tgl{margin-top:13px;background:var(--wine);color:#f3e6df;border:none;padding:11px 24px;border-radius:999px;font-family:"Spectral SC";font-weight:600;letter-spacing:.04em;cursor:pointer}
-.quiz{background:var(--paper);border:1px solid var(--line);border-radius:8px;padding:20px 18px}
-.qp{height:7px;background:var(--line);border-radius:999px;overflow:hidden;margin-bottom:16px}.qp i{display:block;height:100%;background:linear-gradient(90deg,var(--wine),var(--gold));width:0;transition:.4s}
-.qt{font-size:1.2rem;font-weight:700;margin-bottom:13px;line-height:1.35;color:var(--wine)}
-.opt{display:block;width:100%;text-align:left;background:var(--bg);border:1px solid var(--line);padding:12px 16px;margin-bottom:8px;border-radius:6px;font-family:inherit;font-size:.97rem;font-weight:600;color:var(--ink);cursor:pointer}
-.opt.ok{background:var(--navybg);border-color:var(--navy);color:var(--navy2)}
-.opt.no{background:var(--winebg);border-color:var(--wine);color:var(--wine2)}
-.exp{font-size:.87rem;color:var(--soft);margin-top:2px;padding:12px 14px;background:var(--goldbg);border-radius:6px;display:none;font-style:italic}.exp.show{display:block}
-.qf{display:flex;justify-content:space-between;align-items:center;margin-top:13px;gap:10px}.qs{font-weight:700;font-size:1rem;color:var(--wine2)}
-.qn{background:var(--wine);color:#f3e6df;border:none;padding:11px 26px;border-radius:999px;font-family:"Spectral SC";font-weight:600;letter-spacing:.04em;cursor:pointer}.qn:disabled{opacity:.3}
-.qr{text-align:center;padding:14px}.qr .big{font-size:3rem;font-weight:800;color:var(--wine)}
-footer{margin-top:48px;padding:20px 0;text-align:center;font-family:"Spectral SC";font-weight:600;letter-spacing:.05em;font-size:.86rem;color:var(--soft);border-top:1px solid var(--wine)}
-</style><style>[data-cut]{display:none!important}footer{display:none!important}img.fe{display:inline-block;width:1em;height:1em;vertical-align:-.12em}html,body{overflow-x:clip}h1,h2,h3{overflow-wrap:anywhere}h3.truncate{white-space:normal;overflow:visible;text-overflow:clip}@media (max-width:640px){.flex>.flex-1{min-width:0}}@media (max-width:480px){.w-max:has(>button){width:auto;max-width:100%;flex-wrap:wrap}.flex:has(>input):has(>button){flex-wrap:wrap}.flex:has(>input):has(>button)>input{min-width:0;max-width:100%}}@media (max-width:360px){body{-webkit-hyphens:auto;hyphens:auto;hyphenate-limit-chars:11 4 4}:is(nav,header) :is(button,a):not(:has(svg)){font-size:12px;padding-inline:8px}}:lang(de){-webkit-hyphens:auto;hyphens:auto;hyphenate-limit-chars:12 4 4}@media (max-width:640px){:is(nav,header):is(.sticky,.fixed) :is(.text-xl,.text-lg,.text-2xl).font-bold{font-size:1rem;line-height:1.2;white-space:nowrap}:is(nav,header):is(.sticky,.fixed) .tracking-widest{display:none}}@media (max-width:640px){nav{flex-wrap:wrap;overflow-x:visible!important}}@media (max-width:360px){:has(>.pru){flex-wrap:wrap}.pru{min-width:0;overflow-wrap:break-word;hyphens:auto}}</style>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light">
+<meta name="lesson:topic" content="l-212">
+<meta name="lesson:version" content="1">
+<meta name="lesson:lesson" content="1">
+<title>Studium &amp; Universität · Stellas B2</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="../kit/v1/kit.css">
+<link rel="stylesheet" href="../kit/v1/lexicon.css">
+<link rel="stylesheet" href="../kit/v1/lexicon-fonts.css">
+<link rel="stylesheet" href="media/design.css">
 </head>
-<body>
-<svg width="0" height="0" style="position:absolute"><defs>
-<symbol id="ic-uni" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"><path d="M3 9l9-5 9 5-9 4-9-4ZM6 11v6M10 11v6M14 11v6M18 11v6M4 19h16"/></g></symbol>
-<symbol id="ic-cap" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"><path d="M12 4l10 5-10 5L2 9l10-5ZM6 11v5c0 1.5 2.7 3 6 3s6-1.5 6-3v-5M22 9v5"/></g></symbol>
-<symbol id="ic-book" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"><path d="M4 5a2 2 0 0 1 2-2h6v16H6a2 2 0 0 0-2 2V5ZM20 5a2 2 0 0 0-2-2h-6v16h6a2 2 0 0 1 2 2V5Z"/></g></symbol>
-<symbol id="ic-lecture" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"><rect x="3" y="4" width="18" height="11" rx="1"/><path d="M8 19h8M10 15v4M14 15v4M7 8l3 2-3 2"/></g></symbol>
-<symbol id="ic-prof" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"><circle cx="9" cy="7" r="3"/><path d="M3 20a6 6 0 0 1 12 0M16 6h5M16 9h5M16 12h3"/></g></symbol>
-<symbol id="ic-pen" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M15 4l5 5L8 21l-5 1 1-5L15 4ZM13 6l5 5"/></g></symbol>
-<symbol id="ic-thesis" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"><path d="M6 3h9l3 3v15H6V3ZM15 3v3h3M9 11h6M9 15h6M9 7h3"/></g></symbol>
-<symbol id="ic-research" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="10" cy="10" r="6"/><path d="M14.5 14.5L20 20"/></g></symbol>
-<symbol id="ic-lib" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"><path d="M4 4h4v16H4V4ZM10 4h4v16h-4V4ZM16 5l4 1-3 14-4-1"/></g></symbol>
-<symbol id="ic-cred" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></g></symbol>
-<symbol id="ic-cert" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"><rect x="4" y="3" width="16" height="13" rx="1"/><path d="M8 7h8M8 10h5"/><circle cx="12" cy="18" r="3"/><path d="M10 20l-1 3 3-1.5L15 23l-1-3"/></g></symbol>
-<symbol id="ic-globe" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 3 2.5 15 0 18M12 3c-2.5 3-2.5 15 0 18"/></g></symbol>
-<symbol id="ic-coins" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"><ellipse cx="12" cy="7" rx="7" ry="3"/><path d="M5 7v5c0 1.7 3 3 7 3s7-1.3 7-3V7M5 12v5c0 1.7 3 3 7 3s7-1.3 7-3v-5"/></g></symbol>
-<symbol id="ic-dorm" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"><path d="M4 10l8-6 8 6v10H4V10ZM9 20v-5h6v5M8 11h.01M16 11h.01"/></g></symbol>
-<symbol id="ic-group" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"><circle cx="12" cy="8" r="3"/><path d="M6 19a6 6 0 0 1 12 0"/><circle cx="5" cy="9" r="1.5"/><circle cx="19" cy="9" r="1.5"/></g></symbol>
-<symbol id="ic-clock" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></g></symbol>
-<symbol id="ic-bulb" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18h6M10 21h4M12 3a6 6 0 0 1 4 10.5c-.7.7-1 1.3-1 2.5H9c0-1.2-.3-1.8-1-2.5A6 6 0 0 1 12 3Z"/></g></symbol>
-<symbol id="ic-apply" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"><path d="M6 3h8l4 4v14H6V3ZM14 3v4h4M9 13l2 2 4-4"/></g></symbol>
-<symbol id="ic-talk" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"><path d="M4 5h16v11H8l-4 4V5Z"/><path d="M8 9h8M8 12h5"/></g></symbol>
-<symbol id="ic-stack" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"><path d="M12 3l9 5-9 5-9-5 9-5ZM3 13l9 5 9-5M3 17l9 5 9-5"/></g></symbol>
-<symbol id="ic-doc" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"><path d="M6 3h8l4 4v14H6V3ZM14 3v4h4"/></g></symbol>
-<symbol id="ic-swap" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M4 8h13l-3-3M20 16H7l3 3"/></g></symbol>
-</defs></svg>
-
-<div class="wrap">
-<nav><a href="#w">Wortschatz</a><a href="#s">Wendungen</a><a href="#c">Dialog</a><a href="#t">Lesetext</a><a href="#b">Prüfung</a><a href="#q">Quiz</a></nav>
-<header>
-<span class="kick"><svg width="13" height="13"><use href="#ic-uni"/></svg>Wortschatz · Thema 12</span>
-<h1><span class="a">Studium</span> &amp;<br><span class="b">Universität</span></h1>
-<div class="sub">Учёба в вузе – поступление, лекции, экзамены, диплом</div>
-<div class="tags"><span class="tag on">B1</span><span class="tag on">B2</span><span class="tag on">C1</span><span class="tag">45 Wörter</span><span class="tag">22 Wendungen</span><span class="tag t">+ Prüfung</span></div>
+<body class="lx" data-city="hamburg" data-type="lexik" data-design="l-212">
+<!-- Собрано pnpm build l-212. Руками не править: содержание в lessons/l-212/lesson.json, оформление в media/. -->
+<header class="lx-app">
+  <span class="lx-app__logo"><span class="lx-app__ico"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="m5 8 6 6" /> <path d="m4 14 6-6 2-3" /> <path d="M2 5h12" /> <path d="M7 2h1" /> <path d="m22 22-5-10-5 10" /> <path d="M14 18h6" /> </svg></span></span>
+  <div class="lx-app__t"><b>Stellas · B2</b><small lang="de">Studium &amp; Universität</small></div>
+  
+  <div class="lx-app__prog" title="Пройдено разделов урока"><svg class="lx-ring lx-app__ring" viewBox="0 0 36 36" aria-hidden="true"><circle class="lx-ring__bg" cx="18" cy="18" r="15.9155"/><circle class="lx-ring__fg" cx="18" cy="18" r="15.9155" pathLength="100" stroke-dasharray="0 100"/><text x="18" y="21" text-anchor="middle">0%</text></svg></div>
 </header>
-<div class="rule"></div>
-<p class="intro">Высшее образование – тема для рассказа о планах и для дискуссии (Bologna, плата за обучение, теория vs. практика). <b>45 слов + 22 выражения</b>, диалог, текст с переводом и расширенный <b>Prüfungs-Booster</b>: Redemittel, словообразование, коллокации, пары и грамматика (Futur I и придаточные цели).</p>
-<div class="leg"><span><i class="sw" style="background:var(--der)"></i><span class="art der">der</span></span><span><i class="sw" style="background:var(--die)"></i><span class="art die">die</span></span><span><i class="sw" style="background:var(--das)"></i><span class="art das">das</span></span></div>
+<main>
+  <section data-section="intro" data-words="45" class="lx-hero">
+      <div class="lx-scene" aria-hidden="true" data-ui><div class="su-uni" style="--dx:39.134%;--dy:46.994%;--dw:21.732%;--cx:50%;--cy:35.247%">
+  <img src="media/uni.webp" width="900" height="902" alt="" decoding="async" fetchpriority="high">
+  <img class="su-shut" src="media/tuer.webp" width="196" height="310" alt="" decoding="async">
+  <svg class="su-spines" viewBox="0 0 1178 1181" focusable="false"><text x="589" y="1029" text-anchor="middle">Geschichte des Geldes</text><text x="589" y="1163" text-anchor="middle" class="w">Vorlesungsverzeichnis</text></svg>
+  <svg class="su-clock" viewBox="0 0 100 100" focusable="false"><path class="su-q" d="M50 26a24 24 0 1 1 0 48 24 24 0 0 1 0-48" pathLength="100" fill="none" stroke="#F2B632" stroke-width="48" stroke-dasharray="100" stroke-dashoffset="100"/><path class="su-h" d="M50 54V27" stroke="#101A2E" stroke-width="7.500" stroke-linecap="round"/><path class="su-m" d="M50 56V11" stroke="#1F5FD6" stroke-width="5" stroke-linecap="round"/><circle cx="50" cy="50" r="5.500" fill="#101A2E"/></svg>
+</div></div>
+      <h1 lang="de">Studium &amp; Universität</h1>
+      <p class="lx-hero__tr">Учёба и университет</p>
+      <p class="lx-tag">B2 · <span lang="de">Hamburg</span> · лексика</p>
+      
+      <p class="lx-hero__intro">Я пришла на лекцию ровно к десяти, а зал был пуст. Потом сто человек постучали по партам, и я испугалась ещё раз. Собираем слова про лекции, экзамены и бумаги. И разбираемся, кто здесь что делает: доклад держат, экзамен пишут, срок соблюдают.</p>
+      <ul class="lx-stats" data-ui>
+        <li><b>26</b><span>слов и фраз</span></li><li><b>3</b><span>диалога</span></li><li><b>30</b><span>заданий</span></li><li><b>18</b><span>минут</span></li>
+      </ul>
+      <p class="lx-gbar" data-ui aria-label="Группы слов"><span class="lx-gbar__s" data-g="0" style="--w:7" title="Залы и люди: 7"></span><span class="lx-gbar__s" data-g="1" style="--w:10" title="Учёба и экзамены: 10"></span><span class="lx-gbar__s" data-g="2" style="--w:9" title="Бумаги и сроки: 9"></span></p>
+  </section>
 
-<section id="w"><div class="sh"><span class="n">1</span><h2>Wortschatz</h2><span class="ln"></span></div><p class="ssub">45 слов по уровням B1 → C1</p><div id="vocab"></div></section>
-<section id="s"><div class="sh"><span class="n">2</span><h2>Sätze &amp; Wendungen</h2><span class="ln"></span></div><p class="ssub">22 выражения об учёбе в вузе</p><div id="phr"></div></section>
+  <nav class="lx-tabs" data-scrollbar role="tablist" aria-label="Разделы урока">
+    <button type="button" class="lx-tab" role="tab" id="t-woerter" aria-controls="p-woerter" aria-selected="true" tabindex="0" data-tab="woerter"><span class="lx-tab__ico"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M12 5v16" /> <path d="M20.001 19A2 2 0 0022 17V5a2 2 0 00-1.999-2L16 3.002A5 5 0 0012 5a5 5 0 00-4-2H4a2 2 0 00-2 2v12a2 2 0 001.999 2H8a5 5 0 014 2 5 5 0 014-2z" /> </svg></span><b lang="de">Wörter</b><small>слова</small><span class="lx-tab__ok" aria-hidden="true"></span></button>
+    <button type="button" class="lx-tab" role="tab" id="t-geschichte" aria-controls="p-geschichte" aria-selected="false" tabindex="-1" data-tab="geschichte"><span class="lx-tab__ico"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M15 12h-5" /> <path d="M15 8h-5" /> <path d="M19 17V5a2 2 0 0 0-2-2H4" /> <path d="M8 21h12a2 2 0 0 0 2-2v-1a1 1 0 0 0-1-1H11a1 1 0 0 0-1 1v1a2 2 0 1 1-4 0V5a2 2 0 1 0-4 0v2a1 1 0 0 0 1 1h3" /> </svg></span><b lang="de">Geschichte</b><small>история</small><span class="lx-tab__ok" aria-hidden="true"></span></button>
+    <button type="button" class="lx-tab" role="tab" id="t-dialoge" aria-controls="p-dialoge" aria-selected="false" tabindex="-1" data-tab="dialoge"><span class="lx-tab__ico"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M16 10a2 2 0 0 1-2 2H6.828a2 2 0 0 0-1.414.586l-2.202 2.202A.71.71 0 0 1 2 14.286V4a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z" /> <path d="M20 9a2 2 0 0 1 2 2v10.286a.71.71 0 0 1-1.212.502l-2.202-2.202A2 2 0 0 0 17.172 19H10a2 2 0 0 1-2-2v-1" /> </svg></span><b lang="de">Dialoge</b><small>диалоги</small><span class="lx-tab__ok" aria-hidden="true"></span></button>
+    <button type="button" class="lx-tab" role="tab" id="t-uebung" aria-controls="p-uebung" aria-selected="false" tabindex="-1" data-tab="uebung"><span class="lx-tab__ico"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M17.596 12.768a2 2 0 1 0 2.829-2.829l-1.768-1.767a2 2 0 0 0 2.828-2.829l-2.828-2.828a2 2 0 0 0-2.829 2.828l-1.767-1.768a2 2 0 1 0-2.829 2.829z" /> <path d="m2.5 21.5 1.4-1.4" /> <path d="m20.1 3.9 1.4-1.4" /> <path d="M5.343 21.485a2 2 0 1 0 2.829-2.828l1.767 1.768a2 2 0 1 0 2.829-2.829l-6.364-6.364a2 2 0 1 0-2.829 2.829l1.768 1.767a2 2 0 0 0-2.828 2.829z" /> <path d="m9.6 14.4 4.8-4.8" /> </svg></span><b lang="de">Übung</b><small>практика</small><span class="lx-tab__ok" aria-hidden="true"></span></button>
+    <button type="button" class="lx-tab" role="tab" id="t-quest" aria-controls="p-quest" aria-selected="false" tabindex="-1" data-tab="quest"><span class="lx-tab__ico"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <line x1="6" x2="10" y1="11" y2="11" /> <line x1="8" x2="8" y1="9" y2="13" /> <line x1="15" x2="15.01" y1="12" y2="12" /> <line x1="18" x2="18.01" y1="10" y2="10" /> <path d="M17.32 5H6.68a4 4 0 0 0-3.978 3.59c-.006.052-.01.101-.017.152C2.604 9.416 2 14.456 2 16a3 3 0 0 0 3 3c1 0 1.5-.5 2-1l1.414-1.414A2 2 0 0 1 9.828 16h4.344a2 2 0 0 1 1.414.586L17 18c.5.5 1 1 2 1a3 3 0 0 0 3-3c0-1.545-.604-6.584-.685-7.258-.007-.05-.011-.1-.017-.151A4 4 0 0 0 17.32 5z" /> </svg></span><b lang="de">Quest</b><small>квест</small><span class="lx-tab__ok" aria-hidden="true"></span></button>
+    <button type="button" class="lx-tab" role="tab" id="t-test" aria-controls="p-test" aria-selected="false" tabindex="-1" data-tab="test"><span class="lx-tab__ico"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M21.801 10A10 10 0 1 1 17 3.335" /> <path d="m9 11 3 3L22 4" /> </svg></span><b lang="de">Test</b><small>тест</small><span class="lx-tab__ok" aria-hidden="true"></span></button>
+    <button type="button" class="lx-tab" role="tab" id="t-merkzettel" aria-controls="p-merkzettel" aria-selected="false" tabindex="-1" data-tab="merkzettel"><span class="lx-tab__ico"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M13.4 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-7.4" /> <path d="M2 6h4" /> <path d="M2 10h4" /> <path d="M2 14h4" /> <path d="M2 18h4" /> <path d="M21.378 5.626a1 1 0 1 0-3.004-3.004l-5.01 5.012a2 2 0 0 0-.506.854l-.837 2.87a.5.5 0 0 0 .62.62l2.87-.837a2 2 0 0 0 .854-.506z" /> </svg></span><b lang="de">Merkzettel</b><small>итог</small><span class="lx-tab__ok" aria-hidden="true"></span></button>
+    <span class="lx-tabs__line" aria-hidden="true"></span>
+  </nav>
 
-<section id="c"><div class="sh"><span class="n">3</span><h2>Chat-Dialog</h2><span class="ln"></span></div><p class="ssub">Сара и Йонас о выборе специальности</p>
-<div class="chat"><div class="top">Sarah &amp; Jonas · Studienwahl</div><div class="body">
-<div class="msg l"><span class="who">Sarah</span>Ich habe mich endlich an der Uni <b>eingeschrieben</b>! Ich werde <b>Psychologie</b> studieren.</div>
-<div class="msg r"><span class="who">Jonas</span>Glückwunsch! Der <b>Numerus clausus</b> war doch hoch – du musst einen super <b>Notendurchschnitt</b> haben.</div>
-<div class="msg l"><span class="who">Sarah</span>Knapp gereicht. Jetzt freue ich mich auf die ersten <b>Vorlesungen</b> und <b>Seminare</b>. Und du?</div>
-<div class="msg r"><span class="who">Jonas</span>Ich mache erst ein <b>Praktikum</b>, um <b>Praxiserfahrung</b> zu sammeln, bevor ich mich <b>bewerbe</b>.</div>
-<div class="msg l"><span class="who">Sarah</span>Klug. Theorie allein reicht nicht. Wie finanzierst du das <b>Studium</b> – über <b>BAföG</b>?</div>
-<div class="msg r"><span class="who">Jonas</span>Teils BAföG, teils ein <b>Nebenjob</b>. Ein <b>Stipendium</b> wäre natürlich ein Traum.</div>
-<div class="msg l"><span class="who">Sarah</span>Bewirb dich ruhig! Hauptsache, du schaffst am Ende deinen <b>Bachelor</b> in der <b>Regelstudienzeit</b>.</div>
-<div class="msg r"><span class="who">Jonas</span>Das ist das Ziel. Danach vielleicht ein <b>Master</b> – mal sehen, wohin es mich führt 🎓</div>
-</div></div></section>
+  <section data-section="woerter" data-words="500" id="p-woerter" class="lx-panel" role="tabpanel" aria-labelledby="t-woerter">
+      <div class="lx-ph">
+        <h2>Словарь</h2>
+        <p class="lx-kicker"><span class="lx-kicker__ico"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M12 5v16" /> <path d="M20.001 19A2 2 0 0022 17V5a2 2 0 00-1.999-2L16 3.002A5 5 0 0012 5a5 5 0 00-4-2H4a2 2 0 00-2 2v12a2 2 0 001.999 2H8a5 5 0 014 2 5 5 0 014-2z" /> </svg></span><span lang="de">Wörter</span></p>
+        <p class="lx-hint">Нажми на карточку: она перевернётся и покажет произношение, формы и примеры.</p>
+        <div class="lx-tools" data-ui><button type="button" class="lx-chip" data-filter="all" aria-pressed="true">Все слова</button><button type="button" class="lx-chip" data-filter="0" aria-pressed="false">Залы и люди</button><button type="button" class="lx-chip" data-filter="1" aria-pressed="false">Учёба и экзамены</button><button type="button" class="lx-chip" data-filter="2" aria-pressed="false">Бумаги и сроки</button><input type="search" class="lx-search" placeholder="Поиск слова или перевода" aria-label="Поиск слова или перевода" autocomplete="off" spellcheck="false"></div>
+        <div class="lx-learn" data-ui><svg class="lx-ring lx-learn__ring" viewBox="0 0 36 36" aria-hidden="true"><circle class="lx-ring__bg" cx="18" cy="18" r="15.9155"/><circle class="lx-ring__fg" cx="18" cy="18" r="15.9155" pathLength="100" stroke-dasharray="0 100"/><text x="18" y="21" text-anchor="middle">0</text></svg><p>Выучено <b data-known>0</b> из <b>26</b></p><label class="lx-switch"><input type="checkbox" data-hide-ru> Скрыть перевод</label></div>
+      </div>
+      <p class="lx-empty" data-ui hidden>Ничего не нашлось</p>
+      <h3 class="lx-group" data-g="0"><span class="lx-group__ico"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M10 18v-7" /> <path d="M11.119 2.205a2 2 0 0 1 1.762 0l7.84 3.846A.5.5 0 0 1 20.5 7h-17a.5.5 0 0 1-.22-.949z" /> <path d="M14 18v-7" /> <path d="M18 18v-7" /> <path d="M3 22h18" /> <path d="M6 18v-7" /> </svg></span><span>Залы и люди</span></h3>
+      <div class="lx-cards" data-g="0">
+        <article class="lx-card" data-word="die Vorlesung" data-g="0" tabindex="0">
+          <div class="lx-card__face">
+            <div class="lx-card__top"><span class="lx-ico"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M2 3h20" /> <path d="M21 3v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V3" /> <path d="m7 21 5-5 5 5" /> </svg></span><div class="lx-card__w"><b class="lx-card__tr" lang="de"><i class="lx-art lx-art--die">die</i> Vorlesung</b><span class="lx-card__ru">лекция</span></div><button type="button" class="lx-say" data-say="die Vorlesung" aria-label="Послушать: die Vorlesung" data-ui><span class="lx-say__ico"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M11 4.702a.705.705 0 0 0-1.203-.498L6.413 7.587A1.4 1.4 0 0 1 5.416 8H3a1 1 0 0 0-1 1v6a1 1 0 0 0 1 1h2.416a1.4 1.4 0 0 1 .997.413l3.383 3.384A.705.705 0 0 0 11 19.298z" /> <path d="M16 9a5 5 0 0 1 0 6" /> <path d="M19.364 18.364a9 9 0 0 0 0-12.728" /> </svg></span></button></div>
+            <p class="lx-card__sub" data-ui><span>мн. ч.</span> <b lang="de">die Vorlesungen</b></p>
+            <p class="lx-card__tags" data-ui><span class="lx-card__pos">сущ.</span></p>
+          </div>
+          <div class="lx-card__back">
+            
+            <dl class="lx-card__forms" data-ui><div><dt>сочетание</dt><dd lang="de">eine Vorlesung besuchen</dd></div></dl>
+            <div class="lx-ex"><p class="lx-ex__tr" lang="de"><a-say>In der ersten Vorlesung habe ich vor allem die Bänke bewundert.</a-say></p><p class="lx-ex__ru">На первой лекции я в основном любовалась скамьями.</p></div>
+            <div class="lx-ex"><p class="lx-ex__tr" lang="de"><a-say>Die Vorlesung über Geldgeschichte ist auch für Gäste offen.</a-say></p><p class="lx-ex__ru">Лекция по истории денег открыта и для гостей.</p></div>
+            <p class="lx-card__note">От vorlesen, читать вслух. Но Lektion это глава учебника, а не лекция.</p>
+          </div>
+          <div class="lx-card__acts" data-ui><button type="button" class="lx-card__flip" aria-expanded="false">Примеры</button><button type="button" class="lx-card__know" aria-pressed="false">Знаю</button></div>
+        </article>
+        <article class="lx-card" data-word="der Hörsaal" data-g="0" tabindex="0">
+          <div class="lx-card__face">
+            <div class="lx-card__top"><span class="lx-ico"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M19 9V6a2 2 0 0 0-2-2H7a2 2 0 0 0-2 2v3" /> <path d="M3 16a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-5a2 2 0 0 0-4 0v1.5a.5.5 0 0 1-.5.5h-9a.5.5 0 0 1-.5-.5V11a2 2 0 0 0-4 0z" /> <path d="M5 18v2" /> <path d="M19 18v2" /> </svg></span><div class="lx-card__w"><b class="lx-card__tr" lang="de"><i class="lx-art lx-art--der">der</i> Hörsaal</b><span class="lx-card__ru">лекционный зал</span></div><button type="button" class="lx-say" data-say="der Hörsaal" aria-label="Послушать: der Hörsaal" data-ui><span class="lx-say__ico"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M11 4.702a.705.705 0 0 0-1.203-.498L6.413 7.587A1.4 1.4 0 0 1 5.416 8H3a1 1 0 0 0-1 1v6a1 1 0 0 0 1 1h2.416a1.4 1.4 0 0 1 .997.413l3.383 3.384A.705.705 0 0 0 11 19.298z" /> <path d="M16 9a5 5 0 0 1 0 6" /> <path d="M19.364 18.364a9 9 0 0 0 0-12.728" /> </svg></span></button></div>
+            <p class="lx-card__sub" data-ui><span>мн. ч.</span> <b lang="de">die Hörsäle</b></p>
+            <p class="lx-card__tags" data-ui><span class="lx-card__pos">сущ.</span></p>
+          </div>
+          <div class="lx-card__back">
+            
+            <dl class="lx-card__forms" data-ui><div><dt>сочетание</dt><dd lang="de">im Hörsaal sitzen</dd></div></dl>
+            <div class="lx-ex"><p class="lx-ex__tr" lang="de"><a-say>Der Hörsaal war um Punkt zehn Uhr völlig leer.</a-say></p><p class="lx-ex__ru">Ровно в десять лекционный зал был совершенно пуст.</p></div>
+            <div class="lx-ex"><p class="lx-ex__tr" lang="de"><a-say>Hinten im Hörsaal hört man die Fragen schlecht.</a-say></p><p class="lx-ex__ru">В конце зала плохо слышно вопросы.</p></div>
+            
+          </div>
+          <div class="lx-card__acts" data-ui><button type="button" class="lx-card__flip" aria-expanded="false">Примеры</button><button type="button" class="lx-card__know" aria-pressed="false">Знаю</button></div>
+        </article>
+        <article class="lx-card" data-word="der Dozent" data-g="0" tabindex="0">
+          <div class="lx-card__face">
+            <div class="lx-card__top"><span class="lx-ico"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M2 21a8 8 0 0 1 10.821-7.487" /> <path d="M21.378 16.626a1 1 0 0 0-3.004-3.004l-4.01 4.012a2 2 0 0 0-.506.854l-.837 2.87a.5.5 0 0 0 .62.62l2.87-.837a2 2 0 0 0 .854-.506z" /> <circle cx="10" cy="8" r="5" /> </svg></span><div class="lx-card__w"><b class="lx-card__tr" lang="de"><i class="lx-art lx-art--der">der</i> Dozent</b><span class="lx-card__ru">преподаватель вуза</span></div><button type="button" class="lx-say" data-say="der Dozent" aria-label="Послушать: der Dozent" data-ui><span class="lx-say__ico"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M11 4.702a.705.705 0 0 0-1.203-.498L6.413 7.587A1.4 1.4 0 0 1 5.416 8H3a1 1 0 0 0-1 1v6a1 1 0 0 0 1 1h2.416a1.4 1.4 0 0 1 .997.413l3.383 3.384A.705.705 0 0 0 11 19.298z" /> <path d="M16 9a5 5 0 0 1 0 6" /> <path d="M19.364 18.364a9 9 0 0 0 0-12.728" /> </svg></span></button></div>
+            <p class="lx-card__sub" data-ui><span>мн. ч.</span> <b lang="de">die Dozenten</b></p>
+            <p class="lx-card__tags" data-ui><span class="lx-card__pos">сущ.</span></p>
+          </div>
+          <div class="lx-card__back">
+            
+            <dl class="lx-card__forms" data-ui><div><dt>сочетание</dt><dd lang="de">den Dozenten nach etw. (Dat.) fragen</dd></div></dl>
+            <div class="lx-ex"><p class="lx-ex__tr" lang="de"><a-say>Fragen Sie am besten den Dozenten direkt nach der Vorlesung.</a-say></p><p class="lx-ex__ru">Лучше всего спросите преподавателя сразу после лекции.</p></div>
+            <div class="lx-ex"><p class="lx-ex__tr" lang="de"><a-say>Unsere Dozentin schreibt alles an die Tafel, wirklich alles.</a-say></p><p class="lx-ex__ru">Наша преподавательница пишет на доске всё, правда всё.</p></div>
+            <p class="lx-card__note">Во всех падежах, кроме Nominativ, прибавь -en: den Dozenten, dem Dozenten.</p>
+          </div>
+          <div class="lx-card__acts" data-ui><button type="button" class="lx-card__flip" aria-expanded="false">Примеры</button><button type="button" class="lx-card__know" aria-pressed="false">Знаю</button></div>
+        </article>
+        <article class="lx-card" data-word="das Fach" data-g="0" tabindex="0">
+          <div class="lx-card__face">
+            <div class="lx-card__top"><span class="lx-ico"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M8.3 10a.7.7 0 0 1-.626-1.079L11.4 3a.7.7 0 0 1 1.198-.043L16.3 8.9a.7.7 0 0 1-.572 1.1Z" /> <rect x="3" y="14" width="7" height="7" rx="1" /> <circle cx="17.5" cy="17.5" r="3.5" /> </svg></span><div class="lx-card__w"><b class="lx-card__tr" lang="de"><i class="lx-art lx-art--das">das</i> Fach</b><span class="lx-card__ru">учебный предмет</span></div><button type="button" class="lx-say" data-say="das Fach" aria-label="Послушать: das Fach" data-ui><span class="lx-say__ico"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M11 4.702a.705.705 0 0 0-1.203-.498L6.413 7.587A1.4 1.4 0 0 1 5.416 8H3a1 1 0 0 0-1 1v6a1 1 0 0 0 1 1h2.416a1.4 1.4 0 0 1 .997.413l3.383 3.384A.705.705 0 0 0 11 19.298z" /> <path d="M16 9a5 5 0 0 1 0 6" /> <path d="M19.364 18.364a9 9 0 0 0 0-12.728" /> </svg></span></button></div>
+            <p class="lx-card__sub" data-ui><span>мн. ч.</span> <b lang="de">die Fächer</b></p>
+            <p class="lx-card__tags" data-ui><span class="lx-card__pos">сущ.</span></p>
+          </div>
+          <div class="lx-card__back">
+            
+            <dl class="lx-card__forms" data-ui><div><dt>сочетание</dt><dd lang="de">ein Fach studieren</dd></div></dl>
+            <div class="lx-ex"><p class="lx-ex__tr" lang="de"><a-say>In welchem Fach schreibst du deine Abschlussarbeit?</a-say></p><p class="lx-ex__ru">По какому предмету ты пишешь дипломную?</p></div>
+            <div class="lx-ex"><p class="lx-ex__tr" lang="de"><a-say>Physik war Frau Petersens Lieblingsfach, und das merkt man.</a-say></p><p class="lx-ex__ru">Физика была любимым предметом фрау Петерсен, и это заметно.</p></div>
+            
+          </div>
+          <div class="lx-card__acts" data-ui><button type="button" class="lx-card__flip" aria-expanded="false">Примеры</button><button type="button" class="lx-card__know" aria-pressed="false">Знаю</button></div>
+        </article>
+        <article class="lx-card" data-word="der Studiengang" data-g="0" tabindex="0">
+          <div class="lx-card__face">
+            <div class="lx-card__top"><span class="lx-ico"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M12 13v8" /> <path d="M12 3v3" /> <path d="M2.354 10.354a1.207 1.207 0 0 1 0-1.708l2.06-2.06A2 2 0 0 1 5.828 6h12.344a2 2 0 0 1 1.414.586l2.06 2.06a1.207 1.207 0 0 1 0 1.708l-2.06 2.06a2 2 0 0 1-1.414.586H5.828a2 2 0 0 1-1.414-.586z" /> </svg></span><div class="lx-card__w"><b class="lx-card__tr" lang="de"><i class="lx-art lx-art--der">der</i> Studiengang</b><span class="lx-card__ru">учебная программа</span></div><button type="button" class="lx-say" data-say="der Studiengang" aria-label="Послушать: der Studiengang" data-ui><span class="lx-say__ico"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M11 4.702a.705.705 0 0 0-1.203-.498L6.413 7.587A1.4 1.4 0 0 1 5.416 8H3a1 1 0 0 0-1 1v6a1 1 0 0 0 1 1h2.416a1.4 1.4 0 0 1 .997.413l3.383 3.384A.705.705 0 0 0 11 19.298z" /> <path d="M16 9a5 5 0 0 1 0 6" /> <path d="M19.364 18.364a9 9 0 0 0 0-12.728" /> </svg></span></button></div>
+            <p class="lx-card__sub" data-ui><span>мн. ч.</span> <b lang="de">die Studiengänge</b></p>
+            <p class="lx-card__tags" data-ui><span class="lx-card__pos">сущ.</span></p>
+          </div>
+          <div class="lx-card__back">
+            
+            <dl class="lx-card__forms" data-ui><div><dt>сочетание</dt><dd lang="de">den Studiengang wechseln</dd></div></dl>
+            <div class="lx-ex"><p class="lx-ex__tr" lang="de"><a-say>Der Studiengang dauert sechs Semester und endet mit dem Bachelor.</a-say></p><p class="lx-ex__ru">Программа длится шесть семестров и заканчивается бакалавриатом.</p></div>
+            <div class="lx-ex"><p class="lx-ex__tr" lang="de"><a-say>Dilan hat den Studiengang einmal gewechselt und es nie bereut.</a-say></p><p class="lx-ex__ru">Дилан один раз сменила направление и ни разу не пожалела.</p></div>
+            
+          </div>
+          <div class="lx-card__acts" data-ui><button type="button" class="lx-card__flip" aria-expanded="false">Примеры</button><button type="button" class="lx-card__know" aria-pressed="false">Знаю</button></div>
+        </article>
+        <article class="lx-card" data-word="die Mensa" data-g="0" tabindex="0">
+          <div class="lx-card__face">
+            <div class="lx-card__top"><span class="lx-ico"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M3 2v7c0 1.1.9 2 2 2h4a2 2 0 0 0 2-2V2" /> <path d="M7 2v20" /> <path d="M21 15V2a5 5 0 0 0-5 5v6c0 1.1.9 2 2 2h3Zm0 0v7" /> </svg></span><div class="lx-card__w"><b class="lx-card__tr" lang="de"><i class="lx-art lx-art--die">die</i> Mensa</b><span class="lx-card__ru">студенческая столовая</span></div><button type="button" class="lx-say" data-say="die Mensa" aria-label="Послушать: die Mensa" data-ui><span class="lx-say__ico"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M11 4.702a.705.705 0 0 0-1.203-.498L6.413 7.587A1.4 1.4 0 0 1 5.416 8H3a1 1 0 0 0-1 1v6a1 1 0 0 0 1 1h2.416a1.4 1.4 0 0 1 .997.413l3.383 3.384A.705.705 0 0 0 11 19.298z" /> <path d="M16 9a5 5 0 0 1 0 6" /> <path d="M19.364 18.364a9 9 0 0 0 0-12.728" /> </svg></span></button></div>
+            <p class="lx-card__sub" data-ui><span>мн. ч.</span> <b lang="de">die Mensen</b></p>
+            <p class="lx-card__tags" data-ui><span class="lx-card__pos">сущ.</span></p>
+          </div>
+          <div class="lx-card__back">
+            
+            <dl class="lx-card__forms" data-ui><div><dt>сочетание</dt><dd lang="de">in der Mensa essen</dd></div></dl>
+            <div class="lx-ex"><p class="lx-ex__tr" lang="de"><a-say>In der Mensa ist die Schlange um halb zwölf am kürzesten.</a-say></p><p class="lx-ex__ru">В столовой в половине двенадцатого самая короткая очередь.</p></div>
+            <div class="lx-ex"><p class="lx-ex__tr" lang="de"><a-say>Wir treffen uns nach dem Seminar vor der Mensa.</a-say></p><p class="lx-ex__ru">Встречаемся после семинара у столовой.</p></div>
+            
+          </div>
+          <div class="lx-card__acts" data-ui><button type="button" class="lx-card__flip" aria-expanded="false">Примеры</button><button type="button" class="lx-card__know" aria-pressed="false">Знаю</button></div>
+        </article>
+        <article class="lx-card" data-passive data-word="die Fakultät" data-g="0" tabindex="0">
+          <div class="lx-card__face">
+            <div class="lx-card__top"><span class="lx-ico"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M10 12h4" /> <path d="M10 8h4" /> <path d="M14 21v-3a2 2 0 0 0-4 0v3" /> <path d="M6 10H4a2 2 0 0 0-2 2v7a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V9a2 2 0 0 0-2-2h-2" /> <path d="M6 21V5a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v16" /> </svg></span><div class="lx-card__w"><b class="lx-card__tr" lang="de"><i class="lx-art lx-art--die">die</i> Fakultät</b><span class="lx-card__ru">факультет</span></div><button type="button" class="lx-say" data-say="die Fakultät" aria-label="Послушать: die Fakultät" data-ui><span class="lx-say__ico"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M11 4.702a.705.705 0 0 0-1.203-.498L6.413 7.587A1.4 1.4 0 0 1 5.416 8H3a1 1 0 0 0-1 1v6a1 1 0 0 0 1 1h2.416a1.4 1.4 0 0 1 .997.413l3.383 3.384A.705.705 0 0 0 11 19.298z" /> <path d="M16 9a5 5 0 0 1 0 6" /> <path d="M19.364 18.364a9 9 0 0 0 0-12.728" /> </svg></span></button></div>
+            <p class="lx-card__sub" data-ui><span>мн. ч.</span> <b lang="de">die Fakultäten</b></p>
+            <p class="lx-card__tags" data-ui><span class="lx-card__pos">сущ.</span><span class="lx-card__pos lx-card__pos--passive">только узнавать</span></p>
+          </div>
+          <div class="lx-card__back">
+            
+            <dl class="lx-card__forms" data-ui><div><dt>сочетание</dt><dd lang="de">an der Fakultät für Informatik</dd></div></dl>
+            <div class="lx-ex"><p class="lx-ex__tr" lang="de"><a-say>Die Fakultät für Informatik liegt am anderen Ende der Stadt.</a-say></p><p class="lx-ex__ru">Факультет информатики находится на другом конце города.</p></div>
+            <div class="lx-ex"><p class="lx-ex__tr" lang="de"><a-say>Jede Fakultät hat ihre eigenen Regeln für Prüfungen.</a-say></p><p class="lx-ex__ru">У каждого факультета свои правила экзаменов.</p></div>
+            
+          </div>
+          <div class="lx-card__acts" data-ui><button type="button" class="lx-card__flip" aria-expanded="false">Примеры</button><button type="button" class="lx-card__know" aria-pressed="false">Знаю</button></div>
+        </article>
+      </div>
+      <h3 class="lx-group" data-g="1"><span class="lx-group__ico"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M13 21h8" /> <path d="M21.174 6.812a1 1 0 0 0-3.986-3.987L3.842 16.174a2 2 0 0 0-.5.83l-1.321 4.352a.5.5 0 0 0 .623.622l4.353-1.32a2 2 0 0 0 .83-.497z" /> </svg></span><span>Учёба и экзамены</span></h3>
+      <div class="lx-cards" data-g="1">
+        <article class="lx-card" data-word="das Referat" data-g="1" tabindex="0">
+          <div class="lx-card__face">
+            <div class="lx-card__top"><span class="lx-ico"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M12 19v3" /> <path d="M19 10v2a7 7 0 0 1-14 0v-2" /> <rect x="9" y="2" width="6" height="13" rx="3" /> </svg></span><div class="lx-card__w"><b class="lx-card__tr" lang="de"><i class="lx-art lx-art--das">das</i> Referat</b><span class="lx-card__ru">доклад на семинаре</span></div><button type="button" class="lx-say" data-say="das Referat" aria-label="Послушать: das Referat" data-ui><span class="lx-say__ico"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M11 4.702a.705.705 0 0 0-1.203-.498L6.413 7.587A1.4 1.4 0 0 1 5.416 8H3a1 1 0 0 0-1 1v6a1 1 0 0 0 1 1h2.416a1.4 1.4 0 0 1 .997.413l3.383 3.384A.705.705 0 0 0 11 19.298z" /> <path d="M16 9a5 5 0 0 1 0 6" /> <path d="M19.364 18.364a9 9 0 0 0 0-12.728" /> </svg></span></button></div>
+            <p class="lx-card__sub" data-ui><span>мн. ч.</span> <b lang="de">die Referate</b></p>
+            <p class="lx-card__tags" data-ui><span class="lx-card__pos">сущ.</span></p>
+          </div>
+          <div class="lx-card__back">
+            
+            <dl class="lx-card__forms" data-ui><div><dt>сочетание</dt><dd lang="de">ein Referat halten</dd></div></dl>
+            <div class="lx-ex"><p class="lx-ex__tr" lang="de"><a-say>Nächste Woche halte ich ein Referat über Zinsen.</a-say></p><p class="lx-ex__ru">На следующей неделе я делаю доклад о процентах.</p></div>
+            <div class="lx-ex"><p class="lx-ex__tr" lang="de"><a-say>Mein Referat war fertig, nur der Beamer wollte nicht.</a-say></p><p class="lx-ex__ru">Мой доклад был готов, только проектор не хотел.</p></div>
+            <p class="lx-card__note">Доклад по-немецки держат: halten. Не machen.</p>
+          </div>
+          <div class="lx-card__acts" data-ui><button type="button" class="lx-card__flip" aria-expanded="false">Примеры</button><button type="button" class="lx-card__know" aria-pressed="false">Знаю</button></div>
+        </article>
+        <article class="lx-card" data-word="die Hausarbeit" data-g="1" tabindex="0">
+          <div class="lx-card__face">
+            <div class="lx-card__top"><span class="lx-ico"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M6 22a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h8a2.4 2.4 0 0 1 1.704.706l3.588 3.588A2.4 2.4 0 0 1 20 8v12a2 2 0 0 1-2 2z" /> <path d="M14 2v5a1 1 0 0 0 1 1h5" /> <path d="M10 9H8" /> <path d="M16 13H8" /> <path d="M16 17H8" /> </svg></span><div class="lx-card__w"><b class="lx-card__tr" lang="de"><i class="lx-art lx-art--die">die</i> Hausarbeit</b><span class="lx-card__ru">письменная работа по предмету</span></div><button type="button" class="lx-say" data-say="die Hausarbeit" aria-label="Послушать: die Hausarbeit" data-ui><span class="lx-say__ico"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M11 4.702a.705.705 0 0 0-1.203-.498L6.413 7.587A1.4 1.4 0 0 1 5.416 8H3a1 1 0 0 0-1 1v6a1 1 0 0 0 1 1h2.416a1.4 1.4 0 0 1 .997.413l3.383 3.384A.705.705 0 0 0 11 19.298z" /> <path d="M16 9a5 5 0 0 1 0 6" /> <path d="M19.364 18.364a9 9 0 0 0 0-12.728" /> </svg></span></button></div>
+            <p class="lx-card__sub" data-ui><span>мн. ч.</span> <b lang="de">die Hausarbeiten</b></p>
+            <p class="lx-card__tags" data-ui><span class="lx-card__pos">сущ.</span></p>
+          </div>
+          <div class="lx-card__back">
+            
+            <dl class="lx-card__forms" data-ui><div><dt>сочетание</dt><dd lang="de">eine Hausarbeit abgeben</dd></div></dl>
+            <div class="lx-ex"><p class="lx-ex__tr" lang="de"><a-say>Meine Hausarbeit hat zwölf Seiten und vierzig Fußnoten.</a-say></p><p class="lx-ex__ru">В моей работе двенадцать страниц и сорок сносок.</p></div>
+            <div class="lx-ex"><p class="lx-ex__tr" lang="de"><a-say>Die Hausarbeit muss bis Ende März abgegeben werden.</a-say></p><p class="lx-ex__ru">Работу нужно сдать до конца марта.</p></div>
+            <p class="lx-card__note">Второе значение: уборка и посуда. Проверь по контексту, кто устал и от чего.</p>
+          </div>
+          <div class="lx-card__acts" data-ui><button type="button" class="lx-card__flip" aria-expanded="false">Примеры</button><button type="button" class="lx-card__know" aria-pressed="false">Знаю</button></div>
+        </article>
+        <article class="lx-card" data-word="die Klausur" data-g="1" tabindex="0">
+          <div class="lx-card__face">
+            <div class="lx-card__top"><span class="lx-ico"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M16 4h2a2 2 0 0 1 2 2v2" /> <path d="M21.34 15.664a1 1 0 1 0-3.004-3.004l-5.01 5.012a2 2 0 0 0-.506.854l-.837 2.87a.5.5 0 0 0 .62.62l2.87-.837a2 2 0 0 0 .854-.506z" /> <path d="M8 22H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2" /> <rect x="8" y="2" width="8" height="4" rx="1" /> </svg></span><div class="lx-card__w"><b class="lx-card__tr" lang="de"><i class="lx-art lx-art--die">die</i> Klausur</b><span class="lx-card__ru">письменный экзамен</span></div><button type="button" class="lx-say" data-say="die Klausur" aria-label="Послушать: die Klausur" data-ui><span class="lx-say__ico"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M11 4.702a.705.705 0 0 0-1.203-.498L6.413 7.587A1.4 1.4 0 0 1 5.416 8H3a1 1 0 0 0-1 1v6a1 1 0 0 0 1 1h2.416a1.4 1.4 0 0 1 .997.413l3.383 3.384A.705.705 0 0 0 11 19.298z" /> <path d="M16 9a5 5 0 0 1 0 6" /> <path d="M19.364 18.364a9 9 0 0 0 0-12.728" /> </svg></span></button></div>
+            <p class="lx-card__sub" data-ui><span>мн. ч.</span> <b lang="de">die Klausuren</b></p>
+            <p class="lx-card__tags" data-ui><span class="lx-card__pos">сущ.</span></p>
+          </div>
+          <div class="lx-card__back">
+            
+            <dl class="lx-card__forms" data-ui><div><dt>сочетание</dt><dd lang="de">eine Klausur schreiben</dd></div></dl>
+            <div class="lx-ex"><p class="lx-ex__tr" lang="de"><a-say>Am Montag schreiben wir eine Klausur in Statistik.</a-say></p><p class="lx-ex__ru">В понедельник у нас письменный экзамен по статистике.</p></div>
+            <div class="lx-ex"><p class="lx-ex__tr" lang="de"><a-say>Vor der Klausur war die Bibliothek voller als die Mensa.</a-say></p><p class="lx-ex__ru">Перед экзаменом в библиотеке было больше людей, чем в столовой.</p></div>
+            
+          </div>
+          <div class="lx-card__acts" data-ui><button type="button" class="lx-card__flip" aria-expanded="false">Примеры</button><button type="button" class="lx-card__know" aria-pressed="false">Знаю</button></div>
+        </article>
+        <article class="lx-card" data-word="die Quelle" data-g="1" tabindex="0">
+          <div class="lx-card__face">
+            <div class="lx-card__top"><span class="lx-ico"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M10 2v7.751a.25.25 0 00.407.195l2.28-1.834a.5.5 0 01.627 0l2.28 1.834A.25.25 0 0016 9.751V2" /> <path d="M4 19.5v-15A2.5 2.5 0 016.5 2H19a1 1 0 011 1v18a1 1 0 01-1 1H6.5a1 1 0 010-5H20" /> </svg></span><div class="lx-card__w"><b class="lx-card__tr" lang="de"><i class="lx-art lx-art--die">die</i> Quelle</b><span class="lx-card__ru">источник</span></div><button type="button" class="lx-say" data-say="die Quelle" aria-label="Послушать: die Quelle" data-ui><span class="lx-say__ico"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M11 4.702a.705.705 0 0 0-1.203-.498L6.413 7.587A1.4 1.4 0 0 1 5.416 8H3a1 1 0 0 0-1 1v6a1 1 0 0 0 1 1h2.416a1.4 1.4 0 0 1 .997.413l3.383 3.384A.705.705 0 0 0 11 19.298z" /> <path d="M16 9a5 5 0 0 1 0 6" /> <path d="M19.364 18.364a9 9 0 0 0 0-12.728" /> </svg></span></button></div>
+            <p class="lx-card__sub" data-ui><span>мн. ч.</span> <b lang="de">die Quellen</b></p>
+            <p class="lx-card__tags" data-ui><span class="lx-card__pos">сущ.</span></p>
+          </div>
+          <div class="lx-card__back">
+            
+            <dl class="lx-card__forms" data-ui><div><dt>сочетание</dt><dd lang="de">eine Quelle angeben</dd></div></dl>
+            <div class="lx-ex"><p class="lx-ex__tr" lang="de"><a-say>Ohne Quelle ist es nur eine Meinung, sagt Frau Petersen.</a-say></p><p class="lx-ex__ru">Без источника это просто мнение, говорит фрау Петерсен.</p></div>
+            <div class="lx-ex"><p class="lx-ex__tr" lang="de"><a-say>Geben Sie bitte jede Quelle mit der Seitenzahl an.</a-say></p><p class="lx-ex__ru">Указывайте, пожалуйста, каждый источник с номером страницы.</p></div>
+            
+          </div>
+          <div class="lx-card__acts" data-ui><button type="button" class="lx-card__flip" aria-expanded="false">Примеры</button><button type="button" class="lx-card__know" aria-pressed="false">Знаю</button></div>
+        </article>
+        <article class="lx-card" data-word="die Abschlussarbeit" data-g="1" tabindex="0">
+          <div class="lx-card__face">
+            <div class="lx-card__top"><span class="lx-ico"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M15 12h-5" /> <path d="M15 8h-5" /> <path d="M19 17V5a2 2 0 0 0-2-2H4" /> <path d="M8 21h12a2 2 0 0 0 2-2v-1a1 1 0 0 0-1-1H11a1 1 0 0 0-1 1v1a2 2 0 1 1-4 0V5a2 2 0 1 0-4 0v2a1 1 0 0 0 1 1h3" /> </svg></span><div class="lx-card__w"><b class="lx-card__tr" lang="de"><i class="lx-art lx-art--die">die</i> Abschlussarbeit</b><span class="lx-card__ru">дипломная работа</span></div><button type="button" class="lx-say" data-say="die Abschlussarbeit" aria-label="Послушать: die Abschlussarbeit" data-ui><span class="lx-say__ico"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M11 4.702a.705.705 0 0 0-1.203-.498L6.413 7.587A1.4 1.4 0 0 1 5.416 8H3a1 1 0 0 0-1 1v6a1 1 0 0 0 1 1h2.416a1.4 1.4 0 0 1 .997.413l3.383 3.384A.705.705 0 0 0 11 19.298z" /> <path d="M16 9a5 5 0 0 1 0 6" /> <path d="M19.364 18.364a9 9 0 0 0 0-12.728" /> </svg></span></button></div>
+            <p class="lx-card__sub" data-ui><span>мн. ч.</span> <b lang="de">die Abschlussarbeiten</b></p>
+            <p class="lx-card__tags" data-ui><span class="lx-card__pos">сущ.</span></p>
+          </div>
+          <div class="lx-card__back">
+            
+            <dl class="lx-card__forms" data-ui><div><dt>сочетание</dt><dd lang="de">an der Abschlussarbeit schreiben</dd></div></dl>
+            <div class="lx-ex"><p class="lx-ex__tr" lang="de"><a-say>Seit Mai schreibt Dilan an ihrer Abschlussarbeit.</a-say></p><p class="lx-ex__ru">С мая Дилан пишет дипломную работу.</p></div>
+            <div class="lx-ex"><p class="lx-ex__tr" lang="de"><a-say>Für die Abschlussarbeit braucht man ein Thema und viel Kaffee.</a-say></p><p class="lx-ex__ru">Для дипломной нужны тема и много кофе.</p></div>
+            
+          </div>
+          <div class="lx-card__acts" data-ui><button type="button" class="lx-card__flip" aria-expanded="false">Примеры</button><button type="button" class="lx-card__know" aria-pressed="false">Знаю</button></div>
+        </article>
+        <article class="lx-card" data-word="belegen" data-g="1" tabindex="0">
+          <div class="lx-card__face">
+            <div class="lx-card__top"><span class="lx-ico"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M16 5H3" /> <path d="M11 12H3" /> <path d="M16 19H3" /> <path d="M18 9v6" /> <path d="M21 12h-6" /> </svg></span><div class="lx-card__w"><b class="lx-card__tr" lang="de">belegen</b><span class="lx-card__ru">записываться на курс</span></div><button type="button" class="lx-say" data-say="belegen" aria-label="Послушать: belegen" data-ui><span class="lx-say__ico"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M11 4.702a.705.705 0 0 0-1.203-.498L6.413 7.587A1.4 1.4 0 0 1 5.416 8H3a1 1 0 0 0-1 1v6a1 1 0 0 0 1 1h2.416a1.4 1.4 0 0 1 .997.413l3.383 3.384A.705.705 0 0 0 11 19.298z" /> <path d="M16 9a5 5 0 0 1 0 6" /> <path d="M19.364 18.364a9 9 0 0 0 0-12.728" /> </svg></span></button></div>
+            <p class="lx-card__sub" data-ui><b lang="de">er belegt, hat belegt</b></p>
+            <p class="lx-card__tags" data-ui><span class="lx-card__pos">глагол</span></p>
+          </div>
+          <div class="lx-card__back">
+            
+            <dl class="lx-card__forms" data-ui><div><dt>er, sie, es</dt><dd lang="de">belegt</dd></div><div><dt>Präteritum</dt><dd lang="de">belegte</dd></div><div><dt>Perfekt</dt><dd lang="de">hat belegt</dd></div><div><dt>управление</dt><dd lang="de">ein Seminar (Akk.) belegen</dd></div></dl>
+            <div class="lx-ex"><p class="lx-ex__tr" lang="de"><a-say>In diesem Semester belege ich nur zwei Seminare.</a-say></p><p class="lx-ex__ru">В этом семестре я взяла только два семинара.</p></div>
+            <div class="lx-ex"><p class="lx-ex__tr" lang="de"><a-say>Den Sprachkurs hätte ich früher belegen sollen.</a-say></p><p class="lx-ex__ru">На языковой курс надо было записаться раньше.</p></div>
+            <p class="lx-card__note">На курсе места belegen, а бутерброд belegt значит “с начинкой”.</p>
+          </div>
+          <div class="lx-card__acts" data-ui><button type="button" class="lx-card__flip" aria-expanded="false">Примеры</button><button type="button" class="lx-card__know" aria-pressed="false">Знаю</button></div>
+        </article>
+        <article class="lx-card" data-word="bestehen" data-g="1" tabindex="0">
+          <div class="lx-card__face">
+            <div class="lx-card__top"><span class="lx-ico"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M3.85 8.62a4 4 0 0 1 4.78-4.77 4 4 0 0 1 6.74 0 4 4 0 0 1 4.78 4.78 4 4 0 0 1 0 6.74 4 4 0 0 1-4.77 4.78 4 4 0 0 1-6.75 0 4 4 0 0 1-4.78-4.77 4 4 0 0 1 0-6.76Z" /> <path d="m16 9-5.5 5.5L8 12" /> </svg></span><div class="lx-card__w"><b class="lx-card__tr" lang="de">bestehen</b><span class="lx-card__ru">успешно сдать</span></div><button type="button" class="lx-say" data-say="bestehen" aria-label="Послушать: bestehen" data-ui><span class="lx-say__ico"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M11 4.702a.705.705 0 0 0-1.203-.498L6.413 7.587A1.4 1.4 0 0 1 5.416 8H3a1 1 0 0 0-1 1v6a1 1 0 0 0 1 1h2.416a1.4 1.4 0 0 1 .997.413l3.383 3.384A.705.705 0 0 0 11 19.298z" /> <path d="M16 9a5 5 0 0 1 0 6" /> <path d="M19.364 18.364a9 9 0 0 0 0-12.728" /> </svg></span></button></div>
+            <p class="lx-card__sub" data-ui><b lang="de">er besteht, hat bestanden</b></p>
+            <p class="lx-card__tags" data-ui><span class="lx-card__pos">глагол</span></p>
+          </div>
+          <div class="lx-card__back">
+            
+            <dl class="lx-card__forms" data-ui><div><dt>er, sie, es</dt><dd lang="de">besteht</dd></div><div><dt>Präteritum</dt><dd lang="de">bestand</dd></div><div><dt>Perfekt</dt><dd lang="de">hat bestanden</dd></div><div><dt>управление</dt><dd lang="de">eine Prüfung (Akk.) bestehen</dd></div></dl>
+            <div class="lx-ex"><p class="lx-ex__tr" lang="de"><a-say>Ich habe bestanden! Knapp, aber bestanden ist bestanden.</a-say></p><p class="lx-ex__ru">Я сдала! Едва-едва, но сдала значит сдала.</p></div>
+            <div class="lx-ex"><p class="lx-ex__tr" lang="de"><a-say>Wer die Klausur besteht, bekommt sechs Punkte.</a-say></p><p class="lx-ex__ru">Кто сдаст экзамен, получит шесть баллов.</p></div>
+            <p class="lx-card__note">eine Prüfung machen - только сидеть на ней. Сдать успешно: bestehen.</p>
+          </div>
+          <div class="lx-card__acts" data-ui><button type="button" class="lx-card__flip" aria-expanded="false">Примеры</button><button type="button" class="lx-card__know" aria-pressed="false">Знаю</button></div>
+        </article>
+        <article class="lx-card" data-word="durchfallen" data-g="1" tabindex="0">
+          <div class="lx-card__face">
+            <div class="lx-card__top"><span class="lx-ico"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M12 17V3" /> <path d="m6 11 6 6 6-6" /> <path d="M19 21H5" /> </svg></span><div class="lx-card__w"><b class="lx-card__tr" lang="de">durchfallen</b><span class="lx-card__ru">провалить экзамен</span></div><button type="button" class="lx-say" data-say="durchfallen" aria-label="Послушать: durchfallen" data-ui><span class="lx-say__ico"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M11 4.702a.705.705 0 0 0-1.203-.498L6.413 7.587A1.4 1.4 0 0 1 5.416 8H3a1 1 0 0 0-1 1v6a1 1 0 0 0 1 1h2.416a1.4 1.4 0 0 1 .997.413l3.383 3.384A.705.705 0 0 0 11 19.298z" /> <path d="M16 9a5 5 0 0 1 0 6" /> <path d="M19.364 18.364a9 9 0 0 0 0-12.728" /> </svg></span></button></div>
+            <p class="lx-card__sub" data-ui><b lang="de">er fällt durch, ist durchgefallen</b></p>
+            <p class="lx-card__tags" data-ui><span class="lx-card__pos">глагол</span></p>
+          </div>
+          <div class="lx-card__back">
+            
+            <dl class="lx-card__forms" data-ui><div><dt>er, sie, es</dt><dd lang="de">fällt durch</dd></div><div><dt>Präteritum</dt><dd lang="de">fiel durch</dd></div><div><dt>Perfekt</dt><dd lang="de">ist durchgefallen</dd></div><div><dt>управление</dt><dd lang="de">bei einer Prüfung (Dat.) durchfallen</dd></div></dl>
+            <div class="lx-ex"><p class="lx-ex__tr" lang="de"><a-say>Beim ersten Mal ist fast die Hälfte durchgefallen.</a-say></p><p class="lx-ex__ru">С первого раза провалилась почти половина.</p></div>
+            <div class="lx-ex"><p class="lx-ex__tr" lang="de"><a-say>Wenn ich durchfalle, darf ich die Klausur wiederholen.</a-say></p><p class="lx-ex__ru">Если я провалюсь, экзамен можно пересдать.</p></div>
+            
+          </div>
+          <div class="lx-card__acts" data-ui><button type="button" class="lx-card__flip" aria-expanded="false">Примеры</button><button type="button" class="lx-card__know" aria-pressed="false">Знаю</button></div>
+        </article>
+        <article class="lx-card" data-passive data-word="die Gliederung" data-g="1" tabindex="0">
+          <div class="lx-card__face">
+            <div class="lx-card__top"><span class="lx-ico"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M8 5h13" /> <path d="M13 12h8" /> <path d="M13 19h8" /> <path d="M3 10a2 2 0 0 0 2 2h3" /> <path d="M3 5v12a2 2 0 0 0 2 2h3" /> </svg></span><div class="lx-card__w"><b class="lx-card__tr" lang="de"><i class="lx-art lx-art--die">die</i> Gliederung</b><span class="lx-card__ru">план работы</span></div><button type="button" class="lx-say" data-say="die Gliederung" aria-label="Послушать: die Gliederung" data-ui><span class="lx-say__ico"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M11 4.702a.705.705 0 0 0-1.203-.498L6.413 7.587A1.4 1.4 0 0 1 5.416 8H3a1 1 0 0 0-1 1v6a1 1 0 0 0 1 1h2.416a1.4 1.4 0 0 1 .997.413l3.383 3.384A.705.705 0 0 0 11 19.298z" /> <path d="M16 9a5 5 0 0 1 0 6" /> <path d="M19.364 18.364a9 9 0 0 0 0-12.728" /> </svg></span></button></div>
+            <p class="lx-card__sub" data-ui><span>мн. ч.</span> <b lang="de">die Gliederungen</b></p>
+            <p class="lx-card__tags" data-ui><span class="lx-card__pos">сущ.</span><span class="lx-card__pos lx-card__pos--passive">только узнавать</span></p>
+          </div>
+          <div class="lx-card__back">
+            
+            <dl class="lx-card__forms" data-ui><div><dt>сочетание</dt><dd lang="de">eine Gliederung erstellen</dd></div></dl>
+            <div class="lx-ex"><p class="lx-ex__tr" lang="de"><a-say>Zuerst die Gliederung, dann der Text, sagt der Dozent.</a-say></p><p class="lx-ex__ru">Сначала план, потом текст, говорит преподаватель.</p></div>
+            <div class="lx-ex"><p class="lx-ex__tr" lang="de"><a-say>Meine Gliederung hatte neun Punkte und keinen roten Faden.</a-say></p><p class="lx-ex__ru">В моём плане было девять пунктов и никакой общей мысли.</p></div>
+            
+          </div>
+          <div class="lx-card__acts" data-ui><button type="button" class="lx-card__flip" aria-expanded="false">Примеры</button><button type="button" class="lx-card__know" aria-pressed="false">Знаю</button></div>
+        </article>
+        <article class="lx-card" data-passive data-word="die Anwesenheitspflicht" data-g="1" tabindex="0">
+          <div class="lx-card__face">
+            <div class="lx-card__top"><span class="lx-ico"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="m16 11 2 2 4-4" /> <path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2" /> <circle cx="9" cy="7" r="4" /> </svg></span><div class="lx-card__w"><b class="lx-card__tr" lang="de"><i class="lx-art lx-art--die">die</i> Anwesenheitspflicht</b><span class="lx-card__ru">обязательное посещение</span></div><button type="button" class="lx-say" data-say="die Anwesenheitspflicht" aria-label="Послушать: die Anwesenheitspflicht" data-ui><span class="lx-say__ico"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M11 4.702a.705.705 0 0 0-1.203-.498L6.413 7.587A1.4 1.4 0 0 1 5.416 8H3a1 1 0 0 0-1 1v6a1 1 0 0 0 1 1h2.416a1.4 1.4 0 0 1 .997.413l3.383 3.384A.705.705 0 0 0 11 19.298z" /> <path d="M16 9a5 5 0 0 1 0 6" /> <path d="M19.364 18.364a9 9 0 0 0 0-12.728" /> </svg></span></button></div>
+            <p class="lx-card__sub" data-ui><span>только ед. ч.</span></p>
+            <p class="lx-card__tags" data-ui><span class="lx-card__pos">сущ.</span><span class="lx-card__pos lx-card__pos--passive">только узнавать</span></p>
+          </div>
+          <div class="lx-card__back">
+            
+            <dl class="lx-card__forms" data-ui><div><dt>сочетание</dt><dd lang="de">Es besteht Anwesenheitspflicht.</dd></div></dl>
+            <div class="lx-ex"><p class="lx-ex__tr" lang="de"><a-say>In den meisten Vorlesungen besteht keine Anwesenheitspflicht.</a-say></p><p class="lx-ex__ru">На большинстве лекций посещение необязательно.</p></div>
+            <div class="lx-ex"><p class="lx-ex__tr" lang="de"><a-say>Trotz Anwesenheitspflicht blieb im Seminar die letzte Reihe leer.</a-say></p><p class="lx-ex__ru">Посещение обязательное, а последний ряд на семинаре пустовал.</p></div>
+            
+          </div>
+          <div class="lx-card__acts" data-ui><button type="button" class="lx-card__flip" aria-expanded="false">Примеры</button><button type="button" class="lx-card__know" aria-pressed="false">Знаю</button></div>
+        </article>
+      </div>
+      <h3 class="lx-group" data-g="2"><span class="lx-group__ico"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M16 14v2.2l1.6 1" /> <path d="M16 2v3" /> <path d="M21 7.338V5a2 2 0 00-2-2H5a2 2 0 00-2 2v14a2 2 0 002 2h2.338" /> <path d="M3 9h5.859" /> <path d="M8 2v3" /> <circle cx="16" cy="16" r="6" /> </svg></span><span>Бумаги и сроки</span></h3>
+      <div class="lx-cards" data-g="2">
+        <article class="lx-card" data-word="sich einschreiben" data-g="2" tabindex="0">
+          <div class="lx-card__face">
+            <div class="lx-card__top"><span class="lx-ico"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="m21 17-2.156-1.868A.5.5 0 0 0 18 15.5v.5a1 1 0 0 1-1 1h-2a1 1 0 0 1-1-1c0-2.545-3.991-3.97-8.5-4a1 1 0 0 0 0 5c4.153 0 4.745-11.295 5.708-13.5a2.5 2.5 0 1 1 3.31 3.284" /> <path d="M3 21h18" /> </svg></span><div class="lx-card__w"><b class="lx-card__tr" lang="de">sich einschreiben</b><span class="lx-card__ru">официально записаться в вуз</span></div><button type="button" class="lx-say" data-say="sich einschreiben" aria-label="Послушать: sich einschreiben" data-ui><span class="lx-say__ico"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M11 4.702a.705.705 0 0 0-1.203-.498L6.413 7.587A1.4 1.4 0 0 1 5.416 8H3a1 1 0 0 0-1 1v6a1 1 0 0 0 1 1h2.416a1.4 1.4 0 0 1 .997.413l3.383 3.384A.705.705 0 0 0 11 19.298z" /> <path d="M16 9a5 5 0 0 1 0 6" /> <path d="M19.364 18.364a9 9 0 0 0 0-12.728" /> </svg></span></button></div>
+            <p class="lx-card__sub" data-ui><b lang="de">er schreibt sich ein, hat sich eingeschrieben</b></p>
+            <p class="lx-card__tags" data-ui><span class="lx-card__pos">глагол</span></p>
+          </div>
+          <div class="lx-card__back">
+            
+            <dl class="lx-card__forms" data-ui><div><dt>er, sie, es</dt><dd lang="de">schreibt sich ein</dd></div><div><dt>Präteritum</dt><dd lang="de">schrieb sich ein</dd></div><div><dt>Perfekt</dt><dd lang="de">hat sich eingeschrieben</dd></div><div><dt>управление</dt><dd lang="de">sich für ein Fach (Akk.) einschreiben</dd></div></dl>
+            <div class="lx-ex"><p class="lx-ex__tr" lang="de"><a-say>Sie hat sich zum Wintersemester für Biologie eingeschrieben.</a-say></p><p class="lx-ex__ru">Она записалась на биологию с зимнего семестра.</p></div>
+            <div class="lx-ex"><p class="lx-ex__tr" lang="de"><a-say>Bis wann kann man sich noch einschreiben?</a-say></p><p class="lx-ex__ru">До какого числа ещё можно записаться?</p></div>
+            
+          </div>
+          <div class="lx-card__acts" data-ui><button type="button" class="lx-card__flip" aria-expanded="false">Примеры</button><button type="button" class="lx-card__know" aria-pressed="false">Знаю</button></div>
+        </article>
+        <article class="lx-card" data-word="die Frist" data-g="2" tabindex="0">
+          <div class="lx-card__face">
+            <div class="lx-card__top"><span class="lx-ico"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <circle cx="12" cy="13" r="8" /> <path d="M12 9v4l2 2" /> <path d="M5 3 2 6" /> <path d="m22 6-3-3" /> <path d="M6.38 18.7 4 21" /> <path d="M17.64 18.67 20 21" /> </svg></span><div class="lx-card__w"><b class="lx-card__tr" lang="de"><i class="lx-art lx-art--die">die</i> Frist</b><span class="lx-card__ru">крайний срок</span></div><button type="button" class="lx-say" data-say="die Frist" aria-label="Послушать: die Frist" data-ui><span class="lx-say__ico"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M11 4.702a.705.705 0 0 0-1.203-.498L6.413 7.587A1.4 1.4 0 0 1 5.416 8H3a1 1 0 0 0-1 1v6a1 1 0 0 0 1 1h2.416a1.4 1.4 0 0 1 .997.413l3.383 3.384A.705.705 0 0 0 11 19.298z" /> <path d="M16 9a5 5 0 0 1 0 6" /> <path d="M19.364 18.364a9 9 0 0 0 0-12.728" /> </svg></span></button></div>
+            <p class="lx-card__sub" data-ui><span>мн. ч.</span> <b lang="de">die Fristen</b></p>
+            <p class="lx-card__tags" data-ui><span class="lx-card__pos">сущ.</span></p>
+          </div>
+          <div class="lx-card__back">
+            
+            <dl class="lx-card__forms" data-ui><div><dt>сочетание</dt><dd lang="de">eine Frist einhalten, eine Frist verpassen</dd></div></dl>
+            <div class="lx-ex"><p class="lx-ex__tr" lang="de"><a-say>Die Frist endet am 15. Juli um Mitternacht, nicht am Morgen danach.</a-say></p><p class="lx-ex__ru">Срок истекает 15 июля в полночь, а не наутро.</p></div>
+            <div class="lx-ex"><p class="lx-ex__tr" lang="de"><a-say>Wegen eines Feiertags habe ich beinahe die Frist verpasst.</a-say></p><p class="lx-ex__ru">Из-за праздника я чуть не пропустила срок.</p></div>
+            
+          </div>
+          <div class="lx-card__acts" data-ui><button type="button" class="lx-card__flip" aria-expanded="false">Примеры</button><button type="button" class="lx-card__know" aria-pressed="false">Знаю</button></div>
+        </article>
+        <article class="lx-card" data-word="die Sprechstunde" data-g="2" tabindex="0">
+          <div class="lx-card__face">
+            <div class="lx-card__top"><span class="lx-ico"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M10 21H2" /> <path d="M10 3H7a2 2 0 00-2 2v16" /> <path d="M14 12h.01" /> <path d="M19 21V5a2 2 0 00-1.675-1.974l-6.163-1.013A1 1 0 0010 3v18a1 1 0 001.124.992z" /> <path d="M22 21h-3" /> </svg></span><div class="lx-card__w"><b class="lx-card__tr" lang="de"><i class="lx-art lx-art--die">die</i> Sprechstunde</b><span class="lx-card__ru">приёмные часы</span></div><button type="button" class="lx-say" data-say="die Sprechstunde" aria-label="Послушать: die Sprechstunde" data-ui><span class="lx-say__ico"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M11 4.702a.705.705 0 0 0-1.203-.498L6.413 7.587A1.4 1.4 0 0 1 5.416 8H3a1 1 0 0 0-1 1v6a1 1 0 0 0 1 1h2.416a1.4 1.4 0 0 1 .997.413l3.383 3.384A.705.705 0 0 0 11 19.298z" /> <path d="M16 9a5 5 0 0 1 0 6" /> <path d="M19.364 18.364a9 9 0 0 0 0-12.728" /> </svg></span></button></div>
+            <p class="lx-card__sub" data-ui><span>мн. ч.</span> <b lang="de">die Sprechstunden</b></p>
+            <p class="lx-card__tags" data-ui><span class="lx-card__pos">сущ.</span></p>
+          </div>
+          <div class="lx-card__back">
+            
+            <dl class="lx-card__forms" data-ui><div><dt>сочетание</dt><dd lang="de">in die Sprechstunde gehen</dd></div></dl>
+            <div class="lx-ex"><p class="lx-ex__tr" lang="de"><a-say>In der Sprechstunde lässt sich vieles in zehn Minuten klären.</a-say></p><p class="lx-ex__ru">В приёмные часы многое можно выяснить за десять минут.</p></div>
+            <div class="lx-ex"><p class="lx-ex__tr" lang="de"><a-say>Für die Sprechstunde muss man sich vorher online anmelden.</a-say></p><p class="lx-ex__ru">На приём нужно заранее записаться онлайн.</p></div>
+            
+          </div>
+          <div class="lx-card__acts" data-ui><button type="button" class="lx-card__flip" aria-expanded="false">Примеры</button><button type="button" class="lx-card__know" aria-pressed="false">Знаю</button></div>
+        </article>
+        <article class="lx-card" data-word="das Stipendium" data-g="2" tabindex="0">
+          <div class="lx-card__face">
+            <div class="lx-card__top"><span class="lx-ico"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M11 15h2a2 2 0 1 0 0-4h-3c-.6 0-1.1.2-1.4.6L3 17" /> <path d="m7 21 1.6-1.4c.3-.4.8-.6 1.4-.6h4c1.1 0 2.1-.4 2.8-1.2l4.6-4.4a2 2 0 0 0-2.75-2.91l-4.2 3.9" /> <path d="m2 16 6 6" /> <circle cx="16" cy="9" r="2.9" /> <circle cx="6" cy="5" r="3" /> </svg></span><div class="lx-card__w"><b class="lx-card__tr" lang="de"><i class="lx-art lx-art--das">das</i> Stipendium</b><span class="lx-card__ru">стипендия</span></div><button type="button" class="lx-say" data-say="das Stipendium" aria-label="Послушать: das Stipendium" data-ui><span class="lx-say__ico"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M11 4.702a.705.705 0 0 0-1.203-.498L6.413 7.587A1.4 1.4 0 0 1 5.416 8H3a1 1 0 0 0-1 1v6a1 1 0 0 0 1 1h2.416a1.4 1.4 0 0 1 .997.413l3.383 3.384A.705.705 0 0 0 11 19.298z" /> <path d="M16 9a5 5 0 0 1 0 6" /> <path d="M19.364 18.364a9 9 0 0 0 0-12.728" /> </svg></span></button></div>
+            <p class="lx-card__sub" data-ui><span>мн. ч.</span> <b lang="de">die Stipendien</b></p>
+            <p class="lx-card__tags" data-ui><span class="lx-card__pos">сущ.</span></p>
+          </div>
+          <div class="lx-card__back">
+            
+            <dl class="lx-card__forms" data-ui><div><dt>сочетание</dt><dd lang="de">sich um ein Stipendium bewerben</dd></div></dl>
+            <div class="lx-ex"><p class="lx-ex__tr" lang="de"><a-say>Mit dem Stipendium konnte sie ein Jahr im Ausland studieren.</a-say></p><p class="lx-ex__ru">Благодаря стипендии она смогла год учиться за границей.</p></div>
+            <div class="lx-ex"><p class="lx-ex__tr" lang="de"><a-say>Ein Stipendium muss man in der Regel nicht zurückzahlen.</a-say></p><p class="lx-ex__ru">Стипендию, как правило, возвращать не нужно.</p></div>
+            
+          </div>
+          <div class="lx-card__acts" data-ui><button type="button" class="lx-card__flip" aria-expanded="false">Примеры</button><button type="button" class="lx-card__know" aria-pressed="false">Знаю</button></div>
+        </article>
+        <article class="lx-card" data-word="anerkennen" data-g="2" tabindex="0">
+          <div class="lx-card__face">
+            <div class="lx-card__top"><span class="lx-ico"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M14 13V8.5C14 7 15 7 15 5a3 3 0 0 0-6 0c0 2 1 2 1 3.5V13" /> <path d="M20 15.5a2.5 2.5 0 0 0-2.5-2.5h-11A2.5 2.5 0 0 0 4 15.5V17a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1z" /> <path d="M5 22h14" /> </svg></span><div class="lx-card__w"><b class="lx-card__tr" lang="de">anerkennen</b><span class="lx-card__ru">признавать диплом</span></div><button type="button" class="lx-say" data-say="anerkennen" aria-label="Послушать: anerkennen" data-ui><span class="lx-say__ico"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M11 4.702a.705.705 0 0 0-1.203-.498L6.413 7.587A1.4 1.4 0 0 1 5.416 8H3a1 1 0 0 0-1 1v6a1 1 0 0 0 1 1h2.416a1.4 1.4 0 0 1 .997.413l3.383 3.384A.705.705 0 0 0 11 19.298z" /> <path d="M16 9a5 5 0 0 1 0 6" /> <path d="M19.364 18.364a9 9 0 0 0 0-12.728" /> </svg></span></button></div>
+            <p class="lx-card__sub" data-ui><b lang="de">er erkennt an, hat anerkannt</b></p>
+            <p class="lx-card__tags" data-ui><span class="lx-card__pos">глагол</span></p>
+          </div>
+          <div class="lx-card__back">
+            
+            <dl class="lx-card__forms" data-ui><div><dt>er, sie, es</dt><dd lang="de">erkennt an</dd></div><div><dt>Präteritum</dt><dd lang="de">erkannte an</dd></div><div><dt>Perfekt</dt><dd lang="de">hat anerkannt</dd></div><div><dt>управление</dt><dd lang="de">einen Abschluss (Akk.) anerkennen</dd></div></dl>
+            <div class="lx-ex"><p class="lx-ex__tr" lang="de"><a-say>Mein Diplom aus Karaganda wurde nach vier Monaten anerkannt.</a-say></p><p class="lx-ex__ru">Мой диплом из Караганды признали через четыре месяца.</p></div>
+            <div class="lx-ex"><p class="lx-ex__tr" lang="de"><a-say>Erkennt die Hochschule die Kurse aus dem Ausland an?</a-say></p><p class="lx-ex__ru">Вуз засчитывает курсы, пройденные за границей?</p></div>
+            
+          </div>
+          <div class="lx-card__acts" data-ui><button type="button" class="lx-card__flip" aria-expanded="false">Примеры</button><button type="button" class="lx-card__know" aria-pressed="false">Знаю</button></div>
+        </article>
+        <article class="lx-card" data-word="abbrechen" data-g="2" tabindex="0">
+          <div class="lx-card__face">
+            <div class="lx-card__top"><span class="lx-ico"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="m18.84 12.25 1.72-1.71h-.02a5.004 5.004 0 0 0-.12-7.07 5.006 5.006 0 0 0-6.95 0l-1.72 1.71" /> <path d="m5.17 11.75-1.71 1.71a5.004 5.004 0 0 0 .12 7.07 5.006 5.006 0 0 0 6.95 0l1.71-1.71" /> <line x1="8" x2="8" y1="2" y2="5" /> <line x1="2" x2="5" y1="8" y2="8" /> <line x1="16" x2="16" y1="19" y2="22" /> <line x1="19" x2="22" y1="16" y2="16" /> </svg></span><div class="lx-card__w"><b class="lx-card__tr" lang="de">abbrechen</b><span class="lx-card__ru">бросать на полпути</span></div><button type="button" class="lx-say" data-say="abbrechen" aria-label="Послушать: abbrechen" data-ui><span class="lx-say__ico"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M11 4.702a.705.705 0 0 0-1.203-.498L6.413 7.587A1.4 1.4 0 0 1 5.416 8H3a1 1 0 0 0-1 1v6a1 1 0 0 0 1 1h2.416a1.4 1.4 0 0 1 .997.413l3.383 3.384A.705.705 0 0 0 11 19.298z" /> <path d="M16 9a5 5 0 0 1 0 6" /> <path d="M19.364 18.364a9 9 0 0 0 0-12.728" /> </svg></span></button></div>
+            <p class="lx-card__sub" data-ui><b lang="de">er bricht ab, hat abgebrochen</b></p>
+            <p class="lx-card__tags" data-ui><span class="lx-card__pos">глагол</span></p>
+          </div>
+          <div class="lx-card__back">
+            
+            <dl class="lx-card__forms" data-ui><div><dt>er, sie, es</dt><dd lang="de">bricht ab</dd></div><div><dt>Präteritum</dt><dd lang="de">brach ab</dd></div><div><dt>Perfekt</dt><dd lang="de">hat abgebrochen</dd></div><div><dt>управление</dt><dd lang="de">das Studium (Akk.) abbrechen</dd></div></dl>
+            <div class="lx-ex"><p class="lx-ex__tr" lang="de"><a-say>Marek hat sein Studium abgebrochen und einen Laden eröffnet.</a-say></p><p class="lx-ex__ru">Марек бросил учёбу и открыл магазин.</p></div>
+            <div class="lx-ex"><p class="lx-ex__tr" lang="de"><a-say>Bevor du abbrichst, geh bitte zur Studienberatung.</a-say></p><p class="lx-ex__ru">Прежде чем бросать, сходи, пожалуйста, в консультацию для студентов.</p></div>
+            
+          </div>
+          <div class="lx-card__acts" data-ui><button type="button" class="lx-card__flip" aria-expanded="false">Примеры</button><button type="button" class="lx-card__know" aria-pressed="false">Знаю</button></div>
+        </article>
+        <article class="lx-card" data-passive data-word="die Zulassung" data-g="2" tabindex="0">
+          <div class="lx-card__face">
+            <div class="lx-card__top"><span class="lx-ico"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M2 9a3 3 0 0 1 0 6v2a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-2a3 3 0 0 1 0-6V7a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2Z" /> <path d="m9 12 2 2 4-4" /> </svg></span><div class="lx-card__w"><b class="lx-card__tr" lang="de"><i class="lx-art lx-art--die">die</i> Zulassung</b><span class="lx-card__ru">допуск к учёбе</span></div><button type="button" class="lx-say" data-say="die Zulassung" aria-label="Послушать: die Zulassung" data-ui><span class="lx-say__ico"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M11 4.702a.705.705 0 0 0-1.203-.498L6.413 7.587A1.4 1.4 0 0 1 5.416 8H3a1 1 0 0 0-1 1v6a1 1 0 0 0 1 1h2.416a1.4 1.4 0 0 1 .997.413l3.383 3.384A.705.705 0 0 0 11 19.298z" /> <path d="M16 9a5 5 0 0 1 0 6" /> <path d="M19.364 18.364a9 9 0 0 0 0-12.728" /> </svg></span></button></div>
+            <p class="lx-card__sub" data-ui><span>мн. ч.</span> <b lang="de">die Zulassungen</b></p>
+            <p class="lx-card__tags" data-ui><span class="lx-card__pos">сущ.</span><span class="lx-card__pos lx-card__pos--passive">только узнавать</span></p>
+          </div>
+          <div class="lx-card__back">
+            
+            <dl class="lx-card__forms" data-ui><div><dt>сочетание</dt><dd lang="de">die Zulassung zum Studium</dd></div></dl>
+            <div class="lx-ex"><p class="lx-ex__tr" lang="de"><a-say>Die Zulassung kam per Post, in einem sehr dünnen Umschlag.</a-say></p><p class="lx-ex__ru">Письмо о зачислении пришло по почте, в очень тонком конверте.</p></div>
+            <div class="lx-ex"><p class="lx-ex__tr" lang="de"><a-say>Ohne Sprachnachweis bekommt man keine Zulassung zum Studium.</a-say></p><p class="lx-ex__ru">Без подтверждения языка к учёбе не допускают.</p></div>
+            
+          </div>
+          <div class="lx-card__acts" data-ui><button type="button" class="lx-card__flip" aria-expanded="false">Примеры</button><button type="button" class="lx-card__know" aria-pressed="false">Знаю</button></div>
+        </article>
+        <article class="lx-card" data-passive data-word="der Semesterbeitrag" data-g="2" tabindex="0">
+          <div class="lx-card__face">
+            <div class="lx-card__top"><span class="lx-ico"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M12 17V7" /> <path d="M16 8h-6a2 2 0 0 0 0 4h4a2 2 0 0 1 0 4H8" /> <path d="M4 3a1 1 0 0 1 1-1 1.3 1.3 0 0 1 .7.2l.933.6a1.3 1.3 0 0 0 1.4 0l.934-.6a1.3 1.3 0 0 1 1.4 0l.933.6a1.3 1.3 0 0 0 1.4 0l.933-.6a1.3 1.3 0 0 1 1.4 0l.934.6a1.3 1.3 0 0 0 1.4 0l.933-.6A1.3 1.3 0 0 1 19 2a1 1 0 0 1 1 1v18a1 1 0 0 1-1 1 1.3 1.3 0 0 1-.7-.2l-.933-.6a1.3 1.3 0 0 0-1.4 0l-.934.6a1.3 1.3 0 0 1-1.4 0l-.933-.6a1.3 1.3 0 0 0-1.4 0l-.933.6a1.3 1.3 0 0 1-1.4 0l-.934-.6a1.3 1.3 0 0 0-1.4 0l-.933.6a1.3 1.3 0 0 1-.7.2 1 1 0 0 1-1-1z" /> </svg></span><div class="lx-card__w"><b class="lx-card__tr" lang="de"><i class="lx-art lx-art--der">der</i> Semesterbeitrag</b><span class="lx-card__ru">взнос за семестр</span></div><button type="button" class="lx-say" data-say="der Semesterbeitrag" aria-label="Послушать: der Semesterbeitrag" data-ui><span class="lx-say__ico"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M11 4.702a.705.705 0 0 0-1.203-.498L6.413 7.587A1.4 1.4 0 0 1 5.416 8H3a1 1 0 0 0-1 1v6a1 1 0 0 0 1 1h2.416a1.4 1.4 0 0 1 .997.413l3.383 3.384A.705.705 0 0 0 11 19.298z" /> <path d="M16 9a5 5 0 0 1 0 6" /> <path d="M19.364 18.364a9 9 0 0 0 0-12.728" /> </svg></span></button></div>
+            <p class="lx-card__sub" data-ui><span>мн. ч.</span> <b lang="de">die Semesterbeiträge</b></p>
+            <p class="lx-card__tags" data-ui><span class="lx-card__pos">сущ.</span><span class="lx-card__pos lx-card__pos--passive">только узнавать</span></p>
+          </div>
+          <div class="lx-card__back">
+            
+            <dl class="lx-card__forms" data-ui><div><dt>сочетание</dt><dd lang="de">den Semesterbeitrag überweisen</dd></div></dl>
+            <div class="lx-ex"><p class="lx-ex__tr" lang="de"><a-say>Im Semesterbeitrag ist oft das Ticket für Bus und Bahn enthalten.</a-say></p><p class="lx-ex__ru">Во взнос часто входит проездной.</p></div>
+            <div class="lx-ex"><p class="lx-ex__tr" lang="de"><a-say>Wer den Semesterbeitrag nicht überweist, wird exmatrikuliert.</a-say></p><p class="lx-ex__ru">Кто не переведёт взнос, того отчислят.</p></div>
+            
+          </div>
+          <div class="lx-card__acts" data-ui><button type="button" class="lx-card__flip" aria-expanded="false">Примеры</button><button type="button" class="lx-card__know" aria-pressed="false">Знаю</button></div>
+        </article>
+        <article class="lx-card" data-passive data-word="die Regelstudienzeit" data-g="2" tabindex="0">
+          <div class="lx-card__face">
+            <div class="lx-card__top"><span class="lx-ico"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M5 22h14" /> <path d="M5 2h14" /> <path d="M17 22v-4.172a2 2 0 0 0-.586-1.414L12 12l-4.414 4.414A2 2 0 0 0 7 17.828V22" /> <path d="M7 2v4.172a2 2 0 0 0 .586 1.414L12 12l4.414-4.414A2 2 0 0 0 17 6.172V2" /> </svg></span><div class="lx-card__w"><b class="lx-card__tr" lang="de"><i class="lx-art lx-art--die">die</i> Regelstudienzeit</b><span class="lx-card__ru">нормативный срок учёбы</span></div><button type="button" class="lx-say" data-say="die Regelstudienzeit" aria-label="Послушать: die Regelstudienzeit" data-ui><span class="lx-say__ico"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M11 4.702a.705.705 0 0 0-1.203-.498L6.413 7.587A1.4 1.4 0 0 1 5.416 8H3a1 1 0 0 0-1 1v6a1 1 0 0 0 1 1h2.416a1.4 1.4 0 0 1 .997.413l3.383 3.384A.705.705 0 0 0 11 19.298z" /> <path d="M16 9a5 5 0 0 1 0 6" /> <path d="M19.364 18.364a9 9 0 0 0 0-12.728" /> </svg></span></button></div>
+            <p class="lx-card__sub" data-ui><span>мн. ч.</span> <b lang="de">die Regelstudienzeiten</b></p>
+            <p class="lx-card__tags" data-ui><span class="lx-card__pos">сущ.</span><span class="lx-card__pos lx-card__pos--passive">только узнавать</span></p>
+          </div>
+          <div class="lx-card__back">
+            
+            <dl class="lx-card__forms" data-ui><div><dt>сочетание</dt><dd lang="de">in der Regelstudienzeit fertig werden</dd></div></dl>
+            <div class="lx-ex"><p class="lx-ex__tr" lang="de"><a-say>Die wenigsten werden in der Regelstudienzeit fertig.</a-say></p><p class="lx-ex__ru">Мало кто заканчивает в положенный срок.</p></div>
+            <div class="lx-ex"><p class="lx-ex__tr" lang="de"><a-say>Die Regelstudienzeit beträgt im Bachelor meist sechs Semester.</a-say></p><p class="lx-ex__ru">Нормативный срок в бакалавриате обычно шесть семестров.</p></div>
+            
+          </div>
+          <div class="lx-card__acts" data-ui><button type="button" class="lx-card__flip" aria-expanded="false">Примеры</button><button type="button" class="lx-card__know" aria-pressed="false">Знаю</button></div>
+        </article>
+      </div>
+      <div class="lx-foot" data-ui><button type="button" class="lx-btn lx-foot__next" data-tab-go="geschichte">Дальше: история</button></div>
+  </section>
 
-<section id="t"><div class="sh"><span class="n">4</span><h2>Lesetext</h2><span class="ln"></span></div><p class="ssub">Почему я хочу учиться – текст уровня B2–C1 + перевод</p>
-<div class="read"><h3>Warum ich studieren möchte</h3>
-<p>Nach dem Abitur habe ich mich entschieden, an einer <b>Universität</b> zu studieren. Ich habe mich für ein <b>Studienfach</b> entschieden, das sowohl <b>Theorie</b> als auch <b>Praxis</b> verbindet. Bevor das Semester beginnt, muss ich mich <b>immatrikulieren</b> und einen <b>Stundenplan</b> aus <b>Vorlesungen</b>, <b>Seminaren</b> und Übungen zusammenstellen. Das <b>Studium</b> verlangt viel <b>Selbstdisziplin</b>, denn niemand kontrolliert, ob man die <b>Literatur</b> liest oder die <b>Hausarbeiten</b> schreibt. Um mein Studium zu <b>finanzieren</b>, werde ich nebenbei jobben und mich um ein <b>Stipendium</b> bewerben. Mein Ziel ist es, den <b>Bachelor</b> in der <b>Regelstudienzeit</b> abzuschließen und anschließend einen <b>Master</b> zu machen. Ein <b>akademischer</b> Abschluss eröffnet mir bessere <b>Berufsaussichten</b>. Vor allem aber möchte ich mich fachlich und persönlich weiterentwickeln – denn Bildung endet meiner Meinung nach nie.</p>
-<button class="tgl" onclick="this.nextElementSibling.style.display='block';this.style.display='none'">Перевод ↓</button>
-<div class="ru" style="display:none">После аттестата я решила учиться в <b>университете</b>. Я выбрала <b>специальность</b>, которая сочетает и <b>теорию</b>, и <b>практику</b>. Прежде чем начнётся семестр, мне нужно <b>зачислиться (иммат­рикулироваться)</b> и составить <b>расписание</b> из <b>лекций</b>, <b>семинаров</b> и практических занятий. Учёба требует много <b>самодисциплины</b>, ведь никто не проверяет, читаешь ли ты <b>литературу</b> и пишешь ли <b>курсовые</b>. Чтобы <b>финансировать</b> учёбу, я буду подрабатывать и подам заявку на <b>стипендию</b>. Моя цель – закончить <b>бакалавриат</b> в <b>нормативный срок</b>, а затем получить <b>магистра</b>. <b>Академическая</b> степень открывает мне лучшие <b>карьерные перспективы</b>. Но прежде всего я хочу развиваться профессионально и личностно – ведь образование, на мой взгляд, не заканчивается никогда.</div>
-</div></section>
+  <section data-section="geschichte" data-words="208" id="p-geschichte" class="lx-panel" role="tabpanel" aria-labelledby="t-geschichte">
+      <div class="lx-ph">
+        <h2>Десять, но не десять</h2>
+        <p class="lx-kicker"><span class="lx-kicker__ico"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M15 12h-5" /> <path d="M15 8h-5" /> <path d="M19 17V5a2 2 0 0 0-2-2H4" /> <path d="M8 21h12a2 2 0 0 0 2-2v-1a1 1 0 0 0-1-1H11a1 1 0 0 0-1 1v1a2 2 0 1 1-4 0V5a2 2 0 1 0-4 0v2a1 1 0 0 0 1 1h3" /> </svg></span><span lang="de">Geschichte</span></p>
+        <p class="lx-hint">Немецкие слова нажимаются: звучат и показывают перевод.</p>
+        <div class="lx-found" data-ui><span class="lx-found__bar"><i></i></span><span>Открыто <b data-found>0</b> из <b>11</b></span></div>
+      </div>
+      <div class="lx-story">
+        <p>Дилан сказала: “Приходи на лекцию о деньгах, пускают всех”. <span role="button" tabindex="0" class="lx-tw" lang="de" data-say="Die Vorlesung" data-ru="лекция">Die Vorlesung</span> стояла в плане на десять. Я бухгалтер, у меня десять это десять. Без двух минут я вошла в <span role="button" tabindex="0" class="lx-tw" lang="de" data-say="den Hörsaal" data-ru="лекционный зал">den Hörsaal</span> под куполом. Триста мест, три окна и я. Проверила этаж, день недели и год.</p>
+        <p>В десять минут одиннадцатого я решила, что лекцию отменили, и села доедать булочку. А в четверть двери распахнулись, и вошли все сразу: сто студентов, запах кофе и <span role="button" tabindex="0" class="lx-tw" lang="de" data-say="der Dozent" data-ru="преподаватель">der Dozent</span> с мокрым зонтом. Дилан упала рядом: “В плане же стоит <span role="button" tabindex="0" class="lx-tw" lang="de" data-say="c. t." data-ru="с четвертью">c. t.</span>!” Это латынь: cum tempore, “со временем”. Пятнадцать минут подарены каждому, кто бежит с другого конца города.</p>
+        <p>Полтора часа я записывала. Вокруг шептались про <span role="button" tabindex="0" class="lx-tw" lang="de" data-say="die Klausur" data-ru="письменный экзамен">die Klausur</span>, кто-то дописывал <span role="button" tabindex="0" class="lx-tw" lang="de" data-say="die Hausarbeit" data-ru="письменная работа">die Hausarbeit</span>, кто-то искал <span role="button" tabindex="0" class="lx-tw" lang="de" data-say="die Quelle" data-ru="источник">die Quelle</span>, который точно где-то был. Я узнала, что бумажные деньги когда-то приняли за шутку. Преподаватель сказал спасибо, и тут весь зал застучал кулаками по столам.</p>
+        <p>Я прижала к себе сумку. Протест? Пожарная тревога? <span role="button" tabindex="0" class="lx-tw" lang="de" data-say="Durchgefallen" data-ru="провалился">Durchgefallen</span>? Дилан стучала громче всех и улыбалась: так здесь хлопают. Руки заняты ручкой и телефоном, а кулак свободен. Я осторожно постучала тоже. Стол ответил уверенным басом.</p>
+        <p>После лекции я зашла в <span role="button" tabindex="0" class="lx-tw" lang="de" data-say="die Sprechstunde" data-ru="приёмные часы">die Sprechstunde</span> и спросила, можно ли мне приходить ещё. Можно: есть список для гостей, <span role="button" tabindex="0" class="lx-tw" lang="de" data-say="die Frist" data-ru="крайний срок">die Frist</span> в пятницу. Я успела <span role="button" tabindex="0" class="lx-tw" lang="de" data-say="sich einschreiben" data-ru="записаться">sich einschreiben</span> в четверг. Теперь по вторникам прихожу к десяти, сажусь и пятнадцать минут ем булочку. По расписанию.</p>
+      </div>
+      <p class="lx-chips" data-ui><button type="button" class="lx-chip lx-chip--de" lang="de" data-find="Die Vorlesung">Die Vorlesung</button><button type="button" class="lx-chip lx-chip--de" lang="de" data-find="den Hörsaal">den Hörsaal</button><button type="button" class="lx-chip lx-chip--de" lang="de" data-find="der Dozent">der Dozent</button><button type="button" class="lx-chip lx-chip--de" lang="de" data-find="c. t.">c. t.</button><button type="button" class="lx-chip lx-chip--de" lang="de" data-find="die Klausur">die Klausur</button><button type="button" class="lx-chip lx-chip--de" lang="de" data-find="die Hausarbeit">die Hausarbeit</button><button type="button" class="lx-chip lx-chip--de" lang="de" data-find="die Quelle">die Quelle</button><button type="button" class="lx-chip lx-chip--de" lang="de" data-find="Durchgefallen">Durchgefallen</button><button type="button" class="lx-chip lx-chip--de" lang="de" data-find="die Sprechstunde">die Sprechstunde</button><button type="button" class="lx-chip lx-chip--de" lang="de" data-find="die Frist">die Frist</button><button type="button" class="lx-chip lx-chip--de" lang="de" data-find="sich einschreiben">sich einschreiben</button></p>
+      <div class="lx-foot" data-ui><button type="button" class="lx-btn lx-foot__next" data-tab-go="dialoge">Дальше: диалоги</button></div>
+  </section>
 
-<section id="b"><div class="sh"><span class="n">5</span><h2>Prüfungs-Booster</h2><span class="ln"></span></div><p class="ssub">Redemittel, словообразование, коллокации и пары</p>
-<div class="booster">
-<div class="bh"><svg><use href="#ic-talk"/></svg>Redemittel · Sprechen &amp; Schreiben</div>
-<div id="red"></div>
-<div class="bh nv"><svg><use href="#ic-stack"/></svg>Wortbildung · корни и производные</div>
-<div class="wb" id="wb"></div>
-<div class="bh go"><svg><use href="#ic-clock"/></svg>Mini-Grammatik · Futur I &amp; придаточные цели</div>
-<div class="gram">
-<p><b>Futur I</b> (планы/будущее): <span class="o">werden</span> + Infinitiv. Часто будущее выражают и презенсом + наречие времени.</p>
-<div class="ex">Ich <b>werde</b> Psychologie <b>studieren</b>. · Nächstes Jahr <b>fange</b> ich an (= Präsens + Zeit).</div>
-<p>Цель: <span class="o">um … zu</span> + Infinitiv (один субъект) или <span class="o">damit</span> + придаточное (разные субъекты).</p>
-<div class="ex">Ich mache ein Praktikum, <b>um</b> Erfahrung zu <b>sammeln</b>. · Sie hilft mir, <b>damit</b> ich bestehe.</div>
-</div>
-<div class="bh go"><svg><use href="#ic-doc"/></svg>Kollokationen · “слово + слово”</div>
-<div class="gram">
-<p><b>sich an der Uni</b> einschreiben / immatrikulieren · <b>ein Fach</b> studieren · <b>eine Vorlesung</b> besuchen · <b>eine Klausur</b> schreiben · <b>einen Abschluss</b> machen · <b>das Studium</b> abschließen ↔ abbrechen · <b>sich um ein Stipendium</b> bewerben · <b>Erfahrung</b> sammeln · <b>einen Schein</b> erwerben.</p>
-</div>
-<div class="bh"><svg><use href="#ic-swap"/></svg>Synonyme &amp; Gegenteile</div>
-<div id="pairs"></div>
-</div></section>
+  <section data-section="dialoge" data-words="265" id="p-dialoge" class="lx-panel" role="tabpanel" aria-labelledby="t-dialoge">
+      <div class="lx-ph">
+        <h2>Диалоги</h2>
+        <p class="lx-kicker"><span class="lx-kicker__ico"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M16 10a2 2 0 0 1-2 2H6.828a2 2 0 0 0-1.414.586l-2.202 2.202A.71.71 0 0 1 2 14.286V4a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z" /> <path d="M20 9a2 2 0 0 1 2 2v10.286a.71.71 0 0 1-1.212.502l-2.202-2.202A2 2 0 0 0 17.172 19H10a2 2 0 0 1-2-2v-1" /> </svg></span><span lang="de">Dialoge</span></p>
+        <p class="lx-hint">Реплики появляются по одной, как в мессенджере. Нажми на немецкую фразу, чтобы услышать её.</p>
+        <div class="lx-dsel" data-ui role="group" aria-label="Диалог"><button type="button" class="lx-chip" data-dlg="0" aria-pressed="true">Пустой зал</button><button type="button" class="lx-chip" data-dlg="1" aria-pressed="false">Доклад без машины времени</button><button type="button" class="lx-chip" data-dlg="2" aria-pressed="false">Приёмные часы</button></div>
+      </div>
+      <div class="lx-dlg" data-dlg-box="0">
+        <div class="lx-dlg__head"><h3>Пустой зал</h3><span class="lx-badge lx-badge--short">короткий</span></div>
+        <p class="lx-place"><span class="lx-ico"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M20 10c0 4.993-5.539 10.193-7.399 11.799a1 1 0 0 1-1.202 0C9.539 20.193 4 14.993 4 10a8 8 0 0 1 16 0" /> <circle cx="12" cy="10" r="3" /> </svg></span><span>лекционный зал под куполом, десять часов семь минут</span></p>
+        <div class="lx-chat" data-chat="0">
+          <div class="lx-msg lx-msg--me" data-line="0" data-who="0"><span class="lx-msg__ava" aria-hidden="true" data-ui>S</span><span class="lx-msg__who" lang="de">Stella</span><p class="lx-msg__tr" lang="de" data-say="Dilan, ich sitze hier ganz allein. Fällt die Vorlesung aus?">Dilan, ich sitze hier ganz allein. Fällt die Vorlesung aus?</p><p class="lx-msg__ru">Дилан, я сижу тут совсем одна. Лекция отменилась?</p></div>
+          <div class="lx-msg" data-line="1" data-who="1"><span class="lx-msg__ava" aria-hidden="true" data-ui>D</span><span class="lx-msg__who" lang="de">Dilan</span><p class="lx-msg__tr" lang="de" data-say="Nein! Schau in den Plan: zehn Uhr c. t.">Nein! Schau in den Plan: zehn Uhr c. t.</p><p class="lx-msg__ru">Нет! Посмотри в план: десять часов c. t.</p></div>
+          <div class="lx-msg lx-msg--me" data-line="2" data-who="0"><span class="lx-msg__ava" aria-hidden="true" data-ui>S</span><span class="lx-msg__who" lang="de">Stella</span><p class="lx-msg__tr" lang="de" data-say="C. t.? Ist das ein Gebäude?">C. t.? Ist das ein Gebäude?</p><p class="lx-msg__ru">C. t.? Это здание?</p></div>
+          <div class="lx-msg" data-line="3" data-who="1"><span class="lx-msg__ava" aria-hidden="true" data-ui>D</span><span class="lx-msg__who" lang="de">Dilan</span><p class="lx-msg__tr" lang="de" data-say="Das ist Latein. Es beginnt eine Viertelstunde später, um Viertel nach zehn.">Das ist Latein. Es beginnt eine Viertelstunde später, um Viertel nach zehn.</p><p class="lx-msg__ru">Это латынь. Начало на четверть часа позже, в четверть одиннадцатого.</p></div>
+          <div class="lx-msg lx-msg--me" data-line="4" data-who="0"><span class="lx-msg__ava" aria-hidden="true" data-ui>S</span><span class="lx-msg__who" lang="de">Stella</span><p class="lx-msg__tr" lang="de" data-say="Und wenn dort s. t. steht?">Und wenn dort s. t. steht?</p><p class="lx-msg__ru">А если там стоит s. t.?</p></div>
+          <div class="lx-msg" data-line="5" data-who="1"><span class="lx-msg__ava" aria-hidden="true" data-ui>D</span><span class="lx-msg__who" lang="de">Dilan</span><p class="lx-msg__tr" lang="de" data-say="Dann musst du pünktlich sein. Aber das kannst du ja.">Dann musst du pünktlich sein. Aber das kannst du ja.</p><p class="lx-msg__ru">Тогда нужно прийти вовремя. Но это ты умеешь.</p></div>
+        </div>
+        <div class="lx-chat__ctrl" data-ui><button type="button" class="lx-btn" data-next>Следующая реплика</button><button type="button" class="lx-btn lx-btn--ghost" data-all>Показать всё</button><label class="lx-switch"><input type="checkbox" data-ru checked> Перевод</label></div>
+      </div>
+      <div class="lx-dlg" data-dlg-box="1">
+        <div class="lx-dlg__head"><h3>Доклад без машины времени</h3><span class="lx-badge lx-badge--medium">средний</span></div>
+        <p class="lx-place"><span class="lx-ico"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M20 10c0 4.993-5.539 10.193-7.399 11.799a1 1 0 0 1-1.202 0C9.539 20.193 4 14.993 4 10a8 8 0 0 1 16 0" /> <circle cx="12" cy="10" r="3" /> </svg></span><span>Mensa, обеденный перерыв</span></p>
+        <div class="lx-chat" data-chat="1">
+          <div class="lx-msg lx-msg--me" data-line="0" data-who="0"><span class="lx-msg__ava" aria-hidden="true" data-ui>S</span><span class="lx-msg__who" lang="de">Stella</span><p class="lx-msg__tr" lang="de" data-say="Du siehst müde aus. Hast du wieder die ganze Nacht gelernt?">Du siehst müde aus. Hast du wieder die ganze Nacht gelernt?</p><p class="lx-msg__ru">Ты выглядишь уставшей. Опять всю ночь учила?</p></div>
+          <div class="lx-msg" data-line="1" data-who="1"><span class="lx-msg__ava" aria-hidden="true" data-ui>D</span><span class="lx-msg__who" lang="de">Dilan</span><p class="lx-msg__tr" lang="de" data-say="Morgen halte ich ein Referat, und die Gliederung stimmt noch nicht.">Morgen halte ich ein Referat, und die Gliederung stimmt noch nicht.</p><p class="lx-msg__ru">Завтра я делаю доклад, а план ещё не складывается.</p></div>
+          <div class="lx-msg lx-msg--me" data-line="2" data-who="0"><span class="lx-msg__ava" aria-hidden="true" data-ui>S</span><span class="lx-msg__who" lang="de">Stella</span><p class="lx-msg__tr" lang="de" data-say="Worüber denn?">Worüber denn?</p><p class="lx-msg__ru">А о чём?</p></div>
+          <div class="lx-msg" data-line="3" data-who="1"><span class="lx-msg__ava" aria-hidden="true" data-ui>D</span><span class="lx-msg__who" lang="de">Dilan</span><p class="lx-msg__tr" lang="de" data-say="Über Passwörter. Ich habe siebzehn Quellen und keinen einzigen Anfang.">Über Passwörter. Ich habe siebzehn Quellen und keinen einzigen Anfang.</p><p class="lx-msg__ru">О паролях. У меня семнадцать источников и ни одного начала.</p></div>
+          <div class="lx-msg lx-msg--me" data-line="4" data-who="0"><span class="lx-msg__ava" aria-hidden="true" data-ui>S</span><span class="lx-msg__who" lang="de">Stella</span><p class="lx-msg__tr" lang="de" data-say="Dann fang mit einer Frage an: Wer von euch benutzt sein Geburtsdatum?">Dann fang mit einer Frage an: Wer von euch benutzt sein Geburtsdatum?</p><p class="lx-msg__ru">Тогда начни с вопроса: кто из вас использует дату рождения?</p></div>
+          <div class="lx-msg" data-line="5" data-who="1"><span class="lx-msg__ava" aria-hidden="true" data-ui>D</span><span class="lx-msg__who" lang="de">Dilan</span><p class="lx-msg__tr" lang="de" data-say="Das ist gut! Dann hören sie wenigstens die ersten zwei Minuten zu.">Das ist gut! Dann hören sie wenigstens die ersten zwei Minuten zu.</p><p class="lx-msg__ru">Отлично! Тогда хотя бы первые две минуты они будут слушать.</p></div>
+          <div class="lx-msg lx-msg--me" data-line="6" data-who="0"><span class="lx-msg__ava" aria-hidden="true" data-ui>S</span><span class="lx-msg__who" lang="de">Stella</span><p class="lx-msg__tr" lang="de" data-say="Und danach zeigst du drei Punkte. Mehr merkt sich nach der Mensa niemand.">Und danach zeigst du drei Punkte. Mehr merkt sich nach der Mensa niemand.</p><p class="lx-msg__ru">А потом покажешь три пункта. Больше после обеда никто не запомнит.</p></div>
+          <div class="lx-msg" data-line="7" data-who="1"><span class="lx-msg__ava" aria-hidden="true" data-ui>D</span><span class="lx-msg__who" lang="de">Dilan</span><p class="lx-msg__tr" lang="de" data-say="Warum hast du eigentlich nicht weiterstudiert?">Warum hast du eigentlich nicht weiterstudiert?</p><p class="lx-msg__ru">А почему ты не стала учиться дальше?</p></div>
+          <div class="lx-msg lx-msg--me" data-line="8" data-who="0"><span class="lx-msg__ava" aria-hidden="true" data-ui>S</span><span class="lx-msg__who" lang="de">Stella</span><p class="lx-msg__tr" lang="de" data-say="Wer sagt, dass ich fertig bin?">Wer sagt, dass ich fertig bin?</p><p class="lx-msg__ru">Кто сказал, что я закончила?</p></div>
+        </div>
+        <div class="lx-chat__ctrl" data-ui><button type="button" class="lx-btn" data-next>Следующая реплика</button><button type="button" class="lx-btn lx-btn--ghost" data-all>Показать всё</button><label class="lx-switch"><input type="checkbox" data-ru checked> Перевод</label></div>
+      </div>
+      <div class="lx-dlg" data-dlg-box="2">
+        <div class="lx-dlg__head"><h3>Приёмные часы</h3><span class="lx-badge lx-badge--long">длинный</span></div>
+        <p class="lx-place"><span class="lx-ico"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M20 10c0 4.993-5.539 10.193-7.399 11.799a1 1 0 0 1-1.202 0C9.539 20.193 4 14.993 4 10a8 8 0 0 1 16 0" /> <circle cx="12" cy="10" r="3" /> </svg></span><span>кабинет доктора Ханзена, вторник</span></p>
+        <div class="lx-chat" data-chat="2">
+          <div class="lx-msg" data-line="0" data-who="0"><span class="lx-msg__ava" aria-hidden="true" data-ui>DH</span><span class="lx-msg__who" lang="de">Dr. Hansen</span><p class="lx-msg__tr" lang="de" data-say="Kommen Sie herein! Sie saßen heute in der ersten Reihe, nicht wahr?">Kommen Sie herein! Sie saßen heute in der ersten Reihe, nicht wahr?</p><p class="lx-msg__ru">Входите! Вы сегодня сидели в первом ряду, верно?</p></div>
+          <div class="lx-msg lx-msg--me" data-line="1" data-who="1"><span class="lx-msg__ava" aria-hidden="true" data-ui>S</span><span class="lx-msg__who" lang="de">Stella</span><p class="lx-msg__tr" lang="de" data-say="Ja, und eine Viertelstunde lang war ich sogar die einzige Reihe.">Ja, und eine Viertelstunde lang war ich sogar die einzige Reihe.</p><p class="lx-msg__ru">Да, а четверть часа я вообще была единственным рядом.</p></div>
+          <div class="lx-msg" data-line="2" data-who="0"><span class="lx-msg__ava" aria-hidden="true" data-ui>DH</span><span class="lx-msg__who" lang="de">Dr. Hansen</span><p class="lx-msg__tr" lang="de" data-say="Ah, das akademische Viertel. Darauf fällt jeder einmal herein.">Ah, das akademische Viertel. Darauf fällt jeder einmal herein.</p><p class="lx-msg__ru">А, академическая четверть. На неё все хоть раз попадаются.</p></div>
+          <div class="lx-msg lx-msg--me" data-line="3" data-who="1"><span class="lx-msg__ava" aria-hidden="true" data-ui>S</span><span class="lx-msg__who" lang="de">Stella</span><p class="lx-msg__tr" lang="de" data-say="Ich bin keine Studentin, sondern Buchhalterin. Darf ich trotzdem wiederkommen?">Ich bin keine Studentin, sondern Buchhalterin. Darf ich trotzdem wiederkommen?</p><p class="lx-msg__ru">Я не студентка, а бухгалтер. Можно мне всё равно приходить?</p></div>
+          <div class="lx-msg" data-line="4" data-who="0"><span class="lx-msg__ava" aria-hidden="true" data-ui>DH</span><span class="lx-msg__who" lang="de">Dr. Hansen</span><p class="lx-msg__tr" lang="de" data-say="Selbstverständlich, als Gasthörerin. Dafür müssen Sie sich nur einschreiben.">Selbstverständlich, als Gasthörerin. Dafür müssen Sie sich nur einschreiben.</p><p class="lx-msg__ru">Разумеется, вольнослушательницей. Для этого нужно только записаться.</p></div>
+          <div class="lx-msg lx-msg--me" data-line="5" data-who="1"><span class="lx-msg__ava" aria-hidden="true" data-ui>S</span><span class="lx-msg__who" lang="de">Stella</span><p class="lx-msg__tr" lang="de" data-say="Und bis wann?">Und bis wann?</p><p class="lx-msg__ru">А до какого числа?</p></div>
+          <div class="lx-msg" data-line="6" data-who="0"><span class="lx-msg__ava" aria-hidden="true" data-ui>DH</span><span class="lx-msg__who" lang="de">Dr. Hansen</span><p class="lx-msg__tr" lang="de" data-say="Die Frist endet am Freitag. Das Formular finden Sie auf der Seite der Fakultät.">Die Frist endet am Freitag. Das Formular finden Sie auf der Seite der Fakultät.</p><p class="lx-msg__ru">Срок истекает в пятницу. Бланк есть на сайте факультета.</p></div>
+          <div class="lx-msg lx-msg--me" data-line="7" data-who="1"><span class="lx-msg__ava" aria-hidden="true" data-ui>S</span><span class="lx-msg__who" lang="de">Stella</span><p class="lx-msg__tr" lang="de" data-say="Muss ich dann auch die Klausur schreiben?">Muss ich dann auch die Klausur schreiben?</p><p class="lx-msg__ru">И экзамен мне тоже нужно будет писать?</p></div>
+          <div class="lx-msg" data-line="8" data-who="0"><span class="lx-msg__ava" aria-hidden="true" data-ui>DH</span><span class="lx-msg__who" lang="de">Dr. Hansen</span><p class="lx-msg__tr" lang="de" data-say="Müssen nicht. Aber Sie dürfen, und durchfallen können Sie dabei nicht.">Müssen nicht. Aber Sie dürfen, und durchfallen können Sie dabei nicht.</p><p class="lx-msg__ru">Не обязательно. Но можно, и провалиться вы при этом не можете.</p></div>
+          <div class="lx-msg lx-msg--me" data-line="9" data-who="1"><span class="lx-msg__ava" aria-hidden="true" data-ui>S</span><span class="lx-msg__who" lang="de">Stella</span><p class="lx-msg__tr" lang="de" data-say="Das ist die erste Prüfung, vor der ich keine Angst habe.">Das ist die erste Prüfung, vor der ich keine Angst habe.</p><p class="lx-msg__ru">Это первый экзамен, которого я не боюсь.</p></div>
+          <div class="lx-msg" data-line="10" data-who="0"><span class="lx-msg__ava" aria-hidden="true" data-ui>DH</span><span class="lx-msg__who" lang="de">Dr. Hansen</span><p class="lx-msg__tr" lang="de" data-say="Wenn Sie möchten, halten Sie doch ein kurzes Referat aus der Praxis.">Wenn Sie möchten, halten Sie doch ein kurzes Referat aus der Praxis.</p><p class="lx-msg__ru">Если хотите, сделайте короткий доклад из практики.</p></div>
+          <div class="lx-msg lx-msg--me" data-line="11" data-who="1"><span class="lx-msg__ava" aria-hidden="true" data-ui>S</span><span class="lx-msg__who" lang="de">Stella</span><p class="lx-msg__tr" lang="de" data-say="Ich? Vor dreihundert Leuten?">Ich? Vor dreihundert Leuten?</p><p class="lx-msg__ru">Я? Перед тремя сотнями человек?</p></div>
+          <div class="lx-msg" data-line="12" data-who="0"><span class="lx-msg__ava" aria-hidden="true" data-ui>DH</span><span class="lx-msg__who" lang="de">Dr. Hansen</span><p class="lx-msg__tr" lang="de" data-say="Zehn Minuten über eine echte Bilanz. Die meisten hier haben noch nie eine gesehen.">Zehn Minuten über eine echte Bilanz. Die meisten hier haben noch nie eine gesehen.</p><p class="lx-msg__ru">Десять минут о настоящем балансе. Большинство здесь его никогда не видели.</p></div>
+          <div class="lx-msg lx-msg--me" data-line="13" data-who="1"><span class="lx-msg__ava" aria-hidden="true" data-ui>S</span><span class="lx-msg__who" lang="de">Stella</span><p class="lx-msg__tr" lang="de" data-say="Gut. Aber bitte s. t., sonst esse ich vor Aufregung drei Brötchen.">Gut. Aber bitte s. t., sonst esse ich vor Aufregung drei Brötchen.</p><p class="lx-msg__ru">Хорошо. Только, пожалуйста, s. t., а то от волнения я съем три булочки.</p></div>
+        </div>
+        <div class="lx-chat__ctrl" data-ui><button type="button" class="lx-btn" data-next>Следующая реплика</button><button type="button" class="lx-btn lx-btn--ghost" data-all>Показать всё</button><label class="lx-switch"><input type="checkbox" data-ru checked> Перевод</label></div>
+      </div>
+      <div class="lx-foot" data-ui><button type="button" class="lx-btn lx-foot__next" data-tab-go="uebung">Дальше: практика</button></div>
+  </section>
 
-<section id="q"><div class="sh"><span class="n">6</span><h2>Quiz</h2><span class="ln"></span></div><p class="ssub">8 вопросов – уровень B2–C1 – с ответами</p>
-<div class="quiz"><div class="qp"><i id="qbar"></i></div><div id="qbody"><div class="qt" id="qt"></div><div id="qo"></div><div class="exp" id="qe"></div></div>
-<div class="qf"><span class="qs" id="qs">0 / 8</span><button class="qn" id="qn" disabled>Weiter ›</button></div></div></section>
+  <section data-section="uebung" data-words="1" id="p-uebung" class="lx-panel" role="tabpanel" aria-labelledby="t-uebung">
+      <div class="lx-ph">
+        <h2>Практика</h2>
+        <p class="lx-kicker"><span class="lx-kicker__ico"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M17.596 12.768a2 2 0 1 0 2.829-2.829l-1.768-1.767a2 2 0 0 0 2.828-2.829l-2.828-2.828a2 2 0 0 0-2.829 2.828l-1.767-1.768a2 2 0 1 0-2.829 2.829z" /> <path d="m2.5 21.5 1.4-1.4" /> <path d="m20.1 3.9 1.4-1.4" /> <path d="M5.343 21.485a2 2 0 1 0 2.829-2.828l1.767 1.768a2 2 0 1 0 2.829-2.829l-6.364-6.364a2 2 0 1 0-2.829 2.829l1.768 1.767a2 2 0 0 0-2.828 2.829z" /> <path d="m9.6 14.4 4.8-4.8" /> </svg></span><span lang="de">Übung</span></p>
+        <ol class="lx-steps" data-ui><li data-step="l-212.ex1">Послушай</li><li data-step="l-212.ex2">Соедини</li><li data-step="l-212.ex3">Вставь слово</li></ol>
+      </div>
+      <a-exercise ref="l-212.ex1"></a-exercise>
+      <a-exercise ref="l-212.ex2"></a-exercise>
+      <a-exercise ref="l-212.ex3"></a-exercise>
+      <div class="lx-foot" data-ui><button type="button" class="lx-btn lx-foot__next" data-tab-go="quest">Дальше: квест</button></div>
+  </section>
 
-<footer>Wortschatz · Studium &amp; Universität · B1–C1</footer>
-</div>
+  <section data-section="quest" data-words="13" id="p-quest" class="lx-panel" role="tabpanel" aria-labelledby="t-quest">
+      <div class="lx-ph">
+        <h2>Вторник, ещё нет десяти</h2>
+        <p class="lx-kicker"><span class="lx-kicker__ico"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <line x1="6" x2="10" y1="11" y2="11" /> <line x1="8" x2="8" y1="9" y2="13" /> <line x1="15" x2="15.01" y1="12" y2="12" /> <line x1="18" x2="18.01" y1="10" y2="10" /> <path d="M17.32 5H6.68a4 4 0 0 0-3.978 3.59c-.006.052-.01.101-.017.152C2.604 9.416 2 14.456 2 16a3 3 0 0 0 3 3c1 0 1.5-.5 2-1l1.414-1.414A2 2 0 0 1 9.828 16h4.344a2 2 0 0 1 1.414.586L17 18c.5.5 1 1 2 1a3 3 0 0 0 3-3c0-1.545-.604-6.584-.685-7.258-.007-.05-.011-.1-.017-.151A4 4 0 0 0 17.32 5z" /> </svg></span><span lang="de">Quest</span></p>
+        <p class="lx-hint">Переписка с персонажем. Выбирай реплики: если ошибёшься, будет подсказка.</p>
+      </div>
+      <a-exercise ref="l-212.ex4" data-sim></a-exercise>
+      <div class="lx-foot" data-ui><button type="button" class="lx-btn lx-foot__next" data-tab-go="test">Дальше: тест</button></div>
+  </section>
 
-<script>
-const vocab=[
-{lvl:1,ic:'uni',art:'die',w:'Universität',tr:'университЭт',ru:'университет',ex:'Die Universität ist sehr alt.'},
-{lvl:1,ic:'book',art:'',w:'studieren',tr:'штудИрен',ru:'учиться (в вузе)',ex:'Ich studiere Medizin.'},
-{lvl:1,ic:'book',art:'das',w:'Studium',tr:'штУдиум',ru:'учёба, обучение',ex:'Das Studium dauert sechs Semester.'},
-{lvl:1,ic:'group',art:'der',w:'Student',tr:'студЭнт',ru:'студент',ex:'Der Student wohnt im Wohnheim.'},
-{lvl:1,ic:'book',art:'das',w:'Fach',tr:'фах',ru:'предмет, специальность',ex:'Welches Fach studierst du?'},
-{lvl:1,ic:'lecture',art:'die',w:'Vorlesung',tr:'фОрлезунг',ru:'лекция',ex:'Die Vorlesung beginnt um zehn.'},
-{lvl:1,ic:'group',art:'das',w:'Seminar',tr:'семинАр',ru:'семинар',ex:'Im Seminar diskutieren wir viel.'},
-{lvl:1,ic:'clock',art:'das',w:'Semester',tr:'семЭстер',ru:'семестр',ex:'Im dritten Semester wird es schwerer.'},
-{lvl:1,ic:'pen',art:'die',w:'Klausur',tr:'клаузУр',ru:'письменный экзамен',ex:'Die Klausur dauert zwei Stunden.'},
-{lvl:1,ic:'prof',art:'der',w:'Professor',tr:'профЭссор',ru:'профессор',ex:'Der Professor hält einen Vortrag.'},
-{lvl:1,ic:'lib',art:'die',w:'Bibliothek',tr:'библиотЭк',ru:'библиотека',ex:'Ich lerne in der Bibliothek.'},
-{lvl:1,ic:'cap',art:'der',w:'Hörsaal',tr:'хЁрзаль',ru:'лекционный зал',ex:'Der Hörsaal ist voll besetzt.'},
-{lvl:1,ic:'dorm',art:'das',w:'Wohnheim',tr:'вОнхайм',ru:'общежитие',ex:'Im Wohnheim ist die Miete günstig.'},
-{lvl:1,ic:'bulb',art:'',w:'lernen',tr:'лЭрнен',ru:'учить, заниматься',ex:'Für die Klausur lerne ich viel.'},
-{lvl:1,ic:'apply',art:'',w:'sich bewerben',tr:'зих бевЭрбен',ru:'подавать заявку',ex:'Ich bewerbe mich um einen Studienplatz.'},
-{lvl:1,ic:'cred',art:'die',w:'Note',tr:'нОте',ru:'оценка',ex:'Ich brauche eine gute Note.'},
-{lvl:1,ic:'doc',art:'das',w:'Referat',tr:'рефЕрат',ru:'доклад',ex:'Ich halte morgen ein Referat.'},
-{lvl:1,ic:'research',art:'',w:'forschen',tr:'фОршен',ru:'исследовать',ex:'An der Uni wird viel geforscht.'},
-{lvl:1,ic:'cap',art:'',w:'einschreiben',tr:'Айншрайбен',ru:'записываться, зачисляться',ex:'Hast du dich schon eingeschrieben?'},
-{lvl:1,ic:'globe',art:'der',w:'Campus',tr:'кАмпус',ru:'кампус',ex:'Der Campus liegt am Stadtrand.'},
-{lvl:2,ic:'cap',art:'der',w:'Bachelor',tr:'бЭчелор',ru:'бакалавр',ex:'Ich mache gerade meinen Bachelor.'},
-{lvl:2,ic:'cap',art:'der',w:'Master',tr:'мАстер',ru:'магистр',ex:'Der Master dauert vier Semester.'},
-{lvl:2,ic:'cap',art:'der',w:'Abschluss',tr:'Апшлус',ru:'диплом, окончание',ex:'Ohne Abschluss ist es schwierig.'},
-{lvl:2,ic:'cap',art:'der',w:'Studiengang',tr:'штУдиенганг',ru:'программа обучения',ex:'Der Studiengang ist sehr beliebt.'},
-{lvl:2,ic:'coins',art:'das',w:'Stipendium',tr:'стипЭндиум',ru:'стипендия (грант)',ex:'Sie hat ein Stipendium bekommen.'},
-{lvl:2,ic:'coins',art:'das',w:'BAföG',tr:'бафЁг',ru:'гос. студ. ссуда',ex:'Ohne BAföG könnte ich nicht studieren.'},
-{lvl:2,ic:'apply',art:'das',w:'Praktikum',tr:'прАктикум',ru:'практика, стажировка',ex:'Das Praktikum dauert drei Monate.'},
-{lvl:2,ic:'thesis',art:'die',w:'Hausarbeit',tr:'хАусарбайт',ru:'курсовая работа',ex:'Die Hausarbeit umfasst 15 Seiten.'},
-{lvl:2,ic:'book',art:'die',w:'Literatur',tr:'литератУр',ru:'литература (источники)',ex:'Lies die angegebene Literatur.'},
-{lvl:2,ic:'cred',art:'der',w:'Notendurchschnitt',tr:'нОтендурхшнит',ru:'средний балл',ex:'Der Notendurchschnitt entscheidet.'},
-{lvl:2,ic:'cap',art:'',w:'immatrikulieren',tr:'имматрикулИрен',ru:'зачисляться в вуз',ex:'Man muss sich immatrikulieren.'},
-{lvl:2,ic:'apply',art:'der',w:'Nebenjob',tr:'нЭбенджоб',ru:'подработка',ex:'Neben dem Studium habe ich einen Nebenjob.'},
-{lvl:2,ic:'bulb',art:'die',w:'Theorie',tr:'теорИ',ru:'теория',ex:'Die Theorie ist oft abstrakt.'},
-{lvl:2,ic:'research',art:'die',w:'Praxis',tr:'прАксис',ru:'практика',ex:'In der Praxis sieht es anders aus.'},
-{lvl:2,ic:'cred',art:'',w:'belegen',tr:'белЕген',ru:'записаться на (курс)',ex:'Ich belege drei Kurse.'},
-{lvl:3,ic:'cap',art:'der',w:'Numerus clausus',tr:'нУмерус клАузус',ru:'проходной балл (NC)',ex:'Medizin hat einen hohen Numerus clausus.'},
-{lvl:3,ic:'clock',art:'die',w:'Regelstudienzeit',tr:'рЭгельштудиенцайт',ru:'нормативный срок учёбы',ex:'Viele überschreiten die Regelstudienzeit.'},
-{lvl:3,ic:'thesis',art:'die',w:'Abschlussarbeit',tr:'Апшлусарбайт',ru:'выпускная работа',ex:'Die Abschlussarbeit kostet Nerven.'},
-{lvl:3,ic:'bulb',art:'',w:'akademisch',tr:'академИш',ru:'академический',ex:'Ein akademischer Grad öffnet Türen.'},
-{lvl:3,ic:'research',art:'die',w:'Wissenschaft',tr:'вИссеншафт',ru:'наука',ex:'Sie geht in die Wissenschaft.'},
-{lvl:3,ic:'apply',art:'die',w:'Praxiserfahrung',tr:'прАксисэрфарунг',ru:'практический опыт',ex:'Arbeitgeber schätzen Praxiserfahrung.'},
-{lvl:3,ic:'cap',art:'die',w:'Berufsaussichten',tr:'берУфсаусзихтен',ru:'карьерные перспективы',ex:'Die Berufsaussichten sind gut.'},
-{lvl:3,ic:'bulb',art:'die',w:'Selbstdisziplin',tr:'зЭльбстдисциплин',ru:'самодисциплина',ex:'Studieren erfordert Selbstdisziplin.'},
-{lvl:3,ic:'globe',art:'die',w:'Studiengebühren',tr:'штУдиенгебюрен',ru:'плата за обучение',ex:'In Deutschland gibt es kaum Studiengebühren.'},
-{lvl:3,ic:'cap',art:'die',w:'Hochschule',tr:'хОхшуле',ru:'вуз (высшая школа)',ex:'Eine Fachhochschule ist praxisnäher.'}
-];
-const phrases=[
-{de:'sich an der Uni einschreiben',tr:'',ru:'записаться в университет'},
-{de:'ein Fach studieren',tr:'айн фах штудИрен',ru:'изучать специальность'},
-{de:'eine Vorlesung besuchen',tr:'',ru:'посещать лекцию'},
-{de:'einen Kurs belegen',tr:'Айнен курс белЕген',ru:'записаться на курс'},
-{de:'eine Klausur schreiben',tr:'Айне клаузУр шрАйбен',ru:'писать экзамен'},
-{de:'ein Referat halten',tr:'айн рефЕрат хАльтен',ru:'делать доклад'},
-{de:'eine Hausarbeit schreiben',tr:'',ru:'писать курсовую'},
-{de:'das Studium abschließen',tr:'',ru:'окончить учёбу'},
-{de:'das Studium abbrechen',tr:'',ru:'бросить учёбу'},
-{de:'einen Abschluss machen',tr:'',ru:'получить диплом'},
-{de:'sich um ein Stipendium bewerben',tr:'',ru:'подать на стипендию'},
-{de:'Praxiserfahrung sammeln',tr:'',ru:'набираться опыта'},
-{de:'das Studium finanzieren',tr:'',ru:'финансировать учёбу'},
-{de:'in der Regelstudienzeit bleiben',tr:'',ru:'укладываться в срок'},
-{de:'einen guten Notendurchschnitt haben',tr:'',ru:'иметь высокий средний балл'},
-{de:'ein Praktikum machen',tr:'айн прАктикум мАхен',ru:'проходить практику'},
-{de:'an einem Seminar teilnehmen',tr:'',ru:'участвовать в семинаре'},
-{de:'die Prüfung wiederholen',tr:'',ru:'пересдавать экзамен'},
-{de:'sich fachlich weiterentwickeln',tr:'',ru:'развиваться профессионально'},
-{de:'Theorie und Praxis verbinden',tr:'',ru:'сочетать теорию и практику'},
-{de:'einen Studienplatz bekommen',tr:'',ru:'получить место в вузе'},
-{de:'nebenbei jobben',tr:'нЭбенбай джОббен',ru:'подрабатывать'}
-];
-const redemittel=[
-{de:'Ich habe mich für das Studienfach … entschieden, weil …',ru:'Я выбрала специальность …, потому что …'},
-{de:'Mein Ziel ist es, den Bachelor / Master abzuschließen.',ru:'Моя цель – получить бакалавра / магистра.'},
-{de:'Ein Vorteil eines Studiums ist, dass …',ru:'Плюс высшего образования в том, что …'},
-{de:'Im Vergleich zur Ausbildung bietet das Studium …',ru:'По сравнению с профобучением вуз даёт …'},
-{de:'Studieren erfordert viel Selbstdisziplin und …',ru:'Учёба требует много самодисциплины и …'},
-{de:'Einerseits … , andererseits …',ru:'С одной стороны … , с другой …'},
-{de:'Ich bin der Meinung, dass Theorie und Praxis …',ru:'Я считаю, что теория и практика …'},
-{de:'Es wäre sinnvoll, vorher ein Praktikum zu machen.',ru:'Имело бы смысл сначала пройти практику.'},
-{de:'Was die Finanzierung angeht, …',ru:'Что касается финансирования, …'},
-{de:'Letztlich eröffnet ein Abschluss bessere Berufsaussichten.',ru:'В итоге диплом открывает лучшие перспективы.'}
-];
-const wordbuild=[
-{root:'studieren (учиться)',d:'das <b>Studium</b> · der <b>Student</b> · der <b>Studien</b>gang · der/die <b>Studier</b>ende · die <b>Studien</b>gebühr'},
-{root:'die Wissenschaft (наука)',d:'der <b>Wissenschaft</b>ler · <b>wissenschaft</b>lich · die Natur<b>wissenschaft</b> · die Geistes<b>wissenschaft</b>'},
-{root:'forschen (исследовать)',d:'die <b>Forsch</b>ung · der <b>Forsch</b>er · er<b>forsch</b>en · das <b>Forsch</b>ungsprojekt'},
-{root:'lehren (учить)',d:'die <b>Lehr</b>e · der <b>Lehr</b>stuhl · der <b>Lehr</b>beauftragte · die <b>Lehr</b>veranstaltung'},
-{root:'bilden (формировать)',d:'die <b>Bildung</b> · die Aus<b>bildung</b> · die Fort<b>bildung</b> · die Weiter<b>bildung</b> · <b>bildung</b>spolitisch'}
-];
-const pairs=[
-{a:'die Theorie',b:'die Praxis',t:'opp',ru:'теория / практика'},
-{a:'der Bachelor',b:'der Master',t:'opp',ru:'бакалавр / магистр'},
-{a:'abschließen',b:'abbrechen',t:'opp',ru:'окончить / бросить'},
-{a:'die Vorlesung',b:'das Seminar',t:'opp',ru:'лекция / семинар'},
-{a:'das Studium',b:'die Ausbildung',t:'opp',ru:'вуз / профобучение'},
-{a:'die Klausur',b:'die Prüfung',t:'syn',ru:'письм. экзамен / экзамен'},
-{a:'sich einschreiben',b:'sich immatrikulieren',t:'syn',ru:'зачисляться'},
-{a:'bestehen',b:'durchfallen',t:'opp',ru:'сдать / провалить'},
-{a:'der Hörsaal',b:'der Seminarraum',t:'opp',ru:'лекц. зал / аудитория'}
-];
-const quiz=[
-{q:'“Я буду изучать психологию” (Futur I) –',o:['Ich werde Psychologie studieren','Ich werde Psychologie studiert','Ich bin Psychologie studieren'],a:0,ex:'Futur I = werden + Infinitiv: werde … studieren.'},
-{q:'“Я делаю практику, чтобы набраться опыта” –',o:['damit ich Erfahrung sammeln','um Erfahrung zu sammeln','für Erfahrung sammeln'],a:1,ex:'Один субъект → um … zu + Infinitiv: um Erfahrung zu sammeln.'},
-{q:'Артикль слова „Stipendium“ –',o:['der','die','das'],a:2,ex:'das Stipendium (лат. на -um → средний род).'},
-{q:'„Numerus clausus“ – это –',o:['срок учёбы','проходной балл','стипендия'],a:1,ex:'NC – ограничение приёма по среднему баллу.'},
-{q:'“Записаться на курс” –',o:['einen Kurs belegen','einen Kurs bestehen','einen Kurs halten'],a:0,ex:'einen Kurs belegen – устойчивая коллокация.'},
-{q:'„damit“ используют, когда –',o:['один субъект','разные субъекты','нет глагола'],a:1,ex:'damit – для разных субъектов; um…zu – для одного.'},
-{q:'Противоположность „abschließen“ –',o:['belegen','abbrechen','einschreiben'],a:1,ex:'das Studium abbrechen – бросить (антоним abschließen).'},
-{q:'„Regelstudienzeit“ означает –',o:['нормативный срок учёбы','правила вуза','расписание'],a:0,ex:'Regelstudienzeit – стандартная длительность программы.'}
-];
-const vc=document.getElementById('vocab');let cur=0;
-vocab.forEach(v=>{if(v.lvl!==cur){cur=v.lvl;const h=document.createElement('div');h.className='lvl l'+cur;h.textContent=cur===1?'B1 · Grundwortschatz':cur===2?'B2 · Aufbauwortschatz':'C1 · Oberstufe';vc.appendChild(h);}
-const a=v.art?'<span class="art '+v.art+'">'+v.art+'</span> ':'';
-const d=document.createElement('div');d.className='w l'+v.lvl;d.innerHTML='<div class="ic"><svg><use href="#ic-'+v.ic+'"/></svg></div><div class="b"><div class="t">'+a+v.w+'</div><div class="tr">'+v.tr+'</div><div class="ru">'+v.ru+'</div><div class="ex">'+v.ex+'</div></div>';vc.appendChild(d);});
-const pc=document.getElementById('phr');phrases.forEach(p=>{const d=document.createElement('div');d.className='p';d.innerHTML='<div class="de">'+p.de+'</div>'+(p.tr?'<div class="tr">['+p.tr+']</div>':'')+'<div class="ru">'+p.ru+'</div>';pc.appendChild(d);});
-const rc=document.getElementById('red');redemittel.forEach(r=>{const d=document.createElement('div');d.className='red';d.innerHTML='<div class="de">'+r.de+'</div><div class="ru">'+r.ru+'</div>';rc.appendChild(d);});
-const wbc=document.getElementById('wb');wordbuild.forEach(w=>{const d=document.createElement('div');d.className='wbi';d.innerHTML='<div class="root">'+w.root+'</div><div class="deriv">'+w.d+'</div>';wbc.appendChild(d);});
-const prc=document.getElementById('pairs');pairs.forEach(p=>{const d=document.createElement('div');d.className='pair';d.innerHTML='<span class="l">'+p.a+'</span><span class="sym">'+(p.t==='opp'?'≠':'=')+'</span><span class="r">'+p.b+'</span><span class="pru">'+p.ru+'</span>';prc.appendChild(d);});
-let qi=0,sc=0,ans=false;const qt=document.getElementById('qt'),qo=document.getElementById('qo'),qe=document.getElementById('qe'),qbar=document.getElementById('qbar'),qs=document.getElementById('qs'),qn=document.getElementById('qn'),qbody=document.getElementById('qbody');
-function rq(){ans=false;qn.disabled=true;qe.className='exp';const it=quiz[qi];qt.textContent=(qi+1)+'. '+it.q;qo.innerHTML='';qbar.style.width=(qi/quiz.length*100)+'%';it.o.forEach((o,i)=>{const b=document.createElement('button');b.className='opt';b.textContent=o;b.onclick=()=>pick(i,b,it);qo.appendChild(b);});}
-function pick(i,b,it){if(ans)return;ans=true;[...qo.children].forEach((x,j)=>{x.disabled=true;if(j===it.a)x.classList.add('ok');});if(i!==it.a)b.classList.add('no');if(i===it.a)sc++;qs.textContent=sc+' / '+quiz.length;qe.textContent='✔ '+it.ex;qe.className='exp show';qn.disabled=false;}
-qn.onclick=()=>{if(qi<quiz.length-1){qi++;rq();}else{qbar.style.width='100%';const p=Math.round(sc/quiz.length*100);qbody.innerHTML='<div class="qr"><div class="big">'+sc+' / '+quiz.length+'</div><p>'+(p>=80?'Ausgezeichnet!':p>=50?'Gut gemacht!':'Weiter üben!')+' ('+p+'%)</p></div>';qn.textContent='Neu';qn.onclick=()=>location.reload();}};
-rq();
+  <section data-section="test" data-words="11" id="p-test" class="lx-panel" role="tabpanel" aria-labelledby="t-test">
+      <div class="lx-ph">
+        <h2>Тест</h2>
+        <p class="lx-kicker"><span class="lx-kicker__ico"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M21.801 10A10 10 0 1 1 17 3.335" /> <path d="m9 11 3 3L22 4" /> </svg></span><span lang="de">Test</span></p>
+        <p>Вопросы по словам и фразам урока. Нужно 80%, чтобы урок засчитался.</p>
+      </div>
+      <a-quiz ref="l-212.check1"></a-quiz>
+      <div class="lx-res" data-ui hidden></div>
+      <div class="lx-foot" data-ui><button type="button" class="lx-btn lx-foot__next" data-tab-go="merkzettel">Дальше: итог</button></div>
+  </section>
+
+  <section data-section="merkzettel" data-words="60" id="p-merkzettel" class="lx-panel" role="tabpanel" aria-labelledby="t-merkzettel">
+      <div class="lx-ph">
+        <h2>Итог урока</h2>
+        <p class="lx-kicker"><span class="lx-kicker__ico"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M13.4 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-7.4" /> <path d="M2 6h4" /> <path d="M2 10h4" /> <path d="M2 14h4" /> <path d="M2 18h4" /> <path d="M21.378 5.626a1 1 0 1 0-3.004-3.004l-5.01 5.012a2 2 0 0 0-.506.854l-.837 2.87a.5.5 0 0 0 .62.62l2.87-.837a2 2 0 0 0 .854-.506z" /> </svg></span><span lang="de">Merkzettel</span></p>
+        <div class="lx-cheat__ctrl" data-ui><label class="lx-switch"><input type="checkbox" data-hide-ru> Скрыть перевод</label></div>
+      </div>
+      <table class="lx-table"><tbody>
+        <tr><td lang="de" data-say="die Vorlesung"><i class="lx-art lx-art--die">die</i> Vorlesung<small data-ui><span>мн. ч.</span> die Vorlesungen</small></td><td>лекция</td></tr>
+        <tr><td lang="de" data-say="der Hörsaal"><i class="lx-art lx-art--der">der</i> Hörsaal<small data-ui><span>мн. ч.</span> die Hörsäle</small></td><td>лекционный зал</td></tr>
+        <tr><td lang="de" data-say="der Dozent"><i class="lx-art lx-art--der">der</i> Dozent<small data-ui><span>мн. ч.</span> die Dozenten</small></td><td>преподаватель вуза</td></tr>
+        <tr><td lang="de" data-say="das Fach"><i class="lx-art lx-art--das">das</i> Fach<small data-ui><span>мн. ч.</span> die Fächer</small></td><td>учебный предмет</td></tr>
+        <tr><td lang="de" data-say="der Studiengang"><i class="lx-art lx-art--der">der</i> Studiengang<small data-ui><span>мн. ч.</span> die Studiengänge</small></td><td>учебная программа</td></tr>
+        <tr><td lang="de" data-say="die Mensa"><i class="lx-art lx-art--die">die</i> Mensa<small data-ui><span>мн. ч.</span> die Mensen</small></td><td>студенческая столовая</td></tr>
+        <tr><td lang="de" data-say="die Fakultät"><i class="lx-art lx-art--die">die</i> Fakultät<small data-ui><span>мн. ч.</span> die Fakultäten</small></td><td>факультет</td></tr>
+        <tr><td lang="de" data-say="das Referat"><i class="lx-art lx-art--das">das</i> Referat<small data-ui><span>мн. ч.</span> die Referate</small></td><td>доклад на семинаре</td></tr>
+        <tr><td lang="de" data-say="die Hausarbeit"><i class="lx-art lx-art--die">die</i> Hausarbeit<small data-ui><span>мн. ч.</span> die Hausarbeiten</small></td><td>письменная работа по предмету</td></tr>
+        <tr><td lang="de" data-say="die Klausur"><i class="lx-art lx-art--die">die</i> Klausur<small data-ui><span>мн. ч.</span> die Klausuren</small></td><td>письменный экзамен</td></tr>
+        <tr><td lang="de" data-say="die Quelle"><i class="lx-art lx-art--die">die</i> Quelle<small data-ui><span>мн. ч.</span> die Quellen</small></td><td>источник</td></tr>
+        <tr><td lang="de" data-say="die Abschlussarbeit"><i class="lx-art lx-art--die">die</i> Abschlussarbeit<small data-ui><span>мн. ч.</span> die Abschlussarbeiten</small></td><td>дипломная работа</td></tr>
+        <tr><td lang="de" data-say="belegen">belegen<small data-ui>er belegt, hat belegt</small></td><td>записываться на курс</td></tr>
+        <tr><td lang="de" data-say="bestehen">bestehen<small data-ui>er besteht, hat bestanden</small></td><td>успешно сдать</td></tr>
+        <tr><td lang="de" data-say="durchfallen">durchfallen<small data-ui>er fällt durch, ist durchgefallen</small></td><td>провалить экзамен</td></tr>
+        <tr><td lang="de" data-say="die Gliederung"><i class="lx-art lx-art--die">die</i> Gliederung<small data-ui><span>мн. ч.</span> die Gliederungen</small></td><td>план работы</td></tr>
+        <tr><td lang="de" data-say="die Anwesenheitspflicht"><i class="lx-art lx-art--die">die</i> Anwesenheitspflicht<small data-ui><span>только ед. ч.</span></small></td><td>обязательное посещение</td></tr>
+        <tr><td lang="de" data-say="sich einschreiben">sich einschreiben<small data-ui>er schreibt sich ein, hat sich eingeschrieben</small></td><td>официально записаться в вуз</td></tr>
+        <tr><td lang="de" data-say="die Frist"><i class="lx-art lx-art--die">die</i> Frist<small data-ui><span>мн. ч.</span> die Fristen</small></td><td>крайний срок</td></tr>
+        <tr><td lang="de" data-say="die Sprechstunde"><i class="lx-art lx-art--die">die</i> Sprechstunde<small data-ui><span>мн. ч.</span> die Sprechstunden</small></td><td>приёмные часы</td></tr>
+        <tr><td lang="de" data-say="das Stipendium"><i class="lx-art lx-art--das">das</i> Stipendium<small data-ui><span>мн. ч.</span> die Stipendien</small></td><td>стипендия</td></tr>
+        <tr><td lang="de" data-say="anerkennen">anerkennen<small data-ui>er erkennt an, hat anerkannt</small></td><td>признавать диплом</td></tr>
+        <tr><td lang="de" data-say="abbrechen">abbrechen<small data-ui>er bricht ab, hat abgebrochen</small></td><td>бросать на полпути</td></tr>
+        <tr><td lang="de" data-say="die Zulassung"><i class="lx-art lx-art--die">die</i> Zulassung<small data-ui><span>мн. ч.</span> die Zulassungen</small></td><td>допуск к учёбе</td></tr>
+        <tr><td lang="de" data-say="der Semesterbeitrag"><i class="lx-art lx-art--der">der</i> Semesterbeitrag<small data-ui><span>мн. ч.</span> die Semesterbeiträge</small></td><td>взнос за семестр</td></tr>
+        <tr><td lang="de" data-say="die Regelstudienzeit"><i class="lx-art lx-art--die">die</i> Regelstudienzeit<small data-ui><span>мн. ч.</span> die Regelstudienzeiten</small></td><td>нормативный срок учёбы</td></tr>
+      </tbody></table>
+      
+      
+  </section>
+</main>
+
+<template data-achievement data-title="+26 слов в копилке" data-kicker="Урок пройден" data-text="Учёба и университет. Эти слова теперь твои.">
+  <svg class="lx-stamp" viewBox="0 0 160 160" aria-hidden="true">
+    <defs><path id="lx-ring" d="M80 80m-57 0a57 57 0 1 1 114 0a57 57 0 1 1-114 0"/></defs>
+    <circle cx="80" cy="80" r="74" fill="var(--lx-paper)" stroke="var(--lx-accent)" stroke-width="5"/>
+    <circle cx="80" cy="80" r="45" fill="none" stroke="var(--lx-accent)" stroke-width="1.5" stroke-dasharray="3 4"/>
+    <text font-size="14" font-weight="800" fill="var(--lx-accent)"><textPath href="#lx-ring" textLength="352" lengthAdjust="spacing">Hamburg · B2 · Hamburg · B2 · Hamburg · B2 · </textPath></text>
+    <text class="lx-stamp__n" x="80" y="88" text-anchor="middle" font-size="34" font-weight="900" fill="var(--lx-accent)">+26</text>
+    <text x="80" y="107" text-anchor="middle" font-size="13" font-weight="800" fill="var(--lx-ink)">Wörter</text>
+  </svg>
+</template>
+
+<script src="../kit/v1/gsap.min.js"></script>
+<script type="module" src="../kit/v1/kit.js"></script>
+<script src="../kit/v1/tracker.js" defer></script>
+<script src="../kit/v1/lexicon.js" defer></script>
+<script type="module">
+/* l-212: university portal with a working clock (c. t. adds a quarter, then the doors open), verb form that turns into a semester plan, timetable trainer */
+(function () {
+  const $ = (s, r = document) => r.querySelector(s);
+  const $$ = (s, r = document) => [...r.querySelectorAll(s)];
+  const gsap = window.gsap;
+  const calm = matchMedia('(prefers-reduced-motion: reduce)').matches || !gsap;
+  const el = (tag, cls, html) => { const e = document.createElement(tag); if (cls) e.className = cls; if (html) e.innerHTML = html; return e; };
+  const btn = (cls, html) => { const b = el('button', cls, html); b.type = 'button'; return b; };
+  const say = (t) => window.LessonKit?.speak(t);
+
+  const SEAM = ['Abschluss-arbeit', 'Anwesenheits-pflicht', 'Regel-studienzeit', 'Semester-beitrag', 'Semester-beiträge', 'Studien-gang', 'Studien-gänge', 'Sprech-stunde', 'Vor-lesung', 'Haus-arbeit', 'einge-schrieben', 'durchge-fallen', 'Zu-lassung', 'Gliede-rung'];
+  $$('.lx-card__tr, .lx-card__sub b, .lx-card dd, .lx-table td[lang]').forEach((e) => {
+    const w = document.createTreeWalker(e, NodeFilter.SHOW_TEXT);
+    while (w.nextNode()) SEAM.forEach((m) => { w.currentNode.data = w.currentNode.data.replace(m.replace('-', ''), m.replace('-', '\u00ad')); });
+  });
+  /* headings: thin first word, bold rest */
+  $$('.lx-panel h2').forEach((h) => { const t = h.textContent.trim().split(' '); if (t.length > 1) { const first = t.shift(); h.innerHTML = `<i>${first}</i> ${t.join(' ')}`; } });
+
+  /* radio row on every card: article for nouns, hat or ist for verbs */
+  $$('.lx-card').forEach((c) => {
+    const a = $('.lx-art', c); const sub = $('.lx-card__sub b', c)?.textContent || '';
+    const set = a ? ['der', 'die', 'das'] : ['hat', 'ist']; const on = a ? a.textContent : /, ist /.test(sub) ? 'ist' : 'hat';
+    const row = el('p', `su-art${a ? '' : ' is-two'}`, set.map((x) => `<span${x === on ? ' class="on"' : ''}>${x}</span>`).join('')); row.lang = 'de'; row.dataset.ui = ''; row.setAttribute('aria-hidden', 'true'); c.prepend(row);
+  });
+
+  /* ---------- first screen ---------- */
+  const hero = $('.lx-hero'); const h1 = $('h1', hero);
+  const two = h1.textContent.trim().split(/\s+(?=&)/);
+  if (two.length === 2) { h1.setAttribute('aria-label', h1.textContent.trim()); h1.innerHTML = `${two[0]} <em>${two[1].replace('&', '&amp;').replace(' ', '\u00a0')}</em>`; }
+  const go = btn('su-go', 'Zur Vorlesung'); go.lang = 'de'; go.dataset.ui = ''; go.addEventListener('click', () => $('.lx-tab')?.click());
+  $('.lx-hero__intro', hero).after(go);
+  const uni = $('.su-uni'); const hH = $('.su-h', uni); const mH = $('.su-m', uni); const arc = $('.su-q', uni);
+  const form = el('div', 'su-form', '<b lang="de">Dienstag, 10 Uhr</b><div class="su-rad" role="group" aria-label="Beginn"><button type="button" lang="de">c. t.</button><button type="button" lang="de">s. t.</button></div><p class="su-when"><span lang="de">Es geht los um</span><strong>10:15</strong></p>');
+  form.dataset.ui = ''; $('.lx-scene').after(form);
+  const rad = $$('.su-rad button', form); const when = $('strong', form); let tl;
+  const time = (m) => { mH.setAttribute('transform', `rotate(${m * 6} 50 50)`); hH.setAttribute('transform', `rotate(${300 + m / 2} 50 50)`); arc.style.strokeDashoffset = 100 - (m / 60) * 100; when.textContent = `10:${String(Math.round(m)).padStart(2, '0')}`; };
+  const start = (k, quick = calm) => {
+    rad.forEach((b, i) => b.setAttribute('aria-pressed', String(i === k))); tl?.kill(); const goal = k ? 0 : 15;
+    if (quick) { time(goal); uni.classList.add('is-open'); return; }
+    const shut = $('.su-shut', uni); const o = { m: 0 }; uni.classList.remove('is-open'); time(0);
+    tl = gsap.timeline().set(shut, { opacity: 1 }, 0);
+    if (goal) tl.to(o, { m: goal, duration: 2, ease: 'power1.inOut', onUpdate: () => time(o.m) }, 0.7);
+    tl.to(shut, { opacity: 0, duration: 0.45, ease: 'power2.out' }, goal ? 2.75 : 0.5).fromTo(uni, { scale: 1 }, { scale: 1.02, transformOrigin: '50% 100%', duration: 0.18, yoyo: true, repeat: 1 }, goal ? 2.75 : 0.5);
+  };
+  rad.forEach((b, i) => b.addEventListener('click', () => { start(i); say(i ? 'Zehn Uhr, sine tempore. Die Vorlesung beginnt um Punkt zehn.' : 'Zehn Uhr, cum tempore. Die Vorlesung beginnt um Viertel nach zehn.'); }));
+  uni.addEventListener('click', () => start(rad[0].getAttribute('aria-pressed') === 'true' ? 1 : 0));
+  if (calm) start(0); else {
+    rad.forEach((b, i) => b.setAttribute('aria-pressed', String(!i))); time(0);
+    gsap.timeline({ defaults: { ease: 'power3.out' } })
+      .from(h1, { x: -40, opacity: 0, duration: 0.7, clearProps: 'transform,opacity' }, 0)
+      .from(uni, { y: 90, opacity: 0, duration: 0.9, clearProps: 'transform,opacity' }, 0.05)
+      .from(form, { y: 40, opacity: 0, duration: 0.6, clearProps: 'transform,opacity' }, 0.35)
+      .add(() => start(0), 1.1);
+  }
+
+  /* ---------- the form: every noun has its verb ---------- */
+  const ph = $('#p-woerter .lx-ph');
+  if (ph) {
+    const R = [
+      ['ein Seminar', 'семинар', ['schreiben', 'belegen', 'einhalten'], 1, 'belegen: занять место на курсе.', 'Oktober', 'Ich habe ein Seminar <mark>belegt</mark>.', 'Я записалась на семинар.'],
+      ['ein Referat', 'доклад', ['halten', 'machen', 'bestehen'], 0, 'halten: доклад держат перед всеми.', 'Dezember', 'Ich habe ein Referat <mark>gehalten</mark>.', 'Я сделала доклад.'],
+      ['eine Frist', 'срок', ['bestehen', 'belegen', 'einhalten'], 2, 'einhalten: соблюсти, уложиться вовремя.', 'Januar', 'Ich habe die Frist <mark>eingehalten</mark>.', 'Я уложилась в срок.'],
+      ['eine Klausur', 'письменный экзамен', ['halten', 'schreiben', 'einhalten'], 1, 'schreiben: письменный экзамен пишут.', 'Februar', 'Ich habe eine Klausur <mark>geschrieben</mark>.', 'Я написала экзамен.'],
+      ['eine Prüfung', 'испытание', ['belegen', 'einhalten', 'bestehen'], 2, 'bestehen: выдержать, то есть сдать.', 'März', 'Ich habe die Prüfung <mark>bestanden</mark>!', 'Я сдала!'],
+    ];
+    const box = el('div', 'su-app', `<div class="su-app__h"><h3>Анкета семестра</h3><p>Выбери глагол к каждому слову. Когда все пять на месте, анкета построит план семестра.</p></div><div class="su-rows">${R.map((r) => `<div class="su-row"><b lang="de">${r[0]}<small lang="ru">${r[1]}</small></b><div role="group" aria-label="${r[0]}" lang="de">${r[2].map((v) => `<button type="button">${v}</button>`).join('')}</div></div>`).join('')}</div><div class="su-end"><p aria-live="polite">Осталось слов: 5</p><button type="button" class="lx-btn" disabled>Построить план</button></div>`);
+    box.dataset.ui = ''; const rows = $$('.su-row', box); const note = $('.su-end p', box); const make = $('.su-end .lx-btn', box); let left = R.length;
+    rows.forEach((row, i) => { const bs = $$('button', row); bs.forEach((b, k) => b.addEventListener('click', () => {
+      if (row.classList.contains('is-ok')) return; const r = R[i];
+      if (k === r[3]) {
+        bs.forEach((x) => { x.classList.remove('is-no'); x.setAttribute('aria-pressed', String(x === b)); }); row.classList.add('is-ok'); left -= 1; note.textContent = left ? `${r[4]} Осталось слов: ${left}` : r[4]; say(`${r[0]} ${b.textContent}`); if (!left) make.disabled = false;
+        if (!calm) gsap.fromTo(b, { scale: 0.9 }, { scale: 1, duration: 0.45, ease: 'elastic.out(1, .5)' });
+      } else { b.classList.add('is-no'); note.textContent = `${b.textContent} сюда не подходит.`; if (!calm) gsap.fromTo(b, { x: 0 }, { keyframes: { x: [0, -6, 5, -3, 0] }, duration: 0.35 }); }
+    })); });
+    make.addEventListener('click', () => {
+      const plan = el('ol', 'su-plan', R.map((r) => `<li><small lang="de">${r[5]}</small><b lang="de">${r[6]}</b><span>${r[7]}</span></li>`).join('')); make.parentElement.replaceWith(plan);
+      if (!calm) gsap.from($$('li', plan), { y: 24, opacity: 0, duration: 0.5, stagger: 0.14, ease: 'power3.out', clearProps: 'transform,opacity' });
+      say($$('b', plan).map((x) => x.textContent).join(' '));
+    });
+    ph.after(box);
+  }
+
+  /* ---------- story: arch with the reading room, then the academic quarter ---------- */
+  const st = $('.lx-story');
+  if (st) {
+    const tale = el('div', 'su-tale'); st.before(tale); const arch = el('div', 'su-arch', '<img src="media/lesesaal.webp" width="560" height="658" alt="" loading="lazy" decoding="async"><span lang="de">Der Lesesaal</span>'); arch.dataset.ui = ''; tale.append(arch, st);
+    const Q = [['Statistik', 8, 'c. t.'], ['Klausur', 14, 's. t.'], ['Seminar', 16, 'c. t.'], ['Referate', 18, 's. t.']];
+    const f = (h, m) => `${h}:${String(m).padStart(2, '0')}`; const TXT = { 8: 'acht', 14: 'vierzehn', 16: 'sechzehn', 18: 'achtzehn' };
+    const box = el('div', 'su-viertel', `<div class="su-dial"><svg viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="48" fill="#101A2E"/><circle cx="50" cy="50" r="43" fill="#fff"/><path class="su-sec" d="M50 50V9a41 41 0 0 1 41 41z" fill="#F2B632"/><g stroke="#101A2E" stroke-width="2" stroke-linecap="round">${[...Array(12)].map((_, i) => `<path d="M50 ${i % 3 ? 10 : 9}v${i % 3 ? 3 : 6}" transform="rotate(${i * 30} 50 50)"/>`).join('')}</g><path class="su-bh" d="M50 53V29" stroke="#101A2E" stroke-width="4.500" stroke-linecap="round"/><path class="su-bm" d="M50 55V15" stroke="#2563EB" stroke-width="3" stroke-linecap="round"/><path class="su-tick" d="M50 58V13" stroke="#B0305C" stroke-width="1"/><circle cx="50" cy="50" r="3.500" fill="#101A2E"/></svg></div><div><h3>Академическая четверть</h3><p>c. t. дарит пятнадцать минут, s. t. не дарит ничего. Когда садиться на место?</p></div><div class="su-line"><p lang="de"><span></span><span></span></p><div class="su-rad" role="group" aria-label="Время"></div></div><p class="su-msg" aria-live="polite"></p>`);
+    box.dataset.ui = ''; const sec = $('.su-sec', box); const bh = $('.su-bh', box); const bm = $('.su-bm', box); const msg = $('.su-msg', box); const opts = $('.su-rad', box); let n = 0; const now = { h: 8, m: 0 };
+    const hands = () => { bh.setAttribute('transform', `rotate(${(now.h % 12) * 30 + now.m / 2} 50 50)`); bm.setAttribute('transform', `rotate(${now.m * 6} 50 50)`); };
+    const to = (h, m) => { if (calm) { now.h = h; now.m = m; hands(); return; } gsap.to(now, { h, m, duration: 0.8, ease: 'power2.inOut', onUpdate: hands }); };
+    const draw = () => {
+      const [t, h, k] = Q[n]; const [a, b] = $$('.su-line p span', box); a.textContent = t; b.textContent = `${h} Uhr ${k}`; msg.textContent = ''; msg.className = 'su-msg'; sec.style.opacity = 0; to(h, 0);
+      const list = [[f(h, 0), 0], [f(h, 15), 15]]; opts.replaceChildren(...list.map(([x, m]) => { const o = btn('', x); o.addEventListener('click', () => {
+        const good = (k === 'c. t.') === (m === 15); $$('button', opts).forEach((z) => z.classList.remove('is-no'));
+        if (!good) { o.classList.add('is-no'); msg.className = 'su-msg is-no'; msg.textContent = m ? 'Опоздала! s. t. значит ровно.' : 'Зал ещё пуст. c. t. добавляет четверть часа.'; return; }
+        $$('button', opts).forEach((z) => { z.setAttribute('aria-pressed', String(z === o)); z.disabled = true; }); to(h, m); sec.style.opacity = m ? 1 : 0; msg.className = 'su-msg is-ok'; msg.textContent = m ? 'Верно: четверть подарена.' : 'Верно: минута в минуту.';
+        say(m ? `Es beginnt um Viertel nach ${TXT[h]}.` : `Es beginnt um Punkt ${TXT[h]}.`); n = (n + 1) % Q.length; setTimeout(draw, 2600);
+      }); return o; }));
+    };
+    tale.after(box); draw();
+  }
+
+  /* ---------- recap: student card ---------- */
+  const tb = $('.lx-table');
+  if (tb) { const c = el('div', 'su-card', '<div class="su-card__h"><div><b lang="de">Studierendenausweis</b><span lang="de">Gasthörerin Stella, Hamburg</span></div><img src="media/uni.webp" width="900" height="902" alt="" loading="lazy" decoding="async"></div>'); $('b', c).innerHTML = 'Studierenden\u00adausweis'; tb.before(c); c.append(tb); }
+})();
 </script>
-</body></html>
+</body>
+</html>

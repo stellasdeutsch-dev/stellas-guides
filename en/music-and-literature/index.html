@@ -1,304 +1,794 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
-<script src="conf.js"></script>
-<script src="../app-kit/shim.min.js"></script>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>Musik & Literatur · B2–C1</title>
-<link href="../app-kit/fonts/0338d736e8.css" rel="stylesheet">
-<style>
-:root{--bg:#1a1622;--bg2:#211b2c;--paper:#262031;--paper2:#2e2740;--ink:#ece7f2;--soft:#9a90ad;--line:#3a3149;
---amber:#e0a93b;--amber2:#c08826;--rose:#d4577e;--rose2:#b13c63;--sage:#8fbf9a;--sage2:#5f9a70;
---amberbg:#3a2f1a;--rosebg:#3a1f2b;--sagebg:#1f3326;
---der:#7da6d9;--die:#d4577e;--das:#8fbf9a;}
-*{margin:0;padding:0;box-sizing:border-box}
-body{font-family:"Albert Sans",sans-serif;color:var(--ink);line-height:1.55;-webkit-font-smoothing:antialiased;padding-bottom:40px;
-background:var(--bg);
-background-image:radial-gradient(circle at 10% 5%,rgba(224,169,59,.06) 0,transparent 26%),radial-gradient(circle at 92% 8%,rgba(212,87,126,.07) 0,transparent 24%)}
-.wrap{max-width:560px;margin:0 auto;padding:0 16px}
-nav{position:sticky;top:0;z-index:5;background:rgba(26,22,34,.88);backdrop-filter:blur(12px);margin:0 -16px;padding:10px 16px;display:flex;gap:7px;overflow-x:auto;scrollbar-width:none;border-bottom:1px solid var(--line)}
-nav::-webkit-scrollbar{display:none}
-nav a{flex:0 0 auto;font-family:"Spectral",serif;font-size:14px;font-weight:500;font-style:italic;text-decoration:none;color:var(--amber);padding:5px 12px;border-bottom:2px solid transparent;white-space:nowrap}
-nav a:active{border-bottom-color:var(--amber);color:#fff}
-header{padding:38px 0 18px}
-.kick{display:inline-flex;align-items:center;gap:8px;font-family:"Spectral";font-style:italic;font-size:13px;letter-spacing:.04em;font-weight:500;color:var(--amber);border-top:1px solid var(--amber);border-bottom:1px solid var(--amber);padding:5px 14px}
-h1{font-family:"Spectral",serif;font-weight:600;font-size:clamp(2.5rem,11vw,3.9rem);line-height:1;letter-spacing:-.01em;margin:18px 0 10px}
-h1 .a{color:var(--amber)}h1 .amp{color:var(--rose);font-style:italic;font-weight:400}h1 .b{color:var(--sage)}
-.sub{font-family:"Spectral";font-style:italic;font-size:1.12rem;color:var(--soft);font-weight:400}
-.tags{display:flex;flex-wrap:wrap;gap:7px;margin-top:18px}
-.tag{font-size:12px;font-weight:600;padding:5px 13px;border-radius:2px;background:var(--paper);color:var(--soft);border:1px solid var(--line)}
-.tag.on{background:var(--amber);color:var(--bg);border-color:var(--amber)}
-.tag.rose{background:var(--rose);color:#fff;border-color:var(--rose)}
-.intro{font-size:.97rem;color:var(--soft);margin:18px 0;background:var(--paper);border:1px solid var(--line);border-left:3px solid var(--amber);border-radius:2px;padding:14px 16px}
-.intro b{color:var(--ink)}
-.leg{display:flex;flex-wrap:wrap;gap:14px;margin:14px 0;padding:13px 16px;background:var(--paper);border:1px solid var(--line);border-radius:4px}
-.leg span{display:flex;align-items:center;gap:6px;font-size:.84rem;font-weight:600}
-.sw{width:12px;height:12px;border-radius:2px}
-.art{font-weight:700}.art.der{color:var(--der)}.art.die{color:var(--die)}.art.das{color:var(--das)}
-.sh{display:flex;align-items:baseline;gap:12px;margin:48px 0 6px}
-.sh .n{flex:0 0 auto;font-family:"Spectral";font-weight:600;font-size:2rem;color:var(--amber)}
-.sh h2{font-family:"Spectral",serif;font-size:1.75rem;font-weight:600;letter-spacing:-.01em;line-height:1.02}
-.sh .ln{flex:1;height:1px;background:var(--line);align-self:center}
-.ssub{color:var(--soft);font-size:.92rem;margin-bottom:14px;font-family:"Spectral";font-style:italic}
-.lvl{margin:24px 0 10px;font-family:"Spectral";font-style:italic;font-weight:600;font-size:.82rem;letter-spacing:.04em;color:var(--amber);border-bottom:1px solid var(--amber);padding:3px 4px 5px;display:inline-block}
-.lvl.l2{color:var(--rose);border-color:var(--rose)}.lvl.l3{color:var(--sage);border-color:var(--sage)}
-.w{display:flex;gap:13px;align-items:flex-start;background:var(--paper);border:1px solid var(--line);border-radius:4px;padding:13px 15px;margin-bottom:9px}
-.w .ic{flex:0 0 44px;width:44px;height:44px;border-radius:8px;display:grid;place-items:center;background:var(--amberbg);color:var(--amber)}
-.w.l2 .ic{background:var(--rosebg);color:var(--rose)}
-.w.l3 .ic{background:var(--sagebg);color:var(--sage)}
-.w .ic svg{width:24px;height:24px}
-.w .t{font-family:"Spectral",serif;font-size:1.16rem;font-weight:600;line-height:1.16}
-.w .tr{font-size:.78rem;color:var(--amber);font-weight:600;margin-top:3px}.w .tr::before{content:"["}.w .tr::after{content:"]"}
-.w.l2 .tr{color:var(--rose)}.w.l3 .tr{color:var(--sage)}
-.w .ru{font-size:.92rem;font-weight:500;margin-top:1px}
-.w .ex{font-family:"Spectral";font-style:italic;font-size:.9rem;color:var(--soft);margin-top:5px}
-.p{background:var(--paper);border:1px solid var(--line);border-radius:3px;padding:12px 15px;margin-bottom:8px;border-left:3px solid var(--rose)}
-.p .de{font-family:"Spectral";font-weight:600;font-size:1.02rem}
-.p .tr{font-size:.76rem;color:var(--rose);font-weight:600;margin-top:2px}
-.p .ru{font-size:.86rem;color:var(--soft);margin-top:1px}
-.booster{background:var(--bg2);border:1px solid var(--line);border-radius:6px;padding:19px 16px;margin-top:6px}
-.booster .bh{font-family:"Spectral";font-style:italic;font-weight:600;font-size:1.05rem;color:var(--amber);margin:20px 0 11px;display:flex;align-items:center;gap:9px}
-.booster .bh:first-child{margin-top:0}
-.booster .bh svg{width:18px;height:18px}
-.booster .bh.rose{color:var(--rose)}.booster .bh.sage{color:var(--sage)}
-.red{background:var(--paper);border-left:3px solid var(--amber);padding:9px 13px;margin-bottom:7px;border-radius:0 4px 4px 0}
-.red .de{font-weight:600;font-size:.96rem;color:var(--ink)}
-.red .ru{font-size:.83rem;color:var(--soft);margin-top:1px}
-.gram{background:var(--paper);color:var(--ink);padding:14px 16px;border-radius:4px;border:1px solid var(--line)}
-.gram p{font-size:.9rem;line-height:1.6;margin-bottom:7px}
-.gram .ex{font-family:"Spectral";font-style:italic;font-size:.96rem;background:var(--amberbg);padding:8px 11px;margin:7px 0;border-radius:4px;line-height:1.5}
-.gram b{color:var(--amber)}.gram u{color:var(--rose);text-decoration:none;font-weight:700}.gram .o{color:var(--sage);font-weight:600}
-.pair{display:flex;align-items:center;gap:8px;padding:9px 0;border-bottom:1px solid var(--line);font-size:.92rem}
-.pair:last-child{border-bottom:none}
-.pair .l,.pair .r{font-family:"Spectral";font-weight:600;color:var(--ink)}
-.pair .sym{font-weight:700;color:var(--amber);width:18px;text-align:center;flex:0 0 18px}
-.pair .pru{margin-left:auto;font-size:.77rem;color:var(--soft);text-align:right}
-.chat{background:var(--paper);border:1px solid var(--line);border-radius:6px;overflow:hidden}
-.chat .top{background:var(--bg2);color:var(--amber);padding:14px;font-family:"Spectral";font-style:italic;font-weight:600;text-align:center;font-size:1.05rem;border-bottom:1px solid var(--line)}
-.chat .body{padding:14px}
-.msg{max-width:85%;margin-bottom:9px;padding:10px 14px;font-size:.91rem;line-height:1.45;border-radius:12px}
-.msg.l{background:var(--paper2);border:1px solid var(--line);border-bottom-left-radius:4px}
-.msg.r{background:var(--rose2);color:#fff;margin-left:auto;border-bottom-right-radius:4px}
-.msg b{font-weight:700;text-decoration:underline;text-underline-offset:2px}
-.msg .who{display:block;font-family:"Spectral";font-style:italic;font-size:.72rem;opacity:.8;font-weight:600;margin-bottom:3px}
-.read{background:var(--paper);border:1px solid var(--line);border-radius:6px;padding:22px 20px}
-.read h3{font-family:"Spectral";font-style:italic;font-size:1.4rem;margin-bottom:12px;color:var(--amber)}
-.read p{font-family:"Spectral";font-size:1.08rem;line-height:1.85}.read b{font-weight:600;font-style:normal;color:var(--amber)}
-.read .ru{margin-top:14px;padding-top:14px;border-top:1px dashed var(--line);font-family:"Albert Sans";font-size:.92rem;color:var(--soft);line-height:1.65}
-.read .ru b{color:var(--rose);font-style:normal}
-.tgl{margin-top:13px;background:var(--amber);color:var(--bg);border:none;padding:10px 22px;border-radius:3px;font-family:inherit;font-weight:700;cursor:pointer}
-.quiz{background:var(--paper);border:1px solid var(--line);border-radius:6px;padding:18px 16px}
-.qp{height:6px;background:var(--bg2);border-radius:999px;overflow:hidden;margin-bottom:16px}.qp i{display:block;height:100%;background:linear-gradient(90deg,var(--amber),var(--rose));width:0;transition:.4s}
-.qt{font-family:"Spectral";font-size:1.16rem;font-weight:600;margin-bottom:13px;line-height:1.3}
-.opt{display:block;width:100%;text-align:left;background:var(--bg2);border:1px solid var(--line);padding:12px 15px;margin-bottom:8px;border-radius:4px;font-family:inherit;font-size:.94rem;font-weight:500;color:var(--ink);cursor:pointer}
-.opt.ok{background:var(--amberbg);border-color:var(--amber);color:var(--amber)}
-.opt.no{background:var(--rosebg);border-color:var(--rose);color:var(--rose)}
-.exp{font-size:.85rem;color:var(--soft);margin-top:2px;padding:11px 13px;background:var(--bg2);border:1px solid var(--line);border-radius:4px;display:none;line-height:1.55}.exp.show{display:block}
-.qf{display:flex;justify-content:space-between;align-items:center;margin-top:13px;gap:10px}.qs{font-family:"Spectral";font-style:italic;font-weight:600;font-size:1.05rem;color:var(--amber)}
-.qn{background:var(--rose2);color:#fff;border:none;padding:11px 24px;border-radius:3px;font-family:inherit;font-weight:700;cursor:pointer}.qn:disabled{opacity:.3}
-.qr{text-align:center;padding:10px}.qr .big{font-family:"Spectral";font-style:italic;font-size:3rem;font-weight:600;color:var(--amber)}
-footer{margin-top:46px;padding:18px 0;text-align:center;font-family:"Spectral";font-style:italic;font-size:.98rem;color:var(--soft)}
-</style><style>[data-cut]{display:none!important}footer{display:none!important}img.fe{display:inline-block;width:1em;height:1em;vertical-align:-.12em}html,body{overflow-x:clip}h1,h2,h3{overflow-wrap:anywhere}h3.truncate{white-space:normal;overflow:visible;text-overflow:clip}@media (max-width:640px){.flex>.flex-1{min-width:0}}@media (max-width:480px){.w-max:has(>button){width:auto;max-width:100%;flex-wrap:wrap}.flex:has(>input):has(>button){flex-wrap:wrap}.flex:has(>input):has(>button)>input{min-width:0;max-width:100%}}@media (max-width:360px){body{-webkit-hyphens:auto;hyphens:auto;hyphenate-limit-chars:11 4 4}:is(nav,header) :is(button,a):not(:has(svg)){font-size:12px;padding-inline:8px}}:lang(de){-webkit-hyphens:auto;hyphens:auto;hyphenate-limit-chars:12 4 4}@media (max-width:640px){:is(nav,header):is(.sticky,.fixed) :is(.text-xl,.text-lg,.text-2xl).font-bold{font-size:1rem;line-height:1.2;white-space:nowrap}:is(nav,header):is(.sticky,.fixed) .tracking-widest{display:none}}@media (max-width:640px){nav{flex-wrap:wrap;overflow-x:visible!important}}@media (max-width:360px){:has(>.pru){flex-wrap:wrap}.pru{min-width:0;overflow-wrap:break-word;hyphens:auto}}</style>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light">
+<meta name="lesson:topic" content="l-220">
+<meta name="lesson:version" content="1">
+<meta name="lesson:lesson" content="1">
+<title>Musik und Literatur · Stellas C1</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="../kit/v1/kit.css">
+<link rel="stylesheet" href="../kit/v1/lexicon.css">
+<link rel="stylesheet" href="../kit/v1/lexicon-fonts.css">
+<link rel="stylesheet" href="media/design.css">
 </head>
-<body>
-<svg width="0" height="0" style="position:absolute"><defs>
-<symbol id="ic-note" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18V5l11-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="17" cy="16" r="3"/></g></symbol>
-<symbol id="ic-notes" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M11 17V4l9-1M11 9l9-1"/><circle cx="8" cy="17" r="3"/><circle cx="11" cy="4" r=".5" fill="currentColor"/></g></symbol>
-<symbol id="ic-book" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5a2 2 0 0 1 2-2h6v16H6a2 2 0 0 0-2 2zM20 5a2 2 0 0 0-2-2h-6v16h6a2 2 0 0 1 2 2z"/></g></symbol>
-<symbol id="ic-pen" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20l1-4 11-11 3 3-11 11zM14 7l3 3"/></g></symbol>
-<symbol id="ic-quill" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M20 4C9 5 5 11 4 20M20 4c0 7-4 11-10 12M6 14h6M4 20l3-3"/></g></symbol>
-<symbol id="ic-mic" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M6 11a6 6 0 0 0 12 0M12 17v4M9 21h6"/></g></symbol>
-<symbol id="ic-guitar" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M17 3l4 4-2 2-1-1-3 3 1 2a4 4 0 1 1-3-3l2 1 3-3-1-1z"/><circle cx="9" cy="15" r="1"/></g></symbol>
-<symbol id="ic-piano" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 14h18M8 4v10M13 4v10M18 4v10" stroke-linecap="round"/></g></symbol>
-<symbol id="ic-disc" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="2.5"/></g></symbol>
-<symbol id="ic-stage" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3 20h18M5 20v-8M19 20v-8M3 12c4-4 14-4 18 0M9 7l3-3 3 3"/></g></symbol>
-<symbol id="ic-feather" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M20 5a7 7 0 0 0-10 0L5 10v5h5l5-5a7 7 0 0 0 0-5zM5 19l6-6M9 11h4"/></g></symbol>
-<symbol id="ic-heart" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20s-7-4.5-9-9c-1.5-3.5 1-6 4-6 2 0 3.5 1.5 5 3 1.5-1.5 3-3 5-3 3 0 5.5 2.5 4 6-2 4.5-9 9-9 9Z"/></g></symbol>
-<symbol id="ic-star" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l2.6 5.5 6 .8-4.4 4.2 1.1 6L12 16.8 6.7 19.5l1.1-6L3.4 9.3l6-.8z"/></g></symbol>
-<symbol id="ic-eye" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12s4-7 10-7 10 7 10 7-4 7-10 7-10-7-10-7Z"/><circle cx="12" cy="12" r="3"/></g></symbol>
-<symbol id="ic-bulb" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18h6M10 21h4M12 3a6 6 0 0 1 4 10.5c-.7.7-1 1.3-1 2.5H9c0-1.2-.3-1.8-1-2.5A6 6 0 0 1 12 3Z"/></g></symbol>
-<symbol id="ic-clock" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></g></symbol>
-<symbol id="ic-globe" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3 3 15 0 18M12 3c-3 3-3 15 0 18"/></g></symbol>
-<symbol id="ic-mask" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4c5-1 11-1 16 0 0 8-3 14-8 14S4 12 4 4Z"/><path d="M9 9h.01M15 9h.01M9 14c2 1 4 1 6 0"/></g></symbol>
-<symbol id="ic-talk" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"><path d="M4 5h16v11H8l-4 4V5Z"/><path d="M8 9h8M8 12h5" stroke-linecap="round"/></g></symbol>
-<symbol id="ic-swap" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 8h13l-3-3M20 16H7l3 3"/></g></symbol>
-<symbol id="ic-gear" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M5 5l2 2M17 17l2 2M19 5l-2 2M7 17l-2 2"/></g></symbol>
-</defs></svg>
-
-<div class="wrap">
-<nav><a href="#w">Wörter</a><a href="#k">Kollokationen</a><a href="#c">Chat</a><a href="#t">Text</a><a href="#b">Prüfung</a><a href="#q">Quiz</a></nav>
-<header>
-<span class="kick"><svg width="13" height="13"><use href="#ic-note"/></svg>Wortschatz · Thema 35</span>
-<h1><span class="a">Musik</span> <span class="amp">&amp;</span><br><span class="b">Literatur</span></h1>
-<div class="sub">Music and literature: genres, reading, emotions, reviews</div>
-<div class="tags"><span class="tag on">B2</span><span class="tag on">C1</span><span class="tag">44 Wörter</span><span class="tag">22 Kollokationen</span><span class="tag rose">+ Prüfung</span></div>
+<body class="lx" data-city="wien" data-type="lexik" data-design="l-220">
+<!-- Собрано pnpm build l-220. Руками не править: содержание в lessons/l-220/lesson.json, оформление в media/. -->
+<header class="lx-app">
+  <span class="lx-app__logo"><span class="lx-app__ico"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="m5 8 6 6" /> <path d="m4 14 6-6 2-3" /> <path d="M2 5h12" /> <path d="M7 2h1" /> <path d="m22 22-5-10-5 10" /> <path d="M14 18h6" /> </svg></span></span>
+  <div class="lx-app__t"><b>Stellas · C1</b><small lang="de">Musik und Literatur</small></div>
+  
+  <div class="lx-app__prog" title="Lesson sections completed"><svg class="lx-ring lx-app__ring" viewBox="0 0 36 36" aria-hidden="true"><circle class="lx-ring__bg" cx="18" cy="18" r="15.9155"/><circle class="lx-ring__fg" cx="18" cy="18" r="15.9155" pathLength="100" stroke-dasharray="0 100"/><text x="18" y="21" text-anchor="middle">0%</text></svg></div>
 </header>
-<p class="intro">A topic for talking about your tastes, retelling a plot, and writing a review. 44 words from B2 to C1, 22 collocations, a dialogue about a book, a text about reading, and a <b>Prüfungs-Booster</b>: Redemittel for retelling and judging, Konjunktiv I (reported speech), and word pairs.</p>
-<div class="leg"><span><i class="sw" style="background:var(--der)"></i><span class="art der">der</span></span><span><i class="sw" style="background:var(--die)"></i><span class="art die">die</span></span><span><i class="sw" style="background:var(--das)"></i><span class="art das">das</span></span></div>
+<main>
+  <section data-section="intro" data-words="32" class="lx-hero">
+      <div class="lx-scene" aria-hidden="true" data-ui><div class="bb-stage"><svg class="bb-stave" viewBox="0 0 900 620" aria-hidden="true"><g class="bb-lines" fill="none" stroke="#B8893B" stroke-width="2.6" stroke-linecap="round"><path pathLength="1" d="M108 490L113 484L120 477L127 470L136 461L144 452L153 442L161 431L168 419L174 407L179 392L183 374L187 354L192 332L197 309L204 286L213 263L225 241L239 222L256 203L274 184L294 166L315 148L338 132L362 119L387 108L414 101L444 98L474 101L502 107L530 115L558 124L583 132L607 137L627 140L643 139L660 136L676 131L692 124L708 116L725 106L742 96L761 85L781 75L801 67L820 58L840 47L861 37L883 26L906 16L930 8L954 2L980 0L1007 3L1032 10L1055 20L1077 31L1098 42L1118 52L1136 60L1152 65L1168 66L1183 65L1200 62L1218 57L1238 51L1259 44L1281 37L1306 32L1332 30L1359 31L1388 35L1418 41L1449 49L1479 56L1507 64L1532 71L1552 77L1567 81L1567 81"/><path pathLength="1" d="M113 495L118 490L125 483L133 476L141 467L150 458L160 448L168 437L176 424L183 411L189 395L194 377L198 356L203 335L208 313L215 290L224 269L235 248L249 230L265 212L283 194L303 177L323 160L345 145L369 132L392 122L417 115L444 113L471 116L499 122L526 130L553 138L579 146L604 152L626 155L645 154L664 151L681 145L698 138L715 129L732 119L750 109L768 99L787 89L807 81L827 71L847 61L868 50L890 40L911 30L934 22L957 17L980 15L1004 17L1027 24L1049 33L1070 44L1091 55L1111 65L1131 74L1149 79L1167 81L1185 80L1204 77L1223 71L1243 65L1263 58L1285 52L1308 47L1332 45L1358 46L1386 50L1415 56L1445 63L1475 71L1503 79L1528 86L1548 92L1563 95L1563 95"/><path pathLength="1" d="M118 500L123 495L130 489L138 482L147 474L157 464L166 454L176 442L185 429L192 415L199 398L204 379L209 359L214 338L219 316L226 295L235 274L246 256L259 239L275 221L293 204L312 187L332 172L353 158L375 146L397 136L420 130L443 128L469 131L495 136L522 144L549 153L575 161L601 167L625 170L647 169L668 165L687 159L705 151L722 142L740 132L757 122L775 112L794 103L813 94L833 85L854 74L875 63L896 53L917 44L938 37L959 32L980 30L1001 32L1022 38L1042 47L1063 57L1084 68L1105 79L1125 88L1146 94L1167 96L1187 95L1207 91L1227 86L1248 79L1268 72L1289 66L1310 62L1332 60L1356 61L1383 65L1412 71L1442 78L1471 85L1499 93L1523 100L1544 106L1560 110L1560 110"/><path pathLength="1" d="M123 505L128 500L135 495L143 488L153 480L163 470L173 460L183 448L193 434L202 419L209 401L215 382L220 361L225 340L231 319L238 299L246 280L256 263L269 247L285 231L302 214L321 198L340 184L361 170L382 159L402 150L423 145L443 143L466 145L491 151L517 158L544 167L571 175L598 182L624 185L649 184L672 180L692 173L712 165L730 155L747 145L765 135L782 125L800 116L819 108L840 98L861 87L881 77L902 67L922 58L942 51L962 47L980 45L998 47L1016 52L1036 60L1056 70L1077 82L1098 92L1120 102L1143 109L1167 111L1189 110L1211 106L1232 100L1252 93L1272 87L1292 81L1312 77L1333 75L1355 76L1381 80L1409 85L1438 92L1467 100L1494 107L1519 115L1540 120L1557 125L1557 125"/><path pathLength="1" d="M128 510L133 506L140 500L149 494L158 486L169 477L180 466L191 453L201 440L211 423L219 405L225 385L231 364L236 343L242 322L249 303L257 285L267 270L279 256L294 240L311 224L330 209L349 195L368 183L388 173L407 165L426 159L443 158L464 160L487 165L513 173L540 181L567 189L595 196L623 200L651 199L675 194L698 187L718 178L737 168L755 158L772 148L789 138L806 130L826 122L847 111L868 101L888 90L908 80L928 72L947 66L964 62L980 60L995 61L1011 66L1030 74L1049 84L1070 95L1092 106L1115 116L1140 123L1166 126L1191 125L1215 121L1236 114L1257 107L1277 101L1296 95L1315 91L1333 90L1353 91L1378 95L1406 100L1434 107L1463 114L1490 122L1515 129L1536 135L1553 139L1553 139"/></g><g class="bb-notes"><g transform="translate(240 292) rotate(-68)"><g class="bb-n"><path d="M6.5 -2V-42.7" stroke="#6B1E2E" stroke-width="2.0"/><ellipse rx="7.7" ry="5.7" transform="rotate(-20)" fill="#6B1E2E"/></g></g><g transform="translate(277 200) rotate(-44)"><g class="bb-n"><path d="M-7.3 2V47.9" stroke="#2B2118" stroke-width="2.2"/><path d="M-7.3 47.9c2.7 -15.0 20.5 -15.0 15.0 -31.5c-1.4 10.9 -12.3 10.9 -15.0 15.0z" fill="#2B2118"/><ellipse rx="8.6" ry="6.4" transform="rotate(-20)" fill="#2B2118"/></g></g><g transform="translate(389 156) rotate(-24)"><g class="bb-n"><path d="M8.0 -2V-52.5" stroke="#6B1E2E" stroke-width="2.4"/><path d="M8.0 -52.5L56.0 -58.5v9.0L8.0 -43.5z" fill="#6B1E2E"/><path d="M56.0 -58.5V-6.0" stroke="#6B1E2E" stroke-width="2.4"/><ellipse cx="48.0" cy="-6.0" rx="9.4" ry="7.1" transform="rotate(-20 48.0 -6.0)" fill="#6B1E2E"/><ellipse rx="9.4" ry="7.1" transform="rotate(-20)" fill="#6B1E2E"/></g></g><g transform="translate(553 138) rotate(17)"><g class="bb-n"><path d="M-8.0 2V52.5" stroke="#2B2118" stroke-width="2.4"/><ellipse rx="9.4" ry="7.1" transform="rotate(-20)" fill="#2B2118"/><ellipse rx="5.2" ry="3.4" transform="rotate(-20)" fill="#F5ECD9"/></g></g><g transform="translate(659 198) rotate(-10)"><g class="bb-n"><path d="M8.0 -2V-52.5" stroke="#6B1E2E" stroke-width="2.4"/><path d="M8.0 -52.5c3.0 16.5 22.5 16.5 16.5 34.5c-1.5 -12.0 -13.5 -12.0 -16.5 -16.5z" fill="#6B1E2E"/><ellipse rx="9.4" ry="7.1" transform="rotate(-20)" fill="#6B1E2E"/></g></g><g transform="translate(728 139) rotate(-30)"><g class="bb-n"><path d="M8.0 -2V-52.5" stroke="#2B2118" stroke-width="2.4"/><ellipse rx="9.4" ry="7.1" transform="rotate(-20)" fill="#2B2118"/></g></g><g transform="translate(813 111) rotate(-24)"><g class="bb-n"><path d="M8.0 -2V-52.5" stroke="#6B1E2E" stroke-width="2.4"/><path d="M8.0 -52.5L56.0 -58.5v9.0L8.0 -43.5z" fill="#6B1E2E"/><path d="M56.0 -58.5V-6.0" stroke="#6B1E2E" stroke-width="2.4"/><ellipse cx="48.0" cy="-6.0" rx="9.4" ry="7.1" transform="rotate(-20 48.0 -6.0)" fill="#6B1E2E"/><ellipse rx="9.4" ry="7.1" transform="rotate(-20)" fill="#6B1E2E"/></g></g><g transform="translate(919 27) rotate(-20)"><g class="bb-n"><path d="M-8.0 2V52.5" stroke="#2B2118" stroke-width="2.4"/><ellipse rx="9.4" ry="7.1" transform="rotate(-20)" fill="#2B2118"/></g></g><g transform="translate(1077 82) rotate(28)"><g class="bb-n"><path d="M8.0 -2V-52.5" stroke="#6B1E2E" stroke-width="2.4"/><path d="M8.0 -52.5c3.0 16.5 22.5 16.5 16.5 34.5c-1.5 -12.0 -13.5 -12.0 -16.5 -16.5z" fill="#6B1E2E"/><ellipse rx="9.4" ry="7.1" transform="rotate(-20)" fill="#6B1E2E"/></g></g><g transform="translate(1214 90) rotate(-15)"><g class="bb-n"><path d="M8.0 -2V-52.5" stroke="#2B2118" stroke-width="2.4"/><ellipse rx="9.4" ry="7.1" transform="rotate(-20)" fill="#2B2118"/></g></g><g transform="translate(1347 75) rotate(4)"><g class="bb-n"><path d="M8.0 -2V-52.5" stroke="#6B1E2E" stroke-width="2.4"/><path d="M8.0 -52.5L56.0 -58.5v9.0L8.0 -43.5z" fill="#6B1E2E"/><path d="M56.0 -58.5V-6.0" stroke="#6B1E2E" stroke-width="2.4"/><ellipse cx="48.0" cy="-6.0" rx="9.4" ry="7.1" transform="rotate(-20 48.0 -6.0)" fill="#6B1E2E"/><ellipse rx="9.4" ry="7.1" transform="rotate(-20)" fill="#6B1E2E"/></g></g></g></svg><div class="bb-shelf" lang="de"><span class="bb-spine" style="--c:#6B1E2E;--t:#F5ECD9;--h:96%"><i></i><svg viewBox="0 0 20 20"><path d="M10 2l6 8-6 8-6-8z" fill="#F5ECD9"/></svg><b>der Satz</b><i></i></span><span class="bb-spine" style="--c:#2B2118;--t:#E2C58B;--h:82%"><i></i><svg viewBox="0 0 20 20"><path d="M10 2a8 8 0 1 0 .1 0zM10 7a3 3 0 1 1-.1 0z" fill="#E2C58B"/></svg><b>das Stück</b><i></i></span><span class="bb-spine" style="--c:#B8893B;--t:#2B2118;--h:68%"><i></i><svg viewBox="0 0 20 20"><path d="M4 3c0 14 2 14 6 14s6 0 6-14c-3 5-9 5-12 0zM10 17v3" fill="#2B2118"/></svg><b>der Ton</b><i></i></span><span class="bb-spine" style="--c:#7D6228;--t:#F5ECD9;--h:88%"><i></i><svg viewBox="0 0 20 20"><path d="M10 2l6 8-6 8-6-8z" fill="#F5ECD9"/></svg><b>das Motiv</b><i></i></span><span class="bb-spine" style="--c:#8E2F41;--t:#F5ECD9;--h:74%"><i></i><svg viewBox="0 0 20 20"><path d="M10 2a8 8 0 1 0 .1 0zM10 7a3 3 0 1 1-.1 0z" fill="#F5ECD9"/></svg><b>der Vers</b><i></i></span><span class="bb-spine" style="--c:#2B2118;--t:#E2C58B;--h:100%"><i></i><svg viewBox="0 0 20 20"><path d="M4 3c0 14 2 14 6 14s6 0 6-14c-3 5-9 5-12 0zM10 17v3" fill="#E2C58B"/></svg><b>das Thema</b><i></i></span><span class="bb-spine" style="--c:#E2C58B;--t:#2B2118;--h:86%"><i></i><svg viewBox="0 0 20 20"><path d="M10 2l6 8-6 8-6-8z" fill="#2B2118"/></svg><b>die Stimme</b><i></i></span><span class="bb-spine" style="--c:#4E1622;--t:#E2C58B;--h:92%"><i></i><svg viewBox="0 0 20 20"><path d="M10 2a8 8 0 1 0 .1 0zM10 7a3 3 0 1 1-.1 0z" fill="#E2C58B"/></svg><b>der Takt</b><i></i></span><svg class="bb-metro" viewBox="0 0 120 210" aria-hidden="true"><path d="M44 14h32l30 180H14z" fill="#4E1622"/><path d="M60 14h16l30 180H60z" fill="#3B0F18"/><path d="M48 36h24l18 118H30z" fill="#F5ECD9"/><path d="M60 40v110" stroke="#CDBD9C" stroke-width="3"/><path d="M52 52h16" stroke="#7A5C24" stroke-width="2"/><path d="M52 68h16" stroke="#7A5C24" stroke-width="2"/><path d="M52 84h16" stroke="#7A5C24" stroke-width="2"/><path d="M52 100h16" stroke="#7A5C24" stroke-width="2"/><path d="M52 116h16" stroke="#7A5C24" stroke-width="2"/><path d="M52 132h16" stroke="#7A5C24" stroke-width="2"/><g class="bb-pend"><path d="M60 158V8" stroke="#2B2118" stroke-width="4.5" stroke-linecap="round"/><path d="M50 52h20l-4 22H54z" fill="#B8893B"/><path d="M60 52h10l-4 22h-6z" fill="#8F6A2B"/></g><path d="M8 162h104l6 32H2z" fill="#6B1E2E"/><path d="M60 162h52l6 32H60z" fill="#4E1622"/><circle cx="60" cy="178" r="6" fill="#B8893B"/></svg></div><i class="bb-board"></i><svg class="bb-open" viewBox="0 0 300 150" aria-hidden="true"><path d="M8 44L150 62l142-18v86l-142 14L8 130z" fill="#6B1E2E"/><path d="M150 62l142-18v86l-142 14z" fill="#4E1622"/><path d="M16 34c46-14 100-10 134 14v86C114 114 62 112 16 122z" fill="#FBF6EA"/><path d="M284 34c-46-14-100-10-134 14v86c36-20 88-22 134-12z" fill="#EFE3C8"/><path d="M150 48v86" stroke="#B8893B" stroke-width="2.5"/><path d="M30 48c34-8 74-6 104 8" fill="none" stroke="#A8977C" stroke-width="3.4" stroke-dasharray="22 6 34 6 18 6"/><path d="M30 61c34-8 74-6 104 8" fill="none" stroke="#A8977C" stroke-width="3.4" stroke-dasharray="40 6 16 6 30 6"/><path d="M30 74c34-8 74-6 104 8" fill="none" stroke="#A8977C" stroke-width="3.4" stroke-dasharray="14 6 26 6 38 6"/><path d="M30 87c34-8 74-6 104 8" fill="none" stroke="#A8977C" stroke-width="3.4" stroke-dasharray="32 6 20 6 24 6"/><path d="M30 100c34-8 74-6 104 8" fill="none" stroke="#A8977C" stroke-width="3.4" stroke-dasharray="18 6 40 6"/><path d="M166 56c30-14 70-16 104-8" fill="none" stroke="#B8893B" stroke-width="2.4"/><path d="M166 69c30-14 70-16 104-8" fill="none" stroke="#B8893B" stroke-width="2.4"/><path d="M166 82c30-14 70-16 104-8" fill="none" stroke="#B8893B" stroke-width="2.4"/><path d="M166 95c30-14 70-16 104-8" fill="none" stroke="#B8893B" stroke-width="2.4"/><path d="M166 108c30-14 70-16 104-8" fill="none" stroke="#B8893B" stroke-width="2.4"/><path d="M196 30v58l9-9 9 9V28c-6-1-12 0-18 2z" fill="#6B1E2E"/></svg><p class="bb-cap" lang="de"><b>der Satz</b><span>zwei Berufe</span></p></div><div class="bb-band" lang="de"><div class="bb-band__t"><span><svg viewBox="0 0 30 52" aria-hidden="true"><ellipse cx="11" cy="26" rx="7.500" ry="5.600" transform="rotate(-20 11 26)" fill="#E2C58B"/><path d="M17.600 24V0" stroke="#E2C58B" stroke-width="2.400"/></svg>Musik und Literatur</span><span><svg viewBox="0 0 30 52" aria-hidden="true"><ellipse cx="11" cy="38" rx="7.500" ry="5.600" transform="rotate(-20 11 38)" fill="#E2C58B"/><path d="M17.600 36V12" stroke="#E2C58B" stroke-width="2.400"/></svg>der Satz</span><span><svg viewBox="0 0 30 52" aria-hidden="true"><ellipse cx="11" cy="20" rx="7.500" ry="5.600" transform="rotate(-20 11 20)" fill="#E2C58B"/><path d="M17.600 18V44" stroke="#E2C58B" stroke-width="2.400"/></svg>das Stück</span><span><svg viewBox="0 0 30 52" aria-hidden="true"><ellipse cx="11" cy="32" rx="7.500" ry="5.600" transform="rotate(-20 11 32)" fill="#E2C58B"/><path d="M17.600 30V6" stroke="#E2C58B" stroke-width="2.400"/></svg>der Ton</span><span><svg viewBox="0 0 30 52" aria-hidden="true"><ellipse cx="11" cy="14" rx="7.500" ry="5.600" transform="rotate(-20 11 14)" fill="#E2C58B"/><path d="M17.600 12V38" stroke="#E2C58B" stroke-width="2.400"/></svg>das Motiv</span><span><svg viewBox="0 0 30 52" aria-hidden="true"><ellipse cx="11" cy="26" rx="7.500" ry="5.600" transform="rotate(-20 11 26)" fill="#E2C58B"/><path d="M17.600 24V0" stroke="#E2C58B" stroke-width="2.400"/></svg>die Stimme</span><span><svg viewBox="0 0 30 52" aria-hidden="true"><ellipse cx="11" cy="38" rx="7.500" ry="5.600" transform="rotate(-20 11 38)" fill="#E2C58B"/><path d="M17.600 36V12" stroke="#E2C58B" stroke-width="2.400"/></svg>zwischen den Zeilen</span><span><svg viewBox="0 0 30 52" aria-hidden="true"><ellipse cx="11" cy="20" rx="7.500" ry="5.600" transform="rotate(-20 11 20)" fill="#E2C58B"/><path d="M17.600 18V44" stroke="#E2C58B" stroke-width="2.400"/></svg>zwischen den Sätzen</span><span><svg viewBox="0 0 30 52" aria-hidden="true"><ellipse cx="11" cy="32" rx="7.500" ry="5.600" transform="rotate(-20 11 32)" fill="#E2C58B"/><path d="M17.600 30V6" stroke="#E2C58B" stroke-width="2.400"/></svg>aus dem Takt</span><span><svg viewBox="0 0 30 52" aria-hidden="true"><ellipse cx="11" cy="26" rx="7.500" ry="5.600" transform="rotate(-20 11 26)" fill="#E2C58B"/><path d="M17.600 24V0" stroke="#E2C58B" stroke-width="2.400"/></svg>Musik und Literatur</span><span><svg viewBox="0 0 30 52" aria-hidden="true"><ellipse cx="11" cy="38" rx="7.500" ry="5.600" transform="rotate(-20 11 38)" fill="#E2C58B"/><path d="M17.600 36V12" stroke="#E2C58B" stroke-width="2.400"/></svg>der Satz</span><span><svg viewBox="0 0 30 52" aria-hidden="true"><ellipse cx="11" cy="20" rx="7.500" ry="5.600" transform="rotate(-20 11 20)" fill="#E2C58B"/><path d="M17.600 18V44" stroke="#E2C58B" stroke-width="2.400"/></svg>das Stück</span><span><svg viewBox="0 0 30 52" aria-hidden="true"><ellipse cx="11" cy="32" rx="7.500" ry="5.600" transform="rotate(-20 11 32)" fill="#E2C58B"/><path d="M17.600 30V6" stroke="#E2C58B" stroke-width="2.400"/></svg>der Ton</span><span><svg viewBox="0 0 30 52" aria-hidden="true"><ellipse cx="11" cy="14" rx="7.500" ry="5.600" transform="rotate(-20 11 14)" fill="#E2C58B"/><path d="M17.600 12V38" stroke="#E2C58B" stroke-width="2.400"/></svg>das Motiv</span><span><svg viewBox="0 0 30 52" aria-hidden="true"><ellipse cx="11" cy="26" rx="7.500" ry="5.600" transform="rotate(-20 11 26)" fill="#E2C58B"/><path d="M17.600 24V0" stroke="#E2C58B" stroke-width="2.400"/></svg>die Stimme</span><span><svg viewBox="0 0 30 52" aria-hidden="true"><ellipse cx="11" cy="38" rx="7.500" ry="5.600" transform="rotate(-20 11 38)" fill="#E2C58B"/><path d="M17.600 36V12" stroke="#E2C58B" stroke-width="2.400"/></svg>zwischen den Zeilen</span><span><svg viewBox="0 0 30 52" aria-hidden="true"><ellipse cx="11" cy="20" rx="7.500" ry="5.600" transform="rotate(-20 11 20)" fill="#E2C58B"/><path d="M17.600 18V44" stroke="#E2C58B" stroke-width="2.400"/></svg>zwischen den Sätzen</span><span><svg viewBox="0 0 30 52" aria-hidden="true"><ellipse cx="11" cy="32" rx="7.500" ry="5.600" transform="rotate(-20 11 32)" fill="#E2C58B"/><path d="M17.600 30V6" stroke="#E2C58B" stroke-width="2.400"/></svg>aus dem Takt</span><span><svg viewBox="0 0 30 52" aria-hidden="true"><ellipse cx="11" cy="26" rx="7.500" ry="5.600" transform="rotate(-20 11 26)" fill="#E2C58B"/><path d="M17.600 24V0" stroke="#E2C58B" stroke-width="2.400"/></svg>Musik und Literatur</span><span><svg viewBox="0 0 30 52" aria-hidden="true"><ellipse cx="11" cy="38" rx="7.500" ry="5.600" transform="rotate(-20 11 38)" fill="#E2C58B"/><path d="M17.600 36V12" stroke="#E2C58B" stroke-width="2.400"/></svg>der Satz</span><span><svg viewBox="0 0 30 52" aria-hidden="true"><ellipse cx="11" cy="20" rx="7.500" ry="5.600" transform="rotate(-20 11 20)" fill="#E2C58B"/><path d="M17.600 18V44" stroke="#E2C58B" stroke-width="2.400"/></svg>das Stück</span><span><svg viewBox="0 0 30 52" aria-hidden="true"><ellipse cx="11" cy="32" rx="7.500" ry="5.600" transform="rotate(-20 11 32)" fill="#E2C58B"/><path d="M17.600 30V6" stroke="#E2C58B" stroke-width="2.400"/></svg>der Ton</span><span><svg viewBox="0 0 30 52" aria-hidden="true"><ellipse cx="11" cy="14" rx="7.500" ry="5.600" transform="rotate(-20 11 14)" fill="#E2C58B"/><path d="M17.600 12V38" stroke="#E2C58B" stroke-width="2.400"/></svg>das Motiv</span><span><svg viewBox="0 0 30 52" aria-hidden="true"><ellipse cx="11" cy="26" rx="7.500" ry="5.600" transform="rotate(-20 11 26)" fill="#E2C58B"/><path d="M17.600 24V0" stroke="#E2C58B" stroke-width="2.400"/></svg>die Stimme</span><span><svg viewBox="0 0 30 52" aria-hidden="true"><ellipse cx="11" cy="38" rx="7.500" ry="5.600" transform="rotate(-20 11 38)" fill="#E2C58B"/><path d="M17.600 36V12" stroke="#E2C58B" stroke-width="2.400"/></svg>zwischen den Zeilen</span><span><svg viewBox="0 0 30 52" aria-hidden="true"><ellipse cx="11" cy="20" rx="7.500" ry="5.600" transform="rotate(-20 11 20)" fill="#E2C58B"/><path d="M17.600 18V44" stroke="#E2C58B" stroke-width="2.400"/></svg>zwischen den Sätzen</span><span><svg viewBox="0 0 30 52" aria-hidden="true"><ellipse cx="11" cy="32" rx="7.500" ry="5.600" transform="rotate(-20 11 32)" fill="#E2C58B"/><path d="M17.600 30V6" stroke="#E2C58B" stroke-width="2.400"/></svg>aus dem Takt</span></div></div></div>
+      <h1 lang="de">Musik und Literatur</h1>
+      <p class="lx-hero__tr">Music and literature</p>
+      <p class="lx-tag">C1 · <span lang="de">Wien</span> · vocabulary</p>
+      
+      <p class="lx-hero__intro">In German, music and books share the same words: Satz, Stück, Ton. I didn't know that and clapped in the middle of a symphony. We learn to retell a novel, praise a concert, and abandon a book with dignity.</p>
+      <ul class="lx-stats" data-ui>
+        <li><b>28</b><span>words and phrases</span></li><li><b>3</b><span>dialogues</span></li><li><b>33</b><span>tasks</span></li><li><b>19</b><span>minutes</span></li>
+      </ul>
+      <p class="lx-gbar" data-ui aria-label="Word groups"><span class="lx-gbar__s" data-g="0" style="--w:8" title="The book: 8"></span><span class="lx-gbar__s" data-g="1" style="--w:8" title="The concert: 8"></span><span class="lx-gbar__s" data-g="2" style="--w:6" title="The review: 6"></span><span class="lx-gbar__s" data-g="3" style="--w:6" title="Set phrases: 6"></span></p>
+  </section>
 
-<section id="w"><div class="sh"><span class="n">1</span><h2>Wortschatz</h2><span class="ln"></span></div><p class="ssub">44 words · B2 → C1</p><div id="vocab"></div></section>
-<section id="k"><div class="sh"><span class="n">2</span><h2>Kollokationen</h2><span class="ln"></span></div><p class="ssub">22 collocations: retelling and impressions</p><div id="phr"></div></section>
+  <nav class="lx-tabs" data-scrollbar role="tablist" aria-label="Lesson sections">
+    <button type="button" class="lx-tab" role="tab" id="t-woerter" aria-controls="p-woerter" aria-selected="true" tabindex="0" data-tab="woerter"><span class="lx-tab__ico"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M12 5v16" /> <path d="M20.001 19A2 2 0 0022 17V5a2 2 0 00-1.999-2L16 3.002A5 5 0 0012 5a5 5 0 00-4-2H4a2 2 0 00-2 2v12a2 2 0 001.999 2H8a5 5 0 014 2 5 5 0 014-2z" /> </svg></span><b lang="de">Wörter</b><small>words</small><span class="lx-tab__ok" aria-hidden="true"></span></button>
+    <button type="button" class="lx-tab" role="tab" id="t-geschichte" aria-controls="p-geschichte" aria-selected="false" tabindex="-1" data-tab="geschichte"><span class="lx-tab__ico"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M15 12h-5" /> <path d="M15 8h-5" /> <path d="M19 17V5a2 2 0 0 0-2-2H4" /> <path d="M8 21h12a2 2 0 0 0 2-2v-1a1 1 0 0 0-1-1H11a1 1 0 0 0-1 1v1a2 2 0 1 1-4 0V5a2 2 0 1 0-4 0v2a1 1 0 0 0 1 1h3" /> </svg></span><b lang="de">Geschichte</b><small>story</small><span class="lx-tab__ok" aria-hidden="true"></span></button>
+    <button type="button" class="lx-tab" role="tab" id="t-dialoge" aria-controls="p-dialoge" aria-selected="false" tabindex="-1" data-tab="dialoge"><span class="lx-tab__ico"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M16 10a2 2 0 0 1-2 2H6.828a2 2 0 0 0-1.414.586l-2.202 2.202A.71.71 0 0 1 2 14.286V4a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z" /> <path d="M20 9a2 2 0 0 1 2 2v10.286a.71.71 0 0 1-1.212.502l-2.202-2.202A2 2 0 0 0 17.172 19H10a2 2 0 0 1-2-2v-1" /> </svg></span><b lang="de">Dialoge</b><small>dialogues</small><span class="lx-tab__ok" aria-hidden="true"></span></button>
+    <button type="button" class="lx-tab" role="tab" id="t-uebung" aria-controls="p-uebung" aria-selected="false" tabindex="-1" data-tab="uebung"><span class="lx-tab__ico"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M17.596 12.768a2 2 0 1 0 2.829-2.829l-1.768-1.767a2 2 0 0 0 2.828-2.829l-2.828-2.828a2 2 0 0 0-2.829 2.828l-1.767-1.768a2 2 0 1 0-2.829 2.829z" /> <path d="m2.5 21.5 1.4-1.4" /> <path d="m20.1 3.9 1.4-1.4" /> <path d="M5.343 21.485a2 2 0 1 0 2.829-2.828l1.767 1.768a2 2 0 1 0 2.829-2.829l-6.364-6.364a2 2 0 1 0-2.829 2.829l1.768 1.767a2 2 0 0 0-2.828 2.829z" /> <path d="m9.6 14.4 4.8-4.8" /> </svg></span><b lang="de">Übung</b><small>practice</small><span class="lx-tab__ok" aria-hidden="true"></span></button>
+    <button type="button" class="lx-tab" role="tab" id="t-quest" aria-controls="p-quest" aria-selected="false" tabindex="-1" data-tab="quest"><span class="lx-tab__ico"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <line x1="6" x2="10" y1="11" y2="11" /> <line x1="8" x2="8" y1="9" y2="13" /> <line x1="15" x2="15.01" y1="12" y2="12" /> <line x1="18" x2="18.01" y1="10" y2="10" /> <path d="M17.32 5H6.68a4 4 0 0 0-3.978 3.59c-.006.052-.01.101-.017.152C2.604 9.416 2 14.456 2 16a3 3 0 0 0 3 3c1 0 1.5-.5 2-1l1.414-1.414A2 2 0 0 1 9.828 16h4.344a2 2 0 0 1 1.414.586L17 18c.5.5 1 1 2 1a3 3 0 0 0 3-3c0-1.545-.604-6.584-.685-7.258-.007-.05-.011-.1-.017-.151A4 4 0 0 0 17.32 5z" /> </svg></span><b lang="de">Quest</b><small>quest</small><span class="lx-tab__ok" aria-hidden="true"></span></button>
+    <button type="button" class="lx-tab" role="tab" id="t-test" aria-controls="p-test" aria-selected="false" tabindex="-1" data-tab="test"><span class="lx-tab__ico"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M21.801 10A10 10 0 1 1 17 3.335" /> <path d="m9 11 3 3L22 4" /> </svg></span><b lang="de">Test</b><small>test</small><span class="lx-tab__ok" aria-hidden="true"></span></button>
+    <button type="button" class="lx-tab" role="tab" id="t-merkzettel" aria-controls="p-merkzettel" aria-selected="false" tabindex="-1" data-tab="merkzettel"><span class="lx-tab__ico"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M13.4 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-7.4" /> <path d="M2 6h4" /> <path d="M2 10h4" /> <path d="M2 14h4" /> <path d="M2 18h4" /> <path d="M21.378 5.626a1 1 0 1 0-3.004-3.004l-5.01 5.012a2 2 0 0 0-.506.854l-.837 2.87a.5.5 0 0 0 .62.62l2.87-.837a2 2 0 0 0 .854-.506z" /> </svg></span><b lang="de">Merkzettel</b><small>recap</small><span class="lx-tab__ok" aria-hidden="true"></span></button>
+    <span class="lx-tabs__line" aria-hidden="true"></span>
+  </nav>
 
-<section id="c"><div class="sh"><span class="n">3</span><h2>Chat-Dialog</h2><span class="ln"></span></div><p class="ssub">Nora recommends a novel to Ben</p>
-<div class="chat"><div class="top">Nora &amp; Ben · Über ein Buch</div><div class="body">
-<div class="msg l"><span class="who">Nora</span>Hast du den <b>Roman</b> schon ausgelesen, den ich dir empfohlen habe?</div>
-<div class="msg r"><span class="who">Ben</span>Fast! Die <b>Handlung</b> ist erst etwas zäh, aber dann konnte ich ihn kaum noch aus der Hand legen.</div>
-<div class="msg l"><span class="who">Nora</span>Geht mir genauso. Vor allem die <b>Hauptfigur</b> ist toll gezeichnet – so <b>vielschichtig</b> und widersprüchlich.</div>
-<div class="msg r"><span class="who">Ben</span>Absolut. Und der <b>Schreibstil</b> ist wunderbar. Manche <b>Passagen</b> habe ich zweimal gelesen.</div>
-<div class="msg l"><span class="who">Nora</span>Die <b>Sprache</b> ist wirklich poetisch. Wie findest du das offene <b>Ende</b>?</div>
-<div class="msg r"><span class="who">Ben</span>Ehrlich? Erst war ich enttäuscht, aber jetzt finde ich, es passt zur <b>Stimmung</b> des ganzen Buches.</div>
-<div class="msg l"><span class="who">Nora</span>Sehe ich auch so. Übrigens gibt es eine <b>Verfilmung</b> – sollen wir die zusammen anschauen?</div>
-<div class="msg r"><span class="who">Ben</span>Gern, aber Bücher sind meistens besser als der Film 📖🎵</div>
-</div></div></section>
+  <section data-section="woerter" data-words="457" id="p-woerter" class="lx-panel" role="tabpanel" aria-labelledby="t-woerter">
+      <div class="lx-ph">
+        <h2>Vocabulary</h2>
+        <p class="lx-kicker"><span class="lx-kicker__ico"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M12 5v16" /> <path d="M20.001 19A2 2 0 0022 17V5a2 2 0 00-1.999-2L16 3.002A5 5 0 0012 5a5 5 0 00-4-2H4a2 2 0 00-2 2v12a2 2 0 001.999 2H8a5 5 0 014 2 5 5 0 014-2z" /> </svg></span><span lang="de">Wörter</span></p>
+        <p class="lx-hint">Tap a card: it flips and shows the pronunciation, forms and examples.</p>
+        <div class="lx-tools" data-ui><button type="button" class="lx-chip" data-filter="all" aria-pressed="true">All words</button><button type="button" class="lx-chip" data-filter="0" aria-pressed="false">The book</button><button type="button" class="lx-chip" data-filter="1" aria-pressed="false">The concert</button><button type="button" class="lx-chip" data-filter="2" aria-pressed="false">The review</button><button type="button" class="lx-chip" data-filter="3" aria-pressed="false">Set phrases</button><input type="search" class="lx-search" placeholder="Search a word or translation" aria-label="Search a word or translation" autocomplete="off" spellcheck="false"></div>
+        <div class="lx-learn" data-ui><svg class="lx-ring lx-learn__ring" viewBox="0 0 36 36" aria-hidden="true"><circle class="lx-ring__bg" cx="18" cy="18" r="15.9155"/><circle class="lx-ring__fg" cx="18" cy="18" r="15.9155" pathLength="100" stroke-dasharray="0 100"/><text x="18" y="21" text-anchor="middle">0</text></svg><p>Learned <b data-known>0</b> of <b>28</b></p><label class="lx-switch"><input type="checkbox" data-hide-ru> Hide translation</label></div>
+      </div>
+      <p class="lx-empty" data-ui hidden>Nothing found</p>
+      <h3 class="lx-group" data-g="0"><span class="lx-group__ico"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M12 5v16" /> <path d="M20.001 19A2 2 0 0022 17V5a2 2 0 00-1.999-2L16 3.002A5 5 0 0012 5a5 5 0 00-4-2H4a2 2 0 00-2 2v12a2 2 0 001.999 2H8a5 5 0 014 2 5 5 0 014-2z" /> </svg></span><span>The book</span></h3>
+      <div class="lx-cards" data-g="0">
+        <article class="lx-card" data-word="die Handlung" data-g="0" tabindex="0">
+          <div class="lx-card__face">
+            <div class="lx-card__top"><span class="lx-ico"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <circle cx="6" cy="19" r="3" /> <path d="M9 19h8.5a3.5 3.5 0 0 0 0-7h-11a3.5 3.5 0 0 1 0-7H15" /> <circle cx="18" cy="5" r="3" /> </svg></span><div class="lx-card__w"><b class="lx-card__tr" lang="de"><i class="lx-art lx-art--die">die</i> Handlung</b><span class="lx-card__ru">plot</span></div><button type="button" class="lx-say" data-say="die Handlung" aria-label="Listen: die Handlung" data-ui><span class="lx-say__ico"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M11 4.702a.705.705 0 0 0-1.203-.498L6.413 7.587A1.4 1.4 0 0 1 5.416 8H3a1 1 0 0 0-1 1v6a1 1 0 0 0 1 1h2.416a1.4 1.4 0 0 1 .997.413l3.383 3.384A.705.705 0 0 0 11 19.298z" /> <path d="M16 9a5 5 0 0 1 0 6" /> <path d="M19.364 18.364a9 9 0 0 0 0-12.728" /> </svg></span></button></div>
+            <p class="lx-card__sub" data-ui><span>pl.</span> <b lang="de">die Handlungen</b></p>
+            <p class="lx-card__tags" data-ui><span class="lx-card__pos">noun</span></p>
+          </div>
+          <div class="lx-card__back">
+            
+            
+            <div class="lx-ex"><p class="lx-ex__tr" lang="de"><a-say>Die Handlung lässt sich in zwei Sätzen zusammenfassen.</a-say></p><p class="lx-ex__ru">The plot can be summed up in two sentences.</p></div>
+            <div class="lx-ex"><p class="lx-ex__tr" lang="de"><a-say>Nach hundert Seiten kommt die Handlung endlich in Gang.</a-say></p><p class="lx-ex__ru">After a hundred pages the plot finally gets going.</p></div>
+            <p class="lx-card__note">An act or a deed is a Handlung too. In a review it means the plot.</p>
+          </div>
+          <div class="lx-card__acts" data-ui><button type="button" class="lx-card__flip" aria-expanded="false">Examples</button><button type="button" class="lx-card__know" aria-pressed="false">Got it</button></div>
+        </article>
+        <article class="lx-card" data-word="die Figur" data-g="0" tabindex="0">
+          <div class="lx-card__face">
+            <div class="lx-card__top"><span class="lx-ico"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2" /> <circle cx="12" cy="7" r="4" /> </svg></span><div class="lx-card__w"><b class="lx-card__tr" lang="de"><i class="lx-art lx-art--die">die</i> Figur</b><span class="lx-card__ru">character (in a book)</span></div><button type="button" class="lx-say" data-say="die Figur" aria-label="Listen: die Figur" data-ui><span class="lx-say__ico"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M11 4.702a.705.705 0 0 0-1.203-.498L6.413 7.587A1.4 1.4 0 0 1 5.416 8H3a1 1 0 0 0-1 1v6a1 1 0 0 0 1 1h2.416a1.4 1.4 0 0 1 .997.413l3.383 3.384A.705.705 0 0 0 11 19.298z" /> <path d="M16 9a5 5 0 0 1 0 6" /> <path d="M19.364 18.364a9 9 0 0 0 0-12.728" /> </svg></span></button></div>
+            <p class="lx-card__sub" data-ui><span>pl.</span> <b lang="de">die Figuren</b></p>
+            <p class="lx-card__tags" data-ui><span class="lx-card__pos">noun</span></p>
+          </div>
+          <div class="lx-card__back">
+            
+            
+            <div class="lx-ex"><p class="lx-ex__tr" lang="de"><a-say>Keine Figur in diesem Roman ist nur gut oder nur böse.</a-say></p><p class="lx-ex__ru">No character in this novel is only good or only bad.</p></div>
+            <div class="lx-ex"><p class="lx-ex__tr" lang="de"><a-say>Die Figur der Mutter bleibt bis zuletzt ein Rätsel.</a-say></p><p class="lx-ex__ru">The mother remains a mystery to the very end.</p></div>
+            <p class="lx-card__note">Die Person lives in real life, die Figur in a book.</p>
+          </div>
+          <div class="lx-card__acts" data-ui><button type="button" class="lx-card__flip" aria-expanded="false">Examples</button><button type="button" class="lx-card__know" aria-pressed="false">Got it</button></div>
+        </article>
+        <article class="lx-card" data-word="die Gattung" data-g="0" tabindex="0">
+          <div class="lx-card__face">
+            <div class="lx-card__top"><span class="lx-ico"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M8.3 10a.7.7 0 0 1-.626-1.079L11.4 3a.7.7 0 0 1 1.198-.043L16.3 8.9a.7.7 0 0 1-.572 1.1Z" /> <rect x="3" y="14" width="7" height="7" rx="1" /> <circle cx="17.5" cy="17.5" r="3.5" /> </svg></span><div class="lx-card__w"><b class="lx-card__tr" lang="de"><i class="lx-art lx-art--die">die</i> Gattung</b><span class="lx-card__ru">literary genre</span></div><button type="button" class="lx-say" data-say="die Gattung" aria-label="Listen: die Gattung" data-ui><span class="lx-say__ico"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M11 4.702a.705.705 0 0 0-1.203-.498L6.413 7.587A1.4 1.4 0 0 1 5.416 8H3a1 1 0 0 0-1 1v6a1 1 0 0 0 1 1h2.416a1.4 1.4 0 0 1 .997.413l3.383 3.384A.705.705 0 0 0 11 19.298z" /> <path d="M16 9a5 5 0 0 1 0 6" /> <path d="M19.364 18.364a9 9 0 0 0 0-12.728" /> </svg></span></button></div>
+            <p class="lx-card__sub" data-ui><span>pl.</span> <b lang="de">die Gattungen</b></p>
+            <p class="lx-card__tags" data-ui><span class="lx-card__pos">noun</span></p>
+          </div>
+          <div class="lx-card__back">
+            
+            <dl class="lx-card__forms" data-ui><div><dt>goes with</dt><dd lang="de">einer Gattung angehören</dd></div></dl>
+            <div class="lx-ex"><p class="lx-ex__tr" lang="de"><a-say>Zu welcher Gattung zählt dieser Text?</a-say></p><p class="lx-ex__ru">What genre does this text belong to?</p></div>
+            <div class="lx-ex"><p class="lx-ex__tr" lang="de"><a-say>Sie wechselt mit jedem Buch die Gattung.</a-say></p><p class="lx-ex__ru">She changes genre with every book.</p></div>
+            
+          </div>
+          <div class="lx-card__acts" data-ui><button type="button" class="lx-card__flip" aria-expanded="false">Examples</button><button type="button" class="lx-card__know" aria-pressed="false">Got it</button></div>
+        </article>
+        <article class="lx-card" data-word="der Vers" data-g="0" tabindex="0">
+          <div class="lx-card__face">
+            <div class="lx-card__top"><span class="lx-ico"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M21 5H3" /> <path d="M15 12H3" /> <path d="M17 19H3" /> </svg></span><div class="lx-card__w"><b class="lx-card__tr" lang="de"><i class="lx-art lx-art--der">der</i> Vers</b><span class="lx-card__ru">line of verse</span></div><button type="button" class="lx-say" data-say="der Vers" aria-label="Listen: der Vers" data-ui><span class="lx-say__ico"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M11 4.702a.705.705 0 0 0-1.203-.498L6.413 7.587A1.4 1.4 0 0 1 5.416 8H3a1 1 0 0 0-1 1v6a1 1 0 0 0 1 1h2.416a1.4 1.4 0 0 1 .997.413l3.383 3.384A.705.705 0 0 0 11 19.298z" /> <path d="M16 9a5 5 0 0 1 0 6" /> <path d="M19.364 18.364a9 9 0 0 0 0-12.728" /> </svg></span></button></div>
+            <p class="lx-card__sub" data-ui><span>pl.</span> <b lang="de">die Verse</b></p>
+            <p class="lx-card__tags" data-ui><span class="lx-card__pos">noun</span></p>
+          </div>
+          <div class="lx-card__back">
+            
+            
+            <div class="lx-ex"><p class="lx-ex__tr" lang="de"><a-say>Den ersten Vers kennt hier jedes Kind.</a-say></p><p class="lx-ex__ru">Every child here knows the first line.</p></div>
+            <div class="lx-ex"><p class="lx-ex__tr" lang="de"><a-say>Sie sprach die Verse ganz leise.</a-say></p><p class="lx-ex__ru">She spoke the verses very softly.</p></div>
+            <p class="lx-card__note">Say it with an f: der Vers. An English verse of several lines is die Strophe.</p>
+          </div>
+          <div class="lx-card__acts" data-ui><button type="button" class="lx-card__flip" aria-expanded="false">Examples</button><button type="button" class="lx-card__know" aria-pressed="false">Got it</button></div>
+        </article>
+        <article class="lx-card" data-word="verfassen" data-g="0" tabindex="0">
+          <div class="lx-card__face">
+            <div class="lx-card__top"><span class="lx-ico"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M14.086 18.412A2 2 0 0112.67 19H5v-7.672a2 2 0 01.586-1.414L11.75 3.75a6 6 0 118.49 8.49z" /> <path d="M16 8 2 22" /> <path d="M17.488 15H9" /> </svg></span><div class="lx-card__w"><b class="lx-card__tr" lang="de">verfassen</b><span class="lx-card__ru">to write, to author</span></div><button type="button" class="lx-say" data-say="verfassen" aria-label="Listen: verfassen" data-ui><span class="lx-say__ico"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M11 4.702a.705.705 0 0 0-1.203-.498L6.413 7.587A1.4 1.4 0 0 1 5.416 8H3a1 1 0 0 0-1 1v6a1 1 0 0 0 1 1h2.416a1.4 1.4 0 0 1 .997.413l3.383 3.384A.705.705 0 0 0 11 19.298z" /> <path d="M16 9a5 5 0 0 1 0 6" /> <path d="M19.364 18.364a9 9 0 0 0 0-12.728" /> </svg></span></button></div>
+            <p class="lx-card__sub" data-ui><b lang="de">er verfasst, hat verfasst</b></p>
+            <p class="lx-card__tags" data-ui><span class="lx-card__pos">verb</span></p>
+          </div>
+          <div class="lx-card__back">
+            
+            <dl class="lx-card__forms" data-ui><div><dt>er, sie, es</dt><dd lang="de">verfasst</dd></div><div><dt>Präteritum</dt><dd lang="de">verfasste</dd></div><div><dt>Perfekt</dt><dd lang="de">hat verfasst</dd></div><div><dt>grammar</dt><dd lang="de">einen Text verfassen</dd></div></dl>
+            <div class="lx-ex"><p class="lx-ex__tr" lang="de"><a-say>Er verfasste seinen ersten Roman im Zug.</a-say></p><p class="lx-ex__ru">He wrote his first novel on the train.</p></div>
+            <div class="lx-ex"><p class="lx-ex__tr" lang="de"><a-say>Wer hat dieses Vorwort verfasst?</a-say></p><p class="lx-ex__ru">Who wrote this preface?</p></div>
+            <p class="lx-card__note">A note on the fridge you schreiben. You verfassen an article, a speech, a novel.</p>
+          </div>
+          <div class="lx-card__acts" data-ui><button type="button" class="lx-card__flip" aria-expanded="false">Examples</button><button type="button" class="lx-card__know" aria-pressed="false">Got it</button></div>
+        </article>
+        <article class="lx-card" data-passive data-word="die Erzählung" data-g="0" tabindex="0">
+          <div class="lx-card__face">
+            <div class="lx-card__top"><span class="lx-ico"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M15 12h-5" /> <path d="M15 8h-5" /> <path d="M19 17V5a2 2 0 0 0-2-2H4" /> <path d="M8 21h12a2 2 0 0 0 2-2v-1a1 1 0 0 0-1-1H11a1 1 0 0 0-1 1v1a2 2 0 1 1-4 0V5a2 2 0 1 0-4 0v2a1 1 0 0 0 1 1h3" /> </svg></span><div class="lx-card__w"><b class="lx-card__tr" lang="de"><i class="lx-art lx-art--die">die</i> Erzählung</b><span class="lx-card__ru">short story, tale</span></div><button type="button" class="lx-say" data-say="die Erzählung" aria-label="Listen: die Erzählung" data-ui><span class="lx-say__ico"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M11 4.702a.705.705 0 0 0-1.203-.498L6.413 7.587A1.4 1.4 0 0 1 5.416 8H3a1 1 0 0 0-1 1v6a1 1 0 0 0 1 1h2.416a1.4 1.4 0 0 1 .997.413l3.383 3.384A.705.705 0 0 0 11 19.298z" /> <path d="M16 9a5 5 0 0 1 0 6" /> <path d="M19.364 18.364a9 9 0 0 0 0-12.728" /> </svg></span></button></div>
+            <p class="lx-card__sub" data-ui><span>pl.</span> <b lang="de">die Erzählungen</b></p>
+            <p class="lx-card__tags" data-ui><span class="lx-card__pos">noun</span><span class="lx-card__pos lx-card__pos--passive">recognize only</span></p>
+          </div>
+          <div class="lx-card__back">
+            
+            
+            <div class="lx-ex"><p class="lx-ex__tr" lang="de"><a-say>Der Band enthält sieben kurze Erzählungen.</a-say></p><p class="lx-ex__ru">The volume contains seven short stories.</p></div>
+            <div class="lx-ex"><p class="lx-ex__tr" lang="de"><a-say>Die Erzählung beginnt mitten in einem Streit.</a-say></p><p class="lx-ex__ru">The story begins in the middle of an argument.</p></div>
+            
+          </div>
+          <div class="lx-card__acts" data-ui><button type="button" class="lx-card__flip" aria-expanded="false">Examples</button><button type="button" class="lx-card__know" aria-pressed="false">Got it</button></div>
+        </article>
+        <article class="lx-card" data-passive data-word="die Novelle" data-g="0" tabindex="0">
+          <div class="lx-card__face">
+            <div class="lx-card__top"><span class="lx-ico"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H19a1 1 0 0 1 1 1v18a1 1 0 0 1-1 1H6.5a1 1 0 0 1 0-5H20" /> </svg></span><div class="lx-card__w"><b class="lx-card__tr" lang="de"><i class="lx-art lx-art--die">die</i> Novelle</b><span class="lx-card__ru">novella</span></div><button type="button" class="lx-say" data-say="die Novelle" aria-label="Listen: die Novelle" data-ui><span class="lx-say__ico"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M11 4.702a.705.705 0 0 0-1.203-.498L6.413 7.587A1.4 1.4 0 0 1 5.416 8H3a1 1 0 0 0-1 1v6a1 1 0 0 0 1 1h2.416a1.4 1.4 0 0 1 .997.413l3.383 3.384A.705.705 0 0 0 11 19.298z" /> <path d="M16 9a5 5 0 0 1 0 6" /> <path d="M19.364 18.364a9 9 0 0 0 0-12.728" /> </svg></span></button></div>
+            <p class="lx-card__sub" data-ui><span>pl.</span> <b lang="de">die Novellen</b></p>
+            <p class="lx-card__tags" data-ui><span class="lx-card__pos">noun</span><span class="lx-card__pos lx-card__pos--passive">recognize only</span></p>
+          </div>
+          <div class="lx-card__back">
+            
+            
+            <div class="lx-ex"><p class="lx-ex__tr" lang="de"><a-say>Die Novelle dreht sich um ein einziges Ereignis.</a-say></p><p class="lx-ex__ru">The novella revolves around a single event.</p></div>
+            <div class="lx-ex"><p class="lx-ex__tr" lang="de"><a-say>An einem Abend liest man eine Novelle, keinen Roman.</a-say></p><p class="lx-ex__ru">In one evening you read a novella. A novel takes longer.</p></div>
+            
+          </div>
+          <div class="lx-card__acts" data-ui><button type="button" class="lx-card__flip" aria-expanded="false">Examples</button><button type="button" class="lx-card__know" aria-pressed="false">Got it</button></div>
+        </article>
+        <article class="lx-card" data-passive data-word="die Neuerscheinung" data-g="0" tabindex="0">
+          <div class="lx-card__face">
+            <div class="lx-card__top"><span class="lx-ico"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M11.017 2.814a1 1 0 0 1 1.966 0l1.051 5.558a2 2 0 0 0 1.594 1.594l5.558 1.051a1 1 0 0 1 0 1.966l-5.558 1.051a2 2 0 0 0-1.594 1.594l-1.051 5.558a1 1 0 0 1-1.966 0l-1.051-5.558a2 2 0 0 0-1.594-1.594l-5.558-1.051a1 1 0 0 1 0-1.966l5.558-1.051a2 2 0 0 0 1.594-1.594z" /> <path d="M20 2v4" /> <path d="M22 4h-4" /> <circle cx="4" cy="20" r="2" /> </svg></span><div class="lx-card__w"><b class="lx-card__tr" lang="de"><i class="lx-art lx-art--die">die</i> Neuerscheinung</b><span class="lx-card__ru">new release (book)</span></div><button type="button" class="lx-say" data-say="die Neuerscheinung" aria-label="Listen: die Neuerscheinung" data-ui><span class="lx-say__ico"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M11 4.702a.705.705 0 0 0-1.203-.498L6.413 7.587A1.4 1.4 0 0 1 5.416 8H3a1 1 0 0 0-1 1v6a1 1 0 0 0 1 1h2.416a1.4 1.4 0 0 1 .997.413l3.383 3.384A.705.705 0 0 0 11 19.298z" /> <path d="M16 9a5 5 0 0 1 0 6" /> <path d="M19.364 18.364a9 9 0 0 0 0-12.728" /> </svg></span></button></div>
+            <p class="lx-card__sub" data-ui><span>pl.</span> <b lang="de">die Neuerscheinungen</b></p>
+            <p class="lx-card__tags" data-ui><span class="lx-card__pos">noun</span><span class="lx-card__pos lx-card__pos--passive">recognize only</span></p>
+          </div>
+          <div class="lx-card__back">
+            
+            
+            <div class="lx-ex"><p class="lx-ex__tr" lang="de"><a-say>Die Neuerscheinungen liegen gleich neben der Kasse.</a-say></p><p class="lx-ex__ru">The new releases are right next to the register.</p></div>
+            <div class="lx-ex"><p class="lx-ex__tr" lang="de"><a-say>Ihr Debüt ist die Neuerscheinung des Herbstes.</a-say></p><p class="lx-ex__ru">Her debut is the new release of the fall.</p></div>
+            
+          </div>
+          <div class="lx-card__acts" data-ui><button type="button" class="lx-card__flip" aria-expanded="false">Examples</button><button type="button" class="lx-card__know" aria-pressed="false">Got it</button></div>
+        </article>
+      </div>
+      <h3 class="lx-group" data-g="1"><span class="lx-group__ico"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M9 18V5l12-2v13" /> <circle cx="6" cy="18" r="3" /> <circle cx="18" cy="16" r="3" /> </svg></span><span>The concert</span></h3>
+      <div class="lx-cards" data-g="1">
+        <article class="lx-card" data-word="der Satz" data-g="1" tabindex="0">
+          <div class="lx-card__face">
+            <div class="lx-card__top"><span class="lx-ico"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M16 5H3" /> <path d="M11 12H3" /> <path d="M11 19H3" /> <path d="M21 16V5" /> <circle cx="18" cy="16" r="3" /> </svg></span><div class="lx-card__w"><b class="lx-card__tr" lang="de"><i class="lx-art lx-art--der">der</i> Satz</b><span class="lx-card__ru">movement (and sentence)</span></div><button type="button" class="lx-say" data-say="der Satz" aria-label="Listen: der Satz" data-ui><span class="lx-say__ico"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M11 4.702a.705.705 0 0 0-1.203-.498L6.413 7.587A1.4 1.4 0 0 1 5.416 8H3a1 1 0 0 0-1 1v6a1 1 0 0 0 1 1h2.416a1.4 1.4 0 0 1 .997.413l3.383 3.384A.705.705 0 0 0 11 19.298z" /> <path d="M16 9a5 5 0 0 1 0 6" /> <path d="M19.364 18.364a9 9 0 0 0 0-12.728" /> </svg></span></button></div>
+            <p class="lx-card__sub" data-ui><span>pl.</span> <b lang="de">die Sätze</b></p>
+            <p class="lx-card__tags" data-ui><span class="lx-card__pos">noun</span></p>
+          </div>
+          <div class="lx-card__back">
+            
+            
+            <div class="lx-ex"><p class="lx-ex__tr" lang="de"><a-say>Der zweite Satz ist langsam und sehr leise.</a-say></p><p class="lx-ex__ru">The second movement is slow and very quiet.</p></div>
+            <div class="lx-ex"><p class="lx-ex__tr" lang="de"><a-say>Zwischen den Sätzen klatscht man nicht.</a-say></p><p class="lx-ex__ru">You don't clap between the movements.</p></div>
+            <p class="lx-card__note">In a book Satz is a sentence, in tennis a set, and in the kitchen it's the coffee grounds.</p>
+          </div>
+          <div class="lx-card__acts" data-ui><button type="button" class="lx-card__flip" aria-expanded="false">Examples</button><button type="button" class="lx-card__know" aria-pressed="false">Got it</button></div>
+        </article>
+        <article class="lx-card" data-word="der Takt" data-g="1" tabindex="0">
+          <div class="lx-card__face">
+            <div class="lx-card__top"><span class="lx-ico"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M12 11.4V9.1" /> <path d="m12 17 6.59-6.59" /> <path d="m15.05 5.7-.218-.691a3 3 0 0 0-5.663 0L4.418 19.695A1 1 0 0 0 5.37 21h13.253a1 1 0 0 0 .951-1.31L18.45 16.2" /> <circle cx="20" cy="9" r="2" /> </svg></span><div class="lx-card__w"><b class="lx-card__tr" lang="de"><i class="lx-art lx-art--der">der</i> Takt</b><span class="lx-card__ru">bar, beat</span></div><button type="button" class="lx-say" data-say="der Takt" aria-label="Listen: der Takt" data-ui><span class="lx-say__ico"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M11 4.702a.705.705 0 0 0-1.203-.498L6.413 7.587A1.4 1.4 0 0 1 5.416 8H3a1 1 0 0 0-1 1v6a1 1 0 0 0 1 1h2.416a1.4 1.4 0 0 1 .997.413l3.383 3.384A.705.705 0 0 0 11 19.298z" /> <path d="M16 9a5 5 0 0 1 0 6" /> <path d="M19.364 18.364a9 9 0 0 0 0-12.728" /> </svg></span></button></div>
+            <p class="lx-card__sub" data-ui><span>pl.</span> <b lang="de">die Takte</b></p>
+            <p class="lx-card__tags" data-ui><span class="lx-card__pos">noun</span></p>
+          </div>
+          <div class="lx-card__back">
+            
+            <dl class="lx-card__forms" data-ui><div><dt>goes with</dt><dd lang="de">im Takt bleiben, aus dem Takt geraten</dd></div></dl>
+            <div class="lx-ex"><p class="lx-ex__tr" lang="de"><a-say>Nach vier Takten setzt die Geige ein.</a-say></p><p class="lx-ex__ru">After four bars the violin comes in.</p></div>
+            <div class="lx-ex"><p class="lx-ex__tr" lang="de"><a-say>Das Orchester geriet kurz aus dem Takt.</a-say></p><p class="lx-ex__ru">The orchestra briefly lost the beat.</p></div>
+            
+          </div>
+          <div class="lx-card__acts" data-ui><button type="button" class="lx-card__flip" aria-expanded="false">Examples</button><button type="button" class="lx-card__know" aria-pressed="false">Got it</button></div>
+        </article>
+        <article class="lx-card" data-word="der Klang" data-g="1" tabindex="0">
+          <div class="lx-card__face">
+            <div class="lx-card__top"><span class="lx-ico"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M2 10v3" /> <path d="M6 6v11" /> <path d="M10 3v18" /> <path d="M14 8v7" /> <path d="M18 5v13" /> <path d="M22 10v3" /> </svg></span><div class="lx-card__w"><b class="lx-card__tr" lang="de"><i class="lx-art lx-art--der">der</i> Klang</b><span class="lx-card__ru">sound</span></div><button type="button" class="lx-say" data-say="der Klang" aria-label="Listen: der Klang" data-ui><span class="lx-say__ico"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M11 4.702a.705.705 0 0 0-1.203-.498L6.413 7.587A1.4 1.4 0 0 1 5.416 8H3a1 1 0 0 0-1 1v6a1 1 0 0 0 1 1h2.416a1.4 1.4 0 0 1 .997.413l3.383 3.384A.705.705 0 0 0 11 19.298z" /> <path d="M16 9a5 5 0 0 1 0 6" /> <path d="M19.364 18.364a9 9 0 0 0 0-12.728" /> </svg></span></button></div>
+            <p class="lx-card__sub" data-ui><span>pl.</span> <b lang="de">die Klänge</b></p>
+            <p class="lx-card__tags" data-ui><span class="lx-card__pos">noun</span></p>
+          </div>
+          <div class="lx-card__back">
+            
+            
+            <div class="lx-ex"><p class="lx-ex__tr" lang="de"><a-say>Der Klang dieses Saals ist berühmt.</a-say></p><p class="lx-ex__ru">The sound of this hall is famous.</p></div>
+            <div class="lx-ex"><p class="lx-ex__tr" lang="de"><a-say>Zu den Klängen eines Walzers öffnete sich die Tür.</a-say></p><p class="lx-ex__ru">To the sounds of a waltz, the door opened.</p></div>
+            
+          </div>
+          <div class="lx-card__acts" data-ui><button type="button" class="lx-card__flip" aria-expanded="false">Examples</button><button type="button" class="lx-card__know" aria-pressed="false">Got it</button></div>
+        </article>
+        <article class="lx-card" data-word="die Uraufführung" data-g="1" tabindex="0">
+          <div class="lx-card__face">
+            <div class="lx-card__top"><span class="lx-ico"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M2 9a3 3 0 0 1 0 6v2a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-2a3 3 0 0 1 0-6V7a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2Z" /> <path d="M13 5v2" /> <path d="M13 17v2" /> <path d="M13 11v2" /> </svg></span><div class="lx-card__w"><b class="lx-card__tr" lang="de"><i class="lx-art lx-art--die">die</i> Uraufführung</b><span class="lx-card__ru">world premiere</span></div><button type="button" class="lx-say" data-say="die Uraufführung" aria-label="Listen: die Uraufführung" data-ui><span class="lx-say__ico"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M11 4.702a.705.705 0 0 0-1.203-.498L6.413 7.587A1.4 1.4 0 0 1 5.416 8H3a1 1 0 0 0-1 1v6a1 1 0 0 0 1 1h2.416a1.4 1.4 0 0 1 .997.413l3.383 3.384A.705.705 0 0 0 11 19.298z" /> <path d="M16 9a5 5 0 0 1 0 6" /> <path d="M19.364 18.364a9 9 0 0 0 0-12.728" /> </svg></span></button></div>
+            <p class="lx-card__sub" data-ui><span>pl.</span> <b lang="de">die Uraufführungen</b></p>
+            <p class="lx-card__tags" data-ui><span class="lx-card__pos">noun</span></p>
+          </div>
+          <div class="lx-card__back">
+            
+            
+            <div class="lx-ex"><p class="lx-ex__tr" lang="de"><a-say>Bei der Uraufführung saß die Komponistin in der letzten Reihe.</a-say></p><p class="lx-ex__ru">At the world premiere the composer sat in the last row.</p></div>
+            <div class="lx-ex"><p class="lx-ex__tr" lang="de"><a-say>Die Uraufführung endete mit einem Skandal.</a-say></p><p class="lx-ex__ru">The world premiere ended in a scandal.</p></div>
+            <p class="lx-card__note">Every new production has a Premiere. A work has only one Uraufführung.</p>
+          </div>
+          <div class="lx-card__acts" data-ui><button type="button" class="lx-card__flip" aria-expanded="false">Examples</button><button type="button" class="lx-card__know" aria-pressed="false">Got it</button></div>
+        </article>
+        <article class="lx-card" data-word="vertonen" data-g="1" tabindex="0">
+          <div class="lx-card__face">
+            <div class="lx-card__top"><span class="lx-ico"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M9 18V5l12-2v13" /> <path d="m9 9 12-2" /> <circle cx="6" cy="18" r="3" /> <circle cx="18" cy="16" r="3" /> </svg></span><div class="lx-card__w"><b class="lx-card__tr" lang="de">vertonen</b><span class="lx-card__ru">to set to music</span></div><button type="button" class="lx-say" data-say="vertonen" aria-label="Listen: vertonen" data-ui><span class="lx-say__ico"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M11 4.702a.705.705 0 0 0-1.203-.498L6.413 7.587A1.4 1.4 0 0 1 5.416 8H3a1 1 0 0 0-1 1v6a1 1 0 0 0 1 1h2.416a1.4 1.4 0 0 1 .997.413l3.383 3.384A.705.705 0 0 0 11 19.298z" /> <path d="M16 9a5 5 0 0 1 0 6" /> <path d="M19.364 18.364a9 9 0 0 0 0-12.728" /> </svg></span></button></div>
+            <p class="lx-card__sub" data-ui><b lang="de">er vertont, hat vertont</b></p>
+            <p class="lx-card__tags" data-ui><span class="lx-card__pos">verb</span></p>
+          </div>
+          <div class="lx-card__back">
+            
+            <dl class="lx-card__forms" data-ui><div><dt>er, sie, es</dt><dd lang="de">vertont</dd></div><div><dt>Präteritum</dt><dd lang="de">vertonte</dd></div><div><dt>Perfekt</dt><dd lang="de">hat vertont</dd></div><div><dt>grammar</dt><dd lang="de">ein Gedicht vertonen</dd></div></dl>
+            <div class="lx-ex"><p class="lx-ex__tr" lang="de"><a-say>Schubert hat Hunderte von Gedichten vertont.</a-say></p><p class="lx-ex__ru">Schubert set hundreds of poems to music.</p></div>
+            <div class="lx-ex"><p class="lx-ex__tr" lang="de"><a-say>Wer vertont schon einen Einkaufszettel?</a-say></p><p class="lx-ex__ru">Who would set a shopping list to music?</p></div>
+            
+          </div>
+          <div class="lx-card__acts" data-ui><button type="button" class="lx-card__flip" aria-expanded="false">Examples</button><button type="button" class="lx-card__know" aria-pressed="false">Got it</button></div>
+        </article>
+        <article class="lx-card" data-passive data-word="die Tonart" data-g="1" tabindex="0">
+          <div class="lx-card__face">
+            <div class="lx-card__top"><span class="lx-ico"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M2.586 17.414A2 2 0 0 0 2 18.828V21a1 1 0 0 0 1 1h3a1 1 0 0 0 1-1v-1a1 1 0 0 1 1-1h1a1 1 0 0 0 1-1v-1a1 1 0 0 1 1-1h.172a2 2 0 0 0 1.414-.586l.814-.814a6.5 6.5 0 1 0-4-4z" /> <circle cx="16.5" cy="7.5" r=".5" fill="currentColor" /> </svg></span><div class="lx-card__w"><b class="lx-card__tr" lang="de"><i class="lx-art lx-art--die">die</i> Tonart</b><span class="lx-card__ru">key (in music)</span></div><button type="button" class="lx-say" data-say="die Tonart" aria-label="Listen: die Tonart" data-ui><span class="lx-say__ico"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M11 4.702a.705.705 0 0 0-1.203-.498L6.413 7.587A1.4 1.4 0 0 1 5.416 8H3a1 1 0 0 0-1 1v6a1 1 0 0 0 1 1h2.416a1.4 1.4 0 0 1 .997.413l3.383 3.384A.705.705 0 0 0 11 19.298z" /> <path d="M16 9a5 5 0 0 1 0 6" /> <path d="M19.364 18.364a9 9 0 0 0 0-12.728" /> </svg></span></button></div>
+            <p class="lx-card__sub" data-ui><span>pl.</span> <b lang="de">die Tonarten</b></p>
+            <p class="lx-card__tags" data-ui><span class="lx-card__pos">noun</span><span class="lx-card__pos lx-card__pos--passive">recognize only</span></p>
+          </div>
+          <div class="lx-card__back">
+            
+            
+            <div class="lx-ex"><p class="lx-ex__tr" lang="de"><a-say>Das Lied wechselt mitten im Refrain die Tonart.</a-say></p><p class="lx-ex__ru">In the middle of the chorus the song changes key.</p></div>
+            <div class="lx-ex"><p class="lx-ex__tr" lang="de"><a-say>In welcher Tonart steht das Stück?</a-say></p><p class="lx-ex__ru">What key is the piece in?</p></div>
+            
+          </div>
+          <div class="lx-card__acts" data-ui><button type="button" class="lx-card__flip" aria-expanded="false">Examples</button><button type="button" class="lx-card__know" aria-pressed="false">Got it</button></div>
+        </article>
+        <article class="lx-card" data-passive data-word="der Dirigent" data-g="1" tabindex="0">
+          <div class="lx-card__face">
+            <div class="lx-card__top"><span class="lx-ico"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="m21.64 3.64-1.28-1.28a1.21 1.21 0 0 0-1.72 0L2.36 18.64a1.21 1.21 0 0 0 0 1.72l1.28 1.28a1.2 1.2 0 0 0 1.72 0L21.64 5.36a1.2 1.2 0 0 0 0-1.72" /> <path d="m14 7 3 3" /> <path d="M5 6v4" /> <path d="M19 14v4" /> <path d="M10 2v2" /> <path d="M7 8H3" /> <path d="M21 16h-4" /> <path d="M11 3H9" /> </svg></span><div class="lx-card__w"><b class="lx-card__tr" lang="de"><i class="lx-art lx-art--der">der</i> Dirigent</b><span class="lx-card__ru">conductor</span></div><button type="button" class="lx-say" data-say="der Dirigent" aria-label="Listen: der Dirigent" data-ui><span class="lx-say__ico"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M11 4.702a.705.705 0 0 0-1.203-.498L6.413 7.587A1.4 1.4 0 0 1 5.416 8H3a1 1 0 0 0-1 1v6a1 1 0 0 0 1 1h2.416a1.4 1.4 0 0 1 .997.413l3.383 3.384A.705.705 0 0 0 11 19.298z" /> <path d="M16 9a5 5 0 0 1 0 6" /> <path d="M19.364 18.364a9 9 0 0 0 0-12.728" /> </svg></span></button></div>
+            <p class="lx-card__sub" data-ui><span>pl.</span> <b lang="de">die Dirigenten</b></p>
+            <p class="lx-card__tags" data-ui><span class="lx-card__pos">noun</span><span class="lx-card__pos lx-card__pos--passive">recognize only</span></p>
+          </div>
+          <div class="lx-card__back">
+            
+            
+            <div class="lx-ex"><p class="lx-ex__tr" lang="de"><a-say>Der Dirigent hebt den Taktstock.</a-say></p><p class="lx-ex__ru">The conductor raises the baton.</p></div>
+            <div class="lx-ex"><p class="lx-ex__tr" lang="de"><a-say>Alle Augen richten sich auf den Dirigenten.</a-say></p><p class="lx-ex__ru">All eyes turn to the conductor.</p></div>
+            <p class="lx-card__note">It takes an extra -en: den, dem, des Dirigenten.</p>
+          </div>
+          <div class="lx-card__acts" data-ui><button type="button" class="lx-card__flip" aria-expanded="false">Examples</button><button type="button" class="lx-card__know" aria-pressed="false">Got it</button></div>
+        </article>
+        <article class="lx-card" data-passive data-word="das Leitmotiv" data-g="1" tabindex="0">
+          <div class="lx-card__face">
+            <div class="lx-card__top"><span class="lx-ico"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="m17 2 4 4-4 4" /> <path d="M3 11v-1a4 4 0 0 1 4-4h14" /> <path d="m7 22-4-4 4-4" /> <path d="M21 13v1a4 4 0 0 1-4 4H3" /> </svg></span><div class="lx-card__w"><b class="lx-card__tr" lang="de"><i class="lx-art lx-art--das">das</i> Leitmotiv</b><span class="lx-card__ru">leitmotif</span></div><button type="button" class="lx-say" data-say="das Leitmotiv" aria-label="Listen: das Leitmotiv" data-ui><span class="lx-say__ico"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M11 4.702a.705.705 0 0 0-1.203-.498L6.413 7.587A1.4 1.4 0 0 1 5.416 8H3a1 1 0 0 0-1 1v6a1 1 0 0 0 1 1h2.416a1.4 1.4 0 0 1 .997.413l3.383 3.384A.705.705 0 0 0 11 19.298z" /> <path d="M16 9a5 5 0 0 1 0 6" /> <path d="M19.364 18.364a9 9 0 0 0 0-12.728" /> </svg></span></button></div>
+            <p class="lx-card__sub" data-ui><span>pl.</span> <b lang="de">die Leitmotive</b></p>
+            <p class="lx-card__tags" data-ui><span class="lx-card__pos">noun</span><span class="lx-card__pos lx-card__pos--passive">recognize only</span></p>
+          </div>
+          <div class="lx-card__back">
+            
+            
+            <div class="lx-ex"><p class="lx-ex__tr" lang="de"><a-say>Das Leitmotiv kündigt den Bösewicht an.</a-say></p><p class="lx-ex__ru">The leitmotif announces the villain.</p></div>
+            <div class="lx-ex"><p class="lx-ex__tr" lang="de"><a-say>Wasser zieht sich als Leitmotiv durch den Roman.</a-say></p><p class="lx-ex__ru">Water runs through the novel as a leitmotif.</p></div>
+            
+          </div>
+          <div class="lx-card__acts" data-ui><button type="button" class="lx-card__flip" aria-expanded="false">Examples</button><button type="button" class="lx-card__know" aria-pressed="false">Got it</button></div>
+        </article>
+      </div>
+      <h3 class="lx-group" data-g="2"><span class="lx-group__ico"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M13 21h8" /> <path d="M21.174 6.812a1 1 0 0 0-3.986-3.987L3.842 16.174a2 2 0 0 0-.5.83l-1.321 4.352a.5.5 0 0 0 .623.622l4.353-1.32a2 2 0 0 0 .83-.497z" /> </svg></span><span>The review</span></h3>
+      <div class="lx-cards" data-g="2">
+        <article class="lx-card" data-word="die Rezension" data-g="2" tabindex="0">
+          <div class="lx-card__face">
+            <div class="lx-card__top"><span class="lx-ico"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M14.364 13.634a2 2 0 0 0-.506.854l-.837 2.87a.5.5 0 0 0 .62.62l2.87-.837a2 2 0 0 0 .854-.506l4.013-4.009a1 1 0 0 0-3.004-3.004z" /> <path d="M14.487 7.858A1 1 0 0 1 14 7V2" /> <path d="M20 19.645V20a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h8a2.4 2.4 0 0 1 1.704.706l2.516 2.516" /> <path d="M8 18h1" /> </svg></span><div class="lx-card__w"><b class="lx-card__tr" lang="de"><i class="lx-art lx-art--die">die</i> Rezension</b><span class="lx-card__ru">review</span></div><button type="button" class="lx-say" data-say="die Rezension" aria-label="Listen: die Rezension" data-ui><span class="lx-say__ico"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M11 4.702a.705.705 0 0 0-1.203-.498L6.413 7.587A1.4 1.4 0 0 1 5.416 8H3a1 1 0 0 0-1 1v6a1 1 0 0 0 1 1h2.416a1.4 1.4 0 0 1 .997.413l3.383 3.384A.705.705 0 0 0 11 19.298z" /> <path d="M16 9a5 5 0 0 1 0 6" /> <path d="M19.364 18.364a9 9 0 0 0 0-12.728" /> </svg></span></button></div>
+            <p class="lx-card__sub" data-ui><span>pl.</span> <b lang="de">die Rezensionen</b></p>
+            <p class="lx-card__tags" data-ui><span class="lx-card__pos">noun</span></p>
+          </div>
+          <div class="lx-card__back">
+            
+            <dl class="lx-card__forms" data-ui><div><dt>goes with</dt><dd lang="de">eine Rezension über + Akk., zu + Dat.</dd></div></dl>
+            <div class="lx-ex"><p class="lx-ex__tr" lang="de"><a-say>Die Rezension verrät leider das Ende.</a-say></p><p class="lx-ex__ru">Unfortunately the review gives away the ending.</p></div>
+            <div class="lx-ex"><p class="lx-ex__tr" lang="de"><a-say>Nach drei bösen Rezensionen war die Auflage ausverkauft.</a-say></p><p class="lx-ex__ru">After three nasty reviews the print run sold out.</p></div>
+            
+          </div>
+          <div class="lx-card__acts" data-ui><button type="button" class="lx-card__flip" aria-expanded="false">Examples</button><button type="button" class="lx-card__know" aria-pressed="false">Got it</button></div>
+        </article>
+        <article class="lx-card" data-word="fesselnd" data-g="2" tabindex="0">
+          <div class="lx-card__face">
+            <div class="lx-card__top"><span class="lx-ico"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="m12 15 4 4" /> <path d="M2.352 10.648a1.205 1.205 0 0 0 0 1.704l2.296 2.296a1.205 1.205 0 0 0 1.704 0l6.029-6.029a1 1 0 1 1 3 3l-6.029 6.029a1.205 1.205 0 0 0 0 1.704l2.296 2.296a1.205 1.205 0 0 0 1.704 0l6.365-6.367A1 1 0 0 0 8.716 4.282z" /> <path d="m5 8 4 4" /> </svg></span><div class="lx-card__w"><b class="lx-card__tr" lang="de">fesselnd</b><span class="lx-card__ru">gripping</span></div><button type="button" class="lx-say" data-say="fesselnd" aria-label="Listen: fesselnd" data-ui><span class="lx-say__ico"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M11 4.702a.705.705 0 0 0-1.203-.498L6.413 7.587A1.4 1.4 0 0 1 5.416 8H3a1 1 0 0 0-1 1v6a1 1 0 0 0 1 1h2.416a1.4 1.4 0 0 1 .997.413l3.383 3.384A.705.705 0 0 0 11 19.298z" /> <path d="M16 9a5 5 0 0 1 0 6" /> <path d="M19.364 18.364a9 9 0 0 0 0-12.728" /> </svg></span></button></div>
+            <p class="lx-card__sub" data-ui><b lang="de">fesselnder, am fesselndsten</b></p>
+            <p class="lx-card__tags" data-ui><span class="lx-card__pos">adj.</span></p>
+          </div>
+          <div class="lx-card__back">
+            
+            <dl class="lx-card__forms" data-ui><div><dt>comparative</dt><dd lang="de">fesselnder</dd></div><div><dt>superlative</dt><dd lang="de">am fesselndsten</dd></div></dl>
+            <div class="lx-ex"><p class="lx-ex__tr" lang="de"><a-say>Der Anfang ist so fesselnd, dass ich meine Station verpasst habe.</a-say></p><p class="lx-ex__ru">The beginning is so gripping that I missed my stop.</p></div>
+            <div class="lx-ex"><p class="lx-ex__tr" lang="de"><a-say>Sie erzählt fesselnd von ganz alltäglichen Dingen.</a-say></p><p class="lx-ex__ru">Her stories about perfectly ordinary things are gripping.</p></div>
+            <p class="lx-card__note">Die Fessel is a shackle. The book literally ties you up.</p>
+          </div>
+          <div class="lx-card__acts" data-ui><button type="button" class="lx-card__flip" aria-expanded="false">Examples</button><button type="button" class="lx-card__know" aria-pressed="false">Got it</button></div>
+        </article>
+        <article class="lx-card" data-word="langatmig" data-g="2" tabindex="0">
+          <div class="lx-card__face">
+            <div class="lx-card__top"><span class="lx-ico"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M5 22h14" /> <path d="M5 2h14" /> <path d="M17 22v-4.172a2 2 0 0 0-.586-1.414L12 12l-4.414 4.414A2 2 0 0 0 7 17.828V22" /> <path d="M7 2v4.172a2 2 0 0 0 .586 1.414L12 12l4.414-4.414A2 2 0 0 0 17 6.172V2" /> </svg></span><div class="lx-card__w"><b class="lx-card__tr" lang="de">langatmig</b><span class="lx-card__ru">long-winded</span></div><button type="button" class="lx-say" data-say="langatmig" aria-label="Listen: langatmig" data-ui><span class="lx-say__ico"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M11 4.702a.705.705 0 0 0-1.203-.498L6.413 7.587A1.4 1.4 0 0 1 5.416 8H3a1 1 0 0 0-1 1v6a1 1 0 0 0 1 1h2.416a1.4 1.4 0 0 1 .997.413l3.383 3.384A.705.705 0 0 0 11 19.298z" /> <path d="M16 9a5 5 0 0 1 0 6" /> <path d="M19.364 18.364a9 9 0 0 0 0-12.728" /> </svg></span></button></div>
+            <p class="lx-card__sub" data-ui><b lang="de">langatmiger, am langatmigsten</b></p>
+            <p class="lx-card__tags" data-ui><span class="lx-card__pos">adj.</span></p>
+          </div>
+          <div class="lx-card__back">
+            
+            <dl class="lx-card__forms" data-ui><div><dt>comparative</dt><dd lang="de">langatmiger</dd></div><div><dt>superlative</dt><dd lang="de">am langatmigsten</dd></div></dl>
+            <div class="lx-ex"><p class="lx-ex__tr" lang="de"><a-say>Der Mittelteil ist mir zu langatmig.</a-say></p><p class="lx-ex__ru">The middle part is too long-winded for me.</p></div>
+            <div class="lx-ex"><p class="lx-ex__tr" lang="de"><a-say>Langatmige Beschreibungen überblättere ich.</a-say></p><p class="lx-ex__ru">I skip long-winded descriptions.</p></div>
+            <p class="lx-card__note">Lang + Atem, long breath: the author had enough of it, the reader did not.</p>
+          </div>
+          <div class="lx-card__acts" data-ui><button type="button" class="lx-card__flip" aria-expanded="false">Examples</button><button type="button" class="lx-card__know" aria-pressed="false">Got it</button></div>
+        </article>
+        <article class="lx-card" data-word="eingängig" data-g="2" tabindex="0">
+          <div class="lx-card__face">
+            <div class="lx-card__top"><span class="lx-ico"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M6 8.5a6.5 6.5 0 1 1 13 0c0 6-6 6-6 10a3.5 3.5 0 1 1-7 0" /> <path d="M15 8.5a2.5 2.5 0 0 0-5 0v1a2 2 0 1 1 0 4" /> </svg></span><div class="lx-card__w"><b class="lx-card__tr" lang="de">eingängig</b><span class="lx-card__ru">catchy</span></div><button type="button" class="lx-say" data-say="eingängig" aria-label="Listen: eingängig" data-ui><span class="lx-say__ico"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M11 4.702a.705.705 0 0 0-1.203-.498L6.413 7.587A1.4 1.4 0 0 1 5.416 8H3a1 1 0 0 0-1 1v6a1 1 0 0 0 1 1h2.416a1.4 1.4 0 0 1 .997.413l3.383 3.384A.705.705 0 0 0 11 19.298z" /> <path d="M16 9a5 5 0 0 1 0 6" /> <path d="M19.364 18.364a9 9 0 0 0 0-12.728" /> </svg></span></button></div>
+            <p class="lx-card__sub" data-ui><b lang="de">eingängiger, am eingängigsten</b></p>
+            <p class="lx-card__tags" data-ui><span class="lx-card__pos">adj.</span></p>
+          </div>
+          <div class="lx-card__back">
+            
+            <dl class="lx-card__forms" data-ui><div><dt>comparative</dt><dd lang="de">eingängiger</dd></div><div><dt>superlative</dt><dd lang="de">am eingängigsten</dd></div></dl>
+            <div class="lx-ex"><p class="lx-ex__tr" lang="de"><a-say>Die Melodie ist so eingängig, dass man sie nicht mehr loswird.</a-say></p><p class="lx-ex__ru">The tune is so catchy that you can't get rid of it.</p></div>
+            <div class="lx-ex"><p class="lx-ex__tr" lang="de"><a-say>Der Titel ist kurz und eingängig.</a-say></p><p class="lx-ex__ru">The title is short and catchy.</p></div>
+            
+          </div>
+          <div class="lx-card__acts" data-ui><button type="button" class="lx-card__flip" aria-expanded="false">Examples</button><button type="button" class="lx-card__know" aria-pressed="false">Got it</button></div>
+        </article>
+        <article class="lx-card" data-passive data-word="wehmütig" data-g="2" tabindex="0">
+          <div class="lx-card__face">
+            <div class="lx-card__top"><span class="lx-ico"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M4 14.899A7 7 0 1 1 15.71 8h1.79a4.5 4.5 0 0 1 2.5 8.242" /> <path d="M8 19v1" /> <path d="M8 14v1" /> <path d="M16 19v1" /> <path d="M16 14v1" /> <path d="M12 21v1" /> <path d="M12 16v1" /> </svg></span><div class="lx-card__w"><b class="lx-card__tr" lang="de">wehmütig</b><span class="lx-card__ru">wistful</span></div><button type="button" class="lx-say" data-say="wehmütig" aria-label="Listen: wehmütig" data-ui><span class="lx-say__ico"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M11 4.702a.705.705 0 0 0-1.203-.498L6.413 7.587A1.4 1.4 0 0 1 5.416 8H3a1 1 0 0 0-1 1v6a1 1 0 0 0 1 1h2.416a1.4 1.4 0 0 1 .997.413l3.383 3.384A.705.705 0 0 0 11 19.298z" /> <path d="M16 9a5 5 0 0 1 0 6" /> <path d="M19.364 18.364a9 9 0 0 0 0-12.728" /> </svg></span></button></div>
+            <p class="lx-card__sub" data-ui><b lang="de">wehmütiger, am wehmütigsten</b></p>
+            <p class="lx-card__tags" data-ui><span class="lx-card__pos">adj.</span><span class="lx-card__pos lx-card__pos--passive">recognize only</span></p>
+          </div>
+          <div class="lx-card__back">
+            
+            <dl class="lx-card__forms" data-ui><div><dt>comparative</dt><dd lang="de">wehmütiger</dd></div><div><dt>superlative</dt><dd lang="de">am wehmütigsten</dd></div></dl>
+            <div class="lx-ex"><p class="lx-ex__tr" lang="de"><a-say>Das Lied klingt wehmütig, aber nicht hoffnungslos.</a-say></p><p class="lx-ex__ru">The song sounds wistful, but not hopeless.</p></div>
+            <div class="lx-ex"><p class="lx-ex__tr" lang="de"><a-say>Wehmütig blätterte er in alten Programmheften.</a-say></p><p class="lx-ex__ru">Wistfully he leafed through old programs.</p></div>
+            
+          </div>
+          <div class="lx-card__acts" data-ui><button type="button" class="lx-card__flip" aria-expanded="false">Examples</button><button type="button" class="lx-card__know" aria-pressed="false">Got it</button></div>
+        </article>
+        <article class="lx-card" data-passive data-word="der Spannungsbogen" data-g="2" tabindex="0">
+          <div class="lx-card__face">
+            <div class="lx-card__top"><span class="lx-ico"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M16 7h6v6" /> <path d="m22 7-8.5 8.5-5-5L2 17" /> </svg></span><div class="lx-card__w"><b class="lx-card__tr" lang="de"><i class="lx-art lx-art--der">der</i> Spannungsbogen</b><span class="lx-card__ru">arc of suspense</span></div><button type="button" class="lx-say" data-say="der Spannungsbogen" aria-label="Listen: der Spannungsbogen" data-ui><span class="lx-say__ico"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M11 4.702a.705.705 0 0 0-1.203-.498L6.413 7.587A1.4 1.4 0 0 1 5.416 8H3a1 1 0 0 0-1 1v6a1 1 0 0 0 1 1h2.416a1.4 1.4 0 0 1 .997.413l3.383 3.384A.705.705 0 0 0 11 19.298z" /> <path d="M16 9a5 5 0 0 1 0 6" /> <path d="M19.364 18.364a9 9 0 0 0 0-12.728" /> </svg></span></button></div>
+            <p class="lx-card__sub" data-ui><span>pl.</span> <b lang="de">die Spannungsbögen</b></p>
+            <p class="lx-card__tags" data-ui><span class="lx-card__pos">noun</span><span class="lx-card__pos lx-card__pos--passive">recognize only</span></p>
+          </div>
+          <div class="lx-card__back">
+            
+            
+            <div class="lx-ex"><p class="lx-ex__tr" lang="de"><a-say>Der Spannungsbogen hält bis zur letzten Seite.</a-say></p><p class="lx-ex__ru">The suspense holds until the last page.</p></div>
+            <div class="lx-ex"><p class="lx-ex__tr" lang="de"><a-say>Dem Film fehlt jeder Spannungsbogen.</a-say></p><p class="lx-ex__ru">The film has no arc of suspense at all.</p></div>
+            
+          </div>
+          <div class="lx-card__acts" data-ui><button type="button" class="lx-card__flip" aria-expanded="false">Examples</button><button type="button" class="lx-card__know" aria-pressed="false">Got it</button></div>
+        </article>
+      </div>
+      <h3 class="lx-group" data-g="3"><span class="lx-group__ico"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M16 3a2 2 0 0 0-2 2v6a2 2 0 0 0 2 2 1 1 0 0 1 1 1v1a2 2 0 0 1-2 2 1 1 0 0 0-1 1v2a1 1 0 0 0 1 1 6 6 0 0 0 6-6V5a2 2 0 0 0-2-2z" /> <path d="M5 3a2 2 0 0 0-2 2v6a2 2 0 0 0 2 2 1 1 0 0 1 1 1v1a2 2 0 0 1-2 2 1 1 0 0 0-1 1v2a1 1 0 0 0 1 1 6 6 0 0 0 6-6V5a2 2 0 0 0-2-2z" /> </svg></span><span>Set phrases</span></h3>
+      <div class="lx-cards" data-g="3">
+        <article class="lx-card" data-word="handeln von" data-g="3" tabindex="0">
+          <div class="lx-card__face">
+            <div class="lx-card__top"><span class="lx-ico"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H19a1 1 0 0 1 1 1v18a1 1 0 0 1-1 1H6.5a1 1 0 0 1 0-5H20" /> <path d="M8.62 9.8A2.25 2.25 0 1 1 12 6.836a2.25 2.25 0 1 1 3.38 2.966l-2.626 2.856a.998.998 0 0 1-1.507 0z" /> </svg></span><div class="lx-card__w"><b class="lx-card__tr" lang="de">handeln von</b><span class="lx-card__ru">to be about (book, film)</span></div><button type="button" class="lx-say" data-say="handeln von" aria-label="Listen: handeln von" data-ui><span class="lx-say__ico"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M11 4.702a.705.705 0 0 0-1.203-.498L6.413 7.587A1.4 1.4 0 0 1 5.416 8H3a1 1 0 0 0-1 1v6a1 1 0 0 0 1 1h2.416a1.4 1.4 0 0 1 .997.413l3.383 3.384A.705.705 0 0 0 11 19.298z" /> <path d="M16 9a5 5 0 0 1 0 6" /> <path d="M19.364 18.364a9 9 0 0 0 0-12.728" /> </svg></span></button></div>
+            <p class="lx-card__sub" data-ui><b lang="de">er handelt, hat gehandelt</b></p>
+            <p class="lx-card__tags" data-ui><span class="lx-card__pos">verb</span></p>
+          </div>
+          <div class="lx-card__back">
+            
+            <dl class="lx-card__forms" data-ui><div><dt>er, sie, es</dt><dd lang="de">handelt</dd></div><div><dt>Präteritum</dt><dd lang="de">handelte</dd></div><div><dt>Perfekt</dt><dd lang="de">hat gehandelt</dd></div><div><dt>grammar</dt><dd lang="de">handeln von + Dat.</dd></div></dl>
+            <div class="lx-ex"><p class="lx-ex__tr" lang="de"><a-say>Der Roman handelt von zwei Schwestern.</a-say></p><p class="lx-ex__ru">The novel is about two sisters.</p></div>
+            <div class="lx-ex"><p class="lx-ex__tr" lang="de"><a-say>Wovon handelt die Oper eigentlich?</a-say></p><p class="lx-ex__ru">What is the opera actually about?</p></div>
+            
+          </div>
+          <div class="lx-card__acts" data-ui><button type="button" class="lx-card__flip" aria-expanded="false">Examples</button><button type="button" class="lx-card__know" aria-pressed="false">Got it</button></div>
+        </article>
+        <article class="lx-card" data-word="es handelt sich um" data-g="3" tabindex="0">
+          <div class="lx-card__face">
+            <div class="lx-card__top"><span class="lx-ico"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="m21 21-4.34-4.34" /> <circle cx="11" cy="11" r="8" /> </svg></span><div class="lx-card__w"><b class="lx-card__tr" lang="de">es handelt sich um</b><span class="lx-card__ru">to be (saying what something is)</span></div><button type="button" class="lx-say" data-say="es handelt sich um" aria-label="Listen: es handelt sich um" data-ui><span class="lx-say__ico"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M11 4.702a.705.705 0 0 0-1.203-.498L6.413 7.587A1.4 1.4 0 0 1 5.416 8H3a1 1 0 0 0-1 1v6a1 1 0 0 0 1 1h2.416a1.4 1.4 0 0 1 .997.413l3.383 3.384A.705.705 0 0 0 11 19.298z" /> <path d="M16 9a5 5 0 0 1 0 6" /> <path d="M19.364 18.364a9 9 0 0 0 0-12.728" /> </svg></span></button></div>
+            
+            <p class="lx-card__tags" data-ui><span class="lx-card__pos">phrase</span></p>
+          </div>
+          <div class="lx-card__back">
+            
+            <dl class="lx-card__forms" data-ui><div><dt>goes with</dt><dd lang="de">es handelt sich um + Akk.</dd></div></dl>
+            <div class="lx-ex"><p class="lx-ex__tr" lang="de"><a-say>Bei dem Text handelt es sich um eine Kurzgeschichte.</a-say></p><p class="lx-ex__ru">The text is a short story.</p></div>
+            <div class="lx-ex"><p class="lx-ex__tr" lang="de"><a-say>Es handelt sich um ein Missverständnis.</a-say></p><p class="lx-ex__ru">It is a misunderstanding.</p></div>
+            <p class="lx-card__note">The subject is only ever es. “Das Buch handelt sich um” is a mistake people still make at C1.</p>
+          </div>
+          <div class="lx-card__acts" data-ui><button type="button" class="lx-card__flip" aria-expanded="false">Examples</button><button type="button" class="lx-card__know" aria-pressed="false">Got it</button></div>
+        </article>
+        <article class="lx-card" data-word="zwischen den Zeilen lesen" data-g="3" tabindex="0">
+          <div class="lx-card__face">
+            <div class="lx-card__top"><span class="lx-ico"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M3 7V5a2 2 0 0 1 2-2h2" /> <path d="M17 3h2a2 2 0 0 1 2 2v2" /> <path d="M21 17v2a2 2 0 0 1-2 2h-2" /> <path d="M7 21H5a2 2 0 0 1-2-2v-2" /> <path d="M7 8h8" /> <path d="M7 12h10" /> <path d="M7 16h6" /> </svg></span><div class="lx-card__w"><b class="lx-card__tr" lang="de">zwischen den Zeilen lesen</b><span class="lx-card__ru">to read between the lines</span></div><button type="button" class="lx-say" data-say="zwischen den Zeilen lesen" aria-label="Listen: zwischen den Zeilen lesen" data-ui><span class="lx-say__ico"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M11 4.702a.705.705 0 0 0-1.203-.498L6.413 7.587A1.4 1.4 0 0 1 5.416 8H3a1 1 0 0 0-1 1v6a1 1 0 0 0 1 1h2.416a1.4 1.4 0 0 1 .997.413l3.383 3.384A.705.705 0 0 0 11 19.298z" /> <path d="M16 9a5 5 0 0 1 0 6" /> <path d="M19.364 18.364a9 9 0 0 0 0-12.728" /> </svg></span></button></div>
+            
+            <p class="lx-card__tags" data-ui><span class="lx-card__pos">phrase</span></p>
+          </div>
+          <div class="lx-card__back">
+            
+            
+            <div class="lx-ex"><p class="lx-ex__tr" lang="de"><a-say>Bei ihr muss man zwischen den Zeilen lesen.</a-say></p><p class="lx-ex__ru">With her you have to read between the lines.</p></div>
+            <div class="lx-ex"><p class="lx-ex__tr" lang="de"><a-say>Wer zwischen den Zeilen liest, findet einen Liebesbrief.</a-say></p><p class="lx-ex__ru">Whoever reads between the lines finds a love letter.</p></div>
+            
+          </div>
+          <div class="lx-card__acts" data-ui><button type="button" class="lx-card__flip" aria-expanded="false">Examples</button><button type="button" class="lx-card__know" aria-pressed="false">Got it</button></div>
+        </article>
+        <article class="lx-card" data-word="den richtigen Ton treffen" data-g="3" tabindex="0">
+          <div class="lx-card__face">
+            <div class="lx-card__top"><span class="lx-ico"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <circle cx="12" cy="12" r="10" /> <circle cx="12" cy="12" r="6" /> <circle cx="12" cy="12" r="2" /> </svg></span><div class="lx-card__w"><b class="lx-card__tr" lang="de">den richtigen Ton treffen</b><span class="lx-card__ru">to strike the right note</span></div><button type="button" class="lx-say" data-say="den richtigen Ton treffen" aria-label="Listen: den richtigen Ton treffen" data-ui><span class="lx-say__ico"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M11 4.702a.705.705 0 0 0-1.203-.498L6.413 7.587A1.4 1.4 0 0 1 5.416 8H3a1 1 0 0 0-1 1v6a1 1 0 0 0 1 1h2.416a1.4 1.4 0 0 1 .997.413l3.383 3.384A.705.705 0 0 0 11 19.298z" /> <path d="M16 9a5 5 0 0 1 0 6" /> <path d="M19.364 18.364a9 9 0 0 0 0-12.728" /> </svg></span></button></div>
+            
+            <p class="lx-card__tags" data-ui><span class="lx-card__pos">phrase</span></p>
+          </div>
+          <div class="lx-card__back">
+            
+            
+            <div class="lx-ex"><p class="lx-ex__tr" lang="de"><a-say>Die Autorin trifft genau den richtigen Ton.</a-say></p><p class="lx-ex__ru">The author strikes exactly the right note.</p></div>
+            <div class="lx-ex"><p class="lx-ex__tr" lang="de"><a-say>In Trauerreden trifft kaum jemand den richtigen Ton.</a-say></p><p class="lx-ex__ru">In funeral speeches hardly anyone strikes the right note.</p></div>
+            
+          </div>
+          <div class="lx-card__acts" data-ui><button type="button" class="lx-card__flip" aria-expanded="false">Examples</button><button type="button" class="lx-card__know" aria-pressed="false">Got it</button></div>
+        </article>
+        <article class="lx-card" data-passive data-word="jemanden in seinen Bann ziehen" data-g="3" tabindex="0">
+          <div class="lx-card__face">
+            <div class="lx-card__top"><span class="lx-ico"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M15 4V2" /> <path d="M15 16v-2" /> <path d="M8 9h2" /> <path d="M20 9h2" /> <path d="M17.8 11.8 19 13" /> <path d="M15 9h.01" /> <path d="M17.8 6.2 19 5" /> <path d="m3 21 9-9" /> <path d="M12.2 6.2 11 5" /> </svg></span><div class="lx-card__w"><b class="lx-card__tr" lang="de">jemanden in seinen Bann ziehen</b><span class="lx-card__ru">to cast a spell on someone</span></div><button type="button" class="lx-say" data-say="jemanden in seinen Bann ziehen" aria-label="Listen: jemanden in seinen Bann ziehen" data-ui><span class="lx-say__ico"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M11 4.702a.705.705 0 0 0-1.203-.498L6.413 7.587A1.4 1.4 0 0 1 5.416 8H3a1 1 0 0 0-1 1v6a1 1 0 0 0 1 1h2.416a1.4 1.4 0 0 1 .997.413l3.383 3.384A.705.705 0 0 0 11 19.298z" /> <path d="M16 9a5 5 0 0 1 0 6" /> <path d="M19.364 18.364a9 9 0 0 0 0-12.728" /> </svg></span></button></div>
+            
+            <p class="lx-card__tags" data-ui><span class="lx-card__pos">phrase</span><span class="lx-card__pos lx-card__pos--passive">recognize only</span></p>
+          </div>
+          <div class="lx-card__back">
+            
+            <dl class="lx-card__forms" data-ui><div><dt>goes with</dt><dd lang="de">jmdn. (Akk.) in seinen, ihren Bann ziehen</dd></div></dl>
+            <div class="lx-ex"><p class="lx-ex__tr" lang="de"><a-say>Die Stimme zog alle in ihren Bann.</a-say></p><p class="lx-ex__ru">The voice cast a spell on everyone.</p></div>
+            <div class="lx-ex"><p class="lx-ex__tr" lang="de"><a-say>Schon der erste Satz zieht den Leser in seinen Bann.</a-say></p><p class="lx-ex__ru">The very first sentence casts a spell on the reader.</p></div>
+            
+          </div>
+          <div class="lx-card__acts" data-ui><button type="button" class="lx-card__flip" aria-expanded="false">Examples</button><button type="button" class="lx-card__know" aria-pressed="false">Got it</button></div>
+        </article>
+        <article class="lx-card" data-passive data-word="etwas zum Besten geben" data-g="3" tabindex="0">
+          <div class="lx-card__face">
+            <div class="lx-card__top"><span class="lx-ico"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="m11 7.601-5.994 8.19a1 1 0 0 0 .1 1.298l.817.818a1 1 0 0 0 1.314.087L15.09 12" /> <path d="M16.5 21.174C15.5 20.5 14.372 20 13 20c-2.058 0-3.928 2.356-6 2-2.072-.356-2.775-3.369-1.5-4.5" /> <circle cx="16" cy="7" r="5" /> </svg></span><div class="lx-card__w"><b class="lx-card__tr" lang="de">etwas zum Besten geben</b><span class="lx-card__ru">to perform for the company</span></div><button type="button" class="lx-say" data-say="etwas zum Besten geben" aria-label="Listen: etwas zum Besten geben" data-ui><span class="lx-say__ico"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M11 4.702a.705.705 0 0 0-1.203-.498L6.413 7.587A1.4 1.4 0 0 1 5.416 8H3a1 1 0 0 0-1 1v6a1 1 0 0 0 1 1h2.416a1.4 1.4 0 0 1 .997.413l3.383 3.384A.705.705 0 0 0 11 19.298z" /> <path d="M16 9a5 5 0 0 1 0 6" /> <path d="M19.364 18.364a9 9 0 0 0 0-12.728" /> </svg></span></button></div>
+            
+            <p class="lx-card__tags" data-ui><span class="lx-card__pos">phrase</span><span class="lx-card__pos lx-card__pos--passive">recognize only</span></p>
+          </div>
+          <div class="lx-card__back">
+            
+            
+            <div class="lx-ex"><p class="lx-ex__tr" lang="de"><a-say>Zu später Stunde gab er ein Volkslied zum Besten.</a-say></p><p class="lx-ex__ru">Late in the evening he treated everyone to a folk song.</p></div>
+            <div class="lx-ex"><p class="lx-ex__tr" lang="de"><a-say>Auf jeder Feier gibt sie dieselbe Anekdote zum Besten.</a-say></p><p class="lx-ex__ru">At every party she tells the same anecdote.</p></div>
+            
+          </div>
+          <div class="lx-card__acts" data-ui><button type="button" class="lx-card__flip" aria-expanded="false">Examples</button><button type="button" class="lx-card__know" aria-pressed="false">Got it</button></div>
+        </article>
+      </div>
+      <div class="lx-foot" data-ui><button type="button" class="lx-btn lx-foot__next" data-tab-go="geschichte">Next: story</button></div>
+  </section>
 
-<section id="t"><div class="sh"><span class="n">4</span><h2>Lesetext</h2><span class="ln"></span></div><p class="ssub">Warum wir lesen und hören: a text + translation</p>
-<div class="read"><h3>Was Kunst in uns auslöst</h3>
-<p>Ein gutes Buch oder ein bewegendes <b>Lied</b> kann mehr in uns auslösen als tausend Erklärungen. <b>Literatur</b> erlaubt es uns, für einige Stunden in eine andere Welt einzutauchen und das Leben aus einer fremden <b>Perspektive</b> zu sehen. Wir leiden mit einer <b>Figur</b>, fiebern bei einer Wendung der <b>Handlung</b> mit und verstehen am Ende vielleicht uns selbst ein wenig besser. Ähnlich wirkt <b>Musik</b>: Eine <b>Melodie</b> kann Erinnerungen wecken, Trost spenden oder einfach gute Laune machen. Beides hat eine gemeinsame Kraft – es spricht das <b>Gefühl</b> an, nicht nur den Verstand. Wer regelmäßig liest oder Musik hört, schult zudem seine <b>Vorstellungskraft</b> und seine <b>Empathie</b>. In einer schnelllebigen Zeit sind Bücher und Lieder deshalb keine Flucht, sondern eine Form, die Welt intensiver zu erleben.</p>
-<button class="tgl" onclick="this.nextElementSibling.style.display='block';this.style.display='none'">Translation ↓</button>
-<div class="ru" style="display:none">A good book or a moving <b>song</b> can stir up more in us than a thousand explanations. <b>Literature</b> lets us dive into another world for a few hours and see life from someone else's <b>perspective</b>. We suffer with a <b>character</b>, hold our breath at a twist in the <b>plot</b>, and in the end maybe understand ourselves a little better. <b>Music</b> works in a similar way: a <b>melody</b> can bring back memories, comfort us, or simply put us in a good mood. The two share one power: they speak to our <b>feelings</b>, not just our minds. If you read or listen to music regularly, you also train your <b>imagination</b> and your <b>empathy</b>. So in a fast-paced age, books and songs aren't an escape but a way of experiencing the world more intensely.</div>
-</div></section>
+  <section data-section="geschichte" data-words="179" id="p-geschichte" class="lx-panel" role="tabpanel" aria-labelledby="t-geschichte">
+      <div class="lx-ph">
+        <h2>No clapping after the first Satz</h2>
+        <p class="lx-kicker"><span class="lx-kicker__ico"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M15 12h-5" /> <path d="M15 8h-5" /> <path d="M19 17V5a2 2 0 0 0-2-2H4" /> <path d="M8 21h12a2 2 0 0 0 2-2v-1a1 1 0 0 0-1-1H11a1 1 0 0 0-1 1v1a2 2 0 1 1-4 0V5a2 2 0 1 0-4 0v2a1 1 0 0 0 1 1h3" /> </svg></span><span lang="de">Geschichte</span></p>
+        <p class="lx-hint">Tap the German words: they speak and show the translation.</p>
+        <div class="lx-found" data-ui><span class="lx-found__bar"><i></i></span><span>Opened <b data-found>0</b> of <b>19</b></span></div>
+      </div>
+      <div class="lx-story">
+        <p>A tray and a notebook: Resi carries coffee and writes poems, sometimes on the same table. In spring a young composer <span role="button" tabindex="0" class="lx-tw" lang="de" data-say="vertonte" data-ru="set to music">vertonte</span> her cycle about forgotten umbrellas, and I was invited to <span role="button" tabindex="0" class="lx-tw" lang="de" data-say="die Uraufführung" data-ru="the world premiere">die Uraufführung</span>. Magdalena ordered <span role="button" tabindex="0" class="lx-tw" lang="de" data-say="eine Rezension" data-ru="a review">eine Rezension</span>, Lew put on a tie. At the door Resi grabbed my sleeve: “<span role="button" tabindex="0" class="lx-tw" lang="de" data-say="Bitte nach dem ersten Satz nicht klatschen!" data-ru="Please don't clap after the first Satz!">Bitte nach dem ersten Satz nicht klatschen!</span>”</p>
+        <p>I nodded. Satz is a sentence, what could be unclear about that. I sat down and waited for someone to say the first one. But <span role="button" tabindex="0" class="lx-tw" lang="de" data-say="der Dirigent" data-ru="the conductor">der Dirigent</span> only waved his baton, and the orchestra began to play. <span role="button" tabindex="0" class="lx-tw" lang="de" data-say="Der Klang" data-ru="the sound">Der Klang</span> was wonderful, <span role="button" tabindex="0" class="lx-tw" lang="de" data-say="eine wehmütige Melodie" data-ru="a wistful melody">eine wehmütige Melodie</span> rose right up to the ceiling. After ten minutes or so everything went quiet. Nobody had said a word.</p>
+        <p>So the sentences are still to come, I decided, and that was the introduction. And I clapped with all my heart. Alone, in the whole hall. <span role="button" tabindex="0" class="lx-tw" lang="de" data-say="Zwischen den Sätzen" data-ru="between the movements">Zwischen den Sätzen</span> the hall coughs and creaks its chairs, but keeps quiet. Lew slid under his seat. Herr Novak whispered without turning his head: “<span role="button" tabindex="0" class="lx-tw" lang="de" data-say="In der Musik ist ein Satz ein ganzer Teil." data-ru="In music, a Satz is a whole part.">In der Musik ist ein Satz ein ganzer Teil.</span> <span role="button" tabindex="0" class="lx-tw" lang="de" data-say="Es gibt noch drei." data-ru="There are three more.">Es gibt noch drei.</span>”</p>
+        <p>From then on I sat on my hands. <span role="button" tabindex="0" class="lx-tw" lang="de" data-say="Im zweiten Satz" data-ru="in the second movement">Im zweiten Satz</span> the flute slipped, for a moment the orchestra <span role="button" tabindex="0" class="lx-tw" lang="de" data-say="geriet aus dem Takt" data-ru="lost the beat">geriet aus dem Takt</span>, but the music still <span role="button" tabindex="0" class="lx-tw" lang="de" data-say="zog mich in ihren Bann" data-ru="cast its spell on me">zog mich in ihren Bann</span>. After the fourth movement there was silence. Nobody dared to start. Novak said quietly: “<span role="button" tabindex="0" class="lx-tw" lang="de" data-say="Jetzt dürfen Sie." data-ru="Now you may.">Jetzt dürfen Sie.</span>” And for once I was the first at the right time.</p>
+        <p>That night I wrote my review. <span role="button" tabindex="0" class="lx-tw" lang="de" data-say="Der Zyklus handelt von vergessenen Schirmen" data-ru="the cycle is about forgotten umbrellas">Der Zyklus handelt von vergessenen Schirmen</span>, I began, and then it wrote itself: <span role="button" tabindex="0" class="lx-tw" lang="de" data-say="fesselnd" data-ru="gripping">fesselnd</span>, <span role="button" tabindex="0" class="lx-tw" lang="de" data-say="eingängig" data-ru="catchy">eingängig</span>, <span role="button" tabindex="0" class="lx-tw" lang="de" data-say="kein einziger langatmiger Takt" data-ru="not a single long-winded bar">kein einziger langatmiger Takt</span>. Magdalena counted the lines and hummed: “<span role="button" tabindex="0" class="lx-tw" lang="de" data-say="Vier Sätze. Wie es sich gehört." data-ru="Four sentences (and movements). As it should be.">Vier Sätze. Wie es sich gehört.</span>” My own umbrella, of course, I had left in the cloakroom.</p>
+      </div>
+      <p class="lx-chips" data-ui><button type="button" class="lx-chip lx-chip--de" lang="de" data-find="vertonte">vertonte</button><button type="button" class="lx-chip lx-chip--de" lang="de" data-find="die Uraufführung">die Uraufführung</button><button type="button" class="lx-chip lx-chip--de" lang="de" data-find="eine Rezension">eine Rezension</button><button type="button" class="lx-chip lx-chip--de" lang="de" data-find="Bitte nach dem ersten Satz nicht klatschen!">Bitte nach dem ersten Satz nicht klatschen!</button><button type="button" class="lx-chip lx-chip--de" lang="de" data-find="der Dirigent">der Dirigent</button><button type="button" class="lx-chip lx-chip--de" lang="de" data-find="Der Klang">Der Klang</button><button type="button" class="lx-chip lx-chip--de" lang="de" data-find="eine wehmütige Melodie">eine wehmütige Melodie</button><button type="button" class="lx-chip lx-chip--de" lang="de" data-find="Zwischen den Sätzen">Zwischen den Sätzen</button><button type="button" class="lx-chip lx-chip--de" lang="de" data-find="In der Musik ist ein Satz ein ganzer Teil.">In der Musik ist ein Satz ein ganzer Teil.</button><button type="button" class="lx-chip lx-chip--de" lang="de" data-find="Es gibt noch drei.">Es gibt noch drei.</button><button type="button" class="lx-chip lx-chip--de" lang="de" data-find="Im zweiten Satz">Im zweiten Satz</button><button type="button" class="lx-chip lx-chip--de" lang="de" data-find="geriet aus dem Takt">geriet aus dem Takt</button><button type="button" class="lx-chip lx-chip--de" lang="de" data-find="zog mich in ihren Bann">zog mich in ihren Bann</button><button type="button" class="lx-chip lx-chip--de" lang="de" data-find="Jetzt dürfen Sie.">Jetzt dürfen Sie.</button><button type="button" class="lx-chip lx-chip--de" lang="de" data-find="Der Zyklus handelt von vergessenen Schirmen">Der Zyklus handelt von vergessenen Schirmen</button><button type="button" class="lx-chip lx-chip--de" lang="de" data-find="fesselnd">fesselnd</button><button type="button" class="lx-chip lx-chip--de" lang="de" data-find="eingängig">eingängig</button><button type="button" class="lx-chip lx-chip--de" lang="de" data-find="kein einziger langatmiger Takt">kein einziger langatmiger Takt</button><button type="button" class="lx-chip lx-chip--de" lang="de" data-find="Vier Sätze. Wie es sich gehört.">Vier Sätze. Wie es sich gehört.</button></p>
+      <div class="lx-foot" data-ui><button type="button" class="lx-btn lx-foot__next" data-tab-go="dialoge">Next: dialogues</button></div>
+  </section>
 
-<section id="b"><div class="sh"><span class="n">5</span><h2>Prüfungs-Booster</h2><span class="ln"></span></div><p class="ssub">Retelling, judging, reported speech</p>
-<div class="booster">
-<div class="bh"><svg><use href="#ic-talk"/></svg>Redemittel · Nacherzählen &amp; Rezensieren</div>
-<div id="red"></div>
-<div class="bh rose"><svg><use href="#ic-gear"/></svg>Mini-Grammatik · Konjunktiv I (reported speech)</div>
-<div class="gram">
-<p>In reviews and when you report someone else's opinion, use <b>Konjunktiv I</b>: it shows that these are someone else's words, not your own position.</p>
-<div class="ex">Direkt: “Das Buch <b>ist</b> spannend.” → Indirekt: Der Kritiker schreibt, das Buch <b>sei</b> spannend.</div>
-<p>Common forms: sein → <b>sei</b>, haben → <b>habe</b>, können → <b>könne</b>, werden → <b>werde</b>.</p>
-<p>If the Konj. I form looks the same as the indicative (plural), use <b>Konjunktiv II</b>:</p>
-<div class="ex">“Sie lesen viel.” → Er sagt, sie <u>läsen</u> viel (not “lesen”). · For the past: er habe gelesen, sie sei gegangen.</div>
-</div>
-<div class="bh sage"><svg><use href="#ic-swap"/></svg>Synonyme &amp; Gegenteile</div>
-<div id="pairs"></div>
-</div></section>
+  <section data-section="dialoge" data-words="238" id="p-dialoge" class="lx-panel" role="tabpanel" aria-labelledby="t-dialoge">
+      <div class="lx-ph">
+        <h2>Dialogues</h2>
+        <p class="lx-kicker"><span class="lx-kicker__ico"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M16 10a2 2 0 0 1-2 2H6.828a2 2 0 0 0-1.414.586l-2.202 2.202A.71.71 0 0 1 2 14.286V4a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z" /> <path d="M20 9a2 2 0 0 1 2 2v10.286a.71.71 0 0 1-1.212.502l-2.202-2.202A2 2 0 0 0 17.172 19H10a2 2 0 0 1-2-2v-1" /> </svg></span><span lang="de">Dialoge</span></p>
+        <p class="lx-hint">Lines appear one at a time, like in a chat app. Tap a German line to hear it.</p>
+        <div class="lx-dsel" data-ui role="group" aria-label="Dialogue"><button type="button" class="lx-chip" data-dlg="0" aria-pressed="true">A rhyme on a napkin</button><button type="button" class="lx-chip" data-dlg="1" aria-pressed="false">Intermission</button><button type="button" class="lx-chip" data-dlg="2" aria-pressed="false">Six hundred pages</button></div>
+      </div>
+      <div class="lx-dlg" data-dlg-box="0">
+        <div class="lx-dlg__head"><h3>A rhyme on a napkin</h3><span class="lx-badge lx-badge--short">short</span></div>
+        <p class="lx-place"><span class="lx-ico"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M20 10c0 4.993-5.539 10.193-7.399 11.799a1 1 0 0 1-1.202 0C9.539 20.193 4 14.993 4 10a8 8 0 0 1 16 0" /> <circle cx="12" cy="10" r="3" /> </svg></span><span>a coffeehouse in Vienna, Resi takes the order</span></p>
+        <div class="lx-chat" data-chat="0">
+          <div class="lx-msg" data-line="0" data-who="0"><span class="lx-msg__ava" aria-hidden="true" data-ui>R</span><span class="lx-msg__who" lang="de">Resi</span><p class="lx-msg__tr" lang="de" data-say="Eine Melange, wie immer? Oder darf es heute ein Gedicht sein?">Eine Melange, wie immer? Oder darf es heute ein Gedicht sein?</p><p class="lx-msg__ru">A melange, as always? Or would you like a poem today?</p></div>
+          <div class="lx-msg lx-msg--me" data-line="1" data-who="1"><span class="lx-msg__ava" aria-hidden="true" data-ui>S</span><span class="lx-msg__who" lang="de">Stella</span><p class="lx-msg__tr" lang="de" data-say="Beides. Wovon handelt es denn?">Beides. Wovon handelt es denn?</p><p class="lx-msg__ru">Both. What is it about?</p></div>
+          <div class="lx-msg" data-line="2" data-who="0"><span class="lx-msg__ava" aria-hidden="true" data-ui>R</span><span class="lx-msg__who" lang="de">Resi</span><p class="lx-msg__tr" lang="de" data-say="Von einem Gast, der jeden Tag kommt und nie zu Ende liest.">Von einem Gast, der jeden Tag kommt und nie zu Ende liest.</p><p class="lx-msg__ru">About a guest who comes every day and never finishes reading.</p></div>
+          <div class="lx-msg lx-msg--me" data-line="3" data-who="1"><span class="lx-msg__ava" aria-hidden="true" data-ui>S</span><span class="lx-msg__who" lang="de">Stella</span><p class="lx-msg__tr" lang="de" data-say="Handelt es sich um mich?">Handelt es sich um mich?</p><p class="lx-msg__ru">Is that me, by any chance?</p></div>
+          <div class="lx-msg" data-line="4" data-who="0"><span class="lx-msg__ava" aria-hidden="true" data-ui>R</span><span class="lx-msg__who" lang="de">Resi</span><p class="lx-msg__tr" lang="de" data-say="Bei mir muss man zwischen den Zeilen lesen.">Bei mir muss man zwischen den Zeilen lesen.</p><p class="lx-msg__ru">With me you have to read between the lines.</p></div>
+          <div class="lx-msg lx-msg--me" data-line="5" data-who="1"><span class="lx-msg__ava" aria-hidden="true" data-ui>S</span><span class="lx-msg__who" lang="de">Stella</span><p class="lx-msg__tr" lang="de" data-say="Zwischen den Zeilen ist ein Kaffeefleck.">Zwischen den Zeilen ist ein Kaffeefleck.</p><p class="lx-msg__ru">Between the lines there is a coffee stain.</p></div>
+        </div>
+        <div class="lx-chat__ctrl" data-ui><button type="button" class="lx-btn" data-next>Next line</button><button type="button" class="lx-btn lx-btn--ghost" data-all>Show all</button><label class="lx-switch"><input type="checkbox" data-ru checked> Translation</label></div>
+      </div>
+      <div class="lx-dlg" data-dlg-box="1">
+        <div class="lx-dlg__head"><h3>Intermission</h3><span class="lx-badge lx-badge--medium">medium</span></div>
+        <p class="lx-place"><span class="lx-ico"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M20 10c0 4.993-5.539 10.193-7.399 11.799a1 1 0 0 1-1.202 0C9.539 20.193 4 14.993 4 10a8 8 0 0 1 16 0" /> <circle cx="12" cy="10" r="3" /> </svg></span><span>the foyer of the concert hall</span></p>
+        <div class="lx-chat" data-chat="1">
+          <div class="lx-msg lx-msg--me" data-line="0" data-who="0"><span class="lx-msg__ava" aria-hidden="true" data-ui>S</span><span class="lx-msg__who" lang="de">Stella</span><p class="lx-msg__tr" lang="de" data-say="Herr Hofrat, habe ich mich sehr blamiert?">Herr Hofrat, habe ich mich sehr blamiert?</p><p class="lx-msg__ru">Herr Hofrat, did I make a complete fool of myself?</p></div>
+          <div class="lx-msg" data-line="1" data-who="1"><span class="lx-msg__ava" aria-hidden="true" data-ui>HN</span><span class="lx-msg__who" lang="de">Herr Novak</span><p class="lx-msg__tr" lang="de" data-say="Keineswegs. Früher klatschte man nach jedem Satz. Sie sind nur zweihundert Jahre zu spät.">Keineswegs. Früher klatschte man nach jedem Satz. Sie sind nur zweihundert Jahre zu spät.</p><p class="lx-msg__ru">Not at all. People used to clap after every movement. You are just two hundred years late.</p></div>
+          <div class="lx-msg lx-msg--me" data-line="2" data-who="0"><span class="lx-msg__ava" aria-hidden="true" data-ui>S</span><span class="lx-msg__who" lang="de">Stella</span><p class="lx-msg__tr" lang="de" data-say="Und wie hat Ihnen die Uraufführung gefallen?">Und wie hat Ihnen die Uraufführung gefallen?</p><p class="lx-msg__ru">And how did you like the premiere?</p></div>
+          <div class="lx-msg" data-line="3" data-who="1"><span class="lx-msg__ava" aria-hidden="true" data-ui>HN</span><span class="lx-msg__who" lang="de">Herr Novak</span><p class="lx-msg__tr" lang="de" data-say="Der langsame Satz traf genau den richtigen Ton. Der Rest ist mir zu eingängig.">Der langsame Satz traf genau den richtigen Ton. Der Rest ist mir zu eingängig.</p><p class="lx-msg__ru">The slow movement struck exactly the right note. The rest is too catchy for me.</p></div>
+          <div class="lx-msg lx-msg--me" data-line="4" data-who="0"><span class="lx-msg__ava" aria-hidden="true" data-ui>S</span><span class="lx-msg__who" lang="de">Stella</span><p class="lx-msg__tr" lang="de" data-say="Zu eingängig? Ist das ein Fehler?">Zu eingängig? Ist das ein Fehler?</p><p class="lx-msg__ru">Too catchy? Is that a fault?</p></div>
+          <div class="lx-msg" data-line="5" data-who="1"><span class="lx-msg__ava" aria-hidden="true" data-ui>HN</span><span class="lx-msg__who" lang="de">Herr Novak</span><p class="lx-msg__tr" lang="de" data-say="Ich pfeife es bereits. In meinem Alter ist das verdächtig.">Ich pfeife es bereits. In meinem Alter ist das verdächtig.</p><p class="lx-msg__ru">I'm already whistling it. At my age that is suspicious.</p></div>
+          <div class="lx-msg lx-msg--me" data-line="6" data-who="0"><span class="lx-msg__ava" aria-hidden="true" data-ui>S</span><span class="lx-msg__who" lang="de">Stella</span><p class="lx-msg__tr" lang="de" data-say="Darf ich das zitieren?">Darf ich das zitieren?</p><p class="lx-msg__ru">May I quote you?</p></div>
+          <div class="lx-msg" data-line="7" data-who="1"><span class="lx-msg__ava" aria-hidden="true" data-ui>HN</span><span class="lx-msg__who" lang="de">Herr Novak</span><p class="lx-msg__tr" lang="de" data-say="Nur, wenn Sie auch das Husten im zweiten Satz erwähnen. Das war ich.">Nur, wenn Sie auch das Husten im zweiten Satz erwähnen. Das war ich.</p><p class="lx-msg__ru">Only if you also mention the coughing in the second movement. That was me.</p></div>
+        </div>
+        <div class="lx-chat__ctrl" data-ui><button type="button" class="lx-btn" data-next>Next line</button><button type="button" class="lx-btn lx-btn--ghost" data-all>Show all</button><label class="lx-switch"><input type="checkbox" data-ru checked> Translation</label></div>
+      </div>
+      <div class="lx-dlg" data-dlg-box="2">
+        <div class="lx-dlg__head"><h3>Six hundred pages</h3><span class="lx-badge lx-badge--long">long</span></div>
+        <p class="lx-place"><span class="lx-ico"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M20 10c0 4.993-5.539 10.193-7.399 11.799a1 1 0 0 1-1.202 0C9.539 20.193 4 14.993 4 10a8 8 0 0 1 16 0" /> <circle cx="12" cy="10" r="3" /> </svg></span><span>the book club in the back room of a coffeehouse</span></p>
+        <div class="lx-chat" data-chat="2">
+          <div class="lx-msg" data-line="0" data-who="0"><span class="lx-msg__ava" aria-hidden="true" data-ui>M</span><span class="lx-msg__who" lang="de">Magdalena</span><p class="lx-msg__tr" lang="de" data-say="Wer hat das Buch zu Ende gelesen? Ehrlich, bitte.">Wer hat das Buch zu Ende gelesen? Ehrlich, bitte.</p><p class="lx-msg__ru">Who finished the book? Be honest, please.</p></div>
+          <div class="lx-msg" data-line="1" data-who="1"><span class="lx-msg__ava" aria-hidden="true" data-ui>DO</span><span class="lx-msg__who" lang="de">Dr. Obi</span><p class="lx-msg__tr" lang="de" data-say="Muss man ein Buch zu Ende lesen, um es zu verstehen?">Muss man ein Buch zu Ende lesen, um es zu verstehen?</p><p class="lx-msg__ru">Do you have to finish a book to understand it?</p></div>
+          <div class="lx-msg lx-msg--me" data-line="2" data-who="2"><span class="lx-msg__ava" aria-hidden="true" data-ui>S</span><span class="lx-msg__who" lang="de">Stella</span><p class="lx-msg__tr" lang="de" data-say="Ich habe bei Seite dreihundert aufgehört. Da schält er seit einem Kapitel eine Kartoffel.">Ich habe bei Seite dreihundert aufgehört. Da schält er seit einem Kapitel eine Kartoffel.</p><p class="lx-msg__ru">I stopped at page three hundred. He had been peeling a potato for a whole chapter.</p></div>
+          <div class="lx-msg" data-line="3" data-who="0"><span class="lx-msg__ava" aria-hidden="true" data-ui>M</span><span class="lx-msg__who" lang="de">Magdalena</span><p class="lx-msg__tr" lang="de" data-say="Die Kartoffel ist das Leitmotiv! Sie taucht in jeder Generation wieder auf.">Die Kartoffel ist das Leitmotiv! Sie taucht in jeder Generation wieder auf.</p><p class="lx-msg__ru">The potato is the leitmotif! It turns up again in every generation.</p></div>
+          <div class="lx-msg lx-msg--me" data-line="4" data-who="2"><span class="lx-msg__ava" aria-hidden="true" data-ui>S</span><span class="lx-msg__who" lang="de">Stella</span><p class="lx-msg__tr" lang="de" data-say="Mag sein. Aber das Leitmotiv ist langatmig.">Mag sein. Aber das Leitmotiv ist langatmig.</p><p class="lx-msg__ru">That may be. But the leitmotif is long-winded.</p></div>
+          <div class="lx-msg" data-line="5" data-who="1"><span class="lx-msg__ava" aria-hidden="true" data-ui>DO</span><span class="lx-msg__who" lang="de">Dr. Obi</span><p class="lx-msg__tr" lang="de" data-say="Was hätten Sie denn gestrichen?">Was hätten Sie denn gestrichen?</p><p class="lx-msg__ru">And what would you have cut?</p></div>
+          <div class="lx-msg lx-msg--me" data-line="6" data-who="2"><span class="lx-msg__ava" aria-hidden="true" data-ui>S</span><span class="lx-msg__who" lang="de">Stella</span><p class="lx-msg__tr" lang="de" data-say="Zweihundert Seiten Regen. Die Handlung verträgt das, die Figuren auch.">Zweihundert Seiten Regen. Die Handlung verträgt das, die Figuren auch.</p><p class="lx-msg__ru">Two hundred pages of rain. The plot can take it, and so can the characters.</p></div>
+          <div class="lx-msg" data-line="7" data-who="0"><span class="lx-msg__ava" aria-hidden="true" data-ui>M</span><span class="lx-msg__who" lang="de">Magdalena</span><p class="lx-msg__tr" lang="de" data-say="Ohne den Regen bliebe eine nette Novelle übrig.">Ohne den Regen bliebe eine nette Novelle übrig.</p><p class="lx-msg__ru">Without the rain you'd be left with a nice little novella.</p></div>
+          <div class="lx-msg lx-msg--me" data-line="8" data-who="2"><span class="lx-msg__ava" aria-hidden="true" data-ui>S</span><span class="lx-msg__who" lang="de">Stella</span><p class="lx-msg__tr" lang="de" data-say="Eine Novelle hätte ich gelesen. Sogar zweimal.">Eine Novelle hätte ich gelesen. Sogar zweimal.</p><p class="lx-msg__ru">A novella I would have read. Twice, even.</p></div>
+          <div class="lx-msg" data-line="9" data-who="1"><span class="lx-msg__ava" aria-hidden="true" data-ui>DO</span><span class="lx-msg__who" lang="de">Dr. Obi</span><p class="lx-msg__tr" lang="de" data-say="Interessant. Sie erinnern sich an den Regen, an die Kartoffel und an die Seitenzahl.">Interessant. Sie erinnern sich an den Regen, an die Kartoffel und an die Seitenzahl.</p><p class="lx-msg__ru">Interesting. You remember the rain, the potato, and the page number.</p></div>
+          <div class="lx-msg lx-msg--me" data-line="10" data-who="2"><span class="lx-msg__ava" aria-hidden="true" data-ui>S</span><span class="lx-msg__who" lang="de">Stella</span><p class="lx-msg__tr" lang="de" data-say="Und an den ersten Satz. Der hat mich wirklich in seinen Bann gezogen.">Und an den ersten Satz. Der hat mich wirklich in seinen Bann gezogen.</p><p class="lx-msg__ru">And the first sentence. That one really cast its spell on me.</p></div>
+          <div class="lx-msg" data-line="11" data-who="0"><span class="lx-msg__ava" aria-hidden="true" data-ui>M</span><span class="lx-msg__who" lang="de">Magdalena</span><p class="lx-msg__tr" lang="de" data-say="Dann schreiben Sie genau das: fesselnder Anfang, dreihundert Seiten Wetter.">Dann schreiben Sie genau das: fesselnder Anfang, dreihundert Seiten Wetter.</p><p class="lx-msg__ru">Then write exactly that: gripping start, three hundred pages of weather.</p></div>
+          <div class="lx-msg" data-line="12" data-who="1"><span class="lx-msg__ava" aria-hidden="true" data-ui>DO</span><span class="lx-msg__who" lang="de">Dr. Obi</span><p class="lx-msg__tr" lang="de" data-say="Und wie geht es aus? Ich frage für einen Freund.">Und wie geht es aus? Ich frage für einen Freund.</p><p class="lx-msg__ru">And how does it end? I'm asking for a friend.</p></div>
+          <div class="lx-msg" data-line="13" data-who="0"><span class="lx-msg__ava" aria-hidden="true" data-ui>M</span><span class="lx-msg__who" lang="de">Magdalena</span><p class="lx-msg__tr" lang="de" data-say="Sie haben es also auch nicht gelesen!">Sie haben es also auch nicht gelesen!</p><p class="lx-msg__ru">So you haven't read it either!</p></div>
+        </div>
+        <div class="lx-chat__ctrl" data-ui><button type="button" class="lx-btn" data-next>Next line</button><button type="button" class="lx-btn lx-btn--ghost" data-all>Show all</button><label class="lx-switch"><input type="checkbox" data-ru checked> Translation</label></div>
+      </div>
+      <div class="lx-foot" data-ui><button type="button" class="lx-btn lx-foot__next" data-tab-go="uebung">Next: practice</button></div>
+  </section>
 
-<section id="q"><div class="sh"><span class="n">6</span><h2>Quiz</h2><span class="ln"></span></div><p class="ssub">8 questions, with explanations</p>
-<div class="quiz"><div class="qp"><i id="qbar"></i></div><div id="qbody"><div class="qt" id="qt"></div><div id="qo"></div><div class="exp" id="qe"></div></div>
-<div class="qf"><span class="qs" id="qs">0 / 8</span><button class="qn" id="qn" disabled>Weiter ›</button></div></div></section>
+  <section data-section="uebung" data-words="1" id="p-uebung" class="lx-panel" role="tabpanel" aria-labelledby="t-uebung">
+      <div class="lx-ph">
+        <h2>Practice</h2>
+        <p class="lx-kicker"><span class="lx-kicker__ico"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M17.596 12.768a2 2 0 1 0 2.829-2.829l-1.768-1.767a2 2 0 0 0 2.828-2.829l-2.828-2.828a2 2 0 0 0-2.829 2.828l-1.767-1.768a2 2 0 1 0-2.829 2.829z" /> <path d="m2.5 21.5 1.4-1.4" /> <path d="m20.1 3.9 1.4-1.4" /> <path d="M5.343 21.485a2 2 0 1 0 2.829-2.828l1.767 1.768a2 2 0 1 0 2.829-2.829l-6.364-6.364a2 2 0 1 0-2.829 2.829l1.768 1.767a2 2 0 0 0-2.828 2.829z" /> <path d="m9.6 14.4 4.8-4.8" /> </svg></span><span lang="de">Übung</span></p>
+        <ol class="lx-steps" data-ui><li data-step="l-220.ex1">Listen</li><li data-step="l-220.ex2">Match</li><li data-step="l-220.ex3">Fill in</li></ol>
+      </div>
+      <a-exercise ref="l-220.ex1"></a-exercise>
+      <a-exercise ref="l-220.ex2"></a-exercise>
+      <a-exercise ref="l-220.ex3"></a-exercise>
+      <div class="lx-foot" data-ui><button type="button" class="lx-btn lx-foot__next" data-tab-go="quest">Next: quest</button></div>
+  </section>
 
-<footer>Wortschatz · Musik &amp; Literatur · B2–C1</footer>
-</div>
+  <section data-section="quest" data-words="12" id="p-quest" class="lx-panel" role="tabpanel" aria-labelledby="t-quest">
+      <div class="lx-ph">
+        <h2>A present for the archivist</h2>
+        <p class="lx-kicker"><span class="lx-kicker__ico"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <line x1="6" x2="10" y1="11" y2="11" /> <line x1="8" x2="8" y1="9" y2="13" /> <line x1="15" x2="15.01" y1="12" y2="12" /> <line x1="18" x2="18.01" y1="10" y2="10" /> <path d="M17.32 5H6.68a4 4 0 0 0-3.978 3.59c-.006.052-.01.101-.017.152C2.604 9.416 2 14.456 2 16a3 3 0 0 0 3 3c1 0 1.5-.5 2-1l1.414-1.414A2 2 0 0 1 9.828 16h4.344a2 2 0 0 1 1.414.586L17 18c.5.5 1 1 2 1a3 3 0 0 0 3-3c0-1.545-.604-6.584-.685-7.258-.007-.05-.011-.1-.017-.151A4 4 0 0 0 17.32 5z" /> </svg></span><span lang="de">Quest</span></p>
+        <p class="lx-hint">A chat with a character. Pick your lines: a wrong choice gets you a hint.</p>
+      </div>
+      <a-exercise ref="l-220.ex4" data-sim></a-exercise>
+      <div class="lx-foot" data-ui><button type="button" class="lx-btn lx-foot__next" data-tab-go="test">Next: test</button></div>
+  </section>
 
-<script>
-const vocab=[
-{lvl:1,ic:'note',art:'die',w:'Musik',tr:'moo-ZEEK',ru:'music',ex:'Ich höre beim Arbeiten gern Musik.'},
-{lvl:1,ic:'book',art:'die',w:'Literatur',tr:'lit-uh-rah-TOOR',ru:'literature',ex:'Sie studiert deutsche Literatur.'},
-{lvl:1,ic:'book',art:'der',w:'Roman',tr:'roh-MAHN',ru:'novel',ex:'Der Roman hat über 500 Seiten.'},
-{lvl:1,ic:'pen',art:'die',w:'Geschichte',tr:'guh-SHIKH-tuh',ru:'story',ex:'Die Geschichte spielt im 19. Jahrhundert.'},
-{lvl:1,ic:'feather',art:'das',w:'Gedicht',tr:'guh-DIKHT',ru:'poem',ex:'Wir lernen ein Gedicht auswendig.'},
-{lvl:1,ic:'notes',art:'das',w:'Lied',tr:'leet',ru:'song',ex:'Das Lied geht mir nicht aus dem Kopf.'},
-{lvl:1,ic:'disc',art:'das',w:'Album',tr:'AHL-boom',ru:'album',ex:'Ihr neues Album ist großartig.'},
-{lvl:1,ic:'guitar',art:'die',w:'Band',tr:'bent',ru:'band',ex:'Die Band spielt heute live.'},
-{lvl:1,ic:'pen',art:'der',w:'Autor',tr:'OW-tor',ru:'author',ex:'Wer ist der Autor dieses Buches?'},
-{lvl:1,ic:'heart',art:'die',w:'Figur',tr:'fee-GOOR',ru:'character',ex:'Die Figur ist sehr sympathisch.'},
-{lvl:1,ic:'pen',art:'die',w:'Handlung',tr:'HAHNT-loong',ru:'plot',ex:'Die Handlung ist spannend aufgebaut.'},
-{lvl:1,ic:'stage',art:'das',w:'Konzert',tr:'kon-TSERT',ru:'concert',ex:'Das Konzert war ausverkauft.'},
-{lvl:1,ic:'book',art:'',w:'lesen',tr:'LAY-zen',ru:'to read',ex:'Ich lese jeden Abend.'},
-{lvl:1,ic:'notes',art:'',w:'singen',tr:'ZING-en',ru:'to sing',ex:'Sie singt im Chor.'},
-{lvl:1,ic:'note',art:'',w:'spielen',tr:'SHPEE-len',ru:'to play (an instrument)',ex:'Er spielt Klavier.'},
-{lvl:2,ic:'pen',art:'der',w:'Schreibstil',tr:'SHRYP-shteel',ru:'writing style',ex:'Ihr Schreibstil ist sehr poetisch.'},
-{lvl:2,ic:'heart',art:'die',w:'Hauptfigur',tr:'HOWPT-fee-goor',ru:'main character',ex:'Die Hauptfigur durchlebt eine Wandlung.'},
-{lvl:2,ic:'book',art:'die',w:'Passage',tr:'pah-SAH-zhuh',ru:'passage',ex:'Diese Passage ist besonders eindrucksvoll.'},
-{lvl:2,ic:'note',art:'die',w:'Melodie',tr:'may-loh-DEE',ru:'melody',ex:'Die Melodie bleibt im Ohr.'},
-{lvl:2,ic:'mic',art:'der',w:'Text',tr:'tekst',ru:'lyrics',ex:'Der Text des Songs ist tiefgründig.'},
-{lvl:2,ic:'mask',art:'die',w:'Stimmung',tr:'SHTIM-oong',ru:'mood, atmosphere',ex:'Die Stimmung des Romans ist melancholisch.'},
-{lvl:2,ic:'eye',art:'die',w:'Perspektive',tr:'pair-spek-TEE-vuh',ru:'perspective',ex:'Die Geschichte wird aus zwei Perspektiven erzählt.'},
-{lvl:2,ic:'book',art:'das',w:'Kapitel',tr:'kah-PIT-el',ru:'chapter',ex:'Das letzte Kapitel ist überraschend.'},
-{lvl:2,ic:'star',art:'die',w:'Rezension',tr:'ray-tsen-ZYOHN',ru:'review',ex:'Die Rezension fiel positiv aus.'},
-{lvl:2,ic:'pen',art:'die',w:'Wendung',tr:'VEN-doong',ru:'(plot) twist',ex:'Die Wendung am Schluss überrascht.'},
-{lvl:2,ic:'eye',art:'die',w:'Verfilmung',tr:'fer-FIL-moong',ru:'film adaptation',ex:'Die Verfilmung weicht stark vom Buch ab.'},
-{lvl:2,ic:'globe',art:'das',w:'Genre',tr:'ZHAHN-ruh',ru:'genre',ex:'Welches Genre liest du am liebsten?'},
-{lvl:2,ic:'heart',art:'',w:'mitfühlen',tr:'MIT-fü-len',ru:'to feel for, to empathize',ex:'Man fühlt mit den Figuren mit.'},
-{lvl:2,ic:'eye',art:'',w:'erzählen',tr:'er-TSAY-len',ru:'to tell',ex:'Der Roman erzählt von einer Reise.'},
-{lvl:2,ic:'bulb',art:'',w:'fesseln',tr:'FESS-eln',ru:'to grip, to captivate',ex:'Das Buch fesselt von der ersten Seite an.'},
-{lvl:2,ic:'pen',art:'',w:'vertonen',tr:'fer-TOH-nen',ru:'to set to music',ex:'Das Gedicht wurde vertont.'},
-{lvl:3,ic:'feather',art:'die',w:'Lyrik',tr:'LÜ-rik',ru:'poetry',ex:'Die moderne Lyrik bricht oft mit Reimen.'},
-{lvl:3,ic:'eye',art:'der',w:'Erzähler',tr:'er-TSAY-lah',ru:'narrator',ex:'Der allwissende Erzähler kennt alle Gedanken.'},
-{lvl:3,ic:'pen',art:'die',w:'Metapher',tr:'may-TAH-fah',ru:'metaphor',ex:'Das Werk steckt voller Metaphern.'},
-{lvl:3,ic:'pen',art:'die',w:'Symbolik',tr:'züm-BOH-lik',ru:'symbolism',ex:'Die Symbolik des Wassers zieht sich durch das Buch.'},
-{lvl:3,ic:'heart',art:'die',w:'Vorstellungskraft',tr:'FOR-shtel-oongs-krahft',ru:'imagination',ex:'Lesen fördert die Vorstellungskraft.'},
-{lvl:3,ic:'heart',art:'die',w:'Empathie',tr:'em-pah-TEE',ru:'empathy',ex:'Literatur stärkt die Empathie.'},
-{lvl:3,ic:'note',art:'die',w:'Komposition',tr:'kom-poh-zee-TSYOHN',ru:'composition',ex:'Die Komposition ist meisterhaft.'},
-{lvl:3,ic:'book',art:'der',w:'Klassiker',tr:'KLAHS-ee-kah',ru:'a classic',ex:'Dieses Buch gilt als Klassiker.'},
-{lvl:3,ic:'eye',art:'',w:'vielschichtig',tr:'FEEL-shikh-tikh',ru:'multilayered, complex',ex:'Eine vielschichtige Erzählung.'},
-{lvl:3,ic:'pen',art:'',w:'tiefgründig',tr:'TEEF-grün-dikh',ru:'profound',ex:'Ein tiefgründiges Werk über die Liebe.'},
-{lvl:3,ic:'heart',art:'',w:'mitreißend',tr:'MIT-ry-sent',ru:'rousing, thrilling',ex:'Eine mitreißende Melodie.'},
-{lvl:3,ic:'bulb',art:'',w:'anspruchsvoll',tr:'AHN-shprookhs-fol',ru:'demanding, sophisticated',ex:'Anspruchsvolle Literatur fordert den Leser.'}
-];
-const phrases=[
-{de:'ein Buch lesen',tr:'eyen bookh LAY-zen',ru:'to read a book'},
-{de:'einen Roman auslesen',tr:'EYE-nen roh-MAHN OWS-lay-zen',ru:'to finish a novel'},
-{de:'das Buch aus der Hand legen',tr:'dahs bookh ows dair hahnt LAY-gen',ru:'to put the book down'},
-{de:'Musik hören',tr:'moo-ZEEK HÖ-ren',ru:'to listen to music'},
-{de:'ein Instrument spielen',tr:'eyen in-stroo-MENT SHPEE-len',ru:'to play an instrument'},
-{de:'ins Konzert gehen',tr:'ins kon-TSERT GAY-en',ru:'to go to a concert'},
-{de:'eine Geschichte erzählen',tr:'EYE-nuh guh-SHIKH-tuh er-TSAY-len',ru:'to tell a story'},
-{de:'die Handlung spielt in …',tr:'dee HAHNT-loong shpeelt in',ru:'the story is set in …'},
-{de:'mit der Figur mitfiebern',tr:'mit dair fee-GOOR MIT-fee-bern',ru:'to root for the character'},
-{de:'einen Ohrwurm haben',tr:'EYE-nen OR-voorm HAH-ben',ru:'to have a song stuck in your head'},
-{de:'eine Rezension schreiben',tr:'EYE-nuh ray-tsen-ZYOHN SHRY-ben',ru:'to write a review'},
-{de:'das Buch handelt von …',tr:'dahs bookh HAHN-delt fon',ru:'the book is about …'},
-{de:'in eine Welt eintauchen',tr:'in EYE-nuh velt EYEN-tow-khen',ru:'to dive into a world'},
-{de:'gute Laune machen',tr:'GOO-tuh LOW-nuh MAH-khen',ru:'to put you in a good mood'},
-{de:'Erinnerungen wecken',tr:'er-IN-uh-roong-en VEK-en',ru:'to bring back memories'},
-{de:'ein offenes Ende haben',tr:'eyen OFF-en-es EN-duh HAH-ben',ru:'to have an open ending'},
-{de:'aus einer Perspektive erzählt',tr:'ows EYE-nah pair-spek-TEE-vuh er-TSAYLT',ru:'told from one point of view'},
-{de:'ein Gedicht auswendig lernen',tr:'eyen guh-DIKHT OWS-ven-dikh LER-nen',ru:'to learn a poem by heart'},
-{de:'einen Text vertonen',tr:'EYE-nen tekst fer-TOH-nen',ru:'to set a text to music'},
-{de:'zum Bestseller werden',tr:'tsoom BEST-sel-ah VAIR-den',ru:'to become a bestseller'},
-{de:'einen bleibenden Eindruck machen',tr:'EYE-nen BLY-ben-den EYEN-drook MAH-khen',ru:'to make a lasting impression'},
-{de:'Trost spenden',tr:'trohst SHPEN-den',ru:'to give comfort'}
-];
-const redemittel=[
-{de:'In dem Roman geht es um …',ru:'The novel is about …'},
-{de:'Die Geschichte handelt von …',ru:'The story deals with …'},
-{de:'Besonders gelungen finde ich …',ru:'What I find especially successful is …'},
-{de:'Der Autor schreibt, das Werk sei …',ru:'The author writes that the work is … (reported speech)'},
-{de:'Was mich besonders berührt hat, ist …',ru:'What touched me most is …'},
-{de:'Im Gegensatz zum Anfang wird es später …',ru:'Unlike the beginning, it later becomes …'},
-{de:'Die Sprache / Melodie wirkt auf mich …',ru:'The language / melody strikes me as …'},
-{de:'Ich kann das Buch / Album (nicht) empfehlen, weil …',ru:'I can(\'t) recommend the book / album because …'},
-{de:'Kritiker loben vor allem …',ru:'Critics praise above all …'},
-{de:'Alles in allem ist es ein … Werk.',ru:'All in all, it is a … work.'}
-];
-const pairs=[
-{a:'spannend',b:'langweilig',t:'opp',ru:'exciting / boring'},
-{a:'die Prosa',b:'die Lyrik',t:'opp',ru:'prose / poetry'},
-{a:'der Autor',b:'der Verfasser',t:'syn',ru:'author / writer'},
-{a:'die Figur',b:'die Gestalt',t:'syn',ru:'character'},
-{a:'laut',b:'leise',t:'opp',ru:'loud / quiet'},
-{a:'die Handlung',b:'die Story',t:'syn',ru:'plot'},
-{a:'der Anfang',b:'das Ende',t:'opp',ru:'beginning / end'},
-{a:'fiktiv',b:'real',t:'opp',ru:'fictional / real'},
-{a:'mitreißend',b:'fesselnd',t:'syn',ru:'gripping'}
-];
-const quiz=[
-{q:'The article of “Gedicht”:',o:['der','die','das'],a:2,ex:'das Gedicht: neuter.'},
-{q:'Konjunktiv I: “Das Buch ist gut” → Er sagt, das Buch … gut.',o:['ist','sei','wäre'],a:1,ex:'sein → sei (Konjunktiv I for reported speech).'},
-{q:'“The novel is about …”:',o:['Der Roman geht um','In dem Roman geht es um','Der Roman handelt um'],a:1,ex:'es geht um + Akk. or der Roman handelt von + Dativ.'},
-{q:'What does “vielschichtig” mean?',o:['boring','complex, multilayered','short'],a:1,ex:'vielschichtig: with many levels of meaning.'},
-{q:'The correct collocation:',o:['einen Ohrwurm haben','einen Ohrwurm machen','einen Ohrwurm spielen'],a:0,ex:'einen Ohrwurm haben: to have a tune you can\'t get rid of.'},
-{q:'“handeln” in the sense of “a book is about …” takes:',o:['von + Dativ','über + Genitiv','aus + Dativ'],a:0,ex:'Das Buch handelt von + Dativ (about something).'},
-{q:'Konjunktiv I looks the same as the indicative, so you use:',o:['Indikativ','Konjunktiv II','Imperativ'],a:1,ex:'When the forms match, use Konjunktiv II (sie läsen).'},
-{q:'The opposite of “die Prosa”:',o:['die Lyrik','der Roman','das Kapitel'],a:0,ex:'Prosa ↔ Lyrik (poetry, not song lyrics).'}
-];
-build();
-function build(){
-const vc=document.getElementById('vocab');let cur=0;
-vocab.forEach(v=>{if(v.lvl!==cur){cur=v.lvl;const h=document.createElement('div');h.className='lvl l'+cur;h.textContent=cur===1?'B2 · Grundwortschatz':cur===2?'B2+ · Aufbauwortschatz':'C1 · Oberstufe';vc.appendChild(h);}
-const a=v.art?'<span class="art '+v.art+'">'+v.art+'</span> ':'';
-const d=document.createElement('div');d.className='w l'+v.lvl;d.innerHTML='<div class="ic"><svg><use href="#ic-'+v.ic+'"/></svg></div><div class="b"><div class="t">'+a+v.w+'</div><div class="tr">'+v.tr+'</div><div class="ru">'+v.ru+'</div><div class="ex">'+v.ex+'</div></div>';vc.appendChild(d);});
-const pc=document.getElementById('phr');phrases.forEach(p=>{const d=document.createElement('div');d.className='p';d.innerHTML='<div class="de">'+p.de+'</div><div class="tr">['+p.tr+']</div><div class="ru">'+p.ru+'</div>';pc.appendChild(d);});
-const rc=document.getElementById('red');redemittel.forEach(r=>{const d=document.createElement('div');d.className='red';d.innerHTML='<div class="de">'+r.de+'</div><div class="ru">'+r.ru+'</div>';rc.appendChild(d);});
-const prc=document.getElementById('pairs');pairs.forEach(p=>{const d=document.createElement('div');d.className='pair';d.innerHTML='<span class="l">'+p.a+'</span><span class="sym">'+(p.t==='opp'?'≠':'=')+'</span><span class="r">'+p.b+'</span><span class="pru">'+p.ru+'</span>';prc.appendChild(d);});
-}
-let qi=0,sc=0,ans=false;const qt=document.getElementById('qt'),qo=document.getElementById('qo'),qe=document.getElementById('qe'),qbar=document.getElementById('qbar'),qs=document.getElementById('qs'),qn=document.getElementById('qn'),qbody=document.getElementById('qbody');
-function rq(){ans=false;qn.disabled=true;qe.className='exp';const it=quiz[qi];qt.textContent=(qi+1)+'. '+it.q;qo.innerHTML='';qbar.style.width=(qi/quiz.length*100)+'%';it.o.forEach((o,i)=>{const b=document.createElement('button');b.className='opt';b.textContent=o;b.onclick=()=>pick(i,b,it);qo.appendChild(b);});}
-function pick(i,b,it){if(ans)return;ans=true;[...qo.children].forEach((x,j)=>{x.disabled=true;if(j===it.a)x.classList.add('ok');});if(i!==it.a)b.classList.add('no');if(i===it.a)sc++;qs.textContent=sc+' / '+quiz.length;qe.textContent='✔ '+it.ex;qe.className='exp show';qn.disabled=false;}
-qn.onclick=()=>{if(qi<quiz.length-1){qi++;rq();}else{qbar.style.width='100%';const p=Math.round(sc/quiz.length*100);qbody.innerHTML='<div class="qr"><div class="big">'+sc+' / '+quiz.length+'</div><p>'+(p>=80?'Ausgezeichnet!':p>=50?'Gut gemacht!':'Weiter üben!')+' ('+p+'%)</p></div>';qn.textContent='Neu';qn.onclick=()=>location.reload();}};
-rq();
+  <section data-section="test" data-words="11" id="p-test" class="lx-panel" role="tabpanel" aria-labelledby="t-test">
+      <div class="lx-ph">
+        <h2>Test</h2>
+        <p class="lx-kicker"><span class="lx-kicker__ico"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M21.801 10A10 10 0 1 1 17 3.335" /> <path d="m9 11 3 3L22 4" /> </svg></span><span lang="de">Test</span></p>
+        <p>Questions on the words and phrases of the lesson. You need 80% to complete it.</p>
+      </div>
+      <a-quiz ref="l-220.check1"></a-quiz>
+      <div class="lx-res" data-ui hidden></div>
+      <div class="lx-foot" data-ui><button type="button" class="lx-btn lx-foot__next" data-tab-go="merkzettel">Next: recap</button></div>
+  </section>
+
+  <section data-section="merkzettel" data-words="59" id="p-merkzettel" class="lx-panel" role="tabpanel" aria-labelledby="t-merkzettel">
+      <div class="lx-ph">
+        <h2>Lesson recap</h2>
+        <p class="lx-kicker"><span class="lx-kicker__ico"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M13.4 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-7.4" /> <path d="M2 6h4" /> <path d="M2 10h4" /> <path d="M2 14h4" /> <path d="M2 18h4" /> <path d="M21.378 5.626a1 1 0 1 0-3.004-3.004l-5.01 5.012a2 2 0 0 0-.506.854l-.837 2.87a.5.5 0 0 0 .62.62l2.87-.837a2 2 0 0 0 .854-.506z" /> </svg></span><span lang="de">Merkzettel</span></p>
+        <div class="lx-cheat__ctrl" data-ui><label class="lx-switch"><input type="checkbox" data-hide-ru> Hide translation</label></div>
+      </div>
+      <table class="lx-table"><tbody>
+        <tr><td lang="de" data-say="die Handlung"><i class="lx-art lx-art--die">die</i> Handlung<small data-ui><span>pl.</span> die Handlungen</small></td><td>plot</td></tr>
+        <tr><td lang="de" data-say="die Figur"><i class="lx-art lx-art--die">die</i> Figur<small data-ui><span>pl.</span> die Figuren</small></td><td>character (in a book)</td></tr>
+        <tr><td lang="de" data-say="die Gattung"><i class="lx-art lx-art--die">die</i> Gattung<small data-ui><span>pl.</span> die Gattungen</small></td><td>literary genre</td></tr>
+        <tr><td lang="de" data-say="der Vers"><i class="lx-art lx-art--der">der</i> Vers<small data-ui><span>pl.</span> die Verse</small></td><td>line of verse</td></tr>
+        <tr><td lang="de" data-say="verfassen">verfassen<small data-ui>er verfasst, hat verfasst</small></td><td>to write, to author</td></tr>
+        <tr><td lang="de" data-say="die Erzählung"><i class="lx-art lx-art--die">die</i> Erzählung<small data-ui><span>pl.</span> die Erzählungen</small></td><td>short story, tale</td></tr>
+        <tr><td lang="de" data-say="die Novelle"><i class="lx-art lx-art--die">die</i> Novelle<small data-ui><span>pl.</span> die Novellen</small></td><td>novella</td></tr>
+        <tr><td lang="de" data-say="die Neuerscheinung"><i class="lx-art lx-art--die">die</i> Neuerscheinung<small data-ui><span>pl.</span> die Neuerscheinungen</small></td><td>new release (book)</td></tr>
+        <tr><td lang="de" data-say="der Satz"><i class="lx-art lx-art--der">der</i> Satz<small data-ui><span>pl.</span> die Sätze</small></td><td>movement (and sentence)</td></tr>
+        <tr><td lang="de" data-say="der Takt"><i class="lx-art lx-art--der">der</i> Takt<small data-ui><span>pl.</span> die Takte</small></td><td>bar, beat</td></tr>
+        <tr><td lang="de" data-say="der Klang"><i class="lx-art lx-art--der">der</i> Klang<small data-ui><span>pl.</span> die Klänge</small></td><td>sound</td></tr>
+        <tr><td lang="de" data-say="die Uraufführung"><i class="lx-art lx-art--die">die</i> Uraufführung<small data-ui><span>pl.</span> die Uraufführungen</small></td><td>world premiere</td></tr>
+        <tr><td lang="de" data-say="vertonen">vertonen<small data-ui>er vertont, hat vertont</small></td><td>to set to music</td></tr>
+        <tr><td lang="de" data-say="die Tonart"><i class="lx-art lx-art--die">die</i> Tonart<small data-ui><span>pl.</span> die Tonarten</small></td><td>key (in music)</td></tr>
+        <tr><td lang="de" data-say="der Dirigent"><i class="lx-art lx-art--der">der</i> Dirigent<small data-ui><span>pl.</span> die Dirigenten</small></td><td>conductor</td></tr>
+        <tr><td lang="de" data-say="das Leitmotiv"><i class="lx-art lx-art--das">das</i> Leitmotiv<small data-ui><span>pl.</span> die Leitmotive</small></td><td>leitmotif</td></tr>
+        <tr><td lang="de" data-say="die Rezension"><i class="lx-art lx-art--die">die</i> Rezension<small data-ui><span>pl.</span> die Rezensionen</small></td><td>review</td></tr>
+        <tr><td lang="de" data-say="fesselnd">fesselnd<small data-ui>fesselnder, am fesselndsten</small></td><td>gripping</td></tr>
+        <tr><td lang="de" data-say="langatmig">langatmig<small data-ui>langatmiger, am langatmigsten</small></td><td>long-winded</td></tr>
+        <tr><td lang="de" data-say="eingängig">eingängig<small data-ui>eingängiger, am eingängigsten</small></td><td>catchy</td></tr>
+        <tr><td lang="de" data-say="wehmütig">wehmütig<small data-ui>wehmütiger, am wehmütigsten</small></td><td>wistful</td></tr>
+        <tr><td lang="de" data-say="der Spannungsbogen"><i class="lx-art lx-art--der">der</i> Spannungsbogen<small data-ui><span>pl.</span> die Spannungsbögen</small></td><td>arc of suspense</td></tr>
+        <tr><td lang="de" data-say="handeln von">handeln von<small data-ui>er handelt, hat gehandelt</small></td><td>to be about (book, film)</td></tr>
+        <tr><td lang="de" data-say="es handelt sich um">es handelt sich um</td><td>to be (saying what something is)</td></tr>
+        <tr><td lang="de" data-say="zwischen den Zeilen lesen">zwischen den Zeilen lesen</td><td>to read between the lines</td></tr>
+        <tr><td lang="de" data-say="den richtigen Ton treffen">den richtigen Ton treffen</td><td>to strike the right note</td></tr>
+        <tr><td lang="de" data-say="jemanden in seinen Bann ziehen">jemanden in seinen Bann ziehen</td><td>to cast a spell on someone</td></tr>
+        <tr><td lang="de" data-say="etwas zum Besten geben">etwas zum Besten geben</td><td>to perform for the company</td></tr>
+      </tbody></table>
+      
+      
+  </section>
+</main>
+
+<template data-achievement data-title="+28 words saved" data-kicker="Lesson complete" data-text="Music and literature. These words are yours now.">
+  <svg class="lx-stamp" viewBox="0 0 160 160" aria-hidden="true">
+    <defs><path id="lx-ring" d="M80 80m-57 0a57 57 0 1 1 114 0a57 57 0 1 1-114 0"/></defs>
+    <circle cx="80" cy="80" r="74" fill="var(--lx-paper)" stroke="var(--lx-accent)" stroke-width="5"/>
+    <circle cx="80" cy="80" r="45" fill="none" stroke="var(--lx-accent)" stroke-width="1.5" stroke-dasharray="3 4"/>
+    <text font-size="14" font-weight="800" fill="var(--lx-accent)"><textPath href="#lx-ring" textLength="352" lengthAdjust="spacing">Wien · C1 · Wien · C1 · Wien · C1 · </textPath></text>
+    <text class="lx-stamp__n" x="80" y="88" text-anchor="middle" font-size="34" font-weight="900" fill="var(--lx-accent)">+28</text>
+    <text x="80" y="107" text-anchor="middle" font-size="13" font-weight="800" fill="var(--lx-ink)">Wörter</text>
+  </svg>
+</template>
+
+<script src="../kit/v1/gsap.min.js"></script>
+<script type="module" src="../kit/v1/kit.js"></script>
+<script src="../kit/v1/tracker.js" defer></script>
+<script src="../kit/v1/lexicon.js" defer></script>
+<script type="module">
+/* l-220: the stave grows out of the open book, spines name their two trades, the page turns from text lines to a stave, handelt finds its bookmark, curtain, library card */
+(function () {
+  const $ = (s, r = document) => r.querySelector(s);
+  const $$ = (s, r = document) => [...r.querySelectorAll(s)];
+  const gsap = window.gsap;
+  const calm = matchMedia('(prefers-reduced-motion: reduce)').matches || !gsap;
+  const el = (tag, cls, html) => { const e = document.createElement(tag); if (cls) e.className = cls; if (html) e.innerHTML = html; return e; };
+  const say = (t) => window.LessonKit?.speak(t);
+  const onOpen = (k, fn) => {
+    const p = $(`#p-${k}`); if (!p) return;
+    let was = false;
+    const look = () => { const on = p.classList.contains('is-active'); if (on && !was) fn(); was = on; };
+    new MutationObserver(look).observe(p, { attributes: true, attributeFilter: ['class'] });
+    look();
+  };
+  const block = (h) => { const m = /^([\s\S]*[ \u00a0])?(\S+)$/.exec(h.textContent.trim()); h.textContent = m[1] || ''; const b = el('span', 'bb-hl'); b.textContent = m[2]; h.append(b); return b; };
+
+  /* ---------- the shelf ---------- */
+  const stage = $('.bb-stage');
+  if (stage) {
+    const hl = block($('.lx-hero h1'));
+    $$('.lx-panel h2').forEach((h) => { if (/[ \u00a0]/.test(h.textContent.trim())) block(h); });
+    const go = el('button', 'bb-go', 'Aufschlagen'); go.type = 'button'; go.lang = 'de'; go.dataset.ui = ''; go.addEventListener('click', () => $('.lx-tab')?.click()); $('.lx-hero__intro').after(go);
+    new IntersectionObserver(([e]) => $('.lx-hero').classList.toggle('bb-still', !e.isIntersecting)).observe($('.bb-metro'));
+    const TWO = { 'der Satz': 'sentence and movement', 'das Stück': 'stage play and piano piece', 'der Ton': 'tone and note', 'das Motiv': 'motif in a novel and in a melody', 'der Vers': 'line of a poem and verse of a song', 'das Thema': 'theme of a book and of a fugue', 'die Stimme': 'a character\'s voice and a part in a choir', 'der Takt': 'tact and a bar of music' };
+    const cap = $('.bb-cap'); const spines = $$('.bb-spine');
+    const pull = (s, loud) => {
+      const w = $('b', s).textContent; spines.forEach((x) => x.classList.toggle('is-out', x === s));
+      $('b', cap).textContent = w; const t = $('span', cap); t.lang = 'ru'; t.textContent = TWO[w];
+      if (loud) say(w); if (!calm && loud) gsap.from(cap, { y: 10, opacity: 0, duration: 0.35, clearProps: 'all' });
+    };
+    spines.forEach((s) => s.addEventListener('click', () => pull(s, true)));
+    pull(spines[0], false);
+    const band = $('.bb-band__t');
+    if (!calm) {
+      const lines = $$('.bb-lines path'); const notes = $$('.bb-n');
+      gsap.set(lines, { strokeDasharray: 1, strokeDashoffset: 1 });
+      gsap.timeline({ defaults: { ease: 'power3.out' } })
+        .from('.lx-hero h1', { y: 28, opacity: 0, duration: 0.55, clearProps: 'all' }, 0)
+        .from(hl, { clipPath: 'inset(-10% 100% -10% 0)', duration: 0.6, ease: 'power2.inOut', clearProps: 'clipPath' }, 0.25)
+        .from('.bb-board', { scaleX: 0, transformOrigin: '100% 50%', duration: 0.5 }, 0.05)
+        .from(spines, { y: -260, rotation: (i) => (i % 2 ? 7 : -7), opacity: 0, duration: 0.55, stagger: 0.06, ease: 'bounce.out', clearProps: 'transform,opacity' }, 0.2)
+        .from('.bb-metro', { y: -200, opacity: 0, duration: 0.6, ease: 'bounce.out', clearProps: 'all' }, 0.55)
+        .from('.bb-open', { y: 60, opacity: 0, duration: 0.5, clearProps: 'all' }, 0.4)
+        .to(lines, { strokeDashoffset: 0, duration: 1.1, stagger: 0.05, ease: 'power2.inOut' }, 0.7)
+        .set(lines, { clearProps: 'strokeDasharray,strokeDashoffset' })
+        .from(notes, { scale: 0, rotation: -90, duration: 0.5, stagger: 0.07, ease: 'back.out(2.6)' }, 1.15)
+        .to(notes, { keyframes: { y: [0, -9, 0] }, duration: 0.45, stagger: 0.09, ease: 'sine.inOut' }, 2.1);
+      /* the band moves with the page, not on its own */
+      const x = gsap.quickTo(band, 'x', { duration: 0.6, ease: 'power2' });
+      addEventListener('scroll', () => { if (scrollY < innerHeight * 1.6) x(-scrollY * 0.45); }, { passive: true });
+    }
+  }
+
+  /* ---------- one word, two trades: the page of text and the stave ---------- */
+  const ph = $('#p-woerter .lx-ph');
+  if (ph) {
+    const note = (x, y, up = true) => `<ellipse cx="${x}" cy="${y}" rx="6.500" ry="4.800" transform="rotate(-20 ${x} ${y})" fill="#6B1E2E"/><path d="M${up ? x + 6 : x - 6} ${y}v${up ? -28 : 28}" stroke="#6B1E2E" stroke-width="2.200"/>`;
+    const staff = [22, 32, 42, 52, 62].map((y) => `<path d="M4 ${y}h292" stroke="#B8893B" stroke-width="1.600"/>`).join('');
+    const svg = (s) => `<svg viewBox="0 0 300 90" aria-hidden="true">${s}</svg>`;
+    const text = (marks) => svg([12, 28, 44, 60, 76].map((y, r) => { let x = 4; let out = ''; [52, 34, 66, 28, 58, 40].forEach((w, c) => { const on = marks(r, c); out += `<path d="M${x} ${y}h${w - 8}" stroke="${on ? '#6B1E2E' : '#CDBD9C'}" stroke-width="${on ? 9 : 6}" stroke-linecap="round"/>`; x += w + 4; }); return out; }).join(''));
+    const mus = [[24, 52], [50, 42], [78, 47], [106, 32], [140, 57], [168, 37], [196, 47], [226, 27], [256, 42]];
+    /* word, meaning in a book, example, translation, picture, meaning in a concert, example, translation, picture */
+    const W = [
+      ['der Satz', 'sentence', 'Der erste Satz ist der schwerste.', 'The first sentence is the hardest.', text((r, c) => (r === 1 && c > 1) || (r === 2 && c < 3)), 'movement', 'Der erste Satz dauert zwölf Minuten.', 'The first movement lasts twelve minutes.', svg(`${staff}${[4, 76, 148, 220, 296].map((x) => `<path d="M${x} 22v40" stroke="#2B2118" stroke-width="3"/>`).join('')}<path d="M4 18h72v48H4z" fill="#6B1E2E" fill-opacity=".14"/>${['I', 'II', 'III', 'IV'].map((t, i) => `<text x="${40 + i * 72}" y="86" text-anchor="middle" font-family="BB Cormorant" font-weight="700" font-size="19" fill="#2B2118">${t}</text>`).join('')}${note(26, 47)}${note(52, 37)}${note(100, 52)}${note(126, 42)}${note(172, 37)}${note(198, 47)}${note(246, 52)}${note(272, 32, false)}`)],
+      ['das Stück', 'play for the stage', 'Das Stück läuft seit März im Volkstheater.', 'The play has been on at the Volkstheater since March.', svg('<path d="M20 82h260" stroke="#2B2118" stroke-width="6"/><path d="M40 6h220v10H40z" fill="#4E1622"/><path d="M44 14c0 30 24 44 6 66H40V14zM76 14c-4 30-6 42-26 54 6-18 0-36 0-54zM256 14c0 30-24 44-6 66h10V14zM224 14c4 30 6 42 26 54-6-18 0-36 0-54z" fill="#8E2F41"/><path d="M118 80V56c0-8 24-8 24 0v24zM164 80V50c0-9 26-9 26 0v30z" fill="#2B2118"/><circle cx="130" cy="42" r="8" fill="#B8893B"/><circle cx="177" cy="35" r="9" fill="#B8893B"/>'), 'piece of music', 'Sie übt das Stück seit drei Wochen.', 'She has been practicing the piece for three weeks.', svg(`${staff}${mus.map(([x, y]) => note(x, y, y > 40)).join('')}<path d="M284 22v40M291 22v40" stroke="#2B2118" stroke-width="3"/>`)],
+      ['der Ton', 'tone, manner', 'Der Ton des Briefes war kühl.', 'The tone of the letter was cool.', svg('<path d="M14 10h124v50H60l-20 18V60H14z" fill="#FBF6EA" stroke="#2B2118" stroke-width="3"/><path d="M30 26h90M30 42h58" stroke="#CDBD9C" stroke-width="6" stroke-linecap="round"/><path d="M162 22h124v46h-26v16l-18-16h-80z" fill="#6B1E2E"/><path d="M178 38h92M178 53h60" stroke="#E2C58B" stroke-width="6" stroke-linecap="round"/>'), 'a single note', 'Der letzte Ton verklingt sehr langsam.', 'The last note dies away very slowly.', svg(`${staff}${note(60, 42)}<g fill="none" stroke="#6B1E2E" stroke-width="2.600" stroke-linecap="round"><path d="M92 30c7 8 7 16 0 24"/><path d="M114 24c12 12 12 24 0 36" stroke-opacity=".75"/><path d="M138 18c16 16 16 32 0 48" stroke-opacity=".5"/><path d="M164 12c21 20 21 40 0 60" stroke-opacity=".3"/></g>`)],
+      ['das Motiv', 'recurring image', 'Das Motiv des Spiegels kehrt immer wieder.', 'The image of the mirror keeps coming back.', text((r, c) => (r === 0 && c === 2) || (r === 2 && c === 4) || (r === 3 && c === 0) || (r === 4 && c === 3)), 'short musical idea', 'Das Motiv besteht aus nur vier Tönen.', 'The motif consists of only four notes.', svg(`${staff}${[0, 104, 208].map((d) => `<path d="M${8 + d} 14h82v56h-82z" fill="#6B1E2E" fill-opacity=".12"/>${note(20 + d, 47)}${note(38 + d, 47)}${note(56 + d, 47)}${note(78 + d, 32, false)}`).join('')}`)],
+    ];
+    const box = el('div', 'bb-two', `<div class="bb-two__h"><h3>One word, two trades</h3><p>Pull out a volume: on the left it talks books, on the right concerts. Same lines, different meaning.</p></div><div class="bb-pick" lang="de">${W.map(([w]) => `<button type="button">${w}</button>`).join('')}</div><div class="bb-book"><div class="bb-pages" aria-live="polite"><div class="bb-page"></div><div class="bb-page"></div></div></div>`);
+    box.dataset.ui = '';
+    const [a, b] = $$('.bb-page', box); const btns = $$('.bb-pick button', box);
+    const fill = (i) => {
+      const [w, m1, d1, r1, p1, m2, d2, r2, p2] = W[i];
+      a.innerHTML = `<h4 lang="de">im Buch</h4><b>${m1}</b>${p1}<p lang="de">${d1}</p><small>${r1}</small>`;
+      b.innerHTML = `<h4 lang="de">im Konzert</h4><b>${m2}</b>${p2}<p lang="de">${d2}</p><small>${r2}</small>`;
+      [a, b].forEach((x, k) => { const t = $('p', x); t.dataset.say = k ? d2 : d1; });
+      btns.forEach((x, k) => x.setAttribute('aria-pressed', String(k === i)));
+      return w;
+    };
+    btns.forEach((x, i) => x.addEventListener('click', () => {
+      if (calm) { say(fill(i)); return; }
+      gsap.timeline()
+        .to(b, { rotationY: -84, transformOrigin: '0% 50%', duration: 0.24, ease: 'power1.in' })
+        .call(() => { say(fill(i)); })
+        .fromTo(b, { rotationY: -84 }, { rotationY: 0, duration: 0.5, ease: 'power3.out', clearProps: 'transform' })
+        .from($$('.bb-page > *', box), { y: 12, opacity: 0, duration: 0.35, stagger: 0.035, clearProps: 'transform,opacity' }, '-=0.35');
+    }));
+    ph.after(box); fill(0);
+  }
+
+  /* ---------- story: handelt von, handelt sich um, spielt in ---------- */
+  const story = $('.lx-story');
+  if (story) {
+    const S = [
+      ['Das Buch', 'handelt von', 'einem Kellner', 'What is the book about? Von + Dativ, and no sich.', 'A book about a waiter.'],
+      ['Es', 'handelt sich um', 'eine Novelle', 'What is it? Only with es, then um + Akkusativ.', 'It is a novella.'],
+      ['Der Roman', 'spielt in', 'Wien', 'Where does it all happen? Spielen in + Dativ.', 'The novel is set in Vienna.'],
+    ];
+    const box = el('div', 'bb-about', `<h3>Three questions for a book</h3><div class="bb-subj" lang="de">${S.map(([s]) => `<button type="button">${s}</button>`).join('')}</div><p class="bb-line" lang="de"></p><p class="bb-why" aria-live="polite"></p><div class="bb-marks" lang="de" aria-hidden="true"><i>von</i><i>um</i><i>in</i></div>`);
+    box.dataset.ui = '';
+    const btns = $$('.bb-subj button', box); const marks = $$('.bb-marks i', box);
+    const set = (i, quiet) => {
+      const [s, v, o, why, ru] = S[i];
+      $('.bb-line', box).innerHTML = `<span>${s}</span> <span><em>${v}</em></span> <span>${o}.</span>`; $('.bb-why', box).textContent = `${ru} ${why}`;
+      btns.forEach((x, k) => x.setAttribute('aria-pressed', String(k === i))); marks.forEach((x, k) => x.classList.toggle('is-on', k === i));
+      if (quiet) return; say(`${s} ${v} ${o}.`);
+      if (!calm) gsap.timeline().from($$('.bb-line span', box), { x: 34, opacity: 0, duration: 0.45, stagger: 0.12, ease: 'power3.out', clearProps: 'all' }).fromTo($('.bb-line em', box), { rotation: -5 }, { rotation: 0, display: 'inline-block', duration: 0.7, ease: 'elastic.out(1, .35)', clearProps: 'all' }, 0.35);
+    };
+    btns.forEach((x, i) => x.addEventListener('click', () => set(i)));
+    story.after(box); set(0, true);
+  }
+
+  /* ---------- curtain over the scene ---------- */
+  $$('.lx-dlg').forEach((d) => {
+    const folds = (x0, f) => Array.from({ length: 6 }, (_, i) => `<path d="M${x0 + i * 25} 0h25v${f(i)}q-12.500 13-25 0z" fill="${i % 2 ? '#6B1E2E' : '#7C2638'}"/><path d="M${x0 + i * 25} ${f(i) - 6}q12.500 13 25 0" fill="none" stroke="#E2C58B" stroke-width="2.500"/>`).join('');
+    const s = el('span', '', `<svg class="bb-cur" viewBox="0 0 300 52" preserveAspectRatio="none" aria-hidden="true"><path d="M0 0h300v52H0z" fill="#2B2118"/><path d="M0 44h300v8H0z" fill="#B8893B"/><g class="bb-cl">${folds(0, (i) => 40 - i * 4)}</g><g class="bb-cr">${folds(150, (i) => 20 + i * 4)}</g></svg>`).firstChild;
+    d.prepend(s);
+    if (calm) return;
+    new MutationObserver(() => { if (d.classList.contains('is-on') && !d.dataset.open) { d.dataset.open = '1'; gsap.from($('.bb-cl', d), { scaleY: 1.6, scaleX: 1.12, svgOrigin: '0 0', duration: 1, ease: 'elastic.out(1, .6)' }); gsap.from($('.bb-cr', d), { scaleY: 1.6, scaleX: 1.12, svgOrigin: '300 0', duration: 1, ease: 'elastic.out(1, .6)' }); } else if (!d.classList.contains('is-on')) delete d.dataset.open; }).observe(d, { attributes: true, attributeFilter: ['class'] });
+  });
+
+  /* ---------- library card ---------- */
+  const table = $('.lx-table');
+  if (table) {
+    const n = $$('tr', table).length;
+    const c = el('div', 'bb-lib', `<div class="bb-lib__h" lang="de"><b>Leihkarte</b><span>${n} Wörter, Rückgabe nicht nötig</span></div><div class="bb-dates" lang="de"><i style="--r:-4deg">heute</i><i style="--r:3deg">morgen</i><i style="--r:-2deg">in einer Woche</i><i style="--r:5deg">für immer</i></div>`);
+    c.dataset.ui = ''; table.before(c); c.append(table); delete c.dataset.ui; $$('.bb-lib__h, .bb-dates', c).forEach((x) => { x.dataset.ui = ''; });
+    onOpen('merkzettel', () => { if (!calm) gsap.from($$('.bb-dates i', c), { scale: 2.2, opacity: 0, duration: 0.3, stagger: 0.16, delay: 0.3, ease: 'power4.in', clearProps: 'scale,opacity,transform' }); });
+  }
+})();
 </script>
-</body></html>
+</body>
+</html>

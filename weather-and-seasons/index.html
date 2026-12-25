@@ -1,335 +1,871 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="ru">
 <head>
-<script src="conf.js"></script>
-<script src="../app-kit/shim.min.js"></script>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>Wetter & Jahreszeiten · B2–C1</title>
-<link href="../app-kit/fonts/bc10b47340.css" rel="stylesheet">
-<style>
-:root{--bg:#eef4f8;--paper:#ffffff;--ink:#1e2733;--soft:#5d6b73;--line:#dde7ee;
---spring:#46b27d;--spring2:#2f8f60;--summer:#efa52e;--summer2:#cf8418;--autumn:#d9743a;--autumn2:#b5571f;--winter:#5a8fc0;--winter2:#3d6e9c;--sky:#3aa0d8;
---springbg:#daf0e4;--summerbg:#fbeccf;--autumnbg:#f6e0d2;--winterbg:#dceaf6;
---der:#3aa0d8;--die:#d9743a;--das:#46b27d;}
-*{margin:0;padding:0;box-sizing:border-box}
-body{font-family:"Karla",sans-serif;color:var(--ink);line-height:1.55;-webkit-font-smoothing:antialiased;padding-bottom:40px;background:var(--bg);
-background-image:radial-gradient(circle at 90% -4%,rgba(58,160,216,.14),transparent 42%),radial-gradient(circle at 2% 10%,rgba(239,165,46,.12),transparent 40%)}
-.wrap{max-width:580px;margin:0 auto;padding:0 16px}
-nav{position:sticky;top:0;z-index:5;background:rgba(238,244,248,.95);backdrop-filter:blur(9px);margin:0 -16px;padding:11px 16px;display:flex;gap:7px;overflow-x:auto;scrollbar-width:none;border-bottom:2px solid var(--sky)}
-nav::-webkit-scrollbar{display:none}
-nav a{flex:0 0 auto;font-family:"Space Mono";font-size:12px;font-weight:700;text-decoration:none;color:#fff;background:var(--sky);padding:6px 12px;border-radius:999px;white-space:nowrap}
-nav a:active{background:var(--winter2)}
-header{padding:30px 0 0}
-.app{background:linear-gradient(110deg,var(--spring) 0%,var(--summer) 38%,var(--autumn) 68%,var(--winter) 100%);border-radius:24px;padding:24px 22px;color:#fff;position:relative;overflow:hidden;box-shadow:0 16px 36px rgba(58,143,192,.22)}
-.app::after{content:"";position:absolute;top:-30px;right:-20px;width:120px;height:120px;border-radius:50%;background:rgba(255,255,255,.16)}
-.app::before{content:"";position:absolute;top:14px;right:40px;width:54px;height:54px;border-radius:50%;background:rgba(255,255,255,.22)}
-.kick{position:relative;display:inline-flex;align-items:center;gap:7px;font-family:"Space Mono";font-size:11px;letter-spacing:.06em;text-transform:uppercase;font-weight:700;background:rgba(255,255,255,.25);padding:6px 13px;border-radius:999px;margin-bottom:12px}
-.kick svg{width:14px;height:14px}
-h1{position:relative;font-family:"Baloo 2";font-weight:800;font-size:clamp(2.4rem,11vw,3.7rem);line-height:1;letter-spacing:-.01em;text-shadow:0 2px 12px rgba(0,0,0,.12)}
-.sub{position:relative;font-size:1.02rem;color:rgba(255,255,255,.96);margin-top:6px;font-weight:600}
-.seasons{position:relative;margin-top:18px;display:flex;gap:7px;flex-wrap:wrap}
-.seasons span{display:inline-flex;align-items:center;gap:6px;font-family:"Space Mono";font-size:11px;font-weight:700;padding:6px 12px;border-radius:999px;background:rgba(255,255,255,.22);color:#fff}
-.seasons span svg{width:15px;height:15px}
-.tags{display:flex;flex-wrap:wrap;gap:6px;margin-top:18px}
-.tag{font-family:"Space Mono";font-size:11px;font-weight:700;padding:6px 11px;border-radius:999px;background:var(--paper);color:var(--soft);border:2px solid var(--line)}
-.tag.on{background:var(--sky);color:#fff;border-color:var(--sky)}
-.tag.t{background:var(--autumn);color:#fff;border-color:var(--autumn)}
-.intro{font-size:.97rem;color:var(--soft);margin:18px 0;background:var(--paper);border:2px solid var(--line);border-left:6px solid var(--summer);border-radius:14px;padding:14px 16px}
-.intro b{color:var(--ink)}
-.leg{display:flex;flex-wrap:wrap;gap:14px;margin:14px 0;padding:13px 16px;background:var(--paper);border:2px solid var(--line);border-radius:14px}
-.leg span{display:flex;align-items:center;gap:6px;font-size:.84rem;font-weight:700}
-.sw{width:13px;height:13px;border-radius:50%}
-.art{font-weight:800;font-family:"Space Mono"}.art.der{color:var(--der)}.art.die{color:var(--die)}.art.das{color:var(--das)}
-.sh{display:flex;align-items:center;gap:11px;margin:46px 0 6px}
-.sh .n{flex:0 0 auto;width:44px;height:44px;border-radius:14px;background:linear-gradient(135deg,var(--sky),var(--spring));color:#fff;display:grid;place-items:center;font-family:"Baloo 2";font-weight:800;font-size:1.4rem}
-.sh h2{font-family:"Baloo 2";font-weight:700;font-size:1.6rem;letter-spacing:-.01em;line-height:1.04}
-.sh .ln{flex:1;height:3px;background:linear-gradient(90deg,var(--spring),var(--autumn));opacity:.4;border-radius:2px}
-.ssub{color:var(--soft);font-size:.9rem;margin-bottom:14px}
-.lvl{margin:24px 0 9px;font-family:"Space Mono";font-weight:700;font-size:.72rem;letter-spacing:.04em;text-transform:uppercase;color:#fff;background:var(--der);padding:6px 12px;border-radius:999px;display:inline-block}
-.lvl.l2{background:var(--autumn2)}.lvl.l3{background:var(--winter2)}
-.w{display:flex;gap:13px;align-items:flex-start;background:var(--paper);border:2px solid var(--line);border-radius:16px;padding:13px 15px;margin-bottom:8px}
-.w .ic{flex:0 0 46px;width:46px;height:46px;border-radius:50%;display:grid;place-items:center;background:var(--winterbg);color:var(--winter2)}
-.w.l2 .ic{background:var(--autumnbg);color:var(--autumn2)}
-.w.l3 .ic{background:var(--springbg);color:var(--spring2)}
-.w .ic svg{width:25px;height:25px}
-.w .t{font-size:1.09rem;font-weight:800;line-height:1.16}
-.w .tr{font-family:"Space Mono";font-size:.74rem;color:var(--winter2);font-weight:400;margin-top:3px}.w .tr::before{content:"["}.w .tr::after{content:"]"}
-.w.l2 .tr{color:var(--autumn2)}.w.l3 .tr{color:var(--spring2)}
-.w .ru{font-size:.93rem;font-weight:700;margin-top:1px}
-.w .ex{font-size:.86rem;color:var(--soft);font-style:italic;margin-top:5px}
-.p{background:var(--paper);border:2px solid var(--line);border-radius:13px;padding:12px 15px;margin-bottom:7px;border-left:6px solid var(--summer)}
-.p .de{font-weight:800;font-size:1.01rem}
-.p .tr{font-family:"Space Mono";font-size:.73rem;color:var(--autumn2);font-weight:400;margin-top:2px}
-.p .ru{font-size:.87rem;color:var(--soft);margin-top:1px}
-.booster{background:#1c2542;color:#dde6f2;border-radius:18px;padding:22px 18px;margin-top:6px}
-.booster .bh{font-family:"Baloo 2";font-weight:700;font-size:1.1rem;color:#f0c878;margin:24px 0 12px;display:flex;align-items:center;gap:9px}
-.booster .bh:first-child{margin-top:0}
-.booster .bh svg{width:20px;height:20px}
-.booster .bh.sp{color:#8ad6ab}.booster .bh.wi{color:#9ec6e8}
-.red{background:rgba(255,255,255,.06);border-left:3px solid #f0c878;padding:10px 13px;margin-bottom:7px;border-radius:0 10px 10px 0}
-.red .de{font-weight:600;font-size:.98rem;color:#fff}
-.red .ru{font-size:.85rem;color:#aab8cf;margin-top:1px}
-.gram{background:var(--paper);color:var(--ink);padding:15px 16px;border-radius:13px}
-.gram p{font-size:.91rem;line-height:1.58;margin-bottom:6px}
-.gram .ex{font-family:"Space Mono";font-size:.83rem;background:var(--winterbg);padding:9px 12px;margin:7px 0;border-radius:10px;line-height:1.5}
-.gram b{color:var(--winter2)}.gram .o{color:var(--autumn2);font-weight:700}.gram u{color:var(--autumn2);text-decoration:none;font-weight:700}
-.wb{display:grid;gap:7px;margin-top:4px}
-.wbi{background:var(--paper);color:var(--ink);padding:11px 14px;border-radius:13px;border:2px solid var(--line)}
-.wbi .root{font-family:"Baloo 2";font-weight:700;font-size:1rem;color:var(--winter2)}
-.wbi .deriv{font-size:.86rem;color:var(--soft);margin-top:3px;line-height:1.55}
-.wbi .deriv b{color:var(--ink);font-weight:800}
-.pair{display:flex;align-items:center;gap:8px;padding:9px 0;border-bottom:1px solid rgba(255,255,255,.13);font-size:.93rem}
-.pair .l,.pair .r{font-weight:600;color:#fff}
-.pair .sym{font-family:"Space Mono";font-weight:700;color:#f0c878;width:18px;text-align:center;flex:0 0 18px}
-.pair .pru{margin-left:auto;font-size:.79rem;color:#aab8cf;text-align:right}
-.chat{background:var(--paper);border:2px solid var(--line);border-radius:18px;overflow:hidden}
-.chat .top{background:linear-gradient(110deg,var(--sky),var(--spring));color:#fff;padding:15px;font-family:"Baloo 2";font-weight:700;text-align:center;font-size:1.1rem}
-.chat .body{padding:15px}
-.msg{max-width:85%;margin-bottom:9px;padding:11px 14px;font-size:.92rem;line-height:1.45;border-radius:16px}
-.msg.l{background:var(--winterbg);border-bottom-left-radius:4px}
-.msg.r{background:var(--sky);color:#fff;margin-left:auto;border-bottom-right-radius:4px}
-.msg b{font-weight:800;text-decoration:underline;text-underline-offset:2px}
-.msg .who{display:block;font-family:"Space Mono";font-size:.64rem;text-transform:uppercase;letter-spacing:.04em;opacity:.7;font-weight:700;margin-bottom:2px}
-.read{background:var(--paper);border:2px solid var(--line);border-top:6px solid var(--summer);border-radius:18px;padding:20px 18px}
-.read h3{font-family:"Baloo 2";font-weight:700;font-size:1.5rem;margin-bottom:10px;color:var(--winter2)}
-.read p{font-size:1rem;line-height:1.74}.read b{font-weight:700;color:var(--autumn2)}
-.read .ru{margin-top:14px;padding-top:13px;border-top:2px dashed var(--line);font-size:.92rem;color:var(--soft);line-height:1.62}
-.read .ru b{color:var(--soft);font-weight:700}
-.tgl{margin-top:13px;background:var(--sky);color:#fff;border:none;padding:11px 24px;border-radius:999px;font-family:"Space Mono";font-weight:700;cursor:pointer}
-.quiz{background:var(--paper);border:2px solid var(--line);border-radius:18px;padding:20px 18px}
-.qp{height:9px;background:var(--line);border-radius:999px;overflow:hidden;margin-bottom:16px}.qp i{display:block;height:100%;background:linear-gradient(90deg,var(--spring),var(--summer),var(--autumn),var(--winter));width:0;transition:.4s}
-.qt{font-family:"Baloo 2";font-weight:700;font-size:1.3rem;margin-bottom:13px;line-height:1.22;color:var(--winter2)}
-.opt{display:block;width:100%;text-align:left;background:var(--bg);border:2px solid var(--line);padding:12px 15px;margin-bottom:8px;border-radius:13px;font-family:inherit;font-size:.95rem;font-weight:700;color:var(--ink);cursor:pointer}
-.opt.ok{background:var(--springbg);border-color:var(--spring);color:var(--spring2)}
-.opt.no{background:var(--autumnbg);border-color:var(--autumn);color:var(--autumn2)}
-.exp{font-size:.86rem;color:var(--soft);margin-top:2px;padding:12px 14px;background:var(--summerbg);border-radius:10px;display:none}.exp.show{display:block}
-.qf{display:flex;justify-content:space-between;align-items:center;margin-top:13px;gap:10px}.qs{font-family:"Baloo 2";font-weight:700;font-size:1.2rem;color:var(--autumn2)}
-.qn{background:var(--sky);color:#fff;border:none;padding:11px 26px;border-radius:999px;font-family:"Space Mono";font-weight:700;cursor:pointer}.qn:disabled{opacity:.3}
-.qr{text-align:center;padding:14px}.qr .big{font-family:"Baloo 2";font-weight:800;font-size:3.2rem;color:var(--sky)}
-footer{margin-top:46px;padding:18px 0;text-align:center;font-family:"Baloo 2";font-weight:700;font-size:1.1rem;color:var(--soft)}
-</style><style>[data-cut]{display:none!important}footer{display:none!important}img.fe{display:inline-block;width:1em;height:1em;vertical-align:-.12em}html,body{overflow-x:clip}h1,h2,h3{overflow-wrap:anywhere}h3.truncate{white-space:normal;overflow:visible;text-overflow:clip}@media (max-width:640px){.flex>.flex-1{min-width:0}}@media (max-width:480px){.w-max:has(>button){width:auto;max-width:100%;flex-wrap:wrap}.flex:has(>input):has(>button){flex-wrap:wrap}.flex:has(>input):has(>button)>input{min-width:0;max-width:100%}}@media (max-width:360px){body{-webkit-hyphens:auto;hyphens:auto;hyphenate-limit-chars:11 4 4}:is(nav,header) :is(button,a):not(:has(svg)){font-size:12px;padding-inline:8px}}:lang(de){-webkit-hyphens:auto;hyphens:auto;hyphenate-limit-chars:12 4 4}@media (max-width:640px){:is(nav,header):is(.sticky,.fixed) :is(.text-xl,.text-lg,.text-2xl).font-bold{font-size:1rem;line-height:1.2;white-space:nowrap}:is(nav,header):is(.sticky,.fixed) .tracking-widest{display:none}}@media (max-width:640px){nav{flex-wrap:wrap;overflow-x:visible!important}}@media (max-width:360px){:has(>.pru){flex-wrap:wrap}.pru{min-width:0;overflow-wrap:break-word;hyphens:auto}}</style>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light">
+<meta name="lesson:topic" content="l-206">
+<meta name="lesson:version" content="1">
+<meta name="lesson:lesson" content="1">
+<title>Wetter und Jahreszeiten · Stellas B1</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="../kit/v1/kit.css">
+<link rel="stylesheet" href="../kit/v1/lexicon.css">
+<link rel="stylesheet" href="../kit/v1/lexicon-fonts.css">
+<link rel="stylesheet" href="media/design.css">
 </head>
-<body>
-<svg width="0" height="0" style="position:absolute"><defs>
-<symbol id="ic-sun" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2M5 5l1.5 1.5M17.5 17.5L19 19M19 5l-1.5 1.5M6.5 17.5L5 19"/></g></symbol>
-<symbol id="ic-cloud" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"><path d="M7 18a4 4 0 0 1 0-8 5 5 0 0 1 9.6-1.5A3.5 3.5 0 0 1 18 18H7Z"/></g></symbol>
-<symbol id="ic-rain" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M7 14a4 4 0 0 1 0-8 5 5 0 0 1 9.6-1.5A3.5 3.5 0 0 1 18 14H7Z"/><path d="M8 18l-1 2M12 18l-1 2M16 18l-1 2"/></g></symbol>
-<symbol id="ic-snow" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M7 13a4 4 0 0 1 0-8 5 5 0 0 1 9.6-1.5A3.5 3.5 0 0 1 18 13H7Z"/><path d="M9 18h.01M12 20h.01M15 18h.01M12 17h.01"/></g></symbol>
-<symbol id="ic-wind" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="M3 8h11a2.5 2.5 0 1 0-2.5-2.5M3 12h15a2.5 2.5 0 1 1-2.5 2.5M3 16h9a2 2 0 1 1-2 2"/></g></symbol>
-<symbol id="ic-cloudsun" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M8 6V4M4.5 7.5L3 6M12.5 7.5L14 6M5 11a3 3 0 0 1 5.8-1M7 19a3.5 3.5 0 0 1 0-7 4 4 0 0 1 7.7-1A3 3 0 0 1 18 19H7Z"/></g></symbol>
-<symbol id="ic-thermo" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13V5a2 2 0 0 1 4 0v8a4 4 0 1 1-4 0Z"/><path d="M12 13V9"/></g></symbol>
-<symbol id="ic-flower" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"><circle cx="12" cy="9" r="2.2"/><path d="M12 6.8c0-2.2-2-3.3-2-3.3s-1.2 2 0 3.3M12 6.8c0-2.2 2-3.3 2-3.3s1.2 2 0 3.3M9.8 9c-2.2 0-3.3-2-3.3-2s2-1.2 3.3 0M14.2 9c2.2 0 3.3-2 3.3-2s-2-1.2-3.3 0M12 11.2V21"/></g></symbol>
-<symbol id="ic-leaf" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 21c0-9 5-14 14-14 0 9-5 14-14 14ZM5 21c2-6 5-9 10-11"/></g></symbol>
-<symbol id="ic-flake" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2v20M4 7l16 10M20 7L4 17M12 6l-2.5-2.5M12 6l2.5-2.5M12 18l-2.5 2.5M12 18l2.5 2.5M6 9.5L3 9M6 9.5L5 12M18 14.5l3 .5M18 14.5l1-2.5"/></g></symbol>
-<symbol id="ic-storm" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M7 12a4 4 0 0 1 0-8 5 5 0 0 1 9.6-1.5A3.5 3.5 0 0 1 18 12M13 12l-3 4h4l-3 5"/></g></symbol>
-<symbol id="ic-fog" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="M5 9a4 4 0 0 1 7.6-1.5A3.2 3.2 0 0 1 18 9M4 13h16M6 16h13M5 19h11"/></g></symbol>
-<symbol id="ic-hot" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="8" cy="13" r="4"/><path d="M8 9V3M8 13h.01M16 4v8M16 4l-2 2M16 4l2 2M14 16h4M13 19h6"/></g></symbol>
-<symbol id="ic-cold" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2v20M6 6l12 12M18 6L6 18M9 4l3 2 3-2M9 20l3-2 3 2M4 9l2 3-2 3M20 9l-2 3 2 3"/></g></symbol>
-<symbol id="ic-drop" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"><path d="M12 3c4 5 6 8 6 11a6 6 0 0 1-12 0c0-3 2-6 6-11Z"/></g></symbol>
-<symbol id="ic-gauge" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 18a8 8 0 1 1 16 0M12 18l4-5M8 18h.01"/></g></symbol>
-<symbol id="ic-hail" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M7 13a4 4 0 0 1 0-8 5 5 0 0 1 9.6-1.5A3.5 3.5 0 0 1 18 13H7Z"/><circle cx="9" cy="19" r=".8"/><circle cx="13" cy="20" r=".8"/><circle cx="16" cy="18" r=".8"/></g></symbol>
-<symbol id="ic-ice" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3 18c2 0 2-1.5 4.5-1.5S10 18 12 18s2-1.5 4.5-1.5S19 18 21 18M5 14l3-3 3 2 3-3 3 2"/></g></symbol>
-<symbol id="ic-drizzle" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M7 13a4 4 0 0 1 0-8 5 5 0 0 1 9.6-1.5A3.5 3.5 0 0 1 18 13H7Z"/><path d="M9 17v1M12 18v1M15 17v1"/></g></symbol>
-<symbol id="ic-rainbow" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="M3 18a9 9 0 0 1 18 0M6 18a6 6 0 0 1 12 0M9 18a3 3 0 0 1 6 0"/></g></symbol>
-<symbol id="ic-calendar" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 9h18M8 3v4M16 3v4"/></g></symbol>
-<symbol id="ic-umbrella" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v2M3 12a9 9 0 0 1 18 0H3ZM12 12v7a2 2 0 0 0 4 0"/></g></symbol>
-<symbol id="ic-moon" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"><path d="M20 14a8 8 0 1 1-9-11 6.5 6.5 0 0 0 9 11Z"/></g></symbol>
-<symbol id="ic-stack" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"><path d="M12 3l9 5-9 5-9-5 9-5ZM3 13l9 5 9-5M3 17l9 5 9-5"/></g></symbol>
-<symbol id="ic-doc" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"><path d="M6 3h8l4 4v14H6V3ZM14 3v4h4"/></g></symbol>
-<symbol id="ic-swap" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 8h13l-3-3M20 16H7l3 3"/></g></symbol>
-<symbol id="ic-talk" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"><path d="M4 5h16v11H8l-4 4V5Z"/><path d="M8 9h8M8 12h5"/></g></symbol>
-<symbol id="ic-clock" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></g></symbol>
-</defs></svg>
-
-<div class="wrap">
-<nav><a href="#w">Wörter</a><a href="#s">Sätze</a><a href="#c">Chat</a><a href="#t">Text</a><a href="#b">Prüfung</a><a href="#q">Quiz</a></nav>
-<header>
-<div class="app">
-<span class="kick"><svg><use href="#ic-cloudsun"/></svg>Wortschatz · Thema 28</span>
-<h1>Wetter &amp;<br>Jahreszeiten</h1>
-<div class="sub">Погода и времена года – осадки, прогноз, климат</div>
-<div class="seasons"><span><svg><use href="#ic-flower"/></svg>Frühling</span><span><svg><use href="#ic-sun"/></svg>Sommer</span><span><svg><use href="#ic-leaf"/></svg>Herbst</span><span><svg><use href="#ic-flake"/></svg>Winter</span></div>
-</div>
-<div class="tags"><span class="tag on">B1</span><span class="tag on">B2</span><span class="tag on">C1</span><span class="tag">45 Wörter</span><span class="tag">22 Wendungen</span><span class="tag t">+ Prüfung</span></div>
+<body class="lx" data-city="koeln" data-type="lexik" data-design="l-206">
+<!-- Собрано pnpm build l-206. Руками не править: содержание в lessons/l-206/lesson.json, оформление в media/. -->
+<header class="lx-app">
+  <span class="lx-app__logo"><span class="lx-app__ico"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="m5 8 6 6" /> <path d="m4 14 6-6 2-3" /> <path d="M2 5h12" /> <path d="M7 2h1" /> <path d="m22 22-5-10-5 10" /> <path d="M14 18h6" /> </svg></span></span>
+  <div class="lx-app__t"><b>Stellas · B1</b><small lang="de">Wetter und Jahreszeiten</small></div>
+  
+  <div class="lx-app__prog" title="Пройдено разделов урока"><svg class="lx-ring lx-app__ring" viewBox="0 0 36 36" aria-hidden="true"><circle class="lx-ring__bg" cx="18" cy="18" r="15.9155"/><circle class="lx-ring__fg" cx="18" cy="18" r="15.9155" pathLength="100" stroke-dasharray="0 100"/><text x="18" y="21" text-anchor="middle">0%</text></svg></div>
 </header>
-<p class="intro">Погода и времена года – частая тема для small talk и описаний: осадки, прогноз, сезоны, климатические зоны. <b>45 слов + 22 выражения</b>, диалог, текст с переводом и расширенный <b>Prüfungs-Booster</b>: Redemittel, словообразование, коллокации, пары и грамматика (безличные глаголы и “es”: es regnet, es ist kalt).</p>
-<div class="leg"><span><i class="sw" style="background:var(--der)"></i><span class="art der">der</span></span><span><i class="sw" style="background:var(--die)"></i><span class="art die">die</span></span><span><i class="sw" style="background:var(--das)"></i><span class="art das">das</span></span></div>
+<main>
+  <section data-section="intro" data-words="42" class="lx-hero">
+      <div class="lx-scene" aria-hidden="true" data-ui><div class="wt-frame"><img class="wt-still" src="media/welt.png" width="200" height="120" alt="" decoding="async" fetchpriority="high"></div></div>
+      <h1 lang="de">Wetter und Jahreszeiten</h1>
+      <p class="lx-hero__tr">Погода и времена года</p>
+      <p class="lx-tag">B1 · <span lang="de">Köln</span> · лексика</p>
+      
+      <p class="lx-hero__intro">В Кёльне в апреле за день успевают все четыре времени года. Соберём слова для прогноза, для зонта и для разговора в лифте. И познакомимся с маленьким es: в немецкой погоде оно ничего не значит, а убрать его нельзя.</p>
+      <ul class="lx-stats" data-ui>
+        <li><b>28</b><span>слов и фраз</span></li><li><b>3</b><span>диалога</span></li><li><b>28</b><span>заданий</span></li><li><b>19</b><span>минут</span></li>
+      </ul>
+      <p class="lx-gbar" data-ui aria-label="Группы слов"><span class="lx-gbar__s" data-g="0" style="--w:6" title="На небе: 6"></span><span class="lx-gbar__s" data-g="1" style="--w:7" title="Прогноз: 7"></span><span class="lx-gbar__s" data-g="2" style="--w:5" title="Погода бывает такой: 5"></span><span class="lx-gbar__s" data-g="3" style="--w:7" title="Четыре времени года: 7"></span><span class="lx-gbar__s" data-g="4" style="--w:3" title="Готовые фразы: 3"></span></p>
+  </section>
 
-<section id="w"><div class="sh"><span class="n">1</span><h2>Wortschatz</h2><span class="ln"></span></div><p class="ssub">45 слов по уровням B1 → C1</p><div id="vocab"></div></section>
-<section id="s"><div class="sh"><span class="n">2</span><h2>Sätze &amp; Wendungen</h2><span class="ln"></span></div><p class="ssub">22 выражения о погоде</p><div id="phr"></div></section>
+  <nav class="lx-tabs" data-scrollbar role="tablist" aria-label="Разделы урока">
+    <button type="button" class="lx-tab" role="tab" id="t-woerter" aria-controls="p-woerter" aria-selected="true" tabindex="0" data-tab="woerter"><span class="lx-tab__ico"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M12 5v16" /> <path d="M20.001 19A2 2 0 0022 17V5a2 2 0 00-1.999-2L16 3.002A5 5 0 0012 5a5 5 0 00-4-2H4a2 2 0 00-2 2v12a2 2 0 001.999 2H8a5 5 0 014 2 5 5 0 014-2z" /> </svg></span><b lang="de">Wörter</b><small>слова</small><span class="lx-tab__ok" aria-hidden="true"></span></button>
+    <button type="button" class="lx-tab" role="tab" id="t-geschichte" aria-controls="p-geschichte" aria-selected="false" tabindex="-1" data-tab="geschichte"><span class="lx-tab__ico"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M15 12h-5" /> <path d="M15 8h-5" /> <path d="M19 17V5a2 2 0 0 0-2-2H4" /> <path d="M8 21h12a2 2 0 0 0 2-2v-1a1 1 0 0 0-1-1H11a1 1 0 0 0-1 1v1a2 2 0 1 1-4 0V5a2 2 0 1 0-4 0v2a1 1 0 0 0 1 1h3" /> </svg></span><b lang="de">Geschichte</b><small>история</small><span class="lx-tab__ok" aria-hidden="true"></span></button>
+    <button type="button" class="lx-tab" role="tab" id="t-dialoge" aria-controls="p-dialoge" aria-selected="false" tabindex="-1" data-tab="dialoge"><span class="lx-tab__ico"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M16 10a2 2 0 0 1-2 2H6.828a2 2 0 0 0-1.414.586l-2.202 2.202A.71.71 0 0 1 2 14.286V4a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z" /> <path d="M20 9a2 2 0 0 1 2 2v10.286a.71.71 0 0 1-1.212.502l-2.202-2.202A2 2 0 0 0 17.172 19H10a2 2 0 0 1-2-2v-1" /> </svg></span><b lang="de">Dialoge</b><small>диалоги</small><span class="lx-tab__ok" aria-hidden="true"></span></button>
+    <button type="button" class="lx-tab" role="tab" id="t-uebung" aria-controls="p-uebung" aria-selected="false" tabindex="-1" data-tab="uebung"><span class="lx-tab__ico"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M17.596 12.768a2 2 0 1 0 2.829-2.829l-1.768-1.767a2 2 0 0 0 2.828-2.829l-2.828-2.828a2 2 0 0 0-2.829 2.828l-1.767-1.768a2 2 0 1 0-2.829 2.829z" /> <path d="m2.5 21.5 1.4-1.4" /> <path d="m20.1 3.9 1.4-1.4" /> <path d="M5.343 21.485a2 2 0 1 0 2.829-2.828l1.767 1.768a2 2 0 1 0 2.829-2.829l-6.364-6.364a2 2 0 1 0-2.829 2.829l1.768 1.767a2 2 0 0 0-2.828 2.829z" /> <path d="m9.6 14.4 4.8-4.8" /> </svg></span><b lang="de">Übung</b><small>практика</small><span class="lx-tab__ok" aria-hidden="true"></span></button>
+    <button type="button" class="lx-tab" role="tab" id="t-quest" aria-controls="p-quest" aria-selected="false" tabindex="-1" data-tab="quest"><span class="lx-tab__ico"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <line x1="6" x2="10" y1="11" y2="11" /> <line x1="8" x2="8" y1="9" y2="13" /> <line x1="15" x2="15.01" y1="12" y2="12" /> <line x1="18" x2="18.01" y1="10" y2="10" /> <path d="M17.32 5H6.68a4 4 0 0 0-3.978 3.59c-.006.052-.01.101-.017.152C2.604 9.416 2 14.456 2 16a3 3 0 0 0 3 3c1 0 1.5-.5 2-1l1.414-1.414A2 2 0 0 1 9.828 16h4.344a2 2 0 0 1 1.414.586L17 18c.5.5 1 1 2 1a3 3 0 0 0 3-3c0-1.545-.604-6.584-.685-7.258-.007-.05-.011-.1-.017-.151A4 4 0 0 0 17.32 5z" /> </svg></span><b lang="de">Quest</b><small>квест</small><span class="lx-tab__ok" aria-hidden="true"></span></button>
+    <button type="button" class="lx-tab" role="tab" id="t-test" aria-controls="p-test" aria-selected="false" tabindex="-1" data-tab="test"><span class="lx-tab__ico"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M21.801 10A10 10 0 1 1 17 3.335" /> <path d="m9 11 3 3L22 4" /> </svg></span><b lang="de">Test</b><small>тест</small><span class="lx-tab__ok" aria-hidden="true"></span></button>
+    <button type="button" class="lx-tab" role="tab" id="t-merkzettel" aria-controls="p-merkzettel" aria-selected="false" tabindex="-1" data-tab="merkzettel"><span class="lx-tab__ico"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M13.4 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-7.4" /> <path d="M2 6h4" /> <path d="M2 10h4" /> <path d="M2 14h4" /> <path d="M2 18h4" /> <path d="M21.378 5.626a1 1 0 1 0-3.004-3.004l-5.01 5.012a2 2 0 0 0-.506.854l-.837 2.87a.5.5 0 0 0 .62.62l2.87-.837a2 2 0 0 0 .854-.506z" /> </svg></span><b lang="de">Merkzettel</b><small>итог</small><span class="lx-tab__ok" aria-hidden="true"></span></button>
+    <span class="lx-tabs__line" aria-hidden="true"></span>
+  </nav>
 
-<section id="c"><div class="sh"><span class="n">3</span><h2>Chat-Dialog</h2><span class="ln"></span></div><p class="ssub">Тео и Лена о прогнозе на выходные</p>
-<div class="chat"><div class="top">Theo &amp; Lena · Wochenend-Wetter</div><div class="body">
-<div class="msg l"><span class="who">Theo</span>Hast du die <b>Wettervorhersage</b> für das Wochenende gesehen? Es soll richtig schön werden!</div>
-<div class="msg r"><span class="who">Lena</span>Echt? Heute ist es noch so <b>bewölkt</b> und kühl. Heute Morgen hat es sogar geregnet.</div>
-<div class="msg l"><span class="who">Theo</span>Ja, aber ab Samstag <b>scheint</b> die <b>Sonne</b>. Die <b>Temperaturen</b> steigen auf 25 <b>Grad</b>!</div>
-<div class="msg r"><span class="who">Lena</span>Herrlich! Endlich richtiges <b>Sommerwetter</b>. Dann können wir ans Wasser fahren. ☀️</div>
-<div class="msg l"><span class="who">Theo</span>Genau. Nur am Sonntagabend soll ein <b>Gewitter</b> aufziehen – mit Blitz und Donner.</div>
-<div class="msg r"><span class="who">Lena</span>Macht nichts. Im <b>Sommer</b> sind solche <b>Schauer</b> ja oft nur kurz. Danach ist die Luft frisch.</div>
-<div class="msg l"><span class="who">Theo</span>Stimmt. Hauptsache, es bleibt <b>mild</b> und nicht so <b>schwül</b> wie letzte Woche.</div>
-<div class="msg r"><span class="who">Lena</span>Auf jeden Fall! Ich freue mich. Vergiss bloß die Sonnencreme nicht! 😎</div>
-</div></div></section>
+  <section data-section="woerter" data-words="533" id="p-woerter" class="lx-panel" role="tabpanel" aria-labelledby="t-woerter">
+      <div class="lx-ph">
+        <h2>Словарь</h2>
+        <p class="lx-kicker"><span class="lx-kicker__ico"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M12 5v16" /> <path d="M20.001 19A2 2 0 0022 17V5a2 2 0 00-1.999-2L16 3.002A5 5 0 0012 5a5 5 0 00-4-2H4a2 2 0 00-2 2v12a2 2 0 001.999 2H8a5 5 0 014 2 5 5 0 014-2z" /> </svg></span><span lang="de">Wörter</span></p>
+        <p class="lx-hint">Нажми на карточку: она перевернётся и покажет произношение, формы и примеры.</p>
+        <div class="lx-tools" data-ui><button type="button" class="lx-chip" data-filter="all" aria-pressed="true">Все слова</button><button type="button" class="lx-chip" data-filter="0" aria-pressed="false">На небе</button><button type="button" class="lx-chip" data-filter="1" aria-pressed="false">Прогноз</button><button type="button" class="lx-chip" data-filter="2" aria-pressed="false">Погода бывает такой</button><button type="button" class="lx-chip" data-filter="3" aria-pressed="false">Четыре времени года</button><button type="button" class="lx-chip" data-filter="4" aria-pressed="false">Готовые фразы</button><input type="search" class="lx-search" placeholder="Поиск слова или перевода" aria-label="Поиск слова или перевода" autocomplete="off" spellcheck="false"></div>
+        <div class="lx-learn" data-ui><svg class="lx-ring lx-learn__ring" viewBox="0 0 36 36" aria-hidden="true"><circle class="lx-ring__bg" cx="18" cy="18" r="15.9155"/><circle class="lx-ring__fg" cx="18" cy="18" r="15.9155" pathLength="100" stroke-dasharray="0 100"/><text x="18" y="21" text-anchor="middle">0</text></svg><p>Выучено <b data-known>0</b> из <b>28</b></p><label class="lx-switch"><input type="checkbox" data-hide-ru> Скрыть перевод</label></div>
+      </div>
+      <p class="lx-empty" data-ui hidden>Ничего не нашлось</p>
+      <h3 class="lx-group" data-g="0"><span class="lx-group__ico"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M6 16.326A7 7 0 1 1 15.71 8h1.79a4.5 4.5 0 0 1 .5 8.973" /> <path d="m13 12-3 5h4l-3 5" /> </svg></span><span>На небе</span></h3>
+      <div class="lx-cards" data-g="0">
+        <article class="lx-card" data-word="der Nebel" data-g="0" tabindex="0">
+          <div class="lx-card__face">
+            <div class="lx-card__top"><span class="lx-ico"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M4 14.899A7 7 0 1 1 15.71 8h1.79a4.5 4.5 0 0 1 2.5 8.242" /> <path d="M16 17H7" /> <path d="M17 21H9" /> </svg></span><div class="lx-card__w"><b class="lx-card__tr" lang="de"><i class="lx-art lx-art--der">der</i> Nebel</b><span class="lx-card__ru">туман</span></div><button type="button" class="lx-say" data-say="der Nebel" aria-label="Послушать: der Nebel" data-ui><span class="lx-say__ico"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M11 4.702a.705.705 0 0 0-1.203-.498L6.413 7.587A1.4 1.4 0 0 1 5.416 8H3a1 1 0 0 0-1 1v6a1 1 0 0 0 1 1h2.416a1.4 1.4 0 0 1 .997.413l3.383 3.384A.705.705 0 0 0 11 19.298z" /> <path d="M16 9a5 5 0 0 1 0 6" /> <path d="M19.364 18.364a9 9 0 0 0 0-12.728" /> </svg></span></button></div>
+            <p class="lx-card__sub" data-ui><span>мн. ч.</span> <b lang="de">die Nebel</b></p>
+            <p class="lx-card__tags" data-ui><span class="lx-card__pos">сущ.</span></p>
+          </div>
+          <div class="lx-card__back">
+            
+            <dl class="lx-card__forms" data-ui><div><dt>сочетание</dt><dd lang="de">dichter Nebel, bei Nebel langsam fahren</dd></div></dl>
+            <div class="lx-ex"><p class="lx-ex__tr" lang="de"><a-say>Der Nebel war so dicht, dass man den Dom nicht mehr sah.</a-say></p><p class="lx-ex__ru">Туман был такой густой, что собор пропал из виду.</p></div>
+            <div class="lx-ex"><p class="lx-ex__tr" lang="de"><a-say>Bei Nebel fahre ich mit Licht und ganz langsam.</a-say></p><p class="lx-ex__ru">В туман я еду с фонарём и совсем медленно.</p></div>
+            
+          </div>
+          <div class="lx-card__acts" data-ui><button type="button" class="lx-card__flip" aria-expanded="false">Примеры</button><button type="button" class="lx-card__know" aria-pressed="false">Знаю</button></div>
+        </article>
+        <article class="lx-card" data-word="der Schauer" data-g="0" tabindex="0">
+          <div class="lx-card__face">
+            <div class="lx-card__top"><span class="lx-ico"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M4 14.899A7 7 0 1 1 15.71 8h1.79a4.5 4.5 0 0 1 2.5 8.242" /> <path d="M16 14v6" /> <path d="M8 14v6" /> <path d="M12 16v6" /> </svg></span><div class="lx-card__w"><b class="lx-card__tr" lang="de"><i class="lx-art lx-art--der">der</i> Schauer</b><span class="lx-card__ru">короткий ливень</span></div><button type="button" class="lx-say" data-say="der Schauer" aria-label="Послушать: der Schauer" data-ui><span class="lx-say__ico"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M11 4.702a.705.705 0 0 0-1.203-.498L6.413 7.587A1.4 1.4 0 0 1 5.416 8H3a1 1 0 0 0-1 1v6a1 1 0 0 0 1 1h2.416a1.4 1.4 0 0 1 .997.413l3.383 3.384A.705.705 0 0 0 11 19.298z" /> <path d="M16 9a5 5 0 0 1 0 6" /> <path d="M19.364 18.364a9 9 0 0 0 0-12.728" /> </svg></span></button></div>
+            <p class="lx-card__sub" data-ui><span>мн. ч.</span> <b lang="de">die Schauer</b></p>
+            <p class="lx-card__tags" data-ui><span class="lx-card__pos">сущ.</span></p>
+          </div>
+          <div class="lx-card__back">
+            
+            <dl class="lx-card__forms" data-ui><div><dt>сочетание</dt><dd lang="de">einzelne Schauer, ein kurzer Schauer</dd></div></dl>
+            <div class="lx-ex"><p class="lx-ex__tr" lang="de"><a-say>Ach, das ist nur ein Schauer, in zehn Minuten ist er vorbei.</a-say></p><p class="lx-ex__ru">А, это просто короткий ливень, через десять минут кончится.</p></div>
+            <div class="lx-ex"><p class="lx-ex__tr" lang="de"><a-say>Am Nachmittag sind einzelne Schauer möglich.</a-say></p><p class="lx-ex__ru">Во второй половине дня местами возможны ливни.</p></div>
+            <p class="lx-card__note">Не путай с душем: в прогнозе стоит der Schauer, в ванной die Dusche.</p>
+          </div>
+          <div class="lx-card__acts" data-ui><button type="button" class="lx-card__flip" aria-expanded="false">Примеры</button><button type="button" class="lx-card__know" aria-pressed="false">Знаю</button></div>
+        </article>
+        <article class="lx-card" data-word="das Gewitter" data-g="0" tabindex="0">
+          <div class="lx-card__face">
+            <div class="lx-card__top"><span class="lx-ico"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M6 16.326A7 7 0 1 1 15.71 8h1.79a4.5 4.5 0 0 1 .5 8.973" /> <path d="m13 12-3 5h4l-3 5" /> </svg></span><div class="lx-card__w"><b class="lx-card__tr" lang="de"><i class="lx-art lx-art--das">das</i> Gewitter</b><span class="lx-card__ru">гроза</span></div><button type="button" class="lx-say" data-say="das Gewitter" aria-label="Послушать: das Gewitter" data-ui><span class="lx-say__ico"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M11 4.702a.705.705 0 0 0-1.203-.498L6.413 7.587A1.4 1.4 0 0 1 5.416 8H3a1 1 0 0 0-1 1v6a1 1 0 0 0 1 1h2.416a1.4 1.4 0 0 1 .997.413l3.383 3.384A.705.705 0 0 0 11 19.298z" /> <path d="M16 9a5 5 0 0 1 0 6" /> <path d="M19.364 18.364a9 9 0 0 0 0-12.728" /> </svg></span></button></div>
+            <p class="lx-card__sub" data-ui><span>мн. ч.</span> <b lang="de">die Gewitter</b></p>
+            <p class="lx-card__tags" data-ui><span class="lx-card__pos">сущ.</span></p>
+          </div>
+          <div class="lx-card__back">
+            
+            <dl class="lx-card__forms" data-ui><div><dt>сочетание</dt><dd lang="de">ein Gewitter zieht auf</dd></div></dl>
+            <div class="lx-ex"><p class="lx-ex__tr" lang="de"><a-say>Oma Hilde zieht bei jedem Gewitter den Stecker vom Fernseher.</a-say></p><p class="lx-ex__ru">В каждую грозу бабушка Хильда выдёргивает телевизор из розетки.</p></div>
+            <div class="lx-ex"><p class="lx-ex__tr" lang="de"><a-say>Das Gewitter hat die ganze Nacht gedauert.</a-say></p><p class="lx-ex__ru">Гроза шла всю ночь.</p></div>
+            
+          </div>
+          <div class="lx-card__acts" data-ui><button type="button" class="lx-card__flip" aria-expanded="false">Примеры</button><button type="button" class="lx-card__know" aria-pressed="false">Знаю</button></div>
+        </article>
+        <article class="lx-card" data-word="der Hagel" data-g="0" tabindex="0">
+          <div class="lx-card__face">
+            <div class="lx-card__top"><span class="lx-ico"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M4 14.899A7 7 0 1 1 15.71 8h1.79a4.5 4.5 0 0 1 2.5 8.242" /> <path d="M16 14v2" /> <path d="M8 14v2" /> <path d="M16 20h.01" /> <path d="M8 20h.01" /> <path d="M12 16v2" /> <path d="M12 22h.01" /> </svg></span><div class="lx-card__w"><b class="lx-card__tr" lang="de"><i class="lx-art lx-art--der">der</i> Hagel</b><span class="lx-card__ru">град</span></div><button type="button" class="lx-say" data-say="der Hagel" aria-label="Послушать: der Hagel" data-ui><span class="lx-say__ico"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M11 4.702a.705.705 0 0 0-1.203-.498L6.413 7.587A1.4 1.4 0 0 1 5.416 8H3a1 1 0 0 0-1 1v6a1 1 0 0 0 1 1h2.416a1.4 1.4 0 0 1 .997.413l3.383 3.384A.705.705 0 0 0 11 19.298z" /> <path d="M16 9a5 5 0 0 1 0 6" /> <path d="M19.364 18.364a9 9 0 0 0 0-12.728" /> </svg></span></button></div>
+            <p class="lx-card__sub" data-ui><span>только ед. ч.</span></p>
+            <p class="lx-card__tags" data-ui><span class="lx-card__pos">сущ.</span></p>
+          </div>
+          <div class="lx-card__back">
+            
+            <dl class="lx-card__forms" data-ui><div><dt>сочетание</dt><dd lang="de">Regen und Hagel</dd></div></dl>
+            <div class="lx-ex"><p class="lx-ex__tr" lang="de"><a-say>Nach dem Hagel hatte Ferhats Auto lauter kleine Beulen.</a-say></p><p class="lx-ex__ru">После града машина Ферхата была вся в мелких вмятинах.</p></div>
+            <div class="lx-ex"><p class="lx-ex__tr" lang="de"><a-say>Hagel im Mai ist schlecht für die Obstbäume.</a-say></p><p class="lx-ex__ru">Град в мае вредит плодовым деревьям.</p></div>
+            
+          </div>
+          <div class="lx-card__acts" data-ui><button type="button" class="lx-card__flip" aria-expanded="false">Примеры</button><button type="button" class="lx-card__know" aria-pressed="false">Знаю</button></div>
+        </article>
+        <article class="lx-card" data-word="der Regenbogen" data-g="0" tabindex="0">
+          <div class="lx-card__face">
+            <div class="lx-card__top"><span class="lx-ico"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M22 17a10 10 0 0 0-20 0" /> <path d="M6 17a6 6 0 0 1 12 0" /> <path d="M10 17a2 2 0 0 1 4 0" /> </svg></span><div class="lx-card__w"><b class="lx-card__tr" lang="de"><i class="lx-art lx-art--der">der</i> Regenbogen</b><span class="lx-card__ru">радуга</span></div><button type="button" class="lx-say" data-say="der Regenbogen" aria-label="Послушать: der Regenbogen" data-ui><span class="lx-say__ico"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M11 4.702a.705.705 0 0 0-1.203-.498L6.413 7.587A1.4 1.4 0 0 1 5.416 8H3a1 1 0 0 0-1 1v6a1 1 0 0 0 1 1h2.416a1.4 1.4 0 0 1 .997.413l3.383 3.384A.705.705 0 0 0 11 19.298z" /> <path d="M16 9a5 5 0 0 1 0 6" /> <path d="M19.364 18.364a9 9 0 0 0 0-12.728" /> </svg></span></button></div>
+            <p class="lx-card__sub" data-ui><span>мн. ч.</span> <b lang="de">die Regenbogen</b></p>
+            <p class="lx-card__tags" data-ui><span class="lx-card__pos">сущ.</span></p>
+          </div>
+          <div class="lx-card__back">
+            
+            <dl class="lx-card__forms" data-ui><div><dt>сочетание</dt><dd lang="de">ein Regenbogen über dem Rhein</dd></div></dl>
+            <div class="lx-ex"><p class="lx-ex__tr" lang="de"><a-say>Schau mal, über dem Rhein steht ein Regenbogen!</a-say></p><p class="lx-ex__ru">Смотри, над Рейном радуга!</p></div>
+            <div class="lx-ex"><p class="lx-ex__tr" lang="de"><a-say>Lew hat an einem Tag zwei Regenbogen gesehen.</a-say></p><p class="lx-ex__ru">Лев за один день увидел две радуги.</p></div>
+            <p class="lx-card__note">На юге и в Австрии услышишь и die Regenbögen.</p>
+          </div>
+          <div class="lx-card__acts" data-ui><button type="button" class="lx-card__flip" aria-expanded="false">Примеры</button><button type="button" class="lx-card__know" aria-pressed="false">Знаю</button></div>
+        </article>
+        <article class="lx-card" data-passive data-word="das Unwetter" data-g="0" tabindex="0">
+          <div class="lx-card__face">
+            <div class="lx-card__top"><span class="lx-ico"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M21 4H3" /> <path d="M18 8H6" /> <path d="M19 12H9" /> <path d="M16 16h-6" /> <path d="M11 20H9" /> </svg></span><div class="lx-card__w"><b class="lx-card__tr" lang="de"><i class="lx-art lx-art--das">das</i> Unwetter</b><span class="lx-card__ru">буря, сильная непогода</span></div><button type="button" class="lx-say" data-say="das Unwetter" aria-label="Послушать: das Unwetter" data-ui><span class="lx-say__ico"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M11 4.702a.705.705 0 0 0-1.203-.498L6.413 7.587A1.4 1.4 0 0 1 5.416 8H3a1 1 0 0 0-1 1v6a1 1 0 0 0 1 1h2.416a1.4 1.4 0 0 1 .997.413l3.383 3.384A.705.705 0 0 0 11 19.298z" /> <path d="M16 9a5 5 0 0 1 0 6" /> <path d="M19.364 18.364a9 9 0 0 0 0-12.728" /> </svg></span></button></div>
+            <p class="lx-card__sub" data-ui><span>мн. ч.</span> <b lang="de">die Unwetter</b></p>
+            <p class="lx-card__tags" data-ui><span class="lx-card__pos">сущ.</span><span class="lx-card__pos lx-card__pos--passive">только узнавать</span></p>
+          </div>
+          <div class="lx-card__back">
+            
+            <dl class="lx-card__forms" data-ui><div><dt>сочетание</dt><dd lang="de">eine Warnung vor Unwetter</dd></div></dl>
+            <div class="lx-ex"><p class="lx-ex__tr" lang="de"><a-say>Wegen des Unwetters fahren heute keine Züge nach Bonn.</a-say></p><p class="lx-ex__ru">Из-за бури поезда в Бонн сегодня не ходят.</p></div>
+            <div class="lx-ex"><p class="lx-ex__tr" lang="de"><a-say>Das Unwetter hat im Park drei alte Bäume umgeworfen.</a-say></p><p class="lx-ex__ru">Буря повалила в парке три старых дерева.</p></div>
+            <p class="lx-card__note">Un- обычно значит “не”, а здесь “очень плохой”: погода, которую и погодой не назовёшь.</p>
+          </div>
+          <div class="lx-card__acts" data-ui><button type="button" class="lx-card__flip" aria-expanded="false">Примеры</button><button type="button" class="lx-card__know" aria-pressed="false">Знаю</button></div>
+        </article>
+      </div>
+      <h3 class="lx-group" data-g="1"><span class="lx-group__ico"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M14 4v10.54a4 4 0 1 1-4 0V4a2 2 0 0 1 4 0Z" /> </svg></span><span>Прогноз</span></h3>
+      <div class="lx-cards" data-g="1">
+        <article class="lx-card" data-word="die Vorhersage" data-g="1" tabindex="0">
+          <div class="lx-card__face">
+            <div class="lx-card__top"><span class="lx-ico"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M8 2v3" /> <path d="M16 2v3" /> <rect x="3" y="3" width="18" height="18" rx="2" /> <path d="M3 9h18" /> <path d="M8 13h.01" /> <path d="M12 13h.01" /> <path d="M16 13h.01" /> <path d="M8 17h.01" /> <path d="M12 17h.01" /> <path d="M16 17h.01" /> </svg></span><div class="lx-card__w"><b class="lx-card__tr" lang="de"><i class="lx-art lx-art--die">die</i> Vorhersage</b><span class="lx-card__ru">прогноз</span></div><button type="button" class="lx-say" data-say="die Vorhersage" aria-label="Послушать: die Vorhersage" data-ui><span class="lx-say__ico"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M11 4.702a.705.705 0 0 0-1.203-.498L6.413 7.587A1.4 1.4 0 0 1 5.416 8H3a1 1 0 0 0-1 1v6a1 1 0 0 0 1 1h2.416a1.4 1.4 0 0 1 .997.413l3.383 3.384A.705.705 0 0 0 11 19.298z" /> <path d="M16 9a5 5 0 0 1 0 6" /> <path d="M19.364 18.364a9 9 0 0 0 0-12.728" /> </svg></span></button></div>
+            <p class="lx-card__sub" data-ui><span>мн. ч.</span> <b lang="de">die Vorhersagen</b></p>
+            <p class="lx-card__tags" data-ui><span class="lx-card__pos">сущ.</span></p>
+          </div>
+          <div class="lx-card__back">
+            
+            <dl class="lx-card__forms" data-ui><div><dt>сочетание</dt><dd lang="de">laut Vorhersage, die Vorhersage für morgen</dd></div></dl>
+            <div class="lx-ex"><p class="lx-ex__tr" lang="de"><a-say>Laut Vorhersage soll es am Wochenende regnen.</a-say></p><p class="lx-ex__ru">По прогнозу в выходные обещают дождь.</p></div>
+            <div class="lx-ex"><p class="lx-ex__tr" lang="de"><a-say>Die Vorhersage stimmt hier selten länger als drei Tage.</a-say></p><p class="lx-ex__ru">Прогноз тут редко верен больше чем на три дня.</p></div>
+            
+          </div>
+          <div class="lx-card__acts" data-ui><button type="button" class="lx-card__flip" aria-expanded="false">Примеры</button><button type="button" class="lx-card__know" aria-pressed="false">Знаю</button></div>
+        </article>
+        <article class="lx-card" data-word="die Hitze" data-g="1" tabindex="0">
+          <div class="lx-card__face">
+            <div class="lx-card__top"><span class="lx-ico"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M12 2v2" /> <path d="M12 8a4 4 0 0 0-1.645 7.647" /> <path d="M2 12h2" /> <path d="M20 14.54a4 4 0 1 1-4 0V4a2 2 0 0 1 4 0z" /> <path d="m4.93 4.93 1.41 1.41" /> <path d="m6.34 17.66-1.41 1.41" /> </svg></span><div class="lx-card__w"><b class="lx-card__tr" lang="de"><i class="lx-art lx-art--die">die</i> Hitze</b><span class="lx-card__ru">жара</span></div><button type="button" class="lx-say" data-say="die Hitze" aria-label="Послушать: die Hitze" data-ui><span class="lx-say__ico"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M11 4.702a.705.705 0 0 0-1.203-.498L6.413 7.587A1.4 1.4 0 0 1 5.416 8H3a1 1 0 0 0-1 1v6a1 1 0 0 0 1 1h2.416a1.4 1.4 0 0 1 .997.413l3.383 3.384A.705.705 0 0 0 11 19.298z" /> <path d="M16 9a5 5 0 0 1 0 6" /> <path d="M19.364 18.364a9 9 0 0 0 0-12.728" /> </svg></span></button></div>
+            <p class="lx-card__sub" data-ui><span>только ед. ч.</span></p>
+            <p class="lx-card__tags" data-ui><span class="lx-card__pos">сущ.</span></p>
+          </div>
+          <div class="lx-card__back">
+            
+            <dl class="lx-card__forms" data-ui><div><dt>сочетание</dt><dd lang="de">bei dieser Hitze</dd></div></dl>
+            <div class="lx-ex"><p class="lx-ex__tr" lang="de"><a-say>Bei dieser Hitze schließen wir die Werkstatt schon um drei.</a-say></p><p class="lx-ex__ru">В такую жару мы закрываем мастерскую уже в три.</p></div>
+            <div class="lx-ex"><p class="lx-ex__tr" lang="de"><a-say>Unter dem Dach war die Hitze kaum auszuhalten.</a-say></p><p class="lx-ex__ru">Под крышей жару было почти не вынести.</p></div>
+            
+          </div>
+          <div class="lx-card__acts" data-ui><button type="button" class="lx-card__flip" aria-expanded="false">Примеры</button><button type="button" class="lx-card__know" aria-pressed="false">Знаю</button></div>
+        </article>
+        <article class="lx-card" data-word="die Kälte" data-g="1" tabindex="0">
+          <div class="lx-card__face">
+            <div class="lx-card__top"><span class="lx-ico"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="m10 20-1.25-2.5L6 18" /> <path d="M10 4 8.75 6.5 6 6" /> <path d="M10.585 15H10" /> <path d="M2 12h6.5L10 9" /> <path d="M20 14.54a4 4 0 1 1-4 0V4a2 2 0 0 1 4 0z" /> <path d="m4 10 1.5 2L4 14" /> <path d="m7 21 3-6-1.5-3" /> <path d="m7 3 3 6h2" /> </svg></span><div class="lx-card__w"><b class="lx-card__tr" lang="de"><i class="lx-art lx-art--die">die</i> Kälte</b><span class="lx-card__ru">холод</span></div><button type="button" class="lx-say" data-say="die Kälte" aria-label="Послушать: die Kälte" data-ui><span class="lx-say__ico"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M11 4.702a.705.705 0 0 0-1.203-.498L6.413 7.587A1.4 1.4 0 0 1 5.416 8H3a1 1 0 0 0-1 1v6a1 1 0 0 0 1 1h2.416a1.4 1.4 0 0 1 .997.413l3.383 3.384A.705.705 0 0 0 11 19.298z" /> <path d="M16 9a5 5 0 0 1 0 6" /> <path d="M19.364 18.364a9 9 0 0 0 0-12.728" /> </svg></span></button></div>
+            <p class="lx-card__sub" data-ui><span>только ед. ч.</span></p>
+            <p class="lx-card__tags" data-ui><span class="lx-card__pos">сущ.</span></p>
+          </div>
+          <div class="lx-card__back">
+            
+            <dl class="lx-card__forms" data-ui><div><dt>сочетание</dt><dd lang="de">vor Kälte zittern</dd></div></dl>
+            <div class="lx-ex"><p class="lx-ex__tr" lang="de"><a-say>Luca zittert vor Kälte, aber eine Mütze will er nicht.</a-say></p><p class="lx-ex__ru">Лука дрожит от холода, но шапку надевать не хочет.</p></div>
+            <div class="lx-ex"><p class="lx-ex__tr" lang="de"><a-say>Beim Spielen merken Kinder die Kälte oft gar nicht.</a-say></p><p class="lx-ex__ru">Когда дети играют, холода они часто не замечают.</p></div>
+            
+          </div>
+          <div class="lx-card__acts" data-ui><button type="button" class="lx-card__flip" aria-expanded="false">Примеры</button><button type="button" class="lx-card__know" aria-pressed="false">Знаю</button></div>
+        </article>
+        <article class="lx-card" data-word="steigen" data-g="1" tabindex="0">
+          <div class="lx-card__face">
+            <div class="lx-card__top"><span class="lx-ico"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M16 7h6v6" /> <path d="m22 7-8.5 8.5-5-5L2 17" /> </svg></span><div class="lx-card__w"><b class="lx-card__tr" lang="de">steigen</b><span class="lx-card__ru">расти, подниматься</span></div><button type="button" class="lx-say" data-say="steigen" aria-label="Послушать: steigen" data-ui><span class="lx-say__ico"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M11 4.702a.705.705 0 0 0-1.203-.498L6.413 7.587A1.4 1.4 0 0 1 5.416 8H3a1 1 0 0 0-1 1v6a1 1 0 0 0 1 1h2.416a1.4 1.4 0 0 1 .997.413l3.383 3.384A.705.705 0 0 0 11 19.298z" /> <path d="M16 9a5 5 0 0 1 0 6" /> <path d="M19.364 18.364a9 9 0 0 0 0-12.728" /> </svg></span></button></div>
+            <p class="lx-card__sub" data-ui><b lang="de">er steigt, ist gestiegen</b></p>
+            <p class="lx-card__tags" data-ui><span class="lx-card__pos">глагол</span></p>
+          </div>
+          <div class="lx-card__back">
+            
+            <dl class="lx-card__forms" data-ui><div><dt>er, sie, es</dt><dd lang="de">steigt</dd></div><div><dt>Präteritum</dt><dd lang="de">stieg</dd></div><div><dt>Perfekt</dt><dd lang="de">ist gestiegen</dd></div><div><dt>управление</dt><dd lang="de">auf 25 Grad steigen, um fünf Grad steigen</dd></div></dl>
+            <div class="lx-ex"><p class="lx-ex__tr" lang="de"><a-say>Bis Mittag steigt die Temperatur auf 25 Grad.</a-say></p><p class="lx-ex__ru">К полудню температура поднимется до 25 градусов.</p></div>
+            <div class="lx-ex"><p class="lx-ex__tr" lang="de"><a-say>Über Nacht ist das Wasser im Rhein gestiegen.</a-say></p><p class="lx-ex__ru">За ночь вода в Рейне поднялась.</p></div>
+            <p class="lx-card__note">auf говорит, до какой отметки, um говорит, на сколько.</p>
+          </div>
+          <div class="lx-card__acts" data-ui><button type="button" class="lx-card__flip" aria-expanded="false">Примеры</button><button type="button" class="lx-card__know" aria-pressed="false">Знаю</button></div>
+        </article>
+        <article class="lx-card" data-word="sinken" data-g="1" tabindex="0">
+          <div class="lx-card__face">
+            <div class="lx-card__top"><span class="lx-ico"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M16 17h6v-6" /> <path d="m22 17-8.5-8.5-5 5L2 7" /> </svg></span><div class="lx-card__w"><b class="lx-card__tr" lang="de">sinken</b><span class="lx-card__ru">падать, опускаться</span></div><button type="button" class="lx-say" data-say="sinken" aria-label="Послушать: sinken" data-ui><span class="lx-say__ico"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M11 4.702a.705.705 0 0 0-1.203-.498L6.413 7.587A1.4 1.4 0 0 1 5.416 8H3a1 1 0 0 0-1 1v6a1 1 0 0 0 1 1h2.416a1.4 1.4 0 0 1 .997.413l3.383 3.384A.705.705 0 0 0 11 19.298z" /> <path d="M16 9a5 5 0 0 1 0 6" /> <path d="M19.364 18.364a9 9 0 0 0 0-12.728" /> </svg></span></button></div>
+            <p class="lx-card__sub" data-ui><b lang="de">er sinkt, ist gesunken</b></p>
+            <p class="lx-card__tags" data-ui><span class="lx-card__pos">глагол</span></p>
+          </div>
+          <div class="lx-card__back">
+            
+            <dl class="lx-card__forms" data-ui><div><dt>er, sie, es</dt><dd lang="de">sinkt</dd></div><div><dt>Präteritum</dt><dd lang="de">sank</dd></div><div><dt>Perfekt</dt><dd lang="de">ist gesunken</dd></div><div><dt>управление</dt><dd lang="de">auf zwei Grad sinken, um zehn Grad sinken</dd></div></dl>
+            <div class="lx-ex"><p class="lx-ex__tr" lang="de"><a-say>Nach dem Gewitter sank die Temperatur um zehn Grad.</a-say></p><p class="lx-ex__ru">После грозы температура упала на десять градусов.</p></div>
+            <div class="lx-ex"><p class="lx-ex__tr" lang="de"><a-say>Nachts sinken die Temperaturen unter den Gefrierpunkt.</a-say></p><p class="lx-ex__ru">Ночью температура опускается ниже нуля.</p></div>
+            
+          </div>
+          <div class="lx-card__acts" data-ui><button type="button" class="lx-card__flip" aria-expanded="false">Примеры</button><button type="button" class="lx-card__know" aria-pressed="false">Знаю</button></div>
+        </article>
+        <article class="lx-card" data-word="rechnen" data-g="1" tabindex="0">
+          <div class="lx-card__face">
+            <div class="lx-card__top"><span class="lx-ico"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M12 13v7a2 2 0 0 0 4 0" /> <path d="M12 2v2" /> <path d="M20.992 13a1 1 0 0 0 .97-1.274 10.284 10.284 0 0 0-19.923 0A1 1 0 0 0 3 13z" /> </svg></span><div class="lx-card__w"><b class="lx-card__tr" lang="de">rechnen</b><span class="lx-card__ru">ожидать, быть готовой к чему-то</span></div><button type="button" class="lx-say" data-say="rechnen" aria-label="Послушать: rechnen" data-ui><span class="lx-say__ico"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M11 4.702a.705.705 0 0 0-1.203-.498L6.413 7.587A1.4 1.4 0 0 1 5.416 8H3a1 1 0 0 0-1 1v6a1 1 0 0 0 1 1h2.416a1.4 1.4 0 0 1 .997.413l3.383 3.384A.705.705 0 0 0 11 19.298z" /> <path d="M16 9a5 5 0 0 1 0 6" /> <path d="M19.364 18.364a9 9 0 0 0 0-12.728" /> </svg></span></button></div>
+            <p class="lx-card__sub" data-ui><b lang="de">er rechnet, hat gerechnet</b></p>
+            <p class="lx-card__tags" data-ui><span class="lx-card__pos">глагол</span></p>
+          </div>
+          <div class="lx-card__back">
+            
+            <dl class="lx-card__forms" data-ui><div><dt>er, sie, es</dt><dd lang="de">rechnet</dd></div><div><dt>Präteritum</dt><dd lang="de">rechnete</dd></div><div><dt>Perfekt</dt><dd lang="de">hat gerechnet</dd></div><div><dt>управление</dt><dd lang="de">mit einem Gewitter (Dat.) rechnen</dd></div></dl>
+            <div class="lx-ex"><p class="lx-ex__tr" lang="de"><a-say>Am Abend muss man mit Gewittern rechnen.</a-say></p><p class="lx-ex__ru">Вечером стоит ждать гроз.</p></div>
+            <div class="lx-ex"><p class="lx-ex__tr" lang="de"><a-say>Mit Schnee im April habe ich nicht gerechnet.</a-say></p><p class="lx-ex__ru">Снега в апреле я не ждала.</p></div>
+            <p class="lx-card__note">Само по себе rechnen значит “считать”. С mit получается “учитывать, ждать”.</p>
+          </div>
+          <div class="lx-card__acts" data-ui><button type="button" class="lx-card__flip" aria-expanded="false">Примеры</button><button type="button" class="lx-card__know" aria-pressed="false">Знаю</button></div>
+        </article>
+        <article class="lx-card" data-passive data-word="aufziehen" data-g="1" tabindex="0">
+          <div class="lx-card__face">
+            <div class="lx-card__top"><span class="lx-ico"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M12.8 19.6A2 2 0 1 0 14 16H2" /> <path d="M17.5 8a2.5 2.5 0 1 1 2 4H2" /> <path d="M9.8 4.4A2 2 0 1 1 11 8H2" /> </svg></span><div class="lx-card__w"><b class="lx-card__tr" lang="de">aufziehen</b><span class="lx-card__ru">надвигаться (о тучах)</span></div><button type="button" class="lx-say" data-say="aufziehen" aria-label="Послушать: aufziehen" data-ui><span class="lx-say__ico"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M11 4.702a.705.705 0 0 0-1.203-.498L6.413 7.587A1.4 1.4 0 0 1 5.416 8H3a1 1 0 0 0-1 1v6a1 1 0 0 0 1 1h2.416a1.4 1.4 0 0 1 .997.413l3.383 3.384A.705.705 0 0 0 11 19.298z" /> <path d="M16 9a5 5 0 0 1 0 6" /> <path d="M19.364 18.364a9 9 0 0 0 0-12.728" /> </svg></span></button></div>
+            <p class="lx-card__sub" data-ui><b lang="de">er zieht auf, ist aufgezogen</b></p>
+            <p class="lx-card__tags" data-ui><span class="lx-card__pos">глагол</span><span class="lx-card__pos lx-card__pos--passive">только узнавать</span></p>
+          </div>
+          <div class="lx-card__back">
+            
+            <dl class="lx-card__forms" data-ui><div><dt>er, sie, es</dt><dd lang="de">zieht auf</dd></div><div><dt>Präteritum</dt><dd lang="de">zog auf</dd></div><div><dt>Perfekt</dt><dd lang="de">ist aufgezogen</dd></div><div><dt>управление</dt><dd lang="de">dunkle Wolken ziehen auf</dd></div></dl>
+            <div class="lx-ex"><p class="lx-ex__tr" lang="de"><a-say>Im Westen ziehen dunkle Wolken auf.</a-say></p><p class="lx-ex__ru">С запада надвигаются тёмные тучи.</p></div>
+            <div class="lx-ex"><p class="lx-ex__tr" lang="de"><a-say>Das Gewitter ist ganz plötzlich aufgezogen.</a-say></p><p class="lx-ex__ru">Гроза подошла совсем внезапно.</p></div>
+            
+          </div>
+          <div class="lx-card__acts" data-ui><button type="button" class="lx-card__flip" aria-expanded="false">Примеры</button><button type="button" class="lx-card__know" aria-pressed="false">Знаю</button></div>
+        </article>
+      </div>
+      <h3 class="lx-group" data-g="2"><span class="lx-group__ico"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M12 2v2" /> <path d="m4.93 4.93 1.41 1.41" /> <path d="M20 12h2" /> <path d="m19.07 4.93-1.41 1.41" /> <path d="M15.947 12.65a4 4 0 0 0-5.925-4.128" /> <path d="M13 22H7a5 5 0 1 1 4.9-6H13a3 3 0 0 1 0 6Z" /> </svg></span><span>Погода бывает такой</span></h3>
+      <div class="lx-cards" data-g="2">
+        <article class="lx-card" data-word="heiter" data-g="2" tabindex="0">
+          <div class="lx-card__face">
+            <div class="lx-card__top"><span class="lx-ico"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <circle cx="12" cy="12" r="4" /> <path d="M12 2v2" /> <path d="M12 20v2" /> <path d="m4.93 4.93 1.41 1.41" /> <path d="m17.66 17.66 1.41 1.41" /> <path d="M2 12h2" /> <path d="M20 12h2" /> <path d="m6.34 17.66-1.41 1.41" /> <path d="m19.07 4.93-1.41 1.41" /> </svg></span><div class="lx-card__w"><b class="lx-card__tr" lang="de">heiter</b><span class="lx-card__ru">ясный (о небе)</span></div><button type="button" class="lx-say" data-say="heiter" aria-label="Послушать: heiter" data-ui><span class="lx-say__ico"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M11 4.702a.705.705 0 0 0-1.203-.498L6.413 7.587A1.4 1.4 0 0 1 5.416 8H3a1 1 0 0 0-1 1v6a1 1 0 0 0 1 1h2.416a1.4 1.4 0 0 1 .997.413l3.383 3.384A.705.705 0 0 0 11 19.298z" /> <path d="M16 9a5 5 0 0 1 0 6" /> <path d="M19.364 18.364a9 9 0 0 0 0-12.728" /> </svg></span></button></div>
+            
+            <p class="lx-card__tags" data-ui><span class="lx-card__pos">прил.</span></p>
+          </div>
+          <div class="lx-card__back">
+            
+            <dl class="lx-card__forms" data-ui><div><dt>сочетание</dt><dd lang="de">heiter bis wolkig</dd></div></dl>
+            <div class="lx-ex"><p class="lx-ex__tr" lang="de"><a-say>Morgen wird es heiter bis wolkig.</a-say></p><p class="lx-ex__ru">Завтра будет ясно, местами облачно.</p></div>
+            <div class="lx-ex"><p class="lx-ex__tr" lang="de"><a-say>Nach drei grauen Wochen ist der Himmel endlich heiter.</a-say></p><p class="lx-ex__ru">После трёх серых недель небо наконец ясное.</p></div>
+            <p class="lx-card__note">О человеке или фильме heiter значит “весёлый”.</p>
+          </div>
+          <div class="lx-card__acts" data-ui><button type="button" class="lx-card__flip" aria-expanded="false">Примеры</button><button type="button" class="lx-card__know" aria-pressed="false">Знаю</button></div>
+        </article>
+        <article class="lx-card" data-word="wechselhaft" data-g="2" tabindex="0">
+          <div class="lx-card__face">
+            <div class="lx-card__top"><span class="lx-ico"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M12 2v2" /> <path d="m4.93 4.93 1.41 1.41" /> <path d="M20 12h2" /> <path d="m19.07 4.93-1.41 1.41" /> <path d="M15.947 12.65a4 4 0 0 0-5.925-4.128" /> <path d="M3 20a5 5 0 1 1 8.9-4H13a3 3 0 0 1 2 5.24" /> <path d="M11 20v2" /> <path d="M7 19v2" /> </svg></span><div class="lx-card__w"><b class="lx-card__tr" lang="de">wechselhaft</b><span class="lx-card__ru">переменчивый</span></div><button type="button" class="lx-say" data-say="wechselhaft" aria-label="Послушать: wechselhaft" data-ui><span class="lx-say__ico"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M11 4.702a.705.705 0 0 0-1.203-.498L6.413 7.587A1.4 1.4 0 0 1 5.416 8H3a1 1 0 0 0-1 1v6a1 1 0 0 0 1 1h2.416a1.4 1.4 0 0 1 .997.413l3.383 3.384A.705.705 0 0 0 11 19.298z" /> <path d="M16 9a5 5 0 0 1 0 6" /> <path d="M19.364 18.364a9 9 0 0 0 0-12.728" /> </svg></span></button></div>
+            
+            <p class="lx-card__tags" data-ui><span class="lx-card__pos">прил.</span></p>
+          </div>
+          <div class="lx-card__back">
+            
+            <dl class="lx-card__forms" data-ui><div><dt>сочетание</dt><dd lang="de">wechselhaftes Wetter</dd></div></dl>
+            <div class="lx-ex"><p class="lx-ex__tr" lang="de"><a-say>Es bleibt wechselhaft, nimm Sonnenbrille und Schirm mit.</a-say></p><p class="lx-ex__ru">Погода останется переменчивой, бери и тёмные очки, и зонт.</p></div>
+            <div class="lx-ex"><p class="lx-ex__tr" lang="de"><a-say>Typisch April: wechselhaft und windig.</a-say></p><p class="lx-ex__ru">Типичный апрель: то солнце, то дождь, и ветер.</p></div>
+            
+          </div>
+          <div class="lx-card__acts" data-ui><button type="button" class="lx-card__flip" aria-expanded="false">Примеры</button><button type="button" class="lx-card__know" aria-pressed="false">Знаю</button></div>
+        </article>
+        <article class="lx-card" data-word="schwül" data-g="2" tabindex="0">
+          <div class="lx-card__face">
+            <div class="lx-card__top"><span class="lx-ico"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M7 16.3c2.2 0 4-1.83 4-4.05 0-1.16-.57-2.26-1.71-3.19S7.29 6.75 7 5.3c-.29 1.45-1.14 2.84-2.29 3.76S3 11.1 3 12.25c0 2.22 1.8 4.05 4 4.05z" /> <path d="M12.56 6.6A10.97 10.97 0 0 0 14 3.02c.5 2.5 2 4.9 4 6.5s3 3.5 3 5.5a6.98 6.98 0 0 1-11.91 4.97" /> </svg></span><div class="lx-card__w"><b class="lx-card__tr" lang="de">schwül</b><span class="lx-card__ru">душный, влажный</span></div><button type="button" class="lx-say" data-say="schwül" aria-label="Послушать: schwül" data-ui><span class="lx-say__ico"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M11 4.702a.705.705 0 0 0-1.203-.498L6.413 7.587A1.4 1.4 0 0 1 5.416 8H3a1 1 0 0 0-1 1v6a1 1 0 0 0 1 1h2.416a1.4 1.4 0 0 1 .997.413l3.383 3.384A.705.705 0 0 0 11 19.298z" /> <path d="M16 9a5 5 0 0 1 0 6" /> <path d="M19.364 18.364a9 9 0 0 0 0-12.728" /> </svg></span></button></div>
+            <p class="lx-card__sub" data-ui><b lang="de">schwüler, am schwülsten</b></p>
+            <p class="lx-card__tags" data-ui><span class="lx-card__pos">прил.</span></p>
+          </div>
+          <div class="lx-card__back">
+            
+            <dl class="lx-card__forms" data-ui><div><dt>сравнение</dt><dd lang="de">schwüler</dd></div><div><dt>превосх.</dt><dd lang="de">am schwülsten</dd></div><div><dt>сочетание</dt><dd lang="de">schwüle Luft, ein schwüler Abend</dd></div></dl>
+            <div class="lx-ex"><p class="lx-ex__tr" lang="de"><a-say>Es ist so schwül, dass mir das Hemd am Rücken klebt.</a-say></p><p class="lx-ex__ru">Так душно, что рубашка липнет к спине.</p></div>
+            <div class="lx-ex"><p class="lx-ex__tr" lang="de"><a-say>Vor dem Gewitter war die Luft furchtbar schwül.</a-say></p><p class="lx-ex__ru">Перед грозой воздух был страшно душный.</p></div>
+            <p class="lx-card__note">Тяни ü. Без точек получится schwul, а это значит “гей”.</p>
+          </div>
+          <div class="lx-card__acts" data-ui><button type="button" class="lx-card__flip" aria-expanded="false">Примеры</button><button type="button" class="lx-card__know" aria-pressed="false">Знаю</button></div>
+        </article>
+        <article class="lx-card" data-word="trocken" data-g="2" tabindex="0">
+          <div class="lx-card__face">
+            <div class="lx-card__top"><span class="lx-ico"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <circle cx="12" cy="12" r="4" /> <path d="M12 4h.01" /> <path d="M20 12h.01" /> <path d="M12 20h.01" /> <path d="M4 12h.01" /> <path d="M17.657 6.343h.01" /> <path d="M17.657 17.657h.01" /> <path d="M6.343 17.657h.01" /> <path d="M6.343 6.343h.01" /> </svg></span><div class="lx-card__w"><b class="lx-card__tr" lang="de">trocken</b><span class="lx-card__ru">сухой</span></div><button type="button" class="lx-say" data-say="trocken" aria-label="Послушать: trocken" data-ui><span class="lx-say__ico"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M11 4.702a.705.705 0 0 0-1.203-.498L6.413 7.587A1.4 1.4 0 0 1 5.416 8H3a1 1 0 0 0-1 1v6a1 1 0 0 0 1 1h2.416a1.4 1.4 0 0 1 .997.413l3.383 3.384A.705.705 0 0 0 11 19.298z" /> <path d="M16 9a5 5 0 0 1 0 6" /> <path d="M19.364 18.364a9 9 0 0 0 0-12.728" /> </svg></span></button></div>
+            <p class="lx-card__sub" data-ui><b lang="de">trockener, am trockensten</b></p>
+            <p class="lx-card__tags" data-ui><span class="lx-card__pos">прил.</span></p>
+          </div>
+          <div class="lx-card__back">
+            
+            <dl class="lx-card__forms" data-ui><div><dt>сравнение</dt><dd lang="de">trockener</dd></div><div><dt>превосх.</dt><dd lang="de">am trockensten</dd></div><div><dt>сочетание</dt><dd lang="de">trockene Luft, trocken bleiben</dd></div></dl>
+            <div class="lx-ex"><p class="lx-ex__tr" lang="de"><a-say>Bis zum Wochenende bleibt es trocken.</a-say></p><p class="lx-ex__ru">До выходных дождя не будет.</p></div>
+            <div class="lx-ex"><p class="lx-ex__tr" lang="de"><a-say>Unter der Brücke sind wir trocken geblieben.</a-say></p><p class="lx-ex__ru">Под мостом мы не промокли.</p></div>
+            
+          </div>
+          <div class="lx-card__acts" data-ui><button type="button" class="lx-card__flip" aria-expanded="false">Примеры</button><button type="button" class="lx-card__know" aria-pressed="false">Знаю</button></div>
+        </article>
+        <article class="lx-card" data-passive data-word="mild" data-g="2" tabindex="0">
+          <div class="lx-card__face">
+            <div class="lx-card__top"><span class="lx-ico"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M17.5 12a1 1 0 1 1 0 9H9.006a7 7 0 1 1 6.702-9z" /> <path d="M21.832 9A3 3 0 0 0 19 7h-2.207a5.5 5.5 0 0 0-10.72.61" /> </svg></span><div class="lx-card__w"><b class="lx-card__tr" lang="de">mild</b><span class="lx-card__ru">мягкий (о климате)</span></div><button type="button" class="lx-say" data-say="mild" aria-label="Послушать: mild" data-ui><span class="lx-say__ico"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M11 4.702a.705.705 0 0 0-1.203-.498L6.413 7.587A1.4 1.4 0 0 1 5.416 8H3a1 1 0 0 0-1 1v6a1 1 0 0 0 1 1h2.416a1.4 1.4 0 0 1 .997.413l3.383 3.384A.705.705 0 0 0 11 19.298z" /> <path d="M16 9a5 5 0 0 1 0 6" /> <path d="M19.364 18.364a9 9 0 0 0 0-12.728" /> </svg></span></button></div>
+            <p class="lx-card__sub" data-ui><b lang="de">milder, am mildesten</b></p>
+            <p class="lx-card__tags" data-ui><span class="lx-card__pos">прил.</span><span class="lx-card__pos lx-card__pos--passive">только узнавать</span></p>
+          </div>
+          <div class="lx-card__back">
+            
+            <dl class="lx-card__forms" data-ui><div><dt>сравнение</dt><dd lang="de">milder</dd></div><div><dt>превосх.</dt><dd lang="de">am mildesten</dd></div><div><dt>сочетание</dt><dd lang="de">ein milder Winter</dd></div></dl>
+            <div class="lx-ex"><p class="lx-ex__tr" lang="de"><a-say>Der Winter war so mild, dass schon im Januar Blumen blühten.</a-say></p><p class="lx-ex__ru">Зима была такой мягкой, что цветы цвели уже в январе.</p></div>
+            <div class="lx-ex"><p class="lx-ex__tr" lang="de"><a-say>Am Rhein ist das Klima milder als in den Bergen.</a-say></p><p class="lx-ex__ru">На Рейне климат мягче, чем в горах.</p></div>
+            
+          </div>
+          <div class="lx-card__acts" data-ui><button type="button" class="lx-card__flip" aria-expanded="false">Примеры</button><button type="button" class="lx-card__know" aria-pressed="false">Знаю</button></div>
+        </article>
+      </div>
+      <h3 class="lx-group" data-g="3"><span class="lx-group__ico"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M11 20a10 10 0 0010-10 25.9 25.9 0 00-1.04-7.281 1 1 0 00-1.755-.325C15.833 5.5 13 5.5 9.8 6.1A7 7 0 0011 20" /> <path d="M2 21a5 5 0 012.911-4.544C7.613 15.212 8.351 15.24 11 13" /> </svg></span><span>Четыре времени года</span></h3>
+      <div class="lx-cards" data-g="3">
+        <article class="lx-card" data-word="die Jahreszeit" data-g="3" tabindex="0">
+          <div class="lx-card__face">
+            <div class="lx-card__top"><span class="lx-ico"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M8 2v3" /> <path d="M16 2v3" /> <rect x="3" y="3" width="18" height="18" rx="2" /> <path d="M3 9h18" /> </svg></span><div class="lx-card__w"><b class="lx-card__tr" lang="de"><i class="lx-art lx-art--die">die</i> Jahreszeit</b><span class="lx-card__ru">время года</span></div><button type="button" class="lx-say" data-say="die Jahreszeit" aria-label="Послушать: die Jahreszeit" data-ui><span class="lx-say__ico"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M11 4.702a.705.705 0 0 0-1.203-.498L6.413 7.587A1.4 1.4 0 0 1 5.416 8H3a1 1 0 0 0-1 1v6a1 1 0 0 0 1 1h2.416a1.4 1.4 0 0 1 .997.413l3.383 3.384A.705.705 0 0 0 11 19.298z" /> <path d="M16 9a5 5 0 0 1 0 6" /> <path d="M19.364 18.364a9 9 0 0 0 0-12.728" /> </svg></span></button></div>
+            <p class="lx-card__sub" data-ui><span>мн. ч.</span> <b lang="de">die Jahreszeiten</b></p>
+            <p class="lx-card__tags" data-ui><span class="lx-card__pos">сущ.</span></p>
+          </div>
+          <div class="lx-card__back">
+            
+            <dl class="lx-card__forms" data-ui><div><dt>сочетание</dt><dd lang="de">zu jeder Jahreszeit</dd></div></dl>
+            <div class="lx-ex"><p class="lx-ex__tr" lang="de"><a-say>Oma Hilde badet zu jeder Jahreszeit im See.</a-say></p><p class="lx-ex__ru">Бабушка Хильда купается в озере в любое время года.</p></div>
+            <div class="lx-ex"><p class="lx-ex__tr" lang="de"><a-say>Meine liebste Jahreszeit ist der Herbst.</a-say></p><p class="lx-ex__ru">Моё любимое время года осень.</p></div>
+            
+          </div>
+          <div class="lx-card__acts" data-ui><button type="button" class="lx-card__flip" aria-expanded="false">Примеры</button><button type="button" class="lx-card__know" aria-pressed="false">Знаю</button></div>
+        </article>
+        <article class="lx-card" data-word="blühen" data-g="3" tabindex="0">
+          <div class="lx-card__face">
+            <div class="lx-card__top"><span class="lx-ico"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M12 5a3 3 0 1 1 3 3m-3-3a3 3 0 1 0-3 3m3-3v1M9 8a3 3 0 1 0 3 3M9 8h1m5 0a3 3 0 1 1-3 3m3-3h-1m-2 3v-1" /> <circle cx="12" cy="8" r="2" /> <path d="M12 10v12" /> <path d="M12 22c4.2 0 7-1.667 7-5-4.2 0-7 1.667-7 5Z" /> <path d="M12 22c-4.2 0-7-1.667-7-5 4.2 0 7 1.667 7 5Z" /> </svg></span><div class="lx-card__w"><b class="lx-card__tr" lang="de">blühen</b><span class="lx-card__ru">цвести</span></div><button type="button" class="lx-say" data-say="blühen" aria-label="Послушать: blühen" data-ui><span class="lx-say__ico"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M11 4.702a.705.705 0 0 0-1.203-.498L6.413 7.587A1.4 1.4 0 0 1 5.416 8H3a1 1 0 0 0-1 1v6a1 1 0 0 0 1 1h2.416a1.4 1.4 0 0 1 .997.413l3.383 3.384A.705.705 0 0 0 11 19.298z" /> <path d="M16 9a5 5 0 0 1 0 6" /> <path d="M19.364 18.364a9 9 0 0 0 0-12.728" /> </svg></span></button></div>
+            <p class="lx-card__sub" data-ui><b lang="de">er blüht, hat geblüht</b></p>
+            <p class="lx-card__tags" data-ui><span class="lx-card__pos">глагол</span></p>
+          </div>
+          <div class="lx-card__back">
+            
+            <dl class="lx-card__forms" data-ui><div><dt>er, sie, es</dt><dd lang="de">blüht</dd></div><div><dt>Präteritum</dt><dd lang="de">blühte</dd></div><div><dt>Perfekt</dt><dd lang="de">hat geblüht</dd></div><div><dt>управление</dt><dd lang="de">im April blühen</dd></div></dl>
+            <div class="lx-ex"><p class="lx-ex__tr" lang="de"><a-say>Im April blühen in der Bonner Altstadt die Kirschbäume.</a-say></p><p class="lx-ex__ru">В апреле в старом городе Бонна цветут вишни.</p></div>
+            <div class="lx-ex"><p class="lx-ex__tr" lang="de"><a-say>Oma Hildes Balkon hat den ganzen Sommer geblüht.</a-say></p><p class="lx-ex__ru">Балкон бабушки Хильды цвёл всё лето.</p></div>
+            
+          </div>
+          <div class="lx-card__acts" data-ui><button type="button" class="lx-card__flip" aria-expanded="false">Примеры</button><button type="button" class="lx-card__know" aria-pressed="false">Знаю</button></div>
+        </article>
+        <article class="lx-card" data-passive data-word="das Laub" data-g="3" tabindex="0">
+          <div class="lx-card__face">
+            <div class="lx-card__top"><span class="lx-ico"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M11 20a10 10 0 0010-10 25.9 25.9 0 00-1.04-7.281 1 1 0 00-1.755-.325C15.833 5.5 13 5.5 9.8 6.1A7 7 0 0011 20" /> <path d="M2 21a5 5 0 012.911-4.544C7.613 15.212 8.351 15.24 11 13" /> </svg></span><div class="lx-card__w"><b class="lx-card__tr" lang="de"><i class="lx-art lx-art--das">das</i> Laub</b><span class="lx-card__ru">листва</span></div><button type="button" class="lx-say" data-say="das Laub" aria-label="Послушать: das Laub" data-ui><span class="lx-say__ico"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M11 4.702a.705.705 0 0 0-1.203-.498L6.413 7.587A1.4 1.4 0 0 1 5.416 8H3a1 1 0 0 0-1 1v6a1 1 0 0 0 1 1h2.416a1.4 1.4 0 0 1 .997.413l3.383 3.384A.705.705 0 0 0 11 19.298z" /> <path d="M16 9a5 5 0 0 1 0 6" /> <path d="M19.364 18.364a9 9 0 0 0 0-12.728" /> </svg></span></button></div>
+            <p class="lx-card__sub" data-ui><span>только ед. ч.</span></p>
+            <p class="lx-card__tags" data-ui><span class="lx-card__pos">сущ.</span><span class="lx-card__pos lx-card__pos--passive">только узнавать</span></p>
+          </div>
+          <div class="lx-card__back">
+            
+            <dl class="lx-card__forms" data-ui><div><dt>сочетание</dt><dd lang="de">buntes Laub, nasses Laub</dd></div></dl>
+            <div class="lx-ex"><p class="lx-ex__tr" lang="de"><a-say>Auf nassem Laub rutscht man mit dem Rad sofort weg.</a-say></p><p class="lx-ex__ru">На мокрой листве велосипед сразу заносит.</p></div>
+            <div class="lx-ex"><p class="lx-ex__tr" lang="de"><a-say>Im Herbst fegt der ganze Hof zusammen das Laub.</a-say></p><p class="lx-ex__ru">Осенью весь двор вместе метёт листья.</p></div>
+            <p class="lx-card__note">Один лист это das Blatt, die Blätter. Laub это вся листва сразу.</p>
+          </div>
+          <div class="lx-card__acts" data-ui><button type="button" class="lx-card__flip" aria-expanded="false">Примеры</button><button type="button" class="lx-card__know" aria-pressed="false">Знаю</button></div>
+        </article>
+        <article class="lx-card" data-word="der Frost" data-g="3" tabindex="0">
+          <div class="lx-card__face">
+            <div class="lx-card__top"><span class="lx-ico"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="m10 20-1.25-2.5L6 18" /> <path d="M10 4 8.75 6.5 6 6" /> <path d="m14 20 1.25-2.5L18 18" /> <path d="m14 4 1.25 2.5L18 6" /> <path d="m17 21-3-6h-4" /> <path d="m17 3-3 6 1.5 3" /> <path d="M2 12h6.5L10 9" /> <path d="m20 10-1.5 2 1.5 2" /> <path d="M22 12h-6.5L14 15" /> <path d="m4 10 1.5 2L4 14" /> <path d="m7 21 3-6-1.5-3" /> <path d="m7 3 3 6h4" /> </svg></span><div class="lx-card__w"><b class="lx-card__tr" lang="de"><i class="lx-art lx-art--der">der</i> Frost</b><span class="lx-card__ru">мороз</span></div><button type="button" class="lx-say" data-say="der Frost" aria-label="Послушать: der Frost" data-ui><span class="lx-say__ico"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M11 4.702a.705.705 0 0 0-1.203-.498L6.413 7.587A1.4 1.4 0 0 1 5.416 8H3a1 1 0 0 0-1 1v6a1 1 0 0 0 1 1h2.416a1.4 1.4 0 0 1 .997.413l3.383 3.384A.705.705 0 0 0 11 19.298z" /> <path d="M16 9a5 5 0 0 1 0 6" /> <path d="M19.364 18.364a9 9 0 0 0 0-12.728" /> </svg></span></button></div>
+            <p class="lx-card__sub" data-ui><span>мн. ч.</span> <b lang="de">die Fröste</b></p>
+            <p class="lx-card__tags" data-ui><span class="lx-card__pos">сущ.</span></p>
+          </div>
+          <div class="lx-card__back">
+            
+            <dl class="lx-card__forms" data-ui><div><dt>сочетание</dt><dd lang="de">leichter Frost, bei Frost</dd></div></dl>
+            <div class="lx-ex"><p class="lx-ex__tr" lang="de"><a-say>In der Nacht gab es den ersten Frost.</a-say></p><p class="lx-ex__ru">Ночью был первый мороз.</p></div>
+            <div class="lx-ex"><p class="lx-ex__tr" lang="de"><a-say>Bei Frost springt Ferhats Lieferwagen nicht an.</a-say></p><p class="lx-ex__ru">В мороз фургон Ферхата не заводится.</p></div>
+            
+          </div>
+          <div class="lx-card__acts" data-ui><button type="button" class="lx-card__flip" aria-expanded="false">Примеры</button><button type="button" class="lx-card__know" aria-pressed="false">Знаю</button></div>
+        </article>
+        <article class="lx-card" data-passive data-word="das Glatteis" data-g="3" tabindex="0">
+          <div class="lx-card__face">
+            <div class="lx-card__top"><span class="lx-ico"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3" /> <path d="M12 9v4" /> <path d="M12 17h.01" /> </svg></span><div class="lx-card__w"><b class="lx-card__tr" lang="de"><i class="lx-art lx-art--das">das</i> Glatteis</b><span class="lx-card__ru">гололёд</span></div><button type="button" class="lx-say" data-say="das Glatteis" aria-label="Послушать: das Glatteis" data-ui><span class="lx-say__ico"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M11 4.702a.705.705 0 0 0-1.203-.498L6.413 7.587A1.4 1.4 0 0 1 5.416 8H3a1 1 0 0 0-1 1v6a1 1 0 0 0 1 1h2.416a1.4 1.4 0 0 1 .997.413l3.383 3.384A.705.705 0 0 0 11 19.298z" /> <path d="M16 9a5 5 0 0 1 0 6" /> <path d="M19.364 18.364a9 9 0 0 0 0-12.728" /> </svg></span></button></div>
+            <p class="lx-card__sub" data-ui><span>только ед. ч.</span></p>
+            <p class="lx-card__tags" data-ui><span class="lx-card__pos">сущ.</span><span class="lx-card__pos lx-card__pos--passive">только узнавать</span></p>
+          </div>
+          <div class="lx-card__back">
+            
+            <dl class="lx-card__forms" data-ui><div><dt>сочетание</dt><dd lang="de">auf dem Glatteis ausrutschen</dd></div></dl>
+            <div class="lx-ex"><p class="lx-ex__tr" lang="de"><a-say>Vorsicht, draußen ist Glatteis!</a-say></p><p class="lx-ex__ru">Осторожно, на улице гололёд!</p></div>
+            <div class="lx-ex"><p class="lx-ex__tr" lang="de"><a-say>Katrin ist auf dem Glatteis ausgerutscht.</a-say></p><p class="lx-ex__ru">Катрин поскользнулась на гололёде.</p></div>
+            <p class="lx-card__note">Идиома: jemanden aufs Glatteis führen, то есть нарочно запутать и поймать на ошибке.</p>
+          </div>
+          <div class="lx-card__acts" data-ui><button type="button" class="lx-card__flip" aria-expanded="false">Примеры</button><button type="button" class="lx-card__know" aria-pressed="false">Знаю</button></div>
+        </article>
+        <article class="lx-card" data-word="frieren" data-g="3" tabindex="0">
+          <div class="lx-card__face">
+            <div class="lx-card__top"><span class="lx-ico"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M18 11V6a2 2 0 0 0-2-2a2 2 0 0 0-2 2" /> <path d="M14 10V4a2 2 0 0 0-2-2a2 2 0 0 0-2 2v2" /> <path d="M10 10.5V6a2 2 0 0 0-2-2a2 2 0 0 0-2 2v8" /> <path d="M18 8a2 2 0 1 1 4 0v6a8 8 0 0 1-8 8h-2c-2.8 0-4.5-.86-5.99-2.34l-3.6-3.6a2 2 0 0 1 2.83-2.82L7 15" /> </svg></span><div class="lx-card__w"><b class="lx-card__tr" lang="de">frieren</b><span class="lx-card__ru">мёрзнуть</span></div><button type="button" class="lx-say" data-say="frieren" aria-label="Послушать: frieren" data-ui><span class="lx-say__ico"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M11 4.702a.705.705 0 0 0-1.203-.498L6.413 7.587A1.4 1.4 0 0 1 5.416 8H3a1 1 0 0 0-1 1v6a1 1 0 0 0 1 1h2.416a1.4 1.4 0 0 1 .997.413l3.383 3.384A.705.705 0 0 0 11 19.298z" /> <path d="M16 9a5 5 0 0 1 0 6" /> <path d="M19.364 18.364a9 9 0 0 0 0-12.728" /> </svg></span></button></div>
+            <p class="lx-card__sub" data-ui><b lang="de">er friert, hat gefroren</b></p>
+            <p class="lx-card__tags" data-ui><span class="lx-card__pos">глагол</span></p>
+          </div>
+          <div class="lx-card__back">
+            
+            <dl class="lx-card__forms" data-ui><div><dt>er, sie, es</dt><dd lang="de">friert</dd></div><div><dt>Präteritum</dt><dd lang="de">fror</dd></div><div><dt>Perfekt</dt><dd lang="de">hat gefroren</dd></div><div><dt>управление</dt><dd lang="de">an den Händen (Dat.) frieren</dd></div></dl>
+            <div class="lx-ex"><p class="lx-ex__tr" lang="de"><a-say>Ohne Handschuhe frierst du an den Händen.</a-say></p><p class="lx-ex__ru">Без перчаток у тебя мёрзнут руки.</p></div>
+            <div class="lx-ex"><p class="lx-ex__tr" lang="de"><a-say>Auf der Brücke habe ich furchtbar gefroren.</a-say></p><p class="lx-ex__ru">На мосту я страшно замёрзла.</p></div>
+            <p class="lx-card__note">Человек мёрзнет с haben: ich habe gefroren. Озеро замерзает с sein: der See ist zugefroren.</p>
+          </div>
+          <div class="lx-card__acts" data-ui><button type="button" class="lx-card__flip" aria-expanded="false">Примеры</button><button type="button" class="lx-card__know" aria-pressed="false">Знаю</button></div>
+        </article>
+        <article class="lx-card" data-passive data-word="schmelzen" data-g="3" tabindex="0">
+          <div class="lx-card__face">
+            <div class="lx-card__top"><span class="lx-ico"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M12 22a7 7 0 0 0 7-7c0-2-1-3.9-3-5.5s-3.5-4-4-6.5c-.5 2.5-2 4.9-4 6.5C6 11.1 5 13 5 15a7 7 0 0 0 7 7z" /> </svg></span><div class="lx-card__w"><b class="lx-card__tr" lang="de">schmelzen</b><span class="lx-card__ru">таять</span></div><button type="button" class="lx-say" data-say="schmelzen" aria-label="Послушать: schmelzen" data-ui><span class="lx-say__ico"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M11 4.702a.705.705 0 0 0-1.203-.498L6.413 7.587A1.4 1.4 0 0 1 5.416 8H3a1 1 0 0 0-1 1v6a1 1 0 0 0 1 1h2.416a1.4 1.4 0 0 1 .997.413l3.383 3.384A.705.705 0 0 0 11 19.298z" /> <path d="M16 9a5 5 0 0 1 0 6" /> <path d="M19.364 18.364a9 9 0 0 0 0-12.728" /> </svg></span></button></div>
+            <p class="lx-card__sub" data-ui><b lang="de">er schmilzt, ist geschmolzen</b></p>
+            <p class="lx-card__tags" data-ui><span class="lx-card__pos">глагол</span><span class="lx-card__pos lx-card__pos--passive">только узнавать</span></p>
+          </div>
+          <div class="lx-card__back">
+            
+            <dl class="lx-card__forms" data-ui><div><dt>er, sie, es</dt><dd lang="de">schmilzt</dd></div><div><dt>Präteritum</dt><dd lang="de">schmolz</dd></div><div><dt>Perfekt</dt><dd lang="de">ist geschmolzen</dd></div><div><dt>управление</dt><dd lang="de">in der Sonne schmelzen</dd></div></dl>
+            <div class="lx-ex"><p class="lx-ex__tr" lang="de"><a-say>Der Schnee in Köln schmilzt meistens schon am Vormittag.</a-say></p><p class="lx-ex__ru">Снег в Кёльне чаще всего тает ещё до обеда.</p></div>
+            <div class="lx-ex"><p class="lx-ex__tr" lang="de"><a-say>Unser Schneemann ist in einer Stunde geschmolzen.</a-say></p><p class="lx-ex__ru">Наш снеговик растаял за час.</p></div>
+            
+          </div>
+          <div class="lx-card__acts" data-ui><button type="button" class="lx-card__flip" aria-expanded="false">Примеры</button><button type="button" class="lx-card__know" aria-pressed="false">Знаю</button></div>
+        </article>
+      </div>
+      <h3 class="lx-group" data-g="4"><span class="lx-group__ico"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M2.992 16.342a2 2 0 0 1 .094 1.167l-1.065 3.29a1 1 0 0 0 1.236 1.168l3.413-.998a2 2 0 0 1 1.099.092 10 10 0 1 0-4.777-4.719" /> <path d="M8 12h.01" /> <path d="M12 12h.01" /> <path d="M16 12h.01" /> </svg></span><span>Готовые фразы</span></h3>
+      <div class="lx-cards" data-g="4">
+        <article class="lx-card" data-word="Es regnet in Strömen" data-g="4" tabindex="0">
+          <div class="lx-card__face">
+            <div class="lx-card__top"><span class="lx-ico"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M4 14.899A7 7 0 1 1 15.71 8h1.79a4.5 4.5 0 0 1 2.5 8.242" /> <path d="m9.2 22 3-7" /> <path d="m9 13-3 7" /> <path d="m17 13-3 7" /> </svg></span><div class="lx-card__w"><b class="lx-card__tr" lang="de">Es regnet in Strömen</b><span class="lx-card__ru">льёт как из ведра</span></div><button type="button" class="lx-say" data-say="Es regnet in Strömen" aria-label="Послушать: Es regnet in Strömen" data-ui><span class="lx-say__ico"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M11 4.702a.705.705 0 0 0-1.203-.498L6.413 7.587A1.4 1.4 0 0 1 5.416 8H3a1 1 0 0 0-1 1v6a1 1 0 0 0 1 1h2.416a1.4 1.4 0 0 1 .997.413l3.383 3.384A.705.705 0 0 0 11 19.298z" /> <path d="M16 9a5 5 0 0 1 0 6" /> <path d="M19.364 18.364a9 9 0 0 0 0-12.728" /> </svg></span></button></div>
+            
+            <p class="lx-card__tags" data-ui><span class="lx-card__pos">фраза</span></p>
+          </div>
+          <div class="lx-card__back">
+            
+            
+            <div class="lx-ex"><p class="lx-ex__tr" lang="de"><a-say>Nimm lieber den Bus, es regnet in Strömen!</a-say></p><p class="lx-ex__ru">Езжай лучше на автобусе, льёт как из ведра!</p></div>
+            <div class="lx-ex"><p class="lx-ex__tr" lang="de"><a-say>Den ganzen Sonntag hat es in Strömen geregnet.</a-say></p><p class="lx-ex__ru">Всё воскресенье лило как из ведра.</p></div>
+            
+          </div>
+          <div class="lx-card__acts" data-ui><button type="button" class="lx-card__flip" aria-expanded="false">Примеры</button><button type="button" class="lx-card__know" aria-pressed="false">Знаю</button></div>
+        </article>
+        <article class="lx-card" data-word="Mir ist kalt" data-g="4" tabindex="0">
+          <div class="lx-card__face">
+            <div class="lx-card__top"><span class="lx-ico"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="m10 20-1.25-2.5L6 18" /> <path d="M10 4 8.75 6.5 6 6" /> <path d="m14 20 1.25-2.5L18 18" /> <path d="m14 4 1.25 2.5L18 6" /> <path d="m17 21-3-6h-4" /> <path d="m17 3-3 6 1.5 3" /> <path d="M2 12h6.5L10 9" /> <path d="m20 10-1.5 2 1.5 2" /> <path d="M22 12h-6.5L14 15" /> <path d="m4 10 1.5 2L4 14" /> <path d="m7 21 3-6-1.5-3" /> <path d="m7 3 3 6h4" /> </svg></span><div class="lx-card__w"><b class="lx-card__tr" lang="de">Mir ist kalt</b><span class="lx-card__ru">мне холодно</span></div><button type="button" class="lx-say" data-say="Mir ist kalt" aria-label="Послушать: Mir ist kalt" data-ui><span class="lx-say__ico"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M11 4.702a.705.705 0 0 0-1.203-.498L6.413 7.587A1.4 1.4 0 0 1 5.416 8H3a1 1 0 0 0-1 1v6a1 1 0 0 0 1 1h2.416a1.4 1.4 0 0 1 .997.413l3.383 3.384A.705.705 0 0 0 11 19.298z" /> <path d="M16 9a5 5 0 0 1 0 6" /> <path d="M19.364 18.364a9 9 0 0 0 0-12.728" /> </svg></span></button></div>
+            
+            <p class="lx-card__tags" data-ui><span class="lx-card__pos">фраза</span></p>
+          </div>
+          <div class="lx-card__back">
+            
+            
+            <div class="lx-ex"><p class="lx-ex__tr" lang="de"><a-say>Mir ist kalt, können wir drinnen weiterreden?</a-say></p><p class="lx-ex__ru">Мне холодно, может, договорим внутри?</p></div>
+            <div class="lx-ex"><p class="lx-ex__tr" lang="de"><a-say>Mir ist kalt, dir ist warm: typisch Büro.</a-say></p><p class="lx-ex__ru">Мне холодно, тебе жарко: обычный офис.</p></div>
+            <p class="lx-card__note">Как по-русски: мне, тебе, Льву. “Ich bin kalt” звучит как “я холодный человек”.</p>
+          </div>
+          <div class="lx-card__acts" data-ui><button type="button" class="lx-card__flip" aria-expanded="false">Примеры</button><button type="button" class="lx-card__know" aria-pressed="false">Знаю</button></div>
+        </article>
+        <article class="lx-card" data-word="bei jedem Wetter" data-g="4" tabindex="0">
+          <div class="lx-card__face">
+            <div class="lx-card__top"><span class="lx-ico"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M12 13v7a2 2 0 0 0 4 0" /> <path d="M12 2v2" /> <path d="M20.992 13a1 1 0 0 0 .97-1.274 10.284 10.284 0 0 0-19.923 0A1 1 0 0 0 3 13z" /> </svg></span><div class="lx-card__w"><b class="lx-card__tr" lang="de">bei jedem Wetter</b><span class="lx-card__ru">в любую погоду</span></div><button type="button" class="lx-say" data-say="bei jedem Wetter" aria-label="Послушать: bei jedem Wetter" data-ui><span class="lx-say__ico"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M11 4.702a.705.705 0 0 0-1.203-.498L6.413 7.587A1.4 1.4 0 0 1 5.416 8H3a1 1 0 0 0-1 1v6a1 1 0 0 0 1 1h2.416a1.4 1.4 0 0 1 .997.413l3.383 3.384A.705.705 0 0 0 11 19.298z" /> <path d="M16 9a5 5 0 0 1 0 6" /> <path d="M19.364 18.364a9 9 0 0 0 0-12.728" /> </svg></span></button></div>
+            
+            <p class="lx-card__tags" data-ui><span class="lx-card__pos">фраза</span></p>
+          </div>
+          <div class="lx-card__back">
+            
+            
+            <div class="lx-ex"><p class="lx-ex__tr" lang="de"><a-say>Ferhat kommt bei jedem Wetter mit dem Rad.</a-say></p><p class="lx-ex__ru">Ферхат в любую погоду приезжает на велосипеде.</p></div>
+            <div class="lx-ex"><p class="lx-ex__tr" lang="de"><a-say>Der Markt findet bei jedem Wetter statt.</a-say></p><p class="lx-ex__ru">Рынок работает в любую погоду.</p></div>
+            
+          </div>
+          <div class="lx-card__acts" data-ui><button type="button" class="lx-card__flip" aria-expanded="false">Примеры</button><button type="button" class="lx-card__know" aria-pressed="false">Знаю</button></div>
+        </article>
+      </div>
+      <div class="lx-foot" data-ui><button type="button" class="lx-btn lx-foot__next" data-tab-go="geschichte">Дальше: история</button></div>
+  </section>
 
-<section id="t"><div class="sh"><span class="n">4</span><h2>Lesetext</h2><span class="ln"></span></div><p class="ssub">Четыре времени года – текст уровня B2–C1 + перевод</p>
-<div class="read"><h3>Die vier Jahreszeiten</h3>
-<p>In Mitteleuropa erleben wir vier deutlich verschiedene <b>Jahreszeiten</b>. Im <b>Frühling</b> erwacht die Natur: Es wird <b>milder</b>, die Tage werden länger, und nach dem ersten warmen <b>Regen</b> beginnt alles zu blühen. Der <b>Sommer</b> bringt <b>Hitze</b> und lange, <b>sonnige</b> Tage. Allerdings kann es bei <b>schwüler</b> Luft auch heftige <b>Gewitter</b> mit <b>Hagel</b> geben. Im <b>Herbst</b> wird das <b>Wetter</b> dann zunehmend <b>wechselhaft</b>: Es ist oft <b>neblig</b>, <b>windig</b> und <b>regnerisch</b>, und die <b>Temperaturen</b> sinken spürbar. Schließlich folgt der <b>Winter</b> mit <b>Frost</b>, <b>Kälte</b> und manchmal <b>Schnee</b>. Bei <b>Glätte</b> auf den Straßen wird das Autofahren gefährlich. Welches Wetter uns konkret erwartet, verrät die <b>Wettervorhersage</b>: Ein <b>Hochdruckgebiet</b> bringt meist stabiles, sonniges Wetter, während ein <b>Tiefdruckgebiet</b> Wolken und <b>Niederschlag</b> mit sich bringt. So unterschiedlich die <b>Jahreszeiten</b> auch sind – jede hat ihren eigenen Reiz.</p>
-<button class="tgl" onclick="this.nextElementSibling.style.display='block';this.style.display='none'">Перевод ↓</button>
-<div class="ru" style="display:none">В Центральной Европе мы переживаем четыре отчётливо разных <b>времени года</b>. <b>Весной</b> природа просыпается: становится <b>мягче</b>, дни удлиняются, и после первого тёплого <b>дождя</b> всё начинает цвести. <b>Лето</b> приносит <b>жару</b> и долгие <b>солнечные</b> дни. Однако при <b>душном</b> воздухе могут случаться сильные <b>грозы</b> с <b>градом</b>. <b>Осенью</b> погода становится всё более <b>переменчивой</b>: часто <b>туманно</b>, <b>ветрено</b> и <b>дождливо</b>, а <b>температура</b> заметно падает. Наконец, наступает <b>зима</b> с <b>морозом</b>, <b>холодом</b> и иногда <b>снегом</b>. При <b>гололедице</b> на дорогах вождение становится опасным. Какая именно погода нас ждёт, подскажет <b>прогноз погоды</b>: <b>антициклон</b> приносит обычно устойчивую, солнечную погоду, тогда как <b>циклон</b> несёт облака и <b>осадки</b>. Какими бы разными ни были <b>времена года</b> – у каждого своя прелесть.</div>
-</div></section>
+  <section data-section="geschichte" data-words="216" id="p-geschichte" class="lx-panel" role="tabpanel" aria-labelledby="t-geschichte">
+      <div class="lx-ph">
+        <h2>Завтра будет весело</h2>
+        <p class="lx-kicker"><span class="lx-kicker__ico"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M15 12h-5" /> <path d="M15 8h-5" /> <path d="M19 17V5a2 2 0 0 0-2-2H4" /> <path d="M8 21h12a2 2 0 0 0 2-2v-1a1 1 0 0 0-1-1H11a1 1 0 0 0-1 1v1a2 2 0 1 1-4 0V5a2 2 0 1 0-4 0v2a1 1 0 0 0 1 1h3" /> </svg></span><span lang="de">Geschichte</span></p>
+        <p class="lx-hint">Немецкие слова нажимаются: звучат и показывают перевод.</p>
+        <div class="lx-found" data-ui><span class="lx-found__bar"><i></i></span><span>Открыто <b data-found>0</b> из <b>17</b></span></div>
+      </div>
+      <div class="lx-story">
+        <p>В пятницу вечером я слушала по радио <span role="button" tabindex="0" class="lx-tw" lang="de" data-say="die Vorhersage" data-ru="прогноз">die Vorhersage</span> и записывала незнакомое в блокнот. Диктор сказал: “<span role="button" tabindex="0" class="lx-tw" lang="de" data-say="Morgen wird es heiter" data-ru="завтра будет ясно">Morgen wird es heiter</span>”. Слово heiter я знала из кино, так пишут про весёлые комедии. Я решила, что в Кёльне даже погоду объявляют с чувством юмора, и сказала Льву: “Завтра будет весело, едем на велосипедах вдоль Рейна”.</p>
+        <p>В субботу правда было <span role="button" tabindex="0" class="lx-tw" lang="de" data-say="trocken" data-ru="сухо">trocken</span> и тепло, у воды <span role="button" tabindex="0" class="lx-tw" lang="de" data-say="blühten" data-ru="цвели">blühten</span> деревья. Паулина ждала нас с термосом и в резиновых сапогах. “Сапоги зачем?”, спросила я. “<span role="button" tabindex="0" class="lx-tw" lang="de" data-say="Aprilwetter" data-ru="апрельская погода">Aprilwetter</span>”, сказала она. “<span role="button" tabindex="0" class="lx-tw" lang="de" data-say="Laut Vorhersage" data-ru="по прогнозу">Laut Vorhersage</span> heiter”, ответила я голосом диктора. Паулина посмотрела на меня, потом на небо и промолчала.</p>
+        <p>У моста Hohenzollernbrücke небо стало цвета асфальта. <span role="button" tabindex="0" class="lx-tw" lang="de" data-say="Dunkle Wolken" data-ru="тёмные тучи">Dunkle Wolken</span> <span role="button" tabindex="0" class="lx-tw" lang="de" data-say="zogen auf" data-ru="надвигались">zogen auf</span> быстрее, чем мы крутили педали. Сначала был <span role="button" tabindex="0" class="lx-tw" lang="de" data-say="ein Schauer" data-ru="короткий ливень">ein Schauer</span>, потом <span role="button" tabindex="0" class="lx-tw" lang="de" data-say="der Hagel" data-ru="град">der Hagel</span> размером с горох, а потом <span role="button" tabindex="0" class="lx-tw" lang="de" data-say="das Gewitter" data-ru="гроза">das Gewitter</span>. “<span role="button" tabindex="0" class="lx-tw" lang="de" data-say="Es regnet in Strömen" data-ru="льёт как из ведра">Es regnet in Strömen</span>!”, кричал совершенно счастливый Лев. Мы спрятались под мостом. Там уже стояли двенадцать велосипедистов и одна мокрая такса.</p>
+        <p>“<span role="button" tabindex="0" class="lx-tw" lang="de" data-say="Mir ist kalt" data-ru="мне холодно">Mir ist kalt</span>”, сказала я, и Паулина налила мне чаю. “А ведь диктор обещал веселье”, пожаловалась я. “Какое веселье?” Я показала ей блокнот: heiter, весёлый. Паулина смеялась так, что расплескала полтермоса. Оказалось, <span role="button" tabindex="0" class="lx-tw" lang="de" data-say="der Himmel" data-ru="небо">der Himmel</span> бывает heiter, когда на нём почти нет туч. А продолжение, <span role="button" tabindex="0" class="lx-tw" lang="de" data-say="bis wolkig" data-ru="до облачного">bis wolkig</span>, я в пятницу просто не дослушала.</p>
+        <p>Через двадцать минут стало холоднее градусов на восемь, зато вышло солнце, и над Рейном мы увидели <span role="button" tabindex="0" class="lx-tw" lang="de" data-say="einen Regenbogen" data-ru="радугу">einen Regenbogen</span>. Хозяин таксы сказал куда-то в воздух: “<span role="button" tabindex="0" class="lx-tw" lang="de" data-say="April, April, der macht, was er will" data-ru="апрель, апрель, что хочет, то и делает">April, April, der macht, was er will</span>”. А Лев подвёл итог: “Мама, но ведь было весело”. Теперь в блокноте две строчки. Heiter, о небе: ясно. Heiter, о субботе: в самый раз.</p>
+      </div>
+      <p class="lx-chips" data-ui><button type="button" class="lx-chip lx-chip--de" lang="de" data-find="die Vorhersage">die Vorhersage</button><button type="button" class="lx-chip lx-chip--de" lang="de" data-find="Morgen wird es heiter">Morgen wird es heiter</button><button type="button" class="lx-chip lx-chip--de" lang="de" data-find="trocken">trocken</button><button type="button" class="lx-chip lx-chip--de" lang="de" data-find="blühten">blühten</button><button type="button" class="lx-chip lx-chip--de" lang="de" data-find="Aprilwetter">Aprilwetter</button><button type="button" class="lx-chip lx-chip--de" lang="de" data-find="Laut Vorhersage">Laut Vorhersage</button><button type="button" class="lx-chip lx-chip--de" lang="de" data-find="Dunkle Wolken">Dunkle Wolken</button><button type="button" class="lx-chip lx-chip--de" lang="de" data-find="zogen auf">zogen auf</button><button type="button" class="lx-chip lx-chip--de" lang="de" data-find="ein Schauer">ein Schauer</button><button type="button" class="lx-chip lx-chip--de" lang="de" data-find="der Hagel">der Hagel</button><button type="button" class="lx-chip lx-chip--de" lang="de" data-find="das Gewitter">das Gewitter</button><button type="button" class="lx-chip lx-chip--de" lang="de" data-find="Es regnet in Strömen">Es regnet in Strömen</button><button type="button" class="lx-chip lx-chip--de" lang="de" data-find="Mir ist kalt">Mir ist kalt</button><button type="button" class="lx-chip lx-chip--de" lang="de" data-find="der Himmel">der Himmel</button><button type="button" class="lx-chip lx-chip--de" lang="de" data-find="bis wolkig">bis wolkig</button><button type="button" class="lx-chip lx-chip--de" lang="de" data-find="einen Regenbogen">einen Regenbogen</button><button type="button" class="lx-chip lx-chip--de" lang="de" data-find="April, April, der macht, was er will">April, April, der macht, was er will</button></p>
+      <div class="lx-foot" data-ui><button type="button" class="lx-btn lx-foot__next" data-tab-go="dialoge">Дальше: диалоги</button></div>
+  </section>
 
-<section id="b"><div class="sh"><span class="n">5</span><h2>Prüfungs-Booster</h2><span class="ln"></span></div><p class="ssub">Redemittel, словообразование, коллокации и пары</p>
-<div class="booster">
-<div class="bh"><svg><use href="#ic-talk"/></svg>Redemittel · Sprechen &amp; Schreiben</div>
-<div id="red"></div>
-<div class="bh sp"><svg><use href="#ic-stack"/></svg>Wortbildung · корни и производные</div>
-<div class="wb" id="wb"></div>
-<div class="bh wi"><svg><use href="#ic-clock"/></svg>Mini-Grammatik · безличное “es” (Wetterverben)</div>
-<div class="gram">
-<p>Погодные глаголы – <b>безличные</b>: подлежащее всегда <span class="o">es</span> (без реального деятеля).</p>
-<div class="ex"><b>Es</b> regnet. · <b>Es</b> schneit. · <b>Es</b> donnert und blitzt. · <b>Es</b> friert. · <b>Es</b> ist kalt / warm / neblig.</div>
-<p>“es” нельзя опускать, но при инверсии оно встаёт после глагола: <u>Heute <b>regnet es</b>.</u> · <u>Morgen <b>wird es</b> kalt.</u> (прогноз – Futur с werden).</p>
-<div class="ex">Frage: Wie ist das Wetter? – <b>Es</b> ist sonnig. · <b>Es</b> gibt ein Gewitter. · <b>Es</b> sind 20 Grad.</div>
-</div>
-<div class="bh sp"><svg><use href="#ic-doc"/></svg>Kollokationen · “слово + слово”</div>
-<div class="gram">
-<p><b>die Sonne</b> scheint · <b>der Regen</b> fällt · <b>ein Gewitter</b> zieht auf · <b>die Temperatur</b> steigt / sinkt · <b>der Wind</b> weht · <b>der Schnee</b> fällt / schmilzt · <b>bei</b> Regen / Frost / Glätte · <b>die Vorhersage</b> stimmt · <b>das Wetter</b> schlägt um.</p>
-</div>
-<div class="bh"><svg><use href="#ic-swap"/></svg>Synonyme &amp; Gegenteile</div>
-<div id="pairs"></div>
-</div></section>
+  <section data-section="dialoge" data-words="253" id="p-dialoge" class="lx-panel" role="tabpanel" aria-labelledby="t-dialoge">
+      <div class="lx-ph">
+        <h2>Диалоги</h2>
+        <p class="lx-kicker"><span class="lx-kicker__ico"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M16 10a2 2 0 0 1-2 2H6.828a2 2 0 0 0-1.414.586l-2.202 2.202A.71.71 0 0 1 2 14.286V4a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z" /> <path d="M20 9a2 2 0 0 1 2 2v10.286a.71.71 0 0 1-1.212.502l-2.202-2.202A2 2 0 0 0 17.172 19H10a2 2 0 0 1-2-2v-1" /> </svg></span><span lang="de">Dialoge</span></p>
+        <p class="lx-hint">Реплики появляются по одной, как в мессенджере. Нажми на немецкую фразу, чтобы услышать её.</p>
+        <div class="lx-dsel" data-ui role="group" aria-label="Диалог"><button type="button" class="lx-chip" data-dlg="0" aria-pressed="true">Окно в офисе</button><button type="button" class="lx-chip" data-dlg="1" aria-pressed="false">Праздник во дворе</button><button type="button" class="lx-chip" data-dlg="2" aria-pressed="false">Летние шины</button></div>
+      </div>
+      <div class="lx-dlg" data-dlg-box="0">
+        <div class="lx-dlg__head"><h3>Окно в офисе</h3><span class="lx-badge lx-badge--short">короткий</span></div>
+        <p class="lx-place"><span class="lx-ico"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M20 10c0 4.993-5.539 10.193-7.399 11.799a1 1 0 0 1-1.202 0C9.539 20.193 4 14.993 4 10a8 8 0 0 1 16 0" /> <circle cx="12" cy="10" r="3" /> </svg></span><span>бухгалтерия веломастерской, июль</span></p>
+        <div class="lx-chat" data-chat="0">
+          <div class="lx-msg" data-line="0" data-who="0"><span class="lx-msg__ava" aria-hidden="true" data-ui>K</span><span class="lx-msg__who" lang="de">Katrin</span><p class="lx-msg__tr" lang="de" data-say="Puh, ist das schwül heute. Darf ich das Fenster aufmachen?">Puh, ist das schwül heute. Darf ich das Fenster aufmachen?</p><p class="lx-msg__ru">Уф, ну и духота сегодня. Можно, я открою окно?</p></div>
+          <div class="lx-msg lx-msg--me" data-line="1" data-who="1"><span class="lx-msg__ava" aria-hidden="true" data-ui>S</span><span class="lx-msg__who" lang="de">Stella</span><p class="lx-msg__tr" lang="de" data-say="Schwül? Mir ist kalt!">Schwül? Mir ist kalt!</p><p class="lx-msg__ru">Духота? Мне холодно!</p></div>
+          <div class="lx-msg" data-line="2" data-who="0"><span class="lx-msg__ava" aria-hidden="true" data-ui>K</span><span class="lx-msg__who" lang="de">Katrin</span><p class="lx-msg__tr" lang="de" data-say="Kalt? Es sind 28 Grad.">Kalt? Es sind 28 Grad.</p><p class="lx-msg__ru">Холодно? На улице 28 градусов.</p></div>
+          <div class="lx-msg lx-msg--me" data-line="3" data-who="1"><span class="lx-msg__ava" aria-hidden="true" data-ui>S</span><span class="lx-msg__who" lang="de">Stella</span><p class="lx-msg__tr" lang="de" data-say="Ja, aber ich sitze direkt vor dem Ventilator.">Ja, aber ich sitze direkt vor dem Ventilator.</p><p class="lx-msg__ru">Да, но я сижу прямо перед вентилятором.</p></div>
+          <div class="lx-msg" data-line="4" data-who="0"><span class="lx-msg__ava" aria-hidden="true" data-ui>K</span><span class="lx-msg__who" lang="de">Katrin</span><p class="lx-msg__tr" lang="de" data-say="Dann tauschen wir die Plätze.">Dann tauschen wir die Plätze.</p><p class="lx-msg__ru">Тогда меняемся местами.</p></div>
+          <div class="lx-msg lx-msg--me" data-line="5" data-who="1"><span class="lx-msg__ava" aria-hidden="true" data-ui>S</span><span class="lx-msg__who" lang="de">Stella</span><p class="lx-msg__tr" lang="de" data-say="Gern. Und im Winter tauschen wir zurück.">Gern. Und im Winter tauschen wir zurück.</p><p class="lx-msg__ru">Давай. А зимой поменяемся обратно.</p></div>
+        </div>
+        <div class="lx-chat__ctrl" data-ui><button type="button" class="lx-btn" data-next>Следующая реплика</button><button type="button" class="lx-btn lx-btn--ghost" data-all>Показать всё</button><label class="lx-switch"><input type="checkbox" data-ru checked> Перевод</label></div>
+      </div>
+      <div class="lx-dlg" data-dlg-box="1">
+        <div class="lx-dlg__head"><h3>Праздник во дворе</h3><span class="lx-badge lx-badge--medium">средний</span></div>
+        <p class="lx-place"><span class="lx-ico"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M20 10c0 4.993-5.539 10.193-7.399 11.799a1 1 0 0 1-1.202 0C9.539 20.193 4 14.993 4 10a8 8 0 0 1 16 0" /> <circle cx="12" cy="10" r="3" /> </svg></span><span>двор в Эренфельде, четверг вечером</span></p>
+        <div class="lx-chat" data-chat="1">
+          <div class="lx-msg" data-line="0" data-who="0"><span class="lx-msg__ava" aria-hidden="true" data-ui>OH</span><span class="lx-msg__who" lang="de">Oma Hilde</span><p class="lx-msg__tr" lang="de" data-say="Stella, am Samstag ist Hoffest. Was sagt die Vorhersage?">Stella, am Samstag ist Hoffest. Was sagt die Vorhersage?</p><p class="lx-msg__ru">Стелла, в субботу праздник во дворе. Что говорит прогноз?</p></div>
+          <div class="lx-msg lx-msg--me" data-line="1" data-who="1"><span class="lx-msg__ava" aria-hidden="true" data-ui>S</span><span class="lx-msg__who" lang="de">Stella</span><p class="lx-msg__tr" lang="de" data-say="Es bleibt wechselhaft. Am Nachmittag muss man mit Schauern rechnen.">Es bleibt wechselhaft. Am Nachmittag muss man mit Schauern rechnen.</p><p class="lx-msg__ru">Погода переменчивая. Во второй половине дня стоит ждать ливней.</p></div>
+          <div class="lx-msg" data-line="2" data-who="0"><span class="lx-msg__ava" aria-hidden="true" data-ui>OH</span><span class="lx-msg__who" lang="de">Oma Hilde</span><p class="lx-msg__tr" lang="de" data-say="Ach, das sagen sie jedes Jahr. Wir haben doch das große Zelt.">Ach, das sagen sie jedes Jahr. Wir haben doch das große Zelt.</p><p class="lx-msg__ru">Да они так каждый год говорят. У нас же есть большой шатёр.</p></div>
+          <div class="lx-msg lx-msg--me" data-line="3" data-who="1"><span class="lx-msg__ava" aria-hidden="true" data-ui>S</span><span class="lx-msg__who" lang="de">Stella</span><p class="lx-msg__tr" lang="de" data-say="Das Zelt hat Löcher. Letztes Jahr hat es in den Kartoffelsalat geregnet.">Das Zelt hat Löcher. Letztes Jahr hat es in den Kartoffelsalat geregnet.</p><p class="lx-msg__ru">В шатре дырки. В прошлом году дождь шёл прямо в картофельный салат.</p></div>
+          <div class="lx-msg" data-line="4" data-who="0"><span class="lx-msg__ava" aria-hidden="true" data-ui>OH</span><span class="lx-msg__who" lang="de">Oma Hilde</span><p class="lx-msg__tr" lang="de" data-say="Der war danach wenigstens nicht mehr trocken.">Der war danach wenigstens nicht mehr trocken.</p><p class="lx-msg__ru">Зато он хотя бы перестал быть сухим.</p></div>
+          <div class="lx-msg lx-msg--me" data-line="5" data-who="1"><span class="lx-msg__ava" aria-hidden="true" data-ui>S</span><span class="lx-msg__who" lang="de">Stella</span><p class="lx-msg__tr" lang="de" data-say="Und wenn ein Gewitter kommt?">Und wenn ein Gewitter kommt?</p><p class="lx-msg__ru">А если придёт гроза?</p></div>
+          <div class="lx-msg" data-line="6" data-who="0"><span class="lx-msg__ava" aria-hidden="true" data-ui>OH</span><span class="lx-msg__who" lang="de">Oma Hilde</span><p class="lx-msg__tr" lang="de" data-say="Dann singen wir im Treppenhaus. Da klingt der Chor sowieso besser.">Dann singen wir im Treppenhaus. Da klingt der Chor sowieso besser.</p><p class="lx-msg__ru">Тогда поём на лестнице. Там хор всё равно звучит лучше.</p></div>
+          <div class="lx-msg lx-msg--me" data-line="7" data-who="1"><span class="lx-msg__ava" aria-hidden="true" data-ui>S</span><span class="lx-msg__who" lang="de">Stella</span><p class="lx-msg__tr" lang="de" data-say="Gut, dann schreibe ich aufs Plakat: Hoffest bei jedem Wetter.">Gut, dann schreibe ich aufs Plakat: Hoffest bei jedem Wetter.</p><p class="lx-msg__ru">Хорошо, тогда пишу на плакате: праздник в любую погоду.</p></div>
+          <div class="lx-msg" data-line="8" data-who="0"><span class="lx-msg__ava" aria-hidden="true" data-ui>OH</span><span class="lx-msg__who" lang="de">Oma Hilde</span><p class="lx-msg__tr" lang="de" data-say="Genau. Und bring bitte einen Eimer für den Salat mit.">Genau. Und bring bitte einen Eimer für den Salat mit.</p><p class="lx-msg__ru">Вот именно. И захвати, пожалуйста, ведро для салата.</p></div>
+        </div>
+        <div class="lx-chat__ctrl" data-ui><button type="button" class="lx-btn" data-next>Следующая реплика</button><button type="button" class="lx-btn lx-btn--ghost" data-all>Показать всё</button><label class="lx-switch"><input type="checkbox" data-ru checked> Перевод</label></div>
+      </div>
+      <div class="lx-dlg" data-dlg-box="2">
+        <div class="lx-dlg__head"><h3>Летние шины</h3><span class="lx-badge lx-badge--long">длинный</span></div>
+        <p class="lx-place"><span class="lx-ico"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M20 10c0 4.993-5.539 10.193-7.399 11.799a1 1 0 0 1-1.202 0C9.539 20.193 4 14.993 4 10a8 8 0 0 1 16 0" /> <circle cx="12" cy="10" r="3" /> </svg></span><span>веломастерская в Эренфельде, декабрь</span></p>
+        <div class="lx-chat" data-chat="2">
+          <div class="lx-msg" data-line="0" data-who="0"><span class="lx-msg__ava" aria-hidden="true" data-ui>F</span><span class="lx-msg__who" lang="de">Ferhat</span><p class="lx-msg__tr" lang="de" data-say="Stella, die Räder müssen heute noch nach Bonn. Kommst du mit?">Stella, die Räder müssen heute noch nach Bonn. Kommst du mit?</p><p class="lx-msg__ru">Стелла, велосипеды надо отвезти в Бонн ещё сегодня. Поедешь со мной?</p></div>
+          <div class="lx-msg lx-msg--me" data-line="1" data-who="1"><span class="lx-msg__ava" aria-hidden="true" data-ui>S</span><span class="lx-msg__who" lang="de">Stella</span><p class="lx-msg__tr" lang="de" data-say="Heute? Hast du mal aus dem Fenster geschaut? Es schneit.">Heute? Hast du mal aus dem Fenster geschaut? Es schneit.</p><p class="lx-msg__ru">Сегодня? Ты в окно смотрел? Снег идёт.</p></div>
+          <div class="lx-msg" data-line="2" data-who="0"><span class="lx-msg__ava" aria-hidden="true" data-ui>F</span><span class="lx-msg__who" lang="de">Ferhat</span><p class="lx-msg__tr" lang="de" data-say="Das ist doch kein Schnee. Das ist Puderzucker.">Das ist doch kein Schnee. Das ist Puderzucker.</p><p class="lx-msg__ru">Да разве это снег. Это сахарная пудра.</p></div>
+          <div class="lx-msg lx-msg--me" data-line="3" data-who="1"><span class="lx-msg__ava" aria-hidden="true" data-ui>S</span><span class="lx-msg__who" lang="de">Stella</span><p class="lx-msg__tr" lang="de" data-say="Im Radio haben sie vor Glatteis gewarnt. Seit heute Morgen ist die Temperatur um sechs Grad gesunken.">Im Radio haben sie vor Glatteis gewarnt. Seit heute Morgen ist die Temperatur um sechs Grad gesunken.</p><p class="lx-msg__ru">По радио предупреждали про гололёд. С утра температура упала на шесть градусов.</p></div>
+          <div class="lx-msg" data-line="4" data-who="0"><span class="lx-msg__ava" aria-hidden="true" data-ui>F</span><span class="lx-msg__who" lang="de">Ferhat</span><p class="lx-msg__tr" lang="de" data-say="Mein Wagen ist wie ein Kamel: langsam, aber er kommt an.">Mein Wagen ist wie ein Kamel: langsam, aber er kommt an.</p><p class="lx-msg__ru">Мой фургон как верблюд: медленно, но доходит.</p></div>
+          <div class="lx-msg lx-msg--me" data-line="5" data-who="1"><span class="lx-msg__ava" aria-hidden="true" data-ui>S</span><span class="lx-msg__who" lang="de">Stella</span><p class="lx-msg__tr" lang="de" data-say="Dein Kamel hat noch Sommerreifen.">Dein Kamel hat noch Sommerreifen.</p><p class="lx-msg__ru">Твой верблюд ещё на летних шинах.</p></div>
+          <div class="lx-msg" data-line="6" data-who="0"><span class="lx-msg__ava" aria-hidden="true" data-ui>F</span><span class="lx-msg__who" lang="de">Ferhat</span><p class="lx-msg__tr" lang="de" data-say="Woher weißt du das?">Woher weißt du das?</p><p class="lx-msg__ru">Откуда ты знаешь?</p></div>
+          <div class="lx-msg lx-msg--me" data-line="7" data-who="1"><span class="lx-msg__ava" aria-hidden="true" data-ui>S</span><span class="lx-msg__who" lang="de">Stella</span><p class="lx-msg__tr" lang="de" data-say="Ich bezahle hier die Rechnungen. Für Winterreifen gab es keine.">Ich bezahle hier die Rechnungen. Für Winterreifen gab es keine.</p><p class="lx-msg__ru">Я тут оплачиваю счета. Счёта за зимние шины не было.</p></div>
+          <div class="lx-msg" data-line="8" data-who="0"><span class="lx-msg__ava" aria-hidden="true" data-ui>F</span><span class="lx-msg__who" lang="de">Ferhat</span><p class="lx-msg__tr" lang="de" data-say="Na gut. Und was sagen wir dem Kunden?">Na gut. Und was sagen wir dem Kunden?</p><p class="lx-msg__ru">Ну ладно. А что скажем клиенту?</p></div>
+          <div class="lx-msg lx-msg--me" data-line="9" data-who="1"><span class="lx-msg__ava" aria-hidden="true" data-ui>S</span><span class="lx-msg__who" lang="de">Stella</span><p class="lx-msg__tr" lang="de" data-say="Den habe ich schon angerufen. Er wartet gern bis morgen.">Den habe ich schon angerufen. Er wartet gern bis morgen.</p><p class="lx-msg__ru">Ему я уже позвонила. Он спокойно подождёт до завтра.</p></div>
+          <div class="lx-msg" data-line="10" data-who="0"><span class="lx-msg__ava" aria-hidden="true" data-ui>F</span><span class="lx-msg__who" lang="de">Ferhat</span><p class="lx-msg__tr" lang="de" data-say="Und morgen scheint die Sonne, oder was?">Und morgen scheint die Sonne, oder was?</p><p class="lx-msg__ru">А завтра, значит, солнце?</p></div>
+          <div class="lx-msg lx-msg--me" data-line="11" data-who="1"><span class="lx-msg__ava" aria-hidden="true" data-ui>S</span><span class="lx-msg__who" lang="de">Stella</span><p class="lx-msg__tr" lang="de" data-say="Morgen wird es heiter und trocken, aber kalt.">Morgen wird es heiter und trocken, aber kalt.</p><p class="lx-msg__ru">Завтра будет ясно и сухо, но холодно.</p></div>
+          <div class="lx-msg" data-line="12" data-who="0"><span class="lx-msg__ava" aria-hidden="true" data-ui>F</span><span class="lx-msg__who" lang="de">Ferhat</span><p class="lx-msg__tr" lang="de" data-say="Dann fahren wir morgen. Und heute kaufe ich Reifen.">Dann fahren wir morgen. Und heute kaufe ich Reifen.</p><p class="lx-msg__ru">Тогда едем завтра. А сегодня я покупаю шины.</p></div>
+          <div class="lx-msg lx-msg--me" data-line="13" data-who="1"><span class="lx-msg__ava" aria-hidden="true" data-ui>S</span><span class="lx-msg__who" lang="de">Stella</span><p class="lx-msg__tr" lang="de" data-say="Das Angebot liegt schon auf deinem Tisch.">Das Angebot liegt schon auf deinem Tisch.</p><p class="lx-msg__ru">Предложение уже лежит у тебя на столе.</p></div>
+        </div>
+        <div class="lx-chat__ctrl" data-ui><button type="button" class="lx-btn" data-next>Следующая реплика</button><button type="button" class="lx-btn lx-btn--ghost" data-all>Показать всё</button><label class="lx-switch"><input type="checkbox" data-ru checked> Перевод</label></div>
+      </div>
+      <div class="lx-foot" data-ui><button type="button" class="lx-btn lx-foot__next" data-tab-go="uebung">Дальше: практика</button></div>
+  </section>
 
-<section id="q"><div class="sh"><span class="n">6</span><h2>Quiz</h2><span class="ln"></span></div><p class="ssub">8 вопросов – уровень B2–C1 – с ответами</p>
-<div class="quiz"><div class="qp"><i id="qbar"></i></div><div id="qbody"><div class="qt" id="qt"></div><div id="qo"></div><div class="exp" id="qe"></div></div>
-<div class="qf"><span class="qs" id="qs">0 / 8</span><button class="qn" id="qn" disabled>Weiter ›</button></div></div></section>
+  <section data-section="uebung" data-words="1" id="p-uebung" class="lx-panel" role="tabpanel" aria-labelledby="t-uebung">
+      <div class="lx-ph">
+        <h2>Практика</h2>
+        <p class="lx-kicker"><span class="lx-kicker__ico"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M17.596 12.768a2 2 0 1 0 2.829-2.829l-1.768-1.767a2 2 0 0 0 2.828-2.829l-2.828-2.828a2 2 0 0 0-2.829 2.828l-1.767-1.768a2 2 0 1 0-2.829 2.829z" /> <path d="m2.5 21.5 1.4-1.4" /> <path d="m20.1 3.9 1.4-1.4" /> <path d="M5.343 21.485a2 2 0 1 0 2.829-2.828l1.767 1.768a2 2 0 1 0 2.829-2.829l-6.364-6.364a2 2 0 1 0-2.829 2.829l1.768 1.767a2 2 0 0 0-2.828 2.829z" /> <path d="m9.6 14.4 4.8-4.8" /> </svg></span><span lang="de">Übung</span></p>
+        <ol class="lx-steps" data-ui><li data-step="l-206.ex1">Послушай</li><li data-step="l-206.ex2">Соедини</li><li data-step="l-206.ex3">Вставь слово</li></ol>
+      </div>
+      <a-exercise ref="l-206.ex1"></a-exercise>
+      <a-exercise ref="l-206.ex2"></a-exercise>
+      <a-exercise ref="l-206.ex3"></a-exercise>
+      <div class="lx-foot" data-ui><button type="button" class="lx-btn lx-foot__next" data-tab-go="quest">Дальше: квест</button></div>
+  </section>
 
-<footer>Wortschatz · Wetter &amp; Jahreszeiten · B1–C1</footer>
-</div>
+  <section data-section="quest" data-words="13" id="p-quest" class="lx-panel" role="tabpanel" aria-labelledby="t-quest">
+      <div class="lx-ph">
+        <h2>Лодка до трёх часов</h2>
+        <p class="lx-kicker"><span class="lx-kicker__ico"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <line x1="6" x2="10" y1="11" y2="11" /> <line x1="8" x2="8" y1="9" y2="13" /> <line x1="15" x2="15.01" y1="12" y2="12" /> <line x1="18" x2="18.01" y1="10" y2="10" /> <path d="M17.32 5H6.68a4 4 0 0 0-3.978 3.59c-.006.052-.01.101-.017.152C2.604 9.416 2 14.456 2 16a3 3 0 0 0 3 3c1 0 1.5-.5 2-1l1.414-1.414A2 2 0 0 1 9.828 16h4.344a2 2 0 0 1 1.414.586L17 18c.5.5 1 1 2 1a3 3 0 0 0 3-3c0-1.545-.604-6.584-.685-7.258-.007-.05-.011-.1-.017-.151A4 4 0 0 0 17.32 5z" /> </svg></span><span lang="de">Quest</span></p>
+        <p class="lx-hint">Переписка с персонажем. Выбирай реплики: если ошибёшься, будет подсказка.</p>
+      </div>
+      <a-exercise ref="l-206.ex4" data-sim></a-exercise>
+      <div class="lx-foot" data-ui><button type="button" class="lx-btn lx-foot__next" data-tab-go="test">Дальше: тест</button></div>
+  </section>
 
-<script>
-const vocab=[
-{lvl:1,ic:'cloudsun',art:'das',w:'Wetter',tr:'вЭттер',ru:'погода',ex:'Wie ist das Wetter heute?'},
-{lvl:1,ic:'sun',art:'die',w:'Sonne',tr:'зОнне',ru:'солнце',ex:'Die Sonne scheint hell.'},
-{lvl:1,ic:'rain',art:'der',w:'Regen',tr:'рЭген',ru:'дождь',ex:'Der Regen hört nicht auf.'},
-{lvl:1,ic:'snow',art:'der',w:'Schnee',tr:'шнЭе',ru:'снег',ex:'Im Winter liegt viel Schnee.'},
-{lvl:1,ic:'wind',art:'der',w:'Wind',tr:'винд',ru:'ветер',ex:'Der Wind ist heute stark.'},
-{lvl:1,ic:'cloud',art:'die',w:'Wolke',tr:'вОльке',ru:'облако',ex:'Eine dunkle Wolke zieht auf.'},
-{lvl:1,ic:'cloudsun',art:'der',w:'Himmel',tr:'хИммель',ru:'небо',ex:'Der Himmel ist blau.'},
-{lvl:1,ic:'thermo',art:'die',w:'Temperatur',tr:'температУр',ru:'температура',ex:'Die Temperatur liegt bei 20 Grad.'},
-{lvl:1,ic:'thermo',art:'der',w:'Grad',tr:'град',ru:'градус',ex:'Heute sind es 15 Grad.'},
-{lvl:1,ic:'calendar',art:'die',w:'Jahreszeit',tr:'йАресцайт',ru:'время года',ex:'Welche Jahreszeit magst du?'},
-{lvl:1,ic:'flower',art:'der',w:'Frühling',tr:'фрЮлинг',ru:'весна',ex:'Im Frühling blühen die Blumen.'},
-{lvl:1,ic:'sun',art:'der',w:'Sommer',tr:'зОммер',ru:'лето',ex:'Der Sommer ist heiß.'},
-{lvl:1,ic:'leaf',art:'der',w:'Herbst',tr:'хербст',ru:'осень',ex:'Im Herbst fallen die Blätter.'},
-{lvl:1,ic:'flake',art:'der',w:'Winter',tr:'вИнтер',ru:'зима',ex:'Der Winter ist kalt.'},
-{lvl:1,ic:'hot',art:'',w:'warm',tr:'варм',ru:'тёплый',ex:'Heute ist es schön warm.'},
-{lvl:1,ic:'cold',art:'',w:'kalt',tr:'кальт',ru:'холодный',ex:'Im Januar ist es sehr kalt.'},
-{lvl:1,ic:'hot',art:'',w:'heiß',tr:'хайс',ru:'жаркий',ex:'Im Sommer ist es oft heiß.'},
-{lvl:1,ic:'rain',art:'',w:'regnen',tr:'рЭгнен',ru:'идти (о дожде)',ex:'Es regnet seit Stunden.'},
-{lvl:1,ic:'snow',art:'',w:'schneien',tr:'шнАйен',ru:'идти (о снеге)',ex:'Heute Nacht hat es geschneit.'},
-{lvl:1,ic:'sun',art:'',w:'scheinen',tr:'шАйнен',ru:'светить',ex:'Die Sonne scheint den ganzen Tag.'},
-{lvl:2,ic:'sun',art:'',w:'sonnig',tr:'зОних',ru:'солнечный',ex:'Es wird ein sonniger Tag.'},
-{lvl:2,ic:'rain',art:'',w:'regnerisch',tr:'рЭгнериш',ru:'дождливый',ex:'Das Wetter ist trüb und regnerisch.'},
-{lvl:2,ic:'cloud',art:'',w:'bewölkt',tr:'бевЁлькт',ru:'облачный',ex:'Der Himmel ist stark bewölkt.'},
-{lvl:2,ic:'wind',art:'',w:'windig',tr:'вИндих',ru:'ветреный',ex:'An der Küste ist es sehr windig.'},
-{lvl:2,ic:'fog',art:'',w:'neblig',tr:'нЭблих',ru:'туманный',ex:'Am Morgen war es neblig.'},
-{lvl:2,ic:'fog',art:'der',w:'Nebel',tr:'нЭбель',ru:'туман',ex:'Der Nebel ist sehr dicht.'},
-{lvl:2,ic:'storm',art:'das',w:'Gewitter',tr:'гевИттер',ru:'гроза',ex:'Ein Gewitter zieht auf.'},
-{lvl:2,ic:'storm',art:'der',w:'Sturm',tr:'штурм',ru:'буря, шторм',ex:'Der Sturm hat Bäume umgeworfen.'},
-{lvl:2,ic:'drizzle',art:'der',w:'Schauer',tr:'шАуэр',ru:'кратковременный ливень',ex:'Es gibt einzelne Schauer.'},
-{lvl:2,ic:'flake',art:'der',w:'Frost',tr:'фрост',ru:'мороз',ex:'In der Nacht gab es Frost.'},
-{lvl:2,ic:'hot',art:'die',w:'Hitze',tr:'хИтце',ru:'жара',ex:'Die Hitze ist kaum auszuhalten.'},
-{lvl:2,ic:'cold',art:'die',w:'Kälte',tr:'кЭльте',ru:'холод',ex:'Die Kälte kriecht in die Knochen.'},
-{lvl:2,ic:'umbrella',art:'die',w:'Wettervorhersage',tr:'вЭттерфоргерзаге',ru:'прогноз погоды',ex:'Die Wettervorhersage verspricht Sonne.'},
-{lvl:2,ic:'cloudsun',art:'',w:'mild',tr:'мильд',ru:'мягкий (о погоде)',ex:'Der Winter war dieses Jahr mild.'},
-{lvl:2,ic:'cloud',art:'',w:'wechselhaft',tr:'вЭксельхафт',ru:'переменчивый',ex:'Im April ist das Wetter wechselhaft.'},
-{lvl:3,ic:'rain',art:'der',w:'Niederschlag',tr:'нИдершлаг',ru:'осадки',ex:'Es wird kaum Niederschlag erwartet.'},
-{lvl:3,ic:'drop',art:'die',w:'Luftfeuchtigkeit',tr:'лУфтфойхтихкайт',ru:'влажность воздуха',ex:'Die Luftfeuchtigkeit ist sehr hoch.'},
-{lvl:3,ic:'gauge',art:'das',w:'Hochdruckgebiet',tr:'хОхдрукгебит',ru:'антициклон',ex:'Ein Hochdruckgebiet bringt schönes Wetter.'},
-{lvl:3,ic:'gauge',art:'das',w:'Tiefdruckgebiet',tr:'тИфдрукгебит',ru:'циклон',ex:'Das Tiefdruckgebiet bringt Regen.'},
-{lvl:3,ic:'hail',art:'der',w:'Hagel',tr:'хАгель',ru:'град',ex:'Der Hagel beschädigte die Autos.'},
-{lvl:3,ic:'ice',art:'die',w:'Glätte',tr:'глЭтте',ru:'гололедица',ex:'Bei Glätte ist Vorsicht geboten.'},
-{lvl:3,ic:'hot',art:'',w:'schwül',tr:'швюль',ru:'душный, знойный',ex:'Vor dem Gewitter ist es schwül.'},
-{lvl:3,ic:'flake',art:'',w:'frostig',tr:'фрОстих',ru:'морозный',ex:'Ein frostiger Morgen erwartet uns.'},
-{lvl:3,ic:'cloud',art:'die',w:'Bewölkung',tr:'бевЁлькунг',ru:'облачность',ex:'Die Bewölkung nimmt zu.'},
-{lvl:3,ic:'drizzle',art:'der',w:'Nieselregen',tr:'нИзельреген',ru:'морось',ex:'Ein feiner Nieselregen setzte ein.'}
-];
-const phrases=[
-{de:'Wie ist das Wetter?',tr:'ви ист дас вЭттер',ru:'какая погода?'},
-{de:'die Sonne scheint',tr:'ди зОнне шайнт',ru:'солнце светит'},
-{de:'es regnet in Strömen',tr:'эс рЭгнет ин штрЁмен',ru:'льёт как из ведра'},
-{de:'ein Gewitter zieht auf',tr:'',ru:'надвигается гроза'},
-{de:'die Temperatur steigt',tr:'',ru:'температура растёт'},
-{de:'die Temperatur sinkt',tr:'',ru:'температура падает'},
-{de:'der Wind weht stark',tr:'дэр винд вэт штарк',ru:'дует сильный ветер'},
-{de:'es ist bewölkt',tr:'эс ист бевЁлькт',ru:'облачно'},
-{de:'es friert',tr:'эс фрирт',ru:'подмораживает'},
-{de:'das Wetter schlägt um',tr:'',ru:'погода меняется'},
-{de:'bei schönem Wetter',tr:'бай шЁнем вЭттер',ru:'в хорошую погоду'},
-{de:'bei Regen und Wind',tr:'',ru:'в дождь и ветер'},
-{de:'die Sonne geht auf',tr:'ди зОнне гейт ауф',ru:'солнце восходит'},
-{de:'die Sonne geht unter',tr:'',ru:'солнце заходит'},
-{de:'es wird langsam wärmer',tr:'',ru:'постепенно теплеет'},
-{de:'einen Regenschirm mitnehmen',tr:'',ru:'взять зонт'},
-{de:'in der Sonne liegen',tr:'ин дэр зОнне лИген',ru:'лежать на солнце'},
-{de:'es herrscht dichter Nebel',tr:'',ru:'стоит густой туман'},
-{de:'die Vorhersage stimmt',tr:'',ru:'прогноз сбывается'},
-{de:'der Schnee schmilzt',tr:'дэр шнэ шмильцт',ru:'снег тает'},
-{de:'bei jedem Wetter',tr:'бай йЕдем вЭттер',ru:'в любую погоду'},
-{de:'es klart wieder auf',tr:'эс кларт вИдер ауф',ru:'снова проясняется'}
-];
-const redemittel=[
-{de:'Heute ist es … (sonnig / regnerisch / bewölkt).',ru:'Сегодня … (солнечно / дождливо / облачно).'},
-{de:'Die Wettervorhersage sagt für morgen … voraus.',ru:'Прогноз обещает на завтра …'},
-{de:'Im Vergleich zu gestern ist es heute deutlich …',ru:'По сравнению со вчера сегодня заметно …'},
-{de:'Am liebsten mag ich den … (Frühling / Sommer …), weil …',ru:'Больше всего я люблю … (весну / лето …), потому что …'},
-{de:'Bei diesem Wetter sollte man …',ru:'В такую погоду стоит …'},
-{de:'Einerseits mag ich den Sommer, andererseits ist die Hitze …',ru:'С одной стороны я люблю лето, с другой жара …'},
-{de:'Es sieht so aus, als ob es gleich regnen würde.',ru:'Похоже, что сейчас пойдёт дождь.'},
-{de:'Das Wetter wird zunehmend wechselhaft.',ru:'Погода становится всё более переменчивой.'},
-{de:'Bei uns ist das Klima eher … (mild / rau / feucht).',ru:'У нас климат скорее … (мягкий / суровый / влажный).'},
-{de:'Letztlich hat jede Jahreszeit ihren eigenen Reiz.',ru:'В итоге у каждого сезона своя прелесть.'}
-];
-const wordbuild=[
-{root:'das Wetter (погода)',d:'die <b>Wetter</b>vorhersage · der <b>Wetter</b>bericht · das Un<b>wetter</b> · die <b>Wetter</b>lage · <b>wetter</b>fest'},
-{root:'der Regen (дождь)',d:'der <b>Regen</b>schirm · <b>regn</b>erisch · der <b>Regen</b>bogen · der <b>Regen</b>mantel · der <b>Regen</b>schauer'},
-{root:'die Sonne (солнце)',d:'<b>sonnig</b> · der <b>Sonnen</b>schein · der <b>Sonnen</b>aufgang · der <b>Sonnen</b>untergang · die <b>Sonnen</b>creme'},
-{root:'der Schnee (снег)',d:'<b>schnei</b>en · der <b>Schnee</b>mann · die <b>Schnee</b>flocke · der <b>Schnee</b>sturm · <b>schnee</b>bedeckt'},
-{root:'der Winter (зима)',d:'<b>winter</b>lich · der <b>Winter</b>schlaf · die <b>Winter</b>reifen · <b>über</b><b>winter</b>n · der <b>Winter</b>einbruch'}
-];
-const pairs=[
-{a:'warm',b:'kalt',t:'opp',ru:'тёплый / холодный'},
-{a:'die Hitze',b:'die Kälte',t:'opp',ru:'жара / холод'},
-{a:'sonnig',b:'bewölkt',t:'opp',ru:'солнечный / облачный'},
-{a:'der Sommer',b:'der Winter',t:'opp',ru:'лето / зима'},
-{a:'steigen',b:'sinken',t:'opp',ru:'расти / падать'},
-{a:'der Schauer',b:'der Niederschlag',t:'syn',ru:'ливень / осадки'},
-{a:'feucht',b:'trocken',t:'opp',ru:'влажный / сухой'},
-{a:'mild',b:'rau',t:'opp',ru:'мягкий / суровый'},
-{a:'die Vorhersage',b:'die Prognose',t:'syn',ru:'прогноз'}
-];
-const quiz=[
-{q:'Безличный глагол: “Идёт дождь” –',o:['Das regnet','Es regnet','Er regnet'],a:1,ex:'Погодные глаголы безличны: подлежащее – es. Es regnet.'},
-{q:'“Сегодня идёт снег” (с инверсией) –',o:['Heute es schneit','Heute schneit es','Heute schneit'],a:1,ex:'После Heute – инверсия, но es сохраняется: Heute schneit es.'},
-{q:'Прогноз (Futur): “Завтра будет холодно” –',o:['Morgen es wird kalt','Morgen wird es kalt','Morgen wird kalt'],a:1,ex:'werden + es: Morgen wird es kalt.'},
-{q:'Артикль слова „Gewitter“ –',o:['der','die','das'],a:2,ex:'das Gewitter (гроза).'},
-{q:'Противоположность „die Hitze“ –',o:['die Kälte','der Frost','der Nebel'],a:0,ex:'die Hitze (жара) ↔ die Kälte (холод).'},
-{q:'“Надвигается гроза” –',o:['ein Gewitter zieht auf','ein Gewitter fällt','ein Gewitter scheint'],a:0,ex:'ein Gewitter zieht auf – устойчивая коллокация.'},
-{q:'„schwül“ означает –',o:['морозный','душный, знойный','ветреный'],a:1,ex:'schwül – жаркий и влажный (перед грозой).'},
-{q:'„Hochdruckgebiet“ обычно приносит –',o:['ясную, стабильную погоду','дождь и облака','снегопад'],a:0,ex:'Антициклон (высокое давление) → стабильная, солнечная погода.'}
-];
-const vc=document.getElementById('vocab');let cur=0;
-vocab.forEach(v=>{if(v.lvl!==cur){cur=v.lvl;const h=document.createElement('div');h.className='lvl l'+cur;h.textContent=cur===1?'B1 · Grundwortschatz':cur===2?'B2 · Aufbauwortschatz':'C1 · Oberstufe';vc.appendChild(h);}
-const a=v.art?'<span class="art '+v.art+'">'+v.art+'</span> ':'';
-const d=document.createElement('div');d.className='w l'+v.lvl;d.innerHTML='<div class="ic"><svg><use href="#ic-'+v.ic+'"/></svg></div><div class="b"><div class="t">'+a+v.w+'</div><div class="tr">'+v.tr+'</div><div class="ru">'+v.ru+'</div><div class="ex">'+v.ex+'</div></div>';vc.appendChild(d);});
-const pc=document.getElementById('phr');phrases.forEach(p=>{const d=document.createElement('div');d.className='p';d.innerHTML='<div class="de">'+p.de+'</div>'+(p.tr?'<div class="tr">['+p.tr+']</div>':'')+'<div class="ru">'+p.ru+'</div>';pc.appendChild(d);});
-const rc=document.getElementById('red');redemittel.forEach(r=>{const d=document.createElement('div');d.className='red';d.innerHTML='<div class="de">'+r.de+'</div><div class="ru">'+r.ru+'</div>';rc.appendChild(d);});
-const wbc=document.getElementById('wb');wordbuild.forEach(w=>{const d=document.createElement('div');d.className='wbi';d.innerHTML='<div class="root">'+w.root+'</div><div class="deriv">'+w.d+'</div>';wbc.appendChild(d);});
-const prc=document.getElementById('pairs');pairs.forEach(p=>{const d=document.createElement('div');d.className='pair';d.innerHTML='<span class="l">'+p.a+'</span><span class="sym">'+(p.t==='opp'?'≠':'=')+'</span><span class="r">'+p.b+'</span><span class="pru">'+p.ru+'</span>';prc.appendChild(d);});
-let qi=0,sc=0,ans=false;const qt=document.getElementById('qt'),qo=document.getElementById('qo'),qe=document.getElementById('qe'),qbar=document.getElementById('qbar'),qs=document.getElementById('qs'),qn=document.getElementById('qn'),qbody=document.getElementById('qbody');
-function rq(){ans=false;qn.disabled=true;qe.className='exp';const it=quiz[qi];qt.textContent=(qi+1)+'. '+it.q;qo.innerHTML='';qbar.style.width=(qi/quiz.length*100)+'%';it.o.forEach((o,i)=>{const b=document.createElement('button');b.className='opt';b.textContent=o;b.onclick=()=>pick(i,b,it);qo.appendChild(b);});}
-function pick(i,b,it){if(ans)return;ans=true;[...qo.children].forEach((x,j)=>{x.disabled=true;if(j===it.a)x.classList.add('ok');});if(i!==it.a)b.classList.add('no');if(i===it.a)sc++;qs.textContent=sc+' / '+quiz.length;qe.textContent='✔ '+it.ex;qe.className='exp show';qn.disabled=false;}
-qn.onclick=()=>{if(qi<quiz.length-1){qi++;rq();}else{qbar.style.width='100%';const p=Math.round(sc/quiz.length*100);qbody.innerHTML='<div class="qr"><div class="big">'+sc+' / '+quiz.length+'</div><p>'+(p>=80?'Ausgezeichnet!':p>=50?'Gut gemacht!':'Weiter üben!')+' ('+p+'%)</p></div>';qn.textContent='Neu';qn.onclick=()=>location.reload();}};
-rq();
+  <section data-section="test" data-words="11" id="p-test" class="lx-panel" role="tabpanel" aria-labelledby="t-test">
+      <div class="lx-ph">
+        <h2>Тест</h2>
+        <p class="lx-kicker"><span class="lx-kicker__ico"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M21.801 10A10 10 0 1 1 17 3.335" /> <path d="m9 11 3 3L22 4" /> </svg></span><span lang="de">Test</span></p>
+        <p>Вопросы по словам и фразам урока. Нужно 80%, чтобы урок засчитался.</p>
+      </div>
+      <a-quiz ref="l-206.check1"></a-quiz>
+      <div class="lx-res" data-ui hidden></div>
+      <div class="lx-foot" data-ui><button type="button" class="lx-btn lx-foot__next" data-tab-go="merkzettel">Дальше: итог</button></div>
+  </section>
+
+  <section data-section="merkzettel" data-words="53" id="p-merkzettel" class="lx-panel" role="tabpanel" aria-labelledby="t-merkzettel">
+      <div class="lx-ph">
+        <h2>Итог урока</h2>
+        <p class="lx-kicker"><span class="lx-kicker__ico"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M13.4 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-7.4" /> <path d="M2 6h4" /> <path d="M2 10h4" /> <path d="M2 14h4" /> <path d="M2 18h4" /> <path d="M21.378 5.626a1 1 0 1 0-3.004-3.004l-5.01 5.012a2 2 0 0 0-.506.854l-.837 2.87a.5.5 0 0 0 .62.62l2.87-.837a2 2 0 0 0 .854-.506z" /> </svg></span><span lang="de">Merkzettel</span></p>
+        <div class="lx-cheat__ctrl" data-ui><label class="lx-switch"><input type="checkbox" data-hide-ru> Скрыть перевод</label></div>
+      </div>
+      <table class="lx-table"><tbody>
+        <tr><td lang="de" data-say="der Nebel"><i class="lx-art lx-art--der">der</i> Nebel<small data-ui><span>мн. ч.</span> die Nebel</small></td><td>туман</td></tr>
+        <tr><td lang="de" data-say="der Schauer"><i class="lx-art lx-art--der">der</i> Schauer<small data-ui><span>мн. ч.</span> die Schauer</small></td><td>короткий ливень</td></tr>
+        <tr><td lang="de" data-say="das Gewitter"><i class="lx-art lx-art--das">das</i> Gewitter<small data-ui><span>мн. ч.</span> die Gewitter</small></td><td>гроза</td></tr>
+        <tr><td lang="de" data-say="der Hagel"><i class="lx-art lx-art--der">der</i> Hagel<small data-ui><span>только ед. ч.</span></small></td><td>град</td></tr>
+        <tr><td lang="de" data-say="der Regenbogen"><i class="lx-art lx-art--der">der</i> Regenbogen<small data-ui><span>мн. ч.</span> die Regenbogen</small></td><td>радуга</td></tr>
+        <tr><td lang="de" data-say="das Unwetter"><i class="lx-art lx-art--das">das</i> Unwetter<small data-ui><span>мн. ч.</span> die Unwetter</small></td><td>буря, сильная непогода</td></tr>
+        <tr><td lang="de" data-say="die Vorhersage"><i class="lx-art lx-art--die">die</i> Vorhersage<small data-ui><span>мн. ч.</span> die Vorhersagen</small></td><td>прогноз</td></tr>
+        <tr><td lang="de" data-say="die Hitze"><i class="lx-art lx-art--die">die</i> Hitze<small data-ui><span>только ед. ч.</span></small></td><td>жара</td></tr>
+        <tr><td lang="de" data-say="die Kälte"><i class="lx-art lx-art--die">die</i> Kälte<small data-ui><span>только ед. ч.</span></small></td><td>холод</td></tr>
+        <tr><td lang="de" data-say="steigen">steigen<small data-ui>er steigt, ist gestiegen</small></td><td>расти, подниматься</td></tr>
+        <tr><td lang="de" data-say="sinken">sinken<small data-ui>er sinkt, ist gesunken</small></td><td>падать, опускаться</td></tr>
+        <tr><td lang="de" data-say="rechnen">rechnen<small data-ui>er rechnet, hat gerechnet</small></td><td>ожидать, быть готовой к чему-то</td></tr>
+        <tr><td lang="de" data-say="aufziehen">aufziehen<small data-ui>er zieht auf, ist aufgezogen</small></td><td>надвигаться (о тучах)</td></tr>
+        <tr><td lang="de" data-say="heiter">heiter</td><td>ясный (о небе)</td></tr>
+        <tr><td lang="de" data-say="wechselhaft">wechselhaft</td><td>переменчивый</td></tr>
+        <tr><td lang="de" data-say="schwül">schwül<small data-ui>schwüler, am schwülsten</small></td><td>душный, влажный</td></tr>
+        <tr><td lang="de" data-say="trocken">trocken<small data-ui>trockener, am trockensten</small></td><td>сухой</td></tr>
+        <tr><td lang="de" data-say="mild">mild<small data-ui>milder, am mildesten</small></td><td>мягкий (о климате)</td></tr>
+        <tr><td lang="de" data-say="die Jahreszeit"><i class="lx-art lx-art--die">die</i> Jahreszeit<small data-ui><span>мн. ч.</span> die Jahreszeiten</small></td><td>время года</td></tr>
+        <tr><td lang="de" data-say="blühen">blühen<small data-ui>er blüht, hat geblüht</small></td><td>цвести</td></tr>
+        <tr><td lang="de" data-say="das Laub"><i class="lx-art lx-art--das">das</i> Laub<small data-ui><span>только ед. ч.</span></small></td><td>листва</td></tr>
+        <tr><td lang="de" data-say="der Frost"><i class="lx-art lx-art--der">der</i> Frost<small data-ui><span>мн. ч.</span> die Fröste</small></td><td>мороз</td></tr>
+        <tr><td lang="de" data-say="das Glatteis"><i class="lx-art lx-art--das">das</i> Glatteis<small data-ui><span>только ед. ч.</span></small></td><td>гололёд</td></tr>
+        <tr><td lang="de" data-say="frieren">frieren<small data-ui>er friert, hat gefroren</small></td><td>мёрзнуть</td></tr>
+        <tr><td lang="de" data-say="schmelzen">schmelzen<small data-ui>er schmilzt, ist geschmolzen</small></td><td>таять</td></tr>
+        <tr><td lang="de" data-say="Es regnet in Strömen">Es regnet in Strömen</td><td>льёт как из ведра</td></tr>
+        <tr><td lang="de" data-say="Mir ist kalt">Mir ist kalt</td><td>мне холодно</td></tr>
+        <tr><td lang="de" data-say="bei jedem Wetter">bei jedem Wetter</td><td>в любую погоду</td></tr>
+      </tbody></table>
+      
+      
+  </section>
+</main>
+
+<template data-achievement data-title="+28 слов в копилке" data-kicker="Урок пройден" data-text="Погода и времена года. Эти слова теперь твои.">
+  <svg class="lx-stamp" viewBox="0 0 160 160" aria-hidden="true">
+    <defs><path id="lx-ring" d="M80 80m-57 0a57 57 0 1 1 114 0a57 57 0 1 1-114 0"/></defs>
+    <circle cx="80" cy="80" r="74" fill="var(--lx-paper)" stroke="var(--lx-accent)" stroke-width="5"/>
+    <circle cx="80" cy="80" r="45" fill="none" stroke="var(--lx-accent)" stroke-width="1.5" stroke-dasharray="3 4"/>
+    <text font-size="14" font-weight="800" fill="var(--lx-accent)"><textPath href="#lx-ring" textLength="352" lengthAdjust="spacing">Köln · B1 · Köln · B1 · Köln · B1 · </textPath></text>
+    <text class="lx-stamp__n" x="80" y="88" text-anchor="middle" font-size="34" font-weight="900" fill="var(--lx-accent)">+28</text>
+    <text x="80" y="107" text-anchor="middle" font-size="13" font-weight="800" fill="var(--lx-ink)">Wörter</text>
+  </svg>
+</template>
+
+<script src="../kit/v1/gsap.min.js"></script>
+<script type="module" src="../kit/v1/kit.js"></script>
+<script src="../kit/v1/tracker.js" defer></script>
+<script src="../kit/v1/lexicon.js" defer></script>
+<script type="module">
+/* l-206: pixel Cologne on a canvas, a sentence of blocks where es never disappears, thermometer for um and auf */
+(function () {
+  const $ = (s, r = document) => r.querySelector(s);
+  const $$ = (s, r = document) => [...r.querySelectorAll(s)];
+  const gsap = window.gsap;
+  const calm = matchMedia('(prefers-reduced-motion: reduce)').matches || !gsap;
+  const el = (tag, cls, html) => { const e = document.createElement(tag); if (cls) e.className = cls; if (html) e.innerHTML = html; return e; };
+  const say = (t) => window.LessonKit?.speak(t);
+  /* story words stay in place: gsap measures a hidden inline element by moving it and puts it back before the next element */
+  $$('.lx-tw').forEach((w) => w.after(document.createElement('i')));
+
+  /* long compounds break at their seam */
+  const SEAM = ['Luft-feuchtigkeit', 'Jahres-zeiten', 'Jahres-zeit', 'Regen-bogen', 'wechsel-haft', 'aus-rutschen'];
+  $$('.lx-card__tr, .lx-card__sub b, .lx-card dd, .lx-table td[lang]').forEach((e) => {
+    const w = document.createTreeWalker(e, NodeFilter.SHOW_TEXT);
+    while (w.nextNode()) SEAM.forEach((m) => { w.currentNode.data = w.currentNode.data.replace(m.replace('-', ''), m.replace('-', '\u00ad')); });
+  });
+
+  /* ---------- the world: 200 x 120 pixels ---------- */
+  function world(cv) {
+    const W = 200; const H = 120; const FAR = 62; const NEAR = 86;
+    const c = cv.getContext('2d'); cv.width = W; cv.height = H; c.imageSmoothingEnabled = false;
+    const px = (x, y, w, h, f) => { c.fillStyle = f; c.fillRect(Math.round(x), Math.round(y), w, h); };
+    const rnd = (a, b) => a + Math.random() * (b - a);
+    const SKY = { sonnig: ['#4FA9E8', '#63B6EE', '#86CBF4', '#AFDEF8'], regnet: ['#5B6B79', '#677887', '#748694', '#8395A2'], schneit: ['#8FA6B8', '#9FB4C4', '#B1C3D0', '#C6D4DE'], hagelt: ['#50606E', '#5E6F7D', '#70828F', '#8595A1'], blitzt: ['#2B3544', '#364254', '#435166', '#53637A'], neblig: ['#A3B0B6', '#AFBBC0', '#BBC5CA', '#C8D0D4'] };
+    const LEAF = { 1: ['#F7A8C9', '#EC7FAE', '#FFD3E4'], 2: ['#4FA23F', '#36802B', '#73C05D'], 3: ['#EE9A3A', '#D2642B', '#F9C74F'], 4: 0 };
+    const GRASS = { 1: ['#6CBB4E', '#4E9A3A'], 2: ['#5DA344', '#437F31'], 3: ['#A9A24A', '#867F35'], 4: ['#F2F7FA', '#CFDDE6'] };
+    let mode = 'sonnig'; let sea = 1; let t = 0; let bow = 0; let bolt = 0; let next = 60; let flash = 0; let parts = [];
+    const clouds = [[10, 9, 34], [58, 20, 24], [96, 6, 40], [142, 17, 28], [176, 8, 32]].map(([x, y, w], i) => ({ x, y, w, s: 0.05 + i * 0.012 }));
+    const part = () => {
+      if (mode === 'schneit') return { x: rnd(0, W), y: rnd(-10, H), v: rnd(0.35, 0.7), p: rnd(0, 6) };
+      if (mode === 'hagelt') return { x: rnd(0, W), y: rnd(-40, NEAR), v: rnd(2.4, 3.2), b: 0 };
+      if (mode === 'sonnig' || mode === 'neblig') return { x: rnd(0, W), y: rnd(40, NEAR), v: rnd(0.18, 0.4), p: rnd(0, 6) };
+      return { x: rnd(0, W), y: rnd(0, H), v: mode === 'blitzt' ? 3.6 : 2.8, l: mode === 'blitzt' ? 6 : 4 };
+    };
+    const spawn = () => { const n = { regnet: 90, blitzt: 110, schneit: 80, hagelt: 60, sonnig: sea === 1 || sea === 3 ? 14 : 0, neblig: sea === 3 ? 8 : 0 }[mode]; parts = Array.from({ length: n }, part); };
+
+    const cloud = (x, y, w, a, b) => { px(x, y, w, 7, a); px(x + 5, y - 5, w - 14, 5, a); px(x + 9, y - 8, Math.max(6, w - 26), 3, a); px(x, y + 7, w, 3, b); };
+    /* the cathedral: two stepped spires, a gable with a rose window, a long nave */
+    const dom = (x) => {
+      const A = '#565B66'; const B = '#434852'; const L = '#6D7380'; const base = FAR + 2;
+      const spire = (cx) => {
+        [1, 1, 1, 3, 1, 1, 3, 3, 3, 3, 5, 5, 5, 5, 7, 7, 7, 7].forEach((w, i) => px(cx - (w >> 1), base - 46 + i, w, 1, i % 4 === 2 ? L : A));
+        px(cx - 4, base - 28, 9, 28, A); px(cx - 4, base - 28, 2, 28, L); px(cx + 3, base - 28, 2, 28, B);
+        px(cx - 5, base - 30, 1, 4, A); px(cx + 5, base - 30, 1, 4, B); px(cx - 5, base - 17, 11, 1, L); px(cx - 5, base - 8, 11, 1, L);
+        [[-1, 26, 7], [1, 26, 7], [-1, 14, 5], [1, 14, 5]].forEach(([a, b, h]) => px(cx + a, base - b, 1, h, '#23262D'));
+      };
+      px(x + 20, base - 20, 34, 20, B); for (let i = 0; i < 6; i++) { px(x + 22 + i * 5, base - 15, 2, 9, '#2B2E36'); px(x + 25 + i * 5, base - 23, 1, 23, A); }
+      [0, 1, 2, 3, 4].forEach((i) => px(x + 20, base - 25 + i, 30 + i, 1, i ? '#3B4049' : L)); px(x + 38, base - 36, 1, 11, B); px(x + 37, base - 30, 3, 5, B);
+      spire(x + 5); spire(x + 19);
+      px(x + 10, base - 22, 5, 22, B); px(x + 11, base - 25, 3, 3, B); px(x + 12, base - 28, 1, 3, A); px(x + 11, base - 19, 3, 3, '#F2C45A'); px(x + 11, base - 9, 3, 9, '#23262D');
+    };
+    const HOUSE = ['#E9B44C', '#D9674A', '#F3E3C3', '#7FAE92', '#E58E73', '#F6D28B', '#8FB3D0', '#C8553D'];
+    const houses = () => { let x = 76; HOUSE.forEach((f, i) => { const h = 11 + (i * 5) % 6; const y = FAR + 2 - h; px(x, y, 7, h, f); px(x + 1, y - 2, 5, 2, i % 2 ? '#7A4A36' : '#59606A'); px(x + 2, y - 4, 3, 2, i % 2 ? '#7A4A36' : '#59606A'); for (let k = 0; k < 2; k++) { const lit = mode === 'blitzt' || mode === 'neblig'; px(x + 1, y + 2 + k * 4, 2, 2, lit ? '#FFE27A' : '#4C5A66'); px(x + 4, y + 2 + k * 4, 2, 2, lit ? '#FFE27A' : '#4C5A66'); } if (sea === 4) px(x + 2, y - 5, 3, 1, '#fff'); x += 7; }); };
+    const bridge = () => {
+      const f = '#5E7F6E'; const y = FAR - 1;
+      for (let a = 0; a < 3; a++) { const cx = 146 + a * 24; for (let i = -11; i <= 11; i++) { const h = Math.round(12 * Math.sqrt(1 - (i * i) / 132)); px(cx + i, y - h, 1, 2, f); if (i % 4 === 0 && h > 3) px(cx + i, y - h, 1, h, '#7C9C8B'); } px(cx - 13, y - 5, 2, 14, '#8A7F70'); }
+      px(133, y, 70, 2, '#40594D'); px(133, y + 2, 70, 1, '#2F443A');
+    };
+    const river = () => { const f = { sonnig: '#4F96CF', regnet: '#58768C', schneit: '#7C9BB0', hagelt: '#55707F', blitzt: '#34506B', neblig: '#93A5AE' }[mode]; px(0, FAR + 2, W, NEAR - FAR, f); px(0, FAR + 2, W, 1, '#2F4A5C'); for (let i = 0; i < 26; i++) { const x = (i * 37 + t * (0.12 + (i % 3) * 0.05)) % (W + 12) - 8; px(x, FAR + 6 + (i * 7) % 17, 5 + (i % 3) * 3, 1, 'rgba(255,255,255,.34)'); } };
+    const barge = () => { const x = W - ((t * 0.16) % (W + 90)); const y = FAR + 12 + (Math.sin(t * 0.05) > 0 ? 0 : 1); px(x, y, 46, 5, '#33404C'); px(x + 2, y + 5, 42, 1, '#1F2A33'); px(x - 2, y, 2, 2, '#33404C'); px(x + 4, y - 3, 26, 3, '#C8553D'); px(x + 34, y - 7, 9, 7, '#F4F1E8'); px(x + 35, y - 5, 3, 2, '#4C5A66'); px(x + 39, y - 5, 3, 2, '#4C5A66'); px(x + 44, y - 9, 1, 9, '#33404C'); px(x + 45, y - 9, 4, 2, '#F2C45A'); };
+    const tree = (x, b, s) => {
+      const f = LEAF[sea]; const sway = Math.round(Math.sin(t * 0.05 + x) * (mode === 'blitzt' ? 1.6 : 0.45));
+      px(x, b - 16 * s, 3 * s, 16 * s, '#6B4A2E'); px(x, b - 16 * s, 1, 16 * s, '#8A6340');
+      if (!f) {
+        px(x, b - 24 * s, 2 * s, 9 * s, '#6B4A2E');
+        [[1, 17, 1, 8], [0, 15, -1, 8], [1, 23, 1, 6], [0, 21, -1, 6], [1, 26, 1, 4], [0, 25, -1, 4]].forEach(([o, h, d, n]) => { for (let i = 0; i < n * s; i++) { const X = x + o * s + d * (i + 1); const Y = b - h * s - i * 1.25; px(X, Y, 1.6, 2, '#6B4A2E'); if (i % 3 === 1) px(X, Y - 1, 2, 1, '#fff'); if (i === Math.round(n * s) - 3) px(X + d, Y, 2, 1, '#6B4A2E'); } });
+        return; }
+      px(x - 9 * s + sway, b - 28 * s, 21 * s, 11 * s, f[0]); px(x - 6 * s + sway, b - 35 * s, 15 * s, 8 * s, f[0]); px(x - 7 * s + sway, b - 19 * s, 17 * s, 4 * s, f[1]); px(x + 5 * s + sway, b - 27 * s, 6 * s, 8 * s, f[1]);
+      [[-6, 26], [-2, 32], [3, 24], [-4, 21], [4, 31], [8, 22]].forEach(([a, h]) => px(x + a * s + sway, b - h * s, 2 * s, 2 * s, f[2]));
+    };
+    const wheel = (x, y) => { px(x + 2, y, 5, 1, '#22282C'); px(x + 2, y + 8, 5, 1, '#22282C'); px(x, y + 2, 1, 5, '#22282C'); px(x + 8, y + 2, 1, 5, '#22282C'); px(x + 1, y + 1, 1, 1, '#22282C'); px(x + 7, y + 1, 1, 1, '#22282C'); px(x + 1, y + 7, 1, 1, '#22282C'); px(x + 7, y + 7, 1, 1, '#22282C'); const k = t * 0.09; px(x + 4 + Math.cos(k) * 2, y + 4 + Math.sin(k) * 2, 1, 1, '#8D99A6'); px(x + 4 - Math.cos(k) * 2, y + 4 - Math.sin(k) * 2, 1, 1, '#8D99A6'); px(x + 4, y + 4, 1, 1, '#22282C'); };
+    const stella = (x, b) => {
+      const wet = /regnet|blitzt|hagelt/.test(mode); const coat = wet ? '#FFD83D' : { 1: '#E2453C', 2: '#3FA9C9', 3: '#C8553D', 4: '#7A4FB0' }[sea]; const up = Math.sin(t * 0.09) > 0 ? 0 : 1;
+      wheel(x, b - 9); wheel(x + 15, b - 9); px(x + 4, b - 6, 8, 1, '#C5372D'); px(x + 11, b - 12, 1, 7, '#C5372D'); px(x + 6, b - 11, 11, 1, '#C5372D'); px(x + 17, b - 14, 1, 8, '#C5372D'); px(x + 16, b - 15, 4, 1, '#22282C'); px(x + 5, b - 13, 4, 1, '#22282C');
+      px(x + 9, b - 13, 3, 5 - up, '#34457E'); px(x + 10, b - 8 - up, 3, 3, '#34457E'); px(x + 6, b - 22, 7, 9, coat); px(x + 11, b - 20, 5, 2, coat); px(x + 16, b - 19, 2, 2, '#E8B08C');
+      px(x + 8, b - 29, 6, 7, '#E8B08C'); px(x + 6, b - 31, 8, 3, '#6A3B22'); px(x + 6, b - 29, 2, 8, '#6A3B22'); px(x + 12, b - 27, 1, 2, '#22282C');
+      if (sea === 4) { px(x + 6, b - 32, 9, 3, '#E2453C'); px(x + 9, b - 34, 3, 2, '#fff'); px(x + 7, b - 22, 7, 2, '#F2C45A'); }
+      if (wet) { px(x + 14, b - 40, 1, 20, '#59606A'); [[3, 2], [9, 2], [15, 2], [23, 2]].forEach(([w, h], i) => px(x + 14 - (w >> 1), b - 48 + i * 2, w, h, i % 2 ? '#C5372D' : '#E2453C')); }
+      else if (sea === 2 && mode === 'sonnig') px(x + 11, b - 27, 3, 2, '#22282C');
+    };
+    const dog = (x, b) => { const j = Math.sin(t * 0.25) > 0 ? 1 : 0; px(x, b - 6, 13, 4, '#8A4B2A'); px(x + 11, b - 9, 5, 4, '#8A4B2A'); px(x + 16, b - 7, 2, 2, '#22282C'); px(x + 11, b - 8, 2, 4, '#5E2F18'); px(x - 2, b - 7 - j, 2, 1, '#8A4B2A'); [1, 4, 9, 11].forEach((k, i) => px(x + k, b - 2, 1, i % 2 === j ? 2 : 1, '#5E2F18')); };
+    const ground = () => {
+      const g = GRASS[sea]; px(0, NEAR, W, 11, g[0]); px(0, NEAR, W, 1, sea === 4 ? '#fff' : '#8FD070'); px(0, NEAR + 7, W, 5, '#C9B48E'); px(0, NEAR + 7, W, 1, '#DCCBA8'); px(0, NEAR + 12, W, 4, g[0]);
+      const fringe = () => { for (let x = 0; x < W; x += 5) px(x, NEAR + 15, 3 + (x % 3), 2 + (x * 7) % 3, g[1]); };
+      for (let y = NEAR + 16; y < H; y += 4) for (let x = 0; x < W; x += 4) px(x, y, 4, 4, ['#7A5637', '#6B4A2E', '#8B613E', '#6B4A2E', '#74502F'][(x * 3 + y * 5 + ((x * y) >> 3)) % 5]);
+      fringe();
+      if (sea === 1) for (let i = 0; i < 9; i++) { px(8 + i * 22, NEAR + 3, 2, 2, i % 2 ? '#fff' : '#FFD83D'); px(8 + i * 22, NEAR + 5, 1, 1, '#36802B'); }
+      if (sea === 3) for (let i = 0; i < 16; i++) px((i * 29) % W, NEAR + 2 + (i * 5) % 13, 2, 1, ['#D2642B', '#F9C74F', '#EE9A3A'][i % 3]);
+      if (/regnet|blitzt/.test(mode)) { px(30, NEAR + 9, 20, 2, '#6E93AE'); px(140, NEAR + 9, 26, 2, '#6E93AE'); }
+    };
+    const draw = () => {
+      const s = SKY[mode]; s.forEach((f, i) => px(0, i * 17, W, 18, f));
+      if (mode === 'sonnig') { const r = 3 + Math.round(Math.sin(t * 0.06) * 1.4); px(158, 10, 18, 18, '#F2A03D'); px(160, 12, 14, 14, '#FFD83D'); px(165, 4 - r, 4, 4, '#FFD83D'); px(165, 30 + r, 4, 4, '#FFD83D'); px(150 - r, 17, 4, 4, '#FFD83D'); px(180 + r, 17, 4, 4, '#FFD83D'); }
+      if (bow > 0) ['#E2453C', '#F2A03D', '#FFD83D', '#5DBB46', '#4FA9E8', '#9C6ADE'].forEach((f, i) => { for (let a = 180; a <= 180 + 180 * Math.min(1, bow); a += 1.1) px(98 + Math.cos(a * Math.PI / 180) * (74 - i * 3), 74 + Math.sin(a * Math.PI / 180) * (66 - i * 3), 3, 3, f); });
+      const cl = { sonnig: ['#fff', '#D6E4EE'], regnet: ['#8C9AA6', '#76848F'], schneit: ['#DCE6EC', '#BDCBD5'], hagelt: ['#7C8A96', '#66737E'], blitzt: ['#485567', '#3A4555'], neblig: ['#D5DCE0', '#C5CED3'] }[mode];
+      clouds.forEach((o, i) => { if (mode === 'sonnig' && i % 2) return; cloud(o.x, o.y + 6, o.w, cl[0], cl[1]); });
+      const hill = mode === 'blitzt' ? '#33434A' : sea === 4 ? '#B9CBD6' : sea === 3 ? '#8E8A55' : '#6E9C78'; px(0, FAR - 8, 70, 10, hill); px(12, FAR - 12, 40, 4, hill); px(120, FAR - 9, 80, 11, hill); px(150, FAR - 14, 34, 5, hill);
+      bridge(); houses(); dom(22); river(); barge();
+      ground(); tree(14, NEAR + 6, 1); tree(182, NEAR + 6, 1); tree(112, NEAR + 3, 0.7);
+      stella(74, NEAR + 13); dog(48, NEAR + 13);
+      parts.forEach((p) => {
+        if (mode === 'schneit') px(p.x, p.y, 2, 2, '#fff');
+        else if (mode === 'hagelt') { px(p.x, p.y, 2, 2, '#fff'); px(p.x + 1, p.y + 1, 1, 1, '#A9D7EC'); } else if (mode === 'sonnig' || mode === 'neblig') px(p.x, p.y, 2, 1, LEAF[sea]?.[0] || '#fff');
+        else px(p.x, p.y, 1, p.l, mode === 'blitzt' ? '#B9D7F0' : '#CFE4F3');
+      });
+      if (mode === 'neblig') for (let i = 0; i < 7; i++) { const o = Math.sin(t * 0.012 + i * 1.7) * 22; px(-30 + o, 22 + i * 10, W + 60, 7, `rgba(228,234,237,${0.3 + (i % 3) * 0.1})`); }
+      if (bolt && flash > 0) { c.fillStyle = `rgba(255,255,255,${flash / 60})`; c.fillRect(0, 0, W, FAR); bolt.forEach(([x, y, w, h]) => px(x, y, w, h, '#FFF3A8')); }
+    };
+    const step = () => {
+      t++;
+      clouds.forEach((o) => { o.x += o.s * (mode === 'blitzt' ? 5 : 2); if (o.x > W) o.x = -o.w - 4; });
+      if (bow > 0) { bow += 0.03; if (bow > 7) bow = 0; }
+      parts.forEach((p) => {
+        if (mode === 'schneit') { p.p += 0.06; p.x += Math.sin(p.p) * 0.4; p.y += p.v; if (p.y > NEAR + 12) { p.y = -3; p.x = rnd(0, W); } } else if (mode === 'hagelt') { p.v += 0.12; p.y += p.v; if (p.y > NEAR + 9) { if (p.b < 2) { p.v = -1.5 + p.b * 0.5; p.b++; p.y = NEAR + 8; } else Object.assign(p, part(), { y: rnd(-30, -4) }); } } else if (mode === 'sonnig' || mode === 'neblig') { p.p += 0.08; p.x += 0.35 + Math.sin(p.p) * 0.4; p.y += p.v; if (p.y > NEAR + 12 || p.x > W) Object.assign(p, part(), { x: rnd(-10, W), y: rnd(46, 60) }); } else { p.x += mode === 'blitzt' ? 1.1 : 0.5; p.y += p.v; if (p.y > NEAR + 10) { p.y = -6; p.x = rnd(-10, W); } }
+      });
+      if (mode === 'blitzt') { if (flash > 0) flash--; if (--next < 0) { next = 70 + Math.random() * 60; flash = 9; let x = rnd(100, 170); bolt = []; for (let y = 26; y < FAR - 4; y += 5) { bolt.push([x, y, 2, 5]); const d = Math.round(rnd(-5, 5)); bolt.push([Math.min(x, x + d), y + 4, Math.abs(d) + 2, 2]); x += d; } } }
+    };
+    let on = true; let last = 0;
+    const loop = (now) => { if (!on) return; if (now - last > 48) { last = now; step(); draw(); } requestAnimationFrame(loop); };
+    spawn(); for (let i = 0; i < 90; i++) step(); draw();
+    if (!calm) { new IntersectionObserver(([e]) => { const was = on; on = e.isIntersecting; if (on && !was) requestAnimationFrame(loop); }).observe(cv); requestAnimationFrame(loop); }
+    return { set(m, s) { const sun = m === 'sonnig' && /regnet|hagelt|blitzt/.test(mode); mode = m; sea = s; if (m !== 'blitzt') { bolt = 0; flash = 0; } bow = sun ? (calm ? 1 : 0.02) : m === 'sonnig' ? bow : 0; next = 12; spawn(); if (calm) { for (let i = 0; i < 60; i++) { step(); } if (m === 'blitzt') { flash = 6; } } draw(); } };
+  }
+
+  const scene = $('.lx-scene');
+  if (scene) {
+    const cv = el('canvas', 'wt-cv'); cv.setAttribute('aria-hidden', 'true'); $('.wt-frame', scene).append(cv);
+    const box = el('div', 'wt-world'); scene.before(box); box.append(scene);
+    const w = world(cv);
+    const SEA = [['Frühling', 19], ['Sommer', 31], ['Herbst', 20], ['Winter', 30]];
+    const WET = [['sonnig', 'ist', 13], ['regnet', 'regnet', 32], ['hagelt', 'hagelt', 3], ['blitzt', 'blitzt', 35], ['schneit', 'schneit', 36], ['neblig', 'ist', 0]];
+    const ic = (i) => `<i class="wt-ic" style="--i:${i}"></i>`;
+    const hud = el('div', 'wt-hud', '<p class="wt-say"><button type="button" class="wt-line" aria-label="Wortstellung ändern"></button><button type="button" class="lx-say" aria-label="Anhören"></button></p><div class="wt-bar wt-bar--s" role="group" aria-label="Jahreszeit"></div><div class="wt-bar wt-bar--w" role="group" aria-label="Wetter"></div>');
+    hud.lang = 'de'; hud.dataset.ui = ''; box.append(hud);
+    $('.lx-say', hud).innerHTML = $('.lx-say__ico')?.outerHTML || '';
+    const line = $('.wt-line', hud);
+    let s = 2; let m = 1; let front = true; let touched = false;
+    const B = {}; ['time', 'verb', 'es', 'adj'].forEach((k) => { B[k] = el('span', `wt-b wt-b--${k}`); line.append(B[k]); });
+    line.append(el('span', 'wt-swap', '<svg viewBox="0 0 16 16" aria-hidden="true" shape-rendering="crispEdges"><path d="M2 4h9V1h1v1h1v1h1v1h1v1h-1v1h-1v1h-1v1h-1V6H2zM14 10H5V8H4v1H3v1H2v1H1v1h1v1h1v1h1v1h1v-3h9z" fill="currentColor"/></svg>'));
+    const text = () => [...line.querySelectorAll('.wt-b')].filter((x) => !x.hidden).map((x) => x.textContent).join(' ');
+    const put = (jump) => {
+      const old = new Map(Object.values(B).map((x) => [x, x.getBoundingClientRect()]));
+      const [name] = SEA[s]; const [key, verb] = WET[m]; const adj = verb === 'ist';
+      const cap = (x, on) => (on ? x[0].toUpperCase() + x.slice(1) : x);
+      B.time.textContent = cap(`im ${name}`, front); B.verb.textContent = verb; B.es.textContent = cap('es', !front); B.adj.textContent = adj ? key : ''; B.adj.hidden = !adj;
+      const order = front ? ['time', 'verb', 'es', 'adj'] : ['es', 'verb', 'time', 'adj'];
+      order.forEach((k) => line.insertBefore(B[k], $('.wt-swap', line)));
+      const end = order.filter((k) => !B[k].hidden).pop(); order.forEach((k) => B[k].classList.toggle('is-end', k === end));
+      $$('.wt-bar--s button', hud).forEach((b, i) => b.setAttribute('aria-pressed', String(i === s)));
+      $$('.wt-bar--w button', hud).forEach((b, i) => b.setAttribute('aria-pressed', String(i === m)));
+      w.set(key, s + 1);
+      if (calm) return;
+      order.forEach((k, i) => {
+        const x = B[k]; const a = old.get(x); const n = x.getBoundingClientRect(); if (!n.width) return;
+        gsap.killTweensOf(x);
+        if (jump && a.width) { gsap.fromTo(x, { x: a.left - n.left, y: a.top - n.top }, { x: 0, y: 0, duration: 0.6, ease: 'steps(10)', clearProps: 'transform' }); if (k === 'es') gsap.fromTo(x, { marginTop: 0 }, { marginTop: -26, duration: 0.3, yoyo: true, repeat: 1, ease: 'steps(5)', clearProps: 'marginTop' }); } else gsap.fromTo(x, { y: k === 'es' ? -30 : -14, opacity: 0 }, { y: 0, opacity: 1, duration: 0.34, delay: i * 0.07, ease: 'steps(5)', clearProps: 'transform,opacity' });
+      });
+    };
+    SEA.forEach(([n, i], k) => { const b = el('button', 'wt-slot', `${ic(i)}<span>${n}</span>`); b.type = 'button'; b.addEventListener('click', () => { touched = true; s = k; if (k !== 3 && WET[m][0] === 'schneit') m = 1; put(); }); $('.wt-bar--s', hud).append(b); });
+    WET.forEach(([n, v, i], k) => { const b = el('button', 'wt-slot', ic(i)); b.type = 'button'; b.setAttribute('aria-label', v === 'ist' ? `es ist ${n}` : `es ${v}`); b.addEventListener('click', () => { touched = true; m = k; if (n === 'schneit') s = 3; put(); }); $('.wt-bar--w', hud).append(b); });
+    line.addEventListener('click', () => { touched = true; front = !front; put(true); });
+    $('.lx-say', hud).addEventListener('click', () => say(text()));
+    scene.addEventListener('click', () => { touched = true; m = (m + 1) % 6; if (WET[m][0] === 'schneit') s = 3; put(); });
+    put();
+    if (!calm) {
+      gsap.timeline({ defaults: { ease: 'steps(8)' } }).from('.lx-hero h1', { y: -40, opacity: 0, duration: 0.5, clearProps: 'transform,opacity' }, 0).from('.wt-frame', { scale: 0.86, opacity: 0, duration: 0.5, clearProps: 'transform,opacity' }, 0.1).from('.wt-slot', { y: 22, opacity: 0, duration: 0.3, stagger: 0.04, clearProps: 'transform,opacity' }, 0.4).from('.lx-stats li', { y: 18, opacity: 0, duration: 0.3, stagger: 0.07, clearProps: 'transform,opacity' }, 0.6);
+      /* a short tour: the sentence turns around once, then the sun brings the rainbow */
+      gsap.delayedCall(3, () => { if (!touched) { front = false; put(true); } });
+      gsap.delayedCall(5.4, () => { if (!touched) { front = true; put(true); } });
+      gsap.delayedCall(7.6, () => { if (!touched) { m = 0; put(); } });
+    }
+  }
+
+  /* ---------- thermometer: um how much, auf which mark ---------- */
+  const cards = $('.lx-cards[data-g="1"]');
+  if (cards) {
+    const NUM = { 0: 'nu' + 'll', 5: 'fünf', 10: 'zehn', 15: 'fünfzehn', 20: 'zwanzig', 25: 'fünfundzwanzig', 30: 'dreißig', 35: 'fünfunddreißig', 40: 'vierzig', 45: 'fünfundvierzig' };
+    const word = (n) => (n < 0 ? `minus ${NUM[-n]}` : NUM[n]);
+    const T = [-10, -5, 0, 5, 10, 15, 20, 25, 30, 35];
+    const box = el('div', 'wt-th', `<div class="wt-th__scale" role="group" aria-label="Temperatur">${T.map((n) => `<button type="button" data-n="${n}" aria-pressed="false">${n < 0 ? '−' + -n : n}</button>`).join('')}<i class="wt-th__fill"></i></div><p class="wt-th__say"><span></span><button type="button" class="lx-say" aria-label="Anhören"></button></p>`);
+    box.lang = 'de'; box.dataset.ui = '';
+    $('.lx-say', box).innerHTML = $('.lx-say__ico')?.outerHTML || '';
+    let cur = 10; const out = $('.wt-th__say span', box); const fill = $('.wt-th__fill', box);
+    const go = (n, first) => {
+      const d = n - cur; if (!d && !first) return;
+      const up = d > 0; cur = n;
+      $$('[data-n]', box).forEach((b) => { b.setAttribute('aria-pressed', String(+b.dataset.n === n)); b.classList.toggle('is-in', +b.dataset.n <= n); });
+      fill.dataset.t = n <= 0 ? 'cold' : n < 20 ? 'mid' : 'hot'; fill.style.setProperty('--t', (T.indexOf(n) + 0.5) / T.length);
+      out.innerHTML = first ? 'Es sind <b>zehn</b> Grad.' : `Die Temperatur ${up ? 'steigt' : 'sinkt'} <b class="um">um ${word(Math.abs(d))}</b> <b class="auf">auf ${word(n)}</b> Grad.`;
+      if (!calm && !first) gsap.fromTo($$('b', out), { y: up ? 16 : -16, opacity: 0 }, { y: 0, opacity: 1, duration: 0.35, stagger: 0.12, ease: 'steps(5)', clearProps: 'transform,opacity' });
+    };
+    box.addEventListener('click', (e) => { const b = e.target.closest('[data-n]'); if (b) go(+b.dataset.n); });
+    $('.lx-say', box).addEventListener('click', () => say(out.textContent));
+    cards.prepend(box); go(10, true);
+  }
+
+  /* ---------- icons hop like items, story days drop in ---------- */
+  if (!calm) {
+    $$('.lx-card').forEach((c) => c.addEventListener('pointerenter', () => gsap.fromTo($('.lx-ico', c), { y: 0 }, { y: -6, duration: 0.12, yoyo: true, repeat: 1, ease: 'steps(3)', clearProps: 'transform' })));
+    const st = $('.lx-story');
+    if (st) { const io = new IntersectionObserver((l) => l.forEach((e) => { if (e.isIntersecting) { io.unobserve(e.target); gsap.from(e.target, { y: 24, opacity: 0, duration: 0.4, ease: 'steps(8)', clearProps: 'transform,opacity' }); } }), { rootMargin: '0px 0px -8% 0px' }); $$('p', st).slice(1).forEach((p) => io.observe(p)); }
+  }
+})();
 </script>
-</body></html>
+</body>
+</html>

@@ -5,12 +5,14 @@
   'use strict';
   const $ = (s, r = document) => r.querySelector(s);
   const $$ = (s, r = document) => [...r.querySelectorAll(s)];
+  const rich = 'rich' in document.body.dataset;
   const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
   const anim = () => !!window.gsap && !reduce;
   const say = (t) => window.LessonKit?.speak(t);
   const tracker = (m, ...a) => window.LessonTracker?.[m]?.(...a);
   const el = (tag, cls, text) => { const e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; };
   const meta = (n) => $(`meta[name="lesson:${n}"]`)?.content || '';
+  const ui = (s, ...a) => (window.LX_EN?.[s] ?? s).replace(/\{(\d)\}/g, (_, n) => a[n]);
   const low = (s) => String(s || '').toLocaleLowerCase('de');
 
   /* ---------- локальный прогресс ученика: вкладки, выученные слова, открытые слова истории ---------- */
@@ -66,8 +68,10 @@
     }
     if (changed) {
       if (anim()) gsap.fromTo(panel, { opacity: 0, y: 14 }, { opacity: 1, y: 0, duration: 0.38, ease: 'power2.out', clearProps: 'transform,opacity' });
-      onEnter[key]?.(!entered.has(key));
+      const first = !entered.has(key);
+      onEnter[key]?.(first);
       entered.add(key);
+      dispatchEvent(new CustomEvent('lx:tab', { detail: { key, first, panel } }));
       dispatchEvent(new Event('scroll'));
     }
     return true;
@@ -115,7 +119,7 @@
   function ring() {
     const pct = Math.round((100 * done.size) / Math.max(1, keys.length));
     setRing($('.lx-app__ring'), pct, `${pct}%`);
-    $('.lx-app__prog')?.setAttribute('title', `Sections done: ${done.size} of ${keys.length}`);
+    $('.lx-app__prog')?.setAttribute('title', ui('Sections done: {0} of {1}', done.size, keys.length));
   }
   function mark(k) {
     if (!keys.includes(k) || done.has(k)) return;
@@ -129,7 +133,7 @@
     done.forEach((k) => renderDone(k, false));
     ring();
     /* какие вкладки засчитываются чтением: у лексики: словарь, история, диалоги, шпаргалка; урок маршрута задаёт свои в body[data-read] */
-    const readKeys = (document.body.dataset.read || 'woerter geschichte saetze argumente dialoge merkzettel').split(/\s+/);
+    const readKeys = (document.body.dataset.read || 'woerter bild geschichte saetze argumente schema dialoge merkzettel').split(/\s+/);
     addEventListener('lesson:read', (e) => { if (readKeys.includes(e.detail?.key)) mark(e.detail.key); });
     const practiceIds = $$('[data-section="uebung"] a-exercise').map((x) => x.getAttribute('ref'));
     const simId = $('a-exercise[data-sim]')?.getAttribute('ref');
@@ -203,7 +207,7 @@
     const flip = (c) => {
       const open = !c.classList.contains('is-flipped');
       const btn = $('.lx-card__flip', c);
-      const set = () => { c.classList.toggle('is-flipped', open); btn.textContent = open ? 'Word' : 'Examples'; btn.setAttribute('aria-expanded', String(open)); };
+      const set = () => { c.classList.toggle('is-flipped', open); btn.textContent = open ? ui('Word') : ui('Examples'); btn.setAttribute('aria-expanded', String(open)); };
       if (!anim()) { set(); return; }
       gsap.timeline()
         .to(c, { rotationY: 90, duration: 0.16, ease: 'power1.in', transformPerspective: 900 })
@@ -235,7 +239,7 @@
       if (c && e.target === c && (e.key === 'Enter' || e.key === ' ')) { e.preventDefault(); flip(c); }
     });
     $('[data-hide-ru]', sec).addEventListener('change', (e) => sec.classList.toggle('lx--quiz', e.target.checked));
-    onEnter.woerter = (first) => { if (first) cascade(cards.filter((c) => !c.hidden).slice(0, 12)); };
+    onEnter.woerter = (first) => { if (first && !rich) cascade(cards.filter((c) => !c.hidden).slice(0, 12)); };
   }
 
   /* ---------- история: немецкие вставки звучат, показывают перевод, считаются открытыми ---------- */
@@ -282,9 +286,9 @@
     }));
     update();
     onEnter.geschichte = (first) => {
-      if (!anim()) return;
+      if (!anim() || rich) return;
       gsap.from($$('p', box), { y: 18, opacity: 0, duration: 0.45, stagger: 0.12, ease: 'power2.out', clearProps: 'transform,opacity' });
-      if (first) gsap.fromTo(tws, { scale: 1 }, { scale: 1.12, duration: 0.18, yoyo: true, repeat: 1, stagger: 0.05, delay: 0.4, ease: 'power1.inOut', clearProps: 'transform' });
+      if (first) tws.forEach((w, i) => w.animate?.([{ scale: 1 }, { scale: 1.12 }, { scale: 1 }], { duration: 360, delay: 400 + i * 50, easing: 'ease-in-out' })); // без gsap: он на скрытой вкладке переносит слова в конец абзаца
     };
   }
 
@@ -337,6 +341,7 @@
         setTimeout(() => {
           typing.remove();
           reveal(l);
+          dispatchEvent(new CustomEvent('lx:line', { detail: { line: l, box } }));
           say($('.lx-msg__tr', l).dataset.say);
           busy = false;
           sync();
@@ -376,6 +381,7 @@
     const res = $('.lx-res');
     let mistakes = [];
     const fx = (exEl, cls) => {
+      dispatchEvent(new CustomEvent('lx:answer', { detail: { el: exEl, ok: cls === 'lx-fx-good' } }));
       exEl.classList.remove('lx-fx-good', 'lx-fx-bad');
       void exEl.offsetWidth;
       exEl.classList.add(cls);
@@ -429,15 +435,15 @@
       txt.textContent = `${pct}%`;
       svg.append(txt);
       const info = el('div', 'lx-res__info');
-      info.append(el('b', '', pass ? 'Test passed' : 'Still under 80%'), el('p', '', `${c} of ${t} correct. ${pass ? 'The lesson counts once you have read all sections.' : 'Look at the mistakes and take the test again.'}`));
+      info.append(el('b', '', pass ? ui('Test passed') : ui('Still under 80%')), el('p', '', ui('{0} of {1} correct. {2}', c, t, pass ? ui('The lesson counts once you have read the sections.') : ui('Look at your mistakes and take the quiz again.'))));
       const legend = el('p', 'lx-res__legend');
-      legend.append(el('span', 'is-good', `correct: ${c}`), el('span', 'is-bad', `mistakes: ${t - c}`));
+      legend.append(el('span', 'is-good', ui('correct: {0}', c)), el('span', 'is-bad', ui('mistakes: {0}', t - c)));
       info.append(legend);
       res.append(svg, info);
       if (mistakes.length) {
         const ol = el('ol', 'lx-res__list');
         mistakes.forEach((m) => { const li = el('li'); li.append(el('b', '', m.q), el('span', '', m.why)); ol.append(li); });
-        const h = el('p', 'lx-res__h', 'Mistakes and explanations');
+        const h = el('p', 'lx-res__h', ui('Mistakes and explanations'));
         res.append(h, ol);
       }
       res.classList.toggle('is-pass', pass);
@@ -459,6 +465,7 @@
     const who = data.character || { name: 'Bot', role: '' };
     const top = el('div', 'lx-sim__top');
     const ava = el('span', 'lx-sim__ava', who.name.slice(0, 1));
+    if (who.pic) ava.innerHTML = who.pic;
     const name = el('div', 'lx-sim__name');
     name.append(el('b', '', who.name), el('small', '', who.role));
     const dots = el('div', 'lx-sim__dots');
@@ -469,7 +476,7 @@
     feed.setAttribute('aria-live', 'polite');
     const choices = el('div', 'lx-sim__choices');
     const hint = el('p', 'lx-sim__hint');
-    const start = el('button', 'ak-btn', 'Start the chat');
+    const start = el('button', 'ak-btn', ui(rich ? 'Start the conversation' : 'Start the chat'));
     start.type = 'button';
     const foot = el('div', 'ak-ex__foot');
     foot.append(start);
@@ -485,6 +492,7 @@
       t.dataset.say = de;
       b.append(t, el('p', 'lx-sim__ru', ru));
       feed.append(b);
+      dispatchEvent(new CustomEvent('lx:line', { detail: { side, box: root.closest('.lx-quest') } }));
       if (anim()) gsap.from(b, { y: 12, opacity: 0, scale: 0.95, transformOrigin: side === 'me' ? 'right bottom' : 'left bottom', duration: 0.35, ease: 'back.out(2)' });
       feed.scrollTop = feed.scrollHeight;
       return b;
@@ -527,12 +535,13 @@
       if (!ok) {
         btn.disabled = true;
         btn.classList.add('is-wrong');
-        hint.textContent = `Hint: ${st.options[k].hint || st.explanation}`;
+        hint.textContent = ui('Hint: {0}', st.options[k].hint || st.explanation);
         if (anim()) gsap.fromTo(btn, { x: -8 }, { x: 0, duration: 0.5, ease: 'elastic.out(1, .3)' });
         return;
       }
       wait = true;
       if (tries === 1) correct++;
+      dispatchEvent(new CustomEvent('lx:answer', { detail: { el: btn, ok: true } }));
       dot(i, tries === 1 ? 'is-good' : 'is-ok');
       choices.replaceChildren();
       hint.textContent = '';
@@ -548,11 +557,11 @@
       if (data.final) { await typing(); bubble('bot', data.final.de, data.final.ru); }
       tracker('complete', { exerciseId: id, correct, total: steps.length });
       const r = el('div', 'lx-sim__done');
-      r.append(el('b', '', `${correct} of ${steps.length} on the first try`), el('span', '', correct === steps.length ? 'Like a local!' : 'Go through it once more: it will get easier.'));
+      r.append(el('b', '', ui('{0} of {1} on the first try', correct, steps.length)), el('span', '', correct === steps.length ? ui('Like a local!') : ui('Go through it once more: it will get easier.')));
       feed.append(r);
       feed.scrollTop = feed.scrollHeight;
       if (anim()) gsap.from(r, { scale: 0.8, opacity: 0, duration: 0.5, ease: 'back.out(2)' });
-      start.textContent = 'Again';
+      start.textContent = ui('Again');
       start.hidden = false;
     };
     const begin = () => {

@@ -1,338 +1,756 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="ru">
 <head>
-<script src="conf.js"></script>
-<script src="../app-kit/shim.min.js"></script>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>Energie & Ressourcen · B2–C1</title>
-<link href="../app-kit/fonts/9c5a3d4eea.css" rel="stylesheet">
-<style>
-:root{--bg:#0d1016;--bg2:#12161f;--paper:#161b26;--card:#1a212e;--ink:#e9edf4;--soft:#8a94a6;--line:#27303f;
---volt:#ffd23f;--volt2:#ffe07a;--cyan:#35d6c4;--cyan2:#6ee7da;--green:#5fcf6a;--green2:#86dd8f;--orange:#ff8a3c;
---voltbg:#3a3110;--cyanbg:#0f3835;--greenbg:#16361a;
---der:#35d6c4;--die:#ff8a3c;--das:#5fcf6a;}
-*{margin:0;padding:0;box-sizing:border-box}
-body{font-family:"Inter",sans-serif;color:var(--ink);line-height:1.55;-webkit-font-smoothing:antialiased;padding-bottom:40px;background:var(--bg);
-background-image:linear-gradient(rgba(255,210,63,.045) 1px,transparent 1px),linear-gradient(90deg,rgba(255,210,63,.045) 1px,transparent 1px);background-size:24px 24px}
-.wrap{max-width:580px;margin:0 auto;padding:0 16px}
-nav{position:sticky;top:0;z-index:5;background:rgba(13,16,22,.92);backdrop-filter:blur(11px);margin:0 -16px;padding:11px 16px;display:flex;gap:7px;overflow-x:auto;scrollbar-width:none;border-bottom:1px solid var(--volt)}
-nav::-webkit-scrollbar{display:none}
-nav a{flex:0 0 auto;font-family:"Space Mono";font-size:12px;font-weight:700;text-decoration:none;color:var(--volt);background:var(--paper);padding:6px 12px;border-radius:4px;white-space:nowrap;border:1px solid var(--line)}
-nav a:active{background:var(--volt);color:#1a1606}
-header{padding:30px 0 0}
-.panel{background:linear-gradient(160deg,#1a212e,#11151d);border:1px solid var(--volt);border-radius:14px;padding:22px 20px;position:relative;overflow:hidden;box-shadow:0 0 40px rgba(255,210,63,.1)}
-.panel::before{content:"";position:absolute;top:0;left:0;right:0;height:3px;background:linear-gradient(90deg,var(--volt),var(--cyan),var(--green),var(--orange));}
-.kick{display:inline-flex;align-items:center;gap:7px;font-family:"Space Mono";font-size:11px;letter-spacing:.06em;text-transform:uppercase;font-weight:700;color:var(--cyan);margin-bottom:10px}
-.kick svg{width:14px;height:14px}
-h1{font-family:"Space Grotesk";font-weight:700;font-size:clamp(2.3rem,11vw,3.6rem);line-height:.98;letter-spacing:-.02em}
-h1 .a{color:#fff}h1 .b{color:var(--volt)}
-.sub{font-size:1rem;color:var(--soft);margin-top:8px;font-weight:500}
-.gauge{margin-top:18px;display:flex;gap:10px;flex-wrap:wrap}
-.gauge span{display:inline-flex;align-items:center;gap:6px;font-family:"Space Mono";font-size:11px;font-weight:700;color:var(--volt2);background:var(--voltbg);padding:6px 12px;border-radius:6px;border:1px solid rgba(255,210,63,.3)}
-.gauge span svg{width:14px;height:14px}
-.gauge span.c{color:var(--cyan2);background:var(--cyanbg);border-color:rgba(53,214,196,.3)}
-.gauge span.g{color:var(--green2);background:var(--greenbg);border-color:rgba(95,207,106,.3)}
-.tags{display:flex;flex-wrap:wrap;gap:6px;margin-top:18px}
-.tag{font-family:"Space Mono";font-size:11px;font-weight:700;padding:6px 11px;border-radius:6px;background:var(--paper);color:var(--soft);border:1px solid var(--line)}
-.tag.on{background:var(--voltbg);color:var(--volt2);border-color:var(--volt)}
-.tag.t{background:var(--orange);color:#1a0f06;border-color:var(--orange)}
-.intro{font-size:.97rem;color:var(--soft);margin:18px 0;background:var(--paper);border:1px solid var(--line);border-left:4px solid var(--volt);border-radius:10px;padding:14px 16px}
-.intro b{color:var(--ink)}
-.leg{display:flex;flex-wrap:wrap;gap:14px;margin:14px 0;padding:13px 16px;background:var(--paper);border:1px solid var(--line);border-radius:10px}
-.leg span{display:flex;align-items:center;gap:6px;font-size:.84rem;font-weight:700}
-.sw{width:13px;height:13px;border-radius:50%}
-.art{font-weight:800;font-family:"Space Mono"}.art.der{color:var(--der)}.art.die{color:var(--die)}.art.das{color:var(--das)}
-.sh{display:flex;align-items:center;gap:11px;margin:46px 0 6px}
-.sh .n{flex:0 0 auto;width:42px;height:42px;border-radius:9px;background:var(--volt);color:#1a1606;display:grid;place-items:center;font-family:"Space Grotesk";font-weight:700;font-size:1.4rem}
-.sh h2{font-family:"Space Grotesk";font-size:1.55rem;font-weight:700;letter-spacing:-.01em;line-height:1.04}
-.sh .ln{flex:1;height:1px;background:var(--volt);opacity:.4}
-.ssub{color:var(--soft);font-size:.9rem;margin-bottom:14px;font-family:"Space Mono"}
-.lvl{margin:24px 0 9px;font-family:"Space Mono";font-weight:700;font-size:.72rem;letter-spacing:.04em;text-transform:uppercase;color:#06241f;background:var(--cyan);padding:6px 12px;border-radius:6px;display:inline-block}
-.lvl.l2{background:var(--orange);color:#1a0f06}.lvl.l3{background:var(--volt);color:#1a1606}
-.w{display:flex;gap:13px;align-items:flex-start;background:var(--card);border:1px solid var(--line);border-radius:11px;padding:13px 15px;margin-bottom:8px}
-.w .ic{flex:0 0 46px;width:46px;height:46px;border-radius:10px;display:grid;place-items:center;background:var(--cyanbg);color:var(--cyan2);border:1px solid var(--cyan)}
-.w.l2 .ic{background:#3a2414;color:var(--orange);border-color:var(--orange)}
-.w.l3 .ic{background:var(--voltbg);color:var(--volt2);border-color:var(--volt)}
-.w .ic svg{width:25px;height:25px}
-.w .t{font-size:1.09rem;font-weight:800;line-height:1.16}
-.w .tr{font-family:"Space Mono";font-size:.74rem;color:var(--cyan2);font-weight:400;margin-top:3px}.w .tr::before{content:"["}.w .tr::after{content:"]"}
-.w.l2 .tr{color:var(--orange)}.w.l3 .tr{color:var(--volt2)}
-.w .ru{font-size:.93rem;font-weight:700;margin-top:1px}
-.w .ex{font-size:.86rem;color:var(--soft);font-style:italic;margin-top:5px}
-.p{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:12px 15px;margin-bottom:7px;border-left:4px solid var(--volt)}
-.p .de{font-weight:800;font-size:1.01rem}
-.p .tr{font-family:"Space Mono";font-size:.73rem;color:var(--volt2);font-weight:400;margin-top:2px}
-.p .ru{font-size:.87rem;color:var(--soft);margin-top:1px}
-.booster{background:#080a0f;color:#d2d8e2;border-radius:13px;padding:22px 18px;margin-top:6px;border:1px solid var(--line);border-top:4px solid var(--orange)}
-.booster .bh{font-family:"Space Grotesk";font-weight:700;font-size:1.05rem;color:var(--orange);margin:24px 0 12px;display:flex;align-items:center;gap:9px}
-.booster .bh:first-child{margin-top:0}
-.booster .bh svg{width:19px;height:19px}
-.booster .bh.cy{color:var(--cyan2)}.booster .bh.vo{color:var(--volt2)}
-.red{background:rgba(255,255,255,.04);border-left:3px solid var(--volt);padding:10px 13px;margin-bottom:7px;border-radius:0 8px 8px 0}
-.red .de{font-weight:600;font-size:.98rem;color:#fff}
-.red .ru{font-size:.85rem;color:var(--soft);margin-top:1px}
-.gram{background:var(--card);color:var(--ink);padding:15px 16px;border-radius:10px}
-.gram p{font-size:.91rem;line-height:1.58;margin-bottom:6px}
-.gram .ex{font-family:"Space Mono";font-size:.83rem;background:var(--cyanbg);padding:9px 12px;margin:7px 0;border-radius:8px;line-height:1.5}
-.gram b{color:var(--cyan2)}.gram .o{color:var(--volt2);font-weight:700}.gram u{color:var(--volt2);text-decoration:none;font-weight:700}
-.wb{display:grid;gap:7px;margin-top:4px}
-.wbi{background:var(--card);color:var(--ink);padding:11px 14px;border-radius:10px;border:1px solid var(--line)}
-.wbi .root{font-family:"Space Grotesk";font-weight:700;font-size:.98rem;color:var(--volt2)}
-.wbi .deriv{font-size:.86rem;color:var(--soft);margin-top:3px;line-height:1.55}
-.wbi .deriv b{color:var(--ink);font-weight:700}
-.pair{display:flex;align-items:center;gap:8px;padding:9px 0;border-bottom:1px solid rgba(255,255,255,.08);font-size:.93rem}
-.pair .l,.pair .r{font-weight:600;color:#fff}
-.pair .sym{font-family:"Space Mono";font-weight:700;color:var(--volt2);width:18px;text-align:center;flex:0 0 18px}
-.pair .pru{margin-left:auto;font-size:.79rem;color:var(--soft);text-align:right}
-.chat{background:var(--paper);border:1px solid var(--line);border-radius:13px;overflow:hidden}
-.chat .top{background:linear-gradient(90deg,var(--volt),var(--orange));color:#1a1206;padding:14px;font-family:"Space Grotesk";font-weight:700;text-align:center;font-size:1.05rem}
-.chat .body{padding:15px}
-.msg{max-width:85%;margin-bottom:9px;padding:11px 14px;font-size:.92rem;line-height:1.45;border-radius:11px}
-.msg.l{background:var(--card);border-bottom-left-radius:3px}
-.msg.r{background:var(--voltbg);color:var(--ink);margin-left:auto;border-bottom-right-radius:3px;border:1px solid var(--volt)}
-.msg b{font-weight:800;text-decoration:underline;text-underline-offset:2px;color:var(--volt2)}
-.msg.l b{color:var(--cyan2)}
-.msg .who{display:block;font-family:"Space Mono";font-size:.64rem;text-transform:uppercase;letter-spacing:.04em;opacity:.7;font-weight:700;margin-bottom:2px}
-.read{background:var(--paper);border:1px solid var(--line);border-top:4px solid var(--orange);border-radius:13px;padding:20px 18px}
-.read h3{font-family:"Space Grotesk";font-weight:700;font-size:1.45rem;margin-bottom:10px;color:var(--volt)}
-.read p{font-size:1rem;line-height:1.74}.read b{font-weight:700;color:var(--cyan2)}
-.read .ru{margin-top:14px;padding-top:13px;border-top:1px dashed var(--line);font-size:.92rem;color:var(--soft);line-height:1.62}
-.read .ru b{color:var(--soft);font-weight:700}
-.tgl{margin-top:13px;background:var(--volt);color:#1a1606;border:none;padding:11px 24px;border-radius:7px;font-family:"Space Mono";font-weight:700;cursor:pointer}
-.quiz{background:var(--paper);border:1px solid var(--line);border-radius:13px;padding:20px 18px}
-.qp{height:8px;background:var(--line);border-radius:999px;overflow:hidden;margin-bottom:16px}.qp i{display:block;height:100%;background:linear-gradient(90deg,var(--volt),var(--orange));width:0;transition:.4s}
-.qt{font-family:"Space Grotesk";font-size:1.25rem;font-weight:700;margin-bottom:13px;line-height:1.25}
-.opt{display:block;width:100%;text-align:left;background:var(--card);border:1px solid var(--line);padding:12px 15px;margin-bottom:8px;border-radius:10px;font-family:inherit;font-size:.95rem;font-weight:700;color:var(--ink);cursor:pointer}
-.opt.ok{background:var(--greenbg);border-color:var(--green);color:var(--green2)}
-.opt.no{background:#3a2414;border-color:var(--orange);color:var(--orange)}
-.exp{font-size:.86rem;color:var(--soft);margin-top:2px;padding:12px 14px;background:var(--cyanbg);border-radius:8px;display:none}.exp.show{display:block}
-.qf{display:flex;justify-content:space-between;align-items:center;margin-top:13px;gap:10px}.qs{font-family:"Space Mono";font-weight:700;font-size:.95rem;color:var(--volt2)}
-.qn{background:var(--volt);color:#1a1606;border:none;padding:11px 24px;border-radius:7px;font-family:"Space Mono";font-weight:700;cursor:pointer}.qn:disabled{opacity:.3}
-.qr{text-align:center;padding:14px}.qr .big{font-family:"Space Grotesk";font-size:2.9rem;font-weight:700;color:var(--volt)}
-footer{margin-top:46px;padding:18px 0;text-align:center;font-family:"Space Mono";font-weight:400;font-size:.8rem;color:var(--soft);border-top:1px solid var(--volt)}
-</style><style>[data-cut]{display:none!important}footer{display:none!important}img.fe{display:inline-block;width:1em;height:1em;vertical-align:-.12em}html,body{overflow-x:clip}h1,h2,h3{overflow-wrap:anywhere}h3.truncate{white-space:normal;overflow:visible;text-overflow:clip}@media (max-width:640px){.flex>.flex-1{min-width:0}}@media (max-width:480px){.w-max:has(>button){width:auto;max-width:100%;flex-wrap:wrap}.flex:has(>input):has(>button){flex-wrap:wrap}.flex:has(>input):has(>button)>input{min-width:0;max-width:100%}}@media (max-width:360px){body{-webkit-hyphens:auto;hyphens:auto;hyphenate-limit-chars:11 4 4}:is(nav,header) :is(button,a):not(:has(svg)){font-size:12px;padding-inline:8px}}:lang(de){-webkit-hyphens:auto;hyphens:auto;hyphenate-limit-chars:12 4 4}@media (max-width:640px){:is(nav,header):is(.sticky,.fixed) :is(.text-xl,.text-lg,.text-2xl).font-bold{font-size:1rem;line-height:1.2;white-space:nowrap}:is(nav,header):is(.sticky,.fixed) .tracking-widest{display:none}}@media (max-width:640px){nav{flex-wrap:wrap;overflow-x:visible!important}}@media (max-width:360px){:has(>.pru){flex-wrap:wrap}.pru{min-width:0;overflow-wrap:break-word;hyphens:auto}}</style>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light">
+<meta name="lesson:topic" content="l-215">
+<meta name="lesson:version" content="1">
+<meta name="lesson:lesson" content="1">
+<title>Energie und Ressourcen · Stellas B2</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="../kit/v1/kit.css">
+<link rel="stylesheet" href="../kit/v1/lexicon.css">
+<link rel="stylesheet" href="../kit/v1/lexicon-fonts.css">
+<link rel="stylesheet" href="media/design.css">
 </head>
-<body>
-<svg width="0" height="0" style="position:absolute"><defs>
-<symbol id="ic-bolt" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"><path d="M13 2L4 14h6l-1 8 9-12h-6l1-8Z"/></g></symbol>
-<symbol id="ic-plug" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M9 2v6M15 2v6M6 8h12v3a6 6 0 0 1-12 0V8ZM12 17v5"/></g></symbol>
-<symbol id="ic-battery" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"><rect x="3" y="8" width="16" height="8" rx="1"/><path d="M21 11v2M7 11v2M11 11v2"/></g></symbol>
-<symbol id="ic-solar" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"><path d="M4 14h16l-2-8H6l-2 8ZM12 6v8M8 6l-1 8M16 6l1 8M4 14l-1 4h18l-1-4M12 18v3"/></g></symbol>
-<symbol id="ic-wind" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 12v10M12 12l-7-3M12 12l7-3M12 12l0-9M5 9l3 4M19 9l-3 4M12 3l-1 5"/></g></symbol>
-<symbol id="ic-water" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"><path d="M12 3c4 5 6 8 6 11a6 6 0 0 1-12 0c0-3 2-6 6-11Z"/></g></symbol>
-<symbol id="ic-atom" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="12" cy="12" r="1.5"/><ellipse cx="12" cy="12" rx="9" ry="4"/><ellipse cx="12" cy="12" rx="9" ry="4" transform="rotate(60 12 12)"/><ellipse cx="12" cy="12" rx="9" ry="4" transform="rotate(120 12 12)"/></g></symbol>
-<symbol id="ic-fire" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"><path d="M12 3c1 4-3 5-3 9a3 3 0 0 0 6 0c0-2-1-3-1-3 2 1 3 3 3 5a6 6 0 0 1-12 0c0-5 5-7 7-11Z"/></g></symbol>
-<symbol id="ic-oil" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"><path d="M6 21V8l6-5 6 5v13H6ZM10 21v-5h4v5"/></g></symbol>
-<symbol id="ic-coal" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"><path d="M5 18l3-7 4-2 5 4 2 5H5ZM8 11l4 3M12 9l5 4"/></g></symbol>
-<symbol id="ic-grid" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2l-3 4h6l-3-4ZM9 6v4M15 6v4M9 10H4l2 8M15 10h5l-2 8M9 10l-1 8M15 10l1 8M6 18h12"/></g></symbol>
-<symbol id="ic-power" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="M12 4v8M7 7a7 7 0 1 0 10 0"/></g></symbol>
-<symbol id="ic-factory" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"><path d="M3 21V10l5 3V10l5 3V8l8 4v9H3ZM7 17h2M13 17h2"/></g></symbol>
-<symbol id="ic-bulb" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18h6M10 21h4M12 3a6 6 0 0 1 4 10.5c-.7.7-1 1.3-1 2.5H9c0-1.2-.3-1.8-1-2.5A6 6 0 0 1 12 3Z"/></g></symbol>
-<symbol id="ic-gauge" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 18a8 8 0 1 1 16 0M12 18l4-5"/></g></symbol>
-<symbol id="ic-leaf" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 21c0-9 5-14 14-14 0 9-5 14-14 14ZM5 21c2-6 5-9 10-11"/></g></symbol>
-<symbol id="ic-globe" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 3 2.5 15 0 18M12 3c-2.5 3-2.5 15 0 18"/></g></symbol>
-<symbol id="ic-down" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7l6 6 4-4 6 7M16 16h4v-4"/></g></symbol>
-<symbol id="ic-up" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 17l6-6 4 4 6-7M16 8h4v4"/></g></symbol>
-<symbol id="ic-save" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v6M9 6l3-3 3 3M5 13a7 7 0 0 0 14 0M5 13v6h14v-6"/></g></symbol>
-<symbol id="ic-warn" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4l9 16H3L12 4ZM12 10v4M12 17h.01"/></g></symbol>
-<symbol id="ic-recycle" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12a8 8 0 0 1 14-5M20 12a8 8 0 0 1-14 5M17 4v3h-3M7 20v-3h3"/></g></symbol>
-<symbol id="ic-stack" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"><path d="M12 3l9 5-9 5-9-5 9-5ZM3 13l9 5 9-5M3 17l9 5 9-5"/></g></symbol>
-<symbol id="ic-doc" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"><path d="M6 3h8l4 4v14H6V3ZM14 3v4h4"/></g></symbol>
-<symbol id="ic-swap" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 8h13l-3-3M20 16H7l3 3"/></g></symbol>
-<symbol id="ic-talk" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"><path d="M4 5h16v11H8l-4 4V5Z"/><path d="M8 9h8M8 12h5"/></g></symbol>
-<symbol id="ic-clock" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></g></symbol>
-</defs></svg>
-
-<div class="wrap">
-<nav><a href="#w">Wörter</a><a href="#s">Sätze</a><a href="#c">Chat</a><a href="#t">Text</a><a href="#b">Prüfung</a><a href="#q">Quiz</a></nav>
-<header>
-<div class="panel">
-<span class="kick"><svg><use href="#ic-bolt"/></svg>Wortschatz · Thema 23</span>
-<h1><span class="a">Energie</span> &amp;<br><span class="b">Ressourcen</span></h1>
-<div class="sub">Энергия и ресурсы – источники, электростанции, энергопереход</div>
-<div class="gauge"><span><svg><use href="#ic-solar"/></svg>Solar</span><span class="c"><svg><use href="#ic-wind"/></svg>Wind</span><span class="g"><svg><use href="#ic-recycle"/></svg>Erneuerbar</span></div>
-</div>
-<div class="tags"><span class="tag on">B1</span><span class="tag on">B2</span><span class="tag on">C1</span><span class="tag">45 Wörter</span><span class="tag">22 Wendungen</span><span class="tag t">+ Prüfung</span></div>
+<body class="lx" data-city="hamburg" data-type="lexik" data-design="l-215">
+<!-- Собрано pnpm build l-215. Руками не править: содержание в lessons/l-215/lesson.json, оформление в media/. -->
+<header class="lx-app">
+  <span class="lx-app__logo"><span class="lx-app__ico"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="m5 8 6 6" /> <path d="m4 14 6-6 2-3" /> <path d="M2 5h12" /> <path d="M7 2h1" /> <path d="m22 22-5-10-5 10" /> <path d="M14 18h6" /> </svg></span></span>
+  <div class="lx-app__t"><b>Stellas · B2</b><small lang="de">Energie und Ressourcen</small></div>
+  
+  <div class="lx-app__prog" title="Пройдено разделов урока"><svg class="lx-ring lx-app__ring" viewBox="0 0 36 36" aria-hidden="true"><circle class="lx-ring__bg" cx="18" cy="18" r="15.9155"/><circle class="lx-ring__fg" cx="18" cy="18" r="15.9155" pathLength="100" stroke-dasharray="0 100"/><text x="18" y="21" text-anchor="middle">0%</text></svg></div>
 </header>
-<p class="intro">Энергия и ресурсы – важная тема для аргументации: ВИЭ vs. ископаемое топливо, атом, энергопереход, экономия. <b>45 слов + 22 выражения</b>, диалог, текст с переводом и расширенный <b>Prüfungs-Booster</b>: Redemittel, словообразование, коллокации, пары и грамматика (Passiv – в т.ч. с модальными).</p>
-<div class="leg"><span><i class="sw" style="background:var(--der)"></i><span class="art der">der</span></span><span><i class="sw" style="background:var(--die)"></i><span class="art die">die</span></span><span><i class="sw" style="background:var(--das)"></i><span class="art das">das</span></span></div>
+<main>
+  <section data-section="intro" data-words="33" class="lx-hero">
+      <div class="lx-scene" aria-hidden="true" data-ui><div class="en-band"><svg class="en-house" viewBox="0 0 600 420" focusable="false">
+<path d="M0 250h60v90h-60z" fill="#36414B"/><rect x="23" y="264" width="8" height="10" fill="#4B5863" class=""/><rect x="37" y="264" width="8" height="10" fill="#4B5863" class=""/><rect x="9" y="286" width="8" height="10" fill="#4B5863" class=""/><rect x="37" y="286" width="8" height="10" fill="#FFC400" class="en-cw"/><rect x="9" y="308" width="8" height="10" fill="#4B5863" class=""/><rect x="23" y="308" width="8" height="10" fill="#FFC400" class="en-cw"/><rect x="9" y="330" width="8" height="10" fill="#FFC400" class="en-cw"/><rect x="23" y="330" width="8" height="10" fill="#4B5863" class=""/><rect x="37" y="330" width="8" height="10" fill="#4B5863" class=""/><path d="M66 214h54v126h-54z" fill="#36414B"/><rect x="75" y="228" width="8" height="10" fill="#4B5863" class=""/><rect x="99" y="228" width="8" height="10" fill="#FFC400" class="en-cw"/><rect x="75" y="250" width="8" height="10" fill="#4B5863" class=""/><rect x="87" y="250" width="8" height="10" fill="#FFC400" class="en-cw"/><rect x="75" y="272" width="8" height="10" fill="#FFC400" class="en-cw"/><rect x="87" y="272" width="8" height="10" fill="#4B5863" class=""/><rect x="99" y="272" width="8" height="10" fill="#4B5863" class=""/><rect x="87" y="294" width="8" height="10" fill="#4B5863" class=""/><rect x="99" y="294" width="8" height="10" fill="#FFC400" class="en-cw"/><path d="M126 262h50v78h-50z" fill="#36414B"/><rect x="135" y="276" width="8" height="10" fill="#4B5863" class=""/><rect x="145.66666666666666" y="276" width="8" height="10" fill="#FFC400" class="en-cw"/><rect x="135" y="298" width="8" height="10" fill="#FFC400" class="en-cw"/><rect x="145.66666666666666" y="298" width="8" height="10" fill="#4B5863" class=""/><rect x="156.33333333333334" y="298" width="8" height="10" fill="#4B5863" class=""/><rect x="145.66666666666666" y="320" width="8" height="10" fill="#4B5863" class=""/><rect x="156.33333333333334" y="320" width="8" height="10" fill="#FFC400" class="en-cw"/><rect x="135" y="342" width="8" height="10" fill="#4B5863" class=""/><rect x="156.33333333333334" y="342" width="8" height="10" fill="#4B5863" class=""/><path d="M470 236h56v104h-56z" fill="#36414B"/><rect x="479" y="250" width="8" height="10" fill="#FFC400" class="en-cw"/><rect x="491.6666666666667" y="250" width="8" height="10" fill="#4B5863" class=""/><rect x="504.3333333333333" y="250" width="8" height="10" fill="#4B5863" class=""/><rect x="491.6666666666667" y="272" width="8" height="10" fill="#4B5863" class=""/><rect x="504.3333333333333" y="272" width="8" height="10" fill="#FFC400" class="en-cw"/><rect x="479" y="294" width="8" height="10" fill="#4B5863" class=""/><rect x="504.3333333333333" y="294" width="8" height="10" fill="#4B5863" class=""/><rect x="479" y="316" width="8" height="10" fill="#FFC400" class="en-cw"/><rect x="491.6666666666667" y="316" width="8" height="10" fill="#4B5863" class=""/><path d="M532 206h70v134h-70z" fill="#36414B"/><rect x="558.3333333333334" y="220" width="8" height="10" fill="#4B5863" class=""/><rect x="575.6666666666666" y="220" width="8" height="10" fill="#FFC400" class="en-cw"/><rect x="541" y="242" width="8" height="10" fill="#4B5863" class=""/><rect x="575.6666666666666" y="242" width="8" height="10" fill="#4B5863" class=""/><rect x="541" y="264" width="8" height="10" fill="#FFC400" class="en-cw"/><rect x="558.3333333333334" y="264" width="8" height="10" fill="#4B5863" class=""/><rect x="541" y="286" width="8" height="10" fill="#4B5863" class=""/><rect x="558.3333333333334" y="286" width="8" height="10" fill="#4B5863" class=""/><rect x="575.6666666666666" y="286" width="8" height="10" fill="#FFC400" class="en-cw"/><path d="M-2400 340h5400v80h-5400z" fill="#1E252B"/><path d="M-2400 340h5400" stroke="#56626D" stroke-width="4"/>
+<path d="M72 340l7-214h6l7 214z" fill="#C9D1D8"/><g transform="translate(82 124)"><g class="en-rot"><path d="M0 0q9-14 5-40-1-30-5-46-4 16-7 46-2 26 7 40z" fill="#F5F7F8"/><g transform="rotate(120)"><path d="M0 0q9-14 5-40-1-30-5-46-4 16-7 46-2 26 7 40z" fill="#F5F7F8"/></g><g transform="rotate(240)"><path d="M0 0q9-14 5-40-1-30-5-46-4 16-7 46-2 26 7 40z" fill="#F5F7F8"/></g></g><circle r="8" fill="#FF6B00"/></g>
+<path d="M140 138L320 34l180 104z" fill="#FF6B00"/><path d="M168 122L262 68l58 0-94 54z" fill="#1E252B"/><path d="M200 104l58 0M230 87l58 0M196 122l94-54M226 122l88-51" stroke="#56626D" stroke-width="2.500"/><path d="M416 60h26v42l-26-15z" fill="#D95500"/><path d="M411 54h36v10h-36z" fill="#F5F7F8"/>
+<path d="M164 138h312v202H164z" fill="#F5F7F8"/>
+<g><rect class="en-r en-r1" x="176" y="150" width="138" height="84"/><path class="en-beam en-b1" d="M245 176l40 58h-80z"/><path d="M245 150v14" stroke="#1E252B" stroke-width="3"/><path d="M231 176q14-22 28 0z" fill="#FF6B00"/><path d="M192 216h54v18h-54z" fill="#3C4650"/><path d="M186 204h12v30h-12zM240 204h12v30h-12zM192 196h54v14h-54z" fill="#56626D"/><path d="M276 234v-34h26v34z" fill="#D95500"/><path d="M280 206h5v12h-5zM287 204h4v14h-4zM293 207h5v11h-5zM281 222h16v3h-16z" fill="#FFE08A"/></g>
+<g><rect class="en-r en-r2" x="326" y="150" width="138" height="84"/><path d="M340 184h46v50h-46z" fill="#fff"/><path d="M340 184h46v10h-46z" fill="#C9D1D8"/><circle cx="363" cy="213" r="15" fill="#3C4650"/><g class="en-drum"><circle cx="363" cy="213" r="11" fill="#7FB6D9"/><path d="M354 209q9-8 18 0-3 9-10 8z" fill="#FF6B00"/><path d="M356 218q6 5 12 1l-4 5z" fill="#FFC400"/></g><path d="M398 206h54v28h-54z" fill="#3C4650"/><path d="M394 200h62v7h-62z" fill="#C9D1D8"/><path d="M420 200v-14q0-8 9-8" stroke="#C9D1D8" stroke-width="5" fill="none"/><path d="M404 160h44v12h-44z" fill="#FFC400"/></g>
+<g><rect class="en-r en-r3" x="176" y="246" width="138" height="84"/><path d="M190 294h56v36h-56z" fill="none"/><g stroke="#F5F7F8" stroke-width="8" stroke-linecap="round"><path d="M262 296v26M274 296v26M286 296v26M298 296v26"/></g><path d="M256 300h48M256 318h48" stroke="#C9D1D8" stroke-width="4"/><g class="en-heat" fill="none" stroke="#FFC400" stroke-width="4" stroke-linecap="round"><path d="M264 286q-6-7 0-14t0-14M280 286q-6-7 0-14t0-14M296 286q-6-7 0-14t0-14"/></g><path d="M184 312h62v18h-62z" fill="#D95500"/><path d="M184 300h22v14h-22z" fill="#F5F7F8"/><path d="M202 306h44v10h-44z" fill="#FFE08A"/><path d="M182 292v38" stroke="#1E252B" stroke-width="5"/></g>
+<g><rect x="326" y="246" width="138" height="84" fill="#C9D1D8"/><path d="M338 262h36v68h-36z" fill="#3C4650"/><circle cx="367" cy="298" r="3" fill="#FFC400"/><path d="M394 260h50v46h-50z" fill="#1E252B"/><path d="M400 266h38v12h-38z" fill="#FFE08A"/><circle cx="419" cy="292" r="9" fill="#F5F7F8"/><path class="en-disc" d="M419 292l0-8a8 8 0 0 1 8 8z" fill="#FF6B00"/><path d="M394 324h50" stroke="#A4AEB7" stroke-width="5"/></g>
+<path d="M164 344h312v74H164z" fill="#2B333A" stroke="#56626D" stroke-width="4"/><path d="M314 340v26M314 366l-16 0v12h-16v12h-16v12h-16" fill="none" stroke="#56626D" stroke-width="4"/>
+<path class="en-torch" d="M236 388l110-34v58z"/><g class="en-kid"><path d="M208 412v-20h18v20z" fill="#FF6B00"/><path d="M208 412h7v4h-7zM219 412h7v4h-7z" fill="#C9D1D8"/><circle cx="217" cy="382" r="9" fill="#F2C9A5"/><path d="M208 382q0-11 10-11 8 0 8 6-9 0-11 3-3 3-7 2z" fill="#5A3A22"/><path d="M224 396l10-8" stroke="#FF6B00" stroke-width="5" stroke-linecap="round"/><path d="M231 383l8 5-4 6-7-5z" fill="#F5F7F8"/></g>
+<g class="en-frz"><path d="M360 368h92v44h-92z" fill="#F5F7F8"/><path d="M356 362h100v10H356z" fill="#C9D1D8"/><circle cx="440" cy="382" r="4" class="en-led"/><path d="M370 380h44v18h-44z" fill="#FFC400"/><path d="M375 386h30M375 392h20" stroke="#1E252B" stroke-width="2"/><g class="en-hum" stroke="#7FB6D9" stroke-width="3" fill="none" stroke-linecap="round"><path d="M352 380q-6 8 0 16M344 376q-9 12 0 24"/></g></g>
+<path d="M444 292h60q14 0 14 14v18q0 14 14 14h500" fill="none" stroke="#1E252B" stroke-width="9"/><path class="en-flow" d="M444 292h60q14 0 14 14v18q0 14 14 14h500" fill="none" stroke="#FFC400" stroke-width="4" stroke-dasharray="10 12"/>
+<path class="en-dark" d="M164 138h312v202H164z"/></svg><div class="en-meter"><div class="en-meter__top"><span>Zähler Nr. 27</span><span class="en-lamp"><i></i>Verbrauch</span></div><svg class="en-gauge" viewBox="0 14 260 142" focusable="false"><path d="M35.5 111.3A96 96 0 0 1 84.9 43.2" fill="none" stroke="#C9D1D8" stroke-width="25"/><path d="M87.9 41.7A96 96 0 0 1 172.1 41.7" fill="none" stroke="#FFC400" stroke-width="25"/><path d="M175.1 43.2A96 96 0 0 1 224.5 111.3" fill="none" stroke="#FF6B00" stroke-width="25"/><path d="M65.0 116.5L53.2 114.5" stroke="#C9D1D8" stroke-width="3"/><path d="M70.7 99.1L64.4 96.0" stroke="#C9D1D8" stroke-width="3"/><path d="M81.0 83.8L75.8 79.2" stroke="#C9D1D8" stroke-width="3"/><path d="M95.0 72.0L91.3 66.1" stroke="#C9D1D8" stroke-width="3"/><path d="M111.8 64.6L109.9 57.8" stroke="#C9D1D8" stroke-width="3"/><path d="M130.0 62.0L130.0 50.0" stroke="#C9D1D8" stroke-width="3"/><path d="M148.2 64.6L150.1 57.8" stroke="#C9D1D8" stroke-width="3"/><path d="M165.0 72.0L168.7 66.1" stroke="#C9D1D8" stroke-width="3"/><path d="M179.0 83.8L184.2 79.2" stroke="#C9D1D8" stroke-width="3"/><path d="M189.3 99.1L195.6 96.0" stroke="#C9D1D8" stroke-width="3"/><path d="M195.0 116.5L206.8 114.5" stroke="#C9D1D8" stroke-width="3"/><text x="30" y="154">sparsam</text><text x="230" y="154" text-anchor="end">zu viel</text><g class="en-nd"><path d="M125 128l5-84 5 84z" fill="#fff"/></g><circle cx="130" cy="128" r="12" fill="#fff"/><circle cx="130" cy="128" r="5" fill="#FF6B00"/></svg><p class="en-lcd"><b>0</b><b>4</b><b>2</b><b>1</b><b>7</b><b class="d">3</b><span>kWh</span></p></div></div><p class="en-bub" hidden>Stromausfall!</p></div>
+      <h1 lang="de">Energie und Ressourcen</h1>
+      <p class="lx-hero__tr">Энергия и ресурсы</p>
+      <p class="lx-tag">B2 · <span lang="de">Hamburg</span> · лексика</p>
+      
+      <p class="lx-hero__intro">Мне пришёл счёт за свет, а в доме нашёлся тайный едок. Собираем слова про розетки, отопление и источники энергии. И разводим по местам четыре слова, которые легко перепутать: Strom, Kraft, Macht и Leistung.</p>
+      <ul class="lx-stats" data-ui>
+        <li><b>28</b><span>слов и фраз</span></li><li><b>3</b><span>диалога</span></li><li><b>30</b><span>заданий</span></li><li><b>19</b><span>минут</span></li>
+      </ul>
+      <p class="lx-gbar" data-ui aria-label="Группы слов"><span class="lx-gbar__s" data-g="0" style="--w:5" title="Ток, сила, власть: 5"></span><span class="lx-gbar__s" data-g="1" style="--w:10" title="Дома: 10"></span><span class="lx-gbar__s" data-g="2" style="--w:8" title="Откуда энергия: 8"></span><span class="lx-gbar__s" data-g="3" style="--w:5" title="Рабочие сочетания: 5"></span></p>
+  </section>
 
-<section id="w"><div class="sh"><span class="n">1</span><h2>Wortschatz</h2><span class="ln"></span></div><p class="ssub">45 Wörter · B1 → C1</p><div id="vocab"></div></section>
-<section id="s"><div class="sh"><span class="n">2</span><h2>Sätze &amp; Wendungen</h2><span class="ln"></span></div><p class="ssub">22 выражения об энергии</p><div id="phr"></div></section>
+  <nav class="lx-tabs" data-scrollbar role="tablist" aria-label="Разделы урока">
+    <button type="button" class="lx-tab" role="tab" id="t-woerter" aria-controls="p-woerter" aria-selected="true" tabindex="0" data-tab="woerter"><span class="lx-tab__ico"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M12 5v16" /> <path d="M20.001 19A2 2 0 0022 17V5a2 2 0 00-1.999-2L16 3.002A5 5 0 0012 5a5 5 0 00-4-2H4a2 2 0 00-2 2v12a2 2 0 001.999 2H8a5 5 0 014 2 5 5 0 014-2z" /> </svg></span><b lang="de">Wörter</b><small>слова</small><span class="lx-tab__ok" aria-hidden="true"></span></button>
+    <button type="button" class="lx-tab" role="tab" id="t-geschichte" aria-controls="p-geschichte" aria-selected="false" tabindex="-1" data-tab="geschichte"><span class="lx-tab__ico"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M15 12h-5" /> <path d="M15 8h-5" /> <path d="M19 17V5a2 2 0 0 0-2-2H4" /> <path d="M8 21h12a2 2 0 0 0 2-2v-1a1 1 0 0 0-1-1H11a1 1 0 0 0-1 1v1a2 2 0 1 1-4 0V5a2 2 0 1 0-4 0v2a1 1 0 0 0 1 1h3" /> </svg></span><b lang="de">Geschichte</b><small>история</small><span class="lx-tab__ok" aria-hidden="true"></span></button>
+    <button type="button" class="lx-tab" role="tab" id="t-dialoge" aria-controls="p-dialoge" aria-selected="false" tabindex="-1" data-tab="dialoge"><span class="lx-tab__ico"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M16 10a2 2 0 0 1-2 2H6.828a2 2 0 0 0-1.414.586l-2.202 2.202A.71.71 0 0 1 2 14.286V4a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z" /> <path d="M20 9a2 2 0 0 1 2 2v10.286a.71.71 0 0 1-1.212.502l-2.202-2.202A2 2 0 0 0 17.172 19H10a2 2 0 0 1-2-2v-1" /> </svg></span><b lang="de">Dialoge</b><small>диалоги</small><span class="lx-tab__ok" aria-hidden="true"></span></button>
+    <button type="button" class="lx-tab" role="tab" id="t-uebung" aria-controls="p-uebung" aria-selected="false" tabindex="-1" data-tab="uebung"><span class="lx-tab__ico"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M17.596 12.768a2 2 0 1 0 2.829-2.829l-1.768-1.767a2 2 0 0 0 2.828-2.829l-2.828-2.828a2 2 0 0 0-2.829 2.828l-1.767-1.768a2 2 0 1 0-2.829 2.829z" /> <path d="m2.5 21.5 1.4-1.4" /> <path d="m20.1 3.9 1.4-1.4" /> <path d="M5.343 21.485a2 2 0 1 0 2.829-2.828l1.767 1.768a2 2 0 1 0 2.829-2.829l-6.364-6.364a2 2 0 1 0-2.829 2.829l1.768 1.767a2 2 0 0 0-2.828 2.829z" /> <path d="m9.6 14.4 4.8-4.8" /> </svg></span><b lang="de">Übung</b><small>практика</small><span class="lx-tab__ok" aria-hidden="true"></span></button>
+    <button type="button" class="lx-tab" role="tab" id="t-quest" aria-controls="p-quest" aria-selected="false" tabindex="-1" data-tab="quest"><span class="lx-tab__ico"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <line x1="6" x2="10" y1="11" y2="11" /> <line x1="8" x2="8" y1="9" y2="13" /> <line x1="15" x2="15.01" y1="12" y2="12" /> <line x1="18" x2="18.01" y1="10" y2="10" /> <path d="M17.32 5H6.68a4 4 0 0 0-3.978 3.59c-.006.052-.01.101-.017.152C2.604 9.416 2 14.456 2 16a3 3 0 0 0 3 3c1 0 1.5-.5 2-1l1.414-1.414A2 2 0 0 1 9.828 16h4.344a2 2 0 0 1 1.414.586L17 18c.5.5 1 1 2 1a3 3 0 0 0 3-3c0-1.545-.604-6.584-.685-7.258-.007-.05-.011-.1-.017-.151A4 4 0 0 0 17.32 5z" /> </svg></span><b lang="de">Quest</b><small>квест</small><span class="lx-tab__ok" aria-hidden="true"></span></button>
+    <button type="button" class="lx-tab" role="tab" id="t-test" aria-controls="p-test" aria-selected="false" tabindex="-1" data-tab="test"><span class="lx-tab__ico"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M21.801 10A10 10 0 1 1 17 3.335" /> <path d="m9 11 3 3L22 4" /> </svg></span><b lang="de">Test</b><small>тест</small><span class="lx-tab__ok" aria-hidden="true"></span></button>
+    <button type="button" class="lx-tab" role="tab" id="t-merkzettel" aria-controls="p-merkzettel" aria-selected="false" tabindex="-1" data-tab="merkzettel"><span class="lx-tab__ico"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M13.4 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-7.4" /> <path d="M2 6h4" /> <path d="M2 10h4" /> <path d="M2 14h4" /> <path d="M2 18h4" /> <path d="M21.378 5.626a1 1 0 1 0-3.004-3.004l-5.01 5.012a2 2 0 0 0-.506.854l-.837 2.87a.5.5 0 0 0 .62.62l2.87-.837a2 2 0 0 0 .854-.506z" /> </svg></span><b lang="de">Merkzettel</b><small>итог</small><span class="lx-tab__ok" aria-hidden="true"></span></button>
+    <span class="lx-tabs__line" aria-hidden="true"></span>
+  </nav>
 
-<section id="c"><div class="sh"><span class="n">3</span><h2>Chat-Dialog</h2><span class="ln"></span></div><p class="ssub">Нора и Тим об энергопереходе</p>
-<div class="chat"><div class="top">Nora &amp; Tim · Energiewende</div><div class="body">
-<div class="msg l"><span class="who">Nora</span>Bei uns wurde gerade eine <b>Solaranlage</b> auf dem Dach installiert. Jetzt erzeugen wir eigenen <b>Strom</b>!</div>
-<div class="msg r"><span class="who">Tim</span>Stark! <b>Erneuerbare Energien</b> sind die Zukunft. <b>Fossile Brennstoffe</b> werden ohnehin bald knapp.</div>
-<div class="msg l"><span class="who">Nora</span>Genau. Und sie müssen ersetzt werden, weil sie das Klima belasten. Die <b>Energiewende</b> ist überfällig.</div>
-<div class="msg r"><span class="who">Tim</span>Stimmt. Bei uns wird viel über <b>Windkraft</b> und <b>Wasserkraft</b> diskutiert. <b>Atomkraft</b> finde ich heikel.</div>
-<div class="msg l"><span class="who">Nora</span>Verstehe ich. Wichtig ist auch, <b>Energie zu sparen</b> – der <b>Verbrauch</b> ist einfach zu hoch.</div>
-<div class="msg r"><span class="who">Tim</span>Auf jeden Fall. Energie, die nicht verbraucht wird, muss auch nicht erzeugt werden.</div>
-<div class="msg l"><span class="who">Nora</span>Schön gesagt! Mehr <b>Energieeffizienz</b> und weniger Verschwendung – das spart auch Geld.</div>
-<div class="msg r"><span class="who">Tim</span>Definitiv. Pack ich an: Erstmal werden alle Lampen gegen LEDs getauscht. 💡⚡</div>
-</div></div></section>
+  <section data-section="woerter" data-words="598" id="p-woerter" class="lx-panel" role="tabpanel" aria-labelledby="t-woerter">
+      <div class="lx-ph">
+        <h2>Словарь</h2>
+        <p class="lx-kicker"><span class="lx-kicker__ico"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M12 5v16" /> <path d="M20.001 19A2 2 0 0022 17V5a2 2 0 00-1.999-2L16 3.002A5 5 0 0012 5a5 5 0 00-4-2H4a2 2 0 00-2 2v12a2 2 0 001.999 2H8a5 5 0 014 2 5 5 0 014-2z" /> </svg></span><span lang="de">Wörter</span></p>
+        <p class="lx-hint">Нажми на карточку: она перевернётся и покажет произношение, формы и примеры.</p>
+        <div class="lx-tools" data-ui><button type="button" class="lx-chip" data-filter="all" aria-pressed="true">Все слова</button><button type="button" class="lx-chip" data-filter="0" aria-pressed="false">Ток, сила, власть</button><button type="button" class="lx-chip" data-filter="1" aria-pressed="false">Дома</button><button type="button" class="lx-chip" data-filter="2" aria-pressed="false">Откуда энергия</button><button type="button" class="lx-chip" data-filter="3" aria-pressed="false">Рабочие сочетания</button><input type="search" class="lx-search" placeholder="Поиск слова или перевода" aria-label="Поиск слова или перевода" autocomplete="off" spellcheck="false"></div>
+        <div class="lx-learn" data-ui><svg class="lx-ring lx-learn__ring" viewBox="0 0 36 36" aria-hidden="true"><circle class="lx-ring__bg" cx="18" cy="18" r="15.9155"/><circle class="lx-ring__fg" cx="18" cy="18" r="15.9155" pathLength="100" stroke-dasharray="0 100"/><text x="18" y="21" text-anchor="middle">0</text></svg><p>Выучено <b data-known>0</b> из <b>28</b></p><label class="lx-switch"><input type="checkbox" data-hide-ru> Скрыть перевод</label></div>
+      </div>
+      <p class="lx-empty" data-ui hidden>Ничего не нашлось</p>
+      <h3 class="lx-group" data-g="0"><span class="lx-group__ico"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M10 8h4" /> <path d="M12 21v-9" /> <path d="M12 8V3" /> <path d="M17 16h4" /> <path d="M19 12V3" /> <path d="M19 21v-5" /> <path d="M3 14h4" /> <path d="M5 10V3" /> <path d="M5 21v-7" /> </svg></span><span>Ток, сила, власть</span></h3>
+      <div class="lx-cards" data-g="0">
+        <article class="lx-card" data-word="der Strom" data-g="0" tabindex="0">
+          <div class="lx-card__face">
+            <div class="lx-card__top"><span class="lx-ico"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M15.914 4a1.5 1.5 0 00-2.474-1.561l-9 9A1.5 1.5 0 005.5 14h4.002a.5.5 0 01.471.666L8.086 20a1.5 1.5 0 002.475 1.56l9-9A1.5 1.5 0 0018.5 10h-3.997a.5.5 0 01-.472-.667z" /> </svg></span><div class="lx-card__w"><b class="lx-card__tr" lang="de"><i class="lx-art lx-art--der">der</i> Strom</b><span class="lx-card__ru">электричество, ток</span></div><button type="button" class="lx-say" data-say="der Strom" aria-label="Послушать: der Strom" data-ui><span class="lx-say__ico"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M11 4.702a.705.705 0 0 0-1.203-.498L6.413 7.587A1.4 1.4 0 0 1 5.416 8H3a1 1 0 0 0-1 1v6a1 1 0 0 0 1 1h2.416a1.4 1.4 0 0 1 .997.413l3.383 3.384A.705.705 0 0 0 11 19.298z" /> <path d="M16 9a5 5 0 0 1 0 6" /> <path d="M19.364 18.364a9 9 0 0 0 0-12.728" /> </svg></span></button></div>
+            <p class="lx-card__sub" data-ui><span>только ед. ч.</span></p>
+            <p class="lx-card__tags" data-ui><span class="lx-card__pos">сущ.</span></p>
+          </div>
+          <div class="lx-card__back">
+            
+            <dl class="lx-card__forms" data-ui><div><dt>сочетание</dt><dd lang="de">Strom sparen, Strom erzeugen</dd></div></dl>
+            <div class="lx-ex"><p class="lx-ex__tr" lang="de"><a-say>Der Strom kommt bei uns vom Meer, aus dem Windpark.</a-say></p><p class="lx-ex__ru">Электричество к нам приходит с моря, из ветропарка.</p></div>
+            <div class="lx-ex"><p class="lx-ex__tr" lang="de"><a-say>Ohne Strom hilft mir auch das beste Rezept nicht.</a-say></p><p class="lx-ex__ru">Без электричества мне не поможет и лучший рецепт.</p></div>
+            <p class="lx-card__note">Der Strom это и большая река: gegen den Strom schwimmen.</p>
+          </div>
+          <div class="lx-card__acts" data-ui><button type="button" class="lx-card__flip" aria-expanded="false">Примеры</button><button type="button" class="lx-card__know" aria-pressed="false">Знаю</button></div>
+        </article>
+        <article class="lx-card" data-word="die Kraft" data-g="0" tabindex="0">
+          <div class="lx-card__face">
+            <div class="lx-card__top"><span class="lx-ico"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M17.596 12.768a2 2 0 1 0 2.829-2.829l-1.768-1.767a2 2 0 0 0 2.828-2.829l-2.828-2.828a2 2 0 0 0-2.829 2.828l-1.767-1.768a2 2 0 1 0-2.829 2.829z" /> <path d="m2.5 21.5 1.4-1.4" /> <path d="m20.1 3.9 1.4-1.4" /> <path d="M5.343 21.485a2 2 0 1 0 2.829-2.828l1.767 1.768a2 2 0 1 0 2.829-2.829l-6.364-6.364a2 2 0 1 0-2.829 2.829l1.768 1.767a2 2 0 0 0-2.828 2.829z" /> <path d="m9.6 14.4 4.8-4.8" /> </svg></span><div class="lx-card__w"><b class="lx-card__tr" lang="de"><i class="lx-art lx-art--die">die</i> Kraft</b><span class="lx-card__ru">сила</span></div><button type="button" class="lx-say" data-say="die Kraft" aria-label="Послушать: die Kraft" data-ui><span class="lx-say__ico"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M11 4.702a.705.705 0 0 0-1.203-.498L6.413 7.587A1.4 1.4 0 0 1 5.416 8H3a1 1 0 0 0-1 1v6a1 1 0 0 0 1 1h2.416a1.4 1.4 0 0 1 .997.413l3.383 3.384A.705.705 0 0 0 11 19.298z" /> <path d="M16 9a5 5 0 0 1 0 6" /> <path d="M19.364 18.364a9 9 0 0 0 0-12.728" /> </svg></span></button></div>
+            <p class="lx-card__sub" data-ui><span>мн. ч.</span> <b lang="de">die Kräfte</b></p>
+            <p class="lx-card__tags" data-ui><span class="lx-card__pos">сущ.</span></p>
+          </div>
+          <div class="lx-card__back">
+            
+            <dl class="lx-card__forms" data-ui><div><dt>сочетание</dt><dd lang="de">mit aller Kraft, keine Kraft mehr haben</dd></div></dl>
+            <div class="lx-ex"><p class="lx-ex__tr" lang="de"><a-say>Nach der Schicht hatte Jan keine Kraft mehr für den Sport.</a-say></p><p class="lx-ex__ru">После смены у Яна не осталось сил на спорт.</p></div>
+            <div class="lx-ex"><p class="lx-ex__tr" lang="de"><a-say>Die Kraft des Wassers dreht das Rad seit hundert Jahren.</a-say></p><p class="lx-ex__ru">Сила воды крутит это колесо сто лет.</p></div>
+            <p class="lx-card__note">У тела, ветра, воды. В розетке der Strom.</p>
+          </div>
+          <div class="lx-card__acts" data-ui><button type="button" class="lx-card__flip" aria-expanded="false">Примеры</button><button type="button" class="lx-card__know" aria-pressed="false">Знаю</button></div>
+        </article>
+        <article class="lx-card" data-word="die Macht" data-g="0" tabindex="0">
+          <div class="lx-card__face">
+            <div class="lx-card__top"><span class="lx-ico"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M10 18v-7" /> <path d="M11.119 2.205a2 2 0 0 1 1.762 0l7.84 3.846A.5.5 0 0 1 20.5 7h-17a.5.5 0 0 1-.22-.949z" /> <path d="M14 18v-7" /> <path d="M18 18v-7" /> <path d="M3 22h18" /> <path d="M6 18v-7" /> </svg></span><div class="lx-card__w"><b class="lx-card__tr" lang="de"><i class="lx-art lx-art--die">die</i> Macht</b><span class="lx-card__ru">власть</span></div><button type="button" class="lx-say" data-say="die Macht" aria-label="Послушать: die Macht" data-ui><span class="lx-say__ico"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M11 4.702a.705.705 0 0 0-1.203-.498L6.413 7.587A1.4 1.4 0 0 1 5.416 8H3a1 1 0 0 0-1 1v6a1 1 0 0 0 1 1h2.416a1.4 1.4 0 0 1 .997.413l3.383 3.384A.705.705 0 0 0 11 19.298z" /> <path d="M16 9a5 5 0 0 1 0 6" /> <path d="M19.364 18.364a9 9 0 0 0 0-12.728" /> </svg></span></button></div>
+            <p class="lx-card__sub" data-ui><span>мн. ч.</span> <b lang="de">die Mächte</b></p>
+            <p class="lx-card__tags" data-ui><span class="lx-card__pos">сущ.</span></p>
+          </div>
+          <div class="lx-card__back">
+            
+            <dl class="lx-card__forms" data-ui><div><dt>сочетание</dt><dd lang="de">an die Macht kommen, an der Macht sein</dd></div></dl>
+            <div class="lx-ex"><p class="lx-ex__tr" lang="de"><a-say>Nach der Wahl kam eine andere Partei an die Macht.</a-say></p><p class="lx-ex__ru">После выборов к власти пришла другая партия.</p></div>
+            <div class="lx-ex"><p class="lx-ex__tr" lang="de"><a-say>Wer das Netz besitzt, hat Macht über die Preise.</a-say></p><p class="lx-ex__ru">У кого в руках сеть, у того власть над ценами.</p></div>
+            <p class="lx-card__note">Слово похоже на “мощь”, но речь о власти над людьми.</p>
+          </div>
+          <div class="lx-card__acts" data-ui><button type="button" class="lx-card__flip" aria-expanded="false">Примеры</button><button type="button" class="lx-card__know" aria-pressed="false">Знаю</button></div>
+        </article>
+        <article class="lx-card" data-word="die Leistung" data-g="0" tabindex="0">
+          <div class="lx-card__face">
+            <div class="lx-card__top"><span class="lx-ico"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="m12 14 4-4" /> <path d="M3.34 19a10 10 0 1 1 17.32 0" /> </svg></span><div class="lx-card__w"><b class="lx-card__tr" lang="de"><i class="lx-art lx-art--die">die</i> Leistung</b><span class="lx-card__ru">мощность; достижение</span></div><button type="button" class="lx-say" data-say="die Leistung" aria-label="Послушать: die Leistung" data-ui><span class="lx-say__ico"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M11 4.702a.705.705 0 0 0-1.203-.498L6.413 7.587A1.4 1.4 0 0 1 5.416 8H3a1 1 0 0 0-1 1v6a1 1 0 0 0 1 1h2.416a1.4 1.4 0 0 1 .997.413l3.383 3.384A.705.705 0 0 0 11 19.298z" /> <path d="M16 9a5 5 0 0 1 0 6" /> <path d="M19.364 18.364a9 9 0 0 0 0-12.728" /> </svg></span></button></div>
+            <p class="lx-card__sub" data-ui><span>мн. ч.</span> <b lang="de">die Leistungen</b></p>
+            <p class="lx-card__tags" data-ui><span class="lx-card__pos">сущ.</span></p>
+          </div>
+          <div class="lx-card__back">
+            
+            <dl class="lx-card__forms" data-ui><div><dt>сочетание</dt><dd lang="de">eine Leistung von zehn Kilowatt</dd></div></dl>
+            <div class="lx-ex"><p class="lx-ex__tr" lang="de"><a-say>Die Anlage auf dem Dach hat eine Leistung von acht Kilowatt.</a-say></p><p class="lx-ex__ru">У установки на крыше мощность восемь киловатт.</p></div>
+            <div class="lx-ex"><p class="lx-ex__tr" lang="de"><a-say>Der Umbau in nur drei Wochen war eine starke Leistung.</a-say></p><p class="lx-ex__ru">Перестройка всего за три недели это сильный результат.</p></div>
+            <p class="lx-card__note">И мощность мотора, и чей-то успех.</p>
+          </div>
+          <div class="lx-card__acts" data-ui><button type="button" class="lx-card__flip" aria-expanded="false">Примеры</button><button type="button" class="lx-card__know" aria-pressed="false">Знаю</button></div>
+        </article>
+        <article class="lx-card" data-word="der Stromausfall" data-g="0" tabindex="0">
+          <div class="lx-card__face">
+            <div class="lx-card__top"><span class="lx-ico"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M10.768 5.111 13.44 2.44a1.5 1.5 0 012.474 1.561l-1.633 4.625" /> <path d="m18.889 13.232.672-.672A1.5 1.5 0 0018.5 10h-2.844" /> <path d="m2 2 20 20" /> <path d="m7.94 7.94-3.5 3.499A1.5 1.5 0 005.5 14h4.002a.5.5 0 01.471.666L8.086 20a1.5 1.5 0 002.475 1.56l5.5-5.5" /> </svg></span><div class="lx-card__w"><b class="lx-card__tr" lang="de"><i class="lx-art lx-art--der">der</i> Stromausfall</b><span class="lx-card__ru">отключение света</span></div><button type="button" class="lx-say" data-say="der Stromausfall" aria-label="Послушать: der Stromausfall" data-ui><span class="lx-say__ico"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M11 4.702a.705.705 0 0 0-1.203-.498L6.413 7.587A1.4 1.4 0 0 1 5.416 8H3a1 1 0 0 0-1 1v6a1 1 0 0 0 1 1h2.416a1.4 1.4 0 0 1 .997.413l3.383 3.384A.705.705 0 0 0 11 19.298z" /> <path d="M16 9a5 5 0 0 1 0 6" /> <path d="M19.364 18.364a9 9 0 0 0 0-12.728" /> </svg></span></button></div>
+            <p class="lx-card__sub" data-ui><span>мн. ч.</span> <b lang="de">die Stromausfälle</b></p>
+            <p class="lx-card__tags" data-ui><span class="lx-card__pos">сущ.</span></p>
+          </div>
+          <div class="lx-card__back">
+            
+            <dl class="lx-card__forms" data-ui><div><dt>сочетание</dt><dd lang="de">während des Stromausfalls</dd></div></dl>
+            <div class="lx-ex"><p class="lx-ex__tr" lang="de"><a-say>Während des Stromausfalls haben wir endlich miteinander geredet.</a-say></p><p class="lx-ex__ru">Во время отключения света мы наконец-то поговорили друг с другом.</p></div>
+            <div class="lx-ex"><p class="lx-ex__tr" lang="de"><a-say>Der Stromausfall traf das halbe Viertel.</a-say></p><p class="lx-ex__ru">Без света осталась половина района.</p></div>
+            <p class="lx-card__note">der Ausfall: сбой. der Abfall: мусор.</p>
+          </div>
+          <div class="lx-card__acts" data-ui><button type="button" class="lx-card__flip" aria-expanded="false">Примеры</button><button type="button" class="lx-card__know" aria-pressed="false">Знаю</button></div>
+        </article>
+      </div>
+      <h3 class="lx-group" data-g="1"><span class="lx-group__ico"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M10 12V8.964" /> <path d="M14 12V8.964" /> <path d="M15 12a1 1 0 0 1 1 1v2a2 2 0 0 1-2 2h-4a2 2 0 0 1-2-2v-2a1 1 0 0 1 1-1z" /> <path d="M8.5 21H5a2 2 0 0 1-2-2v-9a2 2 0 0 1 .709-1.528l7-6a2 2 0 0 1 2.582 0l7 6A2 2 0 0 1 21 10v9a2 2 0 0 1-2 2h-5a2 2 0 0 1-2-2v-2" /> </svg></span><span>Дома</span></h3>
+      <div class="lx-cards" data-g="1">
+        <article class="lx-card" data-word="die Heizung" data-g="1" tabindex="0">
+          <div class="lx-card__face">
+            <div class="lx-card__top"><span class="lx-ico"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M11 8c2-3-2-3 0-6" /> <path d="M15.5 8c2-3-2-3 0-6" /> <path d="M6 10h.01" /> <path d="M6 14h.01" /> <path d="M10 16v-4" /> <path d="M14 16v-4" /> <path d="M18 16v-4" /> <path d="M20 6a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h3" /> <path d="M5 20v2" /> <path d="M19 20v2" /> </svg></span><div class="lx-card__w"><b class="lx-card__tr" lang="de"><i class="lx-art lx-art--die">die</i> Heizung</b><span class="lx-card__ru">отопление, батарея</span></div><button type="button" class="lx-say" data-say="die Heizung" aria-label="Послушать: die Heizung" data-ui><span class="lx-say__ico"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M11 4.702a.705.705 0 0 0-1.203-.498L6.413 7.587A1.4 1.4 0 0 1 5.416 8H3a1 1 0 0 0-1 1v6a1 1 0 0 0 1 1h2.416a1.4 1.4 0 0 1 .997.413l3.383 3.384A.705.705 0 0 0 11 19.298z" /> <path d="M16 9a5 5 0 0 1 0 6" /> <path d="M19.364 18.364a9 9 0 0 0 0-12.728" /> </svg></span></button></div>
+            <p class="lx-card__sub" data-ui><span>мн. ч.</span> <b lang="de">die Heizungen</b></p>
+            <p class="lx-card__tags" data-ui><span class="lx-card__pos">сущ.</span></p>
+          </div>
+          <div class="lx-card__back">
+            
+            <dl class="lx-card__forms" data-ui><div><dt>сочетание</dt><dd lang="de">die Heizung aufdrehen</dd></div></dl>
+            <div class="lx-ex"><p class="lx-ex__tr" lang="de"><a-say>Dreh bitte die Heizung ab, wenn du lüftest.</a-say></p><p class="lx-ex__ru">Закрути, пожалуйста, батарею, когда проветриваешь.</p></div>
+            <div class="lx-ex"><p class="lx-ex__tr" lang="de"><a-say>Die Heizung klopft jede Nacht um drei.</a-say></p><p class="lx-ex__ru">Батарея стучит каждую ночь в три часа.</p></div>
+            <p class="lx-card__note">И вся система, и одна батарея в комнате.</p>
+          </div>
+          <div class="lx-card__acts" data-ui><button type="button" class="lx-card__flip" aria-expanded="false">Примеры</button><button type="button" class="lx-card__know" aria-pressed="false">Знаю</button></div>
+        </article>
+        <article class="lx-card" data-word="die Dämmung" data-g="1" tabindex="0">
+          <div class="lx-card__face">
+            <div class="lx-card__top"><span class="lx-ico"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M12.83 2.18a2 2 0 0 0-1.66 0L2.6 6.08a1 1 0 0 0 0 1.83l8.58 3.91a2 2 0 0 0 1.66 0l8.58-3.9a1 1 0 0 0 0-1.83z" /> <path d="M2 12a1 1 0 0 0 .58.91l8.6 3.91a2 2 0 0 0 1.65 0l8.58-3.9A1 1 0 0 0 22 12" /> <path d="M2 17a1 1 0 0 0 .58.91l8.6 3.91a2 2 0 0 0 1.65 0l8.58-3.9A1 1 0 0 0 22 17" /> </svg></span><div class="lx-card__w"><b class="lx-card__tr" lang="de"><i class="lx-art lx-art--die">die</i> Dämmung</b><span class="lx-card__ru">утепление, теплоизоляция</span></div><button type="button" class="lx-say" data-say="die Dämmung" aria-label="Послушать: die Dämmung" data-ui><span class="lx-say__ico"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M11 4.702a.705.705 0 0 0-1.203-.498L6.413 7.587A1.4 1.4 0 0 1 5.416 8H3a1 1 0 0 0-1 1v6a1 1 0 0 0 1 1h2.416a1.4 1.4 0 0 1 .997.413l3.383 3.384A.705.705 0 0 0 11 19.298z" /> <path d="M16 9a5 5 0 0 1 0 6" /> <path d="M19.364 18.364a9 9 0 0 0 0-12.728" /> </svg></span></button></div>
+            <p class="lx-card__sub" data-ui><span>мн. ч.</span> <b lang="de">die Dämmungen</b></p>
+            <p class="lx-card__tags" data-ui><span class="lx-card__pos">сущ.</span></p>
+          </div>
+          <div class="lx-card__back">
+            
+            <dl class="lx-card__forms" data-ui><div><dt>сочетание</dt><dd lang="de">die Dämmung der Fassade</dd></div></dl>
+            <div class="lx-ex"><p class="lx-ex__tr" lang="de"><a-say>Durch die neue Dämmung bleibt die Wärme im Haus.</a-say></p><p class="lx-ex__ru">Благодаря новому утеплению тепло остаётся в доме.</p></div>
+            <div class="lx-ex"><p class="lx-ex__tr" lang="de"><a-say>Ohne Dämmung heizen wir die Möwen vor dem Fenster.</a-say></p><p class="lx-ex__ru">Без утепления мы греем чаек за окном.</p></div>
+            <p class="lx-card__note">Глагол dämmen: утеплять, глушить звук.</p>
+          </div>
+          <div class="lx-card__acts" data-ui><button type="button" class="lx-card__flip" aria-expanded="false">Примеры</button><button type="button" class="lx-card__know" aria-pressed="false">Знаю</button></div>
+        </article>
+        <article class="lx-card" data-passive data-word="die Wärmepumpe" data-g="1" tabindex="0">
+          <div class="lx-card__face">
+            <div class="lx-card__top"><span class="lx-ico"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M10.827 16.379a6.082 6.082 0 0 1-8.618-7.002l5.412 1.45a6.082 6.082 0 0 1 7.002-8.618l-1.45 5.412a6.082 6.082 0 0 1 8.618 7.002l-5.412-1.45a6.082 6.082 0 0 1-7.002 8.618l1.45-5.412Z" /> <path d="M12 12v.01" /> </svg></span><div class="lx-card__w"><b class="lx-card__tr" lang="de"><i class="lx-art lx-art--die">die</i> Wärmepumpe</b><span class="lx-card__ru">тепловой насос</span></div><button type="button" class="lx-say" data-say="die Wärmepumpe" aria-label="Послушать: die Wärmepumpe" data-ui><span class="lx-say__ico"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M11 4.702a.705.705 0 0 0-1.203-.498L6.413 7.587A1.4 1.4 0 0 1 5.416 8H3a1 1 0 0 0-1 1v6a1 1 0 0 0 1 1h2.416a1.4 1.4 0 0 1 .997.413l3.383 3.384A.705.705 0 0 0 11 19.298z" /> <path d="M16 9a5 5 0 0 1 0 6" /> <path d="M19.364 18.364a9 9 0 0 0 0-12.728" /> </svg></span></button></div>
+            <p class="lx-card__sub" data-ui><span>мн. ч.</span> <b lang="de">die Wärmepumpen</b></p>
+            <p class="lx-card__tags" data-ui><span class="lx-card__pos">сущ.</span><span class="lx-card__pos lx-card__pos--passive">только узнавать</span></p>
+          </div>
+          <div class="lx-card__back">
+            
+            <dl class="lx-card__forms" data-ui><div><dt>сочетание</dt><dd lang="de">eine Wärmepumpe einbauen</dd></div></dl>
+            <div class="lx-ex"><p class="lx-ex__tr" lang="de"><a-say>Die Wärmepumpe holt Wärme aus der Luft oder aus dem Boden.</a-say></p><p class="lx-ex__ru">Тепловой насос берёт тепло из воздуха или из земли.</p></div>
+            <div class="lx-ex"><p class="lx-ex__tr" lang="de"><a-say>Unser Nachbar schwärmt nur noch von seiner Wärmepumpe.</a-say></p><p class="lx-ex__ru">Наш сосед теперь говорит только о своём тепловом насосе.</p></div>
+            
+          </div>
+          <div class="lx-card__acts" data-ui><button type="button" class="lx-card__flip" aria-expanded="false">Примеры</button><button type="button" class="lx-card__know" aria-pressed="false">Знаю</button></div>
+        </article>
+        <article class="lx-card" data-word="der Zähler" data-g="1" tabindex="0">
+          <div class="lx-card__face">
+            <div class="lx-card__top"><span class="lx-ico"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M15.6 2.7a10 10 0 1 0 5.7 5.7" /> <circle cx="12" cy="12" r="2" /> <path d="M13.4 10.6 19 5" /> </svg></span><div class="lx-card__w"><b class="lx-card__tr" lang="de"><i class="lx-art lx-art--der">der</i> Zähler</b><span class="lx-card__ru">счётчик</span></div><button type="button" class="lx-say" data-say="der Zähler" aria-label="Послушать: der Zähler" data-ui><span class="lx-say__ico"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M11 4.702a.705.705 0 0 0-1.203-.498L6.413 7.587A1.4 1.4 0 0 1 5.416 8H3a1 1 0 0 0-1 1v6a1 1 0 0 0 1 1h2.416a1.4 1.4 0 0 1 .997.413l3.383 3.384A.705.705 0 0 0 11 19.298z" /> <path d="M16 9a5 5 0 0 1 0 6" /> <path d="M19.364 18.364a9 9 0 0 0 0-12.728" /> </svg></span></button></div>
+            <p class="lx-card__sub" data-ui><span>мн. ч.</span> <b lang="de">die Zähler</b></p>
+            <p class="lx-card__tags" data-ui><span class="lx-card__pos">сущ.</span></p>
+          </div>
+          <div class="lx-card__back">
+            
+            <dl class="lx-card__forms" data-ui><div><dt>сочетание</dt><dd lang="de">den Zähler ablesen</dd></div></dl>
+            <div class="lx-ex"><p class="lx-ex__tr" lang="de"><a-say>Einmal im Jahr wird der Zähler abgelesen.</a-say></p><p class="lx-ex__ru">Раз в год со счётчика снимают показания.</p></div>
+            <div class="lx-ex"><p class="lx-ex__tr" lang="de"><a-say>Der Zähler lief weiter, obwohl alles aus war.</a-say></p><p class="lx-ex__ru">Счётчик крутился дальше, хотя всё было выключено.</p></div>
+            <p class="lx-card__note">От zählen, считать. А der Zahler это плательщик.</p>
+          </div>
+          <div class="lx-card__acts" data-ui><button type="button" class="lx-card__flip" aria-expanded="false">Примеры</button><button type="button" class="lx-card__know" aria-pressed="false">Знаю</button></div>
+        </article>
+        <article class="lx-card" data-word="die Steckdose" data-g="1" tabindex="0">
+          <div class="lx-card__face">
+            <div class="lx-card__top"><span class="lx-ico"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M12 22v-5" /> <path d="M15 8V2" /> <path d="M17 8a1 1 0 0 1 1 1v4a4 4 0 0 1-4 4h-4a4 4 0 0 1-4-4V9a1 1 0 0 1 1-1z" /> <path d="M9 8V2" /> </svg></span><div class="lx-card__w"><b class="lx-card__tr" lang="de"><i class="lx-art lx-art--die">die</i> Steckdose</b><span class="lx-card__ru">розетка</span></div><button type="button" class="lx-say" data-say="die Steckdose" aria-label="Послушать: die Steckdose" data-ui><span class="lx-say__ico"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M11 4.702a.705.705 0 0 0-1.203-.498L6.413 7.587A1.4 1.4 0 0 1 5.416 8H3a1 1 0 0 0-1 1v6a1 1 0 0 0 1 1h2.416a1.4 1.4 0 0 1 .997.413l3.383 3.384A.705.705 0 0 0 11 19.298z" /> <path d="M16 9a5 5 0 0 1 0 6" /> <path d="M19.364 18.364a9 9 0 0 0 0-12.728" /> </svg></span></button></div>
+            <p class="lx-card__sub" data-ui><span>мн. ч.</span> <b lang="de">die Steckdosen</b></p>
+            <p class="lx-card__tags" data-ui><span class="lx-card__pos">сущ.</span></p>
+          </div>
+          <div class="lx-card__back">
+            
+            <dl class="lx-card__forms" data-ui><div><dt>сочетание</dt><dd lang="de">etw. (Akk.) in die Steckdose stecken</dd></div></dl>
+            <div class="lx-ex"><p class="lx-ex__tr" lang="de"><a-say>In diesem Zimmer gibt es genau eine Steckdose.</a-say></p><p class="lx-ex__ru">В этой комнате ровно одна розетка.</p></div>
+            <div class="lx-ex"><p class="lx-ex__tr" lang="de"><a-say>Zieh nachts den Stecker aus der Steckdose!</a-say></p><p class="lx-ex__ru">Вынимай на ночь вилку из розетки!</p></div>
+            <p class="lx-card__note">der Stecker это вилка, она входит в die Steckdose.</p>
+          </div>
+          <div class="lx-card__acts" data-ui><button type="button" class="lx-card__flip" aria-expanded="false">Примеры</button><button type="button" class="lx-card__know" aria-pressed="false">Знаю</button></div>
+        </article>
+        <article class="lx-card" data-word="die Abrechnung" data-g="1" tabindex="0">
+          <div class="lx-card__face">
+            <div class="lx-card__top"><span class="lx-ico"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M13 16H8" /> <path d="M14 8H8" /> <path d="M16 12H8" /> <path d="M4 3a1 1 0 0 1 1-1 1.3 1.3 0 0 1 .7.2l.933.6a1.3 1.3 0 0 0 1.4 0l.934-.6a1.3 1.3 0 0 1 1.4 0l.933.6a1.3 1.3 0 0 0 1.4 0l.933-.6a1.3 1.3 0 0 1 1.4 0l.934.6a1.3 1.3 0 0 0 1.4 0l.933-.6A1.3 1.3 0 0 1 19 2a1 1 0 0 1 1 1v18a1 1 0 0 1-1 1 1.3 1.3 0 0 1-.7-.2l-.933-.6a1.3 1.3 0 0 0-1.4 0l-.934.6a1.3 1.3 0 0 1-1.4 0l-.933-.6a1.3 1.3 0 0 0-1.4 0l-.933.6a1.3 1.3 0 0 1-1.4 0l-.934-.6a1.3 1.3 0 0 0-1.4 0l-.933.6a1.3 1.3 0 0 1-.7.2 1 1 0 0 1-1-1z" /> </svg></span><div class="lx-card__w"><b class="lx-card__tr" lang="de"><i class="lx-art lx-art--die">die</i> Abrechnung</b><span class="lx-card__ru">годовой расчёт</span></div><button type="button" class="lx-say" data-say="die Abrechnung" aria-label="Послушать: die Abrechnung" data-ui><span class="lx-say__ico"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M11 4.702a.705.705 0 0 0-1.203-.498L6.413 7.587A1.4 1.4 0 0 1 5.416 8H3a1 1 0 0 0-1 1v6a1 1 0 0 0 1 1h2.416a1.4 1.4 0 0 1 .997.413l3.383 3.384A.705.705 0 0 0 11 19.298z" /> <path d="M16 9a5 5 0 0 1 0 6" /> <path d="M19.364 18.364a9 9 0 0 0 0-12.728" /> </svg></span></button></div>
+            <p class="lx-card__sub" data-ui><span>мн. ч.</span> <b lang="de">die Abrechnungen</b></p>
+            <p class="lx-card__tags" data-ui><span class="lx-card__pos">сущ.</span></p>
+          </div>
+          <div class="lx-card__back">
+            
+            <dl class="lx-card__forms" data-ui><div><dt>сочетание</dt><dd lang="de">die Abrechnung prüfen</dd></div></dl>
+            <div class="lx-ex"><p class="lx-ex__tr" lang="de"><a-say>Die Abrechnung kommt immer dann, wenn das Konto leer ist.</a-say></p><p class="lx-ex__ru">Годовой расчёт всегда приходит, когда на счёте пусто.</p></div>
+            <div class="lx-ex"><p class="lx-ex__tr" lang="de"><a-say>Ich prüfe jede Abrechnung zweimal, das ist mein Beruf.</a-say></p><p class="lx-ex__ru">Я проверяю каждый расчёт дважды, это моя профессия.</p></div>
+            <p class="lx-card__note">Подводит итог за период. Обычный счёт: die Rechnung.</p>
+          </div>
+          <div class="lx-card__acts" data-ui><button type="button" class="lx-card__flip" aria-expanded="false">Примеры</button><button type="button" class="lx-card__know" aria-pressed="false">Знаю</button></div>
+        </article>
+        <article class="lx-card" data-word="der Verbrauch" data-g="1" tabindex="0">
+          <div class="lx-card__face">
+            <div class="lx-card__top"><span class="lx-ico"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M22 12h-2.48a2 2 0 0 0-1.93 1.46l-2.35 8.36a.25.25 0 0 1-.48 0L9.24 2.18a.25.25 0 0 0-.48 0l-2.35 8.36A2 2 0 0 1 4.49 12H2" /> </svg></span><div class="lx-card__w"><b class="lx-card__tr" lang="de"><i class="lx-art lx-art--der">der</i> Verbrauch</b><span class="lx-card__ru">расход, потребление</span></div><button type="button" class="lx-say" data-say="der Verbrauch" aria-label="Послушать: der Verbrauch" data-ui><span class="lx-say__ico"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M11 4.702a.705.705 0 0 0-1.203-.498L6.413 7.587A1.4 1.4 0 0 1 5.416 8H3a1 1 0 0 0-1 1v6a1 1 0 0 0 1 1h2.416a1.4 1.4 0 0 1 .997.413l3.383 3.384A.705.705 0 0 0 11 19.298z" /> <path d="M16 9a5 5 0 0 1 0 6" /> <path d="M19.364 18.364a9 9 0 0 0 0-12.728" /> </svg></span></button></div>
+            <p class="lx-card__sub" data-ui><span>только ед. ч.</span></p>
+            <p class="lx-card__tags" data-ui><span class="lx-card__pos">сущ.</span></p>
+          </div>
+          <div class="lx-card__back">
+            
+            <dl class="lx-card__forms" data-ui><div><dt>сочетание</dt><dd lang="de">den Verbrauch senken</dd></div></dl>
+            <div class="lx-ex"><p class="lx-ex__tr" lang="de"><a-say>Der Verbrauch ist gegenüber dem Vorjahr gestiegen.</a-say></p><p class="lx-ex__ru">Расход вырос по сравнению с прошлым годом.</p></div>
+            <div class="lx-ex"><p class="lx-ex__tr" lang="de"><a-say>Auf dem Etikett steht der Verbrauch pro Jahr.</a-say></p><p class="lx-ex__ru">На этикетке указан расход за год.</p></div>
+            
+          </div>
+          <div class="lx-card__acts" data-ui><button type="button" class="lx-card__flip" aria-expanded="false">Примеры</button><button type="button" class="lx-card__know" aria-pressed="false">Знаю</button></div>
+        </article>
+        <article class="lx-card" data-passive data-word="der Anbieter" data-g="1" tabindex="0">
+          <div class="lx-card__face">
+            <div class="lx-card__top"><span class="lx-ico"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M3 11h3a2 2 0 0 1 2 2v3a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-5Zm0 0a9 9 0 1 1 18 0m0 0v5a2 2 0 0 1-2 2h-1a2 2 0 0 1-2-2v-3a2 2 0 0 1 2-2h3Z" /> <path d="M21 16v2a4 4 0 0 1-4 4h-5" /> </svg></span><div class="lx-card__w"><b class="lx-card__tr" lang="de"><i class="lx-art lx-art--der">der</i> Anbieter</b><span class="lx-card__ru">поставщик услуг</span></div><button type="button" class="lx-say" data-say="der Anbieter" aria-label="Послушать: der Anbieter" data-ui><span class="lx-say__ico"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M11 4.702a.705.705 0 0 0-1.203-.498L6.413 7.587A1.4 1.4 0 0 1 5.416 8H3a1 1 0 0 0-1 1v6a1 1 0 0 0 1 1h2.416a1.4 1.4 0 0 1 .997.413l3.383 3.384A.705.705 0 0 0 11 19.298z" /> <path d="M16 9a5 5 0 0 1 0 6" /> <path d="M19.364 18.364a9 9 0 0 0 0-12.728" /> </svg></span></button></div>
+            <p class="lx-card__sub" data-ui><span>мн. ч.</span> <b lang="de">die Anbieter</b></p>
+            <p class="lx-card__tags" data-ui><span class="lx-card__pos">сущ.</span><span class="lx-card__pos lx-card__pos--passive">только узнавать</span></p>
+          </div>
+          <div class="lx-card__back">
+            
+            <dl class="lx-card__forms" data-ui><div><dt>сочетание</dt><dd lang="de">den Anbieter wechseln</dd></div></dl>
+            <div class="lx-ex"><p class="lx-ex__tr" lang="de"><a-say>Du kannst den Anbieter wechseln, ohne dass das Licht ausgeht.</a-say></p><p class="lx-ex__ru">Поставщика можно сменить, и свет при этом не погаснет.</p></div>
+            <div class="lx-ex"><p class="lx-ex__tr" lang="de"><a-say>Unser Anbieter ruft nur an, wenn er etwas will.</a-say></p><p class="lx-ex__ru">Наш поставщик звонит, только когда ему что-то нужно.</p></div>
+            <p class="lx-card__note">Так же говорят об интернете и телефоне.</p>
+          </div>
+          <div class="lx-card__acts" data-ui><button type="button" class="lx-card__flip" aria-expanded="false">Примеры</button><button type="button" class="lx-card__know" aria-pressed="false">Знаю</button></div>
+        </article>
+        <article class="lx-card" data-word="verbrauchen" data-g="1" tabindex="0">
+          <div class="lx-card__face">
+            <div class="lx-card__top"><span class="lx-ico"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M22 14v-4" /> <path d="M6 14v-4" /> <rect x="2" y="6" width="16" height="12" rx="2" /> </svg></span><div class="lx-card__w"><b class="lx-card__tr" lang="de">verbrauchen</b><span class="lx-card__ru">расходовать</span></div><button type="button" class="lx-say" data-say="verbrauchen" aria-label="Послушать: verbrauchen" data-ui><span class="lx-say__ico"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M11 4.702a.705.705 0 0 0-1.203-.498L6.413 7.587A1.4 1.4 0 0 1 5.416 8H3a1 1 0 0 0-1 1v6a1 1 0 0 0 1 1h2.416a1.4 1.4 0 0 1 .997.413l3.383 3.384A.705.705 0 0 0 11 19.298z" /> <path d="M16 9a5 5 0 0 1 0 6" /> <path d="M19.364 18.364a9 9 0 0 0 0-12.728" /> </svg></span></button></div>
+            <p class="lx-card__sub" data-ui><b lang="de">er verbraucht, hat verbraucht</b></p>
+            <p class="lx-card__tags" data-ui><span class="lx-card__pos">глагол</span></p>
+          </div>
+          <div class="lx-card__back">
+            
+            <dl class="lx-card__forms" data-ui><div><dt>er, sie, es</dt><dd lang="de">verbraucht</dd></div><div><dt>Präteritum</dt><dd lang="de">verbrauchte</dd></div><div><dt>Perfekt</dt><dd lang="de">hat verbraucht</dd></div><div><dt>управление</dt><dd lang="de">etw. (Akk.) verbrauchen</dd></div></dl>
+            <div class="lx-ex"><p class="lx-ex__tr" lang="de"><a-say>Der alte Trockner verbraucht mehr als alle Lampen zusammen.</a-say></p><p class="lx-ex__ru">Старая сушилка расходует больше, чем все лампы вместе.</p></div>
+            <div class="lx-ex"><p class="lx-ex__tr" lang="de"><a-say>Wir haben im Januar viel zu viel Gas verbraucht.</a-say></p><p class="lx-ex__ru">В январе мы израсходовали слишком много газа.</p></div>
+            <p class="lx-card__note">gebrauchen значит пользоваться, а не расходовать.</p>
+          </div>
+          <div class="lx-card__acts" data-ui><button type="button" class="lx-card__flip" aria-expanded="false">Примеры</button><button type="button" class="lx-card__know" aria-pressed="false">Знаю</button></div>
+        </article>
+        <article class="lx-card" data-word="sparsam" data-g="1" tabindex="0">
+          <div class="lx-card__face">
+            <div class="lx-card__top"><span class="lx-ico"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M11 17h3v2a1 1 0 0 0 1 1h2a1 1 0 0 0 1-1v-3a3.16 3.16 0 0 0 2-2h1a1 1 0 0 0 1-1v-2a1 1 0 0 0-1-1h-1a5 5 0 0 0-2-4V3a4 4 0 0 0-3.2 1.6l-.3.4H11a6 6 0 0 0-6 6v1a5 5 0 0 0 2 4v3a1 1 0 0 0 1 1h2a1 1 0 0 0 1-1z" /> <path d="M16 10h.01" /> <path d="M2 8v1a2 2 0 0 0 2 2h1" /> </svg></span><div class="lx-card__w"><b class="lx-card__tr" lang="de">sparsam</b><span class="lx-card__ru">экономный</span></div><button type="button" class="lx-say" data-say="sparsam" aria-label="Послушать: sparsam" data-ui><span class="lx-say__ico"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M11 4.702a.705.705 0 0 0-1.203-.498L6.413 7.587A1.4 1.4 0 0 1 5.416 8H3a1 1 0 0 0-1 1v6a1 1 0 0 0 1 1h2.416a1.4 1.4 0 0 1 .997.413l3.383 3.384A.705.705 0 0 0 11 19.298z" /> <path d="M16 9a5 5 0 0 1 0 6" /> <path d="M19.364 18.364a9 9 0 0 0 0-12.728" /> </svg></span></button></div>
+            <p class="lx-card__sub" data-ui><b lang="de">sparsamer, am sparsamsten</b></p>
+            <p class="lx-card__tags" data-ui><span class="lx-card__pos">прил.</span></p>
+          </div>
+          <div class="lx-card__back">
+            
+            <dl class="lx-card__forms" data-ui><div><dt>сравнение</dt><dd lang="de">sparsamer</dd></div><div><dt>превосх.</dt><dd lang="de">am sparsamsten</dd></div><div><dt>сочетание</dt><dd lang="de">sparsam mit etw. (Dat.) umgehen</dd></div></dl>
+            <div class="lx-ex"><p class="lx-ex__tr" lang="de"><a-say>Geh bitte sparsam mit dem warmen Wasser um.</a-say></p><p class="lx-ex__ru">Расходуй, пожалуйста, тёплую воду экономно.</p></div>
+            <div class="lx-ex"><p class="lx-ex__tr" lang="de"><a-say>Das neue Modell ist sparsamer, aber auch lauter.</a-say></p><p class="lx-ex__ru">Новая модель экономнее, но и громче.</p></div>
+            <p class="lx-card__note">О приборе и о человеке. geizig уже значит жадный.</p>
+          </div>
+          <div class="lx-card__acts" data-ui><button type="button" class="lx-card__flip" aria-expanded="false">Примеры</button><button type="button" class="lx-card__know" aria-pressed="false">Знаю</button></div>
+        </article>
+      </div>
+      <h3 class="lx-group" data-g="2"><span class="lx-group__ico"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M12.8 19.6A2 2 0 1 0 14 16H2" /> <path d="M17.5 8a2.5 2.5 0 1 1 2 4H2" /> <path d="M9.8 4.4A2 2 0 1 1 11 8H2" /> </svg></span><span>Откуда энергия</span></h3>
+      <div class="lx-cards" data-g="2">
+        <article class="lx-card" data-word="die Energiequelle" data-g="2" tabindex="0">
+          <div class="lx-card__face">
+            <div class="lx-card__top"><span class="lx-ico"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <circle cx="12" cy="12" r="4" /> <path d="M12 2v2" /> <path d="M12 20v2" /> <path d="m4.93 4.93 1.41 1.41" /> <path d="m17.66 17.66 1.41 1.41" /> <path d="M2 12h2" /> <path d="M20 12h2" /> <path d="m6.34 17.66-1.41 1.41" /> <path d="m19.07 4.93-1.41 1.41" /> </svg></span><div class="lx-card__w"><b class="lx-card__tr" lang="de"><i class="lx-art lx-art--die">die</i> Energiequelle</b><span class="lx-card__ru">источник энергии</span></div><button type="button" class="lx-say" data-say="die Energiequelle" aria-label="Послушать: die Energiequelle" data-ui><span class="lx-say__ico"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M11 4.702a.705.705 0 0 0-1.203-.498L6.413 7.587A1.4 1.4 0 0 1 5.416 8H3a1 1 0 0 0-1 1v6a1 1 0 0 0 1 1h2.416a1.4 1.4 0 0 1 .997.413l3.383 3.384A.705.705 0 0 0 11 19.298z" /> <path d="M16 9a5 5 0 0 1 0 6" /> <path d="M19.364 18.364a9 9 0 0 0 0-12.728" /> </svg></span></button></div>
+            <p class="lx-card__sub" data-ui><span>мн. ч.</span> <b lang="de">die Energiequellen</b></p>
+            <p class="lx-card__tags" data-ui><span class="lx-card__pos">сущ.</span></p>
+          </div>
+          <div class="lx-card__back">
+            
+            <dl class="lx-card__forms" data-ui><div><dt>сочетание</dt><dd lang="de">eine erneuerbare Energiequelle</dd></div></dl>
+            <div class="lx-ex"><p class="lx-ex__tr" lang="de"><a-say>Wind und Sonne sind erneuerbare Energiequellen.</a-say></p><p class="lx-ex__ru">Ветер и солнце это возобновляемые источники энергии.</p></div>
+            <div class="lx-ex"><p class="lx-ex__tr" lang="de"><a-say>Meine wichtigste Energiequelle steht in der Küche und macht Kaffee.</a-say></p><p class="lx-ex__ru">Мой главный источник энергии стоит на кухне и варит кофе.</p></div>
+            <p class="lx-card__note">die Quelle это и родник, и источник цитаты.</p>
+          </div>
+          <div class="lx-card__acts" data-ui><button type="button" class="lx-card__flip" aria-expanded="false">Примеры</button><button type="button" class="lx-card__know" aria-pressed="false">Знаю</button></div>
+        </article>
+        <article class="lx-card" data-word="der Rohstoff" data-g="2" tabindex="0">
+          <div class="lx-card__face">
+            <div class="lx-card__top"><span class="lx-ico"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="m14 13-8.381 8.38a1 1 0 0 1-3.001-3L11 9.999" /> <path d="M15.973 4.027A13 13 0 0 0 5.902 2.373c-1.398.342-1.092 2.158.277 2.601a19.9 19.9 0 0 1 5.822 3.024" /> <path d="M16.001 11.999a19.9 19.9 0 0 1 3.024 5.824c.444 1.369 2.26 1.676 2.603.278A13 13 0 0 0 20 8.069" /> <path d="M18.352 3.352a1.205 1.205 0 0 0-1.704 0l-5.296 5.296a1.205 1.205 0 0 0 0 1.704l2.296 2.296a1.205 1.205 0 0 0 1.704 0l5.296-5.296a1.205 1.205 0 0 0 0-1.704z" /> </svg></span><div class="lx-card__w"><b class="lx-card__tr" lang="de"><i class="lx-art lx-art--der">der</i> Rohstoff</b><span class="lx-card__ru">сырьё</span></div><button type="button" class="lx-say" data-say="der Rohstoff" aria-label="Послушать: der Rohstoff" data-ui><span class="lx-say__ico"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M11 4.702a.705.705 0 0 0-1.203-.498L6.413 7.587A1.4 1.4 0 0 1 5.416 8H3a1 1 0 0 0-1 1v6a1 1 0 0 0 1 1h2.416a1.4 1.4 0 0 1 .997.413l3.383 3.384A.705.705 0 0 0 11 19.298z" /> <path d="M16 9a5 5 0 0 1 0 6" /> <path d="M19.364 18.364a9 9 0 0 0 0-12.728" /> </svg></span></button></div>
+            <p class="lx-card__sub" data-ui><span>мн. ч.</span> <b lang="de">die Rohstoffe</b></p>
+            <p class="lx-card__tags" data-ui><span class="lx-card__pos">сущ.</span></p>
+          </div>
+          <div class="lx-card__back">
+            
+            <dl class="lx-card__forms" data-ui><div><dt>сочетание</dt><dd lang="de">Rohstoffe importieren</dd></div></dl>
+            <div class="lx-ex"><p class="lx-ex__tr" lang="de"><a-say>Kupfer ist ein Rohstoff, ohne den kein Kabel auskommt.</a-say></p><p class="lx-ex__ru">Медь это сырьё, без которого не обходится ни один кабель.</p></div>
+            <div class="lx-ex"><p class="lx-ex__tr" lang="de"><a-say>Viele Rohstoffe müssen importiert werden.</a-say></p><p class="lx-ex__ru">Многое сырьё приходится ввозить.</p></div>
+            <p class="lx-card__note">roh значит сырой, необработанный.</p>
+          </div>
+          <div class="lx-card__acts" data-ui><button type="button" class="lx-card__flip" aria-expanded="false">Примеры</button><button type="button" class="lx-card__know" aria-pressed="false">Знаю</button></div>
+        </article>
+        <article class="lx-card" data-word="die Windkraft" data-g="2" tabindex="0">
+          <div class="lx-card__face">
+            <div class="lx-card__top"><span class="lx-ico"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M12.8 19.6A2 2 0 1 0 14 16H2" /> <path d="M17.5 8a2.5 2.5 0 1 1 2 4H2" /> <path d="M9.8 4.4A2 2 0 1 1 11 8H2" /> </svg></span><div class="lx-card__w"><b class="lx-card__tr" lang="de"><i class="lx-art lx-art--die">die</i> Windkraft</b><span class="lx-card__ru">энергия ветра</span></div><button type="button" class="lx-say" data-say="die Windkraft" aria-label="Послушать: die Windkraft" data-ui><span class="lx-say__ico"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M11 4.702a.705.705 0 0 0-1.203-.498L6.413 7.587A1.4 1.4 0 0 1 5.416 8H3a1 1 0 0 0-1 1v6a1 1 0 0 0 1 1h2.416a1.4 1.4 0 0 1 .997.413l3.383 3.384A.705.705 0 0 0 11 19.298z" /> <path d="M16 9a5 5 0 0 1 0 6" /> <path d="M19.364 18.364a9 9 0 0 0 0-12.728" /> </svg></span></button></div>
+            <p class="lx-card__sub" data-ui><span>только ед. ч.</span></p>
+            <p class="lx-card__tags" data-ui><span class="lx-card__pos">сущ.</span></p>
+          </div>
+          <div class="lx-card__back">
+            
+            <dl class="lx-card__forms" data-ui><div><dt>сочетание</dt><dd lang="de">Strom aus Windkraft</dd></div></dl>
+            <div class="lx-ex"><p class="lx-ex__tr" lang="de"><a-say>An der Küste wird viel Strom aus Windkraft erzeugt.</a-say></p><p class="lx-ex__ru">На побережье много электричества получают из энергии ветра.</p></div>
+            <div class="lx-ex"><p class="lx-ex__tr" lang="de"><a-say>Svea verdient ihr Geld mit Windkraft.</a-say></p><p class="lx-ex__ru">Свеа зарабатывает на энергии ветра.</p></div>
+            <p class="lx-card__note">Так же: die Wasserkraft. Природа даёт Kraft.</p>
+          </div>
+          <div class="lx-card__acts" data-ui><button type="button" class="lx-card__flip" aria-expanded="false">Примеры</button><button type="button" class="lx-card__know" aria-pressed="false">Знаю</button></div>
+        </article>
+        <article class="lx-card" data-passive data-word="die Erdwärme" data-g="2" tabindex="0">
+          <div class="lx-card__face">
+            <div class="lx-card__top"><span class="lx-ico"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M14 4v10.54a4 4 0 1 1-4 0V4a2 2 0 0 1 4 0Z" /> </svg></span><div class="lx-card__w"><b class="lx-card__tr" lang="de"><i class="lx-art lx-art--die">die</i> Erdwärme</b><span class="lx-card__ru">тепло земли</span></div><button type="button" class="lx-say" data-say="die Erdwärme" aria-label="Послушать: die Erdwärme" data-ui><span class="lx-say__ico"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M11 4.702a.705.705 0 0 0-1.203-.498L6.413 7.587A1.4 1.4 0 0 1 5.416 8H3a1 1 0 0 0-1 1v6a1 1 0 0 0 1 1h2.416a1.4 1.4 0 0 1 .997.413l3.383 3.384A.705.705 0 0 0 11 19.298z" /> <path d="M16 9a5 5 0 0 1 0 6" /> <path d="M19.364 18.364a9 9 0 0 0 0-12.728" /> </svg></span></button></div>
+            <p class="lx-card__sub" data-ui><span>только ед. ч.</span></p>
+            <p class="lx-card__tags" data-ui><span class="lx-card__pos">сущ.</span><span class="lx-card__pos lx-card__pos--passive">только узнавать</span></p>
+          </div>
+          <div class="lx-card__back">
+            
+            <dl class="lx-card__forms" data-ui><div><dt>сочетание</dt><dd lang="de">mit Erdwärme heizen</dd></div></dl>
+            <div class="lx-ex"><p class="lx-ex__tr" lang="de"><a-say>Das Schwimmbad wird mit Erdwärme geheizt.</a-say></p><p class="lx-ex__ru">Бассейн отапливают теплом земли.</p></div>
+            <div class="lx-ex"><p class="lx-ex__tr" lang="de"><a-say>Für Erdwärme muss man tief bohren.</a-say></p><p class="lx-ex__ru">Чтобы добраться до тепла земли, нужно глубоко бурить.</p></div>
+            
+          </div>
+          <div class="lx-card__acts" data-ui><button type="button" class="lx-card__flip" aria-expanded="false">Примеры</button><button type="button" class="lx-card__know" aria-pressed="false">Знаю</button></div>
+        </article>
+        <article class="lx-card" data-passive data-word="der Vorrat" data-g="2" tabindex="0">
+          <div class="lx-card__face">
+            <div class="lx-card__top"><span class="lx-ico"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <rect width="20" height="5" x="2" y="3" rx="1" /> <path d="M4 8v11a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8" /> <path d="M10 12h4" /> </svg></span><div class="lx-card__w"><b class="lx-card__tr" lang="de"><i class="lx-art lx-art--der">der</i> Vorrat</b><span class="lx-card__ru">запас</span></div><button type="button" class="lx-say" data-say="der Vorrat" aria-label="Послушать: der Vorrat" data-ui><span class="lx-say__ico"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M11 4.702a.705.705 0 0 0-1.203-.498L6.413 7.587A1.4 1.4 0 0 1 5.416 8H3a1 1 0 0 0-1 1v6a1 1 0 0 0 1 1h2.416a1.4 1.4 0 0 1 .997.413l3.383 3.384A.705.705 0 0 0 11 19.298z" /> <path d="M16 9a5 5 0 0 1 0 6" /> <path d="M19.364 18.364a9 9 0 0 0 0-12.728" /> </svg></span></button></div>
+            <p class="lx-card__sub" data-ui><span>мн. ч.</span> <b lang="de">die Vorräte</b></p>
+            <p class="lx-card__tags" data-ui><span class="lx-card__pos">сущ.</span><span class="lx-card__pos lx-card__pos--passive">только узнавать</span></p>
+          </div>
+          <div class="lx-card__back">
+            
+            <dl class="lx-card__forms" data-ui><div><dt>сочетание</dt><dd lang="de">ein Vorrat an + Dat.</dd></div></dl>
+            <div class="lx-ex"><p class="lx-ex__tr" lang="de"><a-say>Die Vorräte an Gas reichen bis zum Frühling.</a-say></p><p class="lx-ex__ru">Запасов газа хватит до весны.</p></div>
+            <div class="lx-ex"><p class="lx-ex__tr" lang="de"><a-say>Mein Vorrat an Kerzen war plötzlich Gold wert.</a-say></p><p class="lx-ex__ru">Мой запас свечей вдруг оказался на вес золота.</p></div>
+            <p class="lx-card__note">Про кладовку тоже: etwas auf Vorrat kaufen.</p>
+          </div>
+          <div class="lx-card__acts" data-ui><button type="button" class="lx-card__flip" aria-expanded="false">Примеры</button><button type="button" class="lx-card__know" aria-pressed="false">Знаю</button></div>
+        </article>
+        <article class="lx-card" data-word="erzeugen" data-g="2" tabindex="0">
+          <div class="lx-card__face">
+            <div class="lx-card__top"><span class="lx-ico"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M12 16h.01" /> <path d="M16 16h.01" /> <path d="M3 19a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V8.5a.5.5 0 0 0-.769-.422l-4.462 2.844A.5.5 0 0 1 15 10.5v-2a.5.5 0 0 0-.769-.422L9.77 10.922A.5.5 0 0 1 9 10.5V5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2z" /> <path d="M8 16h.01" /> </svg></span><div class="lx-card__w"><b class="lx-card__tr" lang="de">erzeugen</b><span class="lx-card__ru">вырабатывать, производить</span></div><button type="button" class="lx-say" data-say="erzeugen" aria-label="Послушать: erzeugen" data-ui><span class="lx-say__ico"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M11 4.702a.705.705 0 0 0-1.203-.498L6.413 7.587A1.4 1.4 0 0 1 5.416 8H3a1 1 0 0 0-1 1v6a1 1 0 0 0 1 1h2.416a1.4 1.4 0 0 1 .997.413l3.383 3.384A.705.705 0 0 0 11 19.298z" /> <path d="M16 9a5 5 0 0 1 0 6" /> <path d="M19.364 18.364a9 9 0 0 0 0-12.728" /> </svg></span></button></div>
+            <p class="lx-card__sub" data-ui><b lang="de">er erzeugt, hat erzeugt</b></p>
+            <p class="lx-card__tags" data-ui><span class="lx-card__pos">глагол</span></p>
+          </div>
+          <div class="lx-card__back">
+            
+            <dl class="lx-card__forms" data-ui><div><dt>er, sie, es</dt><dd lang="de">erzeugt</dd></div><div><dt>Präteritum</dt><dd lang="de">erzeugte</dd></div><div><dt>Perfekt</dt><dd lang="de">hat erzeugt</dd></div><div><dt>управление</dt><dd lang="de">Strom erzeugen</dd></div></dl>
+            <div class="lx-ex"><p class="lx-ex__tr" lang="de"><a-say>Das kleine Kraftwerk erzeugt Strom für dreihundert Haushalte.</a-say></p><p class="lx-ex__ru">Маленькая станция вырабатывает ток для трёхсот домохозяйств.</p></div>
+            <div class="lx-ex"><p class="lx-ex__tr" lang="de"><a-say>Reibung erzeugt Wärme, das merkst du an den Händen.</a-say></p><p class="lx-ex__ru">Трение даёт тепло, это заметно по ладоням.</p></div>
+            <p class="lx-card__note">Противоположное слово: verbrauchen.</p>
+          </div>
+          <div class="lx-card__acts" data-ui><button type="button" class="lx-card__flip" aria-expanded="false">Примеры</button><button type="button" class="lx-card__know" aria-pressed="false">Знаю</button></div>
+        </article>
+        <article class="lx-card" data-passive data-word="einspeisen" data-g="2" tabindex="0">
+          <div class="lx-card__face">
+            <div class="lx-card__top"><span class="lx-ico"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M6.3 20.3a2.4 2.4 0 0 0 3.4 0L12 18l-6-6-2.3 2.3a2.4 2.4 0 0 0 0 3.4Z" /> <path d="m2 22 3-3" /> <path d="M7.5 13.5 10 11" /> <path d="M10.5 16.5 13 14" /> <path d="m18 3-4 4h6l-4 4" /> </svg></span><div class="lx-card__w"><b class="lx-card__tr" lang="de">einspeisen</b><span class="lx-card__ru">отдавать в сеть</span></div><button type="button" class="lx-say" data-say="einspeisen" aria-label="Послушать: einspeisen" data-ui><span class="lx-say__ico"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M11 4.702a.705.705 0 0 0-1.203-.498L6.413 7.587A1.4 1.4 0 0 1 5.416 8H3a1 1 0 0 0-1 1v6a1 1 0 0 0 1 1h2.416a1.4 1.4 0 0 1 .997.413l3.383 3.384A.705.705 0 0 0 11 19.298z" /> <path d="M16 9a5 5 0 0 1 0 6" /> <path d="M19.364 18.364a9 9 0 0 0 0-12.728" /> </svg></span></button></div>
+            <p class="lx-card__sub" data-ui><b lang="de">er speist ein, hat eingespeist</b></p>
+            <p class="lx-card__tags" data-ui><span class="lx-card__pos">глагол</span><span class="lx-card__pos lx-card__pos--passive">только узнавать</span></p>
+          </div>
+          <div class="lx-card__back">
+            
+            <dl class="lx-card__forms" data-ui><div><dt>er, sie, es</dt><dd lang="de">speist ein</dd></div><div><dt>Präteritum</dt><dd lang="de">speiste ein</dd></div><div><dt>Perfekt</dt><dd lang="de">hat eingespeist</dd></div><div><dt>управление</dt><dd lang="de">etw. (Akk.) ins Netz einspeisen</dd></div></dl>
+            <div class="lx-ex"><p class="lx-ex__tr" lang="de"><a-say>Was wir nicht brauchen, speisen wir ins Netz ein.</a-say></p><p class="lx-ex__ru">Что нам не нужно, мы отдаём в сеть.</p></div>
+            <div class="lx-ex"><p class="lx-ex__tr" lang="de"><a-say>Der Bauernhof hat im Sommer viel Solarstrom eingespeist.</a-say></p><p class="lx-ex__ru">Летом ферма отдала в сеть много солнечного тока.</p></div>
+            <p class="lx-card__note">speisen: кормить. Сеть тоже хочет есть.</p>
+          </div>
+          <div class="lx-card__acts" data-ui><button type="button" class="lx-card__flip" aria-expanded="false">Примеры</button><button type="button" class="lx-card__know" aria-pressed="false">Знаю</button></div>
+        </article>
+        <article class="lx-card" data-word="knapp" data-g="2" tabindex="0">
+          <div class="lx-card__face">
+            <div class="lx-card__top"><span class="lx-ico"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M5 22h14" /> <path d="M5 2h14" /> <path d="M17 22v-4.172a2 2 0 0 0-.586-1.414L12 12l-4.414 4.414A2 2 0 0 0 7 17.828V22" /> <path d="M7 2v4.172a2 2 0 0 0 .586 1.414L12 12l4.414-4.414A2 2 0 0 0 17 6.172V2" /> </svg></span><div class="lx-card__w"><b class="lx-card__tr" lang="de">knapp</b><span class="lx-card__ru">скудный, в обрез</span></div><button type="button" class="lx-say" data-say="knapp" aria-label="Послушать: knapp" data-ui><span class="lx-say__ico"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M11 4.702a.705.705 0 0 0-1.203-.498L6.413 7.587A1.4 1.4 0 0 1 5.416 8H3a1 1 0 0 0-1 1v6a1 1 0 0 0 1 1h2.416a1.4 1.4 0 0 1 .997.413l3.383 3.384A.705.705 0 0 0 11 19.298z" /> <path d="M16 9a5 5 0 0 1 0 6" /> <path d="M19.364 18.364a9 9 0 0 0 0-12.728" /> </svg></span></button></div>
+            <p class="lx-card__sub" data-ui><b lang="de">knapper, am knappsten</b></p>
+            <p class="lx-card__tags" data-ui><span class="lx-card__pos">прил.</span></p>
+          </div>
+          <div class="lx-card__back">
+            
+            <dl class="lx-card__forms" data-ui><div><dt>сравнение</dt><dd lang="de">knapper</dd></div><div><dt>превосх.</dt><dd lang="de">am knappsten</dd></div><div><dt>сочетание</dt><dd lang="de">knapp werden</dd></div></dl>
+            <div class="lx-ex"><p class="lx-ex__tr" lang="de"><a-say>Trinkwasser wird in manchen Regionen knapp.</a-say></p><p class="lx-ex__ru">Питьевой воды в некоторых регионах становится мало.</p></div>
+            <div class="lx-ex"><p class="lx-ex__tr" lang="de"><a-say>Die Zeit ist knapp, der Techniker geht um vier.</a-say></p><p class="lx-ex__ru">Времени в обрез, мастер уходит в четыре.</p></div>
+            <p class="lx-card__note">С числом значит “чуть меньше”: knapp zehn Euro.</p>
+          </div>
+          <div class="lx-card__acts" data-ui><button type="button" class="lx-card__flip" aria-expanded="false">Примеры</button><button type="button" class="lx-card__know" aria-pressed="false">Знаю</button></div>
+        </article>
+      </div>
+      <h3 class="lx-group" data-g="3"><span class="lx-group__ico"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M17 19a1 1 0 0 1-1-1v-2a2 2 0 0 1 2-2h2a2 2 0 0 1 2 2v2a1 1 0 0 1-1 1z" /> <path d="M17 21v-2" /> <path d="M19 14V6.5a1 1 0 0 0-7 0v11a1 1 0 0 1-7 0V10" /> <path d="M21 21v-2" /> <path d="M3 5V3" /> <path d="M4 10a2 2 0 0 1-2-2V6a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v2a2 2 0 0 1-2 2z" /> <path d="M7 5V3" /> </svg></span><span>Рабочие сочетания</span></h3>
+      <div class="lx-cards" data-g="3">
+        <article class="lx-card" data-word="zur Verfügung stehen" data-g="3" tabindex="0">
+          <div class="lx-card__face">
+            <div class="lx-card__top"><span class="lx-ico"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <circle cx="12" cy="12" r="10" /> <path d="m16 9-5.5 5.5L8 12" /> </svg></span><div class="lx-card__w"><b class="lx-card__tr" lang="de">zur Verfügung stehen</b><span class="lx-card__ru">быть в распоряжении</span></div><button type="button" class="lx-say" data-say="zur Verfügung stehen" aria-label="Послушать: zur Verfügung stehen" data-ui><span class="lx-say__ico"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M11 4.702a.705.705 0 0 0-1.203-.498L6.413 7.587A1.4 1.4 0 0 1 5.416 8H3a1 1 0 0 0-1 1v6a1 1 0 0 0 1 1h2.416a1.4 1.4 0 0 1 .997.413l3.383 3.384A.705.705 0 0 0 11 19.298z" /> <path d="M16 9a5 5 0 0 1 0 6" /> <path d="M19.364 18.364a9 9 0 0 0 0-12.728" /> </svg></span></button></div>
+            <p class="lx-card__sub" data-ui><b lang="de">er steht zur Verfügung, hat zur Verfügung gestanden</b></p>
+            <p class="lx-card__tags" data-ui><span class="lx-card__pos">глагол</span></p>
+          </div>
+          <div class="lx-card__back">
+            
+            <dl class="lx-card__forms" data-ui><div><dt>er, sie, es</dt><dd lang="de">steht zur Verfügung</dd></div><div><dt>Präteritum</dt><dd lang="de">stand zur Verfügung</dd></div><div><dt>Perfekt</dt><dd lang="de">hat zur Verfügung gestanden</dd></div><div><dt>управление</dt><dd lang="de">jmdm. (Dat.) zur Verfügung stehen</dd></div></dl>
+            <div class="lx-ex"><p class="lx-ex__tr" lang="de"><a-say>Nachts steht kein Solarstrom zur Verfügung.</a-say></p><p class="lx-ex__ru">Ночью солнечного тока в распоряжении нет.</p></div>
+            <div class="lx-ex"><p class="lx-ex__tr" lang="de"><a-say>Für Fragen stehe ich Ihnen gern zur Verfügung.</a-say></p><p class="lx-ex__ru">На ваши вопросы я с радостью отвечу.</p></div>
+            <p class="lx-card__note">Вторая фраза стоит почти в каждом деловом письме.</p>
+          </div>
+          <div class="lx-card__acts" data-ui><button type="button" class="lx-card__flip" aria-expanded="false">Примеры</button><button type="button" class="lx-card__know" aria-pressed="false">Знаю</button></div>
+        </article>
+        <article class="lx-card" data-word="angewiesen" data-g="3" tabindex="0">
+          <div class="lx-card__face">
+            <div class="lx-card__top"><span class="lx-ico"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71" /> <path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71" /> </svg></span><div class="lx-card__w"><b class="lx-card__tr" lang="de">angewiesen</b><span class="lx-card__ru">зависящий, нуждающийся</span></div><button type="button" class="lx-say" data-say="angewiesen" aria-label="Послушать: angewiesen" data-ui><span class="lx-say__ico"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M11 4.702a.705.705 0 0 0-1.203-.498L6.413 7.587A1.4 1.4 0 0 1 5.416 8H3a1 1 0 0 0-1 1v6a1 1 0 0 0 1 1h2.416a1.4 1.4 0 0 1 .997.413l3.383 3.384A.705.705 0 0 0 11 19.298z" /> <path d="M16 9a5 5 0 0 1 0 6" /> <path d="M19.364 18.364a9 9 0 0 0 0-12.728" /> </svg></span></button></div>
+            
+            <p class="lx-card__tags" data-ui><span class="lx-card__pos">прил.</span></p>
+          </div>
+          <div class="lx-card__back">
+            
+            <dl class="lx-card__forms" data-ui><div><dt>сочетание</dt><dd lang="de">auf etw. (Akk.) angewiesen sein</dd></div></dl>
+            <div class="lx-ex"><p class="lx-ex__tr" lang="de"><a-say>Das Krankenhaus ist auf eine sichere Versorgung angewiesen.</a-say></p><p class="lx-ex__ru">Больница зависит от надёжного снабжения.</p></div>
+            <div class="lx-ex"><p class="lx-ex__tr" lang="de"><a-say>Auf dem Land sind viele auf das Auto angewiesen.</a-say></p><p class="lx-ex__ru">В деревне многим без машины не обойтись.</p></div>
+            <p class="lx-card__note">Всегда вместе с auf + Akk.</p>
+          </div>
+          <div class="lx-card__acts" data-ui><button type="button" class="lx-card__flip" aria-expanded="false">Примеры</button><button type="button" class="lx-card__know" aria-pressed="false">Знаю</button></div>
+        </article>
+        <article class="lx-card" data-word="umsteigen" data-g="3" tabindex="0">
+          <div class="lx-card__face">
+            <div class="lx-card__top"><span class="lx-ico"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="m18 14 4 4-4 4" /> <path d="m18 2 4 4-4 4" /> <path d="M2 18h1.973a4 4 0 0 0 3.3-1.7l5.454-8.6a4 4 0 0 1 3.3-1.7H22" /> <path d="M2 6h1.972a4 4 0 0 1 3.6 2.2" /> <path d="M22 18h-6.041a4 4 0 0 1-3.3-1.8l-.359-.45" /> </svg></span><div class="lx-card__w"><b class="lx-card__tr" lang="de">umsteigen</b><span class="lx-card__ru">переходить на другое</span></div><button type="button" class="lx-say" data-say="umsteigen" aria-label="Послушать: umsteigen" data-ui><span class="lx-say__ico"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M11 4.702a.705.705 0 0 0-1.203-.498L6.413 7.587A1.4 1.4 0 0 1 5.416 8H3a1 1 0 0 0-1 1v6a1 1 0 0 0 1 1h2.416a1.4 1.4 0 0 1 .997.413l3.383 3.384A.705.705 0 0 0 11 19.298z" /> <path d="M16 9a5 5 0 0 1 0 6" /> <path d="M19.364 18.364a9 9 0 0 0 0-12.728" /> </svg></span></button></div>
+            <p class="lx-card__sub" data-ui><b lang="de">er steigt um, ist umgestiegen</b></p>
+            <p class="lx-card__tags" data-ui><span class="lx-card__pos">глагол</span></p>
+          </div>
+          <div class="lx-card__back">
+            
+            <dl class="lx-card__forms" data-ui><div><dt>er, sie, es</dt><dd lang="de">steigt um</dd></div><div><dt>Präteritum</dt><dd lang="de">stieg um</dd></div><div><dt>Perfekt</dt><dd lang="de">ist umgestiegen</dd></div><div><dt>управление</dt><dd lang="de">auf etw. (Akk.) umsteigen</dd></div></dl>
+            <div class="lx-ex"><p class="lx-ex__tr" lang="de"><a-say>Die Bäckerei ist von Gas auf Strom umgestiegen.</a-say></p><p class="lx-ex__ru">Пекарня перешла с газа на электричество.</p></div>
+            <div class="lx-ex"><p class="lx-ex__tr" lang="de"><a-say>In Altona müssen Sie in die S-Bahn umsteigen.</a-say></p><p class="lx-ex__ru">В Альтоне вам нужно пересесть на электричку.</p></div>
+            <p class="lx-card__note">В транспорте пересаживаться, в жизни менять привычку.</p>
+          </div>
+          <div class="lx-card__acts" data-ui><button type="button" class="lx-card__flip" aria-expanded="false">Примеры</button><button type="button" class="lx-card__know" aria-pressed="false">Знаю</button></div>
+        </article>
+        <article class="lx-card" data-passive data-word="aussteigen" data-g="3" tabindex="0">
+          <div class="lx-card__face">
+            <div class="lx-card__top"><span class="lx-ico"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="m16 17 5-5-5-5" /> <path d="M21 12H9" /> <path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4" /> </svg></span><div class="lx-card__w"><b class="lx-card__tr" lang="de">aussteigen</b><span class="lx-card__ru">отказываться, выходить</span></div><button type="button" class="lx-say" data-say="aussteigen" aria-label="Послушать: aussteigen" data-ui><span class="lx-say__ico"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M11 4.702a.705.705 0 0 0-1.203-.498L6.413 7.587A1.4 1.4 0 0 1 5.416 8H3a1 1 0 0 0-1 1v6a1 1 0 0 0 1 1h2.416a1.4 1.4 0 0 1 .997.413l3.383 3.384A.705.705 0 0 0 11 19.298z" /> <path d="M16 9a5 5 0 0 1 0 6" /> <path d="M19.364 18.364a9 9 0 0 0 0-12.728" /> </svg></span></button></div>
+            <p class="lx-card__sub" data-ui><b lang="de">er steigt aus, ist ausgestiegen</b></p>
+            <p class="lx-card__tags" data-ui><span class="lx-card__pos">глагол</span><span class="lx-card__pos lx-card__pos--passive">только узнавать</span></p>
+          </div>
+          <div class="lx-card__back">
+            
+            <dl class="lx-card__forms" data-ui><div><dt>er, sie, es</dt><dd lang="de">steigt aus</dd></div><div><dt>Präteritum</dt><dd lang="de">stieg aus</dd></div><div><dt>Perfekt</dt><dd lang="de">ist ausgestiegen</dd></div><div><dt>управление</dt><dd lang="de">aus etw. (Dat.) aussteigen</dd></div></dl>
+            <div class="lx-ex"><p class="lx-ex__tr" lang="de"><a-say>Deutschland ist aus der Kernenergie ausgestiegen.</a-say></p><p class="lx-ex__ru">Германия отказалась от атомной энергии.</p></div>
+            <div class="lx-ex"><p class="lx-ex__tr" lang="de"><a-say>Wer aus dem Vertrag aussteigen will, muss rechtzeitig kündigen.</a-say></p><p class="lx-ex__ru">Кто хочет выйти из договора, должен расторгнуть его вовремя.</p></div>
+            <p class="lx-card__note">Существительное: der Ausstieg aus + Dat.</p>
+          </div>
+          <div class="lx-card__acts" data-ui><button type="button" class="lx-card__flip" aria-expanded="false">Примеры</button><button type="button" class="lx-card__know" aria-pressed="false">Знаю</button></div>
+        </article>
+        <article class="lx-card" data-passive data-word="sich beteiligen" data-g="3" tabindex="0">
+          <div class="lx-card__face">
+            <div class="lx-card__top"><span class="lx-ico"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M11 15h2a2 2 0 1 0 0-4h-3c-.6 0-1.1.2-1.4.6L3 17" /> <path d="m7 21 1.6-1.4c.3-.4.8-.6 1.4-.6h4c1.1 0 2.1-.4 2.8-1.2l4.6-4.4a2 2 0 0 0-2.75-2.91l-4.2 3.9" /> <path d="m2 16 6 6" /> <circle cx="16" cy="9" r="2.9" /> <circle cx="6" cy="5" r="3" /> </svg></span><div class="lx-card__w"><b class="lx-card__tr" lang="de">sich beteiligen</b><span class="lx-card__ru">участвовать, вносить долю</span></div><button type="button" class="lx-say" data-say="sich beteiligen" aria-label="Послушать: sich beteiligen" data-ui><span class="lx-say__ico"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M11 4.702a.705.705 0 0 0-1.203-.498L6.413 7.587A1.4 1.4 0 0 1 5.416 8H3a1 1 0 0 0-1 1v6a1 1 0 0 0 1 1h2.416a1.4 1.4 0 0 1 .997.413l3.383 3.384A.705.705 0 0 0 11 19.298z" /> <path d="M16 9a5 5 0 0 1 0 6" /> <path d="M19.364 18.364a9 9 0 0 0 0-12.728" /> </svg></span></button></div>
+            <p class="lx-card__sub" data-ui><b lang="de">er beteiligt sich, hat sich beteiligt</b></p>
+            <p class="lx-card__tags" data-ui><span class="lx-card__pos">глагол</span><span class="lx-card__pos lx-card__pos--passive">только узнавать</span></p>
+          </div>
+          <div class="lx-card__back">
+            
+            <dl class="lx-card__forms" data-ui><div><dt>er, sie, es</dt><dd lang="de">beteiligt sich</dd></div><div><dt>Präteritum</dt><dd lang="de">beteiligte sich</dd></div><div><dt>Perfekt</dt><dd lang="de">hat sich beteiligt</dd></div><div><dt>управление</dt><dd lang="de">sich an etw. (Dat.) beteiligen</dd></div></dl>
+            <div class="lx-ex"><p class="lx-ex__tr" lang="de"><a-say>Die Anwohner können sich an dem Windrad beteiligen.</a-say></p><p class="lx-ex__ru">Жители могут вложиться в ветряк.</p></div>
+            <div class="lx-ex"><p class="lx-ex__tr" lang="de"><a-say>Beteiligst du dich an den Kosten für den neuen Herd?</a-say></p><p class="lx-ex__ru">Ты внесёшь свою долю за новую плиту?</p></div>
+            <p class="lx-card__note">Деньгами или делом. Предлог an + Dat.</p>
+          </div>
+          <div class="lx-card__acts" data-ui><button type="button" class="lx-card__flip" aria-expanded="false">Примеры</button><button type="button" class="lx-card__know" aria-pressed="false">Знаю</button></div>
+        </article>
+      </div>
+      <div class="lx-foot" data-ui><button type="button" class="lx-btn lx-foot__next" data-tab-go="geschichte">Дальше: история</button></div>
+  </section>
 
-<section id="t"><div class="sh"><span class="n">4</span><h2>Lesetext</h2><span class="ln"></span></div><p class="ssub">Энергопереход – текст уровня B2–C1 + перевод</p>
-<div class="read"><h3>Die Energie der Zukunft</h3>
-<p>Unser Wohlstand hängt entscheidend von <b>Energie</b> ab. Noch immer wird ein großer Teil des weltweiten <b>Stroms</b> aus <b>fossilen Brennstoffen</b> wie <b>Kohle</b>, <b>Erdöl</b> und <b>Erdgas</b> gewonnen. Diese <b>Rohstoffe</b> sind jedoch begrenzt und werden eines Tages aufgebraucht sein. Außerdem werden bei ihrer Verbrennung große Mengen <b>CO₂</b> freigesetzt, was den Klimawandel beschleunigt. Deshalb muss unsere <b>Energieversorgung</b> grundlegend umgebaut werden. Im Rahmen der <b>Energiewende</b> sollen fossile durch <b>erneuerbare Energien</b> ersetzt werden. <b>Sonnenenergie</b>, <b>Windkraft</b> und <b>Wasserkraft</b> gelten als sauber und nahezu unerschöpflich. Damit der grüne Strom auch dann zur Verfügung steht, wenn die Sonne nicht scheint, müssen leistungsfähige <b>Speicher</b> entwickelt werden. Ebenso wichtig ist es, <b>Energie zu sparen</b> und die <b>Energieeffizienz</b> zu erhöhen. Letztlich kann die Versorgung nur dann nachhaltig gesichert werden, wenn <b>Ressourcen</b> geschont und neue Technologien konsequent gefördert werden.</p>
-<button class="tgl" onclick="this.nextElementSibling.style.display='block';this.style.display='none'">Перевод ↓</button>
-<div class="ru" style="display:none">Наше благосостояние решающе зависит от <b>энергии</b>. До сих пор большая часть мирового <b>электричества</b> получается из <b>ископаемого топлива</b> – <b>угля</b>, <b>нефти</b> и <b>природного газа</b>. Однако эти <b>ресурсы</b> ограничены и однажды будут исчерпаны. Кроме того, при их сжигании выделяется огромное количество <b>CO₂</b>, что ускоряет изменение климата. Поэтому наше <b>энергоснабжение</b> должно быть коренным образом перестроено. В рамках <b>энергоперехода</b> ископаемые источники должны быть заменены <b>возобновляемыми</b>. <b>Солнечная энергия</b>, <b>энергия ветра</b> и <b>гидроэнергия</b> считаются чистыми и практически неисчерпаемыми. Чтобы зелёное электричество было доступно и тогда, когда солнце не светит, нужно разрабатывать мощные <b>накопители</b>. Не менее важно <b>экономить энергию</b> и повышать <b>энергоэффективность</b>. В конечном счёте снабжение можно надёжно обеспечить устойчиво лишь тогда, когда <b>ресурсы</b> берегут, а новые технологии последовательно развивают.</div>
-</div></section>
+  <section data-section="geschichte" data-words="221" id="p-geschichte" class="lx-panel" role="tabpanel" aria-labelledby="t-geschichte">
+      <div class="lx-ph">
+        <h2>Пожиратель тока</h2>
+        <p class="lx-kicker"><span class="lx-kicker__ico"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M15 12h-5" /> <path d="M15 8h-5" /> <path d="M19 17V5a2 2 0 0 0-2-2H4" /> <path d="M8 21h12a2 2 0 0 0 2-2v-1a1 1 0 0 0-1-1H11a1 1 0 0 0-1 1v1a2 2 0 1 1-4 0V5a2 2 0 1 0-4 0v2a1 1 0 0 0 1 1h3" /> </svg></span><span lang="de">Geschichte</span></p>
+        <p class="lx-hint">Немецкие слова нажимаются: звучат и показывают перевод.</p>
+        <div class="lx-found" data-ui><span class="lx-found__bar"><i></i></span><span>Открыто <b data-found>0</b> из <b>20</b></span></div>
+      </div>
+      <div class="lx-story">
+        <p>В понедельник в почтовом ящике лежала <span role="button" tabindex="0" class="lx-tw" lang="de" data-say="die Abrechnung" data-ru="годовой расчёт">die Abrechnung</span>. Я бухгалтер, цифр не боюсь, но эта посмотрела на меня первой: <span role="button" tabindex="0" class="lx-tw" lang="de" data-say="eine Nachzahlung" data-ru="доплата">eine Nachzahlung</span>, двести восемьдесят евро. За <span role="button" tabindex="0" class="lx-tw" lang="de" data-say="Strom" data-ru="электричество">Strom</span>. За год, в котором мы с Львом были <span role="button" tabindex="0" class="lx-tw" lang="de" data-say="sparsam" data-ru="экономными">sparsam</span> и даже чай грели по одной чашке. “Mama, у нас живёт <span role="button" tabindex="0" class="lx-tw" lang="de" data-say="ein Stromfresser" data-ru="пожиратель тока">ein Stromfresser</span>”, сказал Лев и заглянул под кровать. Слово, кстати, настоящее: так ругают приборы с большим аппетитом.</p>
+        <p>Я позвонила <span role="button" tabindex="0" class="lx-tw" lang="de" data-say="dem Anbieter" data-ru="поставщику">dem Anbieter</span>. И ровно в эту секунду погас свет, <span role="button" tabindex="0" class="lx-tw" lang="de" data-say="ein Stromausfall" data-ru="отключение света">ein Stromausfall</span> на всю улицу. Я растерялась, хотела сказать, что у меня нет тока, и сказала: “<span role="button" tabindex="0" class="lx-tw" lang="de" data-say="Ich habe keine Kraft mehr" data-ru="у меня больше нет сил">Ich habe keine Kraft mehr</span>.” На том конце помолчали. “Das tut mir leid”, ответил голос очень тепло. “<span role="button" tabindex="0" class="lx-tw" lang="de" data-say="Möchten Sie darüber reden" data-ru="хотите об этом поговорить">Möchten Sie darüber reden</span>?” Мы поговорили. Через десять минут стало светло, и мне, честно говоря, тоже полегчало.</p>
+        <p>Во вторник Свеа принесла <span role="button" tabindex="0" class="lx-tw" lang="de" data-say="ein Messgerät" data-ru="измерительный прибор">ein Messgerät</span>, и мы обошли каждую <span role="button" tabindex="0" class="lx-tw" lang="de" data-say="Steckdose" data-ru="розетку">Steckdose</span>. Холодильник оказался ангелом, <span role="button" tabindex="0" class="lx-tw" lang="de" data-say="die Heizung" data-ru="отопление">die Heizung</span> вообще работало на газе, а роутер ел меньше лампочки. Тогда я выключила всё. Совсем всё. <span role="button" tabindex="0" class="lx-tw" lang="de" data-say="Der Zähler" data-ru="счётчик">Der Zähler</span> на лестнице крутился дальше. Лев прошептал: “Он здесь.”</p>
+        <p>Мы спустились в подвал с фонариком. За велосипедами кто-то гудел. Белое, огромное, старше Льва раза в три: <span role="button" tabindex="0" class="lx-tw" lang="de" data-say="eine Tiefkühltruhe" data-ru="морозильный ларь">eine Tiefkühltruhe</span>. Шнур уходил в нашу розетку. Свеа посмотрела на прибор и присвистнула: <span role="button" tabindex="0" class="lx-tw" lang="de" data-say="sie verbraucht" data-ru="она расходует">sie verbraucht</span> больше, чем мы вдвоём. На крышке лежала аккуратная табличка: “Himbeeren. Bitte nicht öffnen. Petersen.”</p>
+        <p>В клубе я встала и сказала то, что фрау Петерсен говорит нам каждый вторник: “<span role="button" tabindex="0" class="lx-tw" lang="de" data-say="Die Quelle" data-ru="источник">Die Quelle</span>, bitte!” И добавила: “<span role="button" tabindex="0" class="lx-tw" lang="de" data-say="Die Energiequelle" data-ru="источник энергии">Die Energiequelle</span>.” Она покраснела, потом засмеялась, потом <span role="button" tabindex="0" class="lx-tw" lang="de" data-say="hat sich an den Kosten beteiligt" data-ru="внесла свою долю">hat sich an den Kosten beteiligt</span>. Оказалось, много лет назад электрик перепутал розетки. Теперь у ларя свой провод, а нам в нём <span role="button" tabindex="0" class="lx-tw" lang="de" data-say="steht ein Fach zur Verfügung" data-ru="отведено отделение">steht ein Fach zur Verfügung</span>. Лев сразу повесил на него записку: “Stromfresser. <span role="button" tabindex="0" class="lx-tw" lang="de" data-say="Bitte nicht füttern" data-ru="просьба не кормить">Bitte nicht füttern</span>.”</p>
+      </div>
+      <p class="lx-chips" data-ui><button type="button" class="lx-chip lx-chip--de" lang="de" data-find="die Abrechnung">die Abrechnung</button><button type="button" class="lx-chip lx-chip--de" lang="de" data-find="eine Nachzahlung">eine Nachzahlung</button><button type="button" class="lx-chip lx-chip--de" lang="de" data-find="Strom">Strom</button><button type="button" class="lx-chip lx-chip--de" lang="de" data-find="sparsam">sparsam</button><button type="button" class="lx-chip lx-chip--de" lang="de" data-find="ein Stromfresser">ein Stromfresser</button><button type="button" class="lx-chip lx-chip--de" lang="de" data-find="dem Anbieter">dem Anbieter</button><button type="button" class="lx-chip lx-chip--de" lang="de" data-find="ein Stromausfall">ein Stromausfall</button><button type="button" class="lx-chip lx-chip--de" lang="de" data-find="Ich habe keine Kraft mehr">Ich habe keine Kraft mehr</button><button type="button" class="lx-chip lx-chip--de" lang="de" data-find="Möchten Sie darüber reden">Möchten Sie darüber reden</button><button type="button" class="lx-chip lx-chip--de" lang="de" data-find="ein Messgerät">ein Messgerät</button><button type="button" class="lx-chip lx-chip--de" lang="de" data-find="Steckdose">Steckdose</button><button type="button" class="lx-chip lx-chip--de" lang="de" data-find="die Heizung">die Heizung</button><button type="button" class="lx-chip lx-chip--de" lang="de" data-find="Der Zähler">Der Zähler</button><button type="button" class="lx-chip lx-chip--de" lang="de" data-find="eine Tiefkühltruhe">eine Tiefkühltruhe</button><button type="button" class="lx-chip lx-chip--de" lang="de" data-find="sie verbraucht">sie verbraucht</button><button type="button" class="lx-chip lx-chip--de" lang="de" data-find="Die Quelle">Die Quelle</button><button type="button" class="lx-chip lx-chip--de" lang="de" data-find="Die Energiequelle">Die Energiequelle</button><button type="button" class="lx-chip lx-chip--de" lang="de" data-find="hat sich an den Kosten beteiligt">hat sich an den Kosten beteiligt</button><button type="button" class="lx-chip lx-chip--de" lang="de" data-find="steht ein Fach zur Verfügung">steht ein Fach zur Verfügung</button><button type="button" class="lx-chip lx-chip--de" lang="de" data-find="Bitte nicht füttern">Bitte nicht füttern</button></p>
+      <div class="lx-foot" data-ui><button type="button" class="lx-btn lx-foot__next" data-tab-go="dialoge">Дальше: диалоги</button></div>
+  </section>
 
-<section id="b"><div class="sh"><span class="n">5</span><h2>Prüfungs-Booster</h2><span class="ln"></span></div><p class="ssub">Redemittel, словообразование, коллокации и пары</p>
-<div class="booster">
-<div class="bh"><svg><use href="#ic-talk"/></svg>Redemittel · Sprechen &amp; Schreiben</div>
-<div id="red"></div>
-<div class="bh cy"><svg><use href="#ic-stack"/></svg>Wortbildung · корни и производные</div>
-<div class="wb" id="wb"></div>
-<div class="bh vo"><svg><use href="#ic-clock"/></svg>Mini-Grammatik · Passiv (страдательный залог)</div>
-<div class="gram">
-<p><b>Vorgangspassiv</b> = <span class="o">werden</span> + Partizip II. Акцент на действии, деятель неважен.</p>
-<div class="ex">Strom <b>wird</b> aus Kohle <b>erzeugt</b>. · Eine Anlage <b>wurde</b> installiert. · Speicher <b>werden entwickelt</b>.</div>
-<p>Passiv с модальным: <span class="o">Modalverb + Partizip II + werden</span> (Infinitiv в конце).</p>
-<div class="ex">Die Versorgung <b>muss</b> umgebaut <b>werden</b>. · Ressourcen <b>sollten</b> geschont <b>werden</b>.</div>
-<p>Деятель (по желанию): <span class="o">von</span> + Dativ. <u>Der Strom wird <b>von</b> Windrädern erzeugt.</u></p>
-</div>
-<div class="bh cy"><svg><use href="#ic-doc"/></svg>Kollokationen · “слово + слово”</div>
-<div class="gram">
-<p><b>Strom / Energie</b> erzeugen ↔ verbrauchen · <b>Energie</b> sparen · <b>Ressourcen</b> schonen · <b>fossile Brennstoffe</b> verbrennen · <b>eine Anlage</b> installieren / betreiben · <b>auf erneuerbare Energien</b> umsteigen · <b>die Versorgung</b> sichern · <b>Energie</b> speichern · <b>die Effizienz</b> steigern.</p>
-</div>
-<div class="bh"><svg><use href="#ic-swap"/></svg>Synonyme &amp; Gegenteile</div>
-<div id="pairs"></div>
-</div></section>
+  <section data-section="dialoge" data-words="290" id="p-dialoge" class="lx-panel" role="tabpanel" aria-labelledby="t-dialoge">
+      <div class="lx-ph">
+        <h2>Диалоги</h2>
+        <p class="lx-kicker"><span class="lx-kicker__ico"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M16 10a2 2 0 0 1-2 2H6.828a2 2 0 0 0-1.414.586l-2.202 2.202A.71.71 0 0 1 2 14.286V4a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z" /> <path d="M20 9a2 2 0 0 1 2 2v10.286a.71.71 0 0 1-1.212.502l-2.202-2.202A2 2 0 0 0 17.172 19H10a2 2 0 0 1-2-2v-1" /> </svg></span><span lang="de">Dialoge</span></p>
+        <p class="lx-hint">Реплики появляются по одной, как в мессенджере. Нажми на немецкую фразу, чтобы услышать её.</p>
+        <div class="lx-dsel" data-ui role="group" aria-label="Диалог"><button type="button" class="lx-chip" data-dlg="0" aria-pressed="true">Кто выключил улицу</button><button type="button" class="lx-chip" data-dlg="1" aria-pressed="false">Лев и физика</button><button type="button" class="lx-chip" data-dlg="2" aria-pressed="false">Чужое тепло</button></div>
+      </div>
+      <div class="lx-dlg" data-dlg-box="0">
+        <div class="lx-dlg__head"><h3>Кто выключил улицу</h3><span class="lx-badge lx-badge--short">короткий</span></div>
+        <p class="lx-place"><span class="lx-ico"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M20 10c0 4.993-5.539 10.193-7.399 11.799a1 1 0 0 1-1.202 0C9.539 20.193 4 14.993 4 10a8 8 0 0 1 16 0" /> <circle cx="12" cy="10" r="3" /> </svg></span><span>лестница дома, темно</span></p>
+        <div class="lx-chat" data-chat="0">
+          <div class="lx-msg" data-line="0" data-who="0"><span class="lx-msg__ava" aria-hidden="true" data-ui>D</span><span class="lx-msg__who" lang="de">Dilan</span><p class="lx-msg__tr" lang="de" data-say="Stella? Hast du noch Strom?">Stella? Hast du noch Strom?</p><p class="lx-msg__ru">Стелла? У тебя есть свет?</p></div>
+          <div class="lx-msg lx-msg--me" data-line="1" data-who="1"><span class="lx-msg__ava" aria-hidden="true" data-ui>S</span><span class="lx-msg__who" lang="de">Stella</span><p class="lx-msg__tr" lang="de" data-say="Nein, die ganze Straße ist dunkel. Und mein Reis ist halb roh.">Nein, die ganze Straße ist dunkel. Und mein Reis ist halb roh.</p><p class="lx-msg__ru">Нет, вся улица тёмная. И рис у меня наполовину сырой.</p></div>
+          <div class="lx-msg" data-line="2" data-who="0"><span class="lx-msg__ava" aria-hidden="true" data-ui>D</span><span class="lx-msg__who" lang="de">Dilan</span><p class="lx-msg__tr" lang="de" data-say="Ich habe morgen eine Prüfung und noch sieben Prozent Akku.">Ich habe morgen eine Prüfung und noch sieben Prozent Akku.</p><p class="lx-msg__ru">У меня завтра экзамен и семь процентов зарядки.</p></div>
+          <div class="lx-msg lx-msg--me" data-line="3" data-who="1"><span class="lx-msg__ava" aria-hidden="true" data-ui>S</span><span class="lx-msg__who" lang="de">Stella</span><p class="lx-msg__tr" lang="de" data-say="Komm rüber, ich habe einen Vorrat an Kerzen.">Komm rüber, ich habe einen Vorrat an Kerzen.</p><p class="lx-msg__ru">Приходи, у меня запас свечей.</p></div>
+          <div class="lx-msg" data-line="4" data-who="0"><span class="lx-msg__ava" aria-hidden="true" data-ui>D</span><span class="lx-msg__who" lang="de">Dilan</span><p class="lx-msg__tr" lang="de" data-say="Lernen bei Kerzenlicht? Das ist ja wie bei Goethe.">Lernen bei Kerzenlicht? Das ist ja wie bei Goethe.</p><p class="lx-msg__ru">Учиться при свечах? Прямо как у Гёте.</p></div>
+          <div class="lx-msg lx-msg--me" data-line="5" data-who="1"><span class="lx-msg__ava" aria-hidden="true" data-ui>S</span><span class="lx-msg__who" lang="de">Stella</span><p class="lx-msg__tr" lang="de" data-say="Goethe hatte es leichter. Er musste nicht programmieren.">Goethe hatte es leichter. Er musste nicht programmieren.</p><p class="lx-msg__ru">Гёте было проще. Ему не нужно было программировать.</p></div>
+          <div class="lx-msg" data-line="6" data-who="0"><span class="lx-msg__ava" aria-hidden="true" data-ui>D</span><span class="lx-msg__who" lang="de">Dilan</span><p class="lx-msg__tr" lang="de" data-say="Na endlich, das Licht ist wieder da!">Na endlich, das Licht ist wieder da!</p><p class="lx-msg__ru">Ну наконец-то, свет снова есть!</p></div>
+          <div class="lx-msg lx-msg--me" data-line="7" data-who="1"><span class="lx-msg__ava" aria-hidden="true" data-ui>S</span><span class="lx-msg__who" lang="de">Stella</span><p class="lx-msg__tr" lang="de" data-say="Schade. Der Reis wäre unser Abenteuer geworden.">Schade. Der Reis wäre unser Abenteuer geworden.</p><p class="lx-msg__ru">Жаль. Рис стал бы нашим приключением.</p></div>
+        </div>
+        <div class="lx-chat__ctrl" data-ui><button type="button" class="lx-btn" data-next>Следующая реплика</button><button type="button" class="lx-btn lx-btn--ghost" data-all>Показать всё</button><label class="lx-switch"><input type="checkbox" data-ru checked> Перевод</label></div>
+      </div>
+      <div class="lx-dlg" data-dlg-box="1">
+        <div class="lx-dlg__head"><h3>Лев и физика</h3><span class="lx-badge lx-badge--medium">средний</span></div>
+        <p class="lx-place"><span class="lx-ico"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M20 10c0 4.993-5.539 10.193-7.399 11.799a1 1 0 0 1-1.202 0C9.539 20.193 4 14.993 4 10a8 8 0 0 1 16 0" /> <circle cx="12" cy="10" r="3" /> </svg></span><span>кухня Стеллы, на столе годовой расчёт</span></p>
+        <div class="lx-chat" data-chat="1">
+          <div class="lx-msg" data-line="0" data-who="0"><span class="lx-msg__ava" aria-hidden="true" data-ui>L</span><span class="lx-msg__who" lang="de">Lew</span><p class="lx-msg__tr" lang="de" data-say="Frau Petersen, stimmt es, dass man Energie verbrauchen kann?">Frau Petersen, stimmt es, dass man Energie verbrauchen kann?</p><p class="lx-msg__ru">Фрау Петерсен, а правда, что энергию можно израсходовать?</p></div>
+          <div class="lx-msg" data-line="1" data-who="1"><span class="lx-msg__ava" aria-hidden="true" data-ui>FP</span><span class="lx-msg__who" lang="de">Frau Petersen</span><p class="lx-msg__tr" lang="de" data-say="Physikalisch nicht. Energie verschwindet nie, sie wird nur umgewandelt.">Physikalisch nicht. Energie verschwindet nie, sie wird nur umgewandelt.</p><p class="lx-msg__ru">С точки зрения физики нет. Энергия не исчезает, она только превращается.</p></div>
+          <div class="lx-msg" data-line="2" data-who="0"><span class="lx-msg__ava" aria-hidden="true" data-ui>L</span><span class="lx-msg__who" lang="de">Lew</span><p class="lx-msg__tr" lang="de" data-say="Und warum steht auf Mamas Abrechnung “Verbrauch”?">Und warum steht auf Mamas Abrechnung “Verbrauch”?</p><p class="lx-msg__ru">А почему у мамы в расчёте написано “расход”?</p></div>
+          <div class="lx-msg" data-line="3" data-who="1"><span class="lx-msg__ava" aria-hidden="true" data-ui>FP</span><span class="lx-msg__who" lang="de">Frau Petersen</span><p class="lx-msg__tr" lang="de" data-say="Weil im Alltag alle so reden. Sogar ich, wenn niemand zuhört.">Weil im Alltag alle so reden. Sogar ich, wenn niemand zuhört.</p><p class="lx-msg__ru">Потому что в жизни все так говорят. Даже я, когда никто не слышит.</p></div>
+          <div class="lx-msg lx-msg--me" data-line="4" data-who="2"><span class="lx-msg__ava" aria-hidden="true" data-ui>S</span><span class="lx-msg__who" lang="de">Stella</span><p class="lx-msg__tr" lang="de" data-say="Dann haben wir die 280 Euro auch nur umgewandelt?">Dann haben wir die 280 Euro auch nur umgewandelt?</p><p class="lx-msg__ru">Значит, 280 евро мы тоже просто превратили?</p></div>
+          <div class="lx-msg" data-line="5" data-who="1"><span class="lx-msg__ava" aria-hidden="true" data-ui>FP</span><span class="lx-msg__who" lang="de">Frau Petersen</span><p class="lx-msg__tr" lang="de" data-say="Genau genommen in Wärme, Licht und gefrorene Himbeeren.">Genau genommen in Wärme, Licht und gefrorene Himbeeren.</p><p class="lx-msg__ru">Строго говоря, в тепло, свет и замороженную малину.</p></div>
+          <div class="lx-msg" data-line="6" data-who="0"><span class="lx-msg__ava" aria-hidden="true" data-ui>L</span><span class="lx-msg__who" lang="de">Lew</span><p class="lx-msg__tr" lang="de" data-say="Und in welche Form verwandelt sich das Geld zurück?">Und in welche Form verwandelt sich das Geld zurück?</p><p class="lx-msg__ru">А в какую форму деньги превращаются обратно?</p></div>
+          <div class="lx-msg lx-msg--me" data-line="7" data-who="2"><span class="lx-msg__ava" aria-hidden="true" data-ui>S</span><span class="lx-msg__who" lang="de">Stella</span><p class="lx-msg__tr" lang="de" data-say="In dieser Richtung funktioniert die Physik leider nicht.">In dieser Richtung funktioniert die Physik leider nicht.</p><p class="lx-msg__ru">В эту сторону физика, к сожалению, не работает.</p></div>
+        </div>
+        <div class="lx-chat__ctrl" data-ui><button type="button" class="lx-btn" data-next>Следующая реплика</button><button type="button" class="lx-btn lx-btn--ghost" data-all>Показать всё</button><label class="lx-switch"><input type="checkbox" data-ru checked> Перевод</label></div>
+      </div>
+      <div class="lx-dlg" data-dlg-box="2">
+        <div class="lx-dlg__head"><h3>Чужое тепло</h3><span class="lx-badge lx-badge--long">длинный</span></div>
+        <p class="lx-place"><span class="lx-ico"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M20 10c0 4.993-5.539 10.193-7.399 11.799a1 1 0 0 1-1.202 0C9.539 20.193 4 14.993 4 10a8 8 0 0 1 16 0" /> <circle cx="12" cy="10" r="3" /> </svg></span><span>квартира Стеллы, приём консультанта по энергии</span></p>
+        <div class="lx-chat" data-chat="2">
+          <div class="lx-msg" data-line="0" data-who="0"><span class="lx-msg__ava" aria-hidden="true" data-ui>HL</span><span class="lx-msg__who" lang="de">Herr Lüders</span><p class="lx-msg__tr" lang="de" data-say="Guten Tag, Lüders, Energieberatung. Wo drückt denn der Schuh?">Guten Tag, Lüders, Energieberatung. Wo drückt denn der Schuh?</p><p class="lx-msg__ru">Добрый день, Людерс, консультации по энергии. Что вас беспокоит?</p></div>
+          <div class="lx-msg lx-msg--me" data-line="1" data-who="1"><span class="lx-msg__ava" aria-hidden="true" data-ui>S</span><span class="lx-msg__who" lang="de">Stella</span><p class="lx-msg__tr" lang="de" data-say="Unsere Heizung läuft den ganzen Winter, und trotzdem ist es im Wohnzimmer kalt.">Unsere Heizung läuft den ganzen Winter, und trotzdem ist es im Wohnzimmer kalt.</p><p class="lx-msg__ru">Отопление работает всю зиму, а в гостиной всё равно холодно.</p></div>
+          <div class="lx-msg" data-line="2" data-who="0"><span class="lx-msg__ava" aria-hidden="true" data-ui>HL</span><span class="lx-msg__who" lang="de">Herr Lüders</span><p class="lx-msg__tr" lang="de" data-say="Darf ich mal ans Fenster? Aha. Halten Sie die Hand hierher.">Darf ich mal ans Fenster? Aha. Halten Sie die Hand hierher.</p><p class="lx-msg__ru">Можно к окну? Ага. Поднесите сюда руку.</p></div>
+          <div class="lx-msg lx-msg--me" data-line="3" data-who="1"><span class="lx-msg__ava" aria-hidden="true" data-ui>S</span><span class="lx-msg__who" lang="de">Stella</span><p class="lx-msg__tr" lang="de" data-say="Da zieht es ja! Ich dachte, das wäre Hamburger Frischluft.">Da zieht es ja! Ich dachte, das wäre Hamburger Frischluft.</p><p class="lx-msg__ru">Здесь же дует! А я думала, это гамбургский свежий воздух.</p></div>
+          <div class="lx-msg" data-line="4" data-who="0"><span class="lx-msg__ava" aria-hidden="true" data-ui>HL</span><span class="lx-msg__who" lang="de">Herr Lüders</span><p class="lx-msg__tr" lang="de" data-say="Teure Frischluft. Neue Dichtungen kosten wenig und bringen sofort etwas.">Teure Frischluft. Neue Dichtungen kosten wenig und bringen sofort etwas.</p><p class="lx-msg__ru">Дорогой свежий воздух. Новые уплотнители стоят мало и помогают сразу.</p></div>
+          <div class="lx-msg lx-msg--me" data-line="5" data-who="1"><span class="lx-msg__ava" aria-hidden="true" data-ui>S</span><span class="lx-msg__who" lang="de">Stella</span><p class="lx-msg__tr" lang="de" data-say="Und die Dämmung? Die Wand zur Straße ist eiskalt.">Und die Dämmung? Die Wand zur Straße ist eiskalt.</p><p class="lx-msg__ru">А утепление? Стена к улице ледяная.</p></div>
+          <div class="lx-msg" data-line="6" data-who="0"><span class="lx-msg__ava" aria-hidden="true" data-ui>HL</span><span class="lx-msg__who" lang="de">Herr Lüders</span><p class="lx-msg__tr" lang="de" data-say="Die Fassade ist Sache der Eigentümerin. Als Mieterin können Sie das nur anregen.">Die Fassade ist Sache der Eigentümerin. Als Mieterin können Sie das nur anregen.</p><p class="lx-msg__ru">Фасад это дело владелицы. Вы как жилец можете только предложить.</p></div>
+          <div class="lx-msg lx-msg--me" data-line="7" data-who="1"><span class="lx-msg__ava" aria-hidden="true" data-ui>S</span><span class="lx-msg__who" lang="de">Stella</span><p class="lx-msg__tr" lang="de" data-say="Sie sagt, so ein Umbau rechne sich nicht.">Sie sagt, so ein Umbau rechne sich nicht.</p><p class="lx-msg__ru">Она говорит, что такая перестройка не окупится.</p></div>
+          <div class="lx-msg" data-line="8" data-who="0"><span class="lx-msg__ava" aria-hidden="true" data-ui>HL</span><span class="lx-msg__who" lang="de">Herr Lüders</span><p class="lx-msg__tr" lang="de" data-say="Kurzfristig stimmt das. Allerdings gibt es dafür staatliche Zuschüsse.">Kurzfristig stimmt das. Allerdings gibt es dafür staatliche Zuschüsse.</p><p class="lx-msg__ru">В ближайшие годы так и есть. Но на это дают государственные субсидии.</p></div>
+          <div class="lx-msg lx-msg--me" data-line="9" data-who="1"><span class="lx-msg__ava" aria-hidden="true" data-ui>S</span><span class="lx-msg__who" lang="de">Stella</span><p class="lx-msg__tr" lang="de" data-say="Und danach steigt meine Miete?">Und danach steigt meine Miete?</p><p class="lx-msg__ru">А потом вырастет моя квартплата?</p></div>
+          <div class="lx-msg" data-line="10" data-who="0"><span class="lx-msg__ava" aria-hidden="true" data-ui>HL</span><span class="lx-msg__who" lang="de">Herr Lüders</span><p class="lx-msg__tr" lang="de" data-say="Möglicherweise. Dafür sinken die Heizkosten. Man muss beides gegeneinander rechnen.">Möglicherweise. Dafür sinken die Heizkosten. Man muss beides gegeneinander rechnen.</p><p class="lx-msg__ru">Возможно. Зато снизятся расходы на отопление. Нужно сравнить одно с другим.</p></div>
+          <div class="lx-msg lx-msg--me" data-line="11" data-who="1"><span class="lx-msg__ava" aria-hidden="true" data-ui>S</span><span class="lx-msg__who" lang="de">Stella</span><p class="lx-msg__tr" lang="de" data-say="Rechnen kann ich, ich bin Buchhalterin. Was kann ich bis dahin selbst tun?">Rechnen kann ich, ich bin Buchhalterin. Was kann ich bis dahin selbst tun?</p><p class="lx-msg__ru">Считать я умею, я бухгалтер. А что я могу сделать сама, пока суд да дело?</p></div>
+          <div class="lx-msg" data-line="12" data-who="0"><span class="lx-msg__ava" aria-hidden="true" data-ui>HL</span><span class="lx-msg__who" lang="de">Herr Lüders</span><p class="lx-msg__tr" lang="de" data-say="Die Heizkörper frei machen. Ihr Sofa ist im Moment der wärmste Bewohner.">Die Heizkörper frei machen. Ihr Sofa ist im Moment der wärmste Bewohner.</p><p class="lx-msg__ru">Освободить батареи. Сейчас самый тёплый жилец у вас диван.</p></div>
+          <div class="lx-msg lx-msg--me" data-line="13" data-who="1"><span class="lx-msg__ava" aria-hidden="true" data-ui>S</span><span class="lx-msg__who" lang="de">Stella</span><p class="lx-msg__tr" lang="de" data-say="Dann zieht das Sofa heute noch um.">Dann zieht das Sofa heute noch um.</p><p class="lx-msg__ru">Тогда диван переезжает сегодня же.</p></div>
+        </div>
+        <div class="lx-chat__ctrl" data-ui><button type="button" class="lx-btn" data-next>Следующая реплика</button><button type="button" class="lx-btn lx-btn--ghost" data-all>Показать всё</button><label class="lx-switch"><input type="checkbox" data-ru checked> Перевод</label></div>
+      </div>
+      <div class="lx-foot" data-ui><button type="button" class="lx-btn lx-foot__next" data-tab-go="uebung">Дальше: практика</button></div>
+  </section>
 
-<section id="q"><div class="sh"><span class="n">6</span><h2>Quiz</h2><span class="ln"></span></div><p class="ssub">8 вопросов – уровень B2–C1 – с ответами</p>
-<div class="quiz"><div class="qp"><i id="qbar"></i></div><div id="qbody"><div class="qt" id="qt"></div><div id="qo"></div><div class="exp" id="qe"></div></div>
-<div class="qf"><span class="qs" id="qs">0 / 8</span><button class="qn" id="qn" disabled>Weiter ›</button></div></div></section>
+  <section data-section="uebung" data-words="1" id="p-uebung" class="lx-panel" role="tabpanel" aria-labelledby="t-uebung">
+      <div class="lx-ph">
+        <h2>Практика</h2>
+        <p class="lx-kicker"><span class="lx-kicker__ico"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M17.596 12.768a2 2 0 1 0 2.829-2.829l-1.768-1.767a2 2 0 0 0 2.828-2.829l-2.828-2.828a2 2 0 0 0-2.829 2.828l-1.767-1.768a2 2 0 1 0-2.829 2.829z" /> <path d="m2.5 21.5 1.4-1.4" /> <path d="m20.1 3.9 1.4-1.4" /> <path d="M5.343 21.485a2 2 0 1 0 2.829-2.828l1.767 1.768a2 2 0 1 0 2.829-2.829l-6.364-6.364a2 2 0 1 0-2.829 2.829l1.768 1.767a2 2 0 0 0-2.828 2.829z" /> <path d="m9.6 14.4 4.8-4.8" /> </svg></span><span lang="de">Übung</span></p>
+        <ol class="lx-steps" data-ui><li data-step="l-215.ex1">Послушай</li><li data-step="l-215.ex2">Соедини</li><li data-step="l-215.ex3">Вставь слово</li></ol>
+      </div>
+      <a-exercise ref="l-215.ex1"></a-exercise>
+      <a-exercise ref="l-215.ex2"></a-exercise>
+      <a-exercise ref="l-215.ex3"></a-exercise>
+      <div class="lx-foot" data-ui><button type="button" class="lx-btn lx-foot__next" data-tab-go="quest">Дальше: квест</button></div>
+  </section>
 
-<footer>Wortschatz · Energie &amp; Ressourcen · B1–C1</footer>
-</div>
+  <section data-section="quest" data-words="11" id="p-quest" class="lx-panel" role="tabpanel" aria-labelledby="t-quest">
+      <div class="lx-ph">
+        <h2>Горячая линия</h2>
+        <p class="lx-kicker"><span class="lx-kicker__ico"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <line x1="6" x2="10" y1="11" y2="11" /> <line x1="8" x2="8" y1="9" y2="13" /> <line x1="15" x2="15.01" y1="12" y2="12" /> <line x1="18" x2="18.01" y1="10" y2="10" /> <path d="M17.32 5H6.68a4 4 0 0 0-3.978 3.59c-.006.052-.01.101-.017.152C2.604 9.416 2 14.456 2 16a3 3 0 0 0 3 3c1 0 1.5-.5 2-1l1.414-1.414A2 2 0 0 1 9.828 16h4.344a2 2 0 0 1 1.414.586L17 18c.5.5 1 1 2 1a3 3 0 0 0 3-3c0-1.545-.604-6.584-.685-7.258-.007-.05-.011-.1-.017-.151A4 4 0 0 0 17.32 5z" /> </svg></span><span lang="de">Quest</span></p>
+        <p class="lx-hint">Переписка с персонажем. Выбирай реплики: если ошибёшься, будет подсказка.</p>
+      </div>
+      <a-exercise ref="l-215.ex4" data-sim></a-exercise>
+      <div class="lx-foot" data-ui><button type="button" class="lx-btn lx-foot__next" data-tab-go="test">Дальше: тест</button></div>
+  </section>
 
-<script>
-const vocab=[
-{lvl:1,ic:'bolt',art:'die',w:'Energie',tr:'энергИ',ru:'энергия',ex:'Wir brauchen viel Energie.'},
-{lvl:1,ic:'plug',art:'der',w:'Strom',tr:'штром',ru:'электричество, ток',ex:'Der Strom ist ausgefallen.'},
-{lvl:1,ic:'fire',art:'das',w:'Gas',tr:'гас',ru:'газ',ex:'Wir heizen mit Gas.'},
-{lvl:1,ic:'oil',art:'das',w:'Öl',tr:'Ёль',ru:'нефть, масло',ex:'Öl wird immer teurer.'},
-{lvl:1,ic:'coal',art:'die',w:'Kohle',tr:'кОле',ru:'уголь',ex:'Kohle ist ein fossiler Brennstoff.'},
-{lvl:1,ic:'sun',art:'die',w:'Sonne',tr:'зОнне',ru:'солнце',ex:'Die Sonne liefert Energie.'},
-{lvl:1,ic:'wind',art:'der',w:'Wind',tr:'винд',ru:'ветер',ex:'Der Wind treibt die Windräder an.'},
-{lvl:1,ic:'water',art:'das',w:'Wasser',tr:'вАссер',ru:'вода',ex:'Wasserkraft nutzt fließendes Wasser.'},
-{lvl:1,ic:'bulb',art:'das',w:'Licht',tr:'лихт',ru:'свет',ex:'Mach bitte das Licht aus.'},
-{lvl:1,ic:'fire',art:'die',w:'Wärme',tr:'вЭрме',ru:'тепло',ex:'Die Heizung gibt Wärme ab.'},
-{lvl:1,ic:'save',art:'',w:'sparen',tr:'шпАрен',ru:'экономить',ex:'Wir müssen Energie sparen.'},
-{lvl:1,ic:'gauge',art:'',w:'verbrauchen',tr:'фербрАухен',ru:'потреблять',ex:'Das Gerät verbraucht viel Strom.'},
-{lvl:1,ic:'bolt',art:'',w:'erzeugen',tr:'эрцОйген',ru:'производить',ex:'Die Anlage erzeugt Strom.'},
-{lvl:1,ic:'power',art:'',w:'einschalten',tr:'Айншальтен',ru:'включать',ex:'Schalte das Gerät ein.'},
-{lvl:1,ic:'power',art:'',w:'ausschalten',tr:'Аусшальтен',ru:'выключать',ex:'Schalte das Licht aus.'},
-{lvl:1,ic:'battery',art:'die',w:'Batterie',tr:'баттерИ',ru:'батарея',ex:'Die Batterie ist leer.'},
-{lvl:1,ic:'bulb',art:'',w:'hell',tr:'хель',ru:'яркий, светлый',ex:'Die LED ist sehr hell.'},
-{lvl:1,ic:'factory',art:'das',w:'Kraftwerk',tr:'крАфтверк',ru:'электростанция',ex:'Das Kraftwerk liefert Strom.'},
-{lvl:1,ic:'leaf',art:'',w:'sauber',tr:'зАубер',ru:'чистый',ex:'Solarstrom ist saubere Energie.'},
-{lvl:1,ic:'gauge',art:'',w:'teuer',tr:'тОйер',ru:'дорогой',ex:'Energie ist teuer geworden.'},
-{lvl:2,ic:'recycle',art:'',w:'erneuerbar',tr:'эрнОйербар',ru:'возобновляемый',ex:'Erneuerbare Energien wachsen schnell.'},
-{lvl:2,ic:'coal',art:'',w:'fossil',tr:'фоссИль',ru:'ископаемый',ex:'Fossile Brennstoffe sind begrenzt.'},
-{lvl:2,ic:'solar',art:'die',w:'Solaranlage',tr:'золАранлаге',ru:'солнечная установка',ex:'Die Solaranlage liefert viel Strom.'},
-{lvl:2,ic:'wind',art:'die',w:'Windkraft',tr:'вИндкрафт',ru:'энергия ветра',ex:'Windkraft ist umweltfreundlich.'},
-{lvl:2,ic:'water',art:'die',w:'Wasserkraft',tr:'вАссеркрафт',ru:'гидроэнергия',ex:'Wasserkraft nutzt Flüsse und Stauseen.'},
-{lvl:2,ic:'atom',art:'die',w:'Atomkraft',tr:'атОмкрафт',ru:'атомная энергия',ex:'Atomkraft ist umstritten.'},
-{lvl:2,ic:'fire',art:'der',w:'Brennstoff',tr:'брЭнштоф',ru:'топливо',ex:'Holz ist ein nachwachsender Brennstoff.'},
-{lvl:2,ic:'gauge',art:'der',w:'Verbrauch',tr:'фербрАух',ru:'потребление',ex:'Der Verbrauch muss gesenkt werden.'},
-{lvl:2,ic:'globe',art:'die',w:'Versorgung',tr:'ферзОргунг',ru:'снабжение',ex:'Die Versorgung mit Strom ist sicher.'},
-{lvl:2,ic:'battery',art:'der',w:'Speicher',tr:'шпАйхер',ru:'накопитель',ex:'Der Speicher hält Strom für die Nacht.'},
-{lvl:2,ic:'down',art:'',w:'reduzieren',tr:'редуцИрен',ru:'сокращать',ex:'Wir wollen den Verbrauch reduzieren.'},
-{lvl:2,ic:'recycle',art:'',w:'ersetzen',tr:'эрзЭтцен',ru:'заменять',ex:'Fossile Energie wird ersetzt.'},
-{lvl:2,ic:'solar',art:'die',w:'Sonnenenergie',tr:'зОнненэнергИ',ru:'солнечная энергия',ex:'Sonnenenergie ist unerschöpflich.'},
-{lvl:2,ic:'plug',art:'das',w:'Stromnetz',tr:'штрОмнец',ru:'электросеть',ex:'Das Stromnetz muss ausgebaut werden.'},
-{lvl:2,ic:'gauge',art:'',w:'effizient',tr:'эффициЭнт',ru:'эффективный',ex:'Moderne Geräte sind sehr effizient.'},
-{lvl:3,ic:'recycle',art:'die',w:'Energiewende',tr:'энергИвенде',ru:'энергопереход',ex:'Die Energiewende ist beschlossen.'},
-{lvl:3,ic:'leaf',art:'die',w:'Ressource',tr:'рессУрсе',ru:'ресурс',ex:'Ressourcen müssen geschont werden.'},
-{lvl:3,ic:'leaf',art:'der',w:'Rohstoff',tr:'рОштоф',ru:'сырьё',ex:'Seltene Rohstoffe werden knapp.'},
-{lvl:3,ic:'gauge',art:'die',w:'Energieeffizienz',tr:'энергИэффициэнц',ru:'энергоэффективность',ex:'Energieeffizienz spart Kosten.'},
-{lvl:3,ic:'warn',art:'die',w:'Energieverschwendung',tr:'',ru:'расточительство энергии',ex:'Energieverschwendung muss aufhören.'},
-{lvl:3,ic:'globe',art:'die',w:'Energiequelle',tr:'энергИквелле',ru:'источник энергии',ex:'Wind ist eine saubere Energiequelle.'},
-{lvl:3,ic:'leaf',art:'',w:'nachhaltig',tr:'нАххальтих',ru:'устойчивый',ex:'Eine nachhaltige Versorgung ist das Ziel.'},
-{lvl:3,ic:'warn',art:'',w:'knapp',tr:'кнап',ru:'дефицитный',ex:'Fossile Rohstoffe werden knapp.'},
-{lvl:3,ic:'leaf',art:'die',w:'Klimaneutralität',tr:'клИманойтралитэт',ru:'климатич. нейтральность',ex:'Bis 2045 soll Klimaneutralität erreicht werden.'},
-{lvl:3,ic:'bolt',art:'',w:'unerschöpflich',tr:'УнэршЁпфлих',ru:'неисчерпаемый',ex:'Sonnenenergie ist nahezu unerschöpflich.'}
-];
-const phrases=[
-{de:'Strom erzeugen',tr:'штром эрцОйген',ru:'вырабатывать ток'},
-{de:'Energie verbrauchen',tr:'',ru:'потреблять энергию'},
-{de:'Energie sparen',tr:'энергИ шпАрен',ru:'экономить энергию'},
-{de:'Ressourcen schonen',tr:'',ru:'беречь ресурсы'},
-{de:'auf erneuerbare Energien umsteigen',tr:'',ru:'переходить на ВИЭ'},
-{de:'fossile Brennstoffe verbrennen',tr:'',ru:'сжигать ископаемое топливо'},
-{de:'eine Solaranlage installieren',tr:'',ru:'установить солнечную панель'},
-{de:'die Energiewende vorantreiben',tr:'',ru:'продвигать энергопереход'},
-{de:'die Versorgung sichern',tr:'',ru:'обеспечивать снабжение'},
-{de:'Energie speichern',tr:'энергИ шпАйхерн',ru:'накапливать энергию'},
-{de:'den Verbrauch senken',tr:'',ru:'снижать потребление'},
-{de:'die Effizienz steigern',tr:'',ru:'повышать эффективность'},
-{de:'aus Kohle gewinnen',tr:'аус кОле гевИннен',ru:'получать из угля'},
-{de:'Strom ins Netz einspeisen',tr:'',ru:'отдавать ток в сеть'},
-{de:'klimaneutral werden',tr:'',ru:'стать климат-нейтральным'},
-{de:'Energie aus Sonne und Wind',tr:'',ru:'энергия солнца и ветра'},
-{de:'Rohstoffe importieren',tr:'',ru:'импортировать сырьё'},
-{de:'den CO₂-Ausstoß verringern',tr:'',ru:'снижать выброс CO₂'},
-{de:'ein Kraftwerk abschalten',tr:'',ru:'отключить электростанцию'},
-{de:'unabhängig von Importen sein',tr:'',ru:'не зависеть от импорта'},
-{de:'Strom aus der Steckdose',tr:'',ru:'ток из розетки'},
-{de:'die Stromrechnung senken',tr:'',ru:'снижать счёт за свет'}
-];
-const redemittel=[
-{de:'Erneuerbare Energien sind meiner Meinung nach unverzichtbar, weil …',ru:'ВИЭ, на мой взгляд, незаменимы, потому что …'},
-{de:'Ein großer Vorteil der Solarenergie ist, dass …',ru:'Большой плюс солнечной энергии в том, что …'},
-{de:'Ein Nachteil der Atomkraft besteht darin, dass …',ru:'Минус атомной энергии в том, что …'},
-{de:'Einerseits ist Kohle billig, andererseits schadet sie dem Klima.',ru:'С одной стороны уголь дёшев, с другой вредит климату.'},
-{de:'Es ist höchste Zeit, auf erneuerbare Energien umzusteigen.',ru:'Самое время переходить на ВИЭ.'},
-{de:'Nicht nur die Industrie, sondern auch jeder Haushalt muss Energie sparen.',ru:'Не только промышленность, но и каждый дом должен экономить.'},
-{de:'Man sollte den Energieverbrauch deutlich senken.',ru:'Стоит заметно снизить энергопотребление.'},
-{de:'Im Vergleich zu fossilen sind erneuerbare Quellen sauberer.',ru:'По сравнению с ископаемыми ВИЭ чище.'},
-{de:'Wenn wir Ressourcen schonen, …',ru:'Если мы бережём ресурсы, …'},
-{de:'Letztlich geht es um eine sichere und nachhaltige Versorgung.',ru:'В итоге речь о надёжном и устойчивом снабжении.'}
-];
-const wordbuild=[
-{root:'die Energie (энергия)',d:'die <b>Energie</b>wende · die <b>Energie</b>quelle · <b>energie</b>effizient · der <b>Energie</b>verbrauch · <b>energie</b>sparend'},
-{root:'der Strom (ток)',d:'das <b>Strom</b>netz · die <b>Strom</b>rechnung · der <b>Strom</b>verbrauch · der Öko<b>strom</b> · der <b>Strom</b>ausfall'},
-{root:'die Kraft (сила)',d:'das <b>Kraft</b>werk · die Wasser<b>kraft</b> · die Wind<b>kraft</b> · der <b>Kraft</b>stoff · die Atom<b>kraft</b>'},
-{root:'verbrauchen (потреблять)',d:'der <b>Verbrauch</b> · der <b>Verbrauch</b>er · der Strom<b>verbrauch</b> · der <b>Verbrauch</b>swert'},
-{root:'erzeugen (производить)',d:'der <b>Erzeug</b>er · die <b>Erzeug</b>ung · die Strom<b>erzeugung</b> · das <b>Erzeug</b>nis'}
-];
-const pairs=[
-{a:'erzeugen',b:'verbrauchen',t:'opp',ru:'производить / потреблять'},
-{a:'erneuerbar',b:'fossil',t:'opp',ru:'возобновл. / ископаемый'},
-{a:'einschalten',b:'ausschalten',t:'opp',ru:'включать / выключать'},
-{a:'der Strom',b:'die Elektrizität',t:'syn',ru:'ток / электричество'},
-{a:'sauber',b:'schmutzig',t:'opp',ru:'чистый / грязный'},
-{a:'der Brennstoff',b:'der Kraftstoff',t:'syn',ru:'топливо / горючее'},
-{a:'sparen',b:'verschwenden',t:'opp',ru:'экономить / расточать'},
-{a:'die Energiequelle',b:'die Energieform',t:'syn',ru:'источник / вид энергии'},
-{a:'unerschöpflich',b:'begrenzt',t:'opp',ru:'неисчерпаемый / ограниченный'}
-];
-const quiz=[
-{q:'Passiv: “Ток производится из угля” –',o:['Strom wird aus Kohle erzeugt','Strom ist aus Kohle erzeugt','Strom wird aus Kohle erzeugen'],a:0,ex:'Vorgangspassiv = werden + Partizip II (erzeugt).'},
-{q:'Passiv в прошлом: “Установка была смонтирована” –',o:['Eine Anlage wird installiert','Eine Anlage wurde installiert','Eine Anlage hat installiert'],a:1,ex:'Präteritum Passiv: wurde + Partizip II.'},
-{q:'Passiv с модальным: “Снабжение должно быть перестроено” –',o:['Die Versorgung muss umgebaut werden','Die Versorgung muss umbauen werden','Die Versorgung wird umbauen müssen'],a:0,ex:'Modalverb + Partizip II + werden (Infinitiv в конце).'},
-{q:'Артикль слова „Kraftwerk“ –',o:['der','die','das'],a:2,ex:'das Kraftwerk (электростанция).'},
-{q:'Противоположность „erneuerbar“ –',o:['fossil','sauber','effizient'],a:0,ex:'erneuerbar (возобновляемый) ↔ fossil (ископаемый).'},
-{q:'“Беречь ресурсы” –',o:['Ressourcen schonen','Ressourcen erzeugen','Ressourcen einschalten'],a:0,ex:'Ressourcen schonen – устойчивая коллокация.'},
-{q:'Деятель в пассиве вводится предлогом –',o:['von','mit','für'],a:0,ex:'von + Dativ: …wird von Windrädern erzeugt.'},
-{q:'„unerschöpflich“ означает –',o:['дорогой','неисчерпаемый','грязный'],a:1,ex:'unerschöpflich – то, что не может закончиться.'}
-];
-const vc=document.getElementById('vocab');let cur=0;
-vocab.forEach(v=>{if(v.lvl!==cur){cur=v.lvl;const h=document.createElement('div');h.className='lvl l'+cur;h.textContent=cur===1?'B1 · Grundwortschatz':cur===2?'B2 · Aufbauwortschatz':'C1 · Oberstufe';vc.appendChild(h);}
-const a=v.art?'<span class="art '+v.art+'">'+v.art+'</span> ':'';
-const d=document.createElement('div');d.className='w l'+v.lvl;d.innerHTML='<div class="ic"><svg><use href="#ic-'+v.ic+'"/></svg></div><div class="b"><div class="t">'+a+v.w+'</div><div class="tr">'+v.tr+'</div><div class="ru">'+v.ru+'</div><div class="ex">'+v.ex+'</div></div>';vc.appendChild(d);});
-const pc=document.getElementById('phr');phrases.forEach(p=>{const d=document.createElement('div');d.className='p';d.innerHTML='<div class="de">'+p.de+'</div>'+(p.tr?'<div class="tr">['+p.tr+']</div>':'')+'<div class="ru">'+p.ru+'</div>';pc.appendChild(d);});
-const rc=document.getElementById('red');redemittel.forEach(r=>{const d=document.createElement('div');d.className='red';d.innerHTML='<div class="de">'+r.de+'</div><div class="ru">'+r.ru+'</div>';rc.appendChild(d);});
-const wbc=document.getElementById('wb');wordbuild.forEach(w=>{const d=document.createElement('div');d.className='wbi';d.innerHTML='<div class="root">'+w.root+'</div><div class="deriv">'+w.d+'</div>';wbc.appendChild(d);});
-const prc=document.getElementById('pairs');pairs.forEach(p=>{const d=document.createElement('div');d.className='pair';d.innerHTML='<span class="l">'+p.a+'</span><span class="sym">'+(p.t==='opp'?'≠':'=')+'</span><span class="r">'+p.b+'</span><span class="pru">'+p.ru+'</span>';prc.appendChild(d);});
-let qi=0,sc=0,ans=false;const qt=document.getElementById('qt'),qo=document.getElementById('qo'),qe=document.getElementById('qe'),qbar=document.getElementById('qbar'),qs=document.getElementById('qs'),qn=document.getElementById('qn'),qbody=document.getElementById('qbody');
-function rq(){ans=false;qn.disabled=true;qe.className='exp';const it=quiz[qi];qt.textContent=(qi+1)+'. '+it.q;qo.innerHTML='';qbar.style.width=(qi/quiz.length*100)+'%';it.o.forEach((o,i)=>{const b=document.createElement('button');b.className='opt';b.textContent=o;b.onclick=()=>pick(i,b,it);qo.appendChild(b);});}
-function pick(i,b,it){if(ans)return;ans=true;[...qo.children].forEach((x,j)=>{x.disabled=true;if(j===it.a)x.classList.add('ok');});if(i!==it.a)b.classList.add('no');if(i===it.a)sc++;qs.textContent=sc+' / '+quiz.length;qe.textContent='✔ '+it.ex;qe.className='exp show';qn.disabled=false;}
-qn.onclick=()=>{if(qi<quiz.length-1){qi++;rq();}else{qbar.style.width='100%';const p=Math.round(sc/quiz.length*100);qbody.innerHTML='<div class="qr"><div class="big">'+sc+' / '+quiz.length+'</div><p>'+(p>=80?'Ausgezeichnet!':p>=50?'Gut gemacht!':'Weiter üben!')+' ('+p+'%)</p></div>';qn.textContent='Neu';qn.onclick=()=>location.reload();}};
-rq();
+  <section data-section="test" data-words="11" id="p-test" class="lx-panel" role="tabpanel" aria-labelledby="t-test">
+      <div class="lx-ph">
+        <h2>Тест</h2>
+        <p class="lx-kicker"><span class="lx-kicker__ico"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M21.801 10A10 10 0 1 1 17 3.335" /> <path d="m9 11 3 3L22 4" /> </svg></span><span lang="de">Test</span></p>
+        <p>Вопросы по словам и фразам урока. Нужно 80%, чтобы урок засчитался.</p>
+      </div>
+      <a-quiz ref="l-215.check1"></a-quiz>
+      <div class="lx-res" data-ui hidden></div>
+      <div class="lx-foot" data-ui><button type="button" class="lx-btn lx-foot__next" data-tab-go="merkzettel">Дальше: итог</button></div>
+  </section>
+
+  <section data-section="merkzettel" data-words="55" id="p-merkzettel" class="lx-panel" role="tabpanel" aria-labelledby="t-merkzettel">
+      <div class="lx-ph">
+        <h2>Итог урока</h2>
+        <p class="lx-kicker"><span class="lx-kicker__ico"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M13.4 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-7.4" /> <path d="M2 6h4" /> <path d="M2 10h4" /> <path d="M2 14h4" /> <path d="M2 18h4" /> <path d="M21.378 5.626a1 1 0 1 0-3.004-3.004l-5.01 5.012a2 2 0 0 0-.506.854l-.837 2.87a.5.5 0 0 0 .62.62l2.87-.837a2 2 0 0 0 .854-.506z" /> </svg></span><span lang="de">Merkzettel</span></p>
+        <div class="lx-cheat__ctrl" data-ui><label class="lx-switch"><input type="checkbox" data-hide-ru> Скрыть перевод</label></div>
+      </div>
+      <table class="lx-table"><tbody>
+        <tr><td lang="de" data-say="der Strom"><i class="lx-art lx-art--der">der</i> Strom<small data-ui><span>только ед. ч.</span></small></td><td>электричество, ток</td></tr>
+        <tr><td lang="de" data-say="die Kraft"><i class="lx-art lx-art--die">die</i> Kraft<small data-ui><span>мн. ч.</span> die Kräfte</small></td><td>сила</td></tr>
+        <tr><td lang="de" data-say="die Macht"><i class="lx-art lx-art--die">die</i> Macht<small data-ui><span>мн. ч.</span> die Mächte</small></td><td>власть</td></tr>
+        <tr><td lang="de" data-say="die Leistung"><i class="lx-art lx-art--die">die</i> Leistung<small data-ui><span>мн. ч.</span> die Leistungen</small></td><td>мощность; достижение</td></tr>
+        <tr><td lang="de" data-say="der Stromausfall"><i class="lx-art lx-art--der">der</i> Stromausfall<small data-ui><span>мн. ч.</span> die Stromausfälle</small></td><td>отключение света</td></tr>
+        <tr><td lang="de" data-say="die Heizung"><i class="lx-art lx-art--die">die</i> Heizung<small data-ui><span>мн. ч.</span> die Heizungen</small></td><td>отопление, батарея</td></tr>
+        <tr><td lang="de" data-say="die Dämmung"><i class="lx-art lx-art--die">die</i> Dämmung<small data-ui><span>мн. ч.</span> die Dämmungen</small></td><td>утепление, теплоизоляция</td></tr>
+        <tr><td lang="de" data-say="die Wärmepumpe"><i class="lx-art lx-art--die">die</i> Wärmepumpe<small data-ui><span>мн. ч.</span> die Wärmepumpen</small></td><td>тепловой насос</td></tr>
+        <tr><td lang="de" data-say="der Zähler"><i class="lx-art lx-art--der">der</i> Zähler<small data-ui><span>мн. ч.</span> die Zähler</small></td><td>счётчик</td></tr>
+        <tr><td lang="de" data-say="die Steckdose"><i class="lx-art lx-art--die">die</i> Steckdose<small data-ui><span>мн. ч.</span> die Steckdosen</small></td><td>розетка</td></tr>
+        <tr><td lang="de" data-say="die Abrechnung"><i class="lx-art lx-art--die">die</i> Abrechnung<small data-ui><span>мн. ч.</span> die Abrechnungen</small></td><td>годовой расчёт</td></tr>
+        <tr><td lang="de" data-say="der Verbrauch"><i class="lx-art lx-art--der">der</i> Verbrauch<small data-ui><span>только ед. ч.</span></small></td><td>расход, потребление</td></tr>
+        <tr><td lang="de" data-say="der Anbieter"><i class="lx-art lx-art--der">der</i> Anbieter<small data-ui><span>мн. ч.</span> die Anbieter</small></td><td>поставщик услуг</td></tr>
+        <tr><td lang="de" data-say="verbrauchen">verbrauchen<small data-ui>er verbraucht, hat verbraucht</small></td><td>расходовать</td></tr>
+        <tr><td lang="de" data-say="sparsam">sparsam<small data-ui>sparsamer, am sparsamsten</small></td><td>экономный</td></tr>
+        <tr><td lang="de" data-say="die Energiequelle"><i class="lx-art lx-art--die">die</i> Energiequelle<small data-ui><span>мн. ч.</span> die Energiequellen</small></td><td>источник энергии</td></tr>
+        <tr><td lang="de" data-say="der Rohstoff"><i class="lx-art lx-art--der">der</i> Rohstoff<small data-ui><span>мн. ч.</span> die Rohstoffe</small></td><td>сырьё</td></tr>
+        <tr><td lang="de" data-say="die Windkraft"><i class="lx-art lx-art--die">die</i> Windkraft<small data-ui><span>только ед. ч.</span></small></td><td>энергия ветра</td></tr>
+        <tr><td lang="de" data-say="die Erdwärme"><i class="lx-art lx-art--die">die</i> Erdwärme<small data-ui><span>только ед. ч.</span></small></td><td>тепло земли</td></tr>
+        <tr><td lang="de" data-say="der Vorrat"><i class="lx-art lx-art--der">der</i> Vorrat<small data-ui><span>мн. ч.</span> die Vorräte</small></td><td>запас</td></tr>
+        <tr><td lang="de" data-say="erzeugen">erzeugen<small data-ui>er erzeugt, hat erzeugt</small></td><td>вырабатывать, производить</td></tr>
+        <tr><td lang="de" data-say="einspeisen">einspeisen<small data-ui>er speist ein, hat eingespeist</small></td><td>отдавать в сеть</td></tr>
+        <tr><td lang="de" data-say="knapp">knapp<small data-ui>knapper, am knappsten</small></td><td>скудный, в обрез</td></tr>
+        <tr><td lang="de" data-say="zur Verfügung stehen">zur Verfügung stehen<small data-ui>er steht zur Verfügung, hat zur Verfügung gestanden</small></td><td>быть в распоряжении</td></tr>
+        <tr><td lang="de" data-say="angewiesen">angewiesen</td><td>зависящий, нуждающийся</td></tr>
+        <tr><td lang="de" data-say="umsteigen">umsteigen<small data-ui>er steigt um, ist umgestiegen</small></td><td>переходить на другое</td></tr>
+        <tr><td lang="de" data-say="aussteigen">aussteigen<small data-ui>er steigt aus, ist ausgestiegen</small></td><td>отказываться, выходить</td></tr>
+        <tr><td lang="de" data-say="sich beteiligen">sich beteiligen<small data-ui>er beteiligt sich, hat sich beteiligt</small></td><td>участвовать, вносить долю</td></tr>
+      </tbody></table>
+      
+      
+  </section>
+</main>
+
+<template data-achievement data-title="+28 слов в копилке" data-kicker="Урок пройден" data-text="Энергия и ресурсы. Эти слова теперь твои.">
+  <svg class="lx-stamp" viewBox="0 0 160 160" aria-hidden="true">
+    <defs><path id="lx-ring" d="M80 80m-57 0a57 57 0 1 1 114 0a57 57 0 1 1-114 0"/></defs>
+    <circle cx="80" cy="80" r="74" fill="var(--lx-paper)" stroke="var(--lx-accent)" stroke-width="5"/>
+    <circle cx="80" cy="80" r="45" fill="none" stroke="var(--lx-accent)" stroke-width="1.5" stroke-dasharray="3 4"/>
+    <text font-size="14" font-weight="800" fill="var(--lx-accent)"><textPath href="#lx-ring" textLength="352" lengthAdjust="spacing">Hamburg · B2 · Hamburg · B2 · Hamburg · B2 · </textPath></text>
+    <text class="lx-stamp__n" x="80" y="88" text-anchor="middle" font-size="34" font-weight="900" fill="var(--lx-accent)">+28</text>
+    <text x="80" y="107" text-anchor="middle" font-size="13" font-weight="800" fill="var(--lx-ink)">Wörter</text>
+  </svg>
+</template>
+
+<script src="../kit/v1/gsap.min.js"></script>
+<script type="module" src="../kit/v1/kit.js"></script>
+<script src="../kit/v1/tracker.js" defer></script>
+<script src="../kit/v1/lexicon.js" defer></script>
+<script type="module">
+/* l-215: a house on one meter (four switches, blackout), four levers for four words, name plates, the bill */
+(function () {
+  const $ = (s, r = document) => r.querySelector(s);
+  const $$ = (s, r = document) => [...r.querySelectorAll(s)];
+  const gsap = window.gsap;
+  const calm = matchMedia('(prefers-reduced-motion: reduce)').matches || !gsap;
+  const el = (tag, cls, html) => { const e = document.createElement(tag); if (cls) e.className = cls; if (html) e.innerHTML = html; return e; };
+  const say = (t) => window.LessonKit?.speak(t);
+  $$('.lx-tw').forEach((w) => w.after(document.createElement('i')));
+  const SEAM = ['Strom-ausfall', 'Strom-ausfälle', 'Wärme-pumpe', 'Energie-quelle', 'Steck-dose', 'Ab-rechnung', 'Erd-wärme', 'Roh-stoff', 'Wind-kraft', 'Ver-brauch', 'ver-brauchen', 'an-gewiesen', 'be-teiligen'];
+  $$('.lx-card__tr, .lx-card__sub b, .lx-card dd, .lx-table td[lang]').forEach((e) => { const w = document.createTreeWalker(e, NodeFilter.SHOW_TEXT); while (w.nextNode()) SEAM.forEach((m) => { w.currentNode.data = w.currentNode.data.replace(m.replace('-', ''), m.replace('-', '\u00ad')); }); });
+  $$('.lx-card').forEach((c) => { const g = el('span', 'en-ghost', $('.lx-ico', c)?.innerHTML || ''); g.setAttribute('aria-hidden', 'true'); c.append(g); });
+
+  /* ---------- first screen ---------- */
+  const h1 = $('.lx-hero h1');
+  if (h1) h1.innerHTML = h1.innerHTML.replace(/Ressourcen/, '<span>Ressourcen</span>');
+  const scene = $('.lx-scene');
+  if (scene && $('.en-nd')) {
+    const W = [['a', 'das Licht', 1], ['b', 'die Heizung', 2], ['c', 'die Wasch\u00admaschine', 2.4], ['d', 'die Kühl\u00adtruhe', 3]];
+    const box = el('div', 'en-sws'); box.lang = 'de'; box.dataset.ui = ''; box.setAttribute('role', 'group'); box.setAttribute('aria-label', 'Schalter');
+    const need = $('.en-nd'); const lcd = $$('.en-lcd b'); const bub = $('.en-bub'); const st = { deg: -78, n: 42173, p: 0 }; let out = false; let timer = 0;
+    const put = () => { need.setAttribute('transform', `rotate(${st.deg.toFixed(2)} 130 128)`); String(Math.floor(st.n) % 1e6).padStart(6, '0').split('').forEach((d, i) => { if (lcd[i].textContent !== d) lcd[i].textContent = d; }); };
+    const btn = W.map(([k, t]) => { const b = el('button', 'en-sw', `<i class="en-tg"></i><span>${t}</span>`); b.type = 'button'; b.setAttribute('aria-pressed', 'false'); b.addEventListener('click', () => { auto = false; flip(k); say(t.replace(/\u00ad/g, '')); }); box.append(b); return b; });
+    const sum = () => W.reduce((s, [k, , w]) => s + (scene.dataset[k] === '1' ? w : 0), 0);
+    const upd = () => { W.forEach(([k], i) => btn[i].setAttribute('aria-pressed', String(scene.dataset[k] === '1'))); const p = sum(); st.p = p; const deg = -78 + (p / 8.4) * 154; if (calm) { st.deg = deg; put(); } else gsap.to(st, { deg, duration: 0.9, ease: 'elastic.out(1, .55)', onUpdate: put, overwrite: 'auto' }); };
+    const black = () => { out = true; scene.classList.add('is-out'); bub.hidden = false; W.forEach(([k]) => { scene.dataset[k] = '0'; }); upd(); if (!calm) gsap.fromTo(bub, { scale: 0.3, opacity: 0 }, { scale: 1, opacity: 1, duration: 0.5, ease: 'back.out(2.2)' }); timer = setTimeout(light, 3200); };
+    const light = () => { clearTimeout(timer); out = false; scene.classList.remove('is-out'); bub.hidden = true; };
+    const flip = (k) => { if (out) light(); clearTimeout(timer); scene.dataset[k] = scene.dataset[k] === '1' ? '0' : '1'; upd(); if (W.every(([x]) => scene.dataset[x] === '1')) timer = setTimeout(black, calm ? 300 : 1300); };
+    let auto = true;
+    scene.after(box); scene.dataset.a = '1'; upd(); put();
+    let seen = true; new IntersectionObserver(([e]) => { seen = e.isIntersecting; scene.classList.toggle('en-still', !seen); }).observe(scene);
+    if (!calm) {
+      let last = 0; gsap.ticker.add((t) => { if (!seen || t - last < 0.12) return; st.n += st.p * (t - last) * 0.9; last = t; put(); });
+      gsap.timeline({ defaults: { ease: 'power4.out' } })
+        .from('.lx-hero h1', { x: -60, opacity: 0, duration: 0.6, clearProps: 'transform,opacity' }, 0).from('.lx-hero h1 span', { clipPath: 'inset(0 100% 0 0)', duration: 0.7, ease: 'power3.inOut', clearProps: 'clipPath' }, 0.15)
+        .from('.en-house', { y: 70, opacity: 0, duration: 0.8, clearProps: 'transform,opacity' }, 0.2).from('.en-meter', { y: 40, opacity: 0, duration: 0.7, clearProps: 'transform,opacity' }, 0.35).from('.en-sw', { y: 24, opacity: 0, duration: 0.45, stagger: 0.07, clearProps: 'transform,opacity' }, 0.5);
+      [['c', 1.9], ['d', 3.1]].forEach(([k, d]) => gsap.delayedCall(d, () => { if (auto && seen) flip(k); }));
+    }
+  }
+
+  /* ---------- four levers ---------- */
+  const ph = $('#p-woerter .lx-ph');
+  if (ph) {
+    const L = [['Strom', 'der Strom', 'розетка, лампа, провод'], ['Kraft', 'die Kraft', 'тело, ветер, вода'], ['Macht', 'die Macht', 'власть над людьми'], ['Leistung', 'die Leistung', 'киловатты или успех']];
+    const T = [
+      ['Nach dem Gewitter hatten wir keinen ___.', 0, 'После грозы у нас не было света.'], ['Nach dem Umzug habe ich keine ___ mehr in den Armen.', 1, 'После переезда у меня в руках не осталось сил.'],
+      ['Die neue Regierung ist seit Mai an der ___.', 2, 'Новое правительство у власти с мая.'], ['Der Motor hat eine ___ von 90 Kilowatt.', 3, 'Мощность мотора 90 киловатт.'],
+      ['Die ___ des Windes dreht den Rotor.', 1, 'Ротор крутит сила ветра.'], ['Der alte Kühlschrank frisst zu viel ___.', 0, 'Старый холодильник ест слишком много тока.'],
+      ['Drei Prüfungen in einer Woche, was für eine ___!', 3, 'Три экзамена за неделю, вот это достижение!'], ['Wissen ist ___.', 2, 'Знание сила. По-немецки знание это власть.'],
+    ];
+    const box = el('div', 'en-desk', `<div class="en-desk__in"><div class="en-desk__top"><h3>Дёрни нужный рычаг</h3><span class="en-led8" aria-hidden="true">${'<i></i>'.repeat(8)}</span></div><div class="en-line" aria-live="polite"><p lang="de"></p><small></small></div><div class="en-lev">${L.map(([, w, h]) => `<button type="button"><i class="en-lv"></i><b lang="de">${w}</b><small>${h}</small></button>`).join('')}</div><div class="en-act"><button type="button" class="en-next" lang="de" disabled>Weiter</button></div></div>`);
+    box.dataset.ui = ''; ph.after(box);
+    const line = $('.en-line p', box); const note = $('.en-line small', box); const btn = $$('.en-lev button', box); const next = $('.en-next', box); const led = $$('.en-led8 i', box); let i = 0; let done = false;
+    const load = () => { done = false; next.disabled = true; next.textContent = 'Weiter'; btn.forEach((b) => b.classList.remove('is-on')); line.innerHTML = T[i][0].replace('___', '<span class="en-slot">?</span>'); note.className = ''; note.textContent = 'Какое слово сюда подходит?'; if (!calm) gsap.fromTo(line, { x: 24, opacity: 0 }, { x: 0, opacity: 1, duration: 0.35, ease: 'power3.out', clearProps: 'transform,opacity' }); };
+    btn.forEach((b, k) => b.addEventListener('click', () => {
+      if (done) return;
+      if (k !== T[i][1]) {
+        note.className = 'no'; note.textContent = `${L[k][0]}: ${L[k][2]}. Сюда не подходит.`; b.classList.add('is-on'); setTimeout(() => b.classList.remove('is-on'), calm ? 0 : 260);
+        if (!calm) { gsap.fromTo($('.en-line', box), { x: -7 }, { x: 0, duration: 0.5, ease: 'elastic.out(1.2, .25)', clearProps: 'transform' }); gsap.timeline().to($('.en-line', box), { backgroundColor: '#5A2400', duration: 0.05, repeat: 3, yoyo: true }).set($('.en-line', box), { clearProps: 'backgroundColor' }); }
+        return;
+      }
+      done = true; b.classList.add('is-on'); const s = $('.en-slot', line); const w = L[k][0]; note.className = ''; note.textContent = T[i][2]; led[i].classList.add('on'); next.disabled = false; next.textContent = i === T.length - 1 ? 'Noch einmal' : 'Weiter';
+      const land = () => { s.textContent = w; s.classList.add('is-on'); };
+      if (calm) land(); else { const a = $('b', b).getBoundingClientRect(); land(); const c = s.getBoundingClientRect(); gsap.fromTo(s, { x: a.left - c.left, y: a.top - c.top, scale: 0.8 }, { x: 0, y: 0, scale: 1, duration: 0.6, ease: 'power3.inOut', clearProps: 'transform' }); gsap.fromTo(led[i], { scale: 2 }, { scale: 1, duration: 0.5, delay: 0.5, ease: 'back.out(3)' }); }
+      say(T[i][0].replace('___', w));
+    }));
+    next.addEventListener('click', () => { if (i === T.length - 1) { i = 0; led.forEach((l) => l.classList.remove('on')); } else i += 1; load(); });
+    load();
+  }
+
+  /* ---------- the bill ---------- */
+  const table = $('.lx-table');
+  if (table) {
+    const n = $$('tr', table).length; let bars = ''; let x = 0; [3, 1, 2, 1, 4, 2, 1, 3, 1, 1, 2, 4, 1, 2, 3, 1, 2, 1, 4, 1].forEach((w, i) => { if (i % 2 === 0) bars += `<path d="M${x} 0h${w * 2}v44h-${w * 2}z"/>`; x += w * 2 + 2; });
+    const b = el('div', 'en-bill', `<div class="en-bill__h" lang="de"><b>Abrechnung</b><span>Zähler Nr. 27</span></div><div class="en-bill__f" lang="de"><span>Verbrauch: ${n} Wörter</span><svg viewBox="0 0 ${x} 44" preserveAspectRatio="none" aria-hidden="true" fill="#1E252B">${bars}</svg></div>`);
+    $$('.en-bill__h, .en-bill__f', b).forEach((k) => { k.dataset.ui = ''; }); table.before(b); $('.en-bill__h', b).after(table);
+  }
+})();
 </script>
-</body></html>
+</body>
+</html>
