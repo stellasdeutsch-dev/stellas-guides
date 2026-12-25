@@ -568,6 +568,16 @@ section{padding-block:46px}section+section{border-top:0}
 }
 @media (min-width:1000px){.story{columns:auto}.story p{max-width:70ch}}
 @media (min-width:760px) and (max-width:1199px){.kit{width:60%}.hero-grid{grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:32px}.door{padding:56px 14px 30px 48px}.snapline{font-size:clamp(40px,4.9vw,56px)}.hero h1{font-size:clamp(28px,3.7vw,42px)}}
+/* fit 320-1920 */
+@media (max-width:344px){
+  body,body *{hyphens:auto!important;-webkit-hyphens:auto!important;hyphenate-limit-chars:7 3 3}
+  body{overflow-wrap:break-word}
+  .two,.two>*,.hero-grid,.hero-grid>*,.storygrid,.triple{min-width:0}.two,.hero-grid,.storygrid,.triple{grid-template-columns:minmax(0,1fr)}
+  .hl,.hl.fill,.hl.pink,.hl.r,.or{white-space:normal!important;box-decoration-break:clone;-webkit-box-decoration-break:clone}
+  .hero .cta-row,.hero .row,.hero .cta{flex-wrap:wrap}.hero .btn{white-space:normal;text-align:center;line-height:1.15}
+}
+@media (max-width:374px){#route a{gap:6px;padding-inline:8px;font-size:14px;letter-spacing:-.02em}}
+/* end fit */
 </style>
 </head>
 <body>
@@ -1451,6 +1461,14 @@ document.addEventListener('DOMContentLoaded',function(){
     $$('.panel').forEach(function(p,i){ G.from(p,{x:i?90:-90,rotation:i?5:-5,duration:.9,ease:'back.out(1.5)',scrollTrigger:{trigger:p,start:'top 88%',once:true}}) });
   }
 });
+/* fit 320-1920 */
+(function(){
+/* long German words get German hyphenation */
+if(document.documentElement.lang==='ru'){var q=0,tag=function(){q=0;var w=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT),n,e;
+  while(n=w.nextNode()){e=n.parentElement;if(/[A-Za-z\u00c0-\u024f]{8,}/.test(n.data)&&!/[\u0400-\u04ff]/.test(e.textContent)&&!/^(SCRIPT|STYLE)$/.test(e.tagName)&&(e.closest('[lang]')||{}).lang==='ru')e.lang='de';}};
+  tag();new MutationObserver(function(){if(!q)q=setTimeout(tag,250)}).observe(document.body,{childList:true,subtree:true});}
+})();
+/* end fit */
 </script>
 </body>
 </html>

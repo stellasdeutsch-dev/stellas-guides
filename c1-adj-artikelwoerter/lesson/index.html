@@ -483,6 +483,17 @@ section{padding-top:60px;padding-bottom:64px}
 .hero .label{min-height:96px}
 @media (max-width:979px){.hero .frame .mat{height:196px}}
 @media (max-width:480px){.hero h1:lang(ru){min-height:109px}}
+/* edges */
+.nw{white-space:nowrap;font:inherit;color:inherit}
+@media (max-width:374px){.hero .cta-row{gap:8px}.hero .cta-row .btn{padding:0 8px;font-size:15px;gap:7px}.hero .cta-row .btn:last-child .ic{display:none}.hero h1{font-size:28px}}
+/* the ticket stands clear of the marble steps */
+.tph{margin-bottom:16px}
+@media (min-width:980px){
+  .hero-grid{grid-template-columns:1.05fr 1fr}
+  .grid16{max-width:none;grid-template-columns:90px repeat(4,1fr);gap:8px}.grid16 span:not(.h){min-height:64px;font-size:22px;display:grid;place-items:center}
+  .exl .ru,.cap{max-width:none}
+}
+/* edges end */
 </style>
 </head>
 <body>
@@ -1286,7 +1297,20 @@ if(document.readyState === 'loading') document.addEventListener('DOMContentLoade
 (function(){
   function $(s,r){ return (r||document).querySelector(s); }
   function $$(s,r){ return Array.prototype.slice.call((r||document).querySelectorAll(s)); }
+  /* an ending like -en keeps its hyphen at a line break */
+  function endings(){
+    $$('main p, main li, main dd').forEach(function(p){
+      var w = document.createTreeWalker(p, NodeFilter.SHOW_TEXT), l = [];
+      while(w.nextNode()) if(/(^|[\s(])-[a-z]{1,2}\b/.test(w.currentNode.data)) l.push(w.currentNode);
+      l.forEach(function(n){
+        var f = document.createDocumentFragment(), t = n.data, re = /(^|[\s(])(-[a-z]{1,2}\b[.,:)]?)/g, at = 0, m;
+        while((m = re.exec(t))){ var s = m.index + m[1].length, e = document.createElement('span'); f.appendChild(document.createTextNode(t.slice(at, s))); e.className = 'nw'; e.textContent = m[2]; f.appendChild(e); at = s + m[2].length; }
+        f.appendChild(document.createTextNode(t.slice(at))); n.parentNode.replaceChild(f, n);
+      });
+    });
+  }
   function init(){
+    try{ endings(); }catch(e){}
     /* the workshop shows the vase when the vase is on the label */
     var o = $('#bOut'), mat = o && o.closest('.mat');
     if(o){ var pic = function(){ mat.classList.toggle('f', /Vase/.test(o.textContent)); }; pic(); new MutationObserver(pic).observe(o, {childList:true, subtree:true}); }

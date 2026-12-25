@@ -418,6 +418,32 @@ footer{font-size:14px}
   #handy .ph-hint{text-align:left}
   #chatHost{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;align-items:start}
 }
+/* ==== edges ==== */
+/* narrow phone: nothing meets in the header, app names are whole */
+@media (max-width:374px){
+  .logo{font-size:12px;letter-spacing:.02em;gap:7px}.swbtn{margin-left:10px;padding:0 11px}
+  .chip{letter-spacing:0;font-size:13px;padding:7px 11px}
+  .hero h1{font-size:clamp(54px,17vw,64px)}
+  .screen{padding-inline:4px}.apps{gap:12px 1px}.app .nm{letter-spacing:-.05em}
+  .screen .ph-out{margin-inline:4px}
+}
+/* tablet: text left, the hand right */
+@media (min-width:740px) and (max-width:959px){
+  .hero .wrap{grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);column-gap:20px;grid-template-rows:auto auto auto 1fr}
+  .hero .wrap>*{grid-column:1}
+  .hero h1{font-size:clamp(56px,8.5vw,80px)}.hero .sub{font-size:18px}
+  .hero .hart{grid-column:2;grid-row:1/5;height:410px;margin:0}
+  .hero .cta-row{order:0;align-self:start;margin-top:22px}
+  .hero .story{grid-column:1/-1;margin-top:24px}
+}
+@media (min-width:960px){
+  #handy .ph-out{margin:34px 0 0;padding:34px 36px;border-radius:28px 28px 6px;min-height:262px;max-width:600px;border:1px solid rgba(10,11,15,.12)}
+  #handy .ph-out .de{font-size:44px}#handy .ph-out .ru{font-size:20px;margin-top:8px}#handy .ph-out .ex{font-size:18px;margin-top:18px;padding-top:18px}
+  .screen{min-height:0;padding-bottom:26px}
+  .m-line{min-height:176px;gap:12px}.m-line .mw,.m-line .pchip{font-size:36px}.pslot:not(.filled){min-width:84px;height:58px}
+}
+@media (min-width:960px) and (max-width:1099px){.hero h1{font-size:8.3vw}.hero .hart{height:530px}}
+/* ==== edges end ==== */
 </style>
 </head>
 <body>
@@ -877,6 +903,10 @@ const $=(s,r)=>(r||document).querySelector(s), $$=(s,r)=>Array.from((r||document
   var art = $('#hart'), hand = art && $('.hand', art);
   function fit(){ if(hand) hand.style.transform = 'scale(' + (art.clientHeight/787).toFixed(4) + ')'; }
   fit(); window.addEventListener('resize', fit);
+  /* wide screen: the word card leaves the phone and stands large beside it */
+  var card = $('#phOut'), home = card && card.parentNode, stage = $('#handy .ph-stage'), mq = window.matchMedia && matchMedia('(min-width:960px)');
+  function place(){ if(mq.matches) stage.parentNode.insertBefore(card, stage); else home.appendChild(card); }
+  if(card && stage && mq){ place(); if(mq.addEventListener) mq.addEventListener('change', place); }
   $$('.app').forEach(function(a){ a.tabIndex = 0; a.setAttribute('role', 'button'); a.addEventListener('keydown', function(e){ if(e.key === 'Enter' || e.key === ' '){ e.preventDefault(); a.click(); } }); });
 
   function run(){

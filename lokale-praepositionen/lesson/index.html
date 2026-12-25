@@ -550,6 +550,16 @@ main p,main li{hyphens:manual;-webkit-hyphens:manual}
 @media (max-width:759px){.outro .cta-row{flex-direction:column}.outro .btn{width:100%}
   .fn{grid-template-columns:1fr}.fn .fy{justify-content:flex-start;padding-left:20px}.fn .res{max-width:none}}
 @media (min-width:1000px){.quiz{max-width:none}}
+/* edges */
+.vsides{grid-template-columns:repeat(2,minmax(0,1fr))}.vp{min-width:0;grid-template-rows:auto 1fr}
+@media (max-width:559px){.vsides{grid-template-columns:minmax(0,1fr)}}
+@media (max-width:374px){
+  main h2{font-size:25px!important}h2 .hl{white-space:normal}.hero h1{font-size:44px}
+  .bub{font-size:16px;padding:8px 12px;gap:6px}.bub small{font-size:13px}.bub.a{left:-2%;top:1%}.bub.d{right:-2%;top:18%}
+}
+@media (min-width:600px) and (max-width:999px){.cap{margin-top:-28px}.scene{max-width:470px;margin-top:10px}}
+@media (min-width:1000px){.cap{margin-top:-34px}.scene{max-width:620px}}
+/* edges end */
 </style>
 </head>
 <body>
@@ -1443,7 +1453,7 @@ if(document.readyState === 'loading') document.addEventListener('DOMContentLoade
     function $$(s, r){ return Array.prototype.slice.call((r || document).querySelectorAll(s)); }
 
     /* a marked phrase stays on one line whenever it fits */
-    function hold(){ $$('.tt .hl').forEach(function(e){ e.style.whiteSpace = ''; var c = e.closest('h2,h1') || e.parentNode, w = c.parentNode.clientWidth; e.style.whiteSpace = 'nowrap'; if(e.getBoundingClientRect().width > w - 2) e.style.whiteSpace = ''; }); }
+    function hold(){ $$('.tt .hl').forEach(function(e){ e.style.whiteSpace = ''; var c = e.closest('h2,h1') || e.parentNode, w = c.clientWidth || c.parentNode.clientWidth; e.style.whiteSpace = 'nowrap'; if(e.getBoundingClientRect().width > w - 2) e.style.whiteSpace = ''; }); }
     hold(); if(document.fonts && document.fonts.ready) document.fonts.ready.then(hold); addEventListener('resize', hold);
     if(!G || !ST || !window.MutationObserver) return;
     G.matchMedia().add('(prefers-reduced-motion: no-preference)', function(){

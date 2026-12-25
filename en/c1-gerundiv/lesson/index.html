@@ -540,6 +540,21 @@ body{background:linear-gradient(rgba(244,241,234,.55),rgba(244,241,234,.55)),url
 /* --- outro --- */
 .outro .note{padding-bottom:28px}
 @media (min-width:900px){.outro .note{max-width:none;padding:44px 48px}.outro .lede{max-width:58ch}}
+/* edges */
+/* small phones: the board turns into three rows, words stay on their notes */
+@media (max-width:389px){
+  .minib{grid-template-columns:minmax(0,1fr);gap:9px;padding:14px 10px}
+  .minib>div{display:grid;grid-template-columns:78px minmax(0,1fr);gap:8px;align-items:center}
+  .minib .mh{margin:0;justify-content:flex-start;gap:6px}.minib .mh b{display:none}
+  .minib .note{min-height:0;padding:11px 26px 9px 12px}.minib .note .de{font-size:15px;margin-bottom:2px}
+  .minib .pn{left:auto;right:10px}
+}
+@media (max-width:374px){.hero .cta-row{gap:8px;flex-wrap:nowrap}.hero .cta-row .btn{padding-inline:10px}}
+@media (min-width:390px) and (max-width:479px){.minib .note{padding-inline:6px}.minib .note .de{font-size:14px}}
+@media (max-width:599px){.rt{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (min-width:600px) and (max-width:979px){.stop:last-child{grid-column:1/-1;min-height:0}}
+.word{flex-wrap:nowrap}
+/* edges end */
 </style>
 </head>
 <body>
@@ -1219,7 +1234,7 @@ function init(){
   function el(c,h,t){var e=document.createElement(t||'span');e.className=c;if(h)e.innerHTML=h;e.setAttribute('aria-hidden','true');return e}
   /* a highlighted phrase that wraps gets the width of its longest line */
   function fitHl(){$$('.hl').forEach(function(h){
-    h.style.width='';h.style.display='';h.style.whiteSpace='nowrap';if(h.parentElement&&h.getBoundingClientRect().width>h.closest('h1,h2,h3,.wrap').parentElement.clientWidth-4)h.style.whiteSpace='';var t=h.style.transform;h.style.transform='none';
+    h.style.width='';h.style.display='';h.style.whiteSpace='nowrap';if(h.parentElement&&h.getBoundingClientRect().width>(h.closest('h1,h2,h3')||h.parentElement).clientWidth-1)h.style.whiteSpace='';var t=h.style.transform;h.style.transform='none';
     var r=document.createRange();r.selectNodeContents(h);var q=[].slice.call(r.getClientRects()).filter(function(x){return x.width>1}),b=h.getBoundingClientRect(),cs=getComputedStyle(h);
     if(q.length){var top=Math.min.apply(0,q.map(function(x){return x.top})),bot=Math.max.apply(0,q.map(function(x){return x.bottom})),right=Math.max.apply(0,q.map(function(x){return x.right}));
       if(bot-top>q[0].height*1.6&&b.right-right>parseFloat(cs.paddingRight)+6){h.style.display='block';h.style.width=Math.ceil(right-b.left+parseFloat(cs.paddingRight)+2)+'px'}}

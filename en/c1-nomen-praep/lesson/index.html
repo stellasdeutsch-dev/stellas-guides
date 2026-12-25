@@ -632,6 +632,20 @@ body{background:linear-gradient(rgba(255,255,255,.62),rgba(255,255,255,.62)),url
 @media (min-width:900px){.outro .wrap{display:grid;grid-template-columns:1fr 340px;column-gap:60px;align-items:center}.outro .wrap>*{grid-column:1}.outro .love{grid-column:2;grid-row:1/span 3;scale:1.3;margin:0 auto}}
 .ch{grid-template-columns:26px 1fr;gap:4px 8px}
 @media (min-width:700px){.ch{grid-template-columns:34px 240px 1fr;gap:4px 12px}}
+/* fit 320-1920 */
+@media (max-width:344px){
+  body,body *{hyphens:auto!important;-webkit-hyphens:auto!important;hyphenate-limit-chars:7 3 3}
+  body{overflow-wrap:break-word}
+  .two,.two>*,.hero-grid,.hero-grid>*,.storygrid,.triple{min-width:0}.two,.hero-grid,.storygrid,.triple{grid-template-columns:minmax(0,1fr)}
+  .hl,.hl.fill,.hl.pink,.hl.r,.or{white-space:normal!important;box-decoration-break:clone;-webkit-box-decoration-break:clone}
+  .hero .cta-row,.hero .row,.hero .cta{flex-wrap:wrap}.hero .btn{white-space:normal;text-align:center;line-height:1.15}
+}
+@media (max-width:399px){.hero .mega:not(.s):not(.xs){font-size:calc(var(--t-hero)*.96)}.hero .hl{white-space:normal}}
+@media (max-width:759px){.route{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:389px){.route .stop{grid-template-columns:28px minmax(0,1fr);padding:11px 7px;gap:7px}.route .stop b{font-size:14px;letter-spacing:-.02em}.route .stop span{font-size:13px;letter-spacing:-.01em}}
+@media (max-width:344px){.krow{gap:5px}.krow .say{width:38px;height:38px}}
+@media (min-width:375px) and (max-width:399px){.outro .hl,.mega .hl{font-size:.97em}}
+/* end fit */
 </style>
 </head>
 <body>
@@ -1428,6 +1442,14 @@ settle(function(){fitHl();holdFlow()});
 }
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',init);else init();
 })();
+/* fit 320-1920 */
+(function(){
+/* long German words get German hyphenation */
+if(document.documentElement.lang==='ru'){var q=0,tag=function(){q=0;var w=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT),n,e;
+  while(n=w.nextNode()){e=n.parentElement;if(/[A-Za-z\u00c0-\u024f]{8,}/.test(n.data)&&!/[\u0400-\u04ff]/.test(e.textContent)&&!/^(SCRIPT|STYLE)$/.test(e.tagName)&&(e.closest('[lang]')||{}).lang==='ru')e.lang='de';}};
+  tag();new MutationObserver(function(){if(!q)q=setTimeout(tag,250)}).observe(document.body,{childList:true,subtree:true});}
+})();
+/* end fit */
 </script>
 </body>
 </html>

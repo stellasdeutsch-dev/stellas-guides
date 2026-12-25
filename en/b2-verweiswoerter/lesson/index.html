@@ -654,6 +654,21 @@ body,p,li,h1,h2,h3{hyphens:manual;-webkit-hyphens:manual}
 #more .lk{background:var(--g2)}#more .lk:hover{background:#383838}
 .sign.ext{background:#007D3A}
 @media (max-width:480px){#demo1{min-height:194px}}
+/* ==== edges ==== */
+/* narrow phone: signs, buttons and text keep inside the screen */
+.hero-grid>*{min-width:0}
+@media (max-width:374px){
+  .hero .row{flex-wrap:wrap}.hero .row .btn{flex:1 0 100%}
+  .hang{font-size:24px}.hang::before{right:36px}.hang::after{right:150px}
+  .dp .w{font-size:18px}
+}
+/* two lines apart: the arrow lives between them */
+.reftxt,.trn .reftxt{line-height:2.75}
+/* sign cards: note directly under the direction */
+.dp{grid-template-rows:auto 1fr}
+@media (min-width:760px){.dp .to{padding-top:2px}}
+@media (min-width:1000px){.eq{font-size:clamp(28px,2.3vw,34px)}}
+/* ==== edges end ==== */
 </style>
 </head>
 <body>
@@ -1162,12 +1177,21 @@ function vwInit(){
       var sx = sr.left - br.left + sr.width/2, sy = sr.top - br.top + 2;
       var ex = tr.left - br.left + Math.min(tr.width/2, 80), ey = tr.top - br.top + 2;
       if(sx < ex) ex = tr.left - br.left + Math.min(tr.width/2, 60); else ex = tr.right - br.left - Math.min(tr.width/2, 60);
+      /* sign and target on different lines: a short arrow between the lines, never across the words */
+      var below = (sr.top + sr.bottom) / 2 - (tr.top + tr.bottom) / 2, dir = 0;
+      if(Math.abs(below) > sr.height * .6){
+        dir = below > 0 ? -1 : 1;
+        sy = (dir < 0 ? sr.top : sr.bottom) - br.top; ey = (dir < 0 ? tr.bottom : tr.top) - br.top + dir * -2;
+        ex = Math.max(tr.left - br.left + 16, Math.min(tr.right - br.left - 16, sx));
+      }
       var dx = Math.abs(ex - sx), lift = Math.min(46, 22 + dx * .1), top = Math.min(sy, ey) - lift;
       var p = document.createElementNS(NS, 'path');
+      if(dir){ var hy = ey - dir * 9, my = (sy + hy) / 2; p.setAttribute('d', 'M' + sx + ' ' + sy + ' C' + sx + ' ' + my + ' ' + ex + ' ' + my + ' ' + ex + ' ' + hy); } else
       p.setAttribute('d', 'M' + sx + ' ' + sy + ' C' + sx + ' ' + top + ' ' + ex + ' ' + top + ' ' + ex + ' ' + (ey - 9));
       p.setAttribute('class', 'ap'); svg.appendChild(p);
       var len = p.getTotalLength(); p.style.strokeDasharray = len; p.style.strokeDashoffset = (animate && !reduce) ? len : 0;
       var h = document.createElementNS(NS, 'path');
+      if(dir) h.setAttribute('d', 'M' + (ex - 7) + ' ' + (ey - dir * 11) + ' L' + ex + ' ' + ey + ' L' + (ex + 7) + ' ' + (ey - dir * 11) + ' Z'); else
       h.setAttribute('d', 'M' + (ex - 7) + ' ' + (ey - 13) + ' L' + ex + ' ' + (ey - 1) + ' L' + (ex + 7) + ' ' + (ey - 13) + ' Z');
       h.setAttribute('class', 'ah'); svg.appendChild(h);
     });

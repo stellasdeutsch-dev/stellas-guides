@@ -609,6 +609,16 @@ main p,main li,main .moral,main .tr-x,main .scene-cap,main .ord-cap,main .bm-ru,
 .hs.on .lab b,.hs.on .lab b.dt{color:#8FD3FF}
 .qa summary .circ{flex:none}
 @media (max-width:599px){.scene .arr2{top:auto;bottom:8px;translate:none;width:44px;height:44px}.tcard small{letter-spacing:-.01em}}
+/* fit 320-1920 */
+@media (max-width:344px){
+  body,body *{hyphens:auto!important;-webkit-hyphens:auto!important;hyphenate-limit-chars:7 3 3}
+  body{overflow-wrap:break-word}
+  .two,.two>*,.hero-grid,.hero-grid>*,.storygrid,.triple{min-width:0}.two,.hero-grid,.storygrid,.triple{grid-template-columns:minmax(0,1fr)}
+  .hl,.hl.fill,.hl.pink,.hl.r,.or{white-space:normal!important;box-decoration-break:clone;-webkit-box-decoration-break:clone}
+  .hero .cta-row,.hero .row,.hero .cta{flex-wrap:wrap}.hero .btn{white-space:normal;text-align:center;line-height:1.15}
+}
+@media (min-width:900px) and (max-width:1199px){.feat{margin-top:18px}.hero-g .h,.hero-g h1{font-size:46px}}
+/* end fit */
 </style>
 </head>
 <body>
@@ -1889,6 +1899,14 @@ function init(){
 }
 if(document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init); else init();
 })();
+/* fit 320-1920 */
+(function(){
+/* long German words get German hyphenation */
+if(document.documentElement.lang==='ru'){var q=0,tag=function(){q=0;var w=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT),n,e;
+  while(n=w.nextNode()){e=n.parentElement;if(/[A-Za-z\u00c0-\u024f]{8,}/.test(n.data)&&!/[\u0400-\u04ff]/.test(e.textContent)&&!/^(SCRIPT|STYLE)$/.test(e.tagName)&&(e.closest('[lang]')||{}).lang==='ru')e.lang='de';}};
+  tag();new MutationObserver(function(){if(!q)q=setTimeout(tag,250)}).observe(document.body,{childList:true,subtree:true});}
+})();
+/* end fit */
 </script>
 
 </body>

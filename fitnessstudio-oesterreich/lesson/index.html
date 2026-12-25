@@ -816,6 +816,26 @@ footer{font-size:16px}footer a{display:inline-flex;align-items:center;min-height
   .herocard .btn{margin-bottom:auto}
 }
 @media (max-width:480px){.tlp p{font-size:13.5px;letter-spacing:-.02em}.tlp div{padding:10px 2px}}
+/* edges:start */
+/* narrow phones */
+.reps,.rp-box{min-width:0}.reps>*{min-width:0}
+@media (max-width:759px){.reps{grid-template-columns:minmax(0,1fr)}.rp-dots{gap:5px}}
+@media (max-width:379px){.case small{font-size:12.5px;letter-spacing:-.02em}.cases{gap:7px}.rp-man{width:104px}.rp-count{min-width:104px}}
+/* long nouns stay whole */
+.tile .w,.vw b{hyphens:manual;-webkit-hyphens:manual}
+.tile .w{font-size:clamp(15px,4.05vw,18px)}
+@media (max-width:429px){.tile .face{padding:12px 10px}.tile .pl{font-size:13px;letter-spacing:-.01em}}
+@media (max-width:349px){.tiles{grid-template-columns:minmax(0,1fr)}.tile .face{min-height:150px}.tile .w{font-size:18px}}
+/* dialogue uses the full column, the speaker button has its own cell */
+.dlg{max-width:none}
+.bub:has(>.say){display:grid;grid-template-columns:minmax(0,auto) auto;column-gap:12px;align-items:start}
+.bub>.say{float:none;margin:-4px -8px 0 0;grid-column:2;grid-row:1/4}.bub>:not(.say){grid-column:1}
+@media (min-width:900px){.dlg{gap:14px;padding-inline:0}.dlg .bub{max-width:70%;padding:16px 20px}.dlg .bub .de{font-size:20px}}
+/* Perfekt track: plates ride on the line and lock in one after another */
+.tl svg{overflow:visible}
+.tl .plate{transition:scale .5s cubic-bezier(.3,1.7,.5,1),fill .3s;transform-box:fill-box;transform-origin:50% 50%;fill:#0b0b0b;stroke:#fff;stroke-width:5}
+.tl.plates .plate:not(.in){scale:.55;fill:#9FB2BE}
+/* edges:end */
 </style>
 </head>
 <body>
@@ -1997,6 +2017,21 @@ if(document.readyState === 'loading') document.addEventListener('DOMContentLoade
   }
   if(document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init); else init();
 })();
+/* edges-js:start */
+(function(){
+  /* plates sit on the curve itself and light up together with their card */
+  function boot(){
+    var tl = document.getElementById('tl'), p = document.getElementById('tlPath'); if(!tl || !p || !p.getPointAtLength) return;
+    var host = p.closest('.tl') || tl, c = p.parentNode.querySelectorAll('circle'), cards = document.querySelectorAll('.tlp > div'), L = p.getTotalLength(), at = [.06, .5, .95];
+    if(c.length !== 3 || cards.length !== 3) return;
+    [].forEach.call(c, function(o, i){ var q = p.getPointAtLength(L * at[i]); o.setAttribute('cx', q.x.toFixed(1)); o.setAttribute('cy', q.y.toFixed(1)); o.setAttribute('r', 14); o.removeAttribute('fill'); o.setAttribute('class', 'plate'); });
+    function sync(){ [].forEach.call(c, function(o, i){ o.classList.toggle('in', cards[i].classList.contains('lit')); }); }
+    host.classList.add('plates'); sync();
+    new MutationObserver(sync).observe(cards[0].parentNode, {subtree:true, attributes:true, attributeFilter:['class']});
+  }
+  if(document.readyState === 'loading') document.addEventListener('DOMContentLoaded', boot); else setTimeout(boot, 0);
+})();
+/* edges-js:end */
 </script>
 </body>
 </html>

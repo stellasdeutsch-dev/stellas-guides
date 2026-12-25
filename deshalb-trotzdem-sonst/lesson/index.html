@@ -524,6 +524,17 @@ main,footer,main *{hyphens:manual!important;-webkit-hyphens:manual!important}
 }
 .cs-row span span{display:inline;font:inherit}
 @media (min-width:760px){.title{max-width:none;font-size:clamp(56px,6.9vw,100px)}.subt{max-width:60ch}.chain-box{height:300px}.hero .lede{margin-top:22px}}
+/* fit 320-1920 */
+@media (max-width:344px){
+  body,body *{hyphens:auto!important;-webkit-hyphens:auto!important;hyphenate-limit-chars:7 3 3}
+  body{overflow-wrap:break-word}
+  .two,.two>*,.hero-grid,.hero-grid>*,.storygrid,.triple{min-width:0}.two,.hero-grid,.storygrid,.triple{grid-template-columns:minmax(0,1fr)}
+  .hl,.hl.fill,.hl.pink,.hl.r,.or{white-space:normal!important;box-decoration-break:clone;-webkit-box-decoration-break:clone}
+  .hero .cta-row,.hero .row,.hero .cta{flex-wrap:wrap}.hero .btn{white-space:normal;text-align:center;line-height:1.15}
+}
+@media (max-width:374px){.seg button{padding-inline:7px;font-size:14px;letter-spacing:-.02em}.fn{grid-template-columns:minmax(0,1fr)}}
+@media (max-width:374px){.seg button{font-size:13px;padding-inline:5px}}
+/* end fit */
 </style>
 </head>
 <body>
@@ -1352,6 +1363,14 @@ function start(){
 }
 if(document.readyState === 'loading') document.addEventListener('DOMContentLoaded', start); else start();
 })();
+/* fit 320-1920 */
+(function(){
+/* long German words get German hyphenation */
+if(document.documentElement.lang==='ru'){var q=0,tag=function(){q=0;var w=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT),n,e;
+  while(n=w.nextNode()){e=n.parentElement;if(/[A-Za-z\u00c0-\u024f]{8,}/.test(n.data)&&!/[\u0400-\u04ff]/.test(e.textContent)&&!/^(SCRIPT|STYLE)$/.test(e.tagName)&&(e.closest('[lang]')||{}).lang==='ru')e.lang='de';}};
+  tag();new MutationObserver(function(){if(!q)q=setTimeout(tag,250)}).observe(document.body,{childList:true,subtree:true});}
+})();
+/* end fit */
 </script>
 </body>
 </html>
