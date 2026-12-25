@@ -1405,7 +1405,7 @@ function init(){
   function el(c,h,t){var e=document.createElement(t||'span');e.className=c;if(h)e.innerHTML=h;e.setAttribute('aria-hidden','true');return e}
   /* a highlighted phrase that wraps gets the width of its longest line */
   function fitHl(){$$('.hl').forEach(function(h){
-    h.style.width='';h.style.display='';h.style.whiteSpace='nowrap';if(h.parentElement&&h.getBoundingClientRect().width>h.closest('h1,h2,h3,.wrap').parentElement.clientWidth-4)h.style.whiteSpace='';var t=h.style.transform;h.style.transform='none';
+    h.style.width='';h.style.display='';h.style.whiteSpace='nowrap';if(h.parentElement&&h.offsetWidth>(h.closest('h1,h2,h3')||h.parentElement).clientWidth-1)h.style.whiteSpace='';var t=h.style.transform;h.style.transform='none';
     var r=document.createRange();r.selectNodeContents(h);var q=[].slice.call(r.getClientRects()).filter(function(x){return x.width>1}),b=h.getBoundingClientRect(),cs=getComputedStyle(h);
     if(q.length){var top=Math.min.apply(0,q.map(function(x){return x.top})),bot=Math.max.apply(0,q.map(function(x){return x.bottom})),right=Math.max.apply(0,q.map(function(x){return x.right}));
       if(bot-top>q[0].height*1.6&&b.right-right>parseFloat(cs.paddingRight)+6){h.style.display='block';h.style.width=Math.ceil(right-b.left+parseFloat(cs.paddingRight)+2)+'px'}}

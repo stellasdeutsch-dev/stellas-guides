@@ -776,34 +776,35 @@ body{background:var(--soft) 0 0/256px,var(--bg)}
 @media (max-width:374px){.hh{font-size:31px}.cta .btn{font-size:13.5px;padding:0 6px;gap:4px}.hero .lede{font-size:16px}}
 @media (prefers-reduced-motion:no-preference){.hh .w1{animation:none}}
 /* end: style */
-/* fit 320-1920 */
-.dk1{display:grid!important;grid-template-columns:minmax(0,1fr)!important;overflow:visible!important;touch-action:pan-y;scroll-snap-type:none}
-.dk1>*{grid-area:1/1!important;min-width:0;margin-inline:auto!important;max-width:100%}
-.dk1>.dk0{visibility:hidden;pointer-events:none}
-.dkn{display:none}.dk1+.dkn{display:flex;align-items:center;justify-content:center;gap:12px;margin:10px auto 0}
-.dkn button{display:grid;place-items:center;width:48px;height:48px;padding:0;border:2px solid currentColor;border-radius:50%;background:none;color:inherit;cursor:pointer}
-.dkn svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
-.dkn b{min-width:58px;text-align:center;font-size:16px;font-weight:600;font-variant-numeric:tabular-nums}
-@media (hover:hover){.dkn button:hover{opacity:.7}}
-@media (prefers-reduced-motion:no-preference){.dk1>*{transition:opacity .3s,translate .45s cubic-bezier(.22,1,.36,1)}.dk1>.dk0{opacity:0;translate:28px 0}.dk1>.dk0.dkb{translate:-28px 0}.dkn button{transition:transform .15s,opacity .2s}.dkn button:active{transform:scale(.92)}}
-.abcw{grid-template-columns:minmax(0,1fr)}
-@media (min-width:960px){.abcw{grid-template-columns:380px minmax(0,1fr)}}
-.abc{grid-template-columns:repeat(5,minmax(0,1fr))}
+
+/* --- edges --- */
+/* small phones: words and buttons stay inside the sheet */
+@media (max-width:374px){
+  .h{font-size:34px}
+  .hero .cta{flex-direction:column;gap:12px}.hero .cta .btn{width:100%;flex:none;font-size:16px;height:52px}
+  .outro .cta{flex-direction:column}.outro .cta .btn{width:100%;flex:none;font-size:16px}
+  .hgrid>div:first-child{padding-left:16px;padding-right:16px}
+}
+/* the main button of the last screen is lime again */
+.outro .cta .btn.lime:first-child{background:var(--txp) 0 0/200px,var(--lime);color:#000;box-shadow:0 3px 0 #7E9E2B,0 12px 14px -9px rgba(4,10,50,.7)}
+/* orbit: no word sits on another one */
+@media (max-width:599px){
+  .orbit{width:calc(100% - 76px)}.spin.s2,.orr.r2{inset:14%}.core{inset:37%}
+  .och{font-size:14px;padding:8px 11px}
+}
+@media (max-width:374px){.och{font-size:13px;padding:7px 9px}}
+/* second letter rule */
+@media (max-width:480px){.mnl{flex-wrap:wrap}.mnl .gl{flex:0 0 100%;margin:0;text-align:left;font-size:15px}}
+.erb,.eibox{min-width:0}
+.dev .bar span{height:auto;min-height:22px;line-height:1.25;padding-block:4px;white-space:normal}
+@media (min-width:560px) and (max-width:767px){.lt small{font-size:12px;letter-spacing:-.03em}}
+@media (min-width:1280px){.aa{font-size:58px}}
+/* tablet: keys and the open letter keep the page width */
+.abcw>*{min-width:0}.abc{grid-template-columns:repeat(5,minmax(0,1fr))}
+@media (max-width:959px){.abcw{grid-template-columns:minmax(0,1fr)}}
 @media (min-width:560px){.abc{grid-template-columns:repeat(6,minmax(0,1fr))}}
-@media (max-width:899px){.slides{margin-inline:0;padding-inline:0}.rail:not(.act) .rtip{display:none}}
-@media (min-width:640px) and (max-width:899px){.slides>*{max-width:520px!important}}
-@media (min-width:1000px){.b4 .aa{font-size:clamp(52px,4.6vw,66px)}}
-.outro .cta .btn:first-child{background:#fff;color:#0E0E0D;box-shadow:0 3px 0 #A9BBF3}
-.outro .cta .btn:first-child:hover{background:var(--lime)}
-@media (max-width:374px){.cta{flex-wrap:wrap}.cta .btn{flex:1 1 100%;font-size:15px}.det{padding:14px 12px;gap:4px 12px}}
-#video .bar span{min-width:0;overflow:hidden;text-overflow:ellipsis}
-@media (max-width:899px){.rail:not(.drag) .rtip{display:none}.sh{grid-template-columns:minmax(0,1fr)}}
-@media (max-width:374px){.sh .h{font-size:33px}}
-@media (max-width:899px){.mn{grid-template-columns:minmax(0,1fr)}}
-@media (max-width:374px){.mnr{gap:6px;padding-inline:9px}}
-@media (max-width:389px){.mnr{flex-wrap:wrap}.mnl{min-width:0;gap:7px;flex-wrap:wrap}}
-@media (max-width:344px){.vids{grid-template-columns:minmax(0,1fr)}.vids>*,.vids p{min-width:0;overflow-wrap:break-word}#video .sh .h{font-size:31px}}
-/* end fit */
+@media (min-width:960px) and (max-width:1279px){.aa{font-size:50px}}
+/* --- edges end --- */
 </style>
 </head>
 <body>
@@ -1837,25 +1838,6 @@ if(document.readyState === 'loading') document.addEventListener('DOMContentLoade
   if(document.readyState === 'loading') document.addEventListener('DOMContentLoaded', function(){ setTimeout(run, 0); }); else setTimeout(run, 0);
 })();
 /* end: script */
-/* fit 320-1920 */
-(function(){
-/* one card at a time on narrow screens: arrows and swipe instead of sideways scroll */
-function deck(t,max){
-  if(!t)return;var k,i=0,x=null,y=0,m=matchMedia('(max-width:'+max+'px)'),n=document.createElement('div');n.className='dkn';
-  var ar=function(d){return '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="'+(d<0?'M15 5l-7 7 7 7':'M9 5l7 7-7 7')+'"/></svg>'};
-  n.innerHTML='<button type="button">'+ar(-1)+'</button><b aria-live="polite"></b><button type="button">'+ar(1)+'</button>';t.after(n);var b=n.children;
-  function go(j){k=[].slice.call(t.children);if(!k.length)return;i=(j+k.length)%k.length;
-    k.forEach(function(e,q){var off=m.matches&&q!==i;e.classList.toggle('dk0',off);e.classList.toggle('dkb',off&&q<i);});
-    b[1].textContent=(i+1)+' / '+k.length;b[0].setAttribute('aria-label',((i-1+k.length)%k.length+1)+' / '+k.length);b[2].setAttribute('aria-label',((i+1)%k.length+1)+' / '+k.length);}
-  function set(){t.classList.toggle('dk1',m.matches);go(i);}
-  b[0].addEventListener('click',function(){go(i-1)});b[2].addEventListener('click',function(){go(i+1)});
-  t.addEventListener('touchstart',function(e){x=e.touches[0].clientX;y=e.touches[0].clientY},{passive:true});
-  t.addEventListener('touchend',function(e){if(x===null||!m.matches)return;var c=e.changedTouches[0],dx=c.clientX-x,dy=c.clientY-y;x=null;if(Math.abs(dx)>40&&Math.abs(dx)>Math.abs(dy)*1.4)go(i+(dx<0?1:-1));},{passive:true});
-  m.addEventListener('change',set);new MutationObserver(function(r){if(r.some(function(z){return z.type==='childList'})){i=0;set();}}).observe(t,{childList:true});set();
-}
-deck(document.querySelector('.slides'),899);
-})();
-/* end fit */
 </script>
 </body>
 </html>

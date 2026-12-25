@@ -9,7 +9,7 @@
 <meta property="og:title" content="FAMILY IN GERMAN">
 <meta property="og:description" content="43 words with audio, a 3D family tree and an article test.">
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='22' fill='%233D63F5'/><text y='72' x='50' text-anchor='middle' font-size='62' font-family='Arial' font-weight='bold' fill='%23fff'>F</text></svg>">
-<link href="../_fonts/ce5d0d0f3f.css" rel="stylesheet">
+<link href="assets/fonts/fonts.css" rel="stylesheet">
 <style>
 /* ============ BASE ============ */
 :root{
@@ -612,19 +612,31 @@ footer{font-size:14px}#toast{border-radius:8px}
 }
 .plpre .hero-card,.plpre .table{visibility:hidden}
 /* == end == */
-/* fit 320-1920 */
-.tabs{flex-wrap:wrap;overflow:visible}
-@media (max-width:519px){.tab{min-height:46px;padding:8px 12px;font-size:14px}.node .de{font-size:13px;hyphens:manual}}
-@media (min-width:520px) and (max-width:819px){.badge{flex-direction:column;align-items:flex-start;gap:8px;font-size:16px;min-width:0;padding:14px 12px 18px}.badge .ic{flex:none;width:44px}}
-.fc-f .word{font-size:clamp(17px,5.6vw,25px)}
-@media (min-width:520px){.fc-f .word{font-size:22px}}
-@media (min-width:820px){.fc-f .word{font-size:24px}}
-@media (max-width:389px){.tree-stage{scale:.9}.fc-b .ru{font-size:16.5px;hyphens:auto;-webkit-hyphens:auto;overflow-wrap:break-word}.fc-b .ex{font-size:13.5px;line-height:1.2}}
-@media (min-width:520px) and (max-width:819px){.fc-f .word{font-size:19px}}
-@media (min-width:1200px){.wrap{max-width:1100px}}
-body{overflow-x:clip}
-html{overflow-x:hidden}body{overflow-x:clip}
-/* end fit */
+/* ==== edges ==== */
+/* names under the family photos sit on the paper strip */
+.nametag.n1{bottom:4px}.nametag.n2{bottom:10px}
+.node .de{word-break:normal;overflow-wrap:normal}
+.fc-f .word{white-space:nowrap}
+.fc-b .ru,.fc-b .ex{overflow-wrap:break-word}
+@media (max-width:759px){.tabs{flex-wrap:wrap;overflow:visible}.tab{flex:1 1 auto;padding-inline:12px}}
+@media (max-width:379px){
+  .tree-3d{scale:.84}.tree-stage{margin-block:-14px}
+  .node .de{font-size:13px;letter-spacing:-.01em}
+  .fc-f,.fc-b{padding:11px 9px}.fc-f .word{font-size:21px;letter-spacing:-.01em}
+  .fc-b .ru{font-size:17px}.fc-b .ex{font-size:14px}
+}
+@media (min-width:1000px){.wrap{max-width:1040px}#hero .wrap{max-width:920px}}
+.tree-stage.pairs{height:680px}
+.tree-stage.pairs .gen{translate:none!important}
+@media (max-width:379px){.tree-stage.pairs{height:640px}}
+@media (min-width:1000px){#topbar{max-width:1008px}}
+@media (max-width:379px){.nametag.n1{bottom:16px}.nametag.n2{bottom:22px}.node{width:100px;padding-inline:0}.node .ru{white-space:nowrap;letter-spacing:-.035em}}
+@media (min-width:500px) and (max-width:819px){.hero-people{max-width:440px;margin-inline:auto}}
+.fc{container-type:inline-size}
+@media (max-width:999px){.fc{height:212px}}
+.fc-f .word.long{font-size:clamp(12px,calc((100cqi - 26px)/7.9),25px);letter-spacing:-.01em}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{transition:none!important}}
+/* ==== edges end ==== */
 </style>
 </head>
 <body>
@@ -1140,8 +1152,11 @@ document.addEventListener('click',e=>{
   function build(){
     root.innerHTML='';
     const big = innerWidth>=520;
-    root.style.setProperty('--sc', wide ? (big?0.86:0.63) : 1);
+    const pairs = wide && !big, desk = innerWidth>=1000; /* phone: far relatives stand two in a row, big enough to read */
+    root.style.setProperty('--sc', pairs ? 0.98 : wide ? (desk?1:0.86) : (desk?1.14:1));
+    stage.classList.toggle('pairs', pairs);
     const GEN=[{y:16,z:-132,label:'die Großeltern'},{y:156,z:0,label:'die Eltern'},{y:296,z:132,label:'die Kinder'}];
+    if(pairs) [[4,-40],[164,0],[434,40]].forEach((v,i)=>{GEN[i].y=v[0];GEN[i].z=v[1];});
     GEN.forEach((g,gi)=>{
       const layer=document.createElement('div');
       layer.className='gen';
@@ -1160,7 +1175,8 @@ document.addEventListener('click',e=>{
         const el=document.createElement('div');
         el.className='node '+n.s;
         el.style.left='50%';
-        el.style.marginLeft=((ni-(row.length-1)/2)*step - NW/2)+'px';
+        el.style.marginLeft=(pairs ? (ni%2-.5)*(NW+34)-NW/2 : (ni-(row.length-1)/2)*step - NW/2)+'px';
+        if(pairs) el.style.top=(ni>>1)*118+'px';
         el.innerHTML=`<div class="av">${n.av}</div>
           <div class="de"><span class="a">${n.de}</span>${n.w}</div>
           <div class="ru">${n.ru}</div>`;
@@ -1504,6 +1520,14 @@ setTimeout(observeAll,600);
   if(document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init); else init();
 })();
 /* == end == */
+</script>
+<script data-polish="edges">
+(function(){
+  /* long German nouns get a size that fits the card in one piece */
+  var grid = document.getElementById('deckGrid'); if(!grid) return;
+  function mark(){ grid.querySelectorAll('.fc-f .word').forEach(function(w){ if(w.textContent.length > 11) w.classList.add('long'); }); }
+  mark(); if(window.MutationObserver) new MutationObserver(mark).observe(grid, {childList:true});
+})();
 </script>
 </body>
 </html>

@@ -12,7 +12,8 @@
 <meta property="og:description" content="Verb in second place, the verb bracket, separable prefixes and TeKaMoLo. Explained with trainers.">
 <meta property="og:image" content="assets/logo.png">
 <meta name="twitter:card" content="summary_large_image">
-<link href="../_fonts/e2b32f901a.css" rel="stylesheet">
+<link rel="preload" href="assets/fonts/5f6dede79f.woff2" as="font" type="font/woff2" crossorigin>
+<link href="assets/fonts/fonts.css" rel="stylesheet">
 <style>
 /* ============ RESET ============ */
 *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
@@ -569,21 +570,21 @@ body{background:var(--con) 0 0/256px,#F1F1EF}p,.why,.note{text-wrap:pretty}
 }
 @media (min-width:900px){.vgrid{grid-template-columns:repeat(4,1fr)}.hero{padding-top:0}.err:last-child:nth-child(odd){grid-column:1/-1}}
 @media (hover:hover){.pick:not([aria-pressed="true"]):hover{background:#D5D5CE}.row:hover .ibadge{transform:none}}
-/* fit 320-1920 */
-@media (max-width:374px){.kl-tab{padding:10px 9px;font-size:15px}}
-@media (min-width:600px) and (max-width:899px){#fragenRows .row{padding:20px 16px;min-width:0}#fragenRows .rt{font-size:19px;overflow-wrap:break-word}}
-.xb{display:flex;align-items:flex-end;gap:6px;margin:86px 0 0;padding:0 0 16px;border-bottom:6px solid var(--ink);cursor:pointer;max-width:560px}
-.xb-b{position:relative;flex:1 1 auto;display:grid;justify-items:center;gap:2px;padding:14px 6px 9px;border-radius:4px;background:#BFBDB4;color:#0B0B0C;box-shadow:inset 0 4px 0 rgba(255,255,255,.4),inset 0 -5px 0 rgba(0,0,0,.18)}
-.xb-b b{font-size:clamp(17px,5vw,25px);font-weight:800;line-height:1.1}.xb-b i{font-style:normal;font-size:14px;font-weight:700;opacity:.75}
-.xb-v{background:#F2F500;z-index:2}
-.xb-v::before{content:"";position:absolute;left:50%;bottom:100%;width:3px;height:70px;margin-left:-1.5px;background:#0B0B0C}
-.xb-v::after{content:"";position:absolute;left:50%;bottom:100%;width:22px;height:10px;margin-left:-11px;border:3px solid #0B0B0C;border-bottom:0;border-radius:6px 6px 0 0}
-@media (prefers-reduced-motion:no-preference){.xb.go .xb-v{animation:xb-v 2.6s cubic-bezier(.45,0,.2,1) both}.xb.go .xb-h{animation:xb-h 2.6s cubic-bezier(.45,0,.2,1) both}}
-@keyframes xb-v{0%,16%{transform:translate(var(--vx),0)}36%{transform:translate(var(--vx),-46px)}66%{transform:translate(0,-46px)}84%{transform:translate(0,0)}90%{transform:translate(0,-4px)}100%{transform:none}}
-@keyframes xb-h{0%,38%{transform:translate(var(--hx),0)}66%,100%{transform:none}}
-.foot .fl{position:static;opacity:1;filter:none;animation:none;transform:none;padding:14px 0 0;margin:0;list-style:none}
-@media (min-width:600px) and (max-width:1023px){.kl-scroll{overflow:visible}.kl-scroll .tok{padding-inline:12px;font-size:19px}}
-/* end fit */
+/* edges:start */
+/* footer links no longer lie under the title: the float class was meant for the decoration only */
+.foot .fl{position:static;opacity:1;animation:none}
+.foot-wm{line-height:1.12;margin-top:18px;padding-bottom:4px}
+.foot-legal{padding-bottom:84px}
+.crane .mast{display:none}
+@media (min-width:760px) and (max-width:899px){.hero-actions{max-width:460px}.crane{width:66%}}
+@media (min-width:760px){
+  /* the crane stands on the ground: the mast goes on down to the striped tape */
+  .crane{container-type:inline-size}
+  .crane .mast{display:block;position:absolute;left:72.78cqw;width:7.22cqw;top:calc(60.33cqw - 7px);bottom:-30vh;background:url(media/crane-tower.webp) 0 0/100% auto repeat-y}
+}
+@media (min-width:820px){.foot .fl{justify-content:flex-end}}
+.hero-wm{min-height:1lh}
+/* edges:end */
 </style>
 <script defer src="assets/gsap-bundle.min.js"></script>
 </head>
@@ -607,7 +608,7 @@ body{background:var(--con) 0 0/256px,#F1F1EF}p,.why,.note{text-wrap:pretty}
 <!-- ================= HERO ================= -->
 <header class="hero" id="top">
   <span class="spark s1"></span><span class="spark s2"></span>
-  <div class="crane" aria-hidden="true"><img src="media/crane.webp" width="900" height="580" alt="" decoding="async"></div>
+  <div class="crane" aria-hidden="true"><img src="media/crane.webp" width="900" height="580" alt="" decoding="async"><i class="mast"></i></div>
   <div class="hero-inner">
     <h1 class="hero-wm" id="heroWm" aria-label="Satzbau"></h1>
     <p class="hero-sub">Word order in German. Why the verb is forever in second place, where the prefix flies off to and what kind of bracket clamps half the sentence. <b>Seven rules, and Germans will stop asking you to repeat yourself.</b></p>
@@ -1467,7 +1468,7 @@ if(!reduce){
   function moves(){
     /* first screen: SATZ stands, BAU comes down on cables */
     var y = $$('.hero-wm .y span'), s = $$('.hero-wm>span:first-child span');
-    gsap.timeline().from('.crane img', {xPercent:7, opacity:0, duration:.7, ease:'power2.out'}, 0)
+    gsap.timeline().from('.crane img,.crane .mast', {x:()=>$('.crane').offsetWidth*.07, opacity:0, duration:.7, ease:'power2.out'}, 0)
       .from(s, {y:60, opacity:0, duration:.4, stagger:.05, ease:'power3.out'}, .05)
       .set(y, {'--rope':1}, .1).from(y, {y:function(){ return -Math.max(430, innerWidth*.42); }, duration:.62, stagger:.13, ease:'power2.in'}, .25)
       .to('.hero-wm', {y:4, duration:.05, yoyo:true, repeat:5}, .87)
@@ -1527,20 +1528,6 @@ if(!reduce){
   function start(){ holds(); jaws(); belts(); if(!still && window.gsap){ gsap.registerPlugin(ScrollTrigger); moves(); } }
   if(document.readyState === 'loading') document.addEventListener('DOMContentLoaded', start); else start();
 })();
-/* fit 320-1920 */
-(function(){
-/* the crane moves the verb brick to place two */
-var st=document.querySelector('.story');if(!st)return;
-var x=document.createElement('div');x.className='xb';x.setAttribute('aria-hidden','true');x.lang='de';
-x.innerHTML='<span class="xb-b"><b>Ich</b><i>1</i></span><span class="xb-b xb-v"><b>kaufe</b><i>2</i></span><span class="xb-b xb-h"><b>heute</b><i>3</i></span><span class="xb-b"><b>Brot</b><i>4</i></span>';
-st.after(x);
-if(matchMedia('(prefers-reduced-motion:reduce)').matches||!('IntersectionObserver' in window))return;
-var v=x.querySelector('.xb-v'),h=x.querySelector('.xb-h');
-function play(){var g=parseFloat(getComputedStyle(x).columnGap)||6;x.style.setProperty('--vx',h.offsetWidth+g+'px');x.style.setProperty('--hx',-(v.offsetWidth+g)+'px');x.classList.remove('go');void x.offsetWidth;x.classList.add('go');}
-x.addEventListener('click',play);
-new IntersectionObserver(function(e,o){if(e[0].isIntersecting){o.disconnect();play();}},{threshold:.7}).observe(x);
-})();
-/* end fit */
 </script>
 </body>
 </html>

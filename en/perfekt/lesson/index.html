@@ -678,6 +678,33 @@ footer a{color:var(--ink2)}
 .btn.glass{background:rgba(16,22,30,.62)}
 .hexc .sub{color:#655C4A}.bdet small{color:#756A54}
 @media (max-width:759px){.stampc{min-height:0}.stamps{margin-top:14px}.sf .lb small{display:none}}
+/* edges */
+.pb-ge,.sp-ge{padding-block:.2em .4em;margin-block:-.2em -.4em;flex:none}
+.sp-ge.on{max-width:2em}
+.walker{z-index:1}
+.grid2>.card:not(.dark){align-self:stretch}
+.hx{font-size:12px;letter-spacing:-.03em}
+.sf.back b{overflow-wrap:normal}
+@media (max-width:759px){
+  /* the rail label covers words on a phone: only while dragging */
+  .sbar.show:not(:has(.sthumb:active)) .slabel{opacity:0}
+  .ocard>p{max-width:15.5em}
+}
+@media (max-width:479px){
+  .stamps{grid-template-columns:1fr 1fr;gap:16px}
+  .stamp{aspect-ratio:1.12}
+  .sf .lb{font-size:14px}.sf .art .ic{width:44px;height:44px}
+  .sf.back em{font-size:13.5px}.sf.back b{font-size:17px}
+}
+@media (max-width:374px){.tpsec{display:none}.sf.back b{font-size:14.5px}.sf{padding:7px}.ocard>p{max-width:14em;font-size:16px}}
+@media (min-width:900px){
+  .card:has(>.pb-stage){display:flex;flex-direction:column}.pb-stage{flex:1;flex-wrap:wrap;align-content:center;padding-block:10px;font-size:clamp(60px,6.4vw,92px)}
+  .stage{font-size:clamp(24px,2.3vw,35px)}
+  .ocard h2{font-size:clamp(56px,6vw,92px)}
+}
+/* looping captions keep their height, the page does not jump */
+@media (max-width:759px){.bout{min-height:112px;align-content:center}#stepCap{min-height:71px}#chCap{min-height:95px}#chatBox{min-height:292px}}
+/* edges end */
 </style>
 </head>
 <body>
@@ -1747,7 +1774,7 @@ function pkInit(){
     }).join('');
     var hx = $$('.hx', box);
     function layout(){
-      var W = box.clientWidth, cols = W < 520 ? 5 : W < 760 ? 8 : 9, hw = W / (cols + .5), hh = hw * 1.1547, step = hh * .75;
+      var W = box.clientWidth, cols = W < 520 ? 4 : W < 760 ? 8 : 9, hw = W / (cols + .5), hh = hw * 1.1547, step = hh * .75;
       hx.forEach(function(h, i){ var r = Math.floor(i / cols), c = i % cols; h.style.width = (hw - 3) + 'px'; h.style.height = (hh - 3) + 'px'; h.style.left = (c*hw + (r % 2 ? hw/2 : 0)) + 'px'; h.style.top = (r*step) + 'px'; });
       var rows = Math.ceil(hx.length / cols); box.style.height = ((rows - 1)*step + hh) + 'px';
     }

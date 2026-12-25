@@ -665,22 +665,40 @@ section{background-image:url(../media/tx-paper.webp);background-size:256px}
 .lb.done::after{content:"";position:absolute;left:0;right:0;top:0;height:3px;background:#E0263C;animation:pxscan .7s var(--ease) both}
 @keyframes pxscan{0%{transform:translateY(0)}85%{opacity:1}100%{transform:translateY(170px);opacity:0}}
 }
-/* fit 320-1920 */
-@media (max-width:344px){
-  body,body *{hyphens:auto!important;-webkit-hyphens:auto!important;hyphenate-limit-chars:7 3 3}
-  body{overflow-wrap:break-word}
-  .two,.two>*,.hero-grid,.hero-grid>*,.storygrid,.triple{min-width:0}.two,.hero-grid,.storygrid,.triple{grid-template-columns:minmax(0,1fr)}
-  .hl,.hl.fill,.hl.pink,.hl.r,.or{white-space:normal!important;box-decoration-break:clone;-webkit-box-decoration-break:clone}
-  .hero .cta-row,.hero .row,.hero .cta{flex-wrap:wrap}.hero .btn{white-space:normal;text-align:center;line-height:1.15}
+/* edges */
+/* phone hero: the stamp stands beside the words, not on them */
+@media (max-width:389px){
+  .hgrid .hsub{font-size:17px;max-width:none;padding-right:112px}
+  .parcel-stage .px-post{width:98px;top:-112px;right:0;padding:7px}
+  .meta>*{padding-inline:12px}.meta b{font-size:clamp(13.5px,4.3vw,16px)}
 }
-@media (max-width:374px){.big.typo-head{font-size:23px}.hero .btn{padding-inline:12px;font-size:14.5px}}
-@media (max-width:859px){.scene{grid-template-columns:minmax(0,1fr)}}
-@media (max-width:374px){.scene{padding:18px 14px}.ctrl{gap:5px}}
-@media (max-width:759px){.hero .px-post{width:102px;padding:7px;right:0}}
-@media (max-width:359px){.hero .px-post{width:92px}.hgrid .hsub{font-size:18px;max-width:9.3em}}
-@media (min-width:900px){.outro .big{font-size:clamp(40px,4.5vw,64px)}.px-post2{right:0;width:clamp(230px,23vw,330px)}}
-@media (max-width:389px){.hero .cta .btn{padding-inline:12px;flex:1 1 auto;white-space:nowrap}.hero .cta{gap:8px;flex-wrap:wrap}}
-/* end fit */
+@media (max-width:374px){
+  .hgrid .cta{flex-wrap:wrap}.hgrid .cta .btn{flex:1 1 100%;justify-content:center}
+  .label{top:58px}
+}
+@media (max-width:389px){.mnemo{padding-inline:24px}.mnemo .big{font-size:24px}}
+@media (max-width:759px){.mnemo{grid-template-columns:minmax(0,1fr)}}
+/* tablet: words left, parcel right */
+@media (min-width:640px) and (max-width:899px){
+  .hgrid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:0 28px;align-items:start}
+  .hgrid .h1{grid-area:1/1;font-size:clamp(84px,13.4vw,112px);max-width:3.2em}.hgrid .hsub{grid-area:2/1}.hgrid .cta{grid-area:3/1;flex-wrap:wrap}
+  .hgrid .parcel-stage{grid-area:1/2/4/3;width:100%;height:340px;margin:60px 0 0}
+  .hgrid .lead,.hgrid .meta{grid-column:1/-1}
+  .hgrid .lead{grid-row:4}.hgrid .meta{grid-row:5}
+  .label{top:96px;left:12px;width:70%}.stamp{top:150px;width:120px}.parcel-stage .px-post{width:140px;top:-58px;right:6px}
+}
+@media (min-width:900px) and (max-width:1279px){.parcel-stage .px-post{width:164px;top:-52px;right:12px}}
+
+@media (min-width:760px) and (max-width:899px){.mnemo .big{font-size:44px}}
+.scene{grid-template-columns:minmax(0,1fr)}.scene>*,.sent{min-width:0}
+@media (min-width:860px){.scene{grid-template-columns:minmax(0,1.2fr) minmax(0,.8fr)}}
+@media (max-width:374px){.scene{padding:18px 14px}.ctrl{gap:6px}.mini .snd{right:0}}
+/* the bird was navy on navy */
+.brand img{filter:brightness(0) invert(1)}
+.ctrl button{flex:none}.ctrl .dots{min-width:0}.ctrl .dots i{flex:0 1 16px;min-width:4px}
+/* the last photo stands beside the big line, not on it */
+@media (min-width:900px){.outro .big{max-width:calc(100% - 380px);font-size:clamp(50px,5.6vw,80px)}.outro .wrap{position:relative}}
+/* edges end */
 </style>
 </head>
 <body>
@@ -1486,14 +1504,6 @@ if(document.readyState === 'loading') document.addEventListener('DOMContentLoade
   }
   document.readyState==='loading'?document.addEventListener('DOMContentLoaded',start):start();
 })();
-/* fit 320-1920 */
-(function(){
-/* long German words get German hyphenation */
-if(document.documentElement.lang==='ru'){var q=0,tag=function(){q=0;var w=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT),n,e;
-  while(n=w.nextNode()){e=n.parentElement;if(/[A-Za-z\u00c0-\u024f]{8,}/.test(n.data)&&!/[\u0400-\u04ff]/.test(e.textContent)&&!/^(SCRIPT|STYLE)$/.test(e.tagName)&&(e.closest('[lang]')||{}).lang==='ru')e.lang='de';}};
-  tag();new MutationObserver(function(){if(!q)q=setTimeout(tag,250)}).observe(document.body,{childList:true,subtree:true});}
-})();
-/* end fit */
 </script>
 </body>
 </html>

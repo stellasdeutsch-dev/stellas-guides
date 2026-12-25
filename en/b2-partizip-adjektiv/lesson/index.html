@@ -685,19 +685,35 @@ main p,main li,.trk-h{hyphens:manual;-webkit-hyphens:manual}
 
 .ch span,.sb p,.tip span{hyphens:manual;-webkit-hyphens:manual}
 @media (min-width:900px){.exl{grid-template-columns:1fr 1fr}}
-/* fit 320-1920 */
-@media (max-width:344px){
-  body,body *{hyphens:auto!important;-webkit-hyphens:auto!important;hyphenate-limit-chars:7 3 3}
-  body{overflow-wrap:break-word}
-  .two,.two>*,.hero-grid,.hero-grid>*,.storygrid,.triple{min-width:0}.two,.hero-grid,.storygrid,.triple{grid-template-columns:minmax(0,1fr)}
-  .hl,.hl.fill,.hl.pink,.hl.r,.or{white-space:normal!important;box-decoration-break:clone;-webkit-box-decoration-break:clone}
-  .hero .cta-row,.hero .row,.hero .cta{flex-wrap:wrap}.hero .btn{white-space:normal;text-align:center;line-height:1.15}
+/* edges:start */
+@media (max-width:979px){.h-grid{grid-template-columns:minmax(0,1fr)}}
+@media (max-width:374px){.hero .cta{gap:8px}.hero .cta .btn{padding:0 6px;font-size:14px;gap:6px;letter-spacing:-.02em}.fcap{gap:6px}.meta b{overflow-wrap:normal;letter-spacing:-.03em}}
+/* the film edge stands in the gap between the two columns, never over the words */
+@media (min-width:980px){
+  .h-grid{grid-template-columns:minmax(0,1fr) minmax(0,500px);gap:64px}
+  .hero-ph{left:calc(100% - 577px);right:0;width:auto}
+  .hero-ph img{--w:max(60vw,700px);width:var(--w);margin-left:calc(var(--w)*-.5);margin-top:calc(var(--w)*-.68)}
+  .hero .cta .btn{flex:1 1 auto;padding:0 12px}
 }
-@media (max-width:759px){.sum,.srow{grid-template-columns:minmax(0,1fr)}.srow .pair{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}}
-@media (max-width:389px){.srow{padding:12px 10px}.srow .pair div{padding:9px 7px;font-size:15px;hyphens:auto;-webkit-hyphens:auto}}
-@media (min-width:980px){.hero .cta .btn{padding:0 16px;font-size:15px}}
-@media (min-width:980px) and (max-width:1199px){.hero .cta{flex-wrap:wrap}.trio{gap:12px}.trio .card{min-width:0;padding-inline:14px}}
-/* end fit */
+@media (min-width:1200px){
+  .h-grid{grid-template-columns:minmax(0,1fr) minmax(0,600px)}
+  .hero-ph{left:calc(50% - 117px)}
+}
+.pair>*,.meta>*{min-width:0}
+@media (max-width:699px){.meta{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}}
+@media (min-width:375px) and (max-width:479px){.pair>div{font-size:14px;letter-spacing:-.02em;padding-inline:8px}}
+/* narrow phone: one under the other, the frame colour tells which participle it is */
+@media (max-width:374px){
+  .meta{gap:8px}.meta>div{padding-inline:9px}
+  .sum .srow:not(.hd) .pair{display:grid;grid-template-columns:minmax(0,1fr)}
+  .srow:not(.hd) .pair>div:first-child{box-shadow:inset 0 0 0 2px #E8641B}
+  .srow:not(.hd) .pair>div:last-child{box-shadow:inset 0 0 0 2px #2A9D8F}
+}
+/* edges:end */
+/* --- промежуточные ширины --- */
+@media (min-width:600px) and (max-width:819px){.meta{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (min-width:900px) and (max-width:999px){.trio{grid-template-columns:minmax(0,1fr)}.trio .who{grid-template-columns:1fr 1fr}}
+@media (min-width:1000px) and (max-width:1139px){.trio{grid-template-columns:repeat(3,minmax(0,1fr))}.trio .card h3{font-size:19px;gap:8px}}
 </style>
 </head>
 <body>
@@ -1729,14 +1745,6 @@ if(document.readyState === 'loading') document.addEventListener('DOMContentLoade
   }
   if(document.readyState === 'loading') document.addEventListener('DOMContentLoaded', start); else start();
 })();
-/* fit 320-1920 */
-(function(){
-/* long German words get German hyphenation */
-if(document.documentElement.lang==='ru'){var q=0,tag=function(){q=0;var w=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT),n,e;
-  while(n=w.nextNode()){e=n.parentElement;if(/[A-Za-z\u00c0-\u024f]{8,}/.test(n.data)&&!/[\u0400-\u04ff]/.test(e.textContent)&&!/^(SCRIPT|STYLE)$/.test(e.tagName)&&(e.closest('[lang]')||{}).lang==='ru')e.lang='de';}};
-  tag();new MutationObserver(function(){if(!q)q=setTimeout(tag,250)}).observe(document.body,{childList:true,subtree:true});}
-})();
-/* end fit */
 </script>
 </body>
 </html>

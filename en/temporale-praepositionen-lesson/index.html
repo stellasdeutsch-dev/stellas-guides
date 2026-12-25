@@ -6,7 +6,7 @@
 <title>Am, um, im</title>
 <meta name="description" content="German time prepositions: am, um, im, vor, seit, für and friends. In pictures, with a test.">
 <link rel="icon" href="favicon.png">
-<link rel="stylesheet" href="../_fonts/acd43c1083.css">
+<link rel="stylesheet" href="assets/fonts/fonts.css">
 <style>
 :root{
   --bg:#2B392D; --bg-2:#223024; --card-d:#35463A; --leaf:#364738;
@@ -625,10 +625,37 @@ html,body{overflow-x:clip}
 .pills{margin-top:0}
 @media (max-width:699px){.info{min-height:446px;align-content:start}.tl-out{min-height:357px;align-content:start}}
 @media (max-width:699px){.ctrl{gap:7px}}
-/* fit 320-1920 */
-@media (max-width:374px){.stages{grid-template-columns:minmax(0,1fr)}.stage-c{padding-inline:12px;min-width:0}}
-@media (max-width:344px){.ctrl{gap:5px}.ctrl .circ{width:40px;height:40px;min-width:40px}}
-/* end fit */
+/* edges */
+#tema{overflow:clip}
+/* running line reaches both screen edges */
+.ticker{margin-inline:calc(50% - 50vw)}
+@media (min-width:640px) and (max-width:919px){
+  :root{--t-3xl:8.4vw}
+  #tema{display:grid;grid-template-columns:minmax(0,1fr) clamp(280px,42vw,380px);column-gap:32px;align-items:center;padding:32px 36px}
+  .hero-grid{display:contents}
+  .hero-word{grid-column:1;grid-row:1;align-self:end;justify-content:flex-start;column-gap:.16em}
+  .dial{grid-column:2;grid-row:1/span 2;width:100%;max-width:none;align-self:center;margin:0}
+  .hero-side{grid-column:1;grid-row:2;margin-top:16px}
+  .hero-visual{grid-column:1/-1;grid-row:3;margin:28px 0 8px}
+  .rows{grid-column:1/-1}
+}
+/* the pencil goes around the whole tile, not around its icon */
+.part .ring-p{width:calc(100% + 14px);height:calc(100% + 18px)}
+/* nested sheets on narrow phones */
+.dots{min-width:0}.dots button{flex:0 1 30px;min-width:0}.dots button.on{flex-basis:44px}
+@media (max-width:389px){
+  .stage{aspect-ratio:auto;height:380px}
+  .ctrl .circ{flex:none}
+  .part{padding:10px}.part b{font-size:18px}
+  .flag{font-size:13px;letter-spacing:0;padding:3px 7px;margin-inline:-4px}
+}
+/* the pencil line follows the words onto the second line */
+.bad{display:block;padding-left:22px;text-indent:-22px}
+.bad span{margin-left:4px}
+@media (min-width:600px){.cal .d.is-t{padding:14px 18px;font-size:17px}}
+/* the spoken time stays on one line, so the page does not jump while the sun moves */
+@media (max-width:699px){.say{font-size:clamp(18px,5.6vw,24px);white-space:nowrap}}
+/* edges end */
 </style>
 </head>
 <body>
@@ -1480,7 +1507,7 @@ html,body{overflow-x:clip}
   function orbitSize(){
     var t = $('.t-um'), o = $('.orb', t); if(!o) return;
     var r = t.getBoundingClientRect(), W = 520, H = 650, k = Math.max(r.width/W, r.height/H), y = 256*k + (r.height - H*k)*.22;
-    o.style.setProperty('--cy', y + 'px'); o._r = 208*k; o.style.setProperty('--oy', -o._r + 'px');
+    o.style.setProperty('--cy', y + 'px'); o._r = Math.min(208*k, y - 30, r.width/2 - 36); o.style.setProperty('--oy', -o._r + 'px');
   }
 
   function scroll(){

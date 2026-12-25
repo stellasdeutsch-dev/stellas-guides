@@ -613,15 +613,36 @@ footer{font-size:15px}
   .route-grid{align-items:center}
 }
 @media (min-width:1200px){.clip{margin-top:-300px;margin-bottom:26px}}
-/* fit 320-1920 */
-@media (max-width:344px){
-  body,body *{hyphens:auto!important;-webkit-hyphens:auto!important;hyphenate-limit-chars:7 3 3}
-  body{overflow-wrap:break-word}
-  .two,.two>*,.hero-grid,.hero-grid>*,.storygrid,.triple{min-width:0}.two,.hero-grid,.storygrid,.triple{grid-template-columns:minmax(0,1fr)}
-  .hl,.hl.fill,.hl.pink,.hl.r,.or{white-space:normal!important;box-decoration-break:clone;-webkit-box-decoration-break:clone}
-  .hero .cta-row,.hero .row,.hero .cta{flex-wrap:wrap}.hero .btn{white-space:normal;text-align:center;line-height:1.15}
+
+/* --- edges --- */
+/* small phones */
+.types{grid-template-columns:minmax(0,1fr)}
+@media (max-width:480px){.k{white-space:normal;-webkit-box-decoration-break:clone;box-decoration-break:clone}}
+@media (max-width:374px){
+  .head h2{font-size:clamp(29px,9.2vw,33px)}.type h3{font-size:23px}
+  .sq.c,.duel .sq{font-size:14px}
+  .outro .pcs{gap:4px}.outro .pcs .pc{width:36px;height:46px;flex:0 1 auto}
 }
-/* end fit */
+@media (min-width:760px){
+  /* the title sits in the dark above the knights */
+  .hph img{bottom:-24%}
+  .hero h1{bottom:calc(100% + min(46vw,560px) - 28px - 1.72em)}
+}
+@media (min-width:760px) and (max-width:1199px){
+  /* the clipping lies beside the story, whole */
+  .clip{width:290px;margin:-250px 0 40px auto}
+}
+@media (min-width:760px) and (max-width:959px){.story-in .chain p{max-width:340px}.clip{margin-top:-345px;margin-bottom:116px}}
+@media (min-width:1600px){.hph img{bottom:-46%}}
+@media (min-width:1000px){.over{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}}
+@media (min-width:1000px){.quiz{max-width:none}}
+/* the finished game has no verb left to place */
+.tr-board:has(.tr-row:empty),.tr-box:has(.tr-row:empty) .tr-piece{display:none}
+@media (min-width:1000px){.qz{max-width:none}}
+@media (max-width:374px){.brand small{font-size:13px;letter-spacing:-.02em}}
+/* --- edges end --- */
+/* --- промежуточные ширины --- */
+@media (min-width:900px) and (max-width:1199px){.route-grid{grid-template-columns:300px minmax(0,1fr);gap:40px}.stops{grid-template-columns:repeat(2,minmax(0,1fr))}.stops a{gap:12px;padding:12px}}
 </style>
 </head>
 <body>
@@ -1465,14 +1486,6 @@ document.addEventListener('DOMContentLoaded',function(){
   $$('#sheet .wc s').forEach(function(s){ G.fromTo(s,{textDecorationColor:'rgba(179,38,30,0)'},{textDecorationColor:'rgba(179,38,30,1)',duration:.3,delay:.5,scrollTrigger:{trigger:s,start:'top 72%',once:true}}) });
   $$('.cc').forEach(function(card){ var v=$('.tk.v',card); if(!v) return; G.from(v,{y:-44,rotation:-7,duration:.7,ease:'bounce.out',delay:.25,scrollTrigger:{trigger:card,start:'top 72%',once:true}}) });
 });
-/* fit 320-1920 */
-(function(){
-/* long German words get German hyphenation */
-if(document.documentElement.lang==='ru'){var q=0,tag=function(){q=0;var w=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT),n,e;
-  while(n=w.nextNode()){e=n.parentElement;if(/[A-Za-z\u00c0-\u024f]{8,}/.test(n.data)&&!/[\u0400-\u04ff]/.test(e.textContent)&&!/^(SCRIPT|STYLE)$/.test(e.tagName)&&(e.closest('[lang]')||{}).lang==='ru')e.lang='de';}};
-  tag();new MutationObserver(function(){if(!q)q=setTimeout(tag,250)}).observe(document.body,{childList:true,subtree:true});}
-})();
-/* end fit */
 </script>
 </body>
 </html>

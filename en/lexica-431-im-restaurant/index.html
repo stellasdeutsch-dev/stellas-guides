@@ -7,7 +7,7 @@
 <meta name="description" content="German vocabulary for the restaurant. A 3D table, spoken words, a dialogue and practice.">
 <meta name="theme-color" content="#04100B">
 <script defer src="assets/js/gsap-bundle.min.js"></script>
-<link href="../_fonts/234ae0b69b.css" rel="stylesheet">
+<link href="assets/fonts/fonts.css" rel="stylesheet">
 <link rel="stylesheet" href="assets/css/style.css">
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' fill='%2304100B'/><text y='72' x='50' text-anchor='middle' font-size='64' fill='%23E8C583'>🍽</text></svg>">
 <style data-polish>
@@ -225,10 +225,21 @@ body{background:linear-gradient(rgba(4,16,11,.6),rgba(4,16,11,.6)),var(--txl) 0 
 .dialog{overflow:visible}
 @media (max-width:374px){.hero__art{top:4px}}
 /* ==== end ==== */
-/* fit 320-1920 */
-.tabs{flex-wrap:wrap;overflow:visible;margin-inline:0;padding-inline:0}
-@media (max-width:519px){.tab{min-height:46px;padding:9px 12px}}
-/* end fit */
+/* ==== edges ==== */
+/* the tilted ribbon stays wider than the screen, the page does not */
+main{overflow-x:clip}
+/* outline words sit above the text, not under it */
+.ghost{top:10px;font-size:clamp(48px,15vw,60px);-webkit-text-stroke-color:rgba(232,197,131,.2)}
+.sec{padding-top:84px}
+.hero .s1{top:22%}.hero .s3{bottom:44%;left:16%}
+.hero__stats span{letter-spacing:0}
+@media (min-width:600px){.ghost{font-size:92px;top:14px}.sec{padding-top:124px}}
+@media (min-width:760px){.cards{min-height:0;padding-bottom:36px}.hero__stats{column-gap:20px}}
+@media (min-width:1000px){.ghost{font-size:112px;top:20px}.sec{padding-top:148px}}
+@media (max-width:899px){.hero__sub br{display:none}}
+.pcard__use b[class*="g-"]{white-space:nowrap}
+@media (min-width:760px) and (max-width:999px){.hero .s1,.hero .s3{display:none}}
+/* ==== edges end ==== */
 </style>
 </head>
 <body>
@@ -625,6 +636,19 @@ body{background:linear-gradient(rgba(4,16,11,.6),rgba(4,16,11,.6)),var(--txl) 0 
     G.from('.meta__row', {y:-20, opacity:0, duration:.18, stagger:.16, ease:'steps(3)', scrollTrigger:{trigger:'.meta', start:'top 78%'}});
   }
   if(document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init); else init();
+})();
+</script>
+<script data-polish="edges">
+(function(){
+  /* on a computer the paper card beside the table starts with the first object, without sound */
+  var L = window.LEX, box = document.getElementById('objCard');
+  function fill(){
+    L = window.LEX; if(!L || !box || !box.hasAttribute('data-empty') || !matchMedia('(min-width:1000px)').matches) return;
+    var o = L.TABLE[0]; box.removeAttribute('data-empty');
+    [['ocArt','art'],['ocDe','de'],['ocRu','ru'],['ocPl','pl'],['ocEx','ex']].forEach(function(p){ var e = document.getElementById(p[0]); if(e) e.textContent = o[p[1]]; });
+    var a = document.getElementById('ocArt'), s = document.getElementById('ocSay'); if(a) a.style.color = 'var(--' + o.art + ')'; if(s) s.setAttribute('data-say', o.art + ' ' + o.de);
+  }
+  if(document.readyState === 'complete') fill(); else window.addEventListener('load', fill);
 })();
 </script>
 </body>

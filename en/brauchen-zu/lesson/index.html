@@ -538,17 +538,26 @@ section{padding:64px 0}
   .hero h1 .w,.hero h1 .zu{animation-duration:.6s}
   .art .c1,.art .c2,.art .c3,.art svg.clock{animation:none}
 }
-/* fit 320-1920 */
-@media (max-width:344px){
-  body,body *{hyphens:auto!important;-webkit-hyphens:auto!important;hyphenate-limit-chars:7 3 3}
-  body{overflow-wrap:break-word}
-  .two,.two>*,.hero-grid,.hero-grid>*,.storygrid,.triple{min-width:0}.two,.hero-grid,.storygrid,.triple{grid-template-columns:minmax(0,1fr)}
-  .hl,.hl.fill,.hl.pink,.hl.r,.or{white-space:normal!important;box-decoration-break:clone;-webkit-box-decoration-break:clone}
-  .hero .cta-row,.hero .row,.hero .cta{flex-wrap:wrap}.hero .btn{white-space:normal;text-align:center;line-height:1.15}
+
+/* --- edges --- */
+/* small phones: buttons, stickers and stops stay inside the page */
+.rt{grid-template-columns:repeat(2,minmax(0,1fr))}
+@media (max-width:480px){.sticker.a{left:-20px}.sticker.b{right:-24px}.sticker.c{left:-14px}}
+@media (max-width:374px){
+  .hero .cta-row{gap:8px}.hero .cta-row .btn{padding:0 9px;font-size:15px;gap:6px}.tdt{font-size:15.5px;white-space:nowrap}
+  .sticker .pill{font-size:13px;padding:0 12px;min-height:38px}
+  .rt{gap:18px 8px}.rt .stop{flex-direction:column;text-align:center;gap:6px}.rt .stop>span:last-child{align-items:center}
+  .sofa b{left:auto;right:14px;font-size:19px}
 }
-@media (min-width:1100px){.swc,.lazy,.rows,.zf,.todo,.flow,.quiz{max-width:none}.lazy{grid-template-columns:minmax(0,1fr) minmax(0,1.2fr)}}
-@media (max-width:389px){.hero .cta-row .btn,.cta-row .btn{padding-inline:14px;min-width:0;font-size:15px}.cta-row{gap:8px}}
-/* end fit */
+@media (min-width:700px){.rt{grid-template-columns:repeat(5,minmax(0,1fr))}}
+/* desktop: every panel takes the whole column */
+@media (min-width:1100px){
+  .swc,.lazy,.rows,.zf,.todo,.flow,.quiz{max-width:none}
+  .rows .row{display:grid;grid-template-columns:max-content minmax(0,1fr);gap:0 32px;align-items:center;padding:22px 26px}
+  .rows .row .ru{margin:0;font-size:17px}
+  .sofa{width:480px}.lazy>div:last-child{padding:52px 24px 52px 8px}
+}
+/* --- edges end --- */
 </style>
 </head>
 <body>
@@ -1362,14 +1371,6 @@ if(document.readyState === 'loading') document.addEventListener('DOMContentLoade
   }
   if(document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init); else setTimeout(init, 0);
 })();
-/* fit 320-1920 */
-(function(){
-/* long German words get German hyphenation */
-if(document.documentElement.lang==='ru'){var q=0,tag=function(){q=0;var w=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT),n,e;
-  while(n=w.nextNode()){e=n.parentElement;if(/[A-Za-z\u00c0-\u024f]{8,}/.test(n.data)&&!/[\u0400-\u04ff]/.test(e.textContent)&&!/^(SCRIPT|STYLE)$/.test(e.tagName)&&(e.closest('[lang]')||{}).lang==='ru')e.lang='de';}};
-  tag();new MutationObserver(function(){if(!q)q=setTimeout(tag,250)}).observe(document.body,{childList:true,subtree:true});}
-})();
-/* end fit */
 </script>
 </body>
 </html>

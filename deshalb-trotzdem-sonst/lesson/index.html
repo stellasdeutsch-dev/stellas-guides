@@ -524,17 +524,17 @@ main,footer,main *{hyphens:manual!important;-webkit-hyphens:manual!important}
 }
 .cs-row span span{display:inline;font:inherit}
 @media (min-width:760px){.title{max-width:none;font-size:clamp(56px,6.9vw,100px)}.subt{max-width:60ch}.chain-box{height:300px}.hero .lede{margin-top:22px}}
-/* fit 320-1920 */
-@media (max-width:344px){
-  body,body *{hyphens:auto!important;-webkit-hyphens:auto!important;hyphenate-limit-chars:7 3 3}
-  body{overflow-wrap:break-word}
-  .two,.two>*,.hero-grid,.hero-grid>*,.storygrid,.triple{min-width:0}.two,.hero-grid,.storygrid,.triple{grid-template-columns:minmax(0,1fr)}
-  .hl,.hl.fill,.hl.pink,.hl.r,.or{white-space:normal!important;box-decoration-break:clone;-webkit-box-decoration-break:clone}
-  .hero .cta-row,.hero .row,.hero .cta{flex-wrap:wrap}.hero .btn{white-space:normal;text-align:center;line-height:1.15}
-}
-@media (max-width:374px){.seg button{padding-inline:7px;font-size:14px;letter-spacing:-.02em}.fn{grid-template-columns:minmax(0,1fr)}}
-@media (max-width:374px){.seg button{font-size:13px;padding-inline:5px}}
-/* end fit */
+/* edges:start */
+/* the whole row fits, the last tile falls inside the screen */
+@media (max-width:479px){.chain{gap:11px}}
+@media (max-width:399px){.chain{gap:9px}}
+@media (max-width:389px){.chain{gap:8px}.bone{width:31px;height:68px}}
+@media (max-width:359px){.chain .bone:nth-child(6){display:none}.hero .cta-row{grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:8px}.hero .btn{font-size:15px;gap:6px;letter-spacing:-.02em}.seg button{padding:4px;font-size:14px;letter-spacing:-.02em}}
+@media (max-width:399px){.fqq .ic,.seg button .ic{display:none}.fn{grid-template-columns:minmax(0,1fr) 124px}.fqq{padding:10px;font-size:15px}.res{padding:8px 6px}}
+.seg{min-width:0}.seg button{min-width:0}
+@media (min-width:760px){.chain,.chain-box>div:not(.chain){left:max(var(--gut),calc(50vw - 590px))}.chain-box>div:not(.chain){right:max(var(--gut),calc(50vw - 590px))}}
+@media (min-width:760px) and (max-width:859px){.chain .bone:nth-child(6){display:none}}
+/* edges:end */
 </style>
 </head>
 <body>
@@ -1277,9 +1277,9 @@ function topple(tl, bones, at, last){
 
 function heroRow(){
   var box = $('.chain-box'), chain = $('#chain'), push = $('#push'); if(!box || !chain || !push) return;
+  if(innerWidth > 759){ var all = $$('.bone', chain), want = Math.floor((innerWidth - chain.offsetLeft * 2 - 130) / 86); for(var i = all.length; i < want; i++) chain.appendChild(all[2 + (i * 3) % 6].cloneNode(true)); }
   if(!G || calm) return;
   document.documentElement.classList.add('js-dom');
-  if(innerWidth > 759){ var all = $$('.bone', chain), want = Math.floor((innerWidth - chain.offsetLeft * 2 - 130) / 86); for(var i = all.length; i < want; i++) chain.appendChild(all[2 + (i * 3) % 6].cloneNode(true)); }
   var b = $$('.bone', chain).filter(function(x){ return getComputedStyle(x).display !== 'none'; }), f = document.createElement('span'), tl;
   f.className = 'finger'; f.setAttribute('aria-hidden', 'true'); f.innerHTML = HAND; box.appendChild(f);
   function hit(){ var r = b[b.length - 1].getBoundingClientRect(), h = box.getBoundingClientRect(); dust(box, r.left - h.left + r.width * .6, r.bottom - h.top - 6, 9); G.fromTo(box, {y: 3}, {y: 0, duration: .4, ease: 'elastic.out(1,.4)'}); }
@@ -1363,14 +1363,6 @@ function start(){
 }
 if(document.readyState === 'loading') document.addEventListener('DOMContentLoaded', start); else start();
 })();
-/* fit 320-1920 */
-(function(){
-/* long German words get German hyphenation */
-if(document.documentElement.lang==='ru'){var q=0,tag=function(){q=0;var w=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT),n,e;
-  while(n=w.nextNode()){e=n.parentElement;if(/[A-Za-z\u00c0-\u024f]{8,}/.test(n.data)&&!/[\u0400-\u04ff]/.test(e.textContent)&&!/^(SCRIPT|STYLE)$/.test(e.tagName)&&(e.closest('[lang]')||{}).lang==='ru')e.lang='de';}};
-  tag();new MutationObserver(function(){if(!q)q=setTimeout(tag,250)}).observe(document.body,{childList:true,subtree:true});}
-})();
-/* end fit */
 </script>
 </body>
 </html>

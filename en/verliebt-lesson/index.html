@@ -10,7 +10,7 @@
 <meta property="og:image" content="media/ph-star.webp">
 <meta name="theme-color" content="#FF6A56">
 <link rel="icon" href="media/favicon.png">
-<link href="../_fonts/ab643206d9.css" rel="stylesheet">
+<link href="assets/fonts/fonts.css" rel="stylesheet">
 <link rel="stylesheet" href="style.css">
 <script src="assets/gsap-bundle.min.js" defer></script>
 <style data-polish>
@@ -130,26 +130,39 @@ body *{hyphens:manual}
 .kb-rope{transform:scaleY(.37)}
 @media (min-width:960px){.p-link{align-self:flex-start}.lab-ctl .btn[data-next]{flex:none;padding-inline:30px}.p-kicker{margin-left:34px}}
 html,body{overflow-x:clip}
-/* fit 320-1920 */
-.dk1{display:grid!important;grid-template-columns:minmax(0,1fr)!important;overflow:visible!important;touch-action:pan-y;scroll-snap-type:none}
-.dk1>*{grid-area:1/1!important;min-width:0;margin-inline:auto!important;max-width:100%}
-.dk1>.dk0{visibility:hidden;pointer-events:none}
-.dkn{display:none}.dk1+.dkn{display:flex;align-items:center;justify-content:center;gap:12px;margin:10px auto 0}
-.dkn button{display:grid;place-items:center;width:48px;height:48px;padding:0;border:2px solid currentColor;border-radius:50%;background:none;color:inherit;cursor:pointer}
-.dkn svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
-.dkn b{min-width:58px;text-align:center;font-size:16px;font-weight:600;font-variant-numeric:tabular-nums}
-@media (hover:hover){.dkn button:hover{opacity:.7}}
-@media (prefers-reduced-motion:no-preference){.dk1>*{transition:opacity .3s,translate .45s cubic-bezier(.22,1,.36,1)}.dk1>.dk0{opacity:0;translate:28px 0}.dk1>.dk0.dkb{translate:-28px 0}.dkn button{transition:transform .15s,opacity .2s}.dkn button:active{transform:scale(.92)}}
-@media (max-width:719px){.posts{padding-inline:var(--gut)}.dk1>.post{width:100%;max-width:400px}}
-@media (min-width:720px){.posts{display:grid;grid-template-columns:repeat(auto-fit,minmax(270px,1fr));overflow:visible;max-width:1180px;margin-inline:auto;padding-inline:var(--gut);gap:16px}.post{min-width:0;flex:auto}}
-.spec{grid-template-columns:minmax(0,1fr)}
-@media (min-width:960px){.spec{grid-template-columns:minmax(0,1.05fr) minmax(0,1fr)}}
-.spec-line{gap:12px}.spec-line .mono{text-align:right}
-@media (max-width:389px){.s-name{font-size:19px;letter-spacing:-.03em}.s-data{font-size:11.5px;letter-spacing:-.03em}.strip{padding-inline:13px}}
-@media (max-width:339px){.s-name{white-space:normal;padding-top:46px}}
-@media (min-width:960px) and (max-width:1199px){h1 .ln,.hero h1{font-size:clamp(48px,5vw,60px)}}
-@media (min-width:960px) and (max-width:1199px){.poster h1,.poster h1 .ln{font-size:46px}}
-/* end fit */
+/* edges:start */
+.lines .ln{padding-block:.12em;margin-block:-.12em -.06em}
+.spec>*,.two>*{min-width:0}
+.phone .screen{overflow:visible;clip-path:inset(0 round 38px)}
+.h2 .w{padding-block:.14em;margin-block:-.14em}
+@media (prefers-reduced-motion:no-preference){.h2.split:not(.in) .w>span{transform:translateY(132%) rotate(4deg)}}
+@media (prefers-reduced-motion:reduce){.strip.rv,.h2 .w>span,.h2.split .w>span{transform:none}}
+@media (max-width:379px){
+  .spec-big{font-size:min(54px,14.4vw)}
+  .spec-line{gap:10px}.spec-line .mono{font-size:13px;letter-spacing:-.02em}
+  .s-top{flex-direction:column;gap:6px}.s-data{text-align:left}
+  .strip{padding-bottom:18px}
+}
+@media (min-width:600px) and (max-width:959px){
+  .poster h1{font-size:60px}
+  .p-portrait{width:min(56%,400px);right:1%}
+}
+@media (min-width:600px){
+  /* two tapes: flatter, so neither covers the words of the other */
+  .bands{--h:calc(clamp(28px,8vw,56px) + 24px);height:calc(var(--h)*2 + 5vw + 36px)}
+  .m1{top:calc(1.4vw + 14px);transform:rotate(-1.6deg)}
+  .m2{top:calc(var(--h) + 3.9vw + 22px);transform:rotate(1.2deg)}
+  .bands.solo{height:84px}
+}
+@media (min-width:960px){
+  .p-coral{padding:32px 2.4% 32px 10.4%}
+  .poster h1{font-size:min(4.8vw,92px)}
+  .p-kicker{margin-left:0}
+  .p-tag{background:var(--arena)}
+}
+/* tablet: the face stands above the name plate */
+@media (min-width:720px) and (max-width:959px){.stats{grid-template-columns:.3fr 1fr 1.15fr 1.7fr}.st-photo svg{width:min(112%,300px);max-width:none;bottom:22%}}
+/* edges:end */
 </style>
 </head>
 <body>
@@ -760,25 +773,6 @@ html,body{overflow-x:clip}
   function init(){ if(window.gsap && window.ScrollTrigger){ gsap.registerPlugin(ScrollTrigger); ScrollTrigger.config({ignoreMobileResize:true}); } [press, korb, climb].forEach(function(f){ try{ f(); }catch(e){ if(window.console) console.warn(e); } }); window.addEventListener('load', function(){ if(window.ScrollTrigger) ScrollTrigger.refresh(); }); }
   if(document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init); else init();
 })();
-/* fit 320-1920 */
-(function(){
-/* one card at a time on narrow screens: arrows and swipe instead of sideways scroll */
-function deck(t,max){
-  if(!t)return;var k,i=0,x=null,y=0,m=matchMedia('(max-width:'+max+'px)'),n=document.createElement('div');n.className='dkn';
-  var ar=function(d){return '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="'+(d<0?'M15 5l-7 7 7 7':'M9 5l7 7-7 7')+'"/></svg>'};
-  n.innerHTML='<button type="button">'+ar(-1)+'</button><b aria-live="polite"></b><button type="button">'+ar(1)+'</button>';t.after(n);var b=n.children;
-  function go(j){k=[].slice.call(t.children);if(!k.length)return;i=(j+k.length)%k.length;
-    k.forEach(function(e,q){var off=m.matches&&q!==i;e.classList.toggle('dk0',off);e.classList.toggle('dkb',off&&q<i);});
-    b[1].textContent=(i+1)+' / '+k.length;b[0].setAttribute('aria-label',((i-1+k.length)%k.length+1)+' / '+k.length);b[2].setAttribute('aria-label',((i+1)%k.length+1)+' / '+k.length);}
-  function set(){t.classList.toggle('dk1',m.matches);go(i);}
-  b[0].addEventListener('click',function(){go(i-1)});b[2].addEventListener('click',function(){go(i+1)});
-  t.addEventListener('touchstart',function(e){x=e.touches[0].clientX;y=e.touches[0].clientY},{passive:true});
-  t.addEventListener('touchend',function(e){if(x===null||!m.matches)return;var c=e.changedTouches[0],dx=c.clientX-x,dy=c.clientY-y;x=null;if(Math.abs(dx)>40&&Math.abs(dx)>Math.abs(dy)*1.4)go(i+(dx<0?1:-1));},{passive:true});
-  m.addEventListener('change',set);new MutationObserver(function(r){if(r.some(function(z){return z.type==='childList'})){i=0;set();}}).observe(t,{childList:true});set();
-}
-deck(document.querySelector('.posts'),719);
-})();
-/* end fit */
 </script>
 </body>
 </html>

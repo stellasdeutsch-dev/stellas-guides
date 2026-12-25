@@ -670,15 +670,37 @@ main p,main li,main b{overflow-wrap:normal;hyphens:manual;-webkit-hyphens:manual
   @keyframes plok{40%{transform:scale(1.07)}}
   @keyframes plno{20%,60%{transform:translateX(-6px)}40%,80%{transform:translateX(6px)}}
 }
-/* fit 320-1920 */
-.chips{flex-wrap:wrap;overflow:visible}
-@media (max-width:1199px){.navsec .note{position:relative;right:auto;top:auto;margin:0 0 22px auto}.chips{margin-right:0;justify-content:center}}
-@media (max-width:519px){.chips{gap:6px;justify-content:flex-start}}
-@media (min-width:760px) and (max-width:999px){.hang{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:58px 20px;overflow:visible;padding:44px 0 10px;margin:0}.hang>*{width:auto;max-width:none}.line svg.rope{display:none}}
-@media (max-width:759px){.hbody{grid-template-columns:minmax(0,1fr)}.book{grid-template-columns:minmax(0,1fr)}.book .pg{min-width:0}}
-@media (max-width:374px){.hbody .bul{padding:14px 12px}.book .pg{padding:20px 12px}}
-@media (max-width:374px){.bk{min-width:0;gap:8px}.bk>*{min-width:0}}
-/* end fit */
+/* edges:start */
+/* without motion a size change must not wait for a frame of the 3d map */
+@media (prefers-reduced-motion:reduce){.hero *,.hang,.hang *{transition-property:none!important}}
+/* map labels stay out of sight until the map has placed them */
+.poi:not([style*="transform"]),.stl:not([style*="transform"]){visibility:hidden}
+/* direction cards on the narrowest phones: the word gets its own room beside the speaker */
+@media (max-width:374px){.dc{width:calc(100% - 46px);grid-template-columns:52px minmax(0,1fr);column-gap:10px;padding:12px}.dc:nth-of-type(even){margin-left:46px}
+  .dc .ar{height:56px}.dc .ar img{max-width:44px;height:auto}.dc b{font-size:17px;padding-right:32px}
+  .eta{gap:7px}.eta .pp{width:40px;flex:none}.eta .end{padding-inline:12px}}
+.eta .pp{flex:none}
+/* cheat sheet: headings hang below the pegs, tablets get two rows instead of a cut card */
+.cs{padding-top:32px}
+@media (min-width:1000px){.hang{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));overflow:visible}.hc{max-width:none;min-width:0}}
+@media (min-width:760px) and (max-width:999px){.line svg.rope{display:none}.hang{display:grid;grid-template-columns:1fr 1fr;gap:58px 20px;overflow:visible;margin:0;padding:44px 0 10px}.hc{max-width:none}
+  .hc::before{content:"";position:absolute;z-index:2;left:-14px;right:-14px;top:-14px;height:26px;border-bottom:2px solid #3A3A3E;border-radius:0 0 50% 50%/0 0 100% 100%}
+  .cs li{font-size:16px}.cs h4{font-size:18px}}
+@media (min-width:860px) and (max-width:1199px){.measure{width:96px;right:-22px;bottom:-46px}}
+/* first screen: nothing leaves the map sheet, the route really ends at its pin */
+.hbody{grid-template-columns:minmax(0,1fr)}
+@media (max-width:374px){.hroom{padding-inline:12px}.hbody .bul{padding:14px 12px}.bul li{font-size:15px}.hcta .btn{padding-inline:12px;font-size:15px}}
+@media (max-width:859px){.hroom{container-type:inline-size;--hs:clamp(44px,19.9cqw,72px)}.htitle .h{font-size:var(--hs)}.hbody{margin-top:calc(var(--mt) + 57px - var(--hs)*1.84)}}
+@media (min-width:460px) and (max-width:859px){.hroom{--mt:max(352px,calc(110px + 48vw))}.hpin{right:auto;left:calc(50% + 102px)}}
+@media (min-width:860px){.hbody{grid-template-columns:minmax(0,1fr) auto minmax(0,1fr)}}
+@media (min-width:860px) and (max-width:1199px){.hroom{padding-inline:32px}.hbody{gap:16px}.hcta .btn{min-width:220px;padding-inline:20px}.bul li{font-size:15px}}
+/* sixteen buildings in three columns: the last one stands in the middle */
+@media (min-width:1000px){.bi:last-child{grid-column:2}}
+@media (min-width:860px){.hpin{top:calc(var(--mt) + 10px)}}
+/* navigation banner: room for the sentence on small phones, no note on top of it on tablets */
+@media (max-width:374px){.banner{grid-template-columns:34px minmax(0,1fr) auto;gap:8px;padding:10px 8px 12px 10px}.banner .tk svg{width:32px;height:32px}.banner .ins{font-size:15px}.compass{top:calc(60% - 88px)}}
+@media (min-width:761px) and (max-width:859px){.navsec .note{position:relative;right:auto;top:auto;margin:0 0 26px auto;rotate:2deg}}
+/* edges:end */
 </style>
 </head>
 <body>

@@ -10,7 +10,7 @@
 <meta property="og:description" content="61 words with icons and audio, a body map, dialogues with the doctor and emergency phrases.">
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='24' fill='%231140FF'/><rect x='42' y='20' width='16' height='60' rx='5' fill='%23fff'/><rect x='20' y='42' width='60' height='16' rx='5' fill='%23fff'/></svg>">
 <script defer src="assets/gsap-bundle.min.js"></script>
-<link href="../_fonts/991ad8f2b1.css" rel="stylesheet">
+<link href="assets/fonts/fonts.css" rel="stylesheet">
 <style>
 /* ================= TOKENS ================= */
 :root{
@@ -537,11 +537,22 @@ body{background:linear-gradient(rgba(241,243,248,.45),rgba(241,243,248,.45)),var
 .fword{font-size:16px;letter-spacing:-.03em}.dnote,.slead{text-wrap:balance}
 .fc{height:196px}.fb .ex{font-size:13.500px;line-height:1.3}
 /* ==== end ==== */
-/* fit 320-1920 */
-.tabs{flex-wrap:wrap;overflow:visible}
-.fword{hyphens:auto;-webkit-hyphens:auto;overflow-wrap:break-word}
-@media (max-width:519px){.tb{min-height:46px;padding:8px 12px;font-size:14.5px}}
-/* end fit */
+/* edges:start */
+/* one long word fits the card in one line */
+.fword{font-size:clamp(12.5px,4vw,16px);overflow-wrap:normal;hyphens:manual}
+.fc{height:auto;min-height:196px}
+.fci{display:grid;height:100%}
+.ff,.fb{position:relative;inset:auto;grid-area:1/1;min-width:0}
+.fb{gap:8px}
+@media (max-width:359px){.fword{font-size:13px;letter-spacing:-.045em}.ff,.fb{padding-inline:10px}}
+/* without motion the strip is scrolled by hand */
+@media (prefers-reduced-motion:reduce){.tick{overflow-x:auto;scrollbar-width:none}.tick-row{padding-inline:16px}}
+@media (max-width:359px){.fb .ru{font-size:14px;letter-spacing:-.03em}}
+@media (max-width:519px){.fc:last-child:nth-child(odd){grid-column:1/-1;min-height:0}}
+@media (min-width:1000px) and (max-width:1279px){.hsign{top:44px;left:22px;font-size:20px}}
+.phr-grid>*,#sosHost>*,#dlgHost>*,.sos>*,.prow>*,.sosline>*{min-width:0}
+@media (min-width:1000px){.phr-grid{grid-template-columns:repeat(3,minmax(0,1fr))}#dlgHost{grid-template-columns:repeat(3,minmax(0,1fr))}.sos{grid-template-columns:minmax(0,1fr) minmax(0,2fr)}#sosHost{grid-template-columns:repeat(2,minmax(0,1fr))}}
+/* edges:end */
 </style>
 </head>
 <body>
@@ -1521,12 +1532,6 @@ sweep(); setTimeout(sweep,600);
   }
   if(document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init); else init();
 })();
-/* fit 320-1920 */
-(function(){
-var g=document.getElementById('grid');if(!g)return;
-var f=function(){g.querySelectorAll('.fword').forEach(function(e){e.lang='de'})};f();new MutationObserver(f).observe(g,{childList:true,subtree:true});
-})();
-/* end fit */
 </script>
 </body>
 </html>
